@@ -7,6 +7,11 @@ then upload it to Google Drive.
 import csv
 import json
 import os
+import sys
+
+# Add econ-conf package to path for split_affiliations
+sys.path.insert(0, os.path.expanduser("~/econ-conf"))
+from econ_conf.normalize.institutions import split_affiliations
 
 DATA_DIR = os.path.expanduser("~/economics-conferences")
 OUTPUT_CSV = os.path.join(DATA_DIR, "ALL_CONFERENCES_2026.csv")
@@ -141,30 +146,36 @@ def build_rows(data, folder_name):
         session_dates = "; ".join(set(str(s.get("date", "")) for s in p_sessions if s.get("date")))
         session_chairs = "; ".join(sorted(set(safe_str(s.get("chair", "")) for s in p_sessions if s.get("chair"))))
 
-        row = {
-            "conference_short_name": conf_short,
-            "conference_name": conf_name,
-            "conference_year": conf_year,
-            "conference_start_date": conf_start,
-            "conference_end_date": conf_end,
-            "conference_location": conf_loc,
-            "scrape_source_url": scrape_url,
-            "scrape_date": scrape_date,
-            "participant_name": name,
-            "participant_institution": institution,
-            "participant_is_presenter": "TRUE" if is_presenter else "FALSE",
-            "participant_paper_count": paper_count,
-            "participant_papers": papers_str,
-            "participant_session_count": session_count,
-            "participant_session_titles": session_titles,
-            "participant_session_dates": session_dates,
-            "participant_session_chairs": session_chairs,
-            "conference_total_sessions": total_sessions,
-            "conference_total_participants": total_participants,
-            "conference_total_papers_in_sessions": total_papers_sessions,
-            "conference_total_papers_standalone": total_papers_standalone,
-        }
-        yield row
+        # Split institutions into individual rows (long format: one row per institution)
+        inst_list = split_affiliations(institution) if institution else [""]
+        if not inst_list:
+            inst_list = [""]
+
+        for single_inst in inst_list:
+            row = {
+                "conference_short_name": conf_short,
+                "conference_name": conf_name,
+                "conference_year": conf_year,
+                "conference_start_date": conf_start,
+                "conference_end_date": conf_end,
+                "conference_location": conf_loc,
+                "scrape_source_url": scrape_url,
+                "scrape_date": scrape_date,
+                "participant_name": name,
+                "participant_institution": single_inst,
+                "participant_is_presenter": "TRUE" if is_presenter else "FALSE",
+                "participant_paper_count": paper_count,
+                "participant_papers": papers_str,
+                "participant_session_count": session_count,
+                "participant_session_titles": session_titles,
+                "participant_session_dates": session_dates,
+                "participant_session_chairs": session_chairs,
+                "conference_total_sessions": total_sessions,
+                "conference_total_participants": total_participants,
+                "conference_total_papers_in_sessions": total_papers_sessions,
+                "conference_total_papers_standalone": total_papers_standalone,
+            }
+            yield row
 
 
 def main():

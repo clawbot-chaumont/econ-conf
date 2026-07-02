@@ -180,4 +180,53 @@ CANONICAL_MAP = {
     'CUNY-Graduate Center':                     'City University of New York Graduate Center',
     'CUNY Graduate Center':                     'City University of New York Graduate Center',
     'The Graduate Center, CUNY':                'City University of New York Graduate Center',
+
+    # ── Harvard ─────────────────────────────────────────────────────────────
+    'Harvard Business School':          'Harvard University',
+    'Harvard Business School, USA':     'Harvard University',
+    'Harvard Kennedy School':           'Harvard University',
+    'Harvard Law School':               'Harvard University',
+    'Harvard University (phd 2026)':    'Harvard University',
+
+    # ── ENS PSL ─────────────────────────────────────────────────────────────
+    'Ecole normale superieure - PSL (ENS PSL)': 'Ecole Normale Superieure - PSL',
+    "L'Ecole Normale Superieure - PSL":          'Ecole Normale Superieure - PSL',
+
+    # ── "X University" ↔ "University of X" (common English variants) ──────
+    'Cambridge University':            'University of Cambridge',
+    'Oxford University':               'University of Oxford',
+    'Exeter University':               'University of Exeter',
+    'Leicester University':            'University of Leicester',
+    'Basel University':                'University of Basel',
+    'Bologna University':              'University of Bologna',
+    'Hong Kong University':            'University of Hong Kong',
+    'Turin University':                'University of Turin',
+    'Graz University':                 'University of Graz',
+    'Warwick University':              'University of Warwick',
+    'Groningen University':            'University of Groningen',
+    'Roma Tre University':             'University of Roma Tre',
+    'University of Manheim':           'University of Mannheim',
+
+    # ── Munich universities (LMU ≠ TUM — two different universities) ─────
+    'University of Munich':            'Ludwig-Maximilian University of Munich',
+    'Ludwig Maximilian University of Munich': 'Ludwig-Maximilian University of Munich',
+
+    # ── Ecole polytechnique (France) ≠ EPFL (Switzerland) ─────────────────
+    'Ecole polytechnique':             'Ecole Polytechnique',
+
+    # ── Bicocca ≠ Universita di Milano ────────────────────────────────────
+    'Universita di Milano':            'Universita degli Studi di Milano',
+    'Universita di Milano-Bicocca':    'Universita di Milano-Bicocca',
+
+    # ── King's ────────────────────────────────────────────────────────────
+    "King's University":               "King's College London",
+
+    # ── Conversion: Danish/Scandinavian ───────────────────────────────────
+    'Aarhus Universitet':               'Aarhus University',
+    'CEFAU og Aarhus Universitet':      'Aarhus University',
+
+    # ── Industrial Economics (generic → full names) ───────────────────────
+    'Korea Institute for Industrial Economics': 'Korea Institute for Industrial Economics',
+    'Research Institute of Industrial Economics (IFN)': 'Research Institute of Industrial Economics (IFN)',
+    'Industrial Economics':             'Research Institute of Industrial Economics (IFN)',
 }
