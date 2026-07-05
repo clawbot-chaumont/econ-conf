@@ -1,0 +1,1287 @@
+institution_merges:
+  ALBA, The American College of Greece:
+    canonical_count: 1
+    merged_from:
+    - American College of Greece
+  Aix-Marseille School of Economics:
+    canonical_count: 5
+    merged_from:
+    - Banque de France - Aix-Marseille School of Economics
+    - Sciences Po Aix-en-Provence and Aix-Marseille School of Economics
+  Algoma University:
+    canonical_count: 6
+    merged_from:
+    - 'Algoma University, Canada CREEA: Commons, Trade, Externalities'
+  Analysis Group ULC:
+    canonical_count: 4
+    merged_from:
+    - Analysis Group
+  Arbejderbevægelsens Erhvervsrad:
+    canonical_count: 3
+    merged_from:
+    - Tidligere Arbejderbevægelsens Erhvervsrad
+  Aston University:
+    canonical_count: 2
+    merged_from:
+    - Aston University Aston Business School
+  Auburn University:
+    canonical_count: 11
+    merged_from:
+    - Auburn University at Montgomery
+  Banco de Espana:
+    canonical_count: 28
+    merged_from:
+    - Banco De Espana
+  Banco de la Republica:
+    canonical_count: 5
+    merged_from:
+    - Banco de la Republica (The Central Bank of Colombia)
+    - Banco de la Republica de Colombia
+  Bank for International Settlements:
+    canonical_count: 39
+    merged_from:
+    - Bank for International Settlements Innovation Hub
+  Bank of Canada:
+    canonical_count: 36
+    merged_from:
+    - 'Bank of Canada, Canada CIRANO-JDI-Phelps-RIIB: On the Interplay between Competition Policy and Industrial Policy'
+    - 'Bank of Canada, Canada CMSG: Development Economics'
+  Bank of England:
+    canonical_count: 58
+    merged_from:
+    - Bank of England - University of Oxford
+    - University of Oxford/Bank of England
+  Bank of Mexico:
+    canonical_count: 3
+    merged_from:
+    - Central Bank of Mexico
+  Bank of Spain:
+    canonical_count: 15
+    merged_from:
+    - Banco de Espana/ Bank of Spain
+    - Universidad Carlos III de Madrid and Bank of Spain
+  Banque de France:
+    canonical_count: 29
+    merged_from:
+    - Banque de France (at the time of contribution
+  Barnard College:
+    canonical_count: 1
+    merged_from:
+    - Barnard College, Columbia University
+  Baruch College, City University of New York:
+    canonical_count: 6
+    merged_from:
+    - Baruch College
+    - Baruch College of the City University of New York
+    - 'Baruch College, USA CITSG: Trade Policy Theory - Tarriffs, Trade Wars, and Protectionism'
+  Bates White Economic Consulting:
+    canonical_count: 2
+    merged_from:
+    - Economic Consulting
+  Bayes Business School:
+    canonical_count: 7
+    merged_from:
+    - Bayes Business School (formerly Cass)
+  Beijing Normal University:
+    canonical_count: 1
+    merged_from:
+    - Beijing Normal University, Zhuhai
+  Ben-Gurion University:
+    canonical_count: 2
+    merged_from:
+    - Ben-Gurion University of the Negev
+  Berlin School of Economics:
+    canonical_count: 2
+    merged_from:
+    - DIW Berlin, Berlin School of Economics
+  Berlin Social Science Center:
+    canonical_count: 1
+    merged_from:
+    - Berlin Social Science Center (WZB)
+  Bocconi:
+    canonical_count: 2
+    merged_from:
+    - bocconi
+  Bocconi University:
+    canonical_count: 69
+    merged_from:
+    - Bocconi University (Milan)
+  CEFAU og Aarhus Universitet:
+    canonical_count: 5
+    merged_from:
+    - Aarhus Universitet
+  CEPR:
+    canonical_count: 61
+    merged_from:
+    - CEPOS
+  CEPR, CRED, DEFIPP:
+    canonical_count: 1
+    merged_from:
+    - CRED, DEFIPP
+  CREST:
+    canonical_count: 4
+    merged_from:
+    - CREST (Paris)
+    - CREST-Ensai
+  CUNEF Universidad:
+    canonical_count: 11
+    merged_from:
+    - Cunef Universidad
+  Ca Foscari University of Venice:
+    canonical_count: 4
+    merged_from:
+    - Ca Foscari University
+  Canada Mortgage and Housing Corporation:
+    canonical_count: 2
+    merged_from:
+    - Canada Mortgage and Housing Corporation (CMHC)
+  Canadian Intellectual Property Office:
+    canonical_count: 2
+    merged_from:
+    - 'Canadian Intellectual Property Office, Canada PEF Session: The State and Economic Growth'
+  Carleton University:
+    canonical_count: 15
+    merged_from:
+    - Carleton University - School of Public Policy and Administration
+    - 'Carleton University, Canada CNEE Panel: GenAI and the Future of the Economics Degree'
+    - 'Carleton University, Government of Canada, Canada CMSG: Financial Markets'
+  Carnegie Mellon University:
+    canonical_count: 34
+    merged_from:
+    - Carnegie Mellon
+  Central Bank of Nigeria:
+    canonical_count: 1
+    merged_from:
+    - Formerly of Central Bank of Nigeria
+  Central Bank of Republic of Turkiye:
+    canonical_count: 1
+    merged_from:
+    - Central Bank of the Republic of Turkiye
+  Central University of Finance and Economics:
+    canonical_count: 14
+    merged_from:
+    - Central University of Finance
+  Centre d'Etudes:
+    canonical_count: 2
+    merged_from:
+    - Laboratoire d'economie mathematique et de microeconomie appliquee, Centre d'etudes de l'emploi et du travail
+  Centre de recherche en economie et management:
+    canonical_count: 2
+    merged_from:
+    - Centre de Recherche en Economie
+    - Centre de Recherche en Economie et Statistique
+    - Centre de recherche en economie de Grenoble
+    - IFP Energies nouvelles, Centre de recherche en economie et management
+  Centre for Social and Economic Progress-New Delhi:
+    canonical_count: 2
+    merged_from:
+    - Centre for Social
+    - Economic Progress-New Delhi
+  Charles University:
+    canonical_count: 5
+    merged_from:
+    - Charles University, Faculty of Law
+    - Faculty of Law, Charles University in Prague
+  Chicago Booth:
+    canonical_count: 3
+    merged_from:
+    - University of Chicago Booth School of Business
+  Chinese Academy of Social Sciences:
+    canonical_count: 1
+    merged_from:
+    - University of Chinese Academy of Social Sciences
+  Chinese University of Hong Kong:
+    canonical_count: 35
+    merged_from:
+    - Chinese University of Hong Kong (CUHK)
+    - Chinese University of Hong Kong, Shenzhen
+    - Chinese University of Hong Kong-Shenzhen
+  Chungnam National University:
+    canonical_count: 1
+    merged_from:
+    - Chungnam National University, Korea, Republic of
+  Clermont School of Business:
+    canonical_count: 1
+    merged_from:
+    - Clermont School of Business - CleRMa
+  College of New Jersey:
+    canonical_count: 3
+    merged_from:
+    - Ramapo College of New Jersey
+  Collegio Carlo Alberto:
+    canonical_count: 3
+    merged_from:
+    - Collegio Carlo Alberto and University of Torino
+    - University of Torino and Collegio Carlo Alberto
+  Columbia University:
+    canonical_count: 72
+    merged_from:
+    - Columbia Business School
+    - Columbia Business School, Columbia University
+    - Graduate school of Business, Columbia University
+  Competition Bureau:
+    canonical_count: 1
+    merged_from:
+    - Competition Bureau Canada
+  Concordia University:
+    canonical_count: 10
+    merged_from:
+    - 'Concordia University, Canada CMSG: Wealth Inequality'
+  Congressional Budget Office:
+    canonical_count: 1
+    merged_from:
+    - U.S. Congressional Budget Office
+  Cornell University:
+    canonical_count: 66
+    merged_from:
+    - Cornell University, NBER
+  'Corvinus University of Budapest, Hungary CPEG: Public Economies and Families':
+    canonical_count: 2
+    merged_from:
+    - Corvinus University
+  DICE, Heinrich Heine University Duesseldorf:
+    canonical_count: 1
+    merged_from:
+    - Heinrich Heine University Duesseldorf
+  DIW Berlin:
+    canonical_count: 8
+    merged_from:
+    - DIW Berlin / Technical University Berlin
+    - DIW Berlin, Berlin
+  Dalhousie University:
+    canonical_count: 6
+    merged_from:
+    - 'Dalhousie University, Canada CMSG: International Macro II'
+  Danish Center for Social Science Research (VIVE):
+    canonical_count: 6
+    merged_from:
+    - Danish Center for Social Science Research (VIVE) - Det nationale forsknings- og analysecenter for velfærd
+  Danmarks Nationalbank:
+    canonical_count: 25
+    merged_from:
+    - Tænketanken Europa (tidl. Danmarks Nationalbank)
+  Dartmouth College:
+    canonical_count: 23
+    merged_from:
+    - Dartmouth College, NBER, Kepos Capital
+  DePaul University:
+    canonical_count: 4
+    merged_from:
+    - Department of Economics, DePaul University
+    - Depaul University
+  Deutsche Bundesbank:
+    canonical_count: 45
+    merged_from:
+    - Deustche Deutsche Bundesbank
+    - Deutsche Bundesbank and CESifo
+  Dongbei University of Finance:
+    canonical_count: 1
+    merged_from:
+    - Dongbei University of Finance and Economics
+  Duke Kunshan:
+    canonical_count: 1
+    merged_from:
+    - Duke Kunshan University
+  Duke University:
+    canonical_count: 76
+    merged_from:
+    - Duke University (Fuqua School of Business)
+  Durham University:
+    canonical_count: 4
+    merged_from:
+    - Durham University Business School
+  EIEF (Einaudi Institute for Economics and Finance):
+    canonical_count: 7
+    merged_from:
+    - Einaudi Institute for Economics and Finance
+  EM Lyon Business School:
+    canonical_count: 2
+    merged_from:
+    - EM Lyon Business School - Coactis
+  ETH Zurich:
+    canonical_count: 16
+    merged_from:
+    - KOF ETH Zurich
+  Emory University:
+    canonical_count: 16
+    merged_from:
+    - Emory University, United States of America
+  Erasmus University Rotterdam:
+    canonical_count: 28
+    merged_from:
+    - Erasmus School of Economics - Erasmus University Rotterdam
+    - Erasmus School of Economics, Erasmus University Rotterdam
+    - Erasmus University
+  European Stability Mechanism:
+    canonical_count: 7
+    merged_from:
+    - Chief Economist and Management Board Member at the European Stability Mechanism
+  European University Institute:
+    canonical_count: 16
+    merged_from:
+    - European University Intitute
+  Faculty of Economics:
+    canonical_count: 1
+    merged_from:
+    - Seinan Gakuin University, Faculty of Economics
+  Federal Institute for Population Research:
+    canonical_count: 1
+    merged_from:
+    - Federal Institute for Population Research (BiB)
+  Food and Agriculture Organization of the United Nations:
+    canonical_count: 3
+    merged_from:
+    - Food and Agriculture Organization of the United Nations and University of Georgia
+  Frankfurt School of Finance:
+    canonical_count: 23
+    merged_from:
+    - Frankfurt School of Finance and Management
+  Fraunhofer Institute:
+    canonical_count: 1
+    merged_from:
+    - Fraunhofer Institute for Applied Information Technology FIT
+  Freie Universitat Berlin:
+    canonical_count: 4
+    merged_from:
+    - Freie Universitat Berlin - School of Business and Economics, Germany AI and Machine Learning / IA et apprentissage automatique
+  Fudan University:
+    canonical_count: 15
+    merged_from:
+    - Interdisciplinary Sciences, Fudan University
+  GRAPE:
+    canonical_count: 2
+    merged_from:
+    - FAME | GRAPE
+  Georgia Institute of Technology:
+    canonical_count: 15
+    merged_from:
+    - Auckland University of Technology
+    - Auckland University of Technology New Zeland
+    - Budapest University of Technology and Economics
+    - California Institute of Technology
+    - Cyprus University of Technology
+    - Department of Agricultural Technology
+    - Eindhoven University of Technology
+    - Florida Institute of Technology
+    - Technology
+  Ghent University:
+    canonical_count: 4
+    merged_from:
+    - Central Bank of Ireland, Ghent University
+  Goethe University Frankfurt:
+    canonical_count: 29
+    merged_from:
+    - Goethe University
+    - Goethe University, Frankfurt
+  Halle Institute for Economic Research:
+    canonical_count: 8
+    merged_from:
+    - Halle Institute for Economic
+    - Halle Institute for Economic Research (IWH
+    - Halle Institute for Economic Research (IWH)
+  Hanyang University:
+    canonical_count: 1
+    merged_from:
+    - Hanyang University, Korea, Republic of
+  Haslam College of Business at the University of Tennessee:
+    canonical_count: 3
+    merged_from:
+    - College of Business
+  Hebrew University of Jerusalem:
+    canonical_count: 6
+    merged_from:
+    - Hebrew University
+    - Hebrew University-Jerusalem
+  Higher School of Economics:
+    canonical_count: 6
+    merged_from:
+    - NRU Higher School of Economics
+  Hong Kong University of Science and Technology:
+    canonical_count: 24
+    merged_from:
+    - Hong Kong University of Science
+    - Hong Kong University of Science and Technology (HKUST)
+    - Hong Kong University of Science and Technology Guangzhou
+    - Hong Kong University of Science and Technology, Hong Kong S.a.r. (china)
+  Hoover Institution:
+    canonical_count: 4
+    merged_from:
+    - Stanford Gsb and Hoover Institution
+  IESE Business School:
+    canonical_count: 7
+    merged_from:
+    - Iese Business School
+  IESEG School of Management:
+    canonical_count: 3
+    merged_from:
+    - IESEG School Of Management
+    - Univ. Lille, CNRS, IESEG School of Management, LEM - Lille Economie Management
+    - Univ. Lille, CNRS, IESEG School of Management, UMR 9221 - LEM - Lille Economie Management
+    - Univ. Lille, CNRS, IESEG School of Management, UMR 9221-LEM-Lille Economie Management, F-59000 Lille
+    - University of Lille, IESEG School of Management
+  INSEAD:
+    canonical_count: 37
+    merged_from:
+    - Insead
+  Ie University:
+    canonical_count: 2
+    merged_from:
+    - IE University
+  Independent Researcher:
+    canonical_count: 26
+    merged_from:
+    - Independent
+    - Independent Researcher, Cameroon
+  Indian School of Business:
+    canonical_count: 4
+    merged_from:
+    - Indian School of Business (ISB)
+  Indiana University:
+    canonical_count: 52
+    merged_from:
+    - Indiana University Bloomington
+    - Indiana University Kelley School of Business
+    - Indiana University-Purdue University Indianapolis
+  Institut de Recherche en Gestion et Economie:
+    canonical_count: 1
+    merged_from:
+    - Institut de Recherche en Gestion et en Economie
+  Institute for International Economic Studies:
+    canonical_count: 2
+    merged_from:
+    - Vienna Institute for International Economic Studies
+  Institute for Social Research:
+    canonical_count: 2
+    merged_from:
+    - Swedish Institute for social research
+  Institute of Economic Sciences, Polish Academy of Sciences:
+    canonical_count: 1
+    merged_from:
+    - Polish Academy of Sciences
+  Instituto Tecnologico Autonomo de Mexico (ITAM):
+    canonical_count: 3
+    merged_from:
+    - Instituto Tecnologico Autonomo de Mexico
+  International Food Policy Research Institute:
+    canonical_count: 1
+    merged_from:
+    - International Food Policy Research Institute (IFPRI)
+  Jinan University:
+    canonical_count: 8
+    merged_from:
+    - 'Jinan University, China CDESG: Gender II'
+    - Jinan University-University of Birmingham Joint Institute
+  Johns Hopkins University:
+    canonical_count: 35
+    merged_from:
+    - Carey School of Business, Johns Hopkins University
+  Joint Research Centre - European Commission:
+    canonical_count: 1
+    merged_from:
+    - Joint Research Centre European Commission
+  KEDGE Business School:
+    canonical_count: 1
+    merged_from:
+    - Kedge Business School
+  Kapodistrian University of Athens:
+    canonical_count: 1
+    merged_from:
+    - National Kapodistrian University of Athens
+  Karlsruhe Institute of Technology:
+    canonical_count: 9
+    merged_from:
+    - Karlsruher Institut fur Technologie (Karlsruhe Institute of Technology)
+  Kellogg School of Management:
+    canonical_count: 5
+    merged_from:
+    - Kellogg School of Management, Northwestern University
+  King's Business School:
+    canonical_count: 1
+    merged_from:
+    - King's University
+  King's College London:
+    canonical_count: 6
+    merged_from:
+    - King's College
+    - King's college London
+  Kobe University:
+    canonical_count: 1
+    merged_from:
+    - Kobe University, Graduate School of International Cooperation Studies
+  LUISS University:
+    canonical_count: 7
+    merged_from:
+    - LUISS University, Einaudi Institute for Economics and Finance
+    - Luiss University
+  Labour Institute for Economic Research:
+    canonical_count: 2
+    merged_from:
+    - Labour Institute for Economic Research LABORE
+  Lakehead University:
+    canonical_count: 4
+    merged_from:
+    - 'Lakehead University, Canada CPEG: Public Finance II'
+  Lancaster University:
+    canonical_count: 16
+    merged_from:
+    - Lancaster University Management School
+  Lebanese American University:
+    canonical_count: 2
+    merged_from:
+    - Lebanese American University, Lebanon Urban, Regional
+  Leibniz University Hannover:
+    canonical_count: 5
+    merged_from:
+    - Leibniz Universitat Hannover
+  London Business School:
+    canonical_count: 58
+    merged_from:
+    - London business school
+  London School of Economics and Political Science (LSE):
+    canonical_count: 135
+    merged_from:
+    - Political Science (London School of Economics and Political Science (LSE))
+    - UMR 5824 - GATE London School of Economics and Political Science (LSE)
+  Lucerne University of Applied Sciences:
+    canonical_count: 4
+    merged_from:
+    - Lucerne University of Applied Sciences and Arts
+  Luiss Guido Carli University:
+    canonical_count: 5
+    merged_from:
+    - Luiss Guido Carli
+  Maastricht University:
+    canonical_count: 14
+    merged_from:
+    - Maastricht University School of Business and Economics
+    - Maastricht University, Netherland and UCLouvain
+  Management Ggmbh:
+    canonical_count: 6
+    merged_from:
+    - Management gGmbH
+  Martin Luther University Halle-Wittenberg:
+    canonical_count: 1
+    merged_from:
+    - University Halle-Wittenberg
+  Massachusetts Institute of Technology:
+    canonical_count: 130
+    merged_from:
+    - London School of Economics, Massachusetts Institute for Technology (Massachusetts Institute of Technology)
+    - Massachusetts Institute of Technology Energy Initiative
+    - Massachusetts Institute of Technology Sloan
+    - Massachusetts Institute of Technology Sloan School of Management
+    - Massachusetts Institute of Technology Sloan, NBER
+    - Sloan School of Management, Massachusetts Institute of Technology
+  McGill University:
+    canonical_count: 25
+    merged_from:
+    - 'McGill University, Canada CMSG: Financial Frictions'
+    - 'McGill University, Canada CMSG: Sovereign Debt'
+    - 'McGill University, Canada CPEG: Political Economy'
+    - McGill University, Canada Exploring the Key Factors That Affect Gender Skill Gaps, Fertility and Child Health / Analyse des
+    - 'McGill University, Canada Urban, Regional, and Spatial Economics: Housing Affordability'
+    - Mcgill University
+  McMaster University:
+    canonical_count: 17
+    merged_from:
+    - DeGroote School of Business McMaster University
+    - DeGroote School of Business, McMaster University
+    - 'McMaster University, Canada CDESG: Gender I'
+    - 'McMaster University, Canada CMSG: Firm Dynamics'
+    - Mcmaster University
+  Memorial University Newfoundland:
+    canonical_count: 1
+    merged_from:
+    - Memorial University of Newfoundland
+  Metropolitan State University:
+    canonical_count: 1
+    merged_from:
+    - Metropolitan State University of Denver
+  Miami University:
+    canonical_count: 8
+    merged_from:
+    - Miami University, Ohio
+  Middle Tennessee State University:
+    canonical_count: 1
+    merged_from:
+    - Tennessee State University
+  Monash University:
+    canonical_count: 12
+    merged_from:
+    - 'Monash University, Australia CPEG: Public Finance I'
+  Montana State University Bozeman:
+    canonical_count: 4
+    merged_from:
+    - Montana State University
+  'Mount Allison University, Canada CREEA: Electricity Markets: Demand Pricing, and EVs':
+    canonical_count: 2
+    merged_from:
+    - Mount Allison University
+  Mount Royal University:
+    canonical_count: 3
+    merged_from:
+    - Mount Royal
+  Nantes Universite:
+    canonical_count: 3
+    merged_from:
+    - Nantes University
+  National Bureau of Economic Research:
+    canonical_count: 14
+    merged_from:
+    - Associate Professor of Economics, University of Chicago, National Bureau of Economic Research
+    - Professor of Economics at UC Berkeley, National Bureau of Economic Research
+  National Research Council:
+    canonical_count: 1
+    merged_from:
+    - Spanish National Research Council (Madrid)
+  National Sun Yat-Sen University:
+    canonical_count: 5
+    merged_from:
+    - Sun Yat-sen University
+  New Mexico State University:
+    canonical_count: 1
+    merged_from:
+    - 'New Mexico State University, USA State of the Art Lecture / Conference etat des connaissances: Yoram Halevy'
+  New York University Stern:
+    canonical_count: 3
+    merged_from:
+    - New York University Stern School of Business
+  Norges Bank:
+    canonical_count: 13
+    merged_from:
+    - Norges bank
+    - University of St. Gallen, Norges Bank
+  North Carolina State University:
+    canonical_count: 5
+    merged_from:
+    - South Carolina State University
+  Northwestern University:
+    canonical_count: 72
+    merged_from:
+    - Kellogg School of Business, Northwestern University
+    - 'Northwestern University, USA CIRANO-JDI-Phelps-RIIB: Competition'
+  Norwegian School of Economics:
+    canonical_count: 5
+    merged_from:
+    - NHH Norwegian School of Economics
+    - Norwegian School of Economics (FAIR
+  Nova SBE:
+    canonical_count: 1
+    merged_from:
+    - Nova Sbe
+  Nova School of Business and Economics:
+    canonical_count: 24
+    merged_from:
+    - Nova School of Business
+    - Nova School of Business Economics
+    - Nova School of Business and Economics, CEPR, ECGI
+  Oklahoma State University:
+    canonical_count: 3
+    merged_from:
+    - Southwestern Oklahoma State University
+  Open University of Cyprus:
+    canonical_count: 2
+    merged_from:
+    - University of Cyprus
+  Osaka School of International Public Policy, The University of Osaka:
+    canonical_count: 1
+    merged_from:
+    - University of Osaka
+  Peking University:
+    canonical_count: 41
+    merged_from:
+    - Peking University , National School of Development
+    - Peking University HSBC Business School
+  Penn State University:
+    canonical_count: 8
+    merged_from:
+    - Penn State
+    - Penn State U
+  Pennsylvania State University:
+    canonical_count: 28
+    merged_from:
+    - Pennsylvania State University, University Park
+  Peterson Institute:
+    canonical_count: 2
+    merged_from:
+    - Peterson Institute for International Economics
+  Pontifical Catholic University of Chile:
+    canonical_count: 5
+    merged_from:
+    - University of Chile
+  Queen Mary University of London:
+    canonical_count: 21
+    merged_from:
+    - Centre for Commercial Law Studies, Queen Mary University of London
+    - Queen Mary
+  Queen's University:
+    canonical_count: 14
+    merged_from:
+    - Department of Economics, Queen's University
+    - Queen's University Belfast
+    - Queen's University, Canada CSLS Session on the Economic Impacts of Canadian Childcare / Seance du CSLS sur les
+    - Queen's University, Kingston
+  Reichman University:
+    canonical_count: 1
+    merged_from:
+    - Reichman University (IDC Herzliya)
+  Rensselaer Polytechnic Institute:
+    canonical_count: 4
+    merged_from:
+    - 'Rensselaer Polytechnic Institute, USA CETC: Microeconomic Theory'
+  Rockwool Foundation:
+    canonical_count: 1
+    merged_from:
+    - Rockwool Foundation Berlin
+  Royal Military College:
+    canonical_count: 1
+    merged_from:
+    - Royal Military College of Canada
+  Rutgers University:
+    canonical_count: 5
+    merged_from:
+    - Rutgers Business School
+    - Rutgers University, Camden
+  SKEMA Business School:
+    canonical_count: 5
+    merged_from:
+    - Skema Business School
+  Saint Mary's University:
+    canonical_count: 6
+    merged_from:
+    - 'Saint Mary''s University, Canada CMSG: Monetary Policy II'
+  Sapienza University of Rome:
+    canonical_count: 4
+    merged_from:
+    - Sapienza - University of Rome
+  'Sauder School of Business, University of British Columbia, Canada CMSG: Inflation':
+    canonical_count: 2
+    merged_from:
+    - University of British
+  Sciences Po:
+    canonical_count: 16
+    merged_from:
+    - Sciences Po Grenoble, Universite Grenoble Alpes
+  Scuola Superiore Sant'Anna Pisa:
+    canonical_count: 2
+    merged_from:
+    - Scuola Superiore Sant'Anna
+  Securities and Exchange Commission:
+    canonical_count: 4
+    merged_from:
+    - U.S. Securities and Exchange Commission
+  Seoul National University:
+    canonical_count: 7
+    merged_from:
+    - Seoul National University, Korea, Republic of (south Korea)
+    - Seoul National University, Republic of Korea
+  Shanghai Institute for Mathematics:
+    canonical_count: 2
+    merged_from:
+    - Shanghai Institute for Mathematics and Interdisciplinary Sciences
+  Shanghai Jiao Tong University:
+    canonical_count: 14
+    merged_from:
+    - Shanghai Advanced Institute of Finance, Shanghai Jiao Tong University
+  Simon Fraser University:
+    canonical_count: 37
+    merged_from:
+    - 'Simon Fraser University, Canada CEBERG: Experimental Macro'
+    - 'Simon Fraser University, Canada CITSG: Firm heterogeneity, Production Networks'
+    - 'Simon Fraser University, Canada CLEF: Careers'
+    - 'Simon Fraser University, Canada CMSG: Monetary Policy I'
+    - 'Simon Fraser University, Canada CREEA: Fossil Fuels, Oil Markets'
+  South Dakota State University:
+    canonical_count: 2
+    merged_from:
+    - North Dakota State University
+  Southern Methodist University:
+    canonical_count: 17
+    merged_from:
+    - Southern Methodist University, United States of America
+  Southwestern University of Finance and Economics:
+    canonical_count: 5
+    merged_from:
+    - Southwestern University of Finance
+  St. Francis Xavier University:
+    canonical_count: 4
+    merged_from:
+    - St Francis Xavier University
+  St. John's University:
+    canonical_count: 1
+    merged_from:
+    - St. John's University, New York
+  Stanford Graduate School of Business:
+    canonical_count: 2
+    merged_from:
+    - Stanford Graduate School Business
+  Stanford University:
+    canonical_count: 168
+    merged_from:
+    - Hoover Institution, Stanford University
+  Statistics Canada:
+    canonical_count: 4
+    merged_from:
+    - 'Statistics Canada, Canada CLEF: Health / Sante'
+  Stockholm University:
+    canonical_count: 37
+    merged_from:
+    - Central Bank of Ireland, Stockholm University
+    - Institute for International Economic Studies, Stockholm University
+    - Stockholm university
+  Stony Brook University:
+    canonical_count: 2
+    merged_from:
+    - Stony Brook University SUNY
+  Swiss Finance Institute:
+    canonical_count: 25
+    merged_from:
+    - Ecole Polytechnique
+    - Ecole Polytechnique Federale de Lausanne
+    - Ecole polytechnique
+    - Swiss Finance Institute - Ecole Polytechnique Federale de Lausanne
+    - Swiss Finance Institute - Geneva
+    - Swiss Finance Institute, Ecole Polytechnique Federale de Lausanne
+    - University of Lausanne, Swiss Finance Institute, CEPR
+  TU Dortmund:
+    canonical_count: 1
+    merged_from:
+    - TU Dortmund University
+  Technical University of Munich:
+    canonical_count: 10
+    merged_from:
+    - Leibniz Centre for European Economic Research, Technical University of Munich
+    - Ludwig Maximilian University of Munich
+    - Ludwig-Maximilian University of Munich
+    - Technical University of Munich School of Management
+    - University of Munich
+  Texas A&M University:
+    canonical_count: 36
+    merged_from:
+    - Texas A&M University - Corpus Christi
+    - Texas A&M University - Texarkana
+    - West Texas A&M University
+  Toronto Metropolitan University:
+    canonical_count: 7
+    merged_from:
+    - Toronto Metropolitan University (TMU)
+    - 'Toronto Metropolitan University, Canada CFEN: Risk Management II'
+    - 'Toronto Metropolitan University, Canada PEF Session: Issues in Heterodox and Development Economics I'
+  Tsinghua University:
+    canonical_count: 46
+    merged_from:
+    - PBC School of Finance, Tsinghua University
+  Tulane University:
+    canonical_count: 8
+    merged_from:
+    - Tulane University Freeman School of Business
+  U.S. Air Force:
+    canonical_count: 1
+    merged_from:
+    - U.S. Air Force Academy
+  U.S. Census Bureau:
+    canonical_count: 21
+    merged_from:
+    - U.S. Census Bureau, retired
+  UC Berkeley:
+    canonical_count: 6
+    merged_from:
+    - Vilnius University, Lithuania Purvis Lunch (Emi Nakamura, UC Berkeley)
+  USI Lugano:
+    canonical_count: 2
+    merged_from:
+    - Usi Lugano
+  UT Dallas:
+    canonical_count: 3
+    merged_from:
+    - ut dallas
+  Union College:
+    canonical_count: 1
+    merged_from:
+    - Union College - NY
+  Universidad Carlos III de Madrid:
+    canonical_count: 20
+    merged_from:
+    - Universidad Carlos III
+  Universidad Pontificia Comillas:
+    canonical_count: 8
+    merged_from:
+    - Universidad Pontificia Comillas (IIT)
+    - Universidad Pontificia comillas
+    - universidad pontificia comillas
+  Universidad de los Andes:
+    canonical_count: 7
+    merged_from:
+    - Universidad de Los Andes
+  Universidade Nova de Lisboa Nova Sbe:
+    canonical_count: 4
+    merged_from:
+    - Universidade Nova de Lisboa
+  Universita Cattolica del Sacro Cuore:
+    canonical_count: 3
+    merged_from:
+    - European Central Bank and Universita Cattolica del Sacro Cuore
+  Universitat Pompeu Fabra:
+    canonical_count: 21
+    merged_from:
+    - Centre de Recerca en Economia Internacional, Universitat Pompeu Fabra
+    - UNIVERSITAT POMPEU FABRA
+    - Universitat Pompeu Fabra (UPF)
+    - University Pompeu Fabra
+  Universite Cote d'Azur:
+    canonical_count: 2
+    merged_from:
+    - University Cote d'Azur
+  Universite Grenoble Alpes:
+    canonical_count: 2
+    merged_from:
+    - Universite Grenoble
+    - Universite Grenoble Alpes - CERAG
+    - Universite Grenoble Alpes - Faculte d'Economie de Grenoble
+    - Universite Grenoble Alpes-CERAG
+    - Universite Grenoble Alphes
+  Universite de Lille:
+    canonical_count: 8
+    merged_from:
+    - Universite de Lille - LUMEN
+  Universite de Namur:
+    canonical_count: 1
+    merged_from:
+    - Universite de Namur - CeReFiM
+  Universite de Perpignan:
+    canonical_count: 1
+    merged_from:
+    - Universite de Perpignan Via Domitia - Louise Schraverus CDEDYS
+  Universite de Rennes:
+    canonical_count: 1
+    merged_from:
+    - Universite de Rennes - CREM
+  Universite de Rouen:
+    canonical_count: 1
+    merged_from:
+    - Universite de Rouen Normandie
+  Universite de Strasbourg:
+    canonical_count: 9
+    merged_from:
+    - Universite de Strasbourg - LaRGE
+  Universite du Quebec a Montreal:
+    canonical_count: 13
+    merged_from:
+    - ESG Universite du Quebec a Montreal
+    - ESG-Universite du Quebec a Montreal
+    - Universite du Quebec a Montreal (UQAM))
+  University Tuebingen:
+    canonical_count: 1
+    merged_from:
+    - University of Tuebingen
+  University of Alabama:
+    canonical_count: 1
+    merged_from:
+    - University of Alabama in Huntsville
+    - University of Alabama in Huntsville, Canada Generative AI in Macro Forecasting III / L'IA generative dans les previsions macroeconomiques III
+  University of Arkansas:
+    canonical_count: 5
+    merged_from:
+    - University of Arkansas at Fort Smith
+    - University of Arkansas at Little Rock
+  University of Basel:
+    canonical_count: 13
+    merged_from:
+    - Economics, University of Basel
+  University of Bonn:
+    canonical_count: 22
+    merged_from:
+    - University of Bonn - BGSE
+  University of Bonn, ECONtribute:
+    canonical_count: 2
+    merged_from:
+    - ECONtribute
+  University of Bristol:
+    canonical_count: 13
+    merged_from:
+    - University of Bristol Business School
+  University of British Columbia:
+    canonical_count: 104
+    merged_from:
+    - University of British Columbia - Okanagan
+    - University of British Columbia Okanagan
+    - University of British Columbia Sauder
+    - University of British Columbia Sauder School of Business
+    - Vancouver School of Economics, University of British Columbia
+  University of Calgary:
+    canonical_count: 22
+    merged_from:
+    - Dept of Economics, University of Calgary
+  University of California -:
+    canonical_count: 1
+    merged_from:
+    - University of California San
+  University of California San Diego:
+    canonical_count: 7
+    merged_from:
+    - Rady School of Management, University of California San Diego
+  University of California, Los Angeles:
+    canonical_count: 52
+    merged_from:
+    - Anderson School, University of California, Los Angeles
+    - University of California, Los Angeles Anderson
+    - University of California, Los Angeles Anderson School of Management
+  University of California, Santa Barbara:
+    canonical_count: 14
+    merged_from:
+    - Santa Barbara
+  University of California-Berkeley:
+    canonical_count: 20
+    merged_from:
+    - University of California Berkeley
+  University of Cologne:
+    canonical_count: 9
+    merged_from:
+    - Institute of Energy Economics at the University of Cologne (EWI)
+  University of Copenhagen:
+    canonical_count: 12
+    merged_from:
+    - University of Copenhagen and INSEAD
+  University of Duisburg-Essen:
+    canonical_count: 3
+    merged_from:
+    - University Duisburg-Essen
+  University of Edinburgh:
+    canonical_count: 11
+    merged_from:
+    - University of Edinburgh Business School
+  University of Exeter:
+    canonical_count: 7
+    merged_from:
+    - University of Exeter Business School
+  University of Fribourg:
+    canonical_count: 3
+    merged_from:
+    - University of Fribourg (CH)
+  University of Geneva:
+    canonical_count: 8
+    merged_from:
+    - Universite Aix-Marseille and University of Geneva
+  University of Glasgow:
+    canonical_count: 7
+    merged_from:
+    - Adam Smith Business School University of Glasgow
+  University of Hong Kong:
+    canonical_count: 64
+    merged_from:
+    - university of Hong Kong
+  University of Houston:
+    canonical_count: 19
+    merged_from:
+    - Bauer College of Business, University of Houston
+  University of Illinois Urbana-Champaign:
+    canonical_count: 30
+    merged_from:
+    - University of Illinois at Urbana-Champaign
+  University of Illinois at Chicago:
+    canonical_count: 3
+    merged_from:
+    - University of Illinois-Chicago
+  University of International Business and Economics:
+    canonical_count: 3
+    merged_from:
+    - University of International Business
+  University of Kansas:
+    canonical_count: 6
+    merged_from:
+    - School of Business, University of Kansas
+  University of Luxembourg:
+    canonical_count: 10
+    merged_from:
+    - University Of Luxembourg
+  University of Manchester:
+    canonical_count: 24
+    merged_from:
+    - Alliance Manchester Business School, The University of Manchester
+  University of Mannheim:
+    canonical_count: 26
+    merged_from:
+    - University of Mannheim, ZEW - Leibniz Centre for European Economic Research Mannheim
+  University of Maryland:
+    canonical_count: 36
+    merged_from:
+    - Resource Sciences, University of Maryland Eastern Shore, Princess
+    - University Maryland Eastern Shore
+    - University of Maryland - Baltimore County
+    - University of Maryland Baltimore County
+    - University of Maryland Eastern Shore
+    - University of Maryland at College Park
+  University of Massachusetts:
+    canonical_count: 2
+    merged_from:
+    - University of Massachusetts Amherst
+    - University of Massachusetts Boston
+    - University of Massachusetts Lowell
+  University of Milano - Bicocca:
+    canonical_count: 1
+    merged_from:
+    - University of Milano Bicocca
+  University of Minnesota:
+    canonical_count: 63
+    merged_from:
+    - Department of Economics, University of Minnesota - Twin Cities
+    - Humphrey School of Public Affairs at the University of Minnesota
+    - University of Minnesota Twin Cities
+  University of Missouri:
+    canonical_count: 4
+    merged_from:
+    - University of Missouri - Columbia
+  University of Naples Federico II:
+    canonical_count: 7
+    merged_from:
+    - Statistics University of Naples Federico II
+  University of New South Wales, UNSW Business School, Sydney:
+    canonical_count: 2
+    merged_from:
+    - University of New South Wales, UNSW Business School
+  University of North Carolina at Chapel Hill:
+    canonical_count: 9
+    merged_from:
+    - University of North Carolina Chapel Hill
+  University of Notre Dame:
+    canonical_count: 54
+    merged_from:
+    - Mendoza College of Business, University of Notre Dame
+  University of Oxford:
+    canonical_count: 67
+    merged_from:
+    - Bank of England/University of Oxford
+    - University of Oxford (Said Business School)
+  University of Pennsylvania:
+    canonical_count: 150
+    merged_from:
+    - WRDS, University of Pennsylvania
+    - Wharton School at University of Pennsylvania
+    - Wharton School of Business, University of Pennsylvania
+    - Wharton School of the University of Pennsylvania
+    - Wharton School, University of Pennsylvania
+  University of Sao Paulo:
+    canonical_count: 6
+    merged_from:
+    - Luiz de Queiroz College of Agriculture, University of Sao Paulo ESALQ/USP
+  University of South Africa:
+    canonical_count: 2
+    merged_from:
+    - 'University of South Africa, South Africa CITSG: Trade Policy'
+  University of South Carolina:
+    canonical_count: 2
+    merged_from:
+    - University of North Carolina
+    - University of North Carolina Kenan-Flagler Business School
+    - University of South Carolina - Columbia
+  University of South Florida:
+    canonical_count: 2
+    merged_from:
+    - University of North Florida
+  University of Southern California:
+    canonical_count: 61
+    merged_from:
+    - Price School of Public Policy, University of Southern California
+  University of Sussex:
+    canonical_count: 6
+    merged_from:
+    - University of Sussex Business School
+  University of Technology Sydney:
+    canonical_count: 2
+    merged_from:
+    - University of Technology Sydney, UTS Business School, Sydney
+  University of Tennessee at Knoxville:
+    canonical_count: 2
+    merged_from:
+    - University of Tennessee - Knoxville
+  University of Texas at Austin:
+    canonical_count: 55
+    merged_from:
+    - McCombs School of Business, University of Texas at Austin
+    - US Department of the Treasury, University of Texas at Austin
+  University of Toronto:
+    canonical_count: 115
+    merged_from:
+    - University of Torino
+    - University of Trento
+  University of Western Ontario, Ivey Business School:
+    canonical_count: 3
+    merged_from:
+    - Ivey Business School
+  University of the Basque:
+    canonical_count: 3
+    merged_from:
+    - University of the Basque Country
+    - University of the Basque County
+  Usi Universita Della Svizzera Italiana:
+    canonical_count: 3
+    merged_from:
+    - Universita della Svizzera Italiana
+  Vanderbilt University:
+    canonical_count: 22
+    merged_from:
+    - Owen Graduate School of Management, Vanderbilt University
+    - Vanderbilt University, United States of America
+  Vienna University of Economics and Business:
+    canonical_count: 12
+    merged_from:
+    - WU Vienna University of Economics and Business
+  Vu Amsterdam:
+    canonical_count: 2
+    merged_from:
+    - VU Amsterdam
+  Vu University Amsterdam:
+    canonical_count: 3
+    merged_from:
+    - VU University Amsterdam
+  W.E. Upjohn Institute for Employment Research:
+    canonical_count: 4
+    merged_from:
+    - Institute for Employment Research
+    - Institute for Employment Research (IAB) Nuremberg
+    - W. E. Upjohn Institute for Employment Research
+  Western University:
+    canonical_count: 8
+    merged_from:
+    - 'Huron at Western University, Canada CETC: Auctions'
+    - King's University College at Western University
+    - 'King''s University College at Western University, Canada CLEF: Immigration III'
+    - King's University College at Western University, Canada Mobility Restrictions, Sorting, and the Economic Integration of Immigrants / Restrictions a la mobilite,
+      tri social et integration economique des immigrants
+  Wilfrid Laurier University:
+    canonical_count: 19
+    merged_from:
+    - Laurier University
+    - 'Wilfrid Laurier University, Canada CLEA: Online / En Ligne'
+    - 'Wilfrid Laurier University, Canada CMSG: Macroeconomic Analysis / Analyse macroeconomique'
+    - 'Wilfrid Laurier University, Canada CNEH: Information and Inequality in US Economic History'
+  World Bank:
+    canonical_count: 35
+    merged_from:
+    - World Bank Group
+    - 'World Bank, USA IESG: Property Rights'
+  Xi'an Jiaotong-Liverpool University:
+    canonical_count: 3
+    merged_from:
+    - International Business School Suzhou, Xi'an Jiaotong-Liverpool University
+  Yale University:
+    canonical_count: 107
+    merged_from:
+    - AQR Capital Management, Yale School of Management
+    - Yale School of Management
+  ZEW - Leibniz Centre for European Economic Research:
+    canonical_count: 3
+    merged_from:
+    - University of Mannheim, ZEW - Leibniz Centre for European Economic Research
+    - ZEW - Leibniz Centre for European Economic Research - Leibniz Centre for European Economic Research
+    - ZEW - Leibniz Centre for European Economic Research Mannheim
+  ifo Institute:
+    canonical_count: 6
+    merged_from:
+    - Ifo Institute, LMU Munich
+    - ifo Institute - Leibniz Institute for Economic Research at the University of Munich
+    - ifo Institute Munich
+  the Bank of Israel:
+    canonical_count: 3
+    merged_from:
+    - Bank of Israel

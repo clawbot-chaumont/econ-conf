@@ -12,7 +12,8 @@ One-command entry point to run the full pipeline:
   python run.py --full-all                # Full pipeline for all
   python run.py --normalize               # Run institution normalization
   python run.py --upload                  # Build + upload JSON to Drive
-  python run.py --push                    # Push data to Supabase
+  python run.py --push                    # Build + dedup + clear + push to Supabase
+  python run.py --dedup                   # Fuzzy-deduplicate institution names in JSON
   python run.py --status                  # Show coverage stats
 """
 
@@ -24,6 +25,29 @@ import subprocess
 from datetime import datetime
 
 from econ_conf.utils.sync_supabase import main as push_to_supabase
+
+# ── Supabase Management API ──────────────────────────────────────────────────
+SUPABASE_PAT = "sbp_5d4e676c2299c56815e601b5872d98bafecb86b1"
+SUPABASE_REF = "hiqdoxzyxlytcdufokoa"
+
+
+def clear_supabase():
+    """Clear participants and institutions tables via Management API SQL query."""
+    import httpx
+    URL = f"https://api.supabase.com/v1/projects/{SUPABASE_REF}/database/query"
+    HEADERS = {"Authorization": f"Bearer {SUPABASE_PAT}", "Content-Type": "application/json"}
+    
+    try:
+        r1 = httpx.post(URL, headers=HEADERS, json={"query": "DELETE FROM institutions"}, timeout=30)
+        r2 = httpx.post(URL, headers=HEADERS, json={"query": "DELETE FROM participants"}, timeout=30)
+        if r1.status_code in (200, 201) and r2.status_code in (200, 201):
+            print("  ✅ Tables cleared")
+            return True
+        print(f"  ❌ Clear failed: I={r1.status_code} P={r2.status_code}")
+        return False
+    except Exception as e:
+        print(f"  ❌ Clear error: {e}")
+        return False
 
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS_DIR = os.path.join(PROJECT_DIR, 'scripts')
@@ -298,6 +322,32 @@ def show_status():
     print(f"\n  ✅ Complete: {complete}  |  ⚠️  Partial: {partial}  |  ❌ Empty: {empty}  |  Total: {len(CONFERENCES_2026)}")
 
 
+def deduplicate_json():
+    """Run fuzzy dedup on institution names in the built JSON."""
+    json_path = os.path.join(OUTPUTS_DIR, 'ALL_CONFERENCES_2026.json')
+    if not os.path.exists(json_path):
+        print("  ❌ No JSON to deduplicate. Run build first.")
+        return False
+    
+    with open(json_path) as f:
+        data = json.load(f)
+    
+    print("\n" + "="*60)
+    print("🔗 Deduplicating institution names...")
+    print("="*60)
+    
+    from econ_conf.normalize.deduplicate import deduplicate_institutions, print_report
+    data, report = deduplicate_institutions(data)
+    
+    # Write deduplicated JSON back
+    with open(json_path, 'w') as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+    
+    print(f"  ✅ Saved deduplicated JSON")
+    print_report(report)
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(
         description='Economics Conference Data Pipeline',
@@ -311,8 +361,9 @@ def main():
     parser.add_argument('--full', type=str, metavar='KEY', help='Scrape + process + build (one)')
     parser.add_argument('--full-all', action='store_true', help='Full pipeline for all')
     parser.add_argument('--normalize', action='store_true', help='Run institution normalization')
-    parser.add_argument('--upload', action='store_true', help='Upload JSON to Drive')
-    parser.add_argument('--push', action='store_true', help='Push data to Supabase')
+    parser.add_argument('--upload', action='store_true', help='Build + upload JSON to Drive')
+    parser.add_argument('--push', action='store_true', help='Build + dedup + push data to Supabase')
+    parser.add_argument('--dedup', action='store_true', help='Fuzzy-deduplicate institution names in JSON')
     parser.add_argument('--status', action='store_true', help='Show coverage stats')
     
     args = parser.parse_args()
@@ -341,7 +392,13 @@ def main():
         upload_json()
     
     if args.push:
+        build_json()
+        deduplicate_json()
+        clear_supabase()
         push_to_supabase()
+
+    if args.dedup:
+        deduplicate_json()
     
     if args.full:
         scrape_conference(args.full)

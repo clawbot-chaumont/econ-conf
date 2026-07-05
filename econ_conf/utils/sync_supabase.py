@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-Sync ALL_CONFERENCES_2026.json -> Supabase.
+Sync ALL_CONFERENCES_2026.json -> Supabase + Google spreadsheet metadata.
 Usage: python3 sync_to_supabase.py
 """
-import json, os, httpx
-from collections import Counter
+import json, os, httpx, re
+from datetime import datetime
+from collections import Counter, defaultdict
 
 SUPABASE_URL = "https://hiqdoxzyxlytcdufokoa.supabase.co"
 SERVICE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhpcWRveHp5eGx5dGNkdWZva29hIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MjU4Njg0NywiZXhwIjoyMDk4MTYyODQ3fQ.Cp7cYO-JkIdkwYFHbqlEOxNci9tNtv6iHchCD-FhRjM"
@@ -19,17 +20,144 @@ HEADERS = {
 
 BASE = f"{SUPABASE_URL}/rest/v1"
 
-def upsert_conferences(confs_data):
+
+# ── Helpers: spreadsheet metadata ─────────────────────────────
+
+def fetch_spreadsheet_metadata():
+    """Read the Google sheet and return {short_name: {col: value}}."""
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+
+    token_path = os.path.expanduser("~/.hermes/google_token.json")
+    if not os.path.exists(token_path):
+        print("  [WARN] No Google token — skipping spreadsheet metadata")
+        return {}
+
+    with open(token_path) as f:
+        creds = Credentials.from_authorized_user_info(json.load(f))
+    service = build("sheets", "v4", credentials=creds)
+
+    result = service.spreadsheets().values().get(
+        spreadsheetId="1mEi2e8jQi0I7PA0TzoDmmAMkuOp2i8zzvi2-WnVZJHc",
+        range="Conferences!A:Q"
+    ).execute()
+    rows = result.get("values", [])
+    if not rows:
+        return {}
+
+    headers = rows[0]  #: row 1 = column names
+    # Build a map: short_name (col 2) -> dict of all columns
+    meta = {}
+    for row in rows[1:]:
+        if len(row) < 2:
+            continue
+        short = row[1].strip()
+        meta[short] = {}
+        for i, h in enumerate(headers):
+            if i < len(row):
+                meta[short][h] = row[i].strip() if row[i].strip() else None
+    print(f"  {len(meta)} conferences with spreadsheet metadata")
+    return meta
+
+
+# Column-name mapping: spreadsheet header -> Supabase column
+SHEET_TO_DB = {
+    "Name_conference_full":      "full_name",
+    "Name_conference_short":     "short_name",
+    "Year":                      "year",           # int
+    "Host_institution":          "host_institution",
+    "Website_link":              "website",
+    "Event_location_country":    "country",
+    "Event_location_city":       "city",
+    "Submission_deadline_date":  "submission_deadline",  # DATE
+    "Acceptance_date":           "acceptance_date",
+    "Registration_deadline_date":"registration_deadline",
+    "Publication_program_date":  "program_publication_date",
+    "Event_start_date":          "start_date",
+    "Event_end_date":            "end_date",
+    "Lien_programme":            "program_url",
+    "Entry_check_date":          "last_checked",
+    "program_scrapped_with_success": "scrapped_with_success",
+    "Program_json_link":         "program_json_link",
+}
+
+
+def parse_date(val):
+    """Try DD/MM/YYYY -> ISO date string. Return None if unparseable."""
+    if not val:
+        return None
+    val = val.strip()
+    for fmt in ("%d/%m/%Y", "%d/%m/%y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(val, fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+    return val  # fallback: return as-is
+
+
+def convert_row(sheet_row):
+    """Turn a spreadsheet row dict into a Supabase upsert dict."""
+    row = {}
+    for sheet_col, db_col in SHEET_TO_DB.items():
+        raw = sheet_row.get(sheet_col)
+        if db_col in ("year",):
+            try:
+                row[db_col] = int(raw) if raw else None
+            except (ValueError, TypeError):
+                row[db_col] = None
+        elif db_col in (
+            "submission_deadline", "acceptance_date", "registration_deadline",
+            "program_publication_date", "start_date", "end_date", "last_checked"
+        ):
+            row[db_col] = parse_date(raw)
+        else:
+            row[db_col] = raw if raw else None
+    return row
+
+
+# ── Sync functions ────────────────────────────────────────────
+
+def upsert_conferences(confs_data, sheet_meta):
+    # All expected columns (must be identical for every row)
+    ALL_COLS = [
+        "short_name", "full_name", "year", "participant_count",
+        "host_institution", "website", "country", "city",
+        "submission_deadline", "acceptance_date", "registration_deadline",
+        "program_publication_date", "start_date", "end_date",
+        "program_url", "last_checked", "scrapped_with_success",
+        "program_json_link",
+    ]
+
     rows = []
     for conf_key, conf in sorted(confs_data.items()):
         name = conf.get("conference_name", conf_key)
         short = conf_key.split(" (")[0].split(" 20")[0]
         year = conf.get("year", 2026)
         pcount = len(conf.get("participants", []))
-        rows.append({"short_name": short, "full_name": name, "year": year, "participant_count": pcount})
+
+        # Row with all columns (None by default)
+        row = {col: None for col in ALL_COLS}
+        row.update({
+            "short_name": short,
+            "full_name": name,
+            "year": year,
+            "participant_count": pcount,
+        })
+
+        # Merge spreadsheet metadata
+        if short in sheet_meta:
+            merged = convert_row(sheet_meta[short])
+            # Keep participant_count from JSON (it's dynamic)
+            merged.pop("participant_count", None)
+            merged.pop("year", None)  # year from JSON is fine
+            for k, v in merged.items():
+                if v is not None and k in ALL_COLS:
+                    row[k] = v
+
+        rows.append(row)
 
     resp = httpx.post(
-        f"{BASE}/conferences",
+        f"{BASE}/conferences?on_conflict=short_name",
         headers={**HEADERS, "Prefer": "resolution=merge-duplicates,return=representation"},
         json=rows,
         timeout=60
@@ -105,8 +233,11 @@ def main():
         data = json.load(f)
     print(f"{len(data)} conferences, {sum(len(c.get('participants',[])) for c in data.values())} participants")
 
-    print("\n1 Conferences...")
-    conf_id_map = upsert_conferences(data)
+    print("\\nFetching spreadsheet metadata...")
+    sheet_meta = fetch_spreadsheet_metadata()
+
+    print("\\n1 Conferences...")
+    conf_id_map = upsert_conferences(data, sheet_meta)
 
     print("\n2 Participants...")
     upsert_participants(data, conf_id_map)
