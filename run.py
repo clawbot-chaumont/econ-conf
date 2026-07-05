@@ -27,8 +27,14 @@ from datetime import datetime
 from econ_conf.utils.sync_supabase import main as push_to_supabase
 
 # ── Supabase Management API ──────────────────────────────────────────────────
-SUPABASE_PAT = "sbp_5d4e676c2299c56815e601b5872d98bafecb86b1"
-SUPABASE_REF = "hiqdoxzyxlytcdufokoa"
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(os.path.dirname(__file__), '.env'))
+except ImportError:
+    pass
+
+SUPABASE_PAT = os.environ.get("SUPABASE_PAT", "")
+SUPABASE_REF = os.environ.get("SUPABASE_REF", "hiqdoxzyxlytcdufokoa")
 
 
 def clear_supabase():

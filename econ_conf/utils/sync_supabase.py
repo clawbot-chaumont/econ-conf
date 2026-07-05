@@ -7,8 +7,14 @@ import json, os, httpx, re
 from datetime import datetime
 from collections import Counter, defaultdict
 
-SUPABASE_URL = "https://hiqdoxzyxlytcdufokoa.supabase.co"
-SERVICE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhpcWRveHp5eGx5dGNkdWZva29hIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MjU4Njg0NywiZXhwIjoyMDk4MTYyODQ3fQ.Cp7cYO-JkIdkwYFHbqlEOxNci9tNtv6iHchCD-FhRjM"
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(os.path.dirname(__file__), '..', '..', '.env'))
+except ImportError:
+    pass
+
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://hiqdoxzyxlytcdufokoa.supabase.co")
+SERVICE_KEY = os.environ.get("SUPABASE_SERVICE_KEY", "")
 JSON_PATH = os.path.expanduser("~/econ-conf/data/outputs/ALL_CONFERENCES_2026.json")
 
 HEADERS = {

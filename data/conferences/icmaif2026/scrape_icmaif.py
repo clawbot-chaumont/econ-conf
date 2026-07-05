@@ -326,17 +326,182 @@ def parse_date(day_header):
 
 # ── Build data.json ────────────────────────────────────────────────────────
 
+PARTICIPANT_LIST_URL = "https://icmaif.soc.uoc.gr/list-of-participants/"
+
+
+def scrape_participant_institutions():
+    """
+    Scrape the ICMAIF participant list page to get name → institution mapping.
+    The page has an HTML table with columns: Surname, Name, Affiliation, Email.
+    Returns dict: {canonical_name: institution_string}
+    """
+    import urllib.request
+    from html.parser import HTMLParser
+    import html
+
+    print(f"  🌐 Scraping participant list from {PARTICIPANT_LIST_URL}...")
+    try:
+        req = urllib.request.Request(PARTICIPANT_LIST_URL, headers={
+            'User-Agent': 'Mozilla/5.0 (compatible; HermesBot/1.0)'
+        })
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            html_content = resp.read().decode('utf-8')
+    except Exception as e:
+        print(f"  ⚠️  Could not fetch participant list: {e}")
+        return {}
+
+    # Parse HTML table properly
+    class TableParser(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.in_td = False
+            self.in_tr = False
+            self.current_row = []
+            self.rows = []
+            self.current_text = ""
+        def handle_starttag(self, tag, attrs):
+            if tag == 'tr':
+                self.current_row = []
+                self.in_tr = True
+            if self.in_tr and tag in ('td', 'th'):
+                self.in_td = True
+                self.current_text = ""
+        def handle_endtag(self, tag):
+            if tag == 'tr' and self.in_tr:
+                if self.current_row:
+                    self.rows.append(self.current_row)
+                self.in_tr = False
+            if tag in ('td', 'th') and self.in_td:
+                self.in_td = False
+                self.current_row.append(html.unescape(self.current_text.strip()))
+        def handle_data(self, data):
+            if self.in_td:
+                self.current_text += data
+
+    parser = TableParser()
+    parser.feed(html_content)
+
+    # Find rows with 4 cells (Surname, Name, Affiliation, Email)
+    inst_map = {}
+    for row in parser.rows:
+        if len(row) >= 4:
+            surname = row[0].strip()
+            given_name = row[1].strip()
+            affiliation = row[2].strip()
+            
+            # Skip header row
+            if surname == 'Surname' or given_name == 'Name':
+                continue
+            
+            # Build full name as "Given Surname"
+            full_name = f"{given_name} {surname}"
+            inst_map[full_name] = affiliation
+            
+            # Also store as "Given Surname" for matching
+            # Names with middle initials: "Maria-Eleni Agoraki" vs "Maria-Eleni K. Agoraki"
+            # Store both with and without middle initial from list
+            parts = full_name.split()
+            if len(parts) >= 3:
+                # "Jan Acedański" → "Jan Acedański" only (2 parts = fine)
+                # "Alin Marius Andries" → 3 parts
+                # Store "Alin Andries" as variant
+                no_mid = f"{parts[0]} {parts[-1]}"
+                if no_mid != full_name:
+                    inst_map[no_mid] = affiliation
+
+    print(f"  ✅ Found {len(inst_map)} participant entries with institutions")
+    
+    # Build surname index for fuzzy matching
+    inst_by_surname = {}
+    for full_name, inst in inst_map.items():
+        parts = full_name.split()
+        if len(parts) >= 2:
+            surname = parts[-1].lower()
+            given = parts[0]
+            if surname not in inst_by_surname:
+                inst_by_surname[surname] = []
+            inst_by_surname[surname].append((given, inst))
+    
+    return inst_map, inst_by_surname
+
+
+def fuzzy_match_name(name, inst_map, inst_by_surname=None):
+    """
+    Try to match a name from the PDF against the participant list.
+    """
+    if not name:
+        return ""
+    
+    # Direct match
+    if name in inst_map:
+        return inst_map[name]
+    
+    parts = name.split()
+    if len(parts) < 2:
+        return ""
+    
+    surname = parts[-1]
+    given_first = parts[0]
+    
+    # Try reverse: "Calderon Luis" or "Calderon, Luis"
+    reversed_name = f"{surname} {given_first}"
+    if reversed_name in inst_map:
+        return inst_map[reversed_name]
+    reversed_comma = f"{surname}, {given_first}"
+    if reversed_comma in inst_map:
+        return inst_map[reversed_comma]
+    
+    # Try dropping middle initial: "Maria-Eleni K. Agoraki" → "Maria-Eleni Agoraki"
+    no_mid = f"{given_first} {surname}"
+    if no_mid in inst_map:
+        return inst_map[no_mid]
+    no_mid_rev = f"{surname} {given_first}"
+    if no_mid_rev in inst_map:
+        return inst_map[no_mid_rev]
+    
+    # Surname-based matching with ambiguity guard
+    name_surname = surname.lower()
+    name_given_init = given_first[0].lower()
+    
+    if inst_by_surname is not None:
+        matches = inst_by_surname.get(name_surname, [])
+        if len(matches) == 1:
+            # Only one person with this surname — safe match
+            return matches[0][1]
+        elif len(matches) > 1:
+            # Multiple people with same surname — check given name initial
+            for g, aff in matches:
+                if g and g[0].lower() == name_given_init:
+                    return aff
+            # Also check Unicode variations (Paweł vs Pawel, Nikoalos vs Nikolaos)
+            for g, aff in matches:
+                if g and (g.lower() == name_surname or 
+                          name_surname in g.lower() or g.lower() in name_surname):
+                    continue  # skip surname-only match
+                # Check for close spelling (Levenshtein-like)
+                g_normalized = g.lower().replace('ł', 'l').replace('ń', 'n')
+                gn_normalized = given_first.lower().replace('ł', 'l').replace('ń', 'n')
+                if g_normalized == gn_normalized:
+                    return aff
+    
+    return ""
+
+
 def build_data_json(sessions):
+    # Scrape institutions
+    inst_map, inst_by_surname = scrape_participant_institutions()
+    
     participant_map = {}
     
     for session in sessions:
         for paper in session.get('papers', []):
             for name in paper.get('authors', []):
                 if name:
+                    institution = fuzzy_match_name(name, inst_map, inst_by_surname)
                     if name not in participant_map:
                         participant_map[name] = {
                             'name': name,
-                            'institution': '',
+                            'institution': institution,
                             'is_presenter': name == paper.get('presenter'),
                             'papers': [paper.get('title', '')],
                             'paper_titles': [],
@@ -346,8 +511,28 @@ def build_data_json(sessions):
                             participant_map[name]['papers'].append(paper.get('title', ''))
                         if name == paper.get('presenter'):
                             participant_map[name]['is_presenter'] = True
-    
+                        # Fill institution if previously empty
+                        if not participant_map[name]['institution'] and institution:
+                            participant_map[name]['institution'] = institution
+
+    # Also add chairs to participant list if not already there
+    for session in sessions:
+        chair = session.get('chair', '')
+        if chair and chair not in participant_map:
+            institution = fuzzy_match_name(chair, inst_map)
+            participant_map[chair] = {
+                'name': chair,
+                'institution': institution,
+                'is_presenter': False,
+                'papers': [],
+                'paper_titles': [],
+            }
+
     participants = sorted(participant_map.values(), key=lambda x: x['name'])
+
+    # Stats
+    with_inst = sum(1 for p in participants if p['institution'])
+    print(f"  🏢 Participants with institutions: {with_inst}/{len(participants)} ({100*with_inst//len(participants) if participants else 0}%)")
     
     # Detect truncated author names (2-letter uppercase codes)
     trunced = set()
