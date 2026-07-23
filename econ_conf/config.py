@@ -159,6 +159,14 @@ CONFERENCES_2026 = {
         "location": "Greece",
         "scraper_type": "pdf", "folder": "icmaif2026",
     },
+    "IFABS": {
+        "name": "International Finance and Banking Society (IFABS) Annual Conference",
+        "website": "https://www.ifabs.org/london2026",
+        "start_date": "2026-07-13", "end_date": "2026-07-15",
+        "location": "London, United Kingdom",
+        "scraper_type": "conftool", "folder": "ifabs2026",
+        "conftool_url": "https://www.conftool.com/ifabs2026-london",
+    },
     "IRMC": {
         "name": "International Risk Management Conference",
         "website": "https://www.irmc2026.org/",
