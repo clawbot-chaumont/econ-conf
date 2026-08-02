@@ -90,17 +90,17 @@ CONFERENCES_2026 = {
         "scraper_type": "web", "folder": "cmrc2026",
     },
     "CSRA": {
-        "name": "Bank of Finland and ESRB Conference on AI and Systemic Risk Analytics",
-        "website": "https://www.esrb.europa.eu/",
-        "start_date": "2026-10-12", "end_date": "2026-10-13",
+        "name": "11th Bank of Finland and ESRB Joint Conference on AI and Systemic Risk Analytics",
+        "website": "https://www.suomenpankki.fi/en/money-and-banking/events/2026/ai-and-systemic-risk-analytics/",
+        "start_date": "2026-06-03", "end_date": "2026-06-04",
         "location": "Helsinki, Finland",
         "scraper_type": "web", "folder": "csra2026",
     },
     "DES": {
         "name": "Danish Economic Society Annual Meeting",
         "website": "https://www.econ.ku.dk/",
-        "start_date": "2026-10-29", "end_date": "2026-10-30",
-        "location": "Copenhagen, Denmark",
+        "start_date": "2026-01-09", "end_date": "2026-01-10",
+        "location": "Kolding, Denmark",
         "scraper_type": "pdf", "folder": "des2026",
     },
     "ECBARC": {
@@ -154,9 +154,9 @@ CONFERENCES_2026 = {
     },
     "ICMAIF": {
         "name": "International Conference on Macroeconomic Analysis and International Finance",
-        "website": "https://icmaif.univ-angers.fr/",
-        "start_date": "2026-05-27", "end_date": "2026-05-29",
-        "location": "Greece",
+        "website": "https://icmaif.soc.uoc.gr/",
+        "start_date": "2026-05-27", "end_date": "2026-05-30",
+        "location": "Rethymno, Crete, Greece",
         "scraper_type": "pdf", "folder": "icmaif2026",
     },
     "IFABS": {
@@ -204,7 +204,7 @@ CONFERENCES_2026 = {
     },
     "NBER_SI": {
         "name": "NBER Summer Institute",
-        "website": "https://www.nber.org/conferences/si2026",
+        "website": "https://www.nber.org/conferences/summer-institute-2026",
         "start_date": "2026-07-06", "end_date": "2026-07-24",
         "location": "Cambridge, USA",
         "scraper_type": "web", "folder": "nber2026",
@@ -219,8 +219,8 @@ CONFERENCES_2026 = {
     "RCEA": {
         "name": "RCEA International Conference in Economics, Econometrics, and Finance",
         "website": "https://editorialexpress.com/conference/RCEA2026/",
-        "start_date": "2026-05-13", "end_date": "2026-05-15",
-        "location": "Canada",
+        "start_date": "2026-05-25", "end_date": "2026-05-27",
+        "location": "Madrid, Spain",
         "scraper_type": "editorial_express", "folder": "rcea2026",
     },
     "RES": {
@@ -232,9 +232,9 @@ CONFERENCES_2026 = {
     },
     "RFILB": {
         "name": "Financial Risks International Forum (RFILB)",
-        "website": "https://www.rfilb.org/",
-        "start_date": "2026-03-23", "end_date": "2026-03-24",
-        "location": "France",
+        "website": "https://www.risks-forum.org/PROGRAM",
+        "start_date": "2026-03-30", "end_date": "2026-03-31",
+        "location": "Paris, France",
         "scraper_type": "web", "folder": "rfilb2026",
     },
     "SCFICF": {
@@ -308,7 +308,7 @@ CONFERENCES_2026 = {
         "scraper_type": "wfa_portal", "folder": "wfa2026",
     },
     "3CMFI": {
-        "name": "International Conference on the Climate-Macro-Finance Interface",
+        "name": "Third International Conference on the Climate-Macro-Finance Interface",
         "website": "https://editorialexpress.com/conference/3CMFI/",
         "start_date": "2026-03-23", "end_date": "2026-03-24",
         "location": "Frankfurt, Germany",
@@ -316,9 +316,9 @@ CONFERENCES_2026 = {
     },
     "ACMFR": {
         "name": "Annual Conference on Macro-Finance Research",
-        "website": "https://editorialexpress.com/conference/ACMFR/",
-        "start_date": "2026-05-21", "end_date": "2026-05-22",
-        "location": "Greece",
+        "website": "https://www.frbsf.org/news-and-media/events/conferences/2026/10/conference-on-macro-finance-research-2026/",
+        "start_date": "2026-10-09", "end_date": "2026-10-09",
+        "location": "San Francisco, USA",
         "scraper_type": "editorial_express", "folder": "ac-mfr",
     },
 }
