@@ -388,13 +388,12 @@ def get_papers_array(sess):
 
 
 def get_institution(p):
-    """Extract institution from various possible field names."""
+    """Extract institution from various possible field names.
+    Returns a list if the source is a list, otherwise a string."""
     for key in ("institution", "institution_clean", "institution_raw", "affiliation", "org"):
         val = p.get(key)
         if val is not None:
-            if isinstance(val, list):
-                return "; ".join(str(x) for x in val)
-            return str(val)
+            return val  # preserve list or string as-is
     return ""
 
 
@@ -525,6 +524,9 @@ def convert_to_v2(conf_key, old_data):
             "is_presenter": p.get("is_presenter", p.get("role", "") == "presenter"),
             "papers": paper_titles,
         })
+        # Preserve country field if present
+        if p.get("country"):
+            participants_new[-1]["country"] = p["country"]
 
     # Build scrape_metadata
     source_url = conf_info.get("website", "")
