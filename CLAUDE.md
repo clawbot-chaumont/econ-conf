@@ -1,7 +1,8 @@
 # CLAUDE.md — session start card
 
-> Read `README.md` (the owner's plan) and `docs/spec.md` before coding.
-> If anything here conflicts with `README.md`, flag the conflict and ask the owner.
+> Read `README.md` (the owner's plan), `PROJECT_GOAL.md` (definition of done and
+> acceptance ids) and `docs/spec.md` before coding.
+> If anything here conflicts with `README.md`/`PROJECT_GOAL.md`, flag the conflict and ask the owner.
 
 ## Mission
 
@@ -20,7 +21,10 @@ First users: the owner's colleagues (pilot). The hard part is the pipeline
 5. Every structured record links to URL, capture timestamp and raw file id.
 6. Low-confidence institution matches go to a review queue, never silently published.
 7. Never invent data — missing fields are `null`, extraction is verifiable against raw text.
-8. Respect sources: robots.txt, rate limits, honest crawler identity. Stop and ask if unclear.
+8. Respect sources: robots.txt, rate limits, honest crawler identity. Never bypass a
+   forbidden source. In autonomous mode, mark that edition `gone` with evidence
+   (ADR-016), log the decision, and continue; ask the owner only outside autonomous
+   mode.
 
 ## Repository layout (current)
 
@@ -78,8 +82,13 @@ registry; the three pilots are the only ones that must pass the full test suite.
 ## Commands
 
 ```
-make install        # pip install -e '.[dev]' (python3 must be 3.11+)
+make install        # create/use .venv, install dev extras
+make check          # per-change gate: lint + tests + build
 make test           # full suite
+make lint           # ruff, zero errors
+make build          # sdist + wheel
+make coverage       # final gate: ≥80% overall
+make verify         # final gate: check + coverage + all project checks
 make registry-check # registry YAML invariants
 make data-audit     # legacy dataset baselines (pilots + all editions)
 make conftool-check # ConfTool collector/extractor tests

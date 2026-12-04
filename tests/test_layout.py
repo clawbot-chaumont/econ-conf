@@ -33,7 +33,15 @@ def test_packages_have_init_and_readme():
 
 
 def test_root_documents_exist():
-    for name in ("README.md", "CLAUDE.md", "Makefile", "pyproject.toml", ".gitignore"):
+    for name in (
+        "README.md",
+        "PROJECT_GOAL.md",
+        "TODO.md",
+        "CLAUDE.md",
+        "Makefile",
+        "pyproject.toml",
+        ".gitignore",
+    ):
         path = ROOT / name
         assert path.is_file(), name
         assert path.stat().st_size > 0, name
@@ -59,7 +67,17 @@ def test_pyproject_is_valid_and_local_only():
 
 def test_makefile_targets():
     content = (ROOT / "Makefile").read_text(encoding="utf-8")
-    for target in ("install:", "test:", "registry-check:", "data-audit:"):
+    for target in (
+        "install:",
+        "test:",
+        "lint:",
+        "build:",
+        "coverage:",
+        "check:",
+        "verify:",
+        "registry-check:",
+        "data-audit:",
+    ):
         assert target in content, target
 
 

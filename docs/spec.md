@@ -160,7 +160,7 @@ Conventions:
 |---|---|---|
 | `series` | `series_id`, `name`, `short_name`, `notes`, `created_at` | `short_name` unique; mirrors registry `series[]` |
 | `series_alias` | `series_id`, `alias` | PK(series_id, alias); searchable names (ASSA, EEA-ESEM) |
-| `edition` | `edition_id`, `series_id`, `year`, `status`, `program_url`, `website_url`, `host_institution`, `city`, `country`, `start_date`, `end_date`, `last_scanned_at`, `created_at` | FK series; `status` CHECK; UNIQUE(series_id, year) |
+| `edition` | `edition_id`, `series_id`, `year`, `status`, `status_reason`, `status_evidence_raw_file_id`, `program_url`, `website_url`, `host_institution`, `city`, `country`, `start_date`, `end_date`, `last_scanned_at`, `created_at` | FK series; `status` CHECK; `status_reason` required when `status='gone'`; UNIQUE(series_id, year) |
 | `raw_file` | `raw_file_id`, `edition_id`, `source_url`, `captured_at`, `http_status`, `content_type`, `sha256`, `storage_path`, `byte_size`, `headers_json`, `fetch_method` | FK edition; UNIQUE(edition_id, sha256); `fetch_method` ∈ static/rendered/api; immutable |
 | `session` | `session_id`, `edition_id`, `raw_file_id`, `name`, `starts_at`, `room`, `ordinal`, `extractor_name`, `extractor_version`, `extracted_at` | FKs; `raw_file_id` NOT NULL; append-only |
 | `paper` | `paper_id`, `session_id`, `raw_file_id`, `title`, `abstract`, `verify_status`, `extractor_name`, `extractor_version`, `extracted_at` | FKs; `title` NOT NULL; `verify_status` ∈ verified/missing_from_raw; append-only |

@@ -21,7 +21,13 @@ normalize = ["rapidfuzz>=3.0"]
 # Stage 4 — read-only app
 app = ["streamlit>=1.35"]
 # Tests and tooling
-dev = ["pytest>=8.0", "openpyxl>=3.1", "ruff>=0.6"]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "build>=1.2",
+    "openpyxl>=3.1",
+    "ruff>=0.6",
+]
 
 [tool.setuptools]
 packages = ["schema", "collect", "extract", "normalize", "app"]
@@ -30,6 +36,20 @@ packages = ["schema", "collect", "extract", "normalize", "app"]
 testpaths = ["tests"]
 norecursedirs = ["legacy", "data", ".venv"]
 addopts = "-ra"
+
+[tool.coverage.run]
+source = ["schema", "collect", "extract", "normalize", "app"]
+omit = ["legacy/*", "tests/*"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+skip_covered = true
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
 
 [tool.ruff]
 target-version = "py311"

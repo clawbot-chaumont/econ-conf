@@ -358,6 +358,31 @@ paper-level assignment is not ported.
   re-extraction to fix author affiliations (their raw pages must be archived first).
 - Any other ConfTool conference requires its own authorization before crawling.
 
+---
+
+## ADR-016 — Terminal edition states carry a reason and evidence
+
+**Status:** accepted (2026-12-04) **[owner]**
+
+**Context.** The owner wants every registered edition accounted for, including
+editions whose source is unreachable, forbidden or never publishes a program. The
+README status set (`discovered`, `collected`, `extracted`, `gone`) has no room for a
+reason or evidence, so a silent gap could look like success.
+
+**Decision.** Add nullable `status_reason` and `status_evidence_raw_file_id` to
+`edition`. `gone` is used for a terminal source-level outcome and requires a reason
+in {`unreachable`, `removed`, `robots_disallowed`, `program_not_published`} plus a
+captured evidence file. `discovered`/`collected` are non-terminal at final
+verification; extraction failures are never masked as `gone` — they must be fixed.
+
+**Consequences.**
+- Stage 0 migration includes the columns; Stage 1 sets them with an audited status
+  transition.
+- The final registry coverage query can prove that no edition is silently unhandled.
+- The registry YAML remains human-editable; reasons/evidence live in the database and
+  raw archive, not in the YAML.
+
+
 
 
 

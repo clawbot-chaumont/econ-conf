@@ -11,6 +11,7 @@ DECISIONS = ROOT / "docs" / "decisions.md"
 CLAUDE = ROOT / "CLAUDE.md"
 README = ROOT / "README.md"
 REGISTRY_README = ROOT / "registry" / "README.md"
+GOAL = ROOT / "PROJECT_GOAL.md"
 
 ENTITIES = (
     "series",
@@ -58,6 +59,11 @@ def claude_text() -> str:
     return CLAUDE.read_text(encoding="utf-8")
 
 
+@pytest.fixture(scope="module")
+def goal_text() -> str:
+    return GOAL.read_text(encoding="utf-8")
+
+
 def test_spec_has_required_sections(spec_text):
     for heading in (
         "## 1. Objective",
@@ -102,11 +108,11 @@ def test_spec_records_ror_deferral(spec_text):
 
 
 def test_decision_log_has_all_adrs(decisions_text):
-    for number in range(1, 16):
+    for number in range(1, 17):
         heading = f"## ADR-{number:03d} "
         assert heading in decisions_text, heading
     statuses = [line for line in decisions_text.splitlines() if line.startswith("**Status:**")]
-    assert len(statuses) == 15
+    assert len(statuses) == 16
 
 
 def test_decision_log_covers_owner_decisions(decisions_text):
@@ -122,6 +128,7 @@ def test_decision_log_covers_owner_decisions(decisions_text):
         "daniel o'connor",
         "robots.txt",
         "superscript",
+        "status_reason",
     ):
         assert keyword in lowered, keyword
     assert "[owner]" in decisions_text
@@ -167,3 +174,51 @@ def test_registry_readme_documents_editing_rules():
         "conferences.yaml",
     ):
         assert marker in text, marker
+
+
+def test_project_goal_has_required_sections(goal_text):
+    for heading in (
+        "## 0. Autonomous execution protocol",
+        "## 1. Mission",
+        "## 2. Scope and terminal states",
+        "## 3. Non-negotiable invariants",
+        "## 4. Global acceptance gates and exact commands",
+        "## 5. Stage acceptance criteria",
+        "## 6. Edition coverage (all 47 registered)",
+        "## 7. Data integrity, replay and traceability",
+        "## 8. Documentation and change control",
+        "## 9. Current baseline",
+        "## 10. Final checklist",
+        "## 11. Initial TODO.md breakdown",
+        "## 12. Assumptions and owner decisions",
+    ):
+        assert heading in goal_text, heading
+
+
+def test_project_goal_has_exact_gates_and_no_npm(goal_text):
+    lowered = goal_text.lower()
+    for command in (
+        "make install",
+        "make check",
+        "make lint",
+        "make test",
+        "make build",
+        "make coverage",
+        "make verify",
+        "make registry-check",
+        "make data-audit",
+        "make docs-check",
+        "make conftool-check",
+    ):
+        assert command in goal_text, command
+    assert "npm test" in lowered
+    assert "do not apply" in lowered
+
+
+def test_project_goal_has_testable_ids_and_thresholds(goal_text):
+    for prefix in ("INV-", "S0-", "S1-", "S2-", "S3-", "S4-", "D-", "DOC-"):
+        assert prefix in goal_text, prefix
+    assert "≥ 80%" in goal_text
+    assert "0 lint errors" in goal_text
+    assert "0 xfails" in goal_text
+

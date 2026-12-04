@@ -18,3 +18,8 @@ data/raw/*
 # Tooling caches
 .pytest_cache/
 .ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.whl
