@@ -47,3 +47,39 @@ They are part of the archived snapshot, not of the new suite.
 | `econ_conf/pipeline/safe_artifacts._quality` | `extract/` sanity checks |
 | `econ_conf/utils/ids.py` | id helpers in `schema/` |
 | `econ_conf/utils/sync_supabase.py`, `utils/drive.py` | nothing — cloud is abandoned (ADR-013) |
+
+## JSON layers — not exactly the same format
+
+`data/conferences/<folder>/` holds three generations with different guarantees:
+
+1. **`raw/<run>/source.json` (heterogeneous — 240 valid runs measured 2026-12-04):**
+   - 177 use `{conference, scrape_metadata, sessions, participants}`;
+   - 21 add `total_papers/total_sessions/total_participants`;
+   - 3 add a `papers` array; 2 add both; 1 adds `source`; 1 is Conftool-shaped
+     (`base_url`, `papers_flat`, `participants_by_name`);
+   - 35 runs are `{"error": …}` payloads of rejected scrapes;
+   - `paper.authors` is `list[str]` (37,273), empty (2,070) or absent (129);
+   - affiliations appear as `institutions` list (48,170), `institution` string
+     (25,365), `institution` list (446) or neither (128).
+
+2. **`parsed/<run>/data.json` (191 runs):** always the four top-level keys. Produced
+   by `parse_document` from the legacy shapes.
+
+3. **`normalized/`, `published/` and the root `data.json` (45 editions):**
+   byte-identical across the three locations. The envelope is uniform:
+   - top level exactly `conference, scrape_metadata, sessions, participants`;
+   - `conference` always a dict with `name, short_name, year, start_date, end_date,
+     location, conference_id`; extras (`extras`, `website`, `edition`, `venue`, …) optional;
+   - sessions always `session_title, papers, session_id`; `room/time/date/chair/
+     session_type` optional (12 editions have zero sessions);
+   - papers always `title, authors, paper_id, author_ids`; `presenter` optional;
+     516 papers have an empty `authors` list;
+   - participants always `name, institution, is_presenter, papers, institution_raw,
+     institutions, institution_ids, person_id`; `country` optional;
+   - **quirk:** `participant.institution` is a `str` for exactly one affiliation and a
+     `list` for zero or ≥2 affiliations; always use `institutions` (always a list).
+
+This is exactly why the new pipeline requires one extractor per source family and a
+single validated `Document` contract (`docs/spec.md` §7), instead of assuming one
+JSON shape everywhere.
+
