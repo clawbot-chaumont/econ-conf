@@ -20,7 +20,8 @@ before the program was published (`program_available: false`) and therefore had
 
 - 95 session captures archived (two sessions were fetched twice during the smoke
   and full runs; both captures are kept, content-addressed).
-- 4 day overviews archived.
+- 5 day-page captures across 4 dates (20 August was fetched twice and its bytes
+  changed); 100 HTML payloads total (95 session captures + 5 day captures).
 - 0 network errors; sequential requests, 1.5 s delay, honest User-Agent.
 
 ## Extraction
