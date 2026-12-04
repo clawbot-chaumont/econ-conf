@@ -33,6 +33,7 @@ confirmation between steps; if blocked, document the assumption in
 ## Stage 1 — Collection (`collect/`)
 
 - [ ] S1-01 registry sync to DB
+- [ ] S1-01b load YAML in collect/; remove hard-coded EFA defaults; test no workbook reads
 - [ ] S1-02 raw metadata contract
 - [ ] S1-03 content-addressed dedupe/immutability
 - [ ] S1-04 robots/delay/backoff

@@ -104,7 +104,7 @@ Invariants (enforced by `tests/test_registry.py`):
 
 The xlsx workbook (`data/Conferences_list.xlsx`) is frozen historical input. It is
 used once to generate the YAML and is checked for consistency by a test; all future
-edits happen in the YAML.
+edits happen in the YAML. Runtime code must not read the workbook.
 
 ### 5.2 Raw archive (immutable)
 

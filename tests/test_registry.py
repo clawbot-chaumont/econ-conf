@@ -223,6 +223,14 @@ def test_efa_program_url_is_the_actual_conftool_source(editions):
     assert efa["source_family"] == "conftool"
 
 
+def test_conftool_collector_defaults_match_the_registry(editions):
+    from collect.conftool import EFA
+
+    efa = next(edition for edition in editions if edition["id"] == "efa-2026")
+    assert EFA["edition_id"] == efa["id"]
+    assert EFA["base_url"] == efa["program_url"]
+
+
 def test_legacy_references_and_folders(editions, repo_root):
     for edition in editions:
         legacy = edition["legacy"]

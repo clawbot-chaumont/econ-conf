@@ -53,6 +53,11 @@ python -m collect.conftool --edition efa-2026 --ignore-robots
 - Discovery reads only `form_session` links. No title, author, paper or affiliation
   is parsed here.
 
+**Transitional limitation:** the EFA base URL/dates in `collect/conftool.py` are
+temporarily hard-coded. Stage 1 must load `program_url`/dates from
+`registry/conferences.yaml` and remove these defaults. The workbook is never read by
+runtime code.
+
 ## Do not
 
 - Do not write `session`/`paper` rows or import `extract/`.

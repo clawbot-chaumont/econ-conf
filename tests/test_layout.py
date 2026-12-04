@@ -120,6 +120,15 @@ def test_collect_does_not_parse_programs():
             assert forbidden not in content, (path, forbidden)
 
 
+def test_runtime_packages_do_not_read_the_workbook():
+    """The YAML registry is the runtime source; the xlsx is frozen provenance."""
+    for package in PACKAGES:
+        for path in python_files(package):
+            content = path.read_text(encoding="utf-8")
+            assert "Conferences_list.xlsx" not in content, path
+            assert "openpyxl" not in content, path
+
+
 def test_no_cloud_sdk_in_new_code():
     files = [ROOT / "Makefile", ROOT / "pyproject.toml"]
     for package in PACKAGES:

@@ -2,7 +2,9 @@
 
 `conferences.yaml` is the single source of conference metadata. It is versioned and
 edited by hand. The xlsx workbook in `data/` is frozen historical input; it was used
-once to generate this file and is only used by a consistency test.
+once to generate this file and is only used by a consistency test. **Runtime code
+(`schema/`, `collect/`, `extract/`, `normalize/`, `app/`) must read this YAML, never
+the workbook.**
 
 ## Structure
 
