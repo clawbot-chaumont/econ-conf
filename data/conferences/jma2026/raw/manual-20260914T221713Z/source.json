@@ -1,0 +1,3272 @@
+{
+  "conference": {
+    "name": "42èmes Journées de Microéconomie Appliquée (JMA 2026)",
+    "short_name": "JMA",
+    "year": 2026,
+    "start_date": "2026-06-04",
+    "end_date": "2026-06-05",
+    "location": "France",
+    "conference_id": "conf_fd63555aee650e0224eb"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-06-13T07:46:47.752237",
+    "source_url": "https://jma2026.sciencesconf.org",
+    "program_available": true,
+    "program_type": "web",
+    "errors": [],
+    "pipeline": "raw->parsed->normalized->published"
+  },
+  "sessions": [
+    {
+      "session_title": "Agricultural economics",
+      "papers": [
+        {
+          "title": "Irrigation and Structural Transformation: Lessons from Half a Century in French Agriculture",
+          "authors": [
+            "{'name': 'Emilie Cocco', 'institution': \"Bureau d'Économie Théorique et Appliquée, Chaire économie du climat\"}"
+          ],
+          "presenter": "Emilie Cocco",
+          "paper_id": "paper_30c3bb123dd2029d748b",
+          "author_ids": [
+            "person_bf02191df57856c52166"
+          ]
+        },
+        {
+          "title": "Slow to Hire, Slow to Fire: Labour Adjustment Frictions in French Viticulture",
+          "authors": [
+            "{'name': 'Fabien Candau', 'institution': \"Université de Pau et des Pays de l'Adour\"}"
+          ],
+          "presenter": "Fabien Candau",
+          "paper_id": "paper_5e8cebce00ebc7405455",
+          "author_ids": [
+            "person_cad9a408ef5327e54059"
+          ]
+        },
+        {
+          "title": "Impacts of low pesticides practices on farmers' crop production decision: Estimation based on observed French data",
+          "authors": [
+            "{'name': 'Adelaide Fadhuile', 'institution': 'Univ. Grenoble Alpes, CNRS, INRAE, Grenoble INP, GAEL'}"
+          ],
+          "presenter": "Adelaide Fadhuile",
+          "paper_id": "paper_a5d1b57da57cfbd40301",
+          "author_ids": [
+            "person_11556ad1c68e233c6ee3"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Adélaïde Fadhuile",
+        "institution": ""
+      },
+      "date": "Thursday, June 4, 2026",
+      "time": "11:00 - 12:30",
+      "room": "204",
+      "session_id": "session_c4df685d00891697dcb0"
+    },
+    {
+      "session_title": "Sport Economics",
+      "papers": [
+        {
+          "title": "Fostering gender attitudes and behaviors: Evidence from a Sport Education Program",
+          "authors": [
+            "{'name': 'Yannick Malalanirina', 'institution': \"Centre d'Études et de Recherches sur le Développement International\"}"
+          ],
+          "presenter": "Yannick Malalanirina",
+          "paper_id": "paper_6053c48128a5a97cb6f0",
+          "author_ids": [
+            "person_d83536f564b9a9282568"
+          ]
+        },
+        {
+          "title": "Can Regulation Restore Competitive Balance? Evidence from the Football Transfer Market",
+          "authors": [
+            "{'name': 'Diego José Rivera Obón', 'institution': 'Réseaux Innovation Territoires et Mondialisation'}"
+          ],
+          "presenter": "Diego José Rivera Obón",
+          "paper_id": "paper_7c1c75a3fec772583b2d",
+          "author_ids": [
+            "person_a356bc6503279892500c"
+          ]
+        },
+        {
+          "title": "L'impact du Pass'Sport sur la pratique sportive des jeunes : une évaluation en doubles différences continues",
+          "authors": [
+            "{'name': 'Florian Moussi-Beylie', 'institution': \"Equipe de Recherche sur l'Utilisation des Données Individuelles en lien avec la Théorie Economique, Institut national de la jeunesse et de l'éducation populaire\"}"
+          ],
+          "presenter": "Florian Moussi-Beylie",
+          "paper_id": "paper_a6101e433fca8f9cc4a3",
+          "author_ids": [
+            "person_077293736bdded16146a"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Florian Moussi-Beylie",
+        "institution": ""
+      },
+      "date": "Thursday, June 4, 2026",
+      "time": "11:00 - 12:30",
+      "room": "208",
+      "session_id": "session_528bc34e375631a5bde4"
+    },
+    {
+      "session_title": "Urban economics",
+      "papers": [
+        {
+          "title": "Externality Effects of Building Collapses due to Insufficient Renovation",
+          "authors": [
+            "{'name': 'Florent Sari', 'institution': 'ERUDITE'}"
+          ],
+          "presenter": "Florent Sari",
+          "paper_id": "paper_1d309df0b98963c8e389",
+          "author_ids": [
+            "person_9b334e85e29b4cc94df9"
+          ]
+        },
+        {
+          "title": "Self-Reinforcing or Variety-Seeking Preferences for Residential Density? A Dynamic Panel-Data Analysis in France 1968--2015",
+          "authors": [
+            "{'name': 'Yves SCHAEFFER', 'institution': 'Univ. Grenoble Alpes, INRAE, LESSEM, Univ. Grenoble Alpes, INRAE, LESSEM'}"
+          ],
+          "presenter": "Yves SCHAEFFER",
+          "paper_id": "paper_6f8302dc3ec862e00492",
+          "author_ids": [
+            "person_ea24b9503946bb14c727"
+          ]
+        },
+        {
+          "title": "La piétonnisation des centres urbains : quels effets sur les commerces ?",
+          "authors": [
+            "{'name': 'Chloé DUVIVIER', 'institution': 'INRAE Umr Territoires'}",
+            "{'name': 'Lionel Védrine', 'institution': 'INRAE Umr Territoires'}"
+          ],
+          "presenter": "Chloé DUVIVIER",
+          "paper_id": "paper_7077a8ce3d47e39c73d4",
+          "author_ids": [
+            "person_61226befb4b813e723b7",
+            "person_e5cb45f5abb095199e0e"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Yves Schaeffer",
+        "institution": ""
+      },
+      "date": "Thursday, June 4, 2026",
+      "time": "11:00 - 12:30",
+      "room": "209",
+      "session_id": "session_2705c575ec361597c9e4"
+    },
+    {
+      "session_title": "Inequalities",
+      "papers": [
+        {
+          "title": "Social Housing and Social Diversity in France",
+          "authors": [
+            "{'name': 'Rémi Peltier', 'institution': \"Université Grenoble Alpes - Faculté d'Économie de Grenoble\"}"
+          ],
+          "presenter": "Rémi Peltier",
+          "paper_id": "paper_a5ef08e75ffb095433fb",
+          "author_ids": [
+            "person_2b9f2e12c6a120ac74da"
+          ]
+        },
+        {
+          "title": "Quantifying and understanding imperfect take-up rate of French minimum income",
+          "authors": [
+            "{'name': 'Cécile Gayet', 'institution': \"Université Paris 1 Panthéon-Sorbonne - École d'économie de la Sorbonne\"}"
+          ],
+          "presenter": "Cécile Gayet",
+          "paper_id": "paper_01d7728c325f6b3702d6",
+          "author_ids": [
+            "person_80f0fae24e326cba53b1"
+          ]
+        },
+        {
+          "title": "How has COVID-19 influenced the dynamics of fuel poverty in mainland France",
+          "authors": [
+            "{'name': 'Corinne Chaton', 'institution': 'Centre de recherche en économie et statistique, Finance for Energy Market Research Centre'}"
+          ],
+          "presenter": "Corinne Chaton",
+          "paper_id": "paper_31ebbdbcd52cd68c14b6",
+          "author_ids": [
+            "person_4d0fba53d607ec5b1cb5"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Corinne Chaton",
+        "institution": ""
+      },
+      "date": "Thursday, June 4, 2026",
+      "time": "11:00 - 12:30",
+      "room": "211",
+      "session_id": "session_81670d72b52b7a17a754"
+    },
+    {
+      "session_title": "Taxation, redistribution and inequality",
+      "papers": [
+        {
+          "title": "Pay Up or Pile Up: Willingness to Pay for Waste Collection Services in Conakry",
+          "authors": [
+            "{'name': 'Katharina Lobo', 'institution': 'Bocconi University (Milan),'}"
+          ],
+          "presenter": "Katharina Lobo",
+          "paper_id": "paper_1aafe6eaf824eda4db44",
+          "author_ids": [
+            "person_81363798e18dd0052226"
+          ]
+        },
+        {
+          "title": "Voting Between Social Justice and Rewarding Pro-environmental Behaviour - A Laboratory Experiment",
+          "authors": [
+            "{'name': 'Tanguy Richard', 'institution': 'IFP Energies nouvelles, Centre de recherche en économie et management'}"
+          ],
+          "presenter": "Tanguy Richard",
+          "paper_id": "paper_2cb6a1eda81bfef7b148",
+          "author_ids": [
+            "person_518f41b6b6add6fa712b"
+          ]
+        },
+        {
+          "title": "The acceptability of carbon taxations and regulation under inequality: An experimental market game",
+          "authors": [
+            "{'name': 'Assia Abdelfattah', 'institution': \"Laboratoire d'Economie Appliquée de Grenoble\"}"
+          ],
+          "presenter": "Assia Abdelfattah",
+          "paper_id": "paper_831a73b5f30934499cab",
+          "author_ids": [
+            "person_e03e79117eb7a5c55901"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Paolo Crosetto",
+        "institution": ""
+      },
+      "date": "Thursday, June 4, 2026",
+      "time": "11:00 - 12:30",
+      "room": "UX1 (RDC)",
+      "session_id": "session_d2f7337ac296674bfdc7"
+    },
+    {
+      "session_title": "Environmental and ressource economics",
+      "papers": [
+        {
+          "title": "The Value and Quality of Private Labels in the Agricultural Seed Mixtures Market",
+          "authors": [
+            "{'name': 'Benaissa Larbi', 'institution': \"Laboratoire d'Economie Appliquée de Grenoble\"}"
+          ],
+          "presenter": "Benaissa Larbi",
+          "paper_id": "paper_bc79c25fff43afd86c54",
+          "author_ids": [
+            "person_e28f40091d65e650f916"
+          ]
+        },
+        {
+          "title": "About tree growth, climate shocks and forest transaction prices",
+          "authors": [
+            "{'name': 'Thierry Kamionka', 'institution': 'CNRS and CREST (Paris)'}"
+          ],
+          "presenter": "Thierry Kamionka",
+          "paper_id": "paper_b0e203ad23db72ac2a16",
+          "author_ids": [
+            "person_726f34f1441d7d844146"
+          ]
+        },
+        {
+          "title": "Biophysical and Individual Determinants of Harvesting Decisions by Private Forest Owners: Evidence from a Parcel-Based Survey in France",
+          "authors": [
+            "{'name': 'Mihai Tivadar', 'institution': 'Univ. Grenoble Alpes, INRAE, LESSEM'}"
+          ],
+          "presenter": "Mihai Tivadar",
+          "paper_id": "paper_f24e2bf4a43677c638f1",
+          "author_ids": [
+            "person_155cf5202ceeb8423713"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Stéphane Lemarié",
+        "institution": ""
+      },
+      "date": "Thursday, June 4, 2026",
+      "time": "14:00 - 16:00",
+      "room": "204",
+      "session_id": "session_eff9623105a5d61ddc91"
+    },
+    {
+      "session_title": "Climate",
+      "papers": [
+        {
+          "title": "Do prepared cities weather floods better?",
+          "authors": [
+            "{'name': 'Louis MAROLLEAU', 'institution': 'Univ. Lille, CNRS, IESEG School of Management, LEM - Lille Économie Management'}"
+          ],
+          "presenter": "Louis MAROLLEAU",
+          "paper_id": "paper_5878a831ac5b7e23942d",
+          "author_ids": [
+            "person_b0e8e6717e3f9180da0b"
+          ]
+        },
+        {
+          "title": "Child Nutritional Vulnerability to Rainfall Shocks",
+          "authors": [
+            "{'name': 'Florence Lecuit', 'institution': 'Développement, Institutions et Modialisation'}"
+          ],
+          "presenter": "Florence Lecuit",
+          "paper_id": "paper_da324343cfc79479e600",
+          "author_ids": [
+            "person_777fcd489b14d10767b7"
+          ]
+        },
+        {
+          "title": "The Impact of Floods on Firm Performance and Relocation",
+          "authors": [
+            "{'name': 'Paul Vertier', 'institution': 'Banque de France'}"
+          ],
+          "presenter": "Paul Vertier",
+          "paper_id": "paper_15309164681776ea2826",
+          "author_ids": [
+            "person_96f880c733c4c3b72476"
+          ]
+        },
+        {
+          "title": "Meltwater, seasonality and economic activity in South Asia",
+          "authors": [
+            "{'name': 'Pierre Uginet', 'institution': \"Laboratoire d'Economie Appliquée de Grenoble\"}"
+          ],
+          "presenter": "Pierre Uginet",
+          "paper_id": "paper_7f0448870f858deb6de8",
+          "author_ids": [
+            "person_30665196b12e8f902698"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Thierry Blayac",
+        "institution": ""
+      },
+      "date": "Thursday, June 4, 2026",
+      "time": "14:00 - 16:00",
+      "room": "208",
+      "session_id": "session_a4e580a1b60e345e099f"
+    },
+    {
+      "session_title": "Labour Economics",
+      "papers": [
+        {
+          "title": "Occupational Heritability: Mobility, Skills or Networks Barriers to Entry into the Medical Profession",
+          "authors": [
+            "{'name': 'Magali Dumontet', 'institution': 'EconomiX'}"
+          ],
+          "presenter": "Magali Dumontet",
+          "paper_id": "paper_55d7d393a0a520b703a0",
+          "author_ids": [
+            "person_dfe1cf8bd4941604195f"
+          ]
+        },
+        {
+          "title": "May employers exploit parental love? Incentives for altruistic agents under moral hazard",
+          "authors": [
+            "{'name': 'Cécile Aubert', 'institution': 'Bordeaux School of Economics'}"
+          ],
+          "presenter": "Cécile Aubert",
+          "paper_id": "paper_4d4d125386bd2b4a85f5",
+          "author_ids": [
+            "person_e5359cd0db7aac818010"
+          ]
+        },
+        {
+          "title": "The Impact of Firm-Level Agreements on Wage Inequalities in France",
+          "authors": [
+            "{'name': 'Arnaud Wittmer', 'institution': \"Bureau d'Économie Théorique et Appliquée\"}"
+          ],
+          "presenter": "Arnaud Wittmer",
+          "paper_id": "paper_2910616e04c97516a5d7",
+          "author_ids": [
+            "person_345e42bda7b6a8174933"
+          ]
+        },
+        {
+          "title": "When Education Misses the Job: Wage Penalties, Mobility, and Early Career Inequality",
+          "authors": [
+            "{'name': 'Liliane Bonnal', 'institution': \"Laboratoire d'économie de Poutiers\"}"
+          ],
+          "presenter": "Liliane Bonnal",
+          "paper_id": "paper_53fe5cf1c77dbed02854",
+          "author_ids": [
+            "person_4adb519e0c6468eadb15"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Liliane Bonnal",
+        "institution": ""
+      },
+      "date": "Thursday, June 4, 2026",
+      "time": "14:00 - 16:00",
+      "room": "209",
+      "session_id": "session_50a5f86ecdb8de6b6264"
+    },
+    {
+      "session_title": "Health Economics",
+      "papers": [
+        {
+          "title": "Patients Relocation and Hospital Responses to Hospital Closures: Evidence from France",
+          "authors": [
+            "{'name': 'Gaëtan Ménard', 'institution': \"Centre de Recherche en Économie et Statistique, École Nationale de la Statistique et de l'Administration Économique\"}"
+          ],
+          "presenter": "Gaëtan Ménard",
+          "paper_id": "paper_b062d9719192d9785b0a",
+          "author_ids": [
+            "person_419dceeef8b2f93c2f57"
+          ]
+        },
+        {
+          "title": "Prendre soin des soignants : quel est le coût de l'inaction ? Résultats d'une enquête sur l'absentéisme et le présentéisme dans les hôpitaux français",
+          "authors": [
+            "{'name': 'Emilie Chen', 'institution': 'École des Hautes Études en Santé Publique (EHESP),'}"
+          ],
+          "presenter": "Emilie Chen",
+          "paper_id": "paper_d85c7098c1be93537e13",
+          "author_ids": [
+            "person_4857f4bca9b7b040dcb3"
+          ]
+        },
+        {
+          "title": "Working conditions of self-employed nurses: implications for the supply of care from 2019 to 2025?",
+          "authors": [
+            "{'name': 'Dylan Martin-Lapoirie', 'institution': \"Centre d'économie de la Sorbonne\"}"
+          ],
+          "presenter": "Dylan Martin-Lapoirie",
+          "paper_id": "paper_c1b65c1f2608fafd84b8",
+          "author_ids": [
+            "person_d53b7f7a558815a18644"
+          ]
+        },
+        {
+          "title": "How do physician prices and activity respond to competition? The role of the shortage context",
+          "authors": [
+            "{'name': 'Quitterie Roquebert', 'institution': \"Bureau d'Économie Théorique et Appliquée\"}"
+          ],
+          "presenter": "Quitterie Roquebert",
+          "paper_id": "paper_15c1f084a784f785a797",
+          "author_ids": [
+            "person_5d103f0266a35209c59f"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Quitterie Roquebert",
+        "institution": ""
+      },
+      "date": "Thursday, June 4, 2026",
+      "time": "14:00 - 16:00",
+      "room": "211",
+      "session_id": "session_3e3ebba8ccf520680a77"
+    },
+    {
+      "session_title": "Transportation",
+      "papers": [
+        {
+          "title": "Mobility Gini: distributional effects of climate policies through transportation choices",
+          "authors": [
+            "{'name': 'Andrea Rangel Guevara', 'institution': 'Institut de Recherche en Gestion et Economie'}"
+          ],
+          "presenter": "Andrea Rangel Guevara",
+          "paper_id": "paper_da1fa35c492df5fba6da",
+          "author_ids": [
+            "person_8d8299a72ac1033a139d"
+          ]
+        },
+        {
+          "title": "Beyond Stickiness: Unravelling the Complexities of Worker Mobility and Occupational Switching",
+          "authors": [
+            "{'name': 'Alex Newnham', 'institution': 'Réseaux Innovation Territoires et Mondialisation'}"
+          ],
+          "presenter": "Alex Newnham",
+          "paper_id": "paper_89656832e60f12e19039",
+          "author_ids": [
+            "person_c87e07bb4fe09e8708ec"
+          ]
+        },
+        {
+          "title": "Trapped In Congestion? The Impact Of Truck Traffic On Local Workers",
+          "authors": [
+            "{'name': 'Maël Jammes', 'institution': 'Center for Environmental Economics - Montpellier'}"
+          ],
+          "presenter": "Maël Jammes",
+          "paper_id": "paper_450679c8fa71e1cb9f6a",
+          "author_ids": [
+            "person_e5790956a04c024187d5"
+          ]
+        },
+        {
+          "title": "La colocation étudiante favorise-t-elle le covoiturage domicile-campus ? Intercations entre pratiques de l'économie du partage",
+          "authors": [
+            "{'name': 'Nathalie HAVET', 'institution': 'Laboratoire Aménagement Economie Transport'}",
+            "{'name': 'Mila Le Morvan-Chevestre', 'institution': 'Laboratoire Aménagement Economie Transport'}"
+          ],
+          "presenter": "Nathalie HAVET",
+          "paper_id": "paper_3ef3b8e9277c56d3c7af",
+          "author_ids": [
+            "person_635cdcaae7f0d5b567b5",
+            "person_9dedbc13ce5fa3ba0168"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Nathalie Havet",
+        "institution": ""
+      },
+      "date": "Thursday, June 4, 2026",
+      "time": "14:00 - 16:00",
+      "room": "UX1 (RDC)",
+      "session_id": "session_789592752b618a24b950"
+    },
+    {
+      "session_title": "Climate",
+      "papers": [
+        {
+          "title": "Beyond Rainfall: Labor, Livelihoods, and the Hidden Costs of Drought",
+          "authors": [
+            "{'name': 'Aditi Kharb', 'institution': 'University College Dublin'}"
+          ],
+          "presenter": "Aditi Kharb",
+          "paper_id": "paper_c6ea0d836292c0778b35",
+          "author_ids": [
+            "person_0b733af3039921d04974"
+          ]
+        },
+        {
+          "title": "Hot weather worsens anemia: evidence from Indonesian panel data",
+          "authors": [
+            "{'name': 'Emile Chaput', 'institution': \"Centre International de Recherche sur l'Environnement et le Développement\"}"
+          ],
+          "presenter": "Emile Chaput",
+          "paper_id": "paper_0b5d2e9d1351e59f7e43",
+          "author_ids": [
+            "person_d8dd0a472040d3f6dfd6"
+          ]
+        },
+        {
+          "title": "Too Hot to Stay? Causal Evidence of Heatwaves on Residential Mobility",
+          "authors": [
+            "{'name': 'Hélène Bouscasse', 'institution': \"Centre d'économie et de sociologie rurales appliquées à l'agriculture et aux espaces ruraux\"}"
+          ],
+          "presenter": "Hélène Bouscasse",
+          "paper_id": "paper_5c4c42123683ae77fb6d",
+          "author_ids": [
+            "person_04eefd116481f0f5a284"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Hélène Bouscasse",
+        "institution": ""
+      },
+      "date": "Thursday, June 4, 2026",
+      "time": "16:30 - 18:00",
+      "room": "204",
+      "session_id": "session_dbf05a082fba9a739526"
+    },
+    {
+      "session_title": "Industrial economics",
+      "papers": [
+        {
+          "title": "The newer the better? Electoral turnovers and public procurement outcomes: evidence from French municipalities",
+          "authors": [
+            "{'name': 'Vincent Jardine', 'institution': \"Sciences Po, Département d'économie\"}"
+          ],
+          "presenter": "Vincent Jardine",
+          "paper_id": "paper_e5ecb09819697bd5e049",
+          "author_ids": [
+            "person_23e16394f7a90be0debf"
+          ]
+        },
+        {
+          "title": "Dynamic effects of antitrust enforcement: The case of the antitrust inquiry in Quebec, Canada",
+          "authors": [
+            "{'name': 'Ivan Marin', 'institution': 'Institut Agro Dijon'}"
+          ],
+          "presenter": "Ivan Marin",
+          "paper_id": "paper_1d06802eaa0376124881",
+          "author_ids": [
+            "person_9069d71c1fed8526e735"
+          ]
+        },
+        {
+          "title": "Vertical Control in the Presence of Intertemporal Externalities from Recycling",
+          "authors": [
+            "{'name': 'Olivier Bonroy', 'institution': 'Université Grenoble Alpes, INRAE, UMR GAEL, 38000 Grenoble, France.'}"
+          ],
+          "presenter": "Olivier Bonroy",
+          "paper_id": "paper_21513b261fc0acdc2703",
+          "author_ids": [
+            "person_1fc96b674300142b6c63"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Olivier Bonroy",
+        "institution": ""
+      },
+      "date": "Thursday, June 4, 2026",
+      "time": "16:30 - 18:00",
+      "room": "208",
+      "session_id": "session_97b6bcf0c4620b85b578"
+    },
+    {
+      "session_title": "Economics of family",
+      "papers": [
+        {
+          "title": "Facing Pressure, Choosing Distance: Female Genital Cutting and Girls' Mobility in Sub-Saharan Africa",
+          "authors": [
+            "{'name': 'Melchior Clerc', 'institution': \"Centre d'Études et de Recherches sur le Développement International\"}"
+          ],
+          "presenter": "Melchior Clerc",
+          "paper_id": "paper_37bb2942f811bebc5f31",
+          "author_ids": [
+            "person_b0ca0536fe1752481748"
+          ]
+        },
+        {
+          "title": "The Serial Monogamist and the Involuntary Celibate: How Divorce Shapes the Gender Gap in Childlessness",
+          "authors": [
+            "{'name': 'Adrien VALLETTE', 'institution': 'Centre de Recherche en Économie et Statistique'}"
+          ],
+          "presenter": "Adrien VALLETTE",
+          "paper_id": "paper_69991512d3273ec8dfab",
+          "author_ids": [
+            "person_6a95ef01c92e541b3c5c"
+          ]
+        },
+        {
+          "title": "Cultural Shock Transmission and Sense of Home among Second Generation Immigrants",
+          "authors": [
+            "{'name': 'Mikaël Pasternak', 'institution': 'Université de Lille'}"
+          ],
+          "presenter": "Mikaël Pasternak",
+          "paper_id": "paper_1fdba7641319132d5d85",
+          "author_ids": [
+            "person_fef20919e2e51c87871a"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Véronique Simonet",
+        "institution": ""
+      },
+      "date": "Thursday, June 4, 2026",
+      "time": "16:30 - 18:00",
+      "room": "209",
+      "session_id": "session_c5742adceb2284e229e8"
+    },
+    {
+      "session_title": "Law and economics",
+      "papers": [
+        {
+          "title": "Bigger cities, more crime? Lessons from French data",
+          "authors": [
+            "{'name': 'Florent Sari', 'institution': 'ERUDITE'}"
+          ],
+          "presenter": "Florent Sari",
+          "paper_id": "paper_ee2cb792bba51d9e2239",
+          "author_ids": [
+            "person_9b334e85e29b4cc94df9"
+          ]
+        },
+        {
+          "title": "Crime and access to finance",
+          "authors": [
+            "{'name': 'Dorgyles KOUAKOU', 'institution': 'CREM et Faculté des Sciences Economiques'}"
+          ],
+          "presenter": "Dorgyles KOUAKOU",
+          "paper_id": "paper_4db2a652925a899015b4",
+          "author_ids": [
+            "person_286d9e420e437e5ffce2"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Dorgyles Kouakou",
+        "institution": ""
+      },
+      "date": "Thursday, June 4, 2026",
+      "time": "16:30 - 17:30",
+      "room": "211",
+      "session_id": "session_8572b6a69c4b488d6c23"
+    },
+    {
+      "session_title": "Behavioral economics",
+      "papers": [
+        {
+          "title": "Who Can Be Nudged? Experimental Evidence on Social Norms and Locus of Control",
+          "authors": [
+            "{'name': 'Théo Savey', 'institution': \"Centre d'Economie de l'Environnement - Montpellier\"}"
+          ],
+          "presenter": "Théo Savey",
+          "paper_id": "paper_ba72c41f4effcb4efc1a",
+          "author_ids": [
+            "person_3be412c6ae4b8c09671c"
+          ]
+        },
+        {
+          "title": "Do Educational Workshops Enhance the Effects of Targeted Food Vouchers? Evidence from a Randomized Controlled Trial",
+          "authors": [
+            "{'name': 'Anaëlle DENIEUL--BARBOT', 'institution': \"Centre d'économie et de sociologie rurales appliquées à l'agriculture et aux espaces ruraux\"}"
+          ],
+          "presenter": "Anaëlle DENIEUL--BARBOT",
+          "paper_id": "paper_ae49d4d3e901dc40398b",
+          "author_ids": [
+            "person_1a76efa2f58eedb97df9"
+          ]
+        },
+        {
+          "title": "Intuitive rationality: A theory of cognitive biases in riskless and risky decisions",
+          "authors": [
+            "{'name': 'Louis Lévy-Garboua', 'institution': \"Centre d'économie de la Sorbonne, Paris-Jourdan Sciences Economiques, Université Paris 1, Panthéon-Sorbonne, Centre interuniversitaire de recherche en analyse des organisations\"}"
+          ],
+          "presenter": "Louis Lévy-Garboua",
+          "paper_id": "paper_d4e86d36ea93c2a70d53",
+          "author_ids": [
+            "person_7f54374043adf75cad2a"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Louis Levy-Garboua",
+        "institution": ""
+      },
+      "date": "Thursday, June 4, 2026",
+      "time": "16:30 - 18:00",
+      "room": "UX1 (RDC)",
+      "session_id": "session_37eec35162fcf53fbf84"
+    },
+    {
+      "session_title": "Environmental and ressource economics",
+      "papers": [
+        {
+          "title": "Modeling Household Water Source Choice in a Water-Rich Context: Evidence from Peri-Urban Kinshasa, DRC.",
+          "authors": [
+            "{'name': 'Komlavi II Adjegan', 'institution': 'LEDa, UMR DIAL-IRD'}"
+          ],
+          "presenter": "Komlavi II Adjegan",
+          "paper_id": "paper_b94049064bfc22b9e49b",
+          "author_ids": [
+            "person_d00d280afab177f3c032"
+          ]
+        },
+        {
+          "title": "Changer les habitudes par l'accompagnement : preuves des programmes de réduction d'énergie",
+          "authors": [
+            "{'name': 'Ngoc Thao NOET', 'institution': 'Université Gustave Eiffel, Théorie et Evaluation des Politiques Publiques (TEPP ; FR 2042)'}"
+          ],
+          "presenter": "Ngoc Thao NOET",
+          "paper_id": "paper_a09a5030e1514fd68d82",
+          "author_ids": [
+            "person_95bc044e035bbfb7247d"
+          ]
+        },
+        {
+          "title": "Determinants of drinking water consumption in Mediterranean France: contribution of pricing and non-pricing measures",
+          "authors": [
+            "{'name': 'Walid GUENBIB', 'institution': \"Gestion de l'Eau, Acteurs, Usages\"}"
+          ],
+          "presenter": "Walid GUENBIB",
+          "paper_id": "paper_3806298447e25e2f0a8f",
+          "author_ids": [
+            "person_6bf85e9da61110ecebc9"
+          ]
+        },
+        {
+          "title": "Combined social norms: when meters matter !",
+          "authors": [
+            "{'name': 'Marianne Lefebvre', 'institution': 'Granem'}"
+          ],
+          "presenter": "Marianne Lefebvre",
+          "paper_id": "paper_c775ce7ad6a9c18e5d64",
+          "author_ids": [
+            "person_f71cfe791d3487937f4d"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Marianne Lefebvre",
+        "institution": ""
+      },
+      "date": "Friday, June 5, 2026",
+      "time": "08:30 - 10:30",
+      "room": "204",
+      "session_id": "session_da49599c50b4904ffa32"
+    },
+    {
+      "session_title": "Digital Economics",
+      "papers": [
+        {
+          "title": "Environmental and economic trade-offs in datacenter location under jurisdictional competition",
+          "authors": [
+            "{'name': 'Mathilde Aubouin', 'institution': 'GAEL, University of Grenoble Alpes'}"
+          ],
+          "presenter": "Mathilde Aubouin",
+          "paper_id": "paper_f5f53e268cd67bdae983",
+          "author_ids": [
+            "person_8e63c84939cd302d8e1b"
+          ]
+        },
+        {
+          "title": "Data Acquisition, Price Discrimination and Endogenous Consumer Privacy",
+          "authors": [
+            "{'name': 'Christos Constantatos', 'institution': 'University of Macedonia'}"
+          ],
+          "presenter": "Christos Constantatos",
+          "paper_id": "paper_dc04da72c8c5e0455185",
+          "author_ids": [
+            "person_ffe5b4dac1e5c93bf0ce"
+          ]
+        },
+        {
+          "title": "Creators' Commenting strategies on Youtube.",
+          "authors": [
+            "{'name': 'Sylvain Mignot', 'institution': 'Université Catholique de Lille'}"
+          ],
+          "presenter": "Sylvain Mignot",
+          "paper_id": "paper_f4d7da0eaed104be17bb",
+          "author_ids": [
+            "person_b6c016829a0f24ee9af4"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Sylvain Mignot",
+        "institution": ""
+      },
+      "date": "Friday, June 5, 2026",
+      "time": "08:30 - 10:30",
+      "room": "208",
+      "session_id": "session_c115f8cc6ed1ad14515e"
+    },
+    {
+      "session_title": "Health Economics",
+      "papers": [
+        {
+          "title": "All work and no rest makes Jack a sick boy : A causal analysis of sickness absence and presenteeism on health",
+          "authors": [
+            "{'name': 'Théo Denis', 'institution': \"Laboratoire d'économie mathématique et de microéconomie appliquée\"}"
+          ],
+          "presenter": "Théo Denis",
+          "paper_id": "paper_b8e2f08611ab7c68104b",
+          "author_ids": [
+            "person_71a57b70d6920d550ff2"
+          ]
+        },
+        {
+          "title": "Caregiving, mental health and familial norms: Evidence from a matched sample of French adult children",
+          "authors": [
+            "{'name': 'Anais Cheneau', 'institution': 'Laboratoire Interdisciplinaire de Recherche Appliquée en Economie de la Santé'}"
+          ],
+          "presenter": "Anais Cheneau",
+          "paper_id": "paper_752dcf1e3f80aec54447",
+          "author_ids": [
+            "person_472b93bcb9ff2a252935"
+          ]
+        },
+        {
+          "title": "Population Preferences for the Diagnosis of Chronic Obstructive Pulmonary Disease: a Discrete Choice Experiment",
+          "authors": [
+            "{'name': 'Audrey Glass', 'institution': 'Univ. Lille, CNRS, IESEG School of Management, UMR 9221 - LEM - Lille Économie Management'}"
+          ],
+          "presenter": "Audrey Glass",
+          "paper_id": "paper_aca9ec3403fde583b4da",
+          "author_ids": [
+            "person_2502a807fe591bd6d067"
+          ]
+        },
+        {
+          "title": "Aide de long terme, dépression et solitude : effets très contrastés entre hommes et femmes",
+          "authors": [
+            "{'name': 'Pascal Favard', 'institution': 'Institut de recherche juridique interdisciplinaire'}"
+          ],
+          "presenter": "Pascal Favard",
+          "paper_id": "paper_170bb908504591fa3e03",
+          "author_ids": [
+            "person_0a36249e75a041d0b02a"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Pascal Favard",
+        "institution": ""
+      },
+      "date": "Friday, June 5, 2026",
+      "time": "08:30 - 10:30",
+      "room": "209",
+      "session_id": "session_5bc7eeb8fd1d65c4f72b"
+    },
+    {
+      "session_title": "Education",
+      "papers": [
+        {
+          "title": "Structuring PhD Programs: More control, better outcomes?",
+          "authors": [
+            "{'name': 'Alberto Corsini', 'institution': 'Spanish National Research Council (Madrid),'}"
+          ],
+          "presenter": "Alberto Corsini",
+          "paper_id": "paper_5e6594b85d46afe96eac",
+          "author_ids": [
+            "person_8b1266794250d03d8aa0"
+          ]
+        },
+        {
+          "title": "The ambiguous effects of recreational marijuana laws on school performance",
+          "authors": [
+            "{'name': 'Sophie Panel', 'institution': 'Sciences Po Grenoble, Université Grenoble Alpes'}"
+          ],
+          "presenter": "Sophie Panel",
+          "paper_id": "paper_2c147a4b3a482e538813",
+          "author_ids": [
+            "person_cba2be86820ebc7c7e9a"
+          ]
+        },
+        {
+          "title": "Les cités éducatives, entre éducation prioritaire et politique de la ville : une première évaluation.",
+          "authors": [
+            "{'name': 'Moussa Kheddache', 'institution': \"Equipe de Recherche sur l'Utilisation des Données Individuelles en lien avec la Théorie Economique\"}"
+          ],
+          "presenter": "Moussa Kheddache",
+          "paper_id": "paper_e6b3d2135cdac9c648d4",
+          "author_ids": [
+            "person_d4392eaec43674835540"
+          ]
+        },
+        {
+          "title": "When education and urban policies overlap: Effect on academic achievement",
+          "authors": [
+            "{'name': 'Manon Garrouste', 'institution': 'Réseaux Innovation Territoires et Mondialisation'}"
+          ],
+          "presenter": "Manon Garrouste",
+          "paper_id": "paper_5af03cf6567a8518a7fe",
+          "author_ids": [
+            "person_a3ef3767428a8aadde09"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Manon Garrouste",
+        "institution": ""
+      },
+      "date": "Friday, June 5, 2026",
+      "time": "08:30 - 10:30",
+      "room": "211",
+      "session_id": "session_17f0eb9e274811dde505"
+    },
+    {
+      "session_title": "Transportation",
+      "papers": [
+        {
+          "title": "Temps de trajet en heure de pointe et formes urbaines: cas d'étude sur les aires urbaines françaises",
+          "authors": [
+            "{'name': 'ROMAIN GATÉ', 'institution': \"Laboratoire d'Economie de Dauphine, Chaire Economie du Climat\"}"
+          ],
+          "presenter": "ROMAIN GATÉ",
+          "paper_id": "paper_27f7dfd281adecb7dd7e",
+          "author_ids": [
+            "person_1ecb02cecc0a19d6be93"
+          ]
+        },
+        {
+          "title": "How much individuals are willing to pay to save travel time and improve reliability?",
+          "authors": [
+            "{'name': 'Maïté Stephan', 'institution': 'Centre de recherche en économie et management'}"
+          ],
+          "presenter": "Maïté Stephan",
+          "paper_id": "paper_4d795e57f226aae5af72",
+          "author_ids": [
+            "person_eda818490c42c0e93c9b"
+          ]
+        },
+        {
+          "title": "Fairness, Pricing, and Modal Shift: Behavioral Perspectives on Urban Toll Acceptability",
+          "authors": [
+            "{'name': 'Thibaut Lapeyre', 'institution': 'Paris School of Economics'}"
+          ],
+          "presenter": "Thibaut Lapeyre",
+          "paper_id": "paper_131c94d8787bc3df340b",
+          "author_ids": [
+            "person_992a42928ca024ecc252"
+          ]
+        },
+        {
+          "title": "The Impact of Teleworking on Greenhouse Gas Emissions: A Doubly Robust Difference-in-Differences Analysis Using French Data",
+          "authors": [
+            "{'name': 'Bérangère Legendre', 'institution': 'Institut de Recherche en Gestion et en Economie'}"
+          ],
+          "presenter": "Bérangère Legendre",
+          "paper_id": "paper_3dca41298973a7779875",
+          "author_ids": [
+            "person_894dcfee1961981d55a5"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Bérangère Legendre",
+        "institution": ""
+      },
+      "date": "Friday, June 5, 2026",
+      "time": "08:30 - 10:30",
+      "room": "UX1 (RDC)",
+      "session_id": "session_3b3dd306b8a1b9efc612"
+    },
+    {
+      "session_title": "Environmental and ressource economics",
+      "papers": [
+        {
+          "title": "Limites de l'effet de saillance après un accident industriel majeur : évidence empirique suite à l'incendie Lubrizol",
+          "authors": [
+            "{'name': 'Franck VIROLEAU', 'institution': \"Laboratoire d'Economie Rouen Normandie\"}"
+          ],
+          "presenter": "Franck VIROLEAU",
+          "paper_id": "paper_f78f0f8757abf2c13700",
+          "author_ids": [
+            "person_21ce1283bcc73bcbc89b"
+          ]
+        },
+        {
+          "title": "Choosing Homes, Facing Hazards: Evidence on Environmental Risk, their Perception and Location Decisions",
+          "authors": [
+            "{'name': 'Sébastien Carrère', 'institution': \"Laboratoire d'Economie Appliquée de Grenoble\"}"
+          ],
+          "presenter": "Sébastien Carrère",
+          "paper_id": "paper_8f500430206aea90f658",
+          "author_ids": [
+            "person_11c996eb83ef776cf0c3"
+          ]
+        },
+        {
+          "title": "Do Headlines Clean Beaches? Media Pressure, Property Values, and Pollution Mitigation in France",
+          "authors": [
+            "{'name': 'JULIEN SALANIE', 'institution': 'UMR 5824 - GATE LSE'}"
+          ],
+          "presenter": "JULIEN SALANIE",
+          "paper_id": "paper_b81ee1ccfad7b057a2b0",
+          "author_ids": [
+            "person_8098620d34dec528088b"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Julien Salanié",
+        "institution": ""
+      },
+      "date": "Friday, June 5, 2026",
+      "time": "11:00 - 12:30",
+      "room": "204",
+      "session_id": "session_e09deb9bbb72218b624f"
+    },
+    {
+      "session_title": "Innovation and technical change",
+      "papers": [
+        {
+          "title": "Optimal electricity consumption and storage under short-term renewable supply variability",
+          "authors": [
+            "{'name': 'Nandeeta Neerunjun', 'institution': \"Laboratoire d'Economie Appliquée de Grenoble\"}"
+          ],
+          "presenter": "Nandeeta Neerunjun",
+          "paper_id": "paper_8f77cec72c203bdf6464",
+          "author_ids": [
+            "person_53502801a9d4f34c8ad8"
+          ]
+        },
+        {
+          "title": "Green Innovation Beyond Patents: Technological Frontiers and Industrial Decarbonization in the EU ETS",
+          "authors": [
+            "{'name': 'Sylvain Belrose', 'institution': 'Climate Economics Chair, Université Paris Nanterre, EDF Recherche et Développement'}"
+          ],
+          "presenter": "Sylvain Belrose",
+          "paper_id": "paper_2fa227f378d8d3c0c632",
+          "author_ids": [
+            "person_d50cadcb52f00cc40ae4"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Nandeeta Neerunjun",
+        "institution": ""
+      },
+      "date": "Friday, June 5, 2026",
+      "time": "11:00 - 12:15",
+      "room": "209",
+      "session_id": "session_5240bb0e446645908047"
+    },
+    {
+      "session_title": "Labour Economics",
+      "papers": [
+        {
+          "title": "Hiring Effects of the Disability Employment Quota: A Study of Quota Coverage Expansion",
+          "authors": [
+            "{'name': 'Eloïse Menestrier', 'institution': \"Institut national d'études démographiques\"}"
+          ],
+          "presenter": "Eloïse Menestrier",
+          "paper_id": "paper_c4c005a7b7fcfee533c1",
+          "author_ids": [
+            "person_0b5c6a332a78975956c4"
+          ]
+        },
+        {
+          "title": "Croissance salariale différenciée et inégalités persistantes au Maroc : une analyse microéconométrique des déterminants dans le secteur privé formel",
+          "authors": [
+            "{'name': 'Soukaina Ragbi', 'institution': 'Centre de recherche en économie de Grenoble'}"
+          ],
+          "presenter": "Soukaina Ragbi",
+          "paper_id": "paper_b3b5980be956465935cf",
+          "author_ids": [
+            "person_5ef07cd39ac091f90555"
+          ]
+        },
+        {
+          "title": "Discriminations à l'embauche, âge et origine : une évaluation à l'aide d'un test multi-critères",
+          "authors": [
+            "{'name': 'Laetitia CHALLE', 'institution': \"Université Gustave Eiffel (UNIV GUSTAVE EIFFEL), Equipe de Recherche sur l'Utilisation des Données Individuelles en lien avec la Théorie Economique, Théorie et Evaluation des Politiques Publiques\"}"
+          ],
+          "presenter": "Laetitia CHALLE",
+          "paper_id": "paper_2e96287bc7e2f72e5daf",
+          "author_ids": [
+            "person_285e63dedf6dfab707dd"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Laetitia Challe",
+        "institution": ""
+      },
+      "date": "Friday, June 5, 2026",
+      "time": "11:00 - 12:30",
+      "room": "211",
+      "session_id": "session_0380f5096e6023e918c9"
+    },
+    {
+      "session_title": "Inequalities",
+      "papers": [
+        {
+          "title": "Conflits armés et travail des enfants au Mali: une analyse microéconométrique",
+          "authors": [
+            "{'name': 'OUSMANE MARIKO', 'institution': 'Faculté des Sciences Economiques et de Gestion de Bamako'}",
+            "{'name': 'Mohamed NIARE', 'institution': 'Faculté des Sciences Economiques et de Gestion de Bamako'}"
+          ],
+          "presenter": "OUSMANE MARIKO",
+          "paper_id": "paper_6a858fa994eac070d2fb",
+          "author_ids": [
+            "person_ccac0a875211a553c221",
+            "person_f9b3a852b1a398120d87"
+          ]
+        },
+        {
+          "title": "The Impact of Decentralization on Subjective Well-being: Evidence from Indonesia",
+          "authors": [
+            "{'name': 'Sodavann Hak', 'institution': \"Groupe d'Analyse et de Théorie Economique Lyon - Saint-Etienne\"}"
+          ],
+          "presenter": "Sodavann Hak",
+          "paper_id": "paper_680b102c62ff92da51e4",
+          "author_ids": [
+            "person_69ef115a09d053ad305e"
+          ]
+        },
+        {
+          "title": "Contrôle et sanction des bénéficiaires du RSA : les disparités départementales selon l'orientation politique",
+          "authors": [
+            "{'name': 'Aurelien Boyer', 'institution': 'CES - Université Paris 1 Panthéon-Sorbonne'}"
+          ],
+          "presenter": "Aurelien Boyer",
+          "paper_id": "paper_91166d3b467a48537073",
+          "author_ids": [
+            "person_3f06f03d3b41ded2e5e1"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Aurélien Boyer",
+        "institution": ""
+      },
+      "date": "Friday, June 5, 2026",
+      "time": "11:00 - 12:30",
+      "room": "UX1 (RDC)",
+      "session_id": "session_ec07c79b4f2c2cb41f85"
+    },
+    {
+      "session_title": "Energy",
+      "papers": [
+        {
+          "title": "Do prosumers shift consumption ? Empirical evidence from Non-Residential firms under net-billing tariff",
+          "authors": [
+            "{'name': 'Julie Robin', 'institution': 'Université Rouen Normandie, EDF R&D'}"
+          ],
+          "presenter": "Julie Robin",
+          "paper_id": "paper_1fc4ee53871082d758d2",
+          "author_ids": [
+            "person_23b763320abfbb34909c"
+          ]
+        },
+        {
+          "title": "L'expérience et la taille importent-ils ? Critères de choix d'un véhicule électrique",
+          "authors": [
+            "{'name': 'Nicolas Posso Gonzalez', 'institution': 'Aix-Marseille Sciences Economiques'}"
+          ],
+          "presenter": "Nicolas Posso Gonzalez",
+          "paper_id": "paper_7ba4001022d0c66fea3a",
+          "author_ids": [
+            "person_e03ff5ad077aa5c26f7e"
+          ]
+        },
+        {
+          "title": "Interaction of market-power exercise between day-ahead and real-time markets for energy and reserves",
+          "authors": [
+            "{'name': 'Laureen Deman', 'institution': \"Laboratoire d'Economie Appliquée de Grenoble\"}"
+          ],
+          "presenter": "Laureen Deman",
+          "paper_id": "paper_e30c1544eb980d540d28",
+          "author_ids": [
+            "person_68e765c18a0048dcc525"
+          ]
+        },
+        {
+          "title": "Subsidizing EVs: the role of vertical and horizontal preferences",
+          "authors": [
+            "{'name': 'Ariane Bousquet', 'institution': 'Laboratoire Aménagement Économie Transports'}"
+          ],
+          "presenter": "Ariane Bousquet",
+          "paper_id": "paper_d7560b356d368fb41ec4",
+          "author_ids": [
+            "person_f5ee1f1867e56b6d41d3"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Carole Treibich",
+        "institution": ""
+      },
+      "date": "Friday, June 5, 2026",
+      "time": "14:00 - 16:00",
+      "room": "204",
+      "session_id": "session_db60e2e4358ae5551527"
+    },
+    {
+      "session_title": "Gender",
+      "papers": [
+        {
+          "title": "Electoral Competition and Women's Party Leadership: The Case of French Municipalities",
+          "authors": [
+            "{'name': 'Pauline MILLE', 'institution': 'Centre de recherche en économie et management'}"
+          ],
+          "presenter": "Pauline MILLE",
+          "paper_id": "paper_ce2ec7df63435bc16cd1",
+          "author_ids": [
+            "person_35f9370fc331a48ed313"
+          ]
+        },
+        {
+          "title": "Does gender pay gap matter? Relative position, transparency, and well-being",
+          "authors": [
+            "{'name': 'Alexandra Lugova', 'institution': 'Institut de Recherche en Gestion et en Economie'}"
+          ],
+          "presenter": "Alexandra Lugova",
+          "paper_id": "paper_82318d53b710031ddcaf",
+          "author_ids": [
+            "person_021063e7bc0b4482b9e9"
+          ]
+        },
+        {
+          "title": "Surqualification et déclassement professionnel au Maroc : déterminants microéconomiques chez les lauréats de la formation professionnelle",
+          "authors": [
+            "{'name': 'Aomar IBOURK', 'institution': \"Cadi Ayyad University, LIREQ-2D: Laboratoire d'Innovation, de Recherche en Economie Quantitative et de Développement Durable., Mohammed VI Polytechnic University Africa Institute for Research in Economics and Social Sciences (AIRESS), Rabat, Morocco., Policy Center for the New South, Rabat, Morocco\"}"
+          ],
+          "presenter": "Aomar IBOURK",
+          "paper_id": "paper_8011bc76eaf26c6c9bde",
+          "author_ids": [
+            "person_d843810af643586dad79"
+          ]
+        },
+        {
+          "title": "Les attentes des recruteurs en matière de soft skills ont-elles une incidence sur la discrimination à l'embauche selon le genre ?",
+          "authors": [
+            "{'name': 'Véronique REMY', 'institution': \"Direction de l'animation de la recherche, des études et des statistiques\"}",
+            "{'name': 'Emilie ARNOULT', 'institution': \"Centre d'études de l'emploi et du travail, Conservatoire national des arts et métiers\"}"
+          ],
+          "presenter": "Véronique REMY",
+          "paper_id": "paper_44c725565c7c5ad6d398",
+          "author_ids": [
+            "person_4b9585e05b0081c836c3",
+            "person_6d6ab7f0570f49752830"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Emilie Arnoult",
+        "institution": ""
+      },
+      "date": "Friday, June 5, 2026",
+      "time": "14:00 - 16:00",
+      "room": "209",
+      "session_id": "session_3b992d174d48ff478ebf"
+    },
+    {
+      "session_title": "Health Economics",
+      "papers": [
+        {
+          "title": "Determinants of smartwatches data sharing with insurers: an international analysis",
+          "authors": [
+            "{'name': 'Anthony Vuillaume', 'institution': 'ENS Paris-Saclay'}",
+            "{'name': 'Denis Charles', 'institution': 'EconomiX'}"
+          ],
+          "presenter": "Anthony Vuillaume",
+          "paper_id": "paper_87264f7add38f134b5d6",
+          "author_ids": [
+            "person_822620c2c4d3f324a539",
+            "person_2b06eb6483e2a647c78a"
+          ]
+        },
+        {
+          "title": "Le fardeau des facteurs de risques psychosociaux : quel impact sur la santé des professionnels de santé hospitaliers ?",
+          "authors": [
+            "{'name': 'Estelle Augé', 'institution': 'Institut de Recherche et Documentation en Economie de la Santé'}"
+          ],
+          "presenter": "Estelle Augé",
+          "paper_id": "paper_5372484a3b18ace09204",
+          "author_ids": [
+            "person_5522397f81815e380bdc"
+          ]
+        },
+        {
+          "title": "Overlapping scopes of practice and competition between health professional groups. The case of sexual and reproductive primary care in France.",
+          "authors": [
+            "{'name': 'Jean-Baptiste Delaye', 'institution': 'beta'}"
+          ],
+          "presenter": "Jean-Baptiste Delaye",
+          "paper_id": "paper_c76e71453243d1ea2b00",
+          "author_ids": [
+            "person_a9cbcaa349f82a3f322e"
+          ]
+        },
+        {
+          "title": "Les effets de l'instauration d'un jour de carence sur les absences pour maladie ordinaire des agents publics territoriaux. Une évaluation sur données administratives",
+          "authors": [
+            "{'name': 'Lanfranchi Joseph', 'institution': \"Laboratoire d'économie mathématique et de microéconomie appliquée, Centre d'études de l'emploi et du travail\"}"
+          ],
+          "presenter": "Lanfranchi Joseph",
+          "paper_id": "paper_f0e889d18a1882cf6151",
+          "author_ids": [
+            "person_d382a41354bf0c7f2077"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "David Margolis",
+        "institution": ""
+      },
+      "date": "Friday, June 5, 2026",
+      "time": "14:00 - 16:00",
+      "room": "211",
+      "session_id": "session_1b371845189bb150c12a"
+    },
+    {
+      "session_title": "Inequalities",
+      "papers": [
+        {
+          "title": "Temporary Internal Migration and Household Diets: Evidence from Nigeria",
+          "authors": [
+            "{'name': 'Adrien Gosselin-Pali', 'institution': 'Université de Namur, CRED'}"
+          ],
+          "presenter": "Adrien Gosselin-Pali",
+          "paper_id": "paper_a5b694da2ac4428ca259",
+          "author_ids": [
+            "person_aa5e9e651f01ee4fc309"
+          ]
+        },
+        {
+          "title": "Multidimensional Poverty in France: Insights from a Preference-Based Measurement Approach",
+          "authors": [
+            "{'name': 'Eleonore Richard', 'institution': \"Université Paris 1 Panthéon-Sorbonne - École d'économie de la Sorbonne\"}"
+          ],
+          "presenter": "Eleonore Richard",
+          "paper_id": "paper_476bded39f9bbbdea5e9",
+          "author_ids": [
+            "person_36b03269fa44693ce428"
+          ]
+        },
+        {
+          "title": "Revisiting Livecycle Expenditure and Income",
+          "authors": [
+            "{'name': 'Thierry Kamionka', 'institution': 'CNRS and CREST (PARIS)'}"
+          ],
+          "presenter": "Thierry Kamionka",
+          "paper_id": "paper_50b9b9c12f996b53bc82",
+          "author_ids": [
+            "person_726f34f1441d7d844146"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Thierry Kamionka",
+        "institution": ""
+      },
+      "date": "Friday, June 5, 2026",
+      "time": "14:00 - 16:00",
+      "room": "UX1 (RDC)",
+      "session_id": "session_cd1ad33d3bd62510e701"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Adélaïde Fadhuile",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_65578d305d5e0cd56499"
+    },
+    {
+      "name": "Emilie Cocco",
+      "institution": "Bureau d'Economie Theorique et Appliquee, Chaire economie du climat",
+      "is_presenter": false,
+      "papers": [
+        "Irrigation and Structural Transformation: Lessons from Half a Century in French Agriculture"
+      ],
+      "institution_raw": "Bureau d'Economie Theorique et Appliquee, Chaire economie du climat",
+      "institutions": [
+        "Bureau d'Economie Theorique et Appliquee, Chaire economie du climat"
+      ],
+      "institution_ids": [
+        "inst_1bc5b2c2cbd96803b0d0"
+      ],
+      "person_id": "person_3f7819a03184556373d0"
+    },
+    {
+      "name": "Fabien Candau",
+      "institution": "Universite de Pau et des Pays de l'Adour",
+      "is_presenter": false,
+      "papers": [
+        "Slow to Hire, Slow to Fire: Labour Adjustment Frictions in French Viticulture"
+      ],
+      "institution_raw": "Universite de Pau et des Pays de l'Adour",
+      "institutions": [
+        "Universite de Pau et des Pays de l'Adour"
+      ],
+      "institution_ids": [
+        "inst_fee1b52d8672c64da8c9"
+      ],
+      "person_id": "person_9d57a060bd41ff0e51a5"
+    },
+    {
+      "name": "Adelaide Fadhuile",
+      "institution": [
+        "Univ. Grenoble Alpes",
+        "CNRS",
+        "INRAE",
+        "Grenoble INP",
+        "GAEL"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Impacts of low pesticides practices on farmers' crop production decision: Estimation based on observed French data"
+      ],
+      "institution_raw": [
+        "Univ. Grenoble Alpes",
+        "CNRS",
+        "INRAE",
+        "Grenoble INP",
+        "GAEL"
+      ],
+      "institutions": [
+        "Univ. Grenoble Alpes",
+        "CNRS",
+        "INRAE",
+        "Grenoble INP",
+        "GAEL"
+      ],
+      "institution_ids": [
+        "inst_ddaa02e4e1652fb209fd",
+        "inst_e6405787e8a9312c207c",
+        "inst_6e5f68d708334350cf6b",
+        "inst_a76d3c97c5824bc9c857",
+        "inst_0ace4decf2640efc86c6"
+      ],
+      "person_id": "person_5e807d452bd1bf3821b1"
+    },
+    {
+      "name": "Florian Moussi-Beylie",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "L'impact du Pass'Sport sur la pratique sportive des jeunes : une évaluation en doubles différences continues"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_ee11690e801ffd74b6d4"
+    },
+    {
+      "name": "Yannick Malalanirina",
+      "institution": [
+        "Centre d'Etudes",
+        "de Recherches sur le Developpement International"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Fostering gender attitudes and behaviors: Evidence from a Sport Education Program"
+      ],
+      "institution_raw": [
+        "Centre d'Etudes",
+        "de Recherches sur le Developpement International"
+      ],
+      "institutions": [
+        "Centre d'Etudes",
+        "de Recherches sur le Developpement International"
+      ],
+      "institution_ids": [
+        "inst_68a0df3c383de8e8bddc",
+        "inst_7d9f4a46199cd334ae11"
+      ],
+      "person_id": "person_85e764898102f93b9980"
+    },
+    {
+      "name": "Diego José Rivera Obón",
+      "institution": "Reseaux Innovation Territoires et Mondialisation",
+      "is_presenter": false,
+      "papers": [
+        "Can Regulation Restore Competitive Balance? Evidence from the Football Transfer Market"
+      ],
+      "institution_raw": "Reseaux Innovation Territoires et Mondialisation",
+      "institutions": [
+        "Reseaux Innovation Territoires et Mondialisation"
+      ],
+      "institution_ids": [
+        "inst_00978e5e9b4845d41418"
+      ],
+      "person_id": "person_0d9165cceb06833d9c6d"
+    },
+    {
+      "name": "Yves Schaeffer",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_6196119cf581528e1c71"
+    },
+    {
+      "name": "Florent Sari",
+      "institution": "ERUDITE",
+      "is_presenter": false,
+      "papers": [
+        "Externality Effects of Building Collapses due to Insufficient Renovation",
+        "Bigger cities, more crime? Lessons from French data"
+      ],
+      "institution_raw": "ERUDITE",
+      "institutions": [
+        "ERUDITE"
+      ],
+      "institution_ids": [
+        "inst_cac6f697cd48ecb7c5d1"
+      ],
+      "person_id": "person_5782df17c3352e99fe74"
+    },
+    {
+      "name": "Chloé DUVIVIER",
+      "institution": "INRAE Umr Territoires",
+      "is_presenter": false,
+      "papers": [
+        "La piétonnisation des centres urbains : quels effets sur les commerces ?"
+      ],
+      "institution_raw": "INRAE Umr Territoires",
+      "institutions": [
+        "INRAE Umr Territoires"
+      ],
+      "institution_ids": [
+        "inst_76449fbcae91544c83cd"
+      ],
+      "person_id": "person_f18b0ea550c6be1a243f"
+    },
+    {
+      "name": "Lionel Védrine",
+      "institution": "INRAE Umr Territoires",
+      "is_presenter": false,
+      "papers": [
+        "La piétonnisation des centres urbains : quels effets sur les commerces ?"
+      ],
+      "institution_raw": "INRAE Umr Territoires",
+      "institutions": [
+        "INRAE Umr Territoires"
+      ],
+      "institution_ids": [
+        "inst_76449fbcae91544c83cd"
+      ],
+      "person_id": "person_d96519fe8a2676503292"
+    },
+    {
+      "name": "Corinne Chaton",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "How has COVID-19 influenced the dynamics of fuel poverty in mainland France"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_986f7679e0a300741355"
+    },
+    {
+      "name": "Rémi Peltier",
+      "institution": [
+        "Universite Grenoble Alpes",
+        "Faculte d'Economie de Grenoble"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Social Housing and Social Diversity in France"
+      ],
+      "institution_raw": [
+        "Universite Grenoble Alpes",
+        "Faculte d'Economie de Grenoble"
+      ],
+      "institutions": [
+        "Universite Grenoble Alpes",
+        "Faculte d'Economie de Grenoble"
+      ],
+      "institution_ids": [
+        "inst_cbfd83f30ca739fdb4f4",
+        "inst_11749dc09405f0864327"
+      ],
+      "person_id": "person_aa9aaee6d2a0cdaa2472"
+    },
+    {
+      "name": "Cécile Gayet",
+      "institution": [
+        "Universite Paris 1 Pantheon-Sorbonne",
+        "Ecole d'economie de la Sorbonne"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Quantifying and understanding imperfect take-up rate of French minimum income"
+      ],
+      "institution_raw": [
+        "Universite Paris 1 Pantheon-Sorbonne",
+        "Ecole d'economie de la Sorbonne"
+      ],
+      "institutions": [
+        "Universite Paris 1 Pantheon-Sorbonne",
+        "Ecole d'economie de la Sorbonne"
+      ],
+      "institution_ids": [
+        "inst_4bd252b2c34f79a6face",
+        "inst_e0ef0bc627b98e791336"
+      ],
+      "person_id": "person_83d3008a5a64d101b11f"
+    },
+    {
+      "name": "Paolo Crosetto",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_3dfb1b175622be912a30"
+    },
+    {
+      "name": "Katharina Lobo",
+      "institution": "Bocconi University (Milan)",
+      "is_presenter": false,
+      "papers": [
+        "Pay Up or Pile Up: Willingness to Pay for Waste Collection Services in Conakry"
+      ],
+      "institution_raw": "Bocconi University (Milan)",
+      "institutions": [
+        "Bocconi University (Milan)"
+      ],
+      "institution_ids": [
+        "inst_42b1f97e8cb1816a6dad"
+      ],
+      "person_id": "person_95979f3ee0430f5af245"
+    },
+    {
+      "name": "Tanguy Richard",
+      "institution": [
+        "IFP Energies nouvelles",
+        "Centre de recherche en economie",
+        "management"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Voting Between Social Justice and Rewarding Pro-environmental Behaviour - A Laboratory Experiment"
+      ],
+      "institution_raw": [
+        "IFP Energies nouvelles",
+        "Centre de recherche en economie",
+        "management"
+      ],
+      "institutions": [
+        "IFP Energies nouvelles",
+        "Centre de recherche en economie",
+        "management"
+      ],
+      "institution_ids": [
+        "inst_61adac814dad61d40ca6",
+        "inst_8b9f541d9347d02e9733",
+        "inst_288965a1f2c883c71bff"
+      ],
+      "person_id": "person_9cc98da04cdfc6138067"
+    },
+    {
+      "name": "Assia Abdelfattah",
+      "institution": "Laboratoire d'Economie Appliquee de Grenoble",
+      "is_presenter": false,
+      "papers": [
+        "The acceptability of carbon taxations and regulation under inequality: An experimental market game"
+      ],
+      "institution_raw": "Laboratoire d'Economie Appliquee de Grenoble",
+      "institutions": [
+        "Laboratoire d'Economie Appliquee de Grenoble"
+      ],
+      "institution_ids": [
+        "inst_1d9206cfe011104c7846"
+      ],
+      "person_id": "person_c72bb68c991c881cd553"
+    },
+    {
+      "name": "Stéphane Lemarié",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_cbc9304662d37944f4d5"
+    },
+    {
+      "name": "Benaissa Larbi",
+      "institution": "Laboratoire d'Economie Appliquee de Grenoble",
+      "is_presenter": false,
+      "papers": [
+        "The Value and Quality of Private Labels in the Agricultural Seed Mixtures Market"
+      ],
+      "institution_raw": "Laboratoire d'Economie Appliquee de Grenoble",
+      "institutions": [
+        "Laboratoire d'Economie Appliquee de Grenoble"
+      ],
+      "institution_ids": [
+        "inst_1d9206cfe011104c7846"
+      ],
+      "person_id": "person_fad769738986ceb90162"
+    },
+    {
+      "name": "Thierry Kamionka",
+      "institution": [
+        "CNRS",
+        "CREST (Paris)"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "About tree growth, climate shocks and forest transaction prices",
+        "Revisiting Livecycle Expenditure and Income"
+      ],
+      "institution_raw": [
+        "CNRS",
+        "CREST (Paris)"
+      ],
+      "institutions": [
+        "CNRS",
+        "CREST (Paris)"
+      ],
+      "institution_ids": [
+        "inst_e6405787e8a9312c207c",
+        "inst_48b80d9ffbb45a31345d"
+      ],
+      "person_id": "person_ff6fe2f1dc89b79e5a1a"
+    },
+    {
+      "name": "Mihai Tivadar",
+      "institution": "Univ. Grenoble Alpes, INRAE, LESSEM",
+      "is_presenter": false,
+      "papers": [
+        "Biophysical and Individual Determinants of Harvesting Decisions by Private Forest Owners: Evidence from a Parcel-Based Survey in France"
+      ],
+      "institution_raw": "Univ. Grenoble Alpes, INRAE, LESSEM",
+      "institutions": [
+        "Univ. Grenoble Alpes, INRAE, LESSEM"
+      ],
+      "institution_ids": [
+        "inst_123404ec6b12ae3cb270"
+      ],
+      "person_id": "person_62c896f5bf45b7180ecd"
+    },
+    {
+      "name": "Thierry Blayac",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_20f1a81f4fbb9a78c6c3"
+    },
+    {
+      "name": "Louis MAROLLEAU",
+      "institution": [
+        "Univ. Lille",
+        "CNRS",
+        "IESEG School of Management",
+        "LEM",
+        "Lille Economie Management"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Do prepared cities weather floods better?"
+      ],
+      "institution_raw": [
+        "Univ. Lille",
+        "CNRS",
+        "IESEG School of Management",
+        "LEM",
+        "Lille Economie Management"
+      ],
+      "institutions": [
+        "Univ. Lille",
+        "CNRS",
+        "IESEG School of Management",
+        "LEM",
+        "Lille Economie Management"
+      ],
+      "institution_ids": [
+        "inst_bb3108c4f4f05d6e52dc",
+        "inst_e6405787e8a9312c207c",
+        "inst_4f2fe43af5fcab3e1037",
+        "inst_6f17fbded209ebec21bc",
+        "inst_edcf8ea38cb0f9120b94"
+      ],
+      "person_id": "person_19635a277236017591da"
+    },
+    {
+      "name": "Florence Lecuit",
+      "institution": "Developpement, Institutions et Modialisation",
+      "is_presenter": false,
+      "papers": [
+        "Child Nutritional Vulnerability to Rainfall Shocks"
+      ],
+      "institution_raw": "Developpement, Institutions et Modialisation",
+      "institutions": [
+        "Developpement, Institutions et Modialisation"
+      ],
+      "institution_ids": [
+        "inst_82a51845ef819a68f54a"
+      ],
+      "person_id": "person_3a336054b36afccd2878"
+    },
+    {
+      "name": "Paul Vertier",
+      "institution": "Banque de France",
+      "is_presenter": false,
+      "papers": [
+        "The Impact of Floods on Firm Performance and Relocation"
+      ],
+      "institution_raw": "Banque de France",
+      "institutions": [
+        "Banque de France"
+      ],
+      "institution_ids": [
+        "inst_1907101b28ae214fa9c8"
+      ],
+      "person_id": "person_fb772c0605e2126898f9"
+    },
+    {
+      "name": "Pierre Uginet",
+      "institution": "Laboratoire d'Economie Appliquee de Grenoble",
+      "is_presenter": false,
+      "papers": [
+        "Meltwater, seasonality and economic activity in South Asia"
+      ],
+      "institution_raw": "Laboratoire d'Economie Appliquee de Grenoble",
+      "institutions": [
+        "Laboratoire d'Economie Appliquee de Grenoble"
+      ],
+      "institution_ids": [
+        "inst_1d9206cfe011104c7846"
+      ],
+      "person_id": "person_0c398338ad471e295268"
+    },
+    {
+      "name": "Liliane Bonnal",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "When Education Misses the Job: Wage Penalties, Mobility, and Early Career Inequality"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_f8cfa0bf4d891ce91e55"
+    },
+    {
+      "name": "Magali Dumontet",
+      "institution": "EconomiX",
+      "is_presenter": false,
+      "papers": [
+        "Occupational Heritability: Mobility, Skills or Networks Barriers to Entry into the Medical Profession"
+      ],
+      "institution_raw": "EconomiX",
+      "institutions": [
+        "EconomiX"
+      ],
+      "institution_ids": [
+        "inst_68e2901691e07eea1d9b"
+      ],
+      "person_id": "person_e7c1441c0bf91384a7b0"
+    },
+    {
+      "name": "Cécile Aubert",
+      "institution": "Bordeaux School of Economics",
+      "is_presenter": false,
+      "papers": [
+        "May employers exploit parental love? Incentives for altruistic agents under moral hazard"
+      ],
+      "institution_raw": "Bordeaux School of Economics",
+      "institutions": [
+        "Bordeaux School of Economics"
+      ],
+      "institution_ids": [
+        "inst_c0972347448e16416c99"
+      ],
+      "person_id": "person_7c9258288cb36752d32c"
+    },
+    {
+      "name": "Arnaud Wittmer",
+      "institution": "Bureau d'Economie Theorique et Appliquee",
+      "is_presenter": false,
+      "papers": [
+        "The Impact of Firm-Level Agreements on Wage Inequalities in France"
+      ],
+      "institution_raw": "Bureau d'Economie Theorique et Appliquee",
+      "institutions": [
+        "Bureau d'Economie Theorique et Appliquee"
+      ],
+      "institution_ids": [
+        "inst_c2039f53ca07a195afdb"
+      ],
+      "person_id": "person_940f9b269947cb0d14b1"
+    },
+    {
+      "name": "Quitterie Roquebert",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "How do physician prices and activity respond to competition? The role of the shortage context"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_0398721a4ffce75e5ba5"
+    },
+    {
+      "name": "Gaëtan Ménard",
+      "institution": [
+        "Centre de Recherche en Economie et Statistique",
+        "Ecole Nationale de la Statistique et de l'Administration Economique"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Patients Relocation and Hospital Responses to Hospital Closures: Evidence from France"
+      ],
+      "institution_raw": [
+        "Centre de Recherche en Economie et Statistique",
+        "Ecole Nationale de la Statistique et de l'Administration Economique"
+      ],
+      "institutions": [
+        "Centre de Recherche en Economie et Statistique",
+        "Ecole Nationale de la Statistique et de l'Administration Economique"
+      ],
+      "institution_ids": [
+        "inst_5e531cb9e192d1e15666",
+        "inst_310acbacccc8205a771b"
+      ],
+      "person_id": "person_b33430f8d86c413a0f05"
+    },
+    {
+      "name": "Emilie Chen",
+      "institution": "Ecole des Hautes Etudes en Sante Publique (EHESP)",
+      "is_presenter": false,
+      "papers": [
+        "Prendre soin des soignants : quel est le coût de l'inaction ? Résultats d'une enquête sur l'absentéisme et le présentéisme dans les hôpitaux français"
+      ],
+      "institution_raw": "Ecole des Hautes Etudes en Sante Publique (EHESP)",
+      "institutions": [
+        "Ecole des Hautes Etudes en Sante Publique (EHESP)"
+      ],
+      "institution_ids": [
+        "inst_962828b4bc0ae767bffd"
+      ],
+      "person_id": "person_2b6a8d7be61bbb364f2b"
+    },
+    {
+      "name": "Dylan Martin-Lapoirie",
+      "institution": "Universite Paris 1 Pantheon-Sorbonne",
+      "is_presenter": false,
+      "papers": [
+        "Working conditions of self-employed nurses: implications for the supply of care from 2019 to 2025?"
+      ],
+      "institution_raw": "Universite Paris 1 Pantheon-Sorbonne",
+      "institutions": [
+        "Universite Paris 1 Pantheon-Sorbonne"
+      ],
+      "institution_ids": [
+        "inst_4bd252b2c34f79a6face"
+      ],
+      "person_id": "person_245bbcfb81fceec5c240"
+    },
+    {
+      "name": "Nathalie Havet",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_79178192561f372d6458"
+    },
+    {
+      "name": "Andrea Rangel Guevara",
+      "institution": "Institut de Recherche en Gestion et Economie",
+      "is_presenter": false,
+      "papers": [
+        "Mobility Gini: distributional effects of climate policies through transportation choices"
+      ],
+      "institution_raw": "Institut de Recherche en Gestion et Economie",
+      "institutions": [
+        "Institut de Recherche en Gestion et Economie"
+      ],
+      "institution_ids": [
+        "inst_ee3d4b188457e29eef7e"
+      ],
+      "person_id": "person_d44b05f868a4720e9ffd"
+    },
+    {
+      "name": "Alex Newnham",
+      "institution": "Reseaux Innovation Territoires et Mondialisation",
+      "is_presenter": false,
+      "papers": [
+        "Beyond Stickiness: Unravelling the Complexities of Worker Mobility and Occupational Switching"
+      ],
+      "institution_raw": "Reseaux Innovation Territoires et Mondialisation",
+      "institutions": [
+        "Reseaux Innovation Territoires et Mondialisation"
+      ],
+      "institution_ids": [
+        "inst_00978e5e9b4845d41418"
+      ],
+      "person_id": "person_a749ef2b16a51631d835"
+    },
+    {
+      "name": "Maël Jammes",
+      "institution": [
+        "Center for Environmental Economics",
+        "Montpellier"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Trapped In Congestion? The Impact Of Truck Traffic On Local Workers"
+      ],
+      "institution_raw": [
+        "Center for Environmental Economics",
+        "Montpellier"
+      ],
+      "institutions": [
+        "Center for Environmental Economics",
+        "Montpellier"
+      ],
+      "institution_ids": [
+        "inst_eb13cd1c619e1f5103c2",
+        "inst_bbd8cfcd79653592d7ff"
+      ],
+      "person_id": "person_a83c5581b78b679e20e0"
+    },
+    {
+      "name": "Mila Le Morvan-Chevestre",
+      "institution": "Laboratoire Amenagement Economie Transport",
+      "is_presenter": false,
+      "papers": [
+        "La colocation étudiante favorise-t-elle le covoiturage domicile-campus ? Intercations entre pratiques de l'économie du partage"
+      ],
+      "institution_raw": "Laboratoire Amenagement Economie Transport",
+      "institutions": [
+        "Laboratoire Amenagement Economie Transport"
+      ],
+      "institution_ids": [
+        "inst_77892d481bad8ff5f280"
+      ],
+      "person_id": "person_f4a5db5e6a8072768453"
+    },
+    {
+      "name": "Hélène Bouscasse",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Too Hot to Stay? Causal Evidence of Heatwaves on Residential Mobility"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_24c5524eb4d6fc03d981"
+    },
+    {
+      "name": "Aditi Kharb",
+      "institution": "University College Dublin",
+      "is_presenter": false,
+      "papers": [
+        "Beyond Rainfall: Labor, Livelihoods, and the Hidden Costs of Drought"
+      ],
+      "institution_raw": "University College Dublin",
+      "institutions": [
+        "University College Dublin"
+      ],
+      "institution_ids": [
+        "inst_4cdbeb4bb5d94d04b71a"
+      ],
+      "person_id": "person_ba5c4e1b64ad910a2445"
+    },
+    {
+      "name": "Emile Chaput",
+      "institution": "Centre International de Recherche sur l'Environnement et le Developpement",
+      "is_presenter": false,
+      "papers": [
+        "Hot weather worsens anemia: evidence from Indonesian panel data"
+      ],
+      "institution_raw": "Centre International de Recherche sur l'Environnement et le Developpement",
+      "institutions": [
+        "Centre International de Recherche sur l'Environnement et le Developpement"
+      ],
+      "institution_ids": [
+        "inst_e19b1633d18862a4f228"
+      ],
+      "person_id": "person_5fe3623602acd80999c3"
+    },
+    {
+      "name": "Olivier Bonroy",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Vertical Control in the Presence of Intertemporal Externalities from Recycling"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_b08e364ac81655afba38"
+    },
+    {
+      "name": "Vincent Jardine",
+      "institution": "Sciences Po, Departement d'economie",
+      "is_presenter": false,
+      "papers": [
+        "The newer the better? Electoral turnovers and public procurement outcomes: evidence from French municipalities"
+      ],
+      "institution_raw": "Sciences Po, Departement d'economie",
+      "institutions": [
+        "Sciences Po, Departement d'economie"
+      ],
+      "institution_ids": [
+        "inst_19c6dff119ce8ac798b5"
+      ],
+      "person_id": "person_d33feab749ff083594b1"
+    },
+    {
+      "name": "Ivan Marin",
+      "institution": "Institut Agro Dijon",
+      "is_presenter": false,
+      "papers": [
+        "Dynamic effects of antitrust enforcement: The case of the antitrust inquiry in Quebec, Canada"
+      ],
+      "institution_raw": "Institut Agro Dijon",
+      "institutions": [
+        "Institut Agro Dijon"
+      ],
+      "institution_ids": [
+        "inst_5fb0dead0504b81c1410"
+      ],
+      "person_id": "person_6afb2e5a960d0e6408b5"
+    },
+    {
+      "name": "Véronique Simonet",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_b47478a807f157d10c5a"
+    },
+    {
+      "name": "Melchior Clerc",
+      "institution": [
+        "Centre d'Etudes",
+        "de Recherches sur le Developpement International"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Facing Pressure, Choosing Distance: Female Genital Cutting and Girls' Mobility in Sub-Saharan Africa"
+      ],
+      "institution_raw": [
+        "Centre d'Etudes",
+        "de Recherches sur le Developpement International"
+      ],
+      "institutions": [
+        "Centre d'Etudes",
+        "de Recherches sur le Developpement International"
+      ],
+      "institution_ids": [
+        "inst_68a0df3c383de8e8bddc",
+        "inst_7d9f4a46199cd334ae11"
+      ],
+      "person_id": "person_3eb14c5576b8e26c4f15"
+    },
+    {
+      "name": "Adrien VALLETTE",
+      "institution": "Centre de Recherche en Economie et Statistique",
+      "is_presenter": false,
+      "papers": [
+        "The Serial Monogamist and the Involuntary Celibate: How Divorce Shapes the Gender Gap in Childlessness"
+      ],
+      "institution_raw": "Centre de Recherche en Economie et Statistique",
+      "institutions": [
+        "Centre de Recherche en Economie et Statistique"
+      ],
+      "institution_ids": [
+        "inst_5e531cb9e192d1e15666"
+      ],
+      "person_id": "person_c3a458f55360889f0c13"
+    },
+    {
+      "name": "Mikaël Pasternak",
+      "institution": "Universite de Lille",
+      "is_presenter": false,
+      "papers": [
+        "Cultural Shock Transmission and Sense of Home among Second Generation Immigrants"
+      ],
+      "institution_raw": "Universite de Lille",
+      "institutions": [
+        "Universite de Lille"
+      ],
+      "institution_ids": [
+        "inst_408c04ca7df1b1e7ed20"
+      ],
+      "person_id": "person_c7e82fbc0a75a032b563"
+    },
+    {
+      "name": "Dorgyles Kouakou",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_2a7aa9621dc3f9e98be1"
+    },
+    {
+      "name": "Louis Levy-Garboua",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_e0ebc4d79626350728e1"
+    },
+    {
+      "name": "Théo Savey",
+      "institution": [
+        "Centre d'Economie de l'Environnement",
+        "Montpellier"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Who Can Be Nudged? Experimental Evidence on Social Norms and Locus of Control"
+      ],
+      "institution_raw": [
+        "Centre d'Economie de l'Environnement",
+        "Montpellier"
+      ],
+      "institutions": [
+        "Centre d'Economie de l'Environnement",
+        "Montpellier"
+      ],
+      "institution_ids": [
+        "inst_17a22a26942ae398bd75",
+        "inst_bbd8cfcd79653592d7ff"
+      ],
+      "person_id": "person_3a58b598a2ae00bb6c3d"
+    },
+    {
+      "name": "Anaëlle DENIEUL--BARBOT",
+      "institution": "Centre d'economie et de sociologie rurales appliquees a l'agriculture et aux espaces ruraux",
+      "is_presenter": false,
+      "papers": [
+        "Do Educational Workshops Enhance the Effects of Targeted Food Vouchers? Evidence from a Randomized Controlled Trial"
+      ],
+      "institution_raw": "Centre d'economie et de sociologie rurales appliquees a l'agriculture et aux espaces ruraux",
+      "institutions": [
+        "Centre d'economie et de sociologie rurales appliquees a l'agriculture et aux espaces ruraux"
+      ],
+      "institution_ids": [
+        "inst_1c3df347c96b4e12f1cc"
+      ],
+      "person_id": "person_505abdaf24b45378fa1c"
+    },
+    {
+      "name": "Louis Lévy-Garboua",
+      "institution": [
+        "Universite Paris 1 Pantheon-Sorbonne",
+        "Paris-Jourdan Sciences Economiques",
+        "Universite Paris 1",
+        "Pantheon-Sorbonne",
+        "Centre interuniversitaire de recherche en analyse des organisations"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Intuitive rationality: A theory of cognitive biases in riskless and risky decisions"
+      ],
+      "institution_raw": [
+        "Universite Paris 1 Pantheon-Sorbonne",
+        "Paris-Jourdan Sciences Economiques",
+        "Universite Paris 1",
+        "Pantheon-Sorbonne",
+        "Centre interuniversitaire de recherche en analyse des organisations"
+      ],
+      "institutions": [
+        "Universite Paris 1 Pantheon-Sorbonne",
+        "Paris-Jourdan Sciences Economiques",
+        "Universite Paris 1",
+        "Pantheon-Sorbonne",
+        "Centre interuniversitaire de recherche en analyse des organisations"
+      ],
+      "institution_ids": [
+        "inst_4bd252b2c34f79a6face",
+        "inst_ef4078085306cfe2544a",
+        "inst_91ae8b0fad86debc5103",
+        "inst_04df787ae1ae5ca792ff",
+        "inst_0bddc0476fb4b01e3c0e"
+      ],
+      "person_id": "person_a4370d5e588bc4506be3"
+    },
+    {
+      "name": "Marianne Lefebvre",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Combined social norms: when meters matter !"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_ed1c24d5acf87027f2d2"
+    },
+    {
+      "name": "Komlavi II Adjegan",
+      "institution": "LEDa, UMR DIAL-IRD",
+      "is_presenter": false,
+      "papers": [
+        "Modeling Household Water Source Choice in a Water-Rich Context: Evidence from Peri-Urban Kinshasa, DRC."
+      ],
+      "institution_raw": "LEDa, UMR DIAL-IRD",
+      "institutions": [
+        "LEDa, UMR DIAL-IRD"
+      ],
+      "institution_ids": [
+        "inst_70e59ecdc73d15919c20"
+      ],
+      "person_id": "person_afde111cf665d07e4db6"
+    },
+    {
+      "name": "Ngoc Thao NOET",
+      "institution": [
+        "Universite Gustave Eiffel, Theorie et Evaluation des Politiques Publiques (TEPP",
+        "FR 2042)"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Changer les habitudes par l'accompagnement : preuves des programmes de réduction d'énergie"
+      ],
+      "institution_raw": [
+        "Universite Gustave Eiffel, Theorie et Evaluation des Politiques Publiques (TEPP",
+        "FR 2042)"
+      ],
+      "institutions": [
+        "Universite Gustave Eiffel, Theorie et Evaluation des Politiques Publiques (TEPP",
+        "FR 2042)"
+      ],
+      "institution_ids": [
+        "inst_75f41105e465e992c5e7",
+        "inst_3b2767d3bb0538d6d7d8"
+      ],
+      "person_id": "person_7f80d56017b81b73f5a6"
+    },
+    {
+      "name": "Walid GUENBIB",
+      "institution": "Gestion de l'Eau, Acteurs, Usages",
+      "is_presenter": false,
+      "papers": [
+        "Determinants of drinking water consumption in Mediterranean France: contribution of pricing and non-pricing measures"
+      ],
+      "institution_raw": "Gestion de l'Eau, Acteurs, Usages",
+      "institutions": [
+        "Gestion de l'Eau, Acteurs, Usages"
+      ],
+      "institution_ids": [
+        "inst_7688cabcdaf0e3f123ae"
+      ],
+      "person_id": "person_b5a5eef00edbd16b7cf0"
+    },
+    {
+      "name": "Sylvain Mignot",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Creators' Commenting strategies on Youtube."
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_bb9f37f707d4d1bb1677"
+    },
+    {
+      "name": "Mathilde Aubouin",
+      "institution": [
+        "GAEL",
+        "University of Grenoble Alpes"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Environmental and economic trade-offs in datacenter location under jurisdictional competition"
+      ],
+      "institution_raw": [
+        "GAEL",
+        "University of Grenoble Alpes"
+      ],
+      "institutions": [
+        "GAEL",
+        "University of Grenoble Alpes"
+      ],
+      "institution_ids": [
+        "inst_0ace4decf2640efc86c6",
+        "inst_e9b0c597a8e859f7753c"
+      ],
+      "person_id": "person_4aac0c9bbbac7f336b79"
+    },
+    {
+      "name": "Christos Constantatos",
+      "institution": "University of Macedonia",
+      "is_presenter": false,
+      "papers": [
+        "Data Acquisition, Price Discrimination and Endogenous Consumer Privacy"
+      ],
+      "institution_raw": "University of Macedonia",
+      "institutions": [
+        "University of Macedonia"
+      ],
+      "institution_ids": [
+        "inst_af514756c7fda9d3524f"
+      ],
+      "person_id": "person_4f24c9f0133a637083de"
+    },
+    {
+      "name": "Pascal Favard",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Aide de long terme, dépression et solitude : effets très contrastés entre hommes et femmes"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_c9352f79ae3707082b61"
+    },
+    {
+      "name": "Théo Denis",
+      "institution": "Laboratoire d'economie mathematique et de microeconomie appliquee",
+      "is_presenter": false,
+      "papers": [
+        "All work and no rest makes Jack a sick boy : A causal analysis of sickness absence and presenteeism on health"
+      ],
+      "institution_raw": "Laboratoire d'economie mathematique et de microeconomie appliquee",
+      "institutions": [
+        "Laboratoire d'economie mathematique et de microeconomie appliquee"
+      ],
+      "institution_ids": [
+        "inst_20b8d64b61aebbfb2aa8"
+      ],
+      "person_id": "person_e2d3f2d2501c96a30599"
+    },
+    {
+      "name": "Anais Cheneau",
+      "institution": "Laboratoire Interdisciplinaire de Recherche Appliquee en Economie de la Sante",
+      "is_presenter": false,
+      "papers": [
+        "Caregiving, mental health and familial norms: Evidence from a matched sample of French adult children"
+      ],
+      "institution_raw": "Laboratoire Interdisciplinaire de Recherche Appliquee en Economie de la Sante",
+      "institutions": [
+        "Laboratoire Interdisciplinaire de Recherche Appliquee en Economie de la Sante"
+      ],
+      "institution_ids": [
+        "inst_076e758a49f2e08b9f29"
+      ],
+      "person_id": "person_7f336afb9324d9149468"
+    },
+    {
+      "name": "Audrey Glass",
+      "institution": [
+        "Univ. Lille",
+        "CNRS",
+        "IESEG School of Management",
+        "UMR 9221",
+        "LEM",
+        "Lille Economie Management"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Population Preferences for the Diagnosis of Chronic Obstructive Pulmonary Disease: a Discrete Choice Experiment"
+      ],
+      "institution_raw": [
+        "Univ. Lille",
+        "CNRS",
+        "IESEG School of Management",
+        "UMR 9221",
+        "LEM",
+        "Lille Economie Management"
+      ],
+      "institutions": [
+        "Univ. Lille",
+        "CNRS",
+        "IESEG School of Management",
+        "UMR 9221",
+        "LEM",
+        "Lille Economie Management"
+      ],
+      "institution_ids": [
+        "inst_bb3108c4f4f05d6e52dc",
+        "inst_e6405787e8a9312c207c",
+        "inst_4f2fe43af5fcab3e1037",
+        "inst_5fd3a1a1c1248da0f95b",
+        "inst_6f17fbded209ebec21bc",
+        "inst_edcf8ea38cb0f9120b94"
+      ],
+      "person_id": "person_6fa79e2817b7c0bed557"
+    },
+    {
+      "name": "Manon Garrouste",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "When education and urban policies overlap: Effect on academic achievement"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_b2000c6790d1edeba871"
+    },
+    {
+      "name": "Alberto Corsini",
+      "institution": "Spanish National Research Council (Madrid)",
+      "is_presenter": false,
+      "papers": [
+        "Structuring PhD Programs: More control, better outcomes?"
+      ],
+      "institution_raw": "Spanish National Research Council (Madrid)",
+      "institutions": [
+        "Spanish National Research Council (Madrid)"
+      ],
+      "institution_ids": [
+        "inst_1c67c9fe86869f8dc653"
+      ],
+      "person_id": "person_0cb65c5efb1a4492f91d"
+    },
+    {
+      "name": "Sophie Panel",
+      "institution": [
+        "Sciences Po Grenoble",
+        "Universite Grenoble Alpes"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "The ambiguous effects of recreational marijuana laws on school performance"
+      ],
+      "institution_raw": [
+        "Sciences Po Grenoble",
+        "Universite Grenoble Alpes"
+      ],
+      "institutions": [
+        "Sciences Po Grenoble",
+        "Universite Grenoble Alpes"
+      ],
+      "institution_ids": [
+        "inst_c09b8471f6628e2a0d63",
+        "inst_cbfd83f30ca739fdb4f4"
+      ],
+      "person_id": "person_976f259d6907a4fbfb7d"
+    },
+    {
+      "name": "Moussa Kheddache",
+      "institution": "Equipe de Recherche sur l'Utilisation des Donnees Individuelles en lien avec la Theorie Economique",
+      "is_presenter": false,
+      "papers": [
+        "Les cités éducatives, entre éducation prioritaire et politique de la ville : une première évaluation."
+      ],
+      "institution_raw": "Equipe de Recherche sur l'Utilisation des Donnees Individuelles en lien avec la Theorie Economique",
+      "institutions": [
+        "Equipe de Recherche sur l'Utilisation des Donnees Individuelles en lien avec la Theorie Economique"
+      ],
+      "institution_ids": [
+        "inst_2df6c3c613694c10a89a"
+      ],
+      "person_id": "person_8bc4f4daaaa35434878b"
+    },
+    {
+      "name": "Bérangère Legendre",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Impact of Teleworking on Greenhouse Gas Emissions: A Doubly Robust Difference-in-Differences Analysis Using French Data"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_9282b2ca347a6273dcc9"
+    },
+    {
+      "name": "ROMAIN GATÉ",
+      "institution": "Universite Paris Dauphine-PSL",
+      "is_presenter": false,
+      "papers": [
+        "Temps de trajet en heure de pointe et formes urbaines: cas d'étude sur les aires urbaines françaises"
+      ],
+      "institution_raw": "Universite Paris Dauphine-PSL",
+      "institutions": [
+        "Universite Paris Dauphine-PSL"
+      ],
+      "institution_ids": [
+        "inst_00d93a4da88467b51356"
+      ],
+      "person_id": "person_55d1de2f673547f2d39f"
+    },
+    {
+      "name": "Maïté Stephan",
+      "institution": [
+        "Centre de recherche en economie",
+        "management"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "How much individuals are willing to pay to save travel time and improve reliability?"
+      ],
+      "institution_raw": [
+        "Centre de recherche en economie",
+        "management"
+      ],
+      "institutions": [
+        "Centre de recherche en economie",
+        "management"
+      ],
+      "institution_ids": [
+        "inst_8b9f541d9347d02e9733",
+        "inst_288965a1f2c883c71bff"
+      ],
+      "person_id": "person_db6c76c632e06e73f859"
+    },
+    {
+      "name": "Thibaut Lapeyre",
+      "institution": "Paris School of Economics",
+      "is_presenter": false,
+      "papers": [
+        "Fairness, Pricing, and Modal Shift: Behavioral Perspectives on Urban Toll Acceptability"
+      ],
+      "institution_raw": "Paris School of Economics",
+      "institutions": [
+        "Paris School of Economics"
+      ],
+      "institution_ids": [
+        "inst_35d2c919e87506461ccd"
+      ],
+      "person_id": "person_e55878de4a678f4d5cd9"
+    },
+    {
+      "name": "Julien Salanié",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_35a54a864ac317562f7c"
+    },
+    {
+      "name": "Franck VIROLEAU",
+      "institution": "Laboratoire d'Economie Rouen Normandie",
+      "is_presenter": false,
+      "papers": [
+        "Limites de l'effet de saillance après un accident industriel majeur : évidence empirique suite à l'incendie Lubrizol"
+      ],
+      "institution_raw": "Laboratoire d'Economie Rouen Normandie",
+      "institutions": [
+        "Laboratoire d'Economie Rouen Normandie"
+      ],
+      "institution_ids": [
+        "inst_d914ccb58db93f02986c"
+      ],
+      "person_id": "person_ff0e746e2c3acd229d0c"
+    },
+    {
+      "name": "Sébastien Carrère",
+      "institution": "Laboratoire d'Economie Appliquee de Grenoble",
+      "is_presenter": false,
+      "papers": [
+        "Choosing Homes, Facing Hazards: Evidence on Environmental Risk, their Perception and Location Decisions"
+      ],
+      "institution_raw": "Laboratoire d'Economie Appliquee de Grenoble",
+      "institutions": [
+        "Laboratoire d'Economie Appliquee de Grenoble"
+      ],
+      "institution_ids": [
+        "inst_1d9206cfe011104c7846"
+      ],
+      "person_id": "person_36ebb2c3c6661a240c25"
+    },
+    {
+      "name": "JULIEN SALANIE",
+      "institution": [
+        "UMR 5824",
+        "GATE London School of Economics and Political Science (LSE)"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Do Headlines Clean Beaches? Media Pressure, Property Values, and Pollution Mitigation in France"
+      ],
+      "institution_raw": [
+        "UMR 5824",
+        "GATE London School of Economics and Political Science (LSE)"
+      ],
+      "institutions": [
+        "UMR 5824",
+        "GATE London School of Economics and Political Science (LSE)"
+      ],
+      "institution_ids": [
+        "inst_186816415b4dfb2b584c",
+        "inst_e946a5e8cfc95381c483"
+      ],
+      "person_id": "person_9c08c935812da91771b7"
+    },
+    {
+      "name": "Nandeeta Neerunjun",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Optimal electricity consumption and storage under short-term renewable supply variability"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_fbd26306a441d02a2537"
+    },
+    {
+      "name": "Sylvain Belrose",
+      "institution": [
+        "Climate Economics Chair",
+        "Universite Paris Nanterre",
+        "EDF Recherche et Developpement"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Green Innovation Beyond Patents: Technological Frontiers and Industrial Decarbonization in the EU ETS"
+      ],
+      "institution_raw": [
+        "Climate Economics Chair",
+        "Universite Paris Nanterre",
+        "EDF Recherche et Developpement"
+      ],
+      "institutions": [
+        "Climate Economics Chair",
+        "Universite Paris Nanterre",
+        "EDF Recherche et Developpement"
+      ],
+      "institution_ids": [
+        "inst_e08e26ca04b2dcd970e8",
+        "inst_75dcd41262dc48e3cc3e",
+        "inst_063d56bdff1fdd0af191"
+      ],
+      "person_id": "person_a7a131212489a5dc1492"
+    },
+    {
+      "name": "Laetitia Challe",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_2a7975269d98e99480f7"
+    },
+    {
+      "name": "Eloïse Menestrier",
+      "institution": "Institut national d'etudes demographiques",
+      "is_presenter": false,
+      "papers": [
+        "Hiring Effects of the Disability Employment Quota: A Study of Quota Coverage Expansion"
+      ],
+      "institution_raw": "Institut national d'etudes demographiques",
+      "institutions": [
+        "Institut national d'etudes demographiques"
+      ],
+      "institution_ids": [
+        "inst_6f9fa7b98d769f26643b"
+      ],
+      "person_id": "person_e25d8b3a804e109de11c"
+    },
+    {
+      "name": "Soukaina Ragbi",
+      "institution": "Centre de recherche en economie de Grenoble",
+      "is_presenter": false,
+      "papers": [
+        "Croissance salariale différenciée et inégalités persistantes au Maroc : une analyse microéconométrique des déterminants dans le secteur privé formel"
+      ],
+      "institution_raw": "Centre de recherche en economie de Grenoble",
+      "institutions": [
+        "Centre de recherche en economie de Grenoble"
+      ],
+      "institution_ids": [
+        "inst_007d7a064be9aa02c88b"
+      ],
+      "person_id": "person_46b1a16d0a7b2d10fda8"
+    },
+    {
+      "name": "Aurélien Boyer",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_21f7f5e8b2235c470e68"
+    },
+    {
+      "name": "OUSMANE MARIKO",
+      "institution": "Faculte des Sciences Economiques et de Gestion de Bamako",
+      "is_presenter": false,
+      "papers": [
+        "Conflits armés et travail des enfants au Mali: une analyse microéconométrique"
+      ],
+      "institution_raw": "Faculte des Sciences Economiques et de Gestion de Bamako",
+      "institutions": [
+        "Faculte des Sciences Economiques et de Gestion de Bamako"
+      ],
+      "institution_ids": [
+        "inst_26e2c7a647cea045aa89"
+      ],
+      "person_id": "person_ef9dc2ff5ad3e11de32f"
+    },
+    {
+      "name": "Mohamed NIARE",
+      "institution": "Faculte des Sciences Economiques et de Gestion de Bamako",
+      "is_presenter": false,
+      "papers": [
+        "Conflits armés et travail des enfants au Mali: une analyse microéconométrique"
+      ],
+      "institution_raw": "Faculte des Sciences Economiques et de Gestion de Bamako",
+      "institutions": [
+        "Faculte des Sciences Economiques et de Gestion de Bamako"
+      ],
+      "institution_ids": [
+        "inst_26e2c7a647cea045aa89"
+      ],
+      "person_id": "person_95a884512c5fa4f4044c"
+    },
+    {
+      "name": "Sodavann Hak",
+      "institution": [
+        "Groupe d'Analyse et de Theorie Economique Lyon",
+        "Saint-Etienne"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "The Impact of Decentralization on Subjective Well-being: Evidence from Indonesia"
+      ],
+      "institution_raw": [
+        "Groupe d'Analyse et de Theorie Economique Lyon",
+        "Saint-Etienne"
+      ],
+      "institutions": [
+        "Groupe d'Analyse et de Theorie Economique Lyon",
+        "Saint-Etienne"
+      ],
+      "institution_ids": [
+        "inst_316d26aabadc6a53847b",
+        "inst_96ffaac80dac0016a91e"
+      ],
+      "person_id": "person_0e0f28f5f7bf5f4327ca"
+    },
+    {
+      "name": "Aurelien Boyer",
+      "institution": [
+        "CES",
+        "Universite Paris 1 Pantheon-Sorbonne"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Contrôle et sanction des bénéficiaires du RSA : les disparités départementales selon l'orientation politique"
+      ],
+      "institution_raw": [
+        "CES",
+        "Universite Paris 1 Pantheon-Sorbonne"
+      ],
+      "institutions": [
+        "CES",
+        "Universite Paris 1 Pantheon-Sorbonne"
+      ],
+      "institution_ids": [
+        "inst_48dd969488eb543b329e",
+        "inst_4bd252b2c34f79a6face"
+      ],
+      "person_id": "person_b37e96e17af4c82fb294"
+    },
+    {
+      "name": "Carole Treibich",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_507ac5f967b67086f248"
+    },
+    {
+      "name": "Julie Robin",
+      "institution": [
+        "Universite Rouen Normandie",
+        "EDF R&D"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Do prosumers shift consumption ? Empirical evidence from Non-Residential firms under net-billing tariff"
+      ],
+      "institution_raw": [
+        "Universite Rouen Normandie",
+        "EDF R&D"
+      ],
+      "institutions": [
+        "Universite Rouen Normandie",
+        "EDF R&D"
+      ],
+      "institution_ids": [
+        "inst_9dff1a7e39787989b11e",
+        "inst_01f9873811343ec96839"
+      ],
+      "person_id": "person_a54a773b62d154a04d9f"
+    },
+    {
+      "name": "Nicolas Posso Gonzalez",
+      "institution": "Aix-Marseille Sciences Economiques",
+      "is_presenter": false,
+      "papers": [
+        "L'expérience et la taille importent-ils ? Critères de choix d'un véhicule électrique"
+      ],
+      "institution_raw": "Aix-Marseille Sciences Economiques",
+      "institutions": [
+        "Aix-Marseille Sciences Economiques"
+      ],
+      "institution_ids": [
+        "inst_2d0d3d7cef92c4aab1eb"
+      ],
+      "person_id": "person_d9243a9475f1c4cd1776"
+    },
+    {
+      "name": "Laureen Deman",
+      "institution": "Laboratoire d'Economie Appliquee de Grenoble",
+      "is_presenter": false,
+      "papers": [
+        "Interaction of market-power exercise between day-ahead and real-time markets for energy and reserves"
+      ],
+      "institution_raw": "Laboratoire d'Economie Appliquee de Grenoble",
+      "institutions": [
+        "Laboratoire d'Economie Appliquee de Grenoble"
+      ],
+      "institution_ids": [
+        "inst_1d9206cfe011104c7846"
+      ],
+      "person_id": "person_55458f5f54170459d0bb"
+    },
+    {
+      "name": "Ariane Bousquet",
+      "institution": "Laboratoire Amenagement Economie Transports",
+      "is_presenter": false,
+      "papers": [
+        "Subsidizing EVs: the role of vertical and horizontal preferences"
+      ],
+      "institution_raw": "Laboratoire Amenagement Economie Transports",
+      "institutions": [
+        "Laboratoire Amenagement Economie Transports"
+      ],
+      "institution_ids": [
+        "inst_b7c69cb51be09050caec"
+      ],
+      "person_id": "person_5832f04a09554dd30b74"
+    },
+    {
+      "name": "Emilie Arnoult",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_120d537f422ed65be38c"
+    },
+    {
+      "name": "Pauline MILLE",
+      "institution": [
+        "Centre de recherche en economie",
+        "management"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Electoral Competition and Women's Party Leadership: The Case of French Municipalities"
+      ],
+      "institution_raw": [
+        "Centre de recherche en economie",
+        "management"
+      ],
+      "institutions": [
+        "Centre de recherche en economie",
+        "management"
+      ],
+      "institution_ids": [
+        "inst_8b9f541d9347d02e9733",
+        "inst_288965a1f2c883c71bff"
+      ],
+      "person_id": "person_0ff07a40205493f6e63b"
+    },
+    {
+      "name": "Alexandra Lugova",
+      "institution": "Institut de Recherche en Gestion et en Economie",
+      "is_presenter": false,
+      "papers": [
+        "Does gender pay gap matter? Relative position, transparency, and well-being"
+      ],
+      "institution_raw": "Institut de Recherche en Gestion et en Economie",
+      "institutions": [
+        "Institut de Recherche en Gestion et en Economie"
+      ],
+      "institution_ids": [
+        "inst_53ffcb360efc24a96e41"
+      ],
+      "person_id": "person_d075c88673973221ab90"
+    },
+    {
+      "name": "Aomar IBOURK",
+      "institution": [
+        "Cadi Ayyad University",
+        "LIREQ-2D: Laboratoire d'Innovation",
+        "de Recherche en Economie Quantitative et de Developpement Durable",
+        "Mohammed VI Polytechnic University Africa Institute for Research in Economics",
+        "Social Sciences (AIRESS)",
+        "Rabat",
+        "Morocco",
+        "Policy Center for the New South"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Surqualification et déclassement professionnel au Maroc : déterminants microéconomiques chez les lauréats de la formation professionnelle"
+      ],
+      "institution_raw": [
+        "Cadi Ayyad University",
+        "LIREQ-2D: Laboratoire d'Innovation",
+        "de Recherche en Economie Quantitative et de Developpement Durable",
+        "Mohammed VI Polytechnic University Africa Institute for Research in Economics",
+        "Social Sciences (AIRESS)",
+        "Rabat",
+        "Morocco",
+        "Policy Center for the New South"
+      ],
+      "institutions": [
+        "Cadi Ayyad University",
+        "LIREQ-2D: Laboratoire d'Innovation",
+        "de Recherche en Economie Quantitative et de Developpement Durable",
+        "Mohammed VI Polytechnic University Africa Institute for Research in Economics",
+        "Social Sciences (AIRESS)",
+        "Rabat",
+        "Morocco",
+        "Policy Center for the New South"
+      ],
+      "institution_ids": [
+        "inst_b1ef4b1c1d54fc2951d5",
+        "inst_73946d09899ffdb23a96",
+        "inst_cd5fc5e9d0cc1550978a",
+        "inst_26711c3f83355ef7e45d",
+        "inst_8048154da62b7aaba082",
+        "inst_f5a8e4f4934888dfd595",
+        "inst_52118e19d4efe87556e2",
+        "inst_fe336599d8b2a4ae1efa"
+      ],
+      "person_id": "person_4f0e892eec13ea58d067"
+    },
+    {
+      "name": "Véronique REMY",
+      "institution": "Direction de l'animation de la recherche, des etudes et des statistiques",
+      "is_presenter": false,
+      "papers": [
+        "Les attentes des recruteurs en matière de soft skills ont-elles une incidence sur la discrimination à l'embauche selon le genre ?"
+      ],
+      "institution_raw": "Direction de l'animation de la recherche, des etudes et des statistiques",
+      "institutions": [
+        "Direction de l'animation de la recherche, des etudes et des statistiques"
+      ],
+      "institution_ids": [
+        "inst_ea68946313e3d96cb052"
+      ],
+      "person_id": "person_07a1cc788ffc60db638e"
+    },
+    {
+      "name": "David Margolis",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_17a9e01aa6b42f1cc8f5"
+    },
+    {
+      "name": "Anthony Vuillaume",
+      "institution": "Universite Paris-Saclay",
+      "is_presenter": false,
+      "papers": [
+        "Determinants of smartwatches data sharing with insurers: an international analysis"
+      ],
+      "institution_raw": "Universite Paris-Saclay",
+      "institutions": [
+        "Universite Paris-Saclay"
+      ],
+      "institution_ids": [
+        "inst_fcfa9381ed96c85a3a58"
+      ],
+      "person_id": "person_d982b64d268158309ed3"
+    },
+    {
+      "name": "Denis Charles",
+      "institution": "EconomiX",
+      "is_presenter": false,
+      "papers": [
+        "Determinants of smartwatches data sharing with insurers: an international analysis"
+      ],
+      "institution_raw": "EconomiX",
+      "institutions": [
+        "EconomiX"
+      ],
+      "institution_ids": [
+        "inst_68e2901691e07eea1d9b"
+      ],
+      "person_id": "person_5e1e5ebce0fb2ff4e779"
+    },
+    {
+      "name": "Estelle Augé",
+      "institution": "Institut de Recherche et Documentation en Economie de la Sante",
+      "is_presenter": false,
+      "papers": [
+        "Le fardeau des facteurs de risques psychosociaux : quel impact sur la santé des professionnels de santé hospitaliers ?"
+      ],
+      "institution_raw": "Institut de Recherche et Documentation en Economie de la Sante",
+      "institutions": [
+        "Institut de Recherche et Documentation en Economie de la Sante"
+      ],
+      "institution_ids": [
+        "inst_28ed35458d7e14cd1460"
+      ],
+      "person_id": "person_f160639fb7f5f6f5f7a2"
+    },
+    {
+      "name": "Jean-Baptiste Delaye",
+      "institution": "beta",
+      "is_presenter": false,
+      "papers": [
+        "Overlapping scopes of practice and competition between health professional groups. The case of sexual and reproductive primary care in France."
+      ],
+      "institution_raw": "beta",
+      "institutions": [
+        "beta"
+      ],
+      "institution_ids": [
+        "inst_f44e64e75f3948e9f73f"
+      ],
+      "person_id": "person_28dc69a9e4ac022a8900"
+    },
+    {
+      "name": "Lanfranchi Joseph",
+      "institution": "Laboratoire d'economie mathematique et de microeconomie appliquee, Centre d'etudes de l'emploi et du travail",
+      "is_presenter": false,
+      "papers": [
+        "Les effets de l'instauration d'un jour de carence sur les absences pour maladie ordinaire des agents publics territoriaux. Une évaluation sur données administratives"
+      ],
+      "institution_raw": "Laboratoire d'economie mathematique et de microeconomie appliquee, Centre d'etudes de l'emploi et du travail",
+      "institutions": [
+        "Laboratoire d'economie mathematique et de microeconomie appliquee, Centre d'etudes de l'emploi et du travail"
+      ],
+      "institution_ids": [
+        "inst_f963524029f7e69d0334"
+      ],
+      "person_id": "person_ba6c33ba833607ed62ae"
+    },
+    {
+      "name": "Adrien Gosselin-Pali",
+      "institution": [
+        "Universite de Namur",
+        "CRED"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Temporary Internal Migration and Household Diets: Evidence from Nigeria"
+      ],
+      "institution_raw": [
+        "Universite de Namur",
+        "CRED"
+      ],
+      "institutions": [
+        "Universite de Namur",
+        "CRED"
+      ],
+      "institution_ids": [
+        "inst_378e8b7f9d18ecac06a8",
+        "inst_55d91a3561684b32df5e"
+      ],
+      "person_id": "person_4908179dd257e948f2d8"
+    },
+    {
+      "name": "Eleonore Richard",
+      "institution": [
+        "Universite Paris 1 Pantheon-Sorbonne",
+        "Ecole d'economie de la Sorbonne"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Multidimensional Poverty in France: Insights from a Preference-Based Measurement Approach"
+      ],
+      "institution_raw": [
+        "Universite Paris 1 Pantheon-Sorbonne",
+        "Ecole d'economie de la Sorbonne"
+      ],
+      "institutions": [
+        "Universite Paris 1 Pantheon-Sorbonne",
+        "Ecole d'economie de la Sorbonne"
+      ],
+      "institution_ids": [
+        "inst_4bd252b2c34f79a6face",
+        "inst_e0ef0bc627b98e791336"
+      ],
+      "person_id": "person_32371af7d37179ec0e26"
+    }
+  ]
+}

@@ -1,0 +1,6594 @@
+{
+  "conference": {
+    "name": "International Conference on Macroeconomic Analysis and International Finance",
+    "short_name": "ICMAIF",
+    "year": 2026,
+    "edition": "30th",
+    "start_date": "2026-05-27",
+    "end_date": "2026-05-30",
+    "location": "Rethymno, Crete, Greece",
+    "venue": "University of Crete",
+    "city": "Rethymno",
+    "country": "Greece",
+    "website": "https://icmaif.soc.uoc.gr/",
+    "program_url": "https://icmaif.soc.uoc.gr/wp-content/uploads/2026/06/Final-Programme-2026-v8.pdf",
+    "organizer": "University of Crete, Department of Economics",
+    "description": "30th International Conference on Macroeconomic Analysis and International Finance.",
+    "extras": {
+      "keynote_speakers": [
+        "Timothy Taylor (Journal of Economic Perspectives)",
+        "Steven J. Davis (Hoover Institution at Stanford University)",
+        "Stavros Panageas (UCLA)",
+        "Mark Spiegel (Federal Reserve Bank of San Francisco)"
+      ],
+      "associated_journals": [
+        "Journal of International Money and Finance",
+        "Journal of Financial Stability",
+        "Oxford Economic Papers",
+        "Journal of Forecasting"
+      ]
+    },
+    "conference_id": "conf_5c7f2840004bf9689acc"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-07-05T12:06:58Z",
+    "source_url": "https://icmaif.soc.uoc.gr/",
+    "program_url": "https://icmaif.soc.uoc.gr/wp-content/uploads/2026/06/Final-Programme-2026-v8.pdf",
+    "program_available": true,
+    "program_type": "pdf",
+    "script_name": "scrape_icmaif.py",
+    "notes": "Parsed from Final Programme v8 PDF. 53 sessions.",
+    "errors": [],
+    "pipeline": "raw->parsed->normalized->published"
+  },
+  "sessions": [
+    {
+      "session_title": "Parallel Session 1A: Macroeconomic Theory and Policy I",
+      "papers": [
+        {
+          "title": "Distributional Dynamics",
+          "authors": [
+            "Luis Calderon",
+            "Christian Bayer",
+            "Moritz Kuhn"
+          ],
+          "presenter": "Luis Calderon"
+        },
+        {
+          "title": "Real-Time Assessment of Regional Economic Activity in Russia Using a Dynamic Factor Model",
+          "authors": [
+            "Ilya Gulenkov"
+          ],
+          "presenter": "Ilya Gulenkov"
+        },
+        {
+          "title": "The fiscal sources of euro area inflation through the lens of the Bernanke-Blanchard model",
+          "authors": [
+            "Dennis Bonam",
+            "Mariana Montserrat Cerra Pacheco",
+            "Cristina Westphal"
+          ],
+          "presenter": "Dennis Bonam"
+        },
+        {
+          "title": "Population aging through the lens of DSGE-OLG-NK model: Implications for unemployment and monetary policy in the Euro area",
+          "authors": [
+            "Sylwia Radomska",
+            "Joanna Tyrowicz",
+            "Krzysztof Makarski"
+          ],
+          "presenter": "Sylwia Radomska"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Sylwia Radomska",
+      "date": "2026-05-27",
+      "time": "14:00-16:00",
+      "room": "Lecture Room A"
+    },
+    {
+      "session_title": "Parallel Session 1B: Banking and Finance I",
+      "papers": [
+        {
+          "title": "Do Bank Stress Tests Constrain Growth? Evidence from Quasi-Random Exposure to Capital Regulation",
+          "authors": [
+            "Sam Deegan"
+          ],
+          "presenter": "Sam Deegan"
+        },
+        {
+          "title": "Why do SMEs not apply for Loans? Bank Loan Application Behavior and Access to Finance in the Eurozone",
+          "authors": [
+            "Florian Horky",
+            "Jan Klacso",
+            "Reiner Martin",
+            "Jarko Fidrmuc"
+          ],
+          "presenter": "Florian Horky"
+        },
+        {
+          "title": "Bridging the Gap: How Banks’ Maturity Mismatch Shapes Monetary Policy Transmission",
+          "authors": [
+            "Serkan Kocabas",
+            "Lorenzo Ferrante"
+          ],
+          "presenter": "Serkan Kocabas"
+        },
+        {
+          "title": "The Economic Effects of Shocks to Bank Capital Regulation: Evidence from the United Kingdom",
+          "authors": [
+            "Federico D'Amario",
+            "Sebastian de-Ramon",
+            "William B. Francis"
+          ],
+          "presenter": "Federico D'Amario"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Federico D'Amario",
+      "date": "2026-05-27",
+      "time": "14:00-16:00",
+      "room": "Lecture Room B"
+    },
+    {
+      "session_title": "Parallel Session 1C: Inflation I",
+      "papers": [
+        {
+          "title": "A Chicken-and-Egg Problem: Profits and Inflation after COVID-19",
+          "authors": [
+            "Angela Torres Noblejas"
+          ],
+          "presenter": "Angela Torres Noblejas"
+        },
+        {
+          "title": "The Great Inflation and the neo-Fisher effect - a revisit of Uribe (2022)",
+          "authors": [
+            "Helmut Herwartz",
+            "Lasse Trienens"
+          ],
+          "presenter": "Helmut Herwartz"
+        },
+        {
+          "title": "Shaping Inflation Attention through Inequality",
+          "authors": [
+            "Francesco Ferlaino",
+            "Carolina Serpieri",
+            "Giovanni Di Bartolomeo"
+          ],
+          "presenter": "Francesco Ferlaino"
+        },
+        {
+          "title": "Inflation , profit shares and market power: sectoral evidence from Greece",
+          "authors": [
+            "Dimitris Sideris",
+            "Georgia Pavlou"
+          ],
+          "presenter": "Dimitris Sideris"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Dimitris Sideris",
+      "date": "2026-05-27",
+      "time": "14:00-16:00",
+      "room": "Lecture Room C"
+    },
+    {
+      "session_title": "Parallel Session 1D: Labor Market, Gender and Inequality I",
+      "papers": [
+        {
+          "title": "Monetary Policy and Labour Income Inequality: A Regional Approach",
+          "authors": [
+            "Barbara Livorova",
+            "Adam Gersl"
+          ],
+          "presenter": "Barbara Livorova"
+        },
+        {
+          "title": "Inequality falls , discrimination persists? Monetary policy and the gender pay gap",
+          "authors": [
+            "Daniel Stempel"
+          ],
+          "presenter": "Daniel Stempel"
+        },
+        {
+          "title": "Ideas , Competition, and Inequality",
+          "authors": [
+            "Andrea Colciago",
+            "Timo Haber",
+            "Rajssa Mechelli"
+          ],
+          "presenter": "Andrea Colciago"
+        },
+        {
+          "title": "Aging and the Wealth of Labor",
+          "authors": [
+            "Mirko Abbritti",
+            "Jacopo Cimadomo",
+            "Agostino Consolo"
+          ],
+          "presenter": "Mirko Abbritti"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Jacopo Cimadomo",
+      "date": "2026-05-27",
+      "time": "14:00-16:00",
+      "room": "Lecture Room D"
+    },
+    {
+      "session_title": "Parallel Session 1E: European Economics I",
+      "papers": [
+        {
+          "title": "Looser , Tighter, Clearer: A new Financial Conditions Index for the Euro Area",
+          "authors": [
+            "Tilman Bletzinger",
+            "Giulia Martorana",
+            "Jakub Mistak"
+          ],
+          "presenter": "Tilman Bletzinger"
+        },
+        {
+          "title": "Implementing borrower-based measures in the EU: the role of institutional frameworks",
+          "authors": [
+            "Elena Durante",
+            "Giovanna Milone",
+            "Mara Pirovano",
+            "Radu Popa"
+          ],
+          "presenter": "Elena Durante"
+        },
+        {
+          "title": "Financial Stress Dynamics in European Economies: A Wavelet Coherence Analysis",
+          "authors": [
+            "Andreas Tsopanakis",
+            "Alexandros Tsioutsios"
+          ],
+          "presenter": "Andreas Tsopanakis"
+        },
+        {
+          "title": "GDP per capita convergence in the euro area and the EU: A national and regional perspective",
+          "authors": [
+            "Mirko Licchetta",
+            "Mattozzi Giovanni",
+            "Pasquale D'Apice"
+          ],
+          "presenter": "Mirko Licchetta"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Mirko Licchetta",
+      "date": "2026-05-27",
+      "time": "14:00-16:00",
+      "room": "Lecture Room E"
+    },
+    {
+      "session_title": "Parallel Session 2A: Monetary Theory and Policy I",
+      "papers": [
+        {
+          "title": "Unconventional Monetary Policy and Bank-Type Resilience in Germany in a Regime-Switching Model",
+          "authors": [
+            "Moritz Pfeifer",
+            "Karl-Friedrich Israel",
+            "Tim Sepp",
+            "Benjamin Treitz"
+          ],
+          "presenter": "Moritz Pfeifer"
+        },
+        {
+          "title": "Fed Forward Guidance and Inflation Uncertainty: The Role of Asymmetric Tail Risk",
+          "authors": [
+            "Ameerah Alsumluq"
+          ],
+          "presenter": "Ameerah Alsumluq"
+        },
+        {
+          "title": "Monetary Regime Asymmetries and the QE Transmission Mechanism in the EU: Capital Outflows and Asset- Price Dynamics",
+          "authors": [
+            "Stefan Stojkov",
+            "Emilija Beker Pucar",
+            "Aleksandar Sekulić"
+          ],
+          "presenter": "Stefan Stojkov"
+        },
+        {
+          "title": "Mapping the Evolution of Unconventional Monetary Policy: A Bibliometric and Network Analysis",
+          "authors": [
+            "Athanasios Kazanas",
+            "Stephanos Papadamou",
+            "Ioannis-Christos"
+          ],
+          "presenter": "Athanasios Kazanas"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Stephanos Papadamou",
+      "date": "2026-05-27",
+      "time": "16:30-18:30",
+      "room": "Lecture Room A"
+    },
+    {
+      "session_title": "Parallel Session 2B: FinTech and Digital Currency",
+      "papers": [
+        {
+          "title": "Market Performance and the Hidden Mechanics of the Crypto Token Industry",
+          "authors": [
+            "Zsofia Kraussl",
+            "Hsin-Cheng Yeh"
+          ],
+          "presenter": "Zsofia Kraussl"
+        },
+        {
+          "title": "Network Structure and Regulatory Enforcement in Cryptocurrency Markets",
+          "authors": [
+            "Charis Eleftheriou",
+            "Demetris Koursaros",
+            "Christodoulos Louca",
+            "Roni Michaely"
+          ],
+          "presenter": "Charis Eleftheriou"
+        },
+        {
+          "title": "Designing for Trust: Institutional , Political and Financial Drivers of Digital Euro Adoption",
+          "authors": [
+            "Pavel Gertler",
+            "Andrej Cupak",
+            "Jan Klacso",
+            "Stefan Rychtarik",
+            "Daniel Hajdiak"
+          ],
+          "presenter": "Pavel Gertler"
+        },
+        {
+          "title": "Cryptocurrencies , Stablecoins, and the Role of Global Currencies",
+          "authors": [
+            "Maria-Eleni K. Agoraki",
+            "Nektarios Aslanidis",
+            "Aurelio F. Bariviera",
+            "Georgios P. Kouretas"
+          ],
+          "presenter": "Maria-Eleni K. Agoraki"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Nikiforos T. Laopodis",
+      "date": "2026-05-27",
+      "time": "16:30-18:30",
+      "room": "Lecture Room B"
+    },
+    {
+      "session_title": "Parallel Session 2C: Fiscal Policy I",
+      "papers": [
+        {
+          "title": "Fiscal Policy and Sectoral Spillovers in Open Economy HANK",
+          "authors": [
+            "Charles de Beauffort",
+            "Ansgar Rannenberg"
+          ],
+          "presenter": "Charles de Beauffort"
+        },
+        {
+          "title": "Fiscal Policy and Financial Markets: Do Revenue and Spending Shocks Matter Differently?",
+          "authors": [
+            "Alessandra Centinaio",
+            "Fausto Pacicco",
+            "Andrea Venegoni",
+            "Massimiliano Serati"
+          ],
+          "presenter": "Alessandra Centinaio"
+        },
+        {
+          "title": "Insurance , Targeting, and Public Finance in HANK–SAM",
+          "authors": [
+            "Stefano Grancini",
+            "Marcos Poplawski-Ribeiro",
+            "Danila Smirnov"
+          ],
+          "presenter": "Stefano Grancini"
+        },
+        {
+          "title": "Forward guidance and fiscal rules in HANK",
+          "authors": [
+            "Ansgar Rannenberg"
+          ],
+          "presenter": "Ansgar Rannenberg"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Ansgar Rannenberg",
+      "date": "2026-05-27",
+      "time": "16:30-18:30",
+      "room": "Lecture Room C"
+    },
+    {
+      "session_title": "Parallel Session 2D: Climate Risk",
+      "papers": [
+        {
+          "title": "The Dynamic Effect of Climate News on Financial Markets: Evidence from France",
+          "authors": [
+            "Hamza Bennani",
+            "Samuel Ligonnière"
+          ],
+          "presenter": "Hamza Bennani"
+        },
+        {
+          "title": "Misfortunes Never Come Singly: Managing the Risk of Chain Disasters",
+          "authors": [
+            "Aleksey Minabutdinov",
+            "Alexandra Brausmann",
+            "Lucas Bretschger"
+          ],
+          "presenter": "Aleksey Minabutdinov"
+        },
+        {
+          "title": "Climate-Related Communication of Central Banks and Bank Risk",
+          "authors": [
+            "Marius Alin Andries",
+            "Nicu Sprincean"
+          ],
+          "presenter": "Marius Alin Andries"
+        },
+        {
+          "title": "Flood risk and credit market conditions for Italian SMEs",
+          "authors": [
+            "Andrea Cipollini",
+            "Fabio Parla"
+          ],
+          "presenter": "Andrea Cipollini"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Fabio Parla",
+      "date": "2026-05-27",
+      "time": "16:30-18:30",
+      "room": "Lecture Room D"
+    },
+    {
+      "session_title": "Parallel Session 2E: Financial Economics I",
+      "papers": [
+        {
+          "title": "How Effective is the Ban on Naked CDS?",
+          "authors": [
+            "Xinxuan Liu",
+            "Mario Pascoa"
+          ],
+          "presenter": "Xinxuan Liu"
+        },
+        {
+          "title": "The Term Structure of Commodity Futures Prices as a Predictor of Economic Activity",
+          "authors": [
+            "Aikaterini Karadimitropoulou",
+            "Athanasios Triantafyllou"
+          ],
+          "presenter": "Aikaterini Karadimitropoulou"
+        },
+        {
+          "title": "The Crash–Payout Policy Nexus",
+          "authors": [
+            "Dimitris Anastasiou",
+            "Athanasios Michairinas",
+            "Athanasios Sakkas"
+          ],
+          "presenter": "Dimitris Anastasiou"
+        },
+        {
+          "title": "Pyrrhic Diversification: Foreign Institutional Ownership and Stock Return Sensitivity to the Global Financial Cycle",
+          "authors": [
+            "Gene Ambrocio",
+            "Dien Giau Bui",
+            "Iftekhar Hasan",
+            "Chih-Yung Lin"
+          ],
+          "presenter": "Gene Ambrocio"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Gene Ambrocio",
+      "date": "2026-05-27",
+      "time": "16:30-18:30",
+      "room": "Lecture Room E"
+    },
+    {
+      "session_title": "Parallel Session 3A: Inflation II",
+      "papers": [
+        {
+          "title": "9:00-11:00 (Lecture Room A) Subsistence Consumption and Inflation Heterogeneity: Implications for Monetary Policy Transmission in a HANK Model",
+          "authors": [
+            "Ulrike Neyer",
+            "Daniel Stempel",
+            "Alexandra Stevens"
+          ],
+          "presenter": "Ulrike Neyer"
+        },
+        {
+          "title": "Inflation Persistence Before and After the 2021-2023 Surge",
+          "authors": [
+            "Emanuele Franceschi"
+          ],
+          "presenter": "Emanuele Franceschi"
+        },
+        {
+          "title": "Macro-financial Effects of Monetary Policy Surprises: Does Inflation Composition Matter?",
+          "authors": [
+            "Maria-Anna Tzanaki",
+            "Nikolaos Giannellis"
+          ],
+          "presenter": "Maria-Anna Tzanaki"
+        },
+        {
+          "title": "The Inflation Consequences of Political Intervention in Monetary Policy",
+          "authors": [
+            "William Witheridge"
+          ],
+          "presenter": "William Witheridge"
+        }
+      ],
+      "session_type": "Contributed",
+      "date": "2026-05-28"
+    },
+    {
+      "session_title": "Parallel Session 3B: Fiscal Policy IΙ",
+      "papers": [
+        {
+          "title": "9:00-11:00 (Lecture Room B) Redistributing through Seigniorage: The Case of South Africa",
+          "authors": [
+            "Yoseph Getachew",
+            "Nyemwererai Matshaka",
+            "Nicola Viegi"
+          ],
+          "presenter": "Yoseph Getachew"
+        },
+        {
+          "title": "Fiscal Reaction Functions and Debt Sustainability in the Euro Area: A Panel Data Analysis",
+          "authors": [
+            "Barbier-Gauchard Amélie",
+            "Thanassis Kazanas",
+            "Moise Sidiropoulos"
+          ],
+          "presenter": "Barbier-Gauchard Amélie"
+        },
+        {
+          "title": "Fiscal risks and consolidations",
+          "authors": [
+            "Francesco Frangiamore",
+            "Davide Furceri",
+            "Domenico Giannone",
+            "Faizaan Kisat",
+            "Pietro Pizzuto"
+          ],
+          "presenter": "Francesco Frangiamore"
+        },
+        {
+          "title": "Taxing Capital , Rewarding Labor? The International and Generational Dimensions",
+          "authors": [
+            "Matthias Schön",
+            "Nikolai Stähler"
+          ],
+          "presenter": "Matthias Schön"
+        }
+      ],
+      "session_type": "Contributed",
+      "date": "2026-05-28"
+    },
+    {
+      "session_title": "Parallel Session 3C: Machine Learning & Forecasting",
+      "papers": [
+        {
+          "title": "9:00-11:00 (Lecture Room C) Machine Learning Meets Budget: Forecasting German Government Expenditure Components",
+          "authors": [
+            "Clara Augustin",
+            "Natascha Hinterlang",
+            "Jan Kuckuck"
+          ],
+          "presenter": "Clara Augustin"
+        },
+        {
+          "title": "Forecasting household consumption in Russia: Machine learning and time-series approaches",
+          "authors": [
+            "Maria Alekseeva"
+          ],
+          "presenter": "Maria Alekseeva"
+        },
+        {
+          "title": "Forecasts and Forecast Errors of German GDP: Can Machine Learning and Regression Approaches Improve Forecast Accuracy?",
+          "authors": [
+            "Dominik Maltritz",
+            "Vincent Roschy"
+          ],
+          "presenter": "Dominik Maltritz"
+        },
+        {
+          "title": "Forecasting wages with machine learning",
+          "authors": [
+            "Michele Lenza",
+            "Claudia Marchini"
+          ],
+          "presenter": "Michele Lenza"
+        }
+      ],
+      "session_type": "Contributed",
+      "date": "2026-05-28"
+    },
+    {
+      "session_title": "Parallel Session 3D: Financial Stress and Stability",
+      "papers": [
+        {
+          "title": "9:00-11:00 (Lecture Room D) Examining the Impact of Climate Change on Financial Stability: Evidence from Panel LPs",
+          "authors": [
+            "George Apostolakis",
+            "Nikolaos Giannellis"
+          ],
+          "presenter": "George Apostolakis"
+        },
+        {
+          "title": "AI and Financial Stability",
+          "authors": [
+            "Francisco Nadal De Simone"
+          ],
+          "presenter": "Francisco Nadal De Simone"
+        },
+        {
+          "title": "Cross-Country Transmission of Financial Stress: Evidence from a Global Panel",
+          "authors": [
+            "Luca Bettarelli",
+            "Davide Furceri",
+            "Francesco Scianna"
+          ],
+          "presenter": "Luca Bettarelli"
+        },
+        {
+          "title": "Natural Disasters and Discouraged SMEs",
+          "authors": [
+            "Maria-Eleni Agoraki",
+            "Dimitris Anastasiou",
+            "Antonis Ballis",
+            "Christos Chrysanthakopoulos",
+            "Christos Kallandranis"
+          ],
+          "presenter": "Maria-Eleni Agoraki"
+        }
+      ],
+      "session_type": "Contributed",
+      "date": "2026-05-28"
+    },
+    {
+      "session_title": "Parallel Session 3E: International Finance I",
+      "papers": [
+        {
+          "title": "9:00-11:00 (Lecture Room E) International Spillovers from Euro Area Monetary Policy to Advanced Small Open Economies: Investment Behavior of Czech Firms",
+          "authors": [
+            "Volha Audzei",
+            "Michal Franta"
+          ],
+          "presenter": "Volha Audzei"
+        },
+        {
+          "title": "Tilting the Balance Towards Equity: Capital Controls and the Structure of External Liabilities",
+          "authors": [
+            "Tobias Krahnke",
+            "Wenjie Li"
+          ],
+          "presenter": "Tobias Krahnke"
+        },
+        {
+          "title": "Global Financial Cycles , Portfolio Frictions, and Bank Profitability: Evidence from Small Open Economies",
+          "authors": [
+            "Petr Jakubík",
+            "Saida Teleu",
+            "Matěj Kořínek"
+          ],
+          "presenter": "Petr Jakubík"
+        },
+        {
+          "title": "From Brussels to Bangkok: How Investment Funds Transmit Financial Spillovers",
+          "authors": [
+            "Pablo Anaya Longaric",
+            "Katharina Cera",
+            "Georgios Georgiadis",
+            "Christoph Kaufmann"
+          ],
+          "presenter": "Pablo Anaya Longaric"
+        }
+      ],
+      "session_type": "Contributed",
+      "date": "2026-05-28"
+    },
+    {
+      "session_title": "Parallel Session 4A: Exchange Rate Economics I",
+      "papers": [
+        {
+          "title": "Global Exchange Rate Uncertainty",
+          "authors": [
+            "Joscha Beckmann",
+            "Robert Czudaj"
+          ],
+          "presenter": "Joscha Beckmann"
+        },
+        {
+          "title": "Learning Across Countries: Real Exchange Rates",
+          "authors": [
+            "John Devereux",
+            "Gerald P. Dwyer",
+            "James R. Lothian"
+          ],
+          "presenter": "John Devereux"
+        },
+        {
+          "title": "Oil Price Uncertainty and Exchange Rates",
+          "authors": [
+            "Dimitrios Bakas",
+            "Aikaterini Karadimitropoulou",
+            "Athanasios Triantafyllou"
+          ],
+          "presenter": "Dimitrios Bakas"
+        },
+        {
+          "title": "On the Dynamics of Purchasing Power Parity",
+          "authors": [
+            "Stephen G. Hall",
+            "George S. Tavlas"
+          ],
+          "presenter": "Stephen G. Hall"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Stephen G. Hall",
+      "date": "2026-05-28",
+      "time": "11:30-13:30",
+      "room": "Lecture Room A"
+    },
+    {
+      "session_title": "Parallel Session 4B: Financial Markets I",
+      "papers": [
+        {
+          "title": "Disentangling Supply-Side and Demand-Side Effects of Uncertainty Shocks on U.S. Financial Markets: Identification using Prices of Gold and Oil",
+          "authors": [
+            "Timo Bettendorf"
+          ],
+          "presenter": "Timo Bettendorf"
+        },
+        {
+          "title": "Revisiting Fundamentals of the European Gas Market: The Role of Supply Substitution",
+          "authors": [
+            "Jorge Arenas"
+          ],
+          "presenter": "Jorge Arenas"
+        },
+        {
+          "title": "Financial Deregulation , Labor Allocation, and Economic Growth",
+          "authors": [
+            "Andreas Hefti",
+            "Lilia Habibulina"
+          ],
+          "presenter": "Andreas Hefti"
+        },
+        {
+          "title": "Market-based finance is no island: Volatility spillovers across non-banks, markets and borders",
+          "authors": [
+            "Eduardo Maqui"
+          ],
+          "presenter": "Eduardo Maqui"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Eduardo Maqui",
+      "date": "2026-05-28",
+      "time": "11:30-13:30",
+      "room": "Lecture Room B"
+    },
+    {
+      "session_title": "Parallel Session 4C: Investment, Productivity and Growth",
+      "papers": [
+        {
+          "title": "Decoding Growth in Small Open Economies",
+          "authors": [
+            "Petri Kuosmanen",
+            "Juuso Vataja"
+          ],
+          "presenter": "Petri Kuosmanen"
+        },
+        {
+          "title": "Spillovers , Innovation Difficulty, and the Dynamics of Productivity",
+          "authors": [
+            "Alice Albonico",
+            "Marco Guerzoni"
+          ],
+          "presenter": "Alice Albonico"
+        },
+        {
+          "title": "Human Capital Without Returns? Burnout as a Productivity Wedge in Income Generation",
+          "authors": [
+            "Michael Chletsos",
+            "Eleftheria Stergiopoulou"
+          ],
+          "presenter": "Michael Chletsos"
+        },
+        {
+          "title": "Unlocking Growth? EU investment programmes and firm performance",
+          "authors": [
+            "Alessandro De Sanctis",
+            "Daniel Kapp",
+            "Francesca Vinci",
+            "Robert Wojciechowski"
+          ],
+          "presenter": "Alessandro De Sanctis"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Francesca Vinci",
+      "date": "2026-05-28",
+      "time": "11:30-13:30",
+      "room": "Lecture Room C"
+    },
+    {
+      "session_title": "Parallel Session 4D: Financial Econometrics I",
+      "papers": [
+        {
+          "title": "Micro-based SVAR Identification",
+          "authors": [
+            "Maximilian Schröder",
+            "Annika Camehl"
+          ],
+          "presenter": "Maximilian Schröder"
+        },
+        {
+          "title": "Forecasting risk and interdependencies for portfolio of assets using new robust multivariate range-based GARCH models",
+          "authors": [
+            "Piotr Fiszeder",
+            "Marta Małecka",
+            "Radosław Pietrzyk"
+          ],
+          "presenter": "Piotr Fiszeder"
+        },
+        {
+          "title": "It Takes Two To Tango: Relative Valuation and Volatility Forecasting in Precious Metals Markets",
+          "authors": [
+            "Lyócsa Štefan",
+            "Todorova Neda",
+            "Yingke Zhu"
+          ],
+          "presenter": "Lyócsa Štefan"
+        },
+        {
+          "title": "Zero restrictions on linear combinations of impulse response functions or structural coefficients in SVARs – approach and applications",
+          "authors": [
+            "Martin Mandler",
+            "Michael Scharnagl"
+          ],
+          "presenter": "Martin Mandler"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Martin Mandler",
+      "date": "2026-05-28",
+      "time": "11:30-13:30",
+      "room": "Lecture Room D"
+    },
+    {
+      "session_title": "Parallel Session 4E: Monetary Theory and Policy II",
+      "papers": [
+        {
+          "title": "Monetary policy announcements and sacrifice ratios",
+          "authors": [
+            "Gene Ambrocio",
+            "Markus Haavio",
+            "Nigel McClung"
+          ],
+          "presenter": "Gene Ambrocio"
+        },
+        {
+          "title": "Federal Reserve shocks: Which securities really flow?",
+          "authors": [
+            "Silvestrini Maéva",
+            "Szczerbowicz Urszula",
+            "Schmidt Julia"
+          ],
+          "presenter": "Silvestrini Maéva"
+        },
+        {
+          "title": "Assessing the Effects of Monetary Shocks on Macroeconomic Stars: A SMUC-IV Framework",
+          "authors": [
+            "Bowen Fu",
+            "Changhan Hou",
+            "Jan Prüser"
+          ],
+          "presenter": "Bowen Fu"
+        },
+        {
+          "title": "The cost channel of monetary policy: evidence from euro area firm-level survey data",
+          "authors": [
+            "Ugo Albertazzi",
+            "Annalisa Ferrando",
+            "Sofia Gori",
+            "Judit Rariga"
+          ],
+          "presenter": "Ugo Albertazzi"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Annalisa Ferrando",
+      "date": "2026-05-28",
+      "time": "11:30-13:30",
+      "room": "Lecture Room E"
+    },
+    {
+      "session_title": "Parallel Session 5A: Macroprudential Policy I",
+      "papers": [
+        {
+          "title": "The devil in the DeTail: Assessing state-contingent tail effects of a releasable macroprudential capital buffer using a parsimonious agent-based framework",
+          "authors": [
+            "Enrico Minnella",
+            "Ana Pereira",
+            "Eugen Tereanu"
+          ],
+          "presenter": "Enrico Minnella"
+        },
+        {
+          "title": "Networked UK Housing Markets: Implications for Systemic Risk and Macroprudential Design",
+          "authors": [
+            "Ivan Paya",
+            "Alberto Perez-Bernabeu"
+          ],
+          "presenter": "Ivan Paya"
+        },
+        {
+          "title": "Bank Performance Under Biodiversity Risk",
+          "authors": [
+            "Iiro Alikärri",
+            "Kari Heimonen"
+          ],
+          "presenter": "Iiro Alikärri"
+        },
+        {
+          "title": "Household Behavior under Macroprudential Borrower-Based Measures",
+          "authors": [
+            "Jaunius Karmelavicius",
+            "Julia Otten"
+          ],
+          "presenter": "Jaunius Karmelavicius"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Jaunius Karmelavicius",
+      "date": "2026-05-28",
+      "time": "14:30-16:30",
+      "room": "Lecture Room A"
+    },
+    {
+      "session_title": "Parallel Session 5B: Currency Markets",
+      "papers": [
+        {
+          "title": "The Determinants of International Currency Reserve Shares",
+          "authors": [
+            "Ersi-Iliana Savvopoulou"
+          ],
+          "presenter": "Ersi-Iliana Savvopoulou"
+        },
+        {
+          "title": "Uncertainty Spillovers and Trade Currencies: Export-Invoicing Evidence from a Global Panel",
+          "authors": [
+            "Luca Bettarelli",
+            "Davide Furceri",
+            "Pietro Pizzuto",
+            "Khatereh Yarveisi"
+          ],
+          "presenter": "Luca Bettarelli"
+        },
+        {
+          "title": "Central Bank SwapNetworks and Currency Composition During Global Crises",
+          "authors": [
+            "Zied Ftiti",
+            "Haithem Awijen",
+            "Wael Louhichi",
+            "Hachmi Ben Ameur"
+          ],
+          "presenter": "Zied Ftiti"
+        },
+        {
+          "title": "The Global Dollar Cycle and the Gravity of Finance and Trade",
+          "authors": [
+            "Harald Sander",
+            "Stefanie Kleimeier"
+          ],
+          "presenter": "Harald Sander"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Harald Sander",
+      "date": "2026-05-28",
+      "time": "14:30-16:30",
+      "room": "Lecture Room B"
+    },
+    {
+      "session_title": "Parallel Session 5C: Banking and Finance II",
+      "papers": [
+        {
+          "title": "Do capital requirements and their international differences affect banks' profitability?",
+          "authors": [
+            "Manuel Buchholz",
+            "Axel Loeffler",
+            "Patrick Sigel"
+          ],
+          "presenter": "Manuel Buchholz"
+        },
+        {
+          "title": "Beyond financing: Effects of changes in bank relationships on client-firms",
+          "authors": [
+            "Steven Poelhekke",
+            "Razvan Vlahu",
+            "Vadym Volosovych"
+          ],
+          "presenter": "Steven Poelhekke"
+        },
+        {
+          "title": "A Comparative Review of Worldwide On-site Banking Supervision Trends Through the Lens of International Monetary Fund/World Bank FSAP",
+          "authors": [
+            "Alessandro Santoni",
+            "Valentina Rapalino",
+            "Roberta Nesti"
+          ],
+          "presenter": "Alessandro Santoni"
+        },
+        {
+          "title": "Artificial Intelligence and Bank Profitability: Opportunities and Risks",
+          "authors": [
+            "Małgorzata Pawłowska",
+            "Piotr Mazur",
+            "George Kouretas"
+          ],
+          "presenter": "Małgorzata Pawłowska"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Małgorzata Pawłowska",
+      "date": "2026-05-28",
+      "time": "14:30-16:30",
+      "room": "Lecture Room C"
+    },
+    {
+      "session_title": "Parallel Session 5D: Labor Market, Gender and Inequality II",
+      "papers": [
+        {
+          "title": "Do Pay Transparency Laws Reduce the Gender Wage Gap? Insights from a Meta-Analysis",
+          "authors": [
+            "Klára Kantová",
+            "Michaela Hasíková"
+          ],
+          "presenter": "Klára Kantová"
+        },
+        {
+          "title": "Public Attention to Gender Equality and Stock Market Returns",
+          "authors": [
+            "Imane El Ouadghiri",
+            "Jonathan Peillex"
+          ],
+          "presenter": "Imane El Ouadghiri"
+        },
+        {
+          "title": "Amenities and Wages over the Business Cycle: Dynamics and Gender Implications",
+          "authors": [
+            "Benjamin Lochner",
+            "Christian Merkl"
+          ],
+          "presenter": "Benjamin Lochner"
+        },
+        {
+          "title": "Beyond Gender Quotas: Determinants of Women's Participation in European Corporate Boards",
+          "authors": [
+            "Martin Černek",
+            "Michal Fridrich",
+            "Svatopluk Kapounek"
+          ],
+          "presenter": "Martin Černek"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Svatopluk Kapounek",
+      "date": "2026-05-28",
+      "time": "14:30-16:30",
+      "room": "Lecture Room D"
+    },
+    {
+      "session_title": "Parallel Session 5E: Central Banking I",
+      "papers": [
+        {
+          "title": "Central bank reserves and banks’ portfolio rebalancing in the euro area",
+          "authors": [
+            "Athanasios Lampousis",
+            "Petros Migiakis"
+          ],
+          "presenter": "Athanasios Lampousis"
+        },
+        {
+          "title": "Political Pressure on The Fed – Is This Time Different?",
+          "authors": [
+            "Sören Karau",
+            "Ivan Frankovic"
+          ],
+          "presenter": "Sören Karau"
+        },
+        {
+          "title": "Complexity in Monetary Policy Communications",
+          "authors": [
+            "Frederico Mira Godinho"
+          ],
+          "presenter": "Frederico Mira Godinho"
+        },
+        {
+          "title": "The Dynamics of Central Banks’ Reserves under High Uncertainty",
+          "authors": [
+            "Deborah Defang",
+            "Stephen G. Hall",
+            "George S. Tavlas"
+          ],
+          "presenter": "Deborah Defang"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "George S. Tavlas",
+      "date": "2026-05-28",
+      "time": "14:30-16:30",
+      "room": "Lecture Room E"
+    },
+    {
+      "session_title": "Parallel Session 6A: Banking and Financial Stress I",
+      "papers": [
+        {
+          "title": "Policy Uncertainty and Banks’ Lending Behavior",
+          "authors": [
+            "Sheida Teimouri",
+            "Amir Tayebi"
+          ],
+          "presenter": "Sheida Teimouri"
+        },
+        {
+          "title": "Supply Chain Risk and Firm Financial Stability",
+          "authors": [
+            "Konstantina K. Agoraki",
+            "Maria-Eleni K. Agoraki",
+            "Maria Giaka",
+            "Dimitrios Konstantios"
+          ],
+          "presenter": "Konstantina K. Agoraki"
+        },
+        {
+          "title": "Mortgage loan rates and the defaults of variable rate mortgages",
+          "authors": [
+            "Barbara Jarmulska",
+            "Emil Bandoni",
+            "Friederike Fourné"
+          ],
+          "presenter": "Barbara Jarmulska"
+        },
+        {
+          "title": "Lending Activity Patterns among Central and Eastern European Banks",
+          "authors": [
+            "Evzen Kocenda",
+            "Svatopluk Kapounek",
+            "Peter Albrecht",
+            "Daniel Pastorek",
+            "Martin Stachon"
+          ],
+          "presenter": "Evzen Kocenda"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Peter Albrecht",
+      "date": "2026-05-28",
+      "time": "17:00-19:00",
+      "room": "Lecture Room A"
+    },
+    {
+      "session_title": "Parallel Session 6B: Macroeconomic Forecasting I",
+      "papers": [
+        {
+          "title": "A Novel Global Learning Framework for Forecasting Economic Growth in the Eurozone",
+          "authors": [
+            "Alexandros Tsioutsios",
+            "Georgios Angelopoulos",
+            "Zacharias Bragoudakis",
+            "Dimitrios Dimitriou"
+          ],
+          "presenter": "Alexandros Tsioutsios"
+        },
+        {
+          "title": "Inflation Forecasting with Large Language Models: A Real-Time Evaluation Against Central Bank Projections",
+          "authors": [
+            "Krystian Jaworski",
+            "Adam Wałach"
+          ],
+          "presenter": "Krystian Jaworski"
+        },
+        {
+          "title": "Density nowcasts for U.S. GDP by probabilistic neural networks",
+          "authors": [
+            "Kristóf Németh",
+            "Dániel Hadházi"
+          ],
+          "presenter": "Kristóf Németh"
+        },
+        {
+          "title": "Does Money Help Forecast Nominal GDP in Deep Learning Models?",
+          "authors": [
+            "John V. Duca",
+            "Kenean Yamane Kejela"
+          ],
+          "presenter": "John V. Duca"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "John V. Duca",
+      "date": "2026-05-28",
+      "time": "17:00-19:00",
+      "room": "Lecture Room B"
+    },
+    {
+      "session_title": "Parallel Session 6C: Financial Markets II",
+      "papers": [
+        {
+          "title": "Stock Market Dynamics in the RBC Framework",
+          "authors": [
+            "Arthur Galichère"
+          ],
+          "presenter": "Arthur Galichère"
+        },
+        {
+          "title": "Stock Price Crash Risk and the Managerial Rhetoric Mechanism: Evidence from R&D Narrative Disclosure in 10- K filings",
+          "authors": [
+            "Panayiotis C. Andreou",
+            "Neophytos Lambertides",
+            "Marina Magidou"
+          ],
+          "presenter": "Panayiotis C. Andreou"
+        },
+        {
+          "title": "Stock Market Accounting",
+          "authors": [
+            "Ioannis Koutsonikolis"
+          ],
+          "presenter": "Ioannis Koutsonikolis"
+        },
+        {
+          "title": "Political Business Cycles and Equity Markets: Evidence from EU Member States",
+          "authors": [
+            "Kari Heimonen",
+            "Jussi Leskinen"
+          ],
+          "presenter": "Kari Heimonen"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Kari Heimonen",
+      "date": "2026-05-28",
+      "time": "17:00-19:00",
+      "room": "Lecture Room C"
+    },
+    {
+      "session_title": "Parallel Session 6D: Environmental, Social and Governance",
+      "papers": [
+        {
+          "title": "Oil Prices and Global Activity in a General Equilibrium Model with Dynamic Elasticities",
+          "authors": [
+            "Romain Houssa",
+            "Jolan Mohimont"
+          ],
+          "presenter": "Romain Houssa"
+        },
+        {
+          "title": "Is There a Resource Curse in the US and Canada: Evidence from the Shale Revolution",
+          "authors": [
+            "Steven Yamarik",
+            "Florian Horky",
+            "Jarko Fidrmuc"
+          ],
+          "presenter": "Steven Yamarik"
+        },
+        {
+          "title": "Do Credit Rating Agencies Interpret ESG Disclosures Differently? Evidence from Moody’s and Fitch Downgrade Action",
+          "authors": [
+            "Sylwia Frydrych",
+            "Paweł Kliber"
+          ],
+          "presenter": "Sylwia Frydrych"
+        },
+        {
+          "title": "ESG Scores as a Buffer Against Credit Rating Downgrades: Evidence from European Corporate Issuers",
+          "authors": [
+            "Pawel Kliber",
+            "Sylwia Frydrych"
+          ],
+          "presenter": "Pawel Kliber"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Pawel Kliber",
+      "date": "2026-05-28",
+      "time": "17:00-19:00",
+      "room": "Lecture Room D"
+    },
+    {
+      "session_title": "Parallel Session 6E: Crisis and Uncertainty",
+      "papers": [
+        {
+          "title": "Northern insights: Geopolitical risk from Finnish news media",
+          "authors": [
+            "Joni Heikkinen",
+            "Gene Ambrocio",
+            "Zuzana Fungacova",
+            "Eeva Kerola",
+            "Iikka Korhonen",
+            "Anni Norring"
+          ],
+          "presenter": "Joni Heikkinen"
+        },
+        {
+          "title": "Measuring Geoconomic Tension: A Large-Language-Model Approach for the Euro Area",
+          "authors": [
+            "Demosthenes Ioannou",
+            "Raffaele Prioriello",
+            "Agha Durrani"
+          ],
+          "presenter": "Demosthenes Ioannou"
+        },
+        {
+          "title": "Political Authority and Presidential Communications: Evidence from Social Media and Economic Policy Uncertainty",
+          "authors": [
+            "Nikolaos Antonakakis"
+          ],
+          "presenter": "Nikolaos Antonakakis"
+        },
+        {
+          "title": "Channels of risk sharing in times of crisis: Evidence from European Households",
+          "authors": [
+            "Nicola Di Rienzo",
+            "Eleonora Pierucc"
+          ],
+          "presenter": "Nicola Di Rienzo"
+        },
+        {
+          "title": "Friday, May 29th, 2026",
+          "authors": []
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Paolo D’Imperio",
+      "date": "2026-05-28",
+      "time": "17:00-19:00",
+      "room": "Lecture Room E"
+    },
+    {
+      "session_title": "Parallel Session 7A: Monetary Theory and Policy III",
+      "papers": [
+        {
+          "title": "9:00-11:00 (Lecture Room A) Commitment vs Credibility: Macroeconomic Effects of Climate Policy Uncertainty",
+          "authors": [
+            "Fulvia Marotta",
+            "Maria Sole Pagliari",
+            "Jasper de Winter"
+          ],
+          "presenter": "Fulvia Marotta"
+        },
+        {
+          "title": "High-frequency identification of multidimensional monetary policy surprises for Russia",
+          "authors": [
+            "Kalimzhan Beiseuov",
+            "Konstantin Buryak",
+            "Vadim Grishchenko"
+          ],
+          "presenter": "Kalimzhan Beiseuov"
+        },
+        {
+          "title": "Do Lending Standards Matter for Non-Financial Corporate Credit? Evidence from Albania",
+          "authors": [
+            "Meri Papavangjeli",
+            "Lorena Skufi",
+            "Adam Gersl"
+          ],
+          "presenter": "Meri Papavangjeli"
+        },
+        {
+          "title": "Estimation of the monetary policy transmission of the Bank of Russia by the Local Projections method",
+          "authors": [
+            "Vadim Grishchenko",
+            "Tatiana Shelovanova"
+          ],
+          "presenter": "Vadim Grishchenko"
+        }
+      ],
+      "session_type": "Contributed",
+      "date": "2026-05-28"
+    },
+    {
+      "session_title": "Parallel Session 7B: Banking and Financial Stress II",
+      "papers": [
+        {
+          "title": "9:00-11:00 (Lecture Room B) Risk Propagation in the European Banking System: Amplification Effects from NBFIs and Market Risks",
+          "authors": [
+            "Laura Valderrama",
+            "Richard Varghese"
+          ],
+          "presenter": "Laura Valderrama"
+        },
+        {
+          "title": "Contagion of Affinity: Predicting CDS Spikes in Global Systemically Important Banks",
+          "authors": [
+            "Gisela Reichmuth"
+          ],
+          "presenter": "Gisela Reichmuth"
+        },
+        {
+          "title": "Heterogeneous Bank Failures and Type-Specific Early-Warning Rules: Evidence from 1863-2024",
+          "authors": [
+            "Haithem Awijen",
+            "Maria-Eleni K. Agoraki"
+          ],
+          "presenter": "Haithem Awijen"
+        },
+        {
+          "title": "Financial Contagion in China, Real Estate Markets, and Regulatory Intervention",
+          "authors": [
+            "Shiyun Cao",
+            "Jennifer T. Lai",
+            "Paul D. McNelis"
+          ],
+          "presenter": "Shiyun Cao"
+        }
+      ],
+      "session_type": "Contributed",
+      "date": "2026-05-28"
+    },
+    {
+      "session_title": "Parallel Session 7C: International Finance II",
+      "papers": [
+        {
+          "title": "9:00-11:00 (Lecture Room C) Tariffs across the supply chain",
+          "authors": [
+            "Nicolò Gnocato",
+            "Carlos Montes-Galdon",
+            "Giovanni Stamato"
+          ],
+          "presenter": "Nicolò Gnocato"
+        },
+        {
+          "title": "Trade Restrictions , Trade Policy Uncertainty and FDI Flows",
+          "authors": [
+            "Francesco Scianna",
+            "Davide Furceri",
+            "Jonathan D. Ostry",
+            "Hites Ahir",
+            "Luca Bettarelli",
+            "Francesco Frangiamore"
+          ],
+          "presenter": "Francesco Scianna"
+        },
+        {
+          "title": "The determinants of the BRICS countries’ exports to the BRICS+ group",
+          "authors": [
+            "Oliver Hülsewig",
+            "Ronald Wittenzellner"
+          ],
+          "presenter": "Oliver Hülsewig"
+        },
+        {
+          "title": "America First? The Macroeconomic Implications of Punitive Tariffs in a Production Network Model",
+          "authors": [
+            "Anne Ernst",
+            "Natascha Hinterlang",
+            "Marius Jäger",
+            "Nikolai Stähler"
+          ],
+          "presenter": "Anne Ernst"
+        }
+      ],
+      "session_type": "Contributed",
+      "date": "2026-05-28"
+    },
+    {
+      "session_title": "Parallel Session 7D: Macroeconomic Forecasting II",
+      "papers": [
+        {
+          "title": "9:00-11:00 (Lecture Room D) Forecasting the Business Cycle using a Granular Firm Level Stress Indicator in South Africa: A Reverse Unrestricted MIDAS Approach",
+          "authors": [
+            "Michael John Meyer",
+            "Nicola Viegi"
+          ],
+          "presenter": "Michael John Meyer"
+        },
+        {
+          "title": "Real-Time Macroeconomic Forecasting with Time Series Foundation Models",
+          "authors": [
+            "Tim Dass",
+            "Simon Racheter",
+            "Rolf Scheufele",
+            "Yannic Stucki",
+            "Christoph Winter",
+            "Alessandra Vollmer"
+          ],
+          "presenter": "Tim Dass"
+        },
+        {
+          "title": "Diagnosing Structural Forecast Errors: A Neural Network Framework for DSGE Models",
+          "authors": [
+            "Marco Guerzoni",
+            "Alice Albonico",
+            "Andrei Florin Rusu"
+          ],
+          "presenter": "Marco Guerzoni"
+        },
+        {
+          "title": "Forecasting economic activity with central bank narrative",
+          "authors": [
+            "Sercan Eraslan",
+            "Eniko Gabor- Toth"
+          ],
+          "presenter": "Sercan Eraslan"
+        }
+      ],
+      "session_type": "Contributed",
+      "date": "2026-05-28"
+    },
+    {
+      "session_title": "Parallel Session 7E: Currency Risk and Credit Volatility",
+      "papers": [
+        {
+          "title": "9:00-11:00 (Lecture Room E) Stenvall (Linköping University)",
+          "authors": []
+        },
+        {
+          "title": "Currency Risk , Supply Chain, and Green Energy ETFs: Evidence of Post-Paris Agreement Structural Shift",
+          "authors": [
+            "Amin Sadeghi",
+            "Heikki Lehkonen",
+            "Kari Heimonen"
+          ],
+          "presenter": "Amin Sadeghi"
+        },
+        {
+          "title": "The Impact of Natural Disasters on Syndicated Lending: Evidence from Europe",
+          "authors": [
+            "Bei Wu",
+            "Massimo Giuliodori"
+          ],
+          "presenter": "Bei Wu"
+        },
+        {
+          "title": "Protectionist U.S. Trade Policies and the Cross-Section of Emerging Market Currency Returns",
+          "authors": [
+            "Jantke de Boer",
+            "Stefan Eichler"
+          ],
+          "presenter": "Jantke de Boer"
+        }
+      ],
+      "session_type": "Contributed",
+      "date": "2026-05-28"
+    },
+    {
+      "session_title": "KEYNOTE SPEECH - THE UNIVERSITY OF CRETE I PLENARY SESSION",
+      "papers": [
+        {
+          "title": "Are Economists Just Really Bad at Explaining the Benefits of Trade?",
+          "authors": [
+            "Timothy Taylor"
+          ],
+          "presenter": "Timothy Taylor"
+        }
+      ],
+      "session_type": "Keynote",
+      "chair": "Athanasios P. Papadopoulos",
+      "date": "2026-05-28",
+      "time": "11:30-13:00",
+      "room": "Amphitheatre Δ3-7A"
+    },
+    {
+      "session_title": "KEYNOTE SPEECH - THE BANK OF GREECE PLENARY SESSION",
+      "papers": [
+        {
+          "title": "Keynote: Steven J. Davis",
+          "authors": [
+            "Steven J. Davis"
+          ],
+          "presenter": "Steven J. Davis"
+        }
+      ],
+      "session_type": "Keynote",
+      "chair": "George S.Tavlas",
+      "date": "2026-05-28",
+      "time": "14:00-15:30",
+      "room": "Amphitheatre Δ3-7A"
+    },
+    {
+      "session_title": "Parallel Session 8A: Exchange Rate Economics II",
+      "papers": [
+        {
+          "title": "Global and Regional Currency Factors: A Case of Central European Exchange Rates",
+          "authors": [
+            "Sona Benecka"
+          ],
+          "presenter": "Sona Benecka"
+        },
+        {
+          "title": "The Central Bank of Russia’s Strategic FX Policy Response to the 2022 Financial Sanctions",
+          "authors": [
+            "Juha-Matti Tauriainen",
+            "Juha Junttila"
+          ],
+          "presenter": "Juha-Matti Tauriainen"
+        },
+        {
+          "title": "The Two Fixings for the Chinese Yuan: Central Bank vs. Market",
+          "authors": [
+            "Qisi Zhang",
+            "Michael Frömmel"
+          ],
+          "presenter": "Qisi Zhang"
+        },
+        {
+          "title": "Communication Confounds: The Case of Brexit",
+          "authors": [
+            "Hareem Fatima",
+            "Peter Claeys"
+          ],
+          "presenter": "Hareem Fatima"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Hareem Fatima",
+      "date": "2026-05-28",
+      "time": "16:00-18:00",
+      "room": "Lecture Room A"
+    },
+    {
+      "session_title": "Parallel Session 8B: Macroeconomic Theory and Policy II",
+      "papers": [
+        {
+          "title": "House of Cards or Rock Solid? Shadow Economy Empirical Identification with D(S)GE",
+          "authors": [
+            "Andrzej Torój"
+          ],
+          "presenter": "Andrzej Torój"
+        },
+        {
+          "title": "Short-Run and Long-Run News: Evidence from Giant Commodity Discoveries",
+          "authors": [
+            "Kirill Shakhnov",
+            "Laure Simon"
+          ],
+          "presenter": "Kirill Shakhnov"
+        },
+        {
+          "title": "Uncertainty and the Demand for Cash: Robust Inference with Missing High-Frequency GDP Data",
+          "authors": [
+            "Jan Acedański",
+            "Jacek Pietrucha"
+          ],
+          "presenter": "Jan Acedański"
+        },
+        {
+          "title": "Uncertainty Shocks and Economic Activity: A Meta-Analysis",
+          "authors": [
+            "Dimitrios Bakas",
+            "Krzysztof Beck",
+            "Karen Jackson",
+            "Georgios Magkonis",
+            "Valeryia Yersh"
+          ],
+          "presenter": "Dimitrios Bakas"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Dimitrios Bakas",
+      "date": "2026-05-28",
+      "time": "16:00-18:00",
+      "room": "Lecture Room B"
+    },
+    {
+      "session_title": "Parallel Session 8C: Macroprudential Policy II",
+      "papers": [
+        {
+          "title": "Developing a Financial Stability Network Model: The Macroprudential Two-Mode Network (M2MN) toolbox",
+          "authors": [
+            "Martin Saldias",
+            "Daniel Maas",
+            "Roberto Panzica"
+          ],
+          "presenter": "Martin Saldias"
+        },
+        {
+          "title": "Macroprudential Policy, Bank Regulation, and Income Inequality: Cross-Country Evidence",
+          "authors": [
+            "Adam Gersl",
+            "Zuzana Metelakova"
+          ],
+          "presenter": "Adam Gersl"
+        },
+        {
+          "title": "Macroprudential Policy and Firm Leverage: Theory and Evidence from China",
+          "authors": [
+            "Athanasios Andrikopoulos",
+            "Zhongfei Chen",
+            "Kexin Li"
+          ],
+          "presenter": "Athanasios Andrikopoulos"
+        },
+        {
+          "title": "Are Sector-Specific Bank Capital Requirements Still Useful? Evidence from a DSGE Model",
+          "authors": [
+            "Jolan Mohimont",
+            "Thomas Lejeune"
+          ],
+          "presenter": "Jolan Mohimont"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Jolan Mohimont",
+      "date": "2026-05-28",
+      "time": "16:00-18:00",
+      "room": "Lecture Room C"
+    },
+    {
+      "session_title": "Parallel Session 8D: Fiscal Policy II",
+      "papers": [
+        {
+          "title": "Fiscal policy shocks and financial stability",
+          "authors": [
+            "Nikolay Hristov",
+            "Oliver Huelsewig",
+            "Benedikt Kolb"
+          ],
+          "presenter": "Nikolay Hristov"
+        },
+        {
+          "title": "Spending on the frontline: The macroeconomic implications of rising defence expenditure",
+          "authors": [
+            "Daragh Clancy",
+            "Matija Lozej"
+          ],
+          "presenter": "Daragh Clancy"
+        },
+        {
+          "title": "Monetary–Fiscal Interactions and the Liquidity Channel of Debt Sustainability",
+          "authors": [
+            "Cristiano Cantore",
+            "Matteo Gatto",
+            "Francesco Saverio Gaudio",
+            "Pascal Meichtry"
+          ],
+          "presenter": "Cristiano Cantore"
+        },
+        {
+          "title": "Domestic and Spillover Effects of EU Defense Spending",
+          "authors": [
+            "Davide Furceri",
+            "Pedro Juarros",
+            "Saurabh Mishra",
+            "Anh D.M. Nguyen",
+            "Ana Sofia Pessoa",
+            "and Alexandre Sollaci"
+          ],
+          "presenter": "Davide Furceri"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Davide Furceri",
+      "date": "2026-05-28",
+      "time": "16:00-18:00",
+      "room": "Lecture Room D"
+    },
+    {
+      "session_title": "Parallel Session 8E: European Economics II",
+      "papers": [
+        {
+          "title": "Monetary Policy Effectiveness in the Euro Area: A Cross-Country Analysis with Vector Autoregressions",
+          "authors": [
+            "Erneszt Kazmin",
+            "Miklós Váry"
+          ],
+          "presenter": "Erneszt Kazmin"
+        },
+        {
+          "title": "Is monetary policy transmission heterogeneous across euro area countries and time? A reassessment",
+          "authors": [
+            "Agnès Bénassy-Quéré",
+            "Matthieu Bussière",
+            "Thaïs Masseï",
+            "Arthur Saint-Guilhem"
+          ],
+          "presenter": "Agnès Bénassy-Quéré"
+        },
+        {
+          "title": "Monetary Integration and Structural Change in a Small Open Economy: Evidence from Slovakia",
+          "authors": [
+            "André Casalis",
+            "Gregor von Schweinitz"
+          ],
+          "presenter": "André Casalis"
+        },
+        {
+          "title": "Online Social Interaction and the European Macroeconomy",
+          "authors": [
+            "Luca Onorante",
+            "Luigi Longo",
+            "Konstantin Boss"
+          ],
+          "presenter": "Luca Onorante"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Luca Onorante",
+      "date": "2026-05-28",
+      "time": "16:00-18:00",
+      "room": "Lecture Room E"
+    },
+    {
+      "session_title": "Parallel Session 9A: Macroprudential Policy III",
+      "papers": [
+        {
+          "title": "9:00-11:00 (Lecture Room A) Macroprudential Policy Spillovers and Banks Profitability",
+          "authors": [
+            "Ernest Owusu Boakye",
+            "Kari Heimonen"
+          ],
+          "presenter": "Ernest Owusu Boakye"
+        },
+        {
+          "title": "How banks’ sustainability activities shape borrowers’ ESG performance: Evidence of peer effects through lending networks",
+          "authors": [
+            "Geyao Zhang"
+          ],
+          "presenter": "Geyao Zhang"
+        },
+        {
+          "title": "Resilience and Distributional Effects of Borrower-Based Macroprudential Policies: Evidence from a Cross- Country Micro-Macro Simulation",
+          "authors": [
+            "Stelios Giannoulakis",
+            "Marco Forletta",
+            "Marco Gross",
+            "Eugen Tereanu"
+          ],
+          "presenter": "Stelios Giannoulakis"
+        },
+        {
+          "title": "When Monetary and Macroprudential Policies Tighten Together: Evidence from the Czech Mortgage Market",
+          "authors": [
+            "Martin Hodula",
+            "Simona Malovaná",
+            "Lukáš Pfeifer"
+          ],
+          "presenter": "Martin Hodula"
+        }
+      ],
+      "session_type": "Contributed",
+      "date": "2026-05-30"
+    },
+    {
+      "session_title": "Parallel Session 9B: Financial Economics II",
+      "papers": [
+        {
+          "title": "9:00-11:00 (Lecture Room B) The Interaction of Capital Constraints and Financial Volatility",
+          "authors": [
+            "Giacomo Cattelan"
+          ],
+          "presenter": "Giacomo Cattelan"
+        },
+        {
+          "title": "The time-varying impact of risky bond supply on zero-coupon yields",
+          "authors": [
+            "Harri Turunen"
+          ],
+          "presenter": "Harri Turunen"
+        },
+        {
+          "title": "European insolvency law and firm leverage",
+          "authors": [
+            "Beau Soederhuizen",
+            "Fien van Solinge"
+          ],
+          "presenter": "Beau Soederhuizen"
+        },
+        {
+          "title": "Equity Duration and Monetary Policy",
+          "authors": [
+            "Eric Offner"
+          ],
+          "presenter": "Eric Offner"
+        }
+      ],
+      "session_type": "Contributed",
+      "date": "2026-05-30"
+    },
+    {
+      "session_title": "Parallel Session 9C: Inflation III",
+      "papers": [
+        {
+          "title": "9:00-11:00 (Lecture Room C) Short-term Inflation Projections: The new BoG’STIP model",
+          "authors": [
+            "Zacharias Bragoudakis",
+            "Alexandros Karakitsios",
+            "Evangelia Kasimati"
+          ],
+          "presenter": "Zacharias Bragoudakis"
+        },
+        {
+          "title": "Business Cycle Fluctuations during the German Hyperinflation",
+          "authors": [
+            "Mathias Cammerlander"
+          ],
+          "presenter": "Mathias Cammerlander"
+        },
+        {
+          "title": "Can LLMs Mimic Household Surveys?: From Representative Agents to Population Distributions",
+          "authors": [
+            "Ami Dalloul",
+            "Moritz Pfeifer"
+          ],
+          "presenter": "Ami Dalloul"
+        },
+        {
+          "title": "Implied inflation expectations",
+          "authors": [
+            "Julia Krotova",
+            "Henry Penikas"
+          ],
+          "presenter": "Julia Krotova"
+        }
+      ],
+      "session_type": "Contributed",
+      "date": "2026-05-30"
+    },
+    {
+      "session_title": "Parallel Session 9D: Exchange Rate Economics III",
+      "papers": [
+        {
+          "title": "9:00-11:00 (Lecture Room D) FX Debt and Optimal Exchange Rate Hedging",
+          "authors": [
+            "Laura Alfaro",
+            "Julian Caballero",
+            "Bryan Hardy"
+          ],
+          "presenter": "Laura Alfaro"
+        },
+        {
+          "title": "How U.S. Price Conflict Shapes Global Exchange Rates?",
+          "authors": [
+            "Yassine Bakkar",
+            "Sami Ben Jabeur",
+            "Leila Hedhili Zaier",
+            "Maria-Eleni K. Agoraki"
+          ],
+          "presenter": "Yassine Bakkar"
+        },
+        {
+          "title": "Distributional Effects of Exchange Rate Depreciations",
+          "authors": [
+            "Boris Fisera",
+            "Jarko Fidrmuc"
+          ],
+          "presenter": "Boris Fisera"
+        },
+        {
+          "title": "Do geopolitical risks raise or lower exchange rates? Asymmetries under crises periods",
+          "authors": [
+            "Theodoros Bratis",
+            "Georgios Kouretas"
+          ],
+          "presenter": "Theodoros Bratis"
+        }
+      ],
+      "session_type": "Contributed",
+      "date": "2026-05-30"
+    },
+    {
+      "session_title": "Parallel Session 9E: Central Banking II",
+      "papers": [
+        {
+          "title": "9:00-11:00 (Lecture Room E) Dynamic Interactions Between the Federal Reserve and European Central Banks",
+          "authors": [
+            "Nikiforos T. Laopodis",
+            "Rupayan Gupta",
+            "Eleftheria Kostika"
+          ],
+          "presenter": "Nikiforos T. Laopodis"
+        },
+        {
+          "title": "What's the story? The media channel of monetary policy transmission to the public",
+          "authors": [
+            "Laura Pagenhardt"
+          ],
+          "presenter": "Laura Pagenhardt"
+        },
+        {
+          "title": "Monetary Policy Implementation in Times of High Excess Liquidity - Commercial Banks' Profits and Central Banks' Losses",
+          "authors": [
+            "Ulrike Neyer",
+            "Daniel Stempel"
+          ],
+          "presenter": "Ulrike Neyer"
+        },
+        {
+          "title": "The Effects of Central Bank Communication through published Forecasts on Financial Market Analysts Forecasts",
+          "authors": [
+            "Pontsho Mathebula",
+            "Nicola Viegi"
+          ],
+          "presenter": "Pontsho Mathebula"
+        }
+      ],
+      "session_type": "Contributed",
+      "date": "2026-05-30"
+    },
+    {
+      "session_title": "KEYNOTE SPEECH - THE EUROBANK PLENARY SESSION",
+      "papers": [
+        {
+          "title": "Keynote: Stavros Panageas",
+          "authors": [
+            "Stavros Panageas"
+          ],
+          "presenter": "Stavros Panageas"
+        }
+      ],
+      "session_type": "Keynote",
+      "chair": "Georgios Kouretas",
+      "date": "2026-05-30",
+      "time": "11:30-13:00",
+      "room": "Amphitheatre Δ3-7A"
+    },
+    {
+      "session_title": "KEYNOTE SPEECH - THE UNIVERSITY OF CRETE II PLENARY SESSION",
+      "papers": [
+        {
+          "title": "Keynote: Mark Spiegel",
+          "authors": [
+            "Mark Spiegel"
+          ],
+          "presenter": "Mark Spiegel"
+        }
+      ],
+      "session_type": "Keynote",
+      "chair": "Nikolaos Giannellis",
+      "date": "2026-05-30",
+      "time": "14:00-15:30",
+      "room": "Amphitheatre Δ3-7A"
+    },
+    {
+      "session_title": "Parallel Session 10A: Monetary Theory and Policy IV",
+      "papers": [
+        {
+          "title": "The Transmission of Monetary Policy Shocks in the Government Bond Secondary Market",
+          "authors": [
+            "Valentina Catapano",
+            "Luciano Greco",
+            "Eleonora Turato"
+          ],
+          "presenter": "Valentina Catapano"
+        },
+        {
+          "title": "Durable Goods Demand and Monetary Policy Transmission in a Monetary Union",
+          "authors": [
+            "Marie-Hélène Gagnon",
+            "Céline Gimet",
+            "Uroš Herman"
+          ],
+          "presenter": "Marie-Hélène Gagnon"
+        },
+        {
+          "title": "Conventional monetary policy across the wealth distribution: the Maltese case",
+          "authors": [
+            "Valentina Antonaroli",
+            "Germano Ruisi"
+          ],
+          "presenter": "Valentina Antonaroli"
+        },
+        {
+          "title": "The effects of monetary policy on banks and non-banks in times of stress",
+          "authors": [
+            "Anisa Tiza Mimun",
+            "Matthias Sydow",
+            "Gabor Fukker"
+          ],
+          "presenter": "Anisa Tiza Mimun"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Anisa Tiza Mimun",
+      "date": "2026-05-30",
+      "time": "16:00-18:00",
+      "room": "Lecture Room A"
+    },
+    {
+      "session_title": "Parallel Session 10B: Banking and Finance III",
+      "papers": [
+        {
+          "title": "The Role of Loan Supply and Demand Dynamics in Housing Loan Expansion and Housing Price Cycles",
+          "authors": [
+            "Elias Oikarinen",
+            "Vance Martin"
+          ],
+          "presenter": "Elias Oikarinen"
+        },
+        {
+          "title": "Are SWF official mandate informative ? Evidence from behavioural clustering across economic regimes",
+          "authors": [
+            "Louise Schraverus",
+            "Jean-Yves Gnabo"
+          ],
+          "presenter": "Louise Schraverus"
+        },
+        {
+          "title": "Rapid Monetary Transmission: High-Frequency Evidence from the UK",
+          "authors": [
+            "Lennart Brandt",
+            "Johannes Fischer",
+            "Carl-Wolfram Horn",
+            "Silvia Miranda-Agrippino",
+            "Filippo Pallotti"
+          ],
+          "presenter": "Lennart Brandt"
+        },
+        {
+          "title": "Asset prices , collateral and bank lending - The case of Covid-19 and real estate",
+          "authors": [
+            "Aoife Horan",
+            "Barbara Jarmulska",
+            "Ellen Ryan"
+          ],
+          "presenter": "Aoife Horan"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Ellen Ryan",
+      "date": "2026-05-30",
+      "time": "16:00-18:00",
+      "room": "Lecture Room B"
+    },
+    {
+      "session_title": "Parallel Session 10C: Financial Econometrics II",
+      "papers": [
+        {
+          "title": "Modeling Financial Contagion as a Self-Exciting Point Process",
+          "authors": [
+            "Luca Persia"
+          ],
+          "presenter": "Luca Persia"
+        },
+        {
+          "title": "Transversality Condition Matters: Ensuring Uniqueness of Deep Learning Solutions in Continuous-Time Economics and Finance",
+          "authors": [
+            "Aleksey Minabutdinov"
+          ],
+          "presenter": "Aleksey Minabutdinov"
+        },
+        {
+          "title": "From Financial Stability to Real Investment: The Confidence Channel of Macroprudential Policy",
+          "authors": [
+            "Dimitris Anastasiou",
+            "Theodoros Bratis",
+            "Stelios Giannoulakis"
+          ],
+          "presenter": "Dimitris Anastasiou"
+        },
+        {
+          "title": "Risk-Adjusting Forecasts for Increased Portfolio Performance",
+          "authors": [
+            "Sebastian Stöckl",
+            "Lukas Salcher",
+            "Michael Hanke"
+          ],
+          "presenter": "Sebastian Stöckl"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Sebastian Stöckl",
+      "date": "2026-05-30",
+      "time": "16:00-18:00",
+      "room": "Lecture Room C"
+    },
+    {
+      "session_title": "Parallel Session 10D: Green Economy",
+      "papers": [
+        {
+          "title": "The Macro-Regional Effects of Green Public Funds",
+          "authors": [
+            "Carolin Nerlich",
+            "Damiano di Francesco"
+          ],
+          "presenter": "Carolin Nerlich"
+        },
+        {
+          "title": "Firm-Level Determinants of Green Bond Issuance in a Global , Institutionally Heterogeneous Setting",
+          "authors": [
+            "Syrine Ayachi",
+            "Jean-Yves Gnabo",
+            "Oscar Bernal"
+          ],
+          "presenter": "Syrine Ayachi"
+        },
+        {
+          "title": "Green investment , inequality and misallocation",
+          "authors": [
+            "Louis-Marie Harpedanne de Belleville"
+          ],
+          "presenter": "Louis-Marie Harpedanne de Belleville"
+        },
+        {
+          "title": "The Sustainable Impact of Green Bonds",
+          "authors": [
+            "Emanuele Chini",
+            "Roman Kraussl",
+            "Andre Lucas",
+            "Denitsa Stefanova"
+          ],
+          "presenter": "Emanuele Chini"
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Roman Kraussl",
+      "date": "2026-05-30",
+      "time": "16:00-18:00",
+      "room": "Lecture Room D"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Adam Gersl",
+      "institution": "Charles University",
+      "is_presenter": true,
+      "papers": [
+        "Monetary Policy and Labour Income Inequality: A Regional Approach",
+        "Do Lending Standards Matter for Non-Financial Corporate Credit? Evidence from Albania",
+        "Macroprudential Policy, Bank Regulation, and Income Inequality: Cross-Country Evidence"
+      ],
+      "country": [
+        "Czech Republic"
+      ]
+    },
+    {
+      "name": "Adam Wałach",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Inflation Forecasting with Large Language Models: A Real-Time Evaluation Against Central Bank Projections"
+      ]
+    },
+    {
+      "name": "Agha Durrani",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Measuring Geoconomic Tension: A Large-Language-Model Approach for the Euro Area"
+      ]
+    },
+    {
+      "name": "Agnès Bénassy-Quéré",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Is monetary policy transmission heterogeneous across euro area countries and time? A reassessment"
+      ]
+    },
+    {
+      "name": "Agostino Consolo",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Aging and the Wealth of Labor"
+      ]
+    },
+    {
+      "name": "Aikaterini Karadimitropoulou",
+      "institution": "University of Piraeus",
+      "is_presenter": true,
+      "papers": [
+        "The Term Structure of Commodity Futures Prices as a Predictor of Economic Activity",
+        "Oil Price Uncertainty and Exchange Rates"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Alberto Perez-Bernabeu",
+      "institution": "University of Alicante",
+      "is_presenter": false,
+      "papers": [
+        "Networked UK Housing Markets: Implications for Systemic Risk and Macroprudential Design"
+      ],
+      "country": [
+        "Spain"
+      ]
+    },
+    {
+      "name": "Aleksandar Sekulić",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Monetary Regime Asymmetries and the QE Transmission Mechanism in the EU: Capital Outflows and Asset- Price Dynamics"
+      ]
+    },
+    {
+      "name": "Aleksey Minabutdinov",
+      "institution": "ETH Zurich",
+      "is_presenter": true,
+      "papers": [
+        "Misfortunes Never Come Singly: Managing the Risk of Chain Disasters",
+        "Transversality Condition Matters: Ensuring Uniqueness of Deep Learning Solutions in Continuous-Time Economics and Finance"
+      ],
+      "country": [
+        "Switzerland"
+      ]
+    },
+    {
+      "name": "Alessandra Centinaio",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Fiscal Policy and Financial Markets: Do Revenue and Spending Shocks Matter Differently?"
+      ]
+    },
+    {
+      "name": "Alessandra Vollmer",
+      "institution": "Swiss National Bank",
+      "is_presenter": false,
+      "papers": [
+        "Real-Time Macroeconomic Forecasting with Time Series Foundation Models"
+      ],
+      "country": [
+        "Switzerland"
+      ]
+    },
+    {
+      "name": "Alessandro De Sanctis",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Unlocking Growth? EU investment programmes and firm performance"
+      ]
+    },
+    {
+      "name": "Alessandro Santoni",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "A Comparative Review of Worldwide On-site Banking Supervision Trends Through the Lens of International Monetary Fund/World Bank FSAP"
+      ]
+    },
+    {
+      "name": "Alexandra Brausmann",
+      "institution": "University of Vienna",
+      "is_presenter": false,
+      "papers": [
+        "Misfortunes Never Come Singly: Managing the Risk of Chain Disasters"
+      ],
+      "country": [
+        "Austria"
+      ]
+    },
+    {
+      "name": "Alexandra Stevens",
+      "institution": "Heinrich-Heine University Düsseldorf",
+      "is_presenter": false,
+      "papers": [
+        "9:00-11:00 (Lecture Room A) Subsistence Consumption and Inflation Heterogeneity: Implications for Monetary Policy Transmission in a HANK Model"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Alexandros Karakitsios",
+      "institution": "Bank of Greece",
+      "is_presenter": false,
+      "papers": [
+        "9:00-11:00 (Lecture Room C) Short-term Inflation Projections: The new BoG’STIP model"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Alexandros Tsioutsios",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Financial Stress Dynamics in European Economies: A Wavelet Coherence Analysis",
+        "A Novel Global Learning Framework for Forecasting Economic Growth in the Eurozone"
+      ]
+    },
+    {
+      "name": "Alice Albonico",
+      "institution": "University of Milano – Bicocca",
+      "is_presenter": true,
+      "papers": [
+        "Spillovers , Innovation Difficulty, and the Dynamics of Productivity",
+        "Diagnosing Structural Forecast Errors: A Neural Network Framework for DSGE Models"
+      ],
+      "country": [
+        "Italy"
+      ]
+    },
+    {
+      "name": "Ameerah Alsumluq",
+      "institution": "Innsbruck University",
+      "is_presenter": true,
+      "papers": [
+        "Fed Forward Guidance and Inflation Uncertainty: The Role of Asymmetric Tail Risk"
+      ],
+      "country": [
+        "Austria"
+      ]
+    },
+    {
+      "name": "Ami Dalloul",
+      "institution": "University Duisburg-Essen",
+      "is_presenter": true,
+      "papers": [
+        "Can LLMs Mimic Household Surveys?: From Representative Agents to Population Distributions"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Amin Sadeghi",
+      "institution": "University of Jyväskylä",
+      "is_presenter": true,
+      "papers": [
+        "Currency Risk , Supply Chain, and Green Energy ETFs: Evidence of Post-Paris Agreement Structural Shift"
+      ],
+      "country": [
+        "Finland"
+      ]
+    },
+    {
+      "name": "Amir Tayebi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Policy Uncertainty and Banks’ Lending Behavior"
+      ]
+    },
+    {
+      "name": "Ana Pereira",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The devil in the DeTail: Assessing state-contingent tail effects of a releasable macroprudential capital buffer using a parsimonious agent-based framework"
+      ]
+    },
+    {
+      "name": "Ana Sofia Pessoa",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Domestic and Spillover Effects of EU Defense Spending"
+      ]
+    },
+    {
+      "name": "Andre Lucas",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Sustainable Impact of Green Bonds"
+      ]
+    },
+    {
+      "name": "Andrea Cipollini",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Flood risk and credit market conditions for Italian SMEs"
+      ]
+    },
+    {
+      "name": "Andrea Colciago",
+      "institution": [
+        "University of Milano–Bicocca",
+        "De Nederlandsche Bank"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Ideas , Competition, and Inequality"
+      ],
+      "country": [
+        "Italy",
+        "Netherlands"
+      ]
+    },
+    {
+      "name": "Andrea Venegoni",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Fiscal Policy and Financial Markets: Do Revenue and Spending Shocks Matter Differently?"
+      ]
+    },
+    {
+      "name": "Andreas Hefti",
+      "institution": [
+        "Zurich ZHAW",
+        "Zurich UZH"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Financial Deregulation , Labor Allocation, and Economic Growth"
+      ],
+      "country": [
+        "",
+        "Switzerland"
+      ]
+    },
+    {
+      "name": "Andreas Tsopanakis",
+      "institution": "Cardiff Business School",
+      "is_presenter": true,
+      "papers": [
+        "Financial Stress Dynamics in European Economies: A Wavelet Coherence Analysis"
+      ],
+      "country": [
+        "United Kingdom"
+      ]
+    },
+    {
+      "name": "Andrei Florin Rusu",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Diagnosing Structural Forecast Errors: A Neural Network Framework for DSGE Models"
+      ]
+    },
+    {
+      "name": "Andrej Cupak",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Designing for Trust: Institutional , Political and Financial Drivers of Digital Euro Adoption"
+      ]
+    },
+    {
+      "name": "Andrzej Torój",
+      "institution": [
+        "SGH Warsaw School of Economics",
+        "Fiscal Council in Poland"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "House of Cards or Rock Solid? Shadow Economy Empirical Identification with D(S)GE"
+      ],
+      "country": [
+        "",
+        "Poland"
+      ]
+    },
+    {
+      "name": "André Casalis",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Monetary Integration and Structural Change in a Small Open Economy: Evidence from Slovakia"
+      ]
+    },
+    {
+      "name": "Angela Torres Noblejas",
+      "institution": "University of Alicante",
+      "is_presenter": true,
+      "papers": [
+        "A Chicken-and-Egg Problem: Profits and Inflation after COVID-19"
+      ],
+      "country": [
+        "Spain"
+      ]
+    },
+    {
+      "name": "Anh D.M. Nguyen",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Domestic and Spillover Effects of EU Defense Spending"
+      ]
+    },
+    {
+      "name": "Anisa Tiza Mimun",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "The effects of monetary policy on banks and non-banks in times of stress"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Annalisa Ferrando",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "The cost channel of monetary policy: evidence from euro area firm-level survey data"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Anne Ernst",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "America First? The Macroeconomic Implications of Punitive Tariffs in a Production Network Model"
+      ]
+    },
+    {
+      "name": "Anni Norring",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Northern insights: Geopolitical risk from Finnish news media"
+      ]
+    },
+    {
+      "name": "Annika Camehl",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Micro-based SVAR Identification"
+      ]
+    },
+    {
+      "name": "Ansgar Rannenberg",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Fiscal Policy and Sectoral Spillovers in Open Economy HANK",
+        "Forward guidance and fiscal rules in HANK"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Antonis Ballis",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Natural Disasters and Discouraged SMEs"
+      ]
+    },
+    {
+      "name": "Aoife Horan",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Asset prices , collateral and bank lending - The case of Covid-19 and real estate"
+      ]
+    },
+    {
+      "name": "Arthur Galichère",
+      "institution": "University of Warwick",
+      "is_presenter": true,
+      "papers": [
+        "Stock Market Dynamics in the RBC Framework"
+      ],
+      "country": [
+        "United Kingdom"
+      ]
+    },
+    {
+      "name": "Arthur Saint-Guilhem",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Is monetary policy transmission heterogeneous across euro area countries and time? A reassessment"
+      ]
+    },
+    {
+      "name": "Athanasios Andrikopoulos",
+      "institution": "University of Sussex",
+      "is_presenter": true,
+      "papers": [
+        "Macroprudential Policy and Firm Leverage: Theory and Evidence from China"
+      ],
+      "country": [
+        "United Kingdom"
+      ]
+    },
+    {
+      "name": "Athanasios Kazanas",
+      "institution": "Aristotle University of Thessaloniki",
+      "is_presenter": true,
+      "papers": [
+        "Mapping the Evolution of Unconventional Monetary Policy: A Bibliometric and Network Analysis"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Athanasios Lampousis",
+      "institution": "Bank of Greece",
+      "is_presenter": true,
+      "papers": [
+        "Central bank reserves and banks’ portfolio rebalancing in the euro area"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Athanasios Michairinas",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Crash–Payout Policy Nexus"
+      ]
+    },
+    {
+      "name": "Athanasios P. Papadopoulos",
+      "institution": "University of Crete",
+      "is_presenter": false,
+      "papers": [],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Athanasios Sakkas",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Crash–Payout Policy Nexus"
+      ]
+    },
+    {
+      "name": "Athanasios Triantafyllou",
+      "institution": "Audencia Business School",
+      "is_presenter": false,
+      "papers": [
+        "The Term Structure of Commodity Futures Prices as a Predictor of Economic Activity",
+        "Oil Price Uncertainty and Exchange Rates"
+      ],
+      "country": [
+        "France"
+      ]
+    },
+    {
+      "name": "Aurelio F. Bariviera",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Cryptocurrencies , Stablecoins, and the Role of Global Currencies"
+      ]
+    },
+    {
+      "name": "Axel Loeffler",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": false,
+      "papers": [
+        "Do capital requirements and their international differences affect banks' profitability?"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Barbara Jarmulska",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Mortgage loan rates and the defaults of variable rate mortgages",
+        "Asset prices , collateral and bank lending - The case of Covid-19 and real estate"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Barbara Livorova",
+      "institution": [
+        "Charles University",
+        "Czech National Bank"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Monetary Policy and Labour Income Inequality: A Regional Approach"
+      ],
+      "country": [
+        "",
+        "Czech Republic"
+      ]
+    },
+    {
+      "name": "Barbier-Gauchard Amélie",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Fiscal Reaction Functions and Debt Sustainability in the Euro Area: A Panel Data Analysis"
+      ]
+    },
+    {
+      "name": "Beau Soederhuizen",
+      "institution": [
+        "CPB Netherlands",
+        "Nyenrode Business University"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "European insolvency law and firm leverage"
+      ],
+      "country": [
+        "",
+        "Netherlands"
+      ]
+    },
+    {
+      "name": "Bei Wu",
+      "institution": "University of Amsterdam",
+      "is_presenter": true,
+      "papers": [
+        "The Impact of Natural Disasters on Syndicated Lending: Evidence from Europe"
+      ],
+      "country": [
+        "The Netherlands"
+      ]
+    },
+    {
+      "name": "Benedikt Kolb",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Fiscal policy shocks and financial stability"
+      ]
+    },
+    {
+      "name": "Benjamin Lochner",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Amenities and Wages over the Business Cycle: Dynamics and Gender Implications"
+      ]
+    },
+    {
+      "name": "Benjamin Treitz",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Unconventional Monetary Policy and Bank-Type Resilience in Germany in a Regime-Switching Model"
+      ]
+    },
+    {
+      "name": "Boris Fisera",
+      "institution": "Slovak Academy of Sciences",
+      "is_presenter": true,
+      "papers": [
+        "Distributional Effects of Exchange Rate Depreciations"
+      ],
+      "country": [
+        "Slovakia"
+      ]
+    },
+    {
+      "name": "Bowen Fu",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Assessing the Effects of Monetary Shocks on Macroeconomic Stars: A SMUC-IV Framework"
+      ]
+    },
+    {
+      "name": "Bryan Hardy",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "9:00-11:00 (Lecture Room D) FX Debt and Optimal Exchange Rate Hedging"
+      ]
+    },
+    {
+      "name": "Carl-Wolfram Horn",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Rapid Monetary Transmission: High-Frequency Evidence from the UK"
+      ]
+    },
+    {
+      "name": "Carlos Montes-Galdon",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "9:00-11:00 (Lecture Room C) Tariffs across the supply chain"
+      ]
+    },
+    {
+      "name": "Carolin Nerlich",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "The Macro-Regional Effects of Green Public Funds"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Carolina Serpieri",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Shaping Inflation Attention through Inequality"
+      ]
+    },
+    {
+      "name": "Changhan Hou",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Assessing the Effects of Monetary Shocks on Macroeconomic Stars: A SMUC-IV Framework"
+      ]
+    },
+    {
+      "name": "Charis Eleftheriou",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Network Structure and Regulatory Enforcement in Cryptocurrency Markets"
+      ]
+    },
+    {
+      "name": "Charles de Beauffort",
+      "institution": "National Bank of Belgium",
+      "is_presenter": true,
+      "papers": [
+        "Fiscal Policy and Sectoral Spillovers in Open Economy HANK"
+      ],
+      "country": [
+        "Belgium"
+      ]
+    },
+    {
+      "name": "Chih-Yung Lin",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Pyrrhic Diversification: Foreign Institutional Ownership and Stock Return Sensitivity to the Global Financial Cycle"
+      ]
+    },
+    {
+      "name": "Christian Bayer",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Distributional Dynamics"
+      ]
+    },
+    {
+      "name": "Christian Merkl",
+      "institution": "Friedrich-Alexander-Universität Erlangen-Nürnberg",
+      "is_presenter": false,
+      "papers": [
+        "Amenities and Wages over the Business Cycle: Dynamics and Gender Implications"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Christodoulos Louca",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Network Structure and Regulatory Enforcement in Cryptocurrency Markets"
+      ]
+    },
+    {
+      "name": "Christoph Kaufmann",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "From Brussels to Bangkok: How Investment Funds Transmit Financial Spillovers"
+      ]
+    },
+    {
+      "name": "Christoph Winter",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Real-Time Macroeconomic Forecasting with Time Series Foundation Models"
+      ]
+    },
+    {
+      "name": "Christos Chrysanthakopoulos",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Natural Disasters and Discouraged SMEs"
+      ]
+    },
+    {
+      "name": "Christos Kallandranis",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Natural Disasters and Discouraged SMEs"
+      ]
+    },
+    {
+      "name": "Clara Augustin",
+      "institution": [
+        "Deutsche Bundesbank",
+        "Goethe University Frankfurt"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "9:00-11:00 (Lecture Room C) Machine Learning Meets Budget: Forecasting German Government Expenditure Components"
+      ],
+      "country": [
+        "",
+        "Germany"
+      ]
+    },
+    {
+      "name": "Claudia Marchini",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Forecasting wages with machine learning"
+      ]
+    },
+    {
+      "name": "Cristiano Cantore",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Monetary–Fiscal Interactions and the Liquidity Channel of Debt Sustainability"
+      ]
+    },
+    {
+      "name": "Cristina Westphal",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "The fiscal sources of euro area inflation through the lens of the Bernanke-Blanchard model"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Céline Gimet",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Durable Goods Demand and Monetary Policy Transmission in a Monetary Union"
+      ]
+    },
+    {
+      "name": "Damiano di Francesco",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Macro-Regional Effects of Green Public Funds"
+      ]
+    },
+    {
+      "name": "Daniel Hajdiak",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Designing for Trust: Institutional , Political and Financial Drivers of Digital Euro Adoption"
+      ]
+    },
+    {
+      "name": "Daniel Kapp",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Unlocking Growth? EU investment programmes and firm performance"
+      ]
+    },
+    {
+      "name": "Daniel Maas",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Developing a Financial Stability Network Model: The Macroprudential Two-Mode Network (M2MN) toolbox"
+      ]
+    },
+    {
+      "name": "Daniel Pastorek",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Lending Activity Patterns among Central and Eastern European Banks"
+      ]
+    },
+    {
+      "name": "Daniel Stempel",
+      "institution": "Heinrich Heine University Dusseldorf",
+      "is_presenter": true,
+      "papers": [
+        "Inequality falls , discrimination persists? Monetary policy and the gender pay gap",
+        "9:00-11:00 (Lecture Room A) Subsistence Consumption and Inflation Heterogeneity: Implications for Monetary Policy Transmission in a HANK Model",
+        "Monetary Policy Implementation in Times of High Excess Liquidity - Commercial Banks' Profits and Central Banks' Losses"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Danila Smirnov",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Insurance , Targeting, and Public Finance in HANK–SAM"
+      ]
+    },
+    {
+      "name": "Daragh Clancy",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Spending on the frontline: The macroeconomic implications of rising defence expenditure"
+      ]
+    },
+    {
+      "name": "Davide Furceri",
+      "institution": [
+        "International Monetary Fund",
+        "University of Palermo",
+        "CEPR",
+        "RCEA"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Fiscal risks and consolidations",
+        "Cross-Country Transmission of Financial Stress: Evidence from a Global Panel",
+        "Uncertainty Spillovers and Trade Currencies: Export-Invoicing Evidence from a Global Panel",
+        "Trade Restrictions , Trade Policy Uncertainty and FDI Flows",
+        "Domestic and Spillover Effects of EU Defense Spending"
+      ],
+      "country": [
+        "United States",
+        "Italy",
+        "United Kingdom",
+        "Italy"
+      ]
+    },
+    {
+      "name": "Deborah Defang",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "The Dynamics of Central Banks’ Reserves under High Uncertainty"
+      ]
+    },
+    {
+      "name": "Demetris Koursaros",
+      "institution": "Cyprus University of Technology",
+      "is_presenter": false,
+      "papers": [
+        "Network Structure and Regulatory Enforcement in Cryptocurrency Markets"
+      ],
+      "country": [
+        "Cyprus"
+      ]
+    },
+    {
+      "name": "Demosthenes Ioannou",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Measuring Geoconomic Tension: A Large-Language-Model Approach for the Euro Area"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Denitsa Stefanova",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Sustainable Impact of Green Bonds"
+      ]
+    },
+    {
+      "name": "Dennis Bonam",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "The fiscal sources of euro area inflation through the lens of the Bernanke-Blanchard model"
+      ]
+    },
+    {
+      "name": "Dien Giau Bui",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Pyrrhic Diversification: Foreign Institutional Ownership and Stock Return Sensitivity to the Global Financial Cycle"
+      ]
+    },
+    {
+      "name": "Dimitrios Bakas",
+      "institution": "Nottingham Trent University",
+      "is_presenter": true,
+      "papers": [
+        "Oil Price Uncertainty and Exchange Rates",
+        "Uncertainty Shocks and Economic Activity: A Meta-Analysis"
+      ],
+      "country": [
+        "United Kingdom"
+      ]
+    },
+    {
+      "name": "Dimitrios Dimitriou",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "A Novel Global Learning Framework for Forecasting Economic Growth in the Eurozone"
+      ]
+    },
+    {
+      "name": "Dimitrios Konstantios",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Supply Chain Risk and Firm Financial Stability"
+      ]
+    },
+    {
+      "name": "Dimitris Anastasiou",
+      "institution": "Athens University of Economics and Business",
+      "is_presenter": true,
+      "papers": [
+        "The Crash–Payout Policy Nexus",
+        "Natural Disasters and Discouraged SMEs",
+        "From Financial Stability to Real Investment: The Confidence Channel of Macroprudential Policy"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Dimitris Sideris",
+      "institution": [
+        "Panteion University",
+        "Bank of Greece"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Inflation , profit shares and market power: sectoral evidence from Greece"
+      ],
+      "country": [
+        "",
+        "Greece"
+      ]
+    },
+    {
+      "name": "Domenico Giannone",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Fiscal risks and consolidations"
+      ]
+    },
+    {
+      "name": "Dominik Maltritz",
+      "institution": "University of Erfurt",
+      "is_presenter": true,
+      "papers": [
+        "Forecasts and Forecast Errors of German GDP: Can Machine Learning and Regression Approaches Improve Forecast Accuracy?"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Dániel Hadházi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Density nowcasts for U.S. GDP by probabilistic neural networks"
+      ]
+    },
+    {
+      "name": "Eduardo Maqui",
+      "institution": "Bank of England",
+      "is_presenter": true,
+      "papers": [
+        "Market-based finance is no island: Volatility spillovers across non-banks, markets and borders"
+      ],
+      "country": [
+        "United Kingdom"
+      ]
+    },
+    {
+      "name": "Eeva Kerola",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Northern insights: Geopolitical risk from Finnish news media"
+      ]
+    },
+    {
+      "name": "Eleftheria Kostika",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "9:00-11:00 (Lecture Room E) Dynamic Interactions Between the Federal Reserve and European Central Banks"
+      ]
+    },
+    {
+      "name": "Eleftheria Stergiopoulou",
+      "institution": "University of Piraeus",
+      "is_presenter": false,
+      "papers": [
+        "Human Capital Without Returns? Burnout as a Productivity Wedge in Income Generation"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Elena Durante",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Implementing borrower-based measures in the EU: the role of institutional frameworks"
+      ]
+    },
+    {
+      "name": "Eleonora Pierucc",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Channels of risk sharing in times of crisis: Evidence from European Households"
+      ]
+    },
+    {
+      "name": "Eleonora Turato",
+      "institution": "University of Padova",
+      "is_presenter": false,
+      "papers": [
+        "The Transmission of Monetary Policy Shocks in the Government Bond Secondary Market"
+      ],
+      "country": [
+        "Italy"
+      ]
+    },
+    {
+      "name": "Elias Oikarinen",
+      "institution": "University of Oulu",
+      "is_presenter": true,
+      "papers": [
+        "The Role of Loan Supply and Demand Dynamics in Housing Loan Expansion and Housing Price Cycles"
+      ],
+      "country": [
+        "Finland"
+      ]
+    },
+    {
+      "name": "Ellen Ryan",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "Asset prices , collateral and bank lending - The case of Covid-19 and real estate"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Emanuele Chini",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "The Sustainable Impact of Green Bonds"
+      ]
+    },
+    {
+      "name": "Emanuele Franceschi",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Inflation Persistence Before and After the 2021-2023 Surge"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Emil Bandoni",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Mortgage loan rates and the defaults of variable rate mortgages"
+      ]
+    },
+    {
+      "name": "Emilija Beker Pucar",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Monetary Regime Asymmetries and the QE Transmission Mechanism in the EU: Capital Outflows and Asset- Price Dynamics"
+      ]
+    },
+    {
+      "name": "Eniko Gabor- Toth",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Forecasting economic activity with central bank narrative"
+      ]
+    },
+    {
+      "name": "Enrico Minnella",
+      "institution": "Bank of England",
+      "is_presenter": true,
+      "papers": [
+        "The devil in the DeTail: Assessing state-contingent tail effects of a releasable macroprudential capital buffer using a parsimonious agent-based framework"
+      ],
+      "country": [
+        "United Kingdom"
+      ]
+    },
+    {
+      "name": "Eric Offner",
+      "institution": "Frankfurt School of Finance and Management",
+      "is_presenter": true,
+      "papers": [
+        "Equity Duration and Monetary Policy"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Ernest Owusu Boakye",
+      "institution": "University of Jyväskylä",
+      "is_presenter": true,
+      "papers": [
+        "9:00-11:00 (Lecture Room A) Macroprudential Policy Spillovers and Banks Profitability"
+      ],
+      "country": [
+        "Finland"
+      ]
+    },
+    {
+      "name": "Erneszt Kazmin",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Monetary Policy Effectiveness in the Euro Area: A Cross-Country Analysis with Vector Autoregressions"
+      ]
+    },
+    {
+      "name": "Ersi-Iliana Savvopoulou",
+      "institution": "National and Kapodistrian University of Athens",
+      "is_presenter": true,
+      "papers": [
+        "The Determinants of International Currency Reserve Shares"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Eugen Tereanu",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The devil in the DeTail: Assessing state-contingent tail effects of a releasable macroprudential capital buffer using a parsimonious agent-based framework",
+        "Resilience and Distributional Effects of Borrower-Based Macroprudential Policies: Evidence from a Cross- Country Micro-Macro Simulation"
+      ]
+    },
+    {
+      "name": "Evangelia Kasimati",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "9:00-11:00 (Lecture Room C) Short-term Inflation Projections: The new BoG’STIP model"
+      ]
+    },
+    {
+      "name": "Evzen Kocenda",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Lending Activity Patterns among Central and Eastern European Banks"
+      ]
+    },
+    {
+      "name": "Fabio Parla",
+      "institution": "University of Palermo",
+      "is_presenter": false,
+      "papers": [
+        "Flood risk and credit market conditions for Italian SMEs"
+      ],
+      "country": [
+        "Italy"
+      ]
+    },
+    {
+      "name": "Faizaan Kisat",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Fiscal risks and consolidations"
+      ]
+    },
+    {
+      "name": "Fausto Pacicco",
+      "institution": "LIUC Università Cattaneo",
+      "is_presenter": false,
+      "papers": [
+        "Fiscal Policy and Financial Markets: Do Revenue and Spending Shocks Matter Differently?"
+      ],
+      "country": [
+        "Italy"
+      ]
+    },
+    {
+      "name": "Federico D'Amario",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "The Economic Effects of Shocks to Bank Capital Regulation: Evidence from the United Kingdom"
+      ]
+    },
+    {
+      "name": "Fien van Solinge",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "European insolvency law and firm leverage"
+      ]
+    },
+    {
+      "name": "Filippo Pallotti",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Rapid Monetary Transmission: High-Frequency Evidence from the UK"
+      ]
+    },
+    {
+      "name": "Florian Horky",
+      "institution": [
+        "Slovak National Bank",
+        "Zeppelin University"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Why do SMEs not apply for Loans? Bank Loan Application Behavior and Access to Finance in the Eurozone",
+        "Is There a Resource Curse in the US and Canada: Evidence from the Shale Revolution"
+      ],
+      "country": [
+        "Slovakia",
+        "Germany"
+      ]
+    },
+    {
+      "name": "Francesca Vinci",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "Unlocking Growth? EU investment programmes and firm performance"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Francesco Ferlaino",
+      "institution": "University of Salerno",
+      "is_presenter": true,
+      "papers": [
+        "Shaping Inflation Attention through Inequality"
+      ],
+      "country": [
+        "Italy"
+      ]
+    },
+    {
+      "name": "Francesco Frangiamore",
+      "institution": "University of Palermo",
+      "is_presenter": true,
+      "papers": [
+        "Fiscal risks and consolidations",
+        "Trade Restrictions , Trade Policy Uncertainty and FDI Flows"
+      ],
+      "country": [
+        "Italy"
+      ]
+    },
+    {
+      "name": "Francesco Saverio Gaudio",
+      "institution": "Sapienza University of Rome",
+      "is_presenter": false,
+      "papers": [
+        "Monetary–Fiscal Interactions and the Liquidity Channel of Debt Sustainability"
+      ],
+      "country": [
+        "Italy"
+      ]
+    },
+    {
+      "name": "Francesco Scianna",
+      "institution": "University of Palermo",
+      "is_presenter": true,
+      "papers": [
+        "Cross-Country Transmission of Financial Stress: Evidence from a Global Panel",
+        "Trade Restrictions , Trade Policy Uncertainty and FDI Flows"
+      ],
+      "country": [
+        "Italy"
+      ]
+    },
+    {
+      "name": "Francisco Nadal De Simone",
+      "institution": "UBI Business School",
+      "is_presenter": true,
+      "papers": [
+        "AI and Financial Stability"
+      ],
+      "country": [
+        "Belgium"
+      ]
+    },
+    {
+      "name": "Frederico Mira Godinho",
+      "institution": "Bank of Portugal",
+      "is_presenter": true,
+      "papers": [
+        "Complexity in Monetary Policy Communications"
+      ],
+      "country": [
+        "Portugal"
+      ]
+    },
+    {
+      "name": "Friederike Fourné",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Mortgage loan rates and the defaults of variable rate mortgages"
+      ]
+    },
+    {
+      "name": "Fulvia Marotta",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "9:00-11:00 (Lecture Room A) Commitment vs Credibility: Macroeconomic Effects of Climate Policy Uncertainty"
+      ]
+    },
+    {
+      "name": "Gabor Fukker",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The effects of monetary policy on banks and non-banks in times of stress"
+      ]
+    },
+    {
+      "name": "Gene Ambrocio",
+      "institution": "Bank of Finland",
+      "is_presenter": true,
+      "papers": [
+        "Pyrrhic Diversification: Foreign Institutional Ownership and Stock Return Sensitivity to the Global Financial Cycle",
+        "Monetary policy announcements and sacrifice ratios",
+        "Northern insights: Geopolitical risk from Finnish news media"
+      ],
+      "country": [
+        "Finland"
+      ]
+    },
+    {
+      "name": "George Apostolakis",
+      "institution": "University of Crete",
+      "is_presenter": true,
+      "papers": [
+        "9:00-11:00 (Lecture Room D) Examining the Impact of Climate Change on Financial Stability: Evidence from Panel LPs"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "George Kouretas",
+      "institution": "Athens University of Economics and Business",
+      "is_presenter": false,
+      "papers": [
+        "Artificial Intelligence and Bank Profitability: Opportunities and Risks"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "George S. Tavlas",
+      "institution": [
+        "Bank of Greece",
+        "Hoover Institution, Stanford University"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "On the Dynamics of Purchasing Power Parity",
+        "The Dynamics of Central Banks’ Reserves under High Uncertainty"
+      ],
+      "country": [
+        "Greece",
+        "United States"
+      ]
+    },
+    {
+      "name": "George S.Tavlas",
+      "institution": [],
+      "is_presenter": false,
+      "papers": []
+    },
+    {
+      "name": "Georgia Pavlou",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Inflation , profit shares and market power: sectoral evidence from Greece"
+      ]
+    },
+    {
+      "name": "Georgios Angelopoulos",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "A Novel Global Learning Framework for Forecasting Economic Growth in the Eurozone"
+      ]
+    },
+    {
+      "name": "Georgios Georgiadis",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "From Brussels to Bangkok: How Investment Funds Transmit Financial Spillovers"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Georgios Kouretas",
+      "institution": "Athens University of Economics and Business",
+      "is_presenter": false,
+      "papers": [
+        "Do geopolitical risks raise or lower exchange rates? Asymmetries under crises periods"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Georgios Magkonis",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Uncertainty Shocks and Economic Activity: A Meta-Analysis"
+      ]
+    },
+    {
+      "name": "Georgios P. Kouretas",
+      "institution": "Athens University of Economics and Business",
+      "is_presenter": false,
+      "papers": [
+        "Cryptocurrencies , Stablecoins, and the Role of Global Currencies"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Gerald P. Dwyer",
+      "institution": "Clemson University",
+      "is_presenter": false,
+      "papers": [
+        "Learning Across Countries: Real Exchange Rates"
+      ],
+      "country": [
+        "United States"
+      ]
+    },
+    {
+      "name": "Germano Ruisi",
+      "institution": "Central Bank of Malta",
+      "is_presenter": false,
+      "papers": [
+        "Conventional monetary policy across the wealth distribution: the Maltese case"
+      ],
+      "country": [
+        "Malta"
+      ]
+    },
+    {
+      "name": "Geyao Zhang",
+      "institution": "University of Leeds",
+      "is_presenter": true,
+      "papers": [
+        "How banks’ sustainability activities shape borrowers’ ESG performance: Evidence of peer effects through lending networks"
+      ],
+      "country": [
+        "United Kingdom"
+      ]
+    },
+    {
+      "name": "Giacomo Cattelan",
+      "institution": "University of St Andrews",
+      "is_presenter": true,
+      "papers": [
+        "9:00-11:00 (Lecture Room B) The Interaction of Capital Constraints and Financial Volatility"
+      ],
+      "country": [
+        "United Kingdom"
+      ]
+    },
+    {
+      "name": "Giovanna Milone",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Implementing borrower-based measures in the EU: the role of institutional frameworks"
+      ]
+    },
+    {
+      "name": "Giovanni Di Bartolomeo",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Shaping Inflation Attention through Inequality"
+      ]
+    },
+    {
+      "name": "Giovanni Stamato",
+      "institution": "Central Bank of Malta",
+      "is_presenter": false,
+      "papers": [
+        "9:00-11:00 (Lecture Room C) Tariffs across the supply chain"
+      ],
+      "country": [
+        "Malta"
+      ]
+    },
+    {
+      "name": "Gisela Reichmuth",
+      "institution": "ZHAW Zurich University of Applied Sciences",
+      "is_presenter": true,
+      "papers": [
+        "Contagion of Affinity: Predicting CDS Spikes in Global Systemically Important Banks"
+      ],
+      "country": [
+        "Switzerland"
+      ]
+    },
+    {
+      "name": "Giulia Martorana",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Looser , Tighter, Clearer: A new Financial Conditions Index for the Euro Area"
+      ]
+    },
+    {
+      "name": "Gregor von Schweinitz",
+      "institution": "Corvinus University",
+      "is_presenter": false,
+      "papers": [
+        "Monetary Integration and Structural Change in a Small Open Economy: Evidence from Slovakia"
+      ],
+      "country": [
+        "Hungary"
+      ]
+    },
+    {
+      "name": "Hachmi Ben Ameur",
+      "institution": "INSEEC Grande Ecole",
+      "is_presenter": false,
+      "papers": [
+        "Central Bank SwapNetworks and Currency Composition During Global Crises"
+      ],
+      "country": [
+        "France"
+      ]
+    },
+    {
+      "name": "Haithem Awijen",
+      "institution": "INSEEC Grande Ecole Paris",
+      "is_presenter": true,
+      "papers": [
+        "Central Bank SwapNetworks and Currency Composition During Global Crises",
+        "Heterogeneous Bank Failures and Type-Specific Early-Warning Rules: Evidence from 1863-2024"
+      ],
+      "country": [
+        "France"
+      ]
+    },
+    {
+      "name": "Hamza Bennani",
+      "institution": "Nantes Université",
+      "is_presenter": true,
+      "papers": [
+        "The Dynamic Effect of Climate News on Financial Markets: Evidence from France"
+      ],
+      "country": [
+        "France"
+      ]
+    },
+    {
+      "name": "Harald Sander",
+      "institution": [
+        "TH Köln",
+        "Maastricht University"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "The Global Dollar Cycle and the Gravity of Finance and Trade"
+      ],
+      "country": [
+        "Germany",
+        "Netherlands"
+      ]
+    },
+    {
+      "name": "Hareem Fatima",
+      "institution": "Universidad Pontificia Comillas",
+      "is_presenter": true,
+      "papers": [
+        "Communication Confounds: The Case of Brexit"
+      ],
+      "country": [
+        "Spain"
+      ]
+    },
+    {
+      "name": "Harri Turunen",
+      "institution": "Banque de France",
+      "is_presenter": true,
+      "papers": [
+        "The time-varying impact of risky bond supply on zero-coupon yields"
+      ],
+      "country": [
+        "France"
+      ]
+    },
+    {
+      "name": "Heikki Lehkonen",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Currency Risk , Supply Chain, and Green Energy ETFs: Evidence of Post-Paris Agreement Structural Shift"
+      ]
+    },
+    {
+      "name": "Helmut Herwartz",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "The Great Inflation and the neo-Fisher effect - a revisit of Uribe (2022)"
+      ]
+    },
+    {
+      "name": "Henry Penikas",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Implied inflation expectations"
+      ]
+    },
+    {
+      "name": "Hites Ahir",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Trade Restrictions , Trade Policy Uncertainty and FDI Flows"
+      ]
+    },
+    {
+      "name": "Hsin-Cheng Yeh",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Market Performance and the Hidden Mechanics of the Crypto Token Industry"
+      ]
+    },
+    {
+      "name": "Iftekhar Hasan",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Pyrrhic Diversification: Foreign Institutional Ownership and Stock Return Sensitivity to the Global Financial Cycle"
+      ]
+    },
+    {
+      "name": "Iikka Korhonen",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Northern insights: Geopolitical risk from Finnish news media"
+      ]
+    },
+    {
+      "name": "Iiro Alikärri",
+      "institution": "University of Jyväskylä",
+      "is_presenter": true,
+      "papers": [
+        "Bank Performance Under Biodiversity Risk"
+      ],
+      "country": [
+        "Finland"
+      ]
+    },
+    {
+      "name": "Ilya Gulenkov",
+      "institution": "HSE University",
+      "is_presenter": true,
+      "papers": [
+        "Real-Time Assessment of Regional Economic Activity in Russia Using a Dynamic Factor Model"
+      ],
+      "country": [
+        "Russia"
+      ]
+    },
+    {
+      "name": "Imane El Ouadghiri",
+      "institution": [
+        "De Vinci Higher Education",
+        "De Vinci Research Center"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Public Attention to Gender Equality and Stock Market Returns"
+      ],
+      "country": [
+        "",
+        "France"
+      ]
+    },
+    {
+      "name": "Ioannis Koutsonikolis",
+      "institution": "University of Minnesota",
+      "is_presenter": true,
+      "papers": [
+        "Stock Market Accounting"
+      ],
+      "country": [
+        "United States"
+      ]
+    },
+    {
+      "name": "Ioannis-Christos",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Mapping the Evolution of Unconventional Monetary Policy: A Bibliometric and Network Analysis"
+      ]
+    },
+    {
+      "name": "Ivan Frankovic",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Political Pressure on The Fed – Is This Time Different?"
+      ]
+    },
+    {
+      "name": "Ivan Paya",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Networked UK Housing Markets: Implications for Systemic Risk and Macroprudential Design"
+      ]
+    },
+    {
+      "name": "Jacek Pietrucha",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Uncertainty and the Demand for Cash: Robust Inference with Missing High-Frequency GDP Data"
+      ]
+    },
+    {
+      "name": "Jacopo Cimadomo",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "Aging and the Wealth of Labor"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Jakub Mistak",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "Looser , Tighter, Clearer: A new Financial Conditions Index for the Euro Area"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "James R. Lothian",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Learning Across Countries: Real Exchange Rates"
+      ]
+    },
+    {
+      "name": "Jan Acedański",
+      "institution": "University of Economics in Katowice",
+      "is_presenter": true,
+      "papers": [
+        "Uncertainty and the Demand for Cash: Robust Inference with Missing High-Frequency GDP Data"
+      ],
+      "country": [
+        "Poland"
+      ]
+    },
+    {
+      "name": "Jan Klacso",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Why do SMEs not apply for Loans? Bank Loan Application Behavior and Access to Finance in the Eurozone",
+        "Designing for Trust: Institutional , Political and Financial Drivers of Digital Euro Adoption"
+      ]
+    },
+    {
+      "name": "Jan Kuckuck",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "9:00-11:00 (Lecture Room C) Machine Learning Meets Budget: Forecasting German Government Expenditure Components"
+      ]
+    },
+    {
+      "name": "Jan Prüser",
+      "institution": "TU Dortmund",
+      "is_presenter": false,
+      "papers": [
+        "Assessing the Effects of Monetary Shocks on Macroeconomic Stars: A SMUC-IV Framework"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Jantke de Boer",
+      "institution": "Ruhr University Bochum",
+      "is_presenter": true,
+      "papers": [
+        "Protectionist U.S. Trade Policies and the Cross-Section of Emerging Market Currency Returns"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Jarko Fidrmuc",
+      "institution": "Zeppelin University Friedrichshafen",
+      "is_presenter": false,
+      "papers": [
+        "Why do SMEs not apply for Loans? Bank Loan Application Behavior and Access to Finance in the Eurozone",
+        "Is There a Resource Curse in the US and Canada: Evidence from the Shale Revolution",
+        "Distributional Effects of Exchange Rate Depreciations"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Jasper de Winter",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "9:00-11:00 (Lecture Room A) Commitment vs Credibility: Macroeconomic Effects of Climate Policy Uncertainty"
+      ]
+    },
+    {
+      "name": "Jaunius Karmelavicius",
+      "institution": "International Monetary Fund",
+      "is_presenter": true,
+      "papers": [
+        "Household Behavior under Macroprudential Borrower-Based Measures"
+      ],
+      "country": [
+        "United States"
+      ]
+    },
+    {
+      "name": "Jean-Yves Gnabo",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Are SWF official mandate informative ? Evidence from behavioural clustering across economic regimes",
+        "Firm-Level Determinants of Green Bond Issuance in a Global , Institutionally Heterogeneous Setting"
+      ]
+    },
+    {
+      "name": "Jennifer T. Lai",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Financial Contagion in China, Real Estate Markets, and Regulatory Intervention"
+      ]
+    },
+    {
+      "name": "Joanna Tyrowicz",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Population aging through the lens of DSGE-OLG-NK model: Implications for unemployment and monetary policy in the Euro area"
+      ]
+    },
+    {
+      "name": "Johannes Fischer",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Rapid Monetary Transmission: High-Frequency Evidence from the UK"
+      ]
+    },
+    {
+      "name": "John Devereux",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Learning Across Countries: Real Exchange Rates"
+      ]
+    },
+    {
+      "name": "John V. Duca",
+      "institution": [
+        "Oberlin College",
+        "Federal Reserve Bank of Dallas"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Does Money Help Forecast Nominal GDP in Deep Learning Models?"
+      ],
+      "country": [
+        "",
+        "United States"
+      ]
+    },
+    {
+      "name": "Jolan Mohimont",
+      "institution": "National Bank of Belgium",
+      "is_presenter": true,
+      "papers": [
+        "Oil Prices and Global Activity in a General Equilibrium Model with Dynamic Elasticities",
+        "Are Sector-Specific Bank Capital Requirements Still Useful? Evidence from a DSGE Model"
+      ],
+      "country": [
+        "Belgium"
+      ]
+    },
+    {
+      "name": "Jonathan D. Ostry",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Trade Restrictions , Trade Policy Uncertainty and FDI Flows"
+      ]
+    },
+    {
+      "name": "Jonathan Peillex",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Public Attention to Gender Equality and Stock Market Returns"
+      ]
+    },
+    {
+      "name": "Joni Heikkinen",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Northern insights: Geopolitical risk from Finnish news media"
+      ]
+    },
+    {
+      "name": "Jorge Arenas",
+      "institution": "University of Alicante",
+      "is_presenter": true,
+      "papers": [
+        "Revisiting Fundamentals of the European Gas Market: The Role of Supply Substitution"
+      ],
+      "country": [
+        "Spain"
+      ]
+    },
+    {
+      "name": "Joscha Beckmann",
+      "institution": "Fernuniversität Hagen",
+      "is_presenter": true,
+      "papers": [
+        "Global Exchange Rate Uncertainty"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Judit Rariga",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The cost channel of monetary policy: evidence from euro area firm-level survey data"
+      ]
+    },
+    {
+      "name": "Juha Junttila",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Central Bank of Russia’s Strategic FX Policy Response to the 2022 Financial Sanctions"
+      ]
+    },
+    {
+      "name": "Juha-Matti Tauriainen",
+      "institution": "University of Jyväskylä",
+      "is_presenter": true,
+      "papers": [
+        "The Central Bank of Russia’s Strategic FX Policy Response to the 2022 Financial Sanctions"
+      ],
+      "country": [
+        "Finland"
+      ]
+    },
+    {
+      "name": "Julia Krotova",
+      "institution": "Bank of Russia",
+      "is_presenter": true,
+      "papers": [
+        "Implied inflation expectations"
+      ],
+      "country": [
+        "Russia"
+      ]
+    },
+    {
+      "name": "Julia Otten",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Household Behavior under Macroprudential Borrower-Based Measures"
+      ]
+    },
+    {
+      "name": "Julian Caballero",
+      "institution": "Bank for International Settlements",
+      "is_presenter": false,
+      "papers": [
+        "9:00-11:00 (Lecture Room D) FX Debt and Optimal Exchange Rate Hedging"
+      ],
+      "country": [
+        "Switzerland"
+      ]
+    },
+    {
+      "name": "Jussi Leskinen",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Political Business Cycles and Equity Markets: Evidence from EU Member States"
+      ]
+    },
+    {
+      "name": "Juuso Vataja",
+      "institution": "University of Vaasa",
+      "is_presenter": false,
+      "papers": [
+        "Decoding Growth in Small Open Economies"
+      ],
+      "country": [
+        "Finland"
+      ]
+    },
+    {
+      "name": "Kalimzhan Beiseuov",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "High-frequency identification of multidimensional monetary policy surprises for Russia"
+      ]
+    },
+    {
+      "name": "Karen Jackson",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Uncertainty Shocks and Economic Activity: A Meta-Analysis"
+      ]
+    },
+    {
+      "name": "Kari Heimonen",
+      "institution": "University of Jyväskylä",
+      "is_presenter": true,
+      "papers": [
+        "Bank Performance Under Biodiversity Risk",
+        "Political Business Cycles and Equity Markets: Evidence from EU Member States",
+        "Currency Risk , Supply Chain, and Green Energy ETFs: Evidence of Post-Paris Agreement Structural Shift",
+        "9:00-11:00 (Lecture Room A) Macroprudential Policy Spillovers and Banks Profitability"
+      ],
+      "country": [
+        "Finland"
+      ]
+    },
+    {
+      "name": "Karl-Friedrich Israel",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Unconventional Monetary Policy and Bank-Type Resilience in Germany in a Regime-Switching Model"
+      ]
+    },
+    {
+      "name": "Katharina Cera",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "From Brussels to Bangkok: How Investment Funds Transmit Financial Spillovers"
+      ]
+    },
+    {
+      "name": "Kenean Yamane Kejela",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Does Money Help Forecast Nominal GDP in Deep Learning Models?"
+      ]
+    },
+    {
+      "name": "Kexin Li",
+      "institution": "International Monetary Fund",
+      "is_presenter": false,
+      "papers": [
+        "Macroprudential Policy and Firm Leverage: Theory and Evidence from China"
+      ],
+      "country": [
+        "United States"
+      ]
+    },
+    {
+      "name": "Khatereh Yarveisi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Uncertainty Spillovers and Trade Currencies: Export-Invoicing Evidence from a Global Panel"
+      ]
+    },
+    {
+      "name": "Kirill Shakhnov",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Short-Run and Long-Run News: Evidence from Giant Commodity Discoveries"
+      ]
+    },
+    {
+      "name": "Klára Kantová",
+      "institution": "Institute of Economic Studies, Charles University",
+      "is_presenter": true,
+      "papers": [
+        "Do Pay Transparency Laws Reduce the Gender Wage Gap? Insights from a Meta-Analysis"
+      ],
+      "country": [
+        "Czech Republic"
+      ]
+    },
+    {
+      "name": "Konstantin Boss",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Online Social Interaction and the European Macroeconomy"
+      ]
+    },
+    {
+      "name": "Konstantin Buryak",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "High-frequency identification of multidimensional monetary policy surprises for Russia"
+      ]
+    },
+    {
+      "name": "Konstantina K. Agoraki",
+      "institution": "University of the Peloponnese",
+      "is_presenter": true,
+      "papers": [
+        "Supply Chain Risk and Firm Financial Stability"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Kristóf Németh",
+      "institution": "Budapest University of Technology and Economics",
+      "is_presenter": true,
+      "papers": [
+        "Density nowcasts for U.S. GDP by probabilistic neural networks"
+      ],
+      "country": [
+        "Hungary"
+      ]
+    },
+    {
+      "name": "Krystian Jaworski",
+      "institution": "SGH Warsaw School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Inflation Forecasting with Large Language Models: A Real-Time Evaluation Against Central Bank Projections"
+      ],
+      "country": [
+        "Poland"
+      ]
+    },
+    {
+      "name": "Krzysztof Beck",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Uncertainty Shocks and Economic Activity: A Meta-Analysis"
+      ]
+    },
+    {
+      "name": "Krzysztof Makarski",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Population aging through the lens of DSGE-OLG-NK model: Implications for unemployment and monetary policy in the Euro area"
+      ]
+    },
+    {
+      "name": "Lasse Trienens",
+      "institution": "University of Göttingen",
+      "is_presenter": false,
+      "papers": [
+        "The Great Inflation and the neo-Fisher effect - a revisit of Uribe (2022)"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Laura Alfaro",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "9:00-11:00 (Lecture Room D) FX Debt and Optimal Exchange Rate Hedging"
+      ]
+    },
+    {
+      "name": "Laura Pagenhardt",
+      "institution": "DIW Berlin",
+      "is_presenter": true,
+      "papers": [
+        "What's the story? The media channel of monetary policy transmission to the public"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Laura Valderrama",
+      "institution": "International Monetary Fund",
+      "is_presenter": true,
+      "papers": [
+        "9:00-11:00 (Lecture Room B) Risk Propagation in the European Banking System: Amplification Effects from NBFIs and Market Risks"
+      ],
+      "country": [
+        "United States"
+      ]
+    },
+    {
+      "name": "Laure Simon",
+      "institution": "Bank of Canada",
+      "is_presenter": false,
+      "papers": [
+        "Short-Run and Long-Run News: Evidence from Giant Commodity Discoveries"
+      ],
+      "country": [
+        "Canada"
+      ]
+    },
+    {
+      "name": "Leila Hedhili Zaier",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "How U.S. Price Conflict Shapes Global Exchange Rates?"
+      ]
+    },
+    {
+      "name": "Lennart Brandt",
+      "institution": "Bank of England",
+      "is_presenter": true,
+      "papers": [
+        "Rapid Monetary Transmission: High-Frequency Evidence from the UK"
+      ],
+      "country": [
+        "United Kingdom"
+      ]
+    },
+    {
+      "name": "Lilia Habibulina",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Financial Deregulation , Labor Allocation, and Economic Growth"
+      ]
+    },
+    {
+      "name": "Lorena Skufi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Do Lending Standards Matter for Non-Financial Corporate Credit? Evidence from Albania"
+      ]
+    },
+    {
+      "name": "Lorenzo Ferrante",
+      "institution": [
+        "European Central Bank",
+        "University of Zurich"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Bridging the Gap: How Banks’ Maturity Mismatch Shapes Monetary Policy Transmission"
+      ],
+      "country": [
+        "Germany",
+        "Switzerland"
+      ]
+    },
+    {
+      "name": "Louis-Marie Harpedanne de Belleville",
+      "institution": [
+        "Banque de France",
+        "Paris School of Economics"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Green investment , inequality and misallocation"
+      ],
+      "country": [
+        "",
+        "France"
+      ]
+    },
+    {
+      "name": "Louise Schraverus",
+      "institution": "CeReFiM – NaXys",
+      "is_presenter": true,
+      "papers": [
+        "Are SWF official mandate informative ? Evidence from behavioural clustering across economic regimes"
+      ],
+      "country": [
+        "Belgium"
+      ]
+    },
+    {
+      "name": "Luca Bettarelli",
+      "institution": "University of Palermo",
+      "is_presenter": true,
+      "papers": [
+        "Cross-Country Transmission of Financial Stress: Evidence from a Global Panel",
+        "Uncertainty Spillovers and Trade Currencies: Export-Invoicing Evidence from a Global Panel",
+        "Trade Restrictions , Trade Policy Uncertainty and FDI Flows"
+      ],
+      "country": [
+        "Italy"
+      ]
+    },
+    {
+      "name": "Luca Onorante",
+      "institution": "Joint Research Centre – European Commission",
+      "is_presenter": true,
+      "papers": [
+        "Online Social Interaction and the European Macroeconomy"
+      ],
+      "country": [
+        "Belgium"
+      ]
+    },
+    {
+      "name": "Luca Persia",
+      "institution": "Università della Svizzera Italiana",
+      "is_presenter": true,
+      "papers": [
+        "Modeling Financial Contagion as a Self-Exciting Point Process"
+      ],
+      "country": [
+        "Switzerland"
+      ]
+    },
+    {
+      "name": "Lucas Bretschger",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Misfortunes Never Come Singly: Managing the Risk of Chain Disasters"
+      ]
+    },
+    {
+      "name": "Luciano Greco",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Transmission of Monetary Policy Shocks in the Government Bond Secondary Market"
+      ]
+    },
+    {
+      "name": "Luigi Longo",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Online Social Interaction and the European Macroeconomy"
+      ]
+    },
+    {
+      "name": "Luis Calderon",
+      "institution": "University of Bonn",
+      "is_presenter": true,
+      "papers": [
+        "Distributional Dynamics"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Lukas Salcher",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Risk-Adjusting Forecasts for Increased Portfolio Performance"
+      ]
+    },
+    {
+      "name": "Lukáš Pfeifer",
+      "institution": "University of Leipzig",
+      "is_presenter": false,
+      "papers": [
+        "When Monetary and Macroprudential Policies Tighten Together: Evidence from the Czech Mortgage Market"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Lyócsa Štefan",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "It Takes Two To Tango: Relative Valuation and Volatility Forecasting in Precious Metals Markets"
+      ]
+    },
+    {
+      "name": "Manuel Buchholz",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Do capital requirements and their international differences affect banks' profitability?"
+      ]
+    },
+    {
+      "name": "Mara Pirovano",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Implementing borrower-based measures in the EU: the role of institutional frameworks"
+      ]
+    },
+    {
+      "name": "Marco Forletta",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Resilience and Distributional Effects of Borrower-Based Macroprudential Policies: Evidence from a Cross- Country Micro-Macro Simulation"
+      ]
+    },
+    {
+      "name": "Marco Gross",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Resilience and Distributional Effects of Borrower-Based Macroprudential Policies: Evidence from a Cross- Country Micro-Macro Simulation"
+      ]
+    },
+    {
+      "name": "Marco Guerzoni",
+      "institution": "DEMS University of Milan Bicocca",
+      "is_presenter": true,
+      "papers": [
+        "Spillovers , Innovation Difficulty, and the Dynamics of Productivity",
+        "Diagnosing Structural Forecast Errors: A Neural Network Framework for DSGE Models"
+      ],
+      "country": [
+        "Italy"
+      ]
+    },
+    {
+      "name": "Marcos Poplawski-Ribeiro",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Insurance , Targeting, and Public Finance in HANK–SAM"
+      ]
+    },
+    {
+      "name": "Maria Alekseeva",
+      "institution": [
+        "Bank of Russia",
+        "HSE"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Forecasting household consumption in Russia: Machine learning and time-series approaches"
+      ],
+      "country": [
+        "",
+        "Russia"
+      ]
+    },
+    {
+      "name": "Maria Giaka",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Supply Chain Risk and Firm Financial Stability"
+      ]
+    },
+    {
+      "name": "Maria Sole Pagliari",
+      "institution": [
+        "De Nederlandsche Bank",
+        "Universiteit van Amsterdam"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "9:00-11:00 (Lecture Room A) Commitment vs Credibility: Macroeconomic Effects of Climate Policy Uncertainty"
+      ],
+      "country": [
+        "",
+        "The Netherlands"
+      ]
+    },
+    {
+      "name": "Maria-Anna Tzanaki",
+      "institution": "University of Crete",
+      "is_presenter": true,
+      "papers": [
+        "Macro-financial Effects of Monetary Policy Surprises: Does Inflation Composition Matter?"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Maria-Eleni Agoraki",
+      "institution": "University of the Peloponnese",
+      "is_presenter": true,
+      "papers": [
+        "Natural Disasters and Discouraged SMEs"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Maria-Eleni K. Agoraki",
+      "institution": "University of the Peloponnese",
+      "is_presenter": true,
+      "papers": [
+        "Cryptocurrencies , Stablecoins, and the Role of Global Currencies",
+        "Supply Chain Risk and Firm Financial Stability",
+        "Heterogeneous Bank Failures and Type-Specific Early-Warning Rules: Evidence from 1863-2024",
+        "How U.S. Price Conflict Shapes Global Exchange Rates?"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Mariana Montserrat Cerra Pacheco",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The fiscal sources of euro area inflation through the lens of the Bernanke-Blanchard model"
+      ]
+    },
+    {
+      "name": "Marie-Hélène Gagnon",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Durable Goods Demand and Monetary Policy Transmission in a Monetary Union"
+      ]
+    },
+    {
+      "name": "Marina Magidou",
+      "institution": "Open University of Cyprus",
+      "is_presenter": false,
+      "papers": [
+        "Stock Price Crash Risk and the Managerial Rhetoric Mechanism: Evidence from R&D Narrative Disclosure in 10- K filings"
+      ],
+      "country": [
+        "Cyprus"
+      ]
+    },
+    {
+      "name": "Mario Pascoa",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "How Effective is the Ban on Naked CDS?"
+      ]
+    },
+    {
+      "name": "Marius Alin Andries",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Climate-Related Communication of Central Banks and Bank Risk"
+      ]
+    },
+    {
+      "name": "Marius Jäger",
+      "institution": [
+        "Deutsche Bundesbank",
+        "Albert-Ludwigs-Universität Freiburg"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "America First? The Macroeconomic Implications of Punitive Tariffs in a Production Network Model"
+      ],
+      "country": [
+        "",
+        "Germany"
+      ]
+    },
+    {
+      "name": "Mark Spiegel",
+      "institution": "Federal Reserve Bank of San Francisco",
+      "is_presenter": true,
+      "papers": [
+        "Keynote: Mark Spiegel"
+      ],
+      "country": [
+        "United States"
+      ]
+    },
+    {
+      "name": "Markus Haavio",
+      "institution": "Bank of Finland",
+      "is_presenter": false,
+      "papers": [
+        "Monetary policy announcements and sacrifice ratios"
+      ],
+      "country": [
+        "Finland"
+      ]
+    },
+    {
+      "name": "Marta Małecka",
+      "institution": [
+        "University of Łódź",
+        "Prague University of Economics and Business"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Forecasting risk and interdependencies for portfolio of assets using new robust multivariate range-based GARCH models"
+      ],
+      "country": [
+        "Poland",
+        "Czech Republic"
+      ]
+    },
+    {
+      "name": "Martin Hodula",
+      "institution": "Czech National Bank",
+      "is_presenter": true,
+      "papers": [
+        "When Monetary and Macroprudential Policies Tighten Together: Evidence from the Czech Mortgage Market"
+      ],
+      "country": [
+        "Czech Republic"
+      ]
+    },
+    {
+      "name": "Martin Mandler",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": true,
+      "papers": [
+        "Zero restrictions on linear combinations of impulse response functions or structural coefficients in SVARs – approach and applications"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Martin Saldias",
+      "institution": "Banco de Portugal",
+      "is_presenter": true,
+      "papers": [
+        "Developing a Financial Stability Network Model: The Macroprudential Two-Mode Network (M2MN) toolbox"
+      ],
+      "country": [
+        "Portugal"
+      ]
+    },
+    {
+      "name": "Martin Stachon",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Lending Activity Patterns among Central and Eastern European Banks"
+      ]
+    },
+    {
+      "name": "Martin Černek",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Beyond Gender Quotas: Determinants of Women's Participation in European Corporate Boards"
+      ]
+    },
+    {
+      "name": "Massimiliano Serati",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Fiscal Policy and Financial Markets: Do Revenue and Spending Shocks Matter Differently?"
+      ]
+    },
+    {
+      "name": "Massimo Giuliodori",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Impact of Natural Disasters on Syndicated Lending: Evidence from Europe"
+      ]
+    },
+    {
+      "name": "Mathias Cammerlander",
+      "institution": "Leopold-Franzens-Universität Innsbruck",
+      "is_presenter": true,
+      "papers": [
+        "Business Cycle Fluctuations during the German Hyperinflation"
+      ],
+      "country": [
+        "Austria"
+      ]
+    },
+    {
+      "name": "Matija Lozej",
+      "institution": "Central Bank of Ireland",
+      "is_presenter": false,
+      "papers": [
+        "Spending on the frontline: The macroeconomic implications of rising defence expenditure"
+      ],
+      "country": [
+        "Ireland"
+      ]
+    },
+    {
+      "name": "Matteo Gatto",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Monetary–Fiscal Interactions and the Liquidity Channel of Debt Sustainability"
+      ]
+    },
+    {
+      "name": "Matthias Schön",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": true,
+      "papers": [
+        "Taxing Capital , Rewarding Labor? The International and Generational Dimensions"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Matthias Sydow",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The effects of monetary policy on banks and non-banks in times of stress"
+      ]
+    },
+    {
+      "name": "Matthieu Bussière",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Is monetary policy transmission heterogeneous across euro area countries and time? A reassessment"
+      ]
+    },
+    {
+      "name": "Mattozzi Giovanni",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "GDP per capita convergence in the euro area and the EU: A national and regional perspective"
+      ]
+    },
+    {
+      "name": "Matěj Kořínek",
+      "institution": "Charles University",
+      "is_presenter": false,
+      "papers": [
+        "Global Financial Cycles , Portfolio Frictions, and Bank Profitability: Evidence from Small Open Economies"
+      ],
+      "country": [
+        "Czech Republic"
+      ]
+    },
+    {
+      "name": "Maximilian Schröder",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Micro-based SVAR Identification"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Małgorzata Pawłowska",
+      "institution": "SGH Warsaw School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Artificial Intelligence and Bank Profitability: Opportunities and Risks"
+      ],
+      "country": [
+        "Poland"
+      ]
+    },
+    {
+      "name": "Meri Papavangjeli",
+      "institution": [
+        "Charles University",
+        "Joint Vienna Institute"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Do Lending Standards Matter for Non-Financial Corporate Credit? Evidence from Albania"
+      ],
+      "country": [
+        "Czech Republic",
+        "Austria"
+      ]
+    },
+    {
+      "name": "Michael Chletsos",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Human Capital Without Returns? Burnout as a Productivity Wedge in Income Generation"
+      ]
+    },
+    {
+      "name": "Michael Frömmel",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Two Fixings for the Chinese Yuan: Central Bank vs. Market"
+      ]
+    },
+    {
+      "name": "Michael Hanke",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Risk-Adjusting Forecasts for Increased Portfolio Performance"
+      ]
+    },
+    {
+      "name": "Michael John Meyer",
+      "institution": [
+        "University of Pretoria",
+        "Stellenbosch University"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "9:00-11:00 (Lecture Room D) Forecasting the Business Cycle using a Granular Firm Level Stress Indicator in South Africa: A Reverse Unrestricted MIDAS Approach"
+      ],
+      "country": [
+        "",
+        "South Africa"
+      ]
+    },
+    {
+      "name": "Michael Scharnagl",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Zero restrictions on linear combinations of impulse response functions or structural coefficients in SVARs – approach and applications"
+      ]
+    },
+    {
+      "name": "Michaela Hasíková",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Do Pay Transparency Laws Reduce the Gender Wage Gap? Insights from a Meta-Analysis"
+      ]
+    },
+    {
+      "name": "Michal Franta",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "9:00-11:00 (Lecture Room E) International Spillovers from Euro Area Monetary Policy to Advanced Small Open Economies: Investment Behavior of Czech Firms"
+      ]
+    },
+    {
+      "name": "Michal Fridrich",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Beyond Gender Quotas: Determinants of Women's Participation in European Corporate Boards"
+      ]
+    },
+    {
+      "name": "Michele Lenza",
+      "institution": [
+        "European Central Bank",
+        "CEPR"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Forecasting wages with machine learning"
+      ],
+      "country": [
+        "Germany",
+        "United Kingdom"
+      ]
+    },
+    {
+      "name": "Miklós Váry",
+      "institution": [
+        "Corvinus University of Budapest",
+        "ELTE Centre for Economic and Regional Studies"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Monetary Policy Effectiveness in the Euro Area: A Cross-Country Analysis with Vector Autoregressions"
+      ],
+      "country": [
+        "",
+        "Hungary"
+      ]
+    },
+    {
+      "name": "Mirko Abbritti",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Aging and the Wealth of Labor"
+      ]
+    },
+    {
+      "name": "Mirko Licchetta",
+      "institution": "DG ECFIN",
+      "is_presenter": true,
+      "papers": [
+        "GDP per capita convergence in the euro area and the EU: A national and regional perspective"
+      ],
+      "country": [
+        "Belgium"
+      ]
+    },
+    {
+      "name": "Moise Sidiropoulos",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Fiscal Reaction Functions and Debt Sustainability in the Euro Area: A Panel Data Analysis"
+      ]
+    },
+    {
+      "name": "Moritz Kuhn",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Distributional Dynamics"
+      ]
+    },
+    {
+      "name": "Moritz Pfeifer",
+      "institution": "University of Leipzig",
+      "is_presenter": true,
+      "papers": [
+        "Unconventional Monetary Policy and Bank-Type Resilience in Germany in a Regime-Switching Model",
+        "Can LLMs Mimic Household Surveys?: From Representative Agents to Population Distributions"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Natascha Hinterlang",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "9:00-11:00 (Lecture Room C) Machine Learning Meets Budget: Forecasting German Government Expenditure Components",
+        "America First? The Macroeconomic Implications of Punitive Tariffs in a Production Network Model"
+      ]
+    },
+    {
+      "name": "Nektarios Aslanidis",
+      "institution": "Universitat Rovira i Virgili",
+      "is_presenter": false,
+      "papers": [
+        "Cryptocurrencies , Stablecoins, and the Role of Global Currencies"
+      ],
+      "country": [
+        "Spain"
+      ]
+    },
+    {
+      "name": "Neophytos Lambertides",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Stock Price Crash Risk and the Managerial Rhetoric Mechanism: Evidence from R&D Narrative Disclosure in 10- K filings"
+      ]
+    },
+    {
+      "name": "Nicola Di Rienzo",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Channels of risk sharing in times of crisis: Evidence from European Households"
+      ]
+    },
+    {
+      "name": "Nicola Viegi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "9:00-11:00 (Lecture Room B) Redistributing through Seigniorage: The Case of South Africa",
+        "9:00-11:00 (Lecture Room D) Forecasting the Business Cycle using a Granular Firm Level Stress Indicator in South Africa: A Reverse Unrestricted MIDAS Approach",
+        "The Effects of Central Bank Communication through published Forecasts on Financial Market Analysts Forecasts"
+      ]
+    },
+    {
+      "name": "Nicolò Gnocato",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "9:00-11:00 (Lecture Room C) Tariffs across the supply chain"
+      ]
+    },
+    {
+      "name": "Nicu Sprincean",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Climate-Related Communication of Central Banks and Bank Risk"
+      ]
+    },
+    {
+      "name": "Nigel McClung",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Monetary policy announcements and sacrifice ratios"
+      ]
+    },
+    {
+      "name": "Nikiforos T. Laopodis",
+      "institution": "The American College of Greece",
+      "is_presenter": true,
+      "papers": [
+        "9:00-11:00 (Lecture Room E) Dynamic Interactions Between the Federal Reserve and European Central Banks"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Nikolai Stähler",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Taxing Capital , Rewarding Labor? The International and Generational Dimensions",
+        "America First? The Macroeconomic Implications of Punitive Tariffs in a Production Network Model"
+      ]
+    },
+    {
+      "name": "Nikolaos Antonakakis",
+      "institution": "University of Nicosia",
+      "is_presenter": true,
+      "papers": [
+        "Political Authority and Presidential Communications: Evidence from Social Media and Economic Policy Uncertainty"
+      ],
+      "country": [
+        "Cyprus"
+      ]
+    },
+    {
+      "name": "Nikolaos Giannellis",
+      "institution": "University of Crete",
+      "is_presenter": false,
+      "papers": [
+        "Macro-financial Effects of Monetary Policy Surprises: Does Inflation Composition Matter?",
+        "9:00-11:00 (Lecture Room D) Examining the Impact of Climate Change on Financial Stability: Evidence from Panel LPs"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Nikolay Hristov",
+      "institution": [
+        "Deutsche Bundesbank",
+        "CESifo"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Fiscal policy shocks and financial stability"
+      ],
+      "country": [
+        "",
+        "Germany"
+      ]
+    },
+    {
+      "name": "Nyemwererai Matshaka",
+      "institution": "University of Pretoria",
+      "is_presenter": false,
+      "papers": [
+        "9:00-11:00 (Lecture Room B) Redistributing through Seigniorage: The Case of South Africa"
+      ],
+      "country": [
+        "South Africa"
+      ]
+    },
+    {
+      "name": "Oliver Huelsewig",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Fiscal policy shocks and financial stability"
+      ]
+    },
+    {
+      "name": "Oliver Hülsewig",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "The determinants of the BRICS countries’ exports to the BRICS+ group"
+      ]
+    },
+    {
+      "name": "Oscar Bernal",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Firm-Level Determinants of Green Bond Issuance in a Global , Institutionally Heterogeneous Setting"
+      ]
+    },
+    {
+      "name": "Pablo Anaya Longaric",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "From Brussels to Bangkok: How Investment Funds Transmit Financial Spillovers"
+      ]
+    },
+    {
+      "name": "Panayiotis C. Andreou",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Stock Price Crash Risk and the Managerial Rhetoric Mechanism: Evidence from R&D Narrative Disclosure in 10- K filings"
+      ]
+    },
+    {
+      "name": "Paolo D’Imperio",
+      "institution": "Sapienza University of Rome",
+      "is_presenter": false,
+      "papers": [],
+      "country": [
+        "Italy"
+      ]
+    },
+    {
+      "name": "Pascal Meichtry",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Monetary–Fiscal Interactions and the Liquidity Channel of Debt Sustainability"
+      ]
+    },
+    {
+      "name": "Pasquale D'Apice",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "GDP per capita convergence in the euro area and the EU: A national and regional perspective"
+      ]
+    },
+    {
+      "name": "Patrick Sigel",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Do capital requirements and their international differences affect banks' profitability?"
+      ]
+    },
+    {
+      "name": "Paul D. McNelis",
+      "institution": "Boston College",
+      "is_presenter": false,
+      "papers": [
+        "Financial Contagion in China, Real Estate Markets, and Regulatory Intervention"
+      ],
+      "country": [
+        "United States"
+      ]
+    },
+    {
+      "name": "Pavel Gertler",
+      "institution": "National Bank of Slovakia",
+      "is_presenter": true,
+      "papers": [
+        "Designing for Trust: Institutional , Political and Financial Drivers of Digital Euro Adoption"
+      ],
+      "country": [
+        "Slovakia"
+      ]
+    },
+    {
+      "name": "Pawel Kliber",
+      "institution": "Poznan University of Economics and Business",
+      "is_presenter": true,
+      "papers": [
+        "ESG Scores as a Buffer Against Credit Rating Downgrades: Evidence from European Corporate Issuers"
+      ],
+      "country": [
+        "Poland"
+      ]
+    },
+    {
+      "name": "Paweł Kliber",
+      "institution": "Poznan University of Economics and Business",
+      "is_presenter": false,
+      "papers": [
+        "Do Credit Rating Agencies Interpret ESG Disclosures Differently? Evidence from Moody’s and Fitch Downgrade Action"
+      ],
+      "country": [
+        "Poland"
+      ]
+    },
+    {
+      "name": "Pedro Juarros",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Domestic and Spillover Effects of EU Defense Spending"
+      ]
+    },
+    {
+      "name": "Peter Albrecht",
+      "institution": "Mendel University",
+      "is_presenter": false,
+      "papers": [
+        "Lending Activity Patterns among Central and Eastern European Banks"
+      ],
+      "country": [
+        "Czech Republic"
+      ]
+    },
+    {
+      "name": "Peter Claeys",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Communication Confounds: The Case of Brexit"
+      ]
+    },
+    {
+      "name": "Petr Jakubík",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Global Financial Cycles , Portfolio Frictions, and Bank Profitability: Evidence from Small Open Economies"
+      ]
+    },
+    {
+      "name": "Petri Kuosmanen",
+      "institution": "University of Vaasa",
+      "is_presenter": true,
+      "papers": [
+        "Decoding Growth in Small Open Economies"
+      ],
+      "country": [
+        "Finland"
+      ]
+    },
+    {
+      "name": "Petros Migiakis",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Central bank reserves and banks’ portfolio rebalancing in the euro area"
+      ]
+    },
+    {
+      "name": "Pietro Pizzuto",
+      "institution": "University of Palermo",
+      "is_presenter": false,
+      "papers": [
+        "Fiscal risks and consolidations",
+        "Uncertainty Spillovers and Trade Currencies: Export-Invoicing Evidence from a Global Panel"
+      ],
+      "country": [
+        "Italy"
+      ]
+    },
+    {
+      "name": "Piotr Fiszeder",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Forecasting risk and interdependencies for portfolio of assets using new robust multivariate range-based GARCH models"
+      ]
+    },
+    {
+      "name": "Piotr Mazur",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Artificial Intelligence and Bank Profitability: Opportunities and Risks"
+      ]
+    },
+    {
+      "name": "Pontsho Mathebula",
+      "institution": "University of Pretoria",
+      "is_presenter": true,
+      "papers": [
+        "The Effects of Central Bank Communication through published Forecasts on Financial Market Analysts Forecasts"
+      ],
+      "country": [
+        "South Africa"
+      ]
+    },
+    {
+      "name": "Qisi Zhang",
+      "institution": "Ghent University",
+      "is_presenter": true,
+      "papers": [
+        "The Two Fixings for the Chinese Yuan: Central Bank vs. Market"
+      ],
+      "country": [
+        "Belgium"
+      ]
+    },
+    {
+      "name": "Radosław Pietrzyk",
+      "institution": "Wrocław University of Economics and Business",
+      "is_presenter": false,
+      "papers": [
+        "Forecasting risk and interdependencies for portfolio of assets using new robust multivariate range-based GARCH models"
+      ],
+      "country": [
+        "Poland"
+      ]
+    },
+    {
+      "name": "Radu Popa",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "Implementing borrower-based measures in the EU: the role of institutional frameworks"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Raffaele Prioriello",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Measuring Geoconomic Tension: A Large-Language-Model Approach for the Euro Area"
+      ]
+    },
+    {
+      "name": "Rajssa Mechelli",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Ideas , Competition, and Inequality"
+      ]
+    },
+    {
+      "name": "Razvan Vlahu",
+      "institution": "Dutch Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "Beyond financing: Effects of changes in bank relationships on client-firms"
+      ],
+      "country": [
+        "Netherlands"
+      ]
+    },
+    {
+      "name": "Reiner Martin",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Why do SMEs not apply for Loans? Bank Loan Application Behavior and Access to Finance in the Eurozone"
+      ]
+    },
+    {
+      "name": "Richard Varghese",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "9:00-11:00 (Lecture Room B) Risk Propagation in the European Banking System: Amplification Effects from NBFIs and Market Risks"
+      ]
+    },
+    {
+      "name": "Robert Czudaj",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Global Exchange Rate Uncertainty"
+      ]
+    },
+    {
+      "name": "Robert Wojciechowski",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Unlocking Growth? EU investment programmes and firm performance"
+      ]
+    },
+    {
+      "name": "Roberta Nesti",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "A Comparative Review of Worldwide On-site Banking Supervision Trends Through the Lens of International Monetary Fund/World Bank FSAP"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Roberto Panzica",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Developing a Financial Stability Network Model: The Macroprudential Two-Mode Network (M2MN) toolbox"
+      ]
+    },
+    {
+      "name": "Rolf Scheufele",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Real-Time Macroeconomic Forecasting with Time Series Foundation Models"
+      ]
+    },
+    {
+      "name": "Romain Houssa",
+      "institution": "UNamur",
+      "is_presenter": true,
+      "papers": [
+        "Oil Prices and Global Activity in a General Equilibrium Model with Dynamic Elasticities"
+      ],
+      "country": [
+        "Belgium"
+      ]
+    },
+    {
+      "name": "Roman Kraussl",
+      "institution": [
+        "Bayes Business School, City St. Georges University of London",
+        "CEPR"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "The Sustainable Impact of Green Bonds"
+      ],
+      "country": [
+        "",
+        "United Kingdom"
+      ]
+    },
+    {
+      "name": "Ronald Wittenzellner",
+      "institution": "Munich University of Applied Sciences",
+      "is_presenter": false,
+      "papers": [
+        "The determinants of the BRICS countries’ exports to the BRICS+ group"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Roni Michaely",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Network Structure and Regulatory Enforcement in Cryptocurrency Markets"
+      ]
+    },
+    {
+      "name": "Rupayan Gupta",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "9:00-11:00 (Lecture Room E) Dynamic Interactions Between the Federal Reserve and European Central Banks"
+      ]
+    },
+    {
+      "name": "Saida Teleu",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Global Financial Cycles , Portfolio Frictions, and Bank Profitability: Evidence from Small Open Economies"
+      ]
+    },
+    {
+      "name": "Sam Deegan",
+      "institution": "University College Dublin",
+      "is_presenter": true,
+      "papers": [
+        "Do Bank Stress Tests Constrain Growth? Evidence from Quasi-Random Exposure to Capital Regulation"
+      ],
+      "country": [
+        "Ireland"
+      ]
+    },
+    {
+      "name": "Sami Ben Jabeur",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "How U.S. Price Conflict Shapes Global Exchange Rates?"
+      ]
+    },
+    {
+      "name": "Samuel Ligonnière",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Dynamic Effect of Climate News on Financial Markets: Evidence from France"
+      ]
+    },
+    {
+      "name": "Saurabh Mishra",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Domestic and Spillover Effects of EU Defense Spending"
+      ]
+    },
+    {
+      "name": "Schmidt Julia",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Federal Reserve shocks: Which securities really flow?"
+      ]
+    },
+    {
+      "name": "Sebastian Stöckl",
+      "institution": "University of Liechtenstein",
+      "is_presenter": true,
+      "papers": [
+        "Risk-Adjusting Forecasts for Increased Portfolio Performance"
+      ],
+      "country": [
+        "Liechtenstein"
+      ]
+    },
+    {
+      "name": "Sebastian de-Ramon",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Economic Effects of Shocks to Bank Capital Regulation: Evidence from the United Kingdom"
+      ]
+    },
+    {
+      "name": "Sercan Eraslan",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": true,
+      "papers": [
+        "Forecasting economic activity with central bank narrative"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Serkan Kocabas",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Bridging the Gap: How Banks’ Maturity Mismatch Shapes Monetary Policy Transmission"
+      ]
+    },
+    {
+      "name": "Sheida Teimouri",
+      "institution": "University of Wisconsin–La Crosse",
+      "is_presenter": true,
+      "papers": [
+        "Policy Uncertainty and Banks’ Lending Behavior"
+      ],
+      "country": [
+        "United States"
+      ]
+    },
+    {
+      "name": "Shiyun Cao",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Financial Contagion in China, Real Estate Markets, and Regulatory Intervention"
+      ]
+    },
+    {
+      "name": "Silvestrini Maéva",
+      "institution": [
+        "Banque de France",
+        "Paris Dauphine University"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Federal Reserve shocks: Which securities really flow?"
+      ],
+      "country": [
+        "",
+        "France"
+      ]
+    },
+    {
+      "name": "Silvia Miranda-Agrippino",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Rapid Monetary Transmission: High-Frequency Evidence from the UK"
+      ]
+    },
+    {
+      "name": "Simon Racheter",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Real-Time Macroeconomic Forecasting with Time Series Foundation Models"
+      ]
+    },
+    {
+      "name": "Simona Malovaná",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "When Monetary and Macroprudential Policies Tighten Together: Evidence from the Czech Mortgage Market"
+      ]
+    },
+    {
+      "name": "Sofia Gori",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The cost channel of monetary policy: evidence from euro area firm-level survey data"
+      ]
+    },
+    {
+      "name": "Sona Benecka",
+      "institution": "Czech National Bank",
+      "is_presenter": true,
+      "papers": [
+        "Global and Regional Currency Factors: A Case of Central European Exchange Rates"
+      ],
+      "country": [
+        "Czech Republic"
+      ]
+    },
+    {
+      "name": "Stavros Panageas",
+      "institution": "UCLA. United States",
+      "is_presenter": true,
+      "papers": [
+        "Keynote: Stavros Panageas"
+      ]
+    },
+    {
+      "name": "Stefan Eichler",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Protectionist U.S. Trade Policies and the Cross-Section of Emerging Market Currency Returns"
+      ]
+    },
+    {
+      "name": "Stefan Rychtarik",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Designing for Trust: Institutional , Political and Financial Drivers of Digital Euro Adoption"
+      ]
+    },
+    {
+      "name": "Stefan Stojkov",
+      "institution": "University of Novi Sad",
+      "is_presenter": true,
+      "papers": [
+        "Monetary Regime Asymmetries and the QE Transmission Mechanism in the EU: Capital Outflows and Asset- Price Dynamics"
+      ],
+      "country": [
+        "Serbia"
+      ]
+    },
+    {
+      "name": "Stefanie Kleimeier",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Global Dollar Cycle and the Gravity of Finance and Trade"
+      ]
+    },
+    {
+      "name": "Stefano Grancini",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Insurance , Targeting, and Public Finance in HANK–SAM"
+      ]
+    },
+    {
+      "name": "Stelios Giannoulakis",
+      "institution": "Athens University of Economics and Business",
+      "is_presenter": true,
+      "papers": [
+        "Resilience and Distributional Effects of Borrower-Based Macroprudential Policies: Evidence from a Cross- Country Micro-Macro Simulation",
+        "From Financial Stability to Real Investment: The Confidence Channel of Macroprudential Policy"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Stephanos Papadamou",
+      "institution": "Aristotle University of Thessaloniki",
+      "is_presenter": false,
+      "papers": [
+        "Mapping the Evolution of Unconventional Monetary Policy: A Bibliometric and Network Analysis"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Stephen G. Hall",
+      "institution": [
+        "Leicester University",
+        "Bank of Greece",
+        "University of Pretoria"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "On the Dynamics of Purchasing Power Parity",
+        "The Dynamics of Central Banks’ Reserves under High Uncertainty"
+      ],
+      "country": [
+        "United Kingdom",
+        "Greece",
+        "South Africa"
+      ]
+    },
+    {
+      "name": "Steven J. Davis",
+      "institution": "Hoover Institution at Stanford University",
+      "is_presenter": true,
+      "papers": [
+        "Keynote: Steven J. Davis"
+      ],
+      "country": [
+        "United States"
+      ]
+    },
+    {
+      "name": "Steven Poelhekke",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Beyond financing: Effects of changes in bank relationships on client-firms"
+      ]
+    },
+    {
+      "name": "Steven Yamarik",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Is There a Resource Curse in the US and Canada: Evidence from the Shale Revolution"
+      ]
+    },
+    {
+      "name": "Svatopluk Kapounek",
+      "institution": "Mendel University in Brno",
+      "is_presenter": false,
+      "papers": [
+        "Beyond Gender Quotas: Determinants of Women's Participation in European Corporate Boards",
+        "Lending Activity Patterns among Central and Eastern European Banks"
+      ],
+      "country": [
+        "Czech Republic"
+      ]
+    },
+    {
+      "name": "Sylwia Frydrych",
+      "institution": "Warsaw School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Do Credit Rating Agencies Interpret ESG Disclosures Differently? Evidence from Moody’s and Fitch Downgrade Action",
+        "ESG Scores as a Buffer Against Credit Rating Downgrades: Evidence from European Corporate Issuers"
+      ],
+      "country": [
+        "Poland"
+      ]
+    },
+    {
+      "name": "Sylwia Radomska",
+      "institution": [
+        "Polish Academy of Sciences",
+        "GRAPE"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Population aging through the lens of DSGE-OLG-NK model: Implications for unemployment and monetary policy in the Euro area"
+      ],
+      "country": [
+        "",
+        "Poland"
+      ]
+    },
+    {
+      "name": "Syrine Ayachi",
+      "institution": [
+        "University of Namur",
+        "CeReFiM"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Firm-Level Determinants of Green Bond Issuance in a Global , Institutionally Heterogeneous Setting"
+      ],
+      "country": [
+        "",
+        "Belgium"
+      ]
+    },
+    {
+      "name": "Szczerbowicz Urszula",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Federal Reserve shocks: Which securities really flow?"
+      ]
+    },
+    {
+      "name": "Sören Karau",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": true,
+      "papers": [
+        "Political Pressure on The Fed – Is This Time Different?"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Tatiana Shelovanova",
+      "institution": [
+        "Bank of Russia",
+        "Higher School of Economics"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Estimation of the monetary policy transmission of the Bank of Russia by the Local Projections method"
+      ],
+      "country": [
+        "",
+        "Russia"
+      ]
+    },
+    {
+      "name": "Thanassis Kazanas",
+      "institution": "Aristotle University of Thessaloniki",
+      "is_presenter": false,
+      "papers": [
+        "Fiscal Reaction Functions and Debt Sustainability in the Euro Area: A Panel Data Analysis"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Thaïs Masseï",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Is monetary policy transmission heterogeneous across euro area countries and time? A reassessment"
+      ]
+    },
+    {
+      "name": "Theodoros Bratis",
+      "institution": "Athens University of Economics and Business",
+      "is_presenter": true,
+      "papers": [
+        "Do geopolitical risks raise or lower exchange rates? Asymmetries under crises periods",
+        "From Financial Stability to Real Investment: The Confidence Channel of Macroprudential Policy"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Thomas Lejeune",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Are Sector-Specific Bank Capital Requirements Still Useful? Evidence from a DSGE Model"
+      ]
+    },
+    {
+      "name": "Tilman Bletzinger",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Looser , Tighter, Clearer: A new Financial Conditions Index for the Euro Area"
+      ]
+    },
+    {
+      "name": "Tim Dass",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Real-Time Macroeconomic Forecasting with Time Series Foundation Models"
+      ]
+    },
+    {
+      "name": "Tim Sepp",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Unconventional Monetary Policy and Bank-Type Resilience in Germany in a Regime-Switching Model"
+      ]
+    },
+    {
+      "name": "Timo Bettendorf",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": true,
+      "papers": [
+        "Disentangling Supply-Side and Demand-Side Effects of Uncertainty Shocks on U.S. Financial Markets: Identification using Prices of Gold and Oil"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Timo Haber",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Ideas , Competition, and Inequality"
+      ]
+    },
+    {
+      "name": "Timothy Taylor",
+      "institution": "Journal of Economic Perspectives",
+      "is_presenter": true,
+      "papers": [
+        "Are Economists Just Really Bad at Explaining the Benefits of Trade?"
+      ],
+      "country": [
+        "United States"
+      ]
+    },
+    {
+      "name": "Tobias Krahnke",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Tilting the Balance Towards Equity: Capital Controls and the Structure of External Liabilities"
+      ]
+    },
+    {
+      "name": "Todorova Neda",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "It Takes Two To Tango: Relative Valuation and Volatility Forecasting in Precious Metals Markets"
+      ]
+    },
+    {
+      "name": "Ugo Albertazzi",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "The cost channel of monetary policy: evidence from euro area firm-level survey data"
+      ]
+    },
+    {
+      "name": "Ulrike Neyer",
+      "institution": "Heinrich Heine University Düsseldorf",
+      "is_presenter": true,
+      "papers": [
+        "9:00-11:00 (Lecture Room A) Subsistence Consumption and Inflation Heterogeneity: Implications for Monetary Policy Transmission in a HANK Model",
+        "Monetary Policy Implementation in Times of High Excess Liquidity - Commercial Banks' Profits and Central Banks' Losses"
+      ],
+      "country": [
+        "Germany"
+      ]
+    },
+    {
+      "name": "Uroš Herman",
+      "institution": "Aix-Marseille School of Economics",
+      "is_presenter": false,
+      "papers": [
+        "Durable Goods Demand and Monetary Policy Transmission in a Monetary Union"
+      ],
+      "country": [
+        "France"
+      ]
+    },
+    {
+      "name": "Vadim Grishchenko",
+      "institution": "Bank of Russia",
+      "is_presenter": true,
+      "papers": [
+        "High-frequency identification of multidimensional monetary policy surprises for Russia",
+        "Estimation of the monetary policy transmission of the Bank of Russia by the Local Projections method"
+      ],
+      "country": [
+        "Russia"
+      ]
+    },
+    {
+      "name": "Vadym Volosovych",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Beyond financing: Effects of changes in bank relationships on client-firms"
+      ]
+    },
+    {
+      "name": "Valentina Antonaroli",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Conventional monetary policy across the wealth distribution: the Maltese case"
+      ]
+    },
+    {
+      "name": "Valentina Catapano",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "The Transmission of Monetary Policy Shocks in the Government Bond Secondary Market"
+      ]
+    },
+    {
+      "name": "Valentina Rapalino",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "A Comparative Review of Worldwide On-site Banking Supervision Trends Through the Lens of International Monetary Fund/World Bank FSAP"
+      ]
+    },
+    {
+      "name": "Valeryia Yersh",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Uncertainty Shocks and Economic Activity: A Meta-Analysis"
+      ]
+    },
+    {
+      "name": "Vance Martin",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Role of Loan Supply and Demand Dynamics in Housing Loan Expansion and Housing Price Cycles"
+      ]
+    },
+    {
+      "name": "Vincent Roschy",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Forecasts and Forecast Errors of German GDP: Can Machine Learning and Regression Approaches Improve Forecast Accuracy?"
+      ]
+    },
+    {
+      "name": "Volha Audzei",
+      "institution": "Czech National Bank",
+      "is_presenter": true,
+      "papers": [
+        "9:00-11:00 (Lecture Room E) International Spillovers from Euro Area Monetary Policy to Advanced Small Open Economies: Investment Behavior of Czech Firms"
+      ],
+      "country": [
+        "Czech Republic"
+      ]
+    },
+    {
+      "name": "Wael Louhichi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Central Bank SwapNetworks and Currency Composition During Global Crises"
+      ]
+    },
+    {
+      "name": "Wenjie Li",
+      "institution": "International Monetary Fund",
+      "is_presenter": false,
+      "papers": [
+        "Tilting the Balance Towards Equity: Capital Controls and the Structure of External Liabilities"
+      ],
+      "country": [
+        "United States"
+      ]
+    },
+    {
+      "name": "William B. Francis",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Economic Effects of Shocks to Bank Capital Regulation: Evidence from the United Kingdom"
+      ]
+    },
+    {
+      "name": "William Witheridge",
+      "institution": "University of Maryland",
+      "is_presenter": true,
+      "papers": [
+        "The Inflation Consequences of Political Intervention in Monetary Policy"
+      ],
+      "country": [
+        "United States"
+      ]
+    },
+    {
+      "name": "Xinxuan Liu",
+      "institution": "University of Surrey",
+      "is_presenter": true,
+      "papers": [
+        "How Effective is the Ban on Naked CDS?"
+      ],
+      "country": [
+        "United Kingdom"
+      ]
+    },
+    {
+      "name": "Yannic Stucki",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Real-Time Macroeconomic Forecasting with Time Series Foundation Models"
+      ]
+    },
+    {
+      "name": "Yassine Bakkar",
+      "institution": "Queen’s Belfast University",
+      "is_presenter": true,
+      "papers": [
+        "How U.S. Price Conflict Shapes Global Exchange Rates?"
+      ],
+      "country": [
+        "United Kingdom"
+      ]
+    },
+    {
+      "name": "Yingke Zhu",
+      "institution": "Masaryk University",
+      "is_presenter": false,
+      "papers": [
+        "It Takes Two To Tango: Relative Valuation and Volatility Forecasting in Precious Metals Markets"
+      ],
+      "country": [
+        "Czech Republic"
+      ]
+    },
+    {
+      "name": "Yoseph Getachew",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "9:00-11:00 (Lecture Room B) Redistributing through Seigniorage: The Case of South Africa"
+      ]
+    },
+    {
+      "name": "Zacharias Bragoudakis",
+      "institution": "Bank of Greece",
+      "is_presenter": true,
+      "papers": [
+        "A Novel Global Learning Framework for Forecasting Economic Growth in the Eurozone",
+        "9:00-11:00 (Lecture Room C) Short-term Inflation Projections: The new BoG’STIP model"
+      ],
+      "country": [
+        "Greece"
+      ]
+    },
+    {
+      "name": "Zhongfei Chen",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Macroprudential Policy and Firm Leverage: Theory and Evidence from China"
+      ]
+    },
+    {
+      "name": "Zied Ftiti",
+      "institution": "EDC Paris Business School",
+      "is_presenter": true,
+      "papers": [
+        "Central Bank SwapNetworks and Currency Composition During Global Crises"
+      ],
+      "country": [
+        "France"
+      ]
+    },
+    {
+      "name": "Zsofia Kraussl",
+      "institution": "Bayes Business School, City St. Georges University of London",
+      "is_presenter": true,
+      "papers": [
+        "Market Performance and the Hidden Mechanics of the Crypto Token Industry"
+      ],
+      "country": [
+        "United Kingdom"
+      ]
+    },
+    {
+      "name": "Zuzana Fungacova",
+      "institution": "Bank of Finland",
+      "is_presenter": false,
+      "papers": [
+        "Northern insights: Geopolitical risk from Finnish news media"
+      ],
+      "country": [
+        "Finland"
+      ]
+    },
+    {
+      "name": "Zuzana Metelakova",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Macroprudential Policy, Bank Regulation, and Income Inequality: Cross-Country Evidence"
+      ]
+    },
+    {
+      "name": "and Alexandre Sollaci",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Domestic and Spillover Effects of EU Defense Spending"
+      ]
+    }
+  ]
+}

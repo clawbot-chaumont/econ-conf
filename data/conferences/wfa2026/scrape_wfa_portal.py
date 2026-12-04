@@ -9,6 +9,7 @@ import urllib.error
 import re
 import json
 import time
+from pathlib import Path
 from datetime import datetime, timezone
 
 BASE_URL = "https://westernfinance-portal.org"
@@ -396,8 +397,8 @@ def main():
     print("\n[Step 3] Building data.json...")
     data = build_data_json(sessions, all_participants, all_papers)
 
-    output_path = "/root/economics-conferences/wfa2026/data.json"
-    with open(output_path, "w", encoding="utf-8") as f:
+    output_path = Path(__file__).resolve().parent / "data.json"
+    with output_path.open("w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
     print(f"  Written to {output_path}")
     print(f"  File size: {len(json.dumps(data, indent=2))} bytes")

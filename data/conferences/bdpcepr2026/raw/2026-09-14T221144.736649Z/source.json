@@ -1,0 +1,17 @@
+{
+  "conference": {
+    "name": "Banco de Portugal and CEPR Conference on Financial Intermediation",
+    "short_name": "BDPCEPR",
+    "year": 2026,
+    "start_date": "2026-06-19T00:00:00",
+    "end_date": "2026-06-20T00:00:00",
+    "location": "Ponta Delgada, Azores, Portugal",
+    "conference_id": "conf_5541210f0678cd97794e"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-09-14T22:11:44.712161+00:00",
+    "pipeline": "raw->parsed->normalized->published"
+  },
+  "sessions": [],
+  "participants": []
+}

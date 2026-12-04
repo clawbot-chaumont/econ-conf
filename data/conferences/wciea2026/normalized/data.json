@@ -1,0 +1,832 @@
+{
+  "conference": {
+    "name": "21st World Congress of the International Economic Association",
+    "short_name": "WCIEA",
+    "year": 2026,
+    "edition": "21st World Congress",
+    "start_date": "2026-06-22",
+    "end_date": "2026-06-26",
+    "location": "Belgrade, Serbia",
+    "venue": "Sava Center",
+    "city": "Belgrade",
+    "country": "Serbia",
+    "website": "https://ieawc2026.org/",
+    "program_url": "https://ieawc2026.org/wp-content/uploads/2026/06/IEA-WC-2026-Programme-v11062026-v1.pdf",
+    "organizer": "International Economic Association (IEA) and Serbian Association of Economists (SAE)",
+    "description": "The 21st IEA World Congress brings together economists from all over the world to discuss their research and policy issues. Theme: Contrasting World Visions: Globalism v Nationalism, Multilateralism v Bilateralism, and Democracy v Autocracy.",
+    "extras": {
+      "theme": "Contrasting World Visions: Globalism v Nationalism, Multilateralism v Bilateralism, and Democracy v Autocracy",
+      "president": "Elhanan Helpman (Harvard University)",
+      "president_elect": "Eric Maskin (Harvard University)",
+      "program_chair": "Eric Maskin (Harvard University)",
+      "local_host": "Aleksandar Vlahovic, President of Serbian Association of Economists",
+      "key_dates": {
+        "submission_opens": "2025-07-01",
+        "submission_closes": "2025-11-15",
+        "notification": "2025-12-15",
+        "early_registration": "2025-11-01 to 2026-02-28",
+        "late_registration": "2026-03-01 to 2026-05-15"
+      },
+      "expected_participants": "800+",
+      "expected_papers": "400+"
+    },
+    "conference_id": "conf_5c316e6531865976922a"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-09-15T00:12:23Z",
+    "source_url": "https://ieawc2026.org/",
+    "program_url": "https://ieawc2026.org/wp-content/uploads/2026/06/IEA-WC-2026-Programme-v11062026-v1.pdf",
+    "script_name": "scrape_wciea.py",
+    "program_available": true,
+    "program_type": "pdf",
+    "notes": "Full program available in PDF (26MB). Keynote/plenary sessions extracted. Contributed sessions are numerous with parallel tracks - see PDF for full detail.",
+    "errors": [
+      "Contributed academic sessions not fully parsed from PDF due to complex multi-column layout"
+    ],
+    "pipeline": "raw->parsed->normalized->published"
+  },
+  "sessions": [
+    {
+      "session_title": "Plenary: Jean Tirole Keynote",
+      "papers": [
+        {
+          "title": "Keynote Lecture by Jean Tirole",
+          "authors": [
+            "Jean Tirole"
+          ],
+          "presenter": "Jean Tirole",
+          "paper_id": "paper_9ad00e2be8f84811aa56",
+          "author_ids": [
+            "person_dd21eb8d4ad8059317e7"
+          ]
+        }
+      ],
+      "session_type": "Plenary",
+      "date": "2026-06-22",
+      "time": "10:40 - 11:40",
+      "room": "Main Congress Hall",
+      "session_id": "session_5157da1d1e1812a723d5"
+    },
+    {
+      "session_title": "Plenary: Esther Duflo Keynote",
+      "papers": [
+        {
+          "title": "Keynote Lecture by Esther Duflo",
+          "authors": [
+            "Esther Duflo"
+          ],
+          "presenter": "Esther Duflo",
+          "paper_id": "paper_4e4c1ce2085b2c8c2556",
+          "author_ids": [
+            "person_ba1019665535ea922874"
+          ]
+        }
+      ],
+      "session_type": "Plenary",
+      "date": "2026-06-22",
+      "time": "14:00 - 15:00",
+      "room": "Main Congress Hall",
+      "session_id": "session_fcc07bd8ee899fbc1e35"
+    },
+    {
+      "session_title": "Plenary: Torsten Persson Keynote",
+      "papers": [
+        {
+          "title": "Keynote Lecture by Torsten Persson",
+          "authors": [
+            "Torsten Persson"
+          ],
+          "presenter": "Torsten Persson",
+          "paper_id": "paper_c20d5025f5bcb86098b2",
+          "author_ids": [
+            "person_b798f8fda5fb8fb873d0"
+          ]
+        }
+      ],
+      "session_type": "Plenary",
+      "date": "2026-06-23",
+      "time": "10:30 - 11:30",
+      "room": "Main Congress Hall",
+      "session_id": "session_4791fb487c4807ecf3d1"
+    },
+    {
+      "session_title": "Plenary: Elhanan Helpman Keynote",
+      "papers": [
+        {
+          "title": "Keynote Lecture by Elhanan Helpman",
+          "authors": [
+            "Elhanan Helpman"
+          ],
+          "presenter": "Elhanan Helpman",
+          "paper_id": "paper_ffba72a21aecc33fd317",
+          "author_ids": [
+            "person_9f0cc232b3bcbac42e56"
+          ]
+        }
+      ],
+      "session_type": "Plenary",
+      "date": "2026-06-23",
+      "time": "14:00 - 15:00",
+      "room": "Main Congress Hall",
+      "session_id": "session_126cd481bd8583fb2a28"
+    },
+    {
+      "session_title": "Plenary: Oleg Itskhoki Keynote",
+      "papers": [
+        {
+          "title": "Keynote Lecture by Oleg Itskhoki",
+          "authors": [
+            "Oleg Itskhoki"
+          ],
+          "presenter": "Oleg Itskhoki",
+          "paper_id": "paper_48badeeaeae48fa6194c",
+          "author_ids": [
+            "person_535a4dd45e67369ae60c"
+          ]
+        }
+      ],
+      "session_type": "Plenary",
+      "date": "2026-06-25",
+      "time": "10:30 - 11:30",
+      "room": "Main Congress Hall",
+      "session_id": "session_51e03bf1cbc18a2e8055"
+    },
+    {
+      "session_title": "Plenary: Hélène Rey Keynote",
+      "papers": [
+        {
+          "title": "Keynote Lecture by Hélène Rey",
+          "authors": [
+            "Hélène Rey"
+          ],
+          "presenter": "Hélène Rey",
+          "paper_id": "paper_708d7ce4283909edce5a",
+          "author_ids": [
+            "person_e647f0c22e1987705cd5"
+          ]
+        }
+      ],
+      "session_type": "Plenary",
+      "date": "2026-06-26",
+      "time": "14:00 - 15:00",
+      "room": "Main Congress Hall",
+      "session_id": "session_b49a08e664da07e6b637"
+    },
+    {
+      "session_title": "Panel: The New Global Economic Order (NEO)",
+      "papers": [
+        {
+          "title": "The New Global Economic Order (NEO)",
+          "authors": [
+            "Jayati Ghosh",
+            "Dani Rodrik",
+            "Lili Yan Ing",
+            "Justin Yifu Lin",
+            "Lorenzo Caliendo"
+          ],
+          "paper_id": "paper_9cf09490219cb8a9c199",
+          "author_ids": [
+            "person_d9de43d2b7fa1a358544",
+            "person_7c2fa52ae1ad682e717f",
+            "person_5fd33c6cd3e442ea10d3",
+            "person_7f1b0cc9e8116c937cae",
+            "person_becf1d13f52a929db568"
+          ]
+        }
+      ],
+      "session_type": "Panel",
+      "date": "2026-06-24",
+      "time": "10:30 - 11:30",
+      "room": "Main Congress Hall",
+      "session_id": "session_c16519fef1f8a2575b63"
+    },
+    {
+      "session_title": "Panel: The Future of US-China Relations",
+      "papers": [
+        {
+          "title": "The Future of US-China Relations",
+          "authors": [
+            "Chenggang Xu",
+            "Moritz Schularick",
+            "David Weinstein",
+            "David Yang",
+            "David Daokui Li"
+          ],
+          "paper_id": "paper_0c43522dec8f74e8a460",
+          "author_ids": [
+            "person_122c3be674c537230de8",
+            "person_62630b9d75096f1a08b2",
+            "person_e85ee5d8dca75e265cc7",
+            "person_7ef4b7d28ade262c5621",
+            "person_2acc70355324e10f4da3"
+          ]
+        }
+      ],
+      "session_type": "Panel",
+      "date": "2026-06-24",
+      "time": "16:45 - 17:45",
+      "room": "Main Congress Hall",
+      "session_id": "session_c0ec6b95f4b1a6e8f0df"
+    },
+    {
+      "session_title": "Panel: Trade and Industrial Policy in a Changing Geopolitical Environment",
+      "papers": [
+        {
+          "title": "Trade and Industrial Policy in a Changing Geopolitical Environment",
+          "authors": [
+            "Arnaud Costinot",
+            "Gene Grossman",
+            "Ralph Ossa",
+            "Andres Rodriguez Clare"
+          ],
+          "paper_id": "paper_2446b5a3bf204e3379ab",
+          "author_ids": [
+            "person_1bc7a0004cbaccf1949d",
+            "person_82ad54135dfbab95573f",
+            "person_690c435fa9a6e195019a",
+            "person_abe3c6a9fe8cbea76a0f"
+          ]
+        }
+      ],
+      "session_type": "Panel",
+      "date": "2026-06-25",
+      "time": "14:00 - 15:00",
+      "room": "Main Congress Hall",
+      "session_id": "session_619c24c804214b90b202"
+    },
+    {
+      "session_title": "Invited Session: Understanding the Fertility Decline",
+      "papers": [
+        {
+          "title": "Understanding the Fertility Decline",
+          "authors": [
+            "Raquel Fernandez",
+            "Michele Tertilt",
+            "Nezih Guner"
+          ],
+          "presenter": "Raquel Fernandez",
+          "paper_id": "paper_7cdb508c753529de7cda",
+          "author_ids": [
+            "person_05e2883707cce859e8a0",
+            "person_aaeb7ba297d7f7ed9edc",
+            "person_740300999b3df400d81c"
+          ]
+        }
+      ],
+      "session_type": "Invited",
+      "date": "2026-06-22",
+      "time": "15:15 - 16:15",
+      "room": "MR",
+      "session_id": "session_c9ccedaef46be151cfe9"
+    },
+    {
+      "session_title": "Invited Session: Gender, Misallocation, and Global Development",
+      "papers": [
+        {
+          "title": "The Global Gender Distortions Index (GGDI)",
+          "authors": [
+            "Charles Gottlieb"
+          ],
+          "presenter": "Charles Gottlieb",
+          "paper_id": "paper_df36a9010bba2d648fbc",
+          "author_ids": [
+            "person_44c649aa27df956bedea"
+          ]
+        }
+      ],
+      "session_type": "Invited",
+      "chair": "Michelle Petersen Rendall",
+      "date": "2026-06-22",
+      "time": "15:15 - 16:15",
+      "room": "MR32",
+      "session_id": "session_b0044b23261c034556c1"
+    },
+    {
+      "session_title": "Invited Session: Gender in the Labor Market",
+      "papers": [
+        {
+          "title": "The Exclusion of Women from Economics Research: Trends, Determinants, and Implications",
+          "authors": [
+            "Melanie Wasserman"
+          ],
+          "presenter": "Melanie Wasserman",
+          "paper_id": "paper_a5b2ebac0388d7b74a76",
+          "author_ids": [
+            "person_9284b4623aca69be319f"
+          ]
+        },
+        {
+          "title": "Equality for Granted: What Happens when Discrimination in Academia Becomes Salient",
+          "authors": [
+            "Lena Hensvig"
+          ],
+          "presenter": "Lena Hensvig",
+          "paper_id": "paper_d08359203303d0ad043f",
+          "author_ids": [
+            "person_a74d2eeffbde275eb964"
+          ]
+        }
+      ],
+      "session_type": "Invited",
+      "chair": "Alexandra Spitz-Oener",
+      "date": "2026-06-22",
+      "time": "15:15 - 16:15",
+      "room": "MR34",
+      "session_id": "session_dfe5fc17c5b845d1e636"
+    },
+    {
+      "session_title": "Invited Session: Is an Inequality Revolution Underway in New Keynesian Macroeconomics?",
+      "papers": [
+        {
+          "title": "Is an Inequality Revolution Underway in New Keynesian Macroeconomics?",
+          "authors": [
+            "Wendy Carlin",
+            "Jordi Gali",
+            "Ben Moll",
+            "Amalia Repele"
+          ],
+          "paper_id": "paper_984e3147178ba1c5ae2a",
+          "author_ids": [
+            "person_51d09d49843cac4f46f6",
+            "person_0be5687339e6b1684125",
+            "person_7c0e5b23f55a87d0af4c",
+            "person_e146b07b718f94bb7b5c"
+          ]
+        }
+      ],
+      "session_type": "Invited",
+      "date": "2026-06-22",
+      "time": "15:15 - 16:15",
+      "room": "MR35",
+      "session_id": "session_526545adb706e896ecec"
+    },
+    {
+      "session_title": "Invited Session: The Past, Present, and Future of the Penn World Table",
+      "papers": [
+        {
+          "title": "Towards Measuring Purchasing Power Parity Across OECD Regions",
+          "authors": [
+            "Juergen Amann"
+          ],
+          "presenter": "Juergen Amann",
+          "paper_id": "paper_51546c07335972f2540c",
+          "author_ids": [
+            "person_bd9e6622221f16e51b4e"
+          ]
+        },
+        {
+          "title": "Measuring Cross-Country GDPs from a Welfare Perspective",
+          "authors": [
+            "Juan Ignacio Vizcaino",
+            "Marko Rissanen"
+          ],
+          "presenter": "Juan Ignacio Vizcaino",
+          "paper_id": "paper_b09e215ba348afc2dd45",
+          "author_ids": [
+            "person_3ca741f4d922b7c58fe7",
+            "person_9ef739b53a09252124e7"
+          ]
+        }
+      ],
+      "session_type": "Invited",
+      "chair": "Omar Licandro",
+      "date": "2026-06-24",
+      "time": "12:00 - 13:00",
+      "room": "MR11",
+      "session_id": "session_e58ead1b441f41545e02"
+    },
+    {
+      "session_title": "Invited Session: Sovereign Debt and Risk",
+      "papers": [
+        {
+          "title": "The Drivers of Bond Government Issuances in Emerging and Low Income Economies",
+          "authors": [
+            "Ugo Panizza"
+          ],
+          "presenter": "Ugo Panizza",
+          "paper_id": "paper_80722c9c9e8b04fd6b4d",
+          "author_ids": [
+            "person_e179413149c39981f4b3"
+          ]
+        },
+        {
+          "title": "The Perils of Bilateral Sovereign Debt",
+          "authors": [
+            "Francisco Roldán"
+          ],
+          "presenter": "Francisco Roldán",
+          "paper_id": "paper_971beeda6a3135fb7176",
+          "author_ids": [
+            "person_c3e0c4856f2370844bf1"
+          ]
+        }
+      ],
+      "session_type": "Invited",
+      "chair": "David Kohn",
+      "date": "2026-06-24",
+      "time": "12:00 - 13:00",
+      "room": "MR32",
+      "session_id": "session_5f9361dbe00dbff7f608"
+    },
+    {
+      "session_title": "Invited Panel: Rethinking Global Inequality",
+      "papers": [
+        {
+          "title": "Rethinking Global Inequality: Technology, Power, Public Policy",
+          "authors": [
+            "Clement Bohr",
+            "Jayati Ghosh"
+          ],
+          "paper_id": "paper_0f5009e6830c835ab8da",
+          "author_ids": [
+            "person_a84b8156b2e20082e501",
+            "person_d9de43d2b7fa1a358544"
+          ]
+        }
+      ],
+      "session_type": "Invited Panel",
+      "date": "2026-06-23",
+      "time": "15:15 - 16:15",
+      "room": "Main Congress Hall",
+      "session_id": "session_f62176a4868eefb9cc71"
+    },
+    {
+      "session_title": "Invited Session: Globalization Crossroads",
+      "papers": [
+        {
+          "title": "Deep Integration and Trade: UK Firms in the Wake of Brexit",
+          "authors": [
+            "Kalina Manova"
+          ],
+          "presenter": "Kalina Manova",
+          "paper_id": "paper_4d5431d541639a78a831",
+          "author_ids": [
+            "person_c52859d7f7febe2a7a57"
+          ]
+        },
+        {
+          "title": "Plastic Turkey: International Impacts of China's Waste Import Ban",
+          "authors": [
+            "Banu Demir"
+          ],
+          "presenter": "Banu Demir",
+          "paper_id": "paper_2a194cac690edbec7d7d",
+          "author_ids": [
+            "person_936581e0bf6d2d97c83c"
+          ]
+        }
+      ],
+      "session_type": "Invited",
+      "chair": "Kalina Manova",
+      "date": "2026-06-23",
+      "time": "15:15 - 16:15",
+      "room": "MR11",
+      "session_id": "session_db4d7dd2bc238670f834"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Jean Tirole",
+      "institution": "Toulouse School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Keynote Lecture by Jean Tirole"
+      ],
+      "institution_raw": "Toulouse School of Economics",
+      "institutions": [
+        "Toulouse School of Economics"
+      ],
+      "institution_ids": [
+        "inst_e7272360d2321af89f0d"
+      ],
+      "person_id": "person_dd21eb8d4ad8059317e7"
+    },
+    {
+      "name": "Esther Duflo",
+      "institution": "Massachusetts Institute of Technology",
+      "is_presenter": true,
+      "papers": [
+        "Keynote Lecture by Esther Duflo"
+      ],
+      "institution_raw": "Massachusetts Institute of Technology",
+      "institutions": [
+        "Massachusetts Institute of Technology"
+      ],
+      "institution_ids": [
+        "inst_366058c27e3438744ac0"
+      ],
+      "person_id": "person_ba1019665535ea922874"
+    },
+    {
+      "name": "Torsten Persson",
+      "institution": [
+        "Stockholm University",
+        "London School of Economics and Political Science (LSE)"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Keynote Lecture by Torsten Persson"
+      ],
+      "institution_raw": [
+        "Stockholm University",
+        "London School of Economics and Political Science (LSE)"
+      ],
+      "institutions": [
+        "Stockholm University",
+        "London School of Economics and Political Science (LSE)"
+      ],
+      "institution_ids": [
+        "inst_98d6c02091fe3347fd8b",
+        "inst_bd8f3e2f174b645d19fe"
+      ],
+      "person_id": "person_b798f8fda5fb8fb873d0"
+    },
+    {
+      "name": "Elhanan Helpman",
+      "institution": "Harvard University",
+      "is_presenter": true,
+      "papers": [
+        "Keynote Lecture by Elhanan Helpman"
+      ],
+      "institution_raw": "Harvard University",
+      "institutions": [
+        "Harvard University"
+      ],
+      "institution_ids": [
+        "inst_5c3b510138928bf493a1"
+      ],
+      "person_id": "person_9f0cc232b3bcbac42e56"
+    },
+    {
+      "name": "Oleg Itskhoki",
+      "institution": "Harvard University",
+      "is_presenter": true,
+      "papers": [
+        "Keynote Lecture by Oleg Itskhoki"
+      ],
+      "institution_raw": "Harvard University",
+      "institutions": [
+        "Harvard University"
+      ],
+      "institution_ids": [
+        "inst_5c3b510138928bf493a1"
+      ],
+      "person_id": "person_535a4dd45e67369ae60c"
+    },
+    {
+      "name": "Hélène Rey",
+      "institution": "London Business School",
+      "is_presenter": true,
+      "papers": [
+        "Keynote Lecture by Hélène Rey"
+      ],
+      "institution_raw": "London Business School",
+      "institutions": [
+        "London Business School"
+      ],
+      "institution_ids": [
+        "inst_e4095cde4c157a52ff78"
+      ],
+      "person_id": "person_e647f0c22e1987705cd5"
+    },
+    {
+      "name": "Eric Maskin",
+      "institution": "Harvard University",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Harvard University",
+      "institutions": [
+        "Harvard University"
+      ],
+      "institution_ids": [
+        "inst_5c3b510138928bf493a1"
+      ],
+      "person_id": "person_136475501721c9b821b5"
+    },
+    {
+      "name": "Jayati Ghosh",
+      "institution": "UMass Amherst",
+      "is_presenter": true,
+      "papers": [
+        "The New Global Economic Order (NEO)"
+      ],
+      "institution_raw": "UMass Amherst",
+      "institutions": [
+        "UMass Amherst"
+      ],
+      "institution_ids": [
+        "inst_e63b6e98f5933275b9cf"
+      ],
+      "person_id": "person_d9de43d2b7fa1a358544"
+    },
+    {
+      "name": "Dani Rodrik",
+      "institution": "Harvard University",
+      "is_presenter": true,
+      "papers": [
+        "The New Global Economic Order (NEO)"
+      ],
+      "institution_raw": "Harvard University",
+      "institutions": [
+        "Harvard University"
+      ],
+      "institution_ids": [
+        "inst_5c3b510138928bf493a1"
+      ],
+      "person_id": "person_7c2fa52ae1ad682e717f"
+    },
+    {
+      "name": "Justin Yifu Lin",
+      "institution": "Peking University",
+      "is_presenter": true,
+      "papers": [
+        "The New Global Economic Order (NEO)"
+      ],
+      "institution_raw": "Peking University",
+      "institutions": [
+        "Peking University"
+      ],
+      "institution_ids": [
+        "inst_46e4866d3b2954ab314b"
+      ],
+      "person_id": "person_7f1b0cc9e8116c937cae"
+    },
+    {
+      "name": "Lorenzo Caliendo",
+      "institution": "Yale",
+      "is_presenter": false,
+      "papers": [
+        "The New Global Economic Order (NEO)",
+        "Trade and Industrial Policy in a Changing Geopolitical Environment"
+      ],
+      "institution_raw": "Yale",
+      "institutions": [
+        "Yale"
+      ],
+      "institution_ids": [
+        "inst_63866302165d1f77ebe4"
+      ],
+      "person_id": "person_becf1d13f52a929db568"
+    },
+    {
+      "name": "Arnaud Costinot",
+      "institution": "Massachusetts Institute of Technology",
+      "is_presenter": true,
+      "papers": [
+        "Trade and Industrial Policy in a Changing Geopolitical Environment"
+      ],
+      "institution_raw": "Massachusetts Institute of Technology",
+      "institutions": [
+        "Massachusetts Institute of Technology"
+      ],
+      "institution_ids": [
+        "inst_366058c27e3438744ac0"
+      ],
+      "person_id": "person_1bc7a0004cbaccf1949d"
+    },
+    {
+      "name": "Gene Grossman",
+      "institution": "Princeton",
+      "is_presenter": true,
+      "papers": [
+        "Trade and Industrial Policy in a Changing Geopolitical Environment"
+      ],
+      "institution_raw": "Princeton",
+      "institutions": [
+        "Princeton"
+      ],
+      "institution_ids": [
+        "inst_4004bde35d03eb3d837e"
+      ],
+      "person_id": "person_82ad54135dfbab95573f"
+    },
+    {
+      "name": "Ralph Ossa",
+      "institution": "University of Zurich",
+      "is_presenter": true,
+      "papers": [
+        "Trade and Industrial Policy in a Changing Geopolitical Environment"
+      ],
+      "institution_raw": "University of Zurich",
+      "institutions": [
+        "University of Zurich"
+      ],
+      "institution_ids": [
+        "inst_aa6fa1fe7779eb5ccade"
+      ],
+      "person_id": "person_690c435fa9a6e195019a"
+    },
+    {
+      "name": "Raquel Fernandez",
+      "institution": "New York University",
+      "is_presenter": true,
+      "papers": [
+        "Understanding the Fertility Decline"
+      ],
+      "institution_raw": "New York University",
+      "institutions": [
+        "New York University"
+      ],
+      "institution_ids": [
+        "inst_c83aeae887827902336d"
+      ],
+      "person_id": "person_05e2883707cce859e8a0"
+    },
+    {
+      "name": "Charles Gottlieb",
+      "institution": [
+        "Universite Aix-Marseille",
+        "University of Geneva"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "The Global Gender Distortions Index (GGDI)"
+      ],
+      "institution_raw": [
+        "Universite Aix-Marseille",
+        "University of Geneva"
+      ],
+      "institutions": [
+        "Universite Aix-Marseille",
+        "University of Geneva"
+      ],
+      "institution_ids": [
+        "inst_1a7f5e19d2a1d425f641",
+        "inst_276a66e300f2f4f8d8e5"
+      ],
+      "person_id": "person_44c649aa27df956bedea"
+    },
+    {
+      "name": "Melanie Wasserman",
+      "institution": [
+        "University of California",
+        "Los Angeles Anderson School of Management"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "The Exclusion of Women from Economics Research: Trends, Determinants, and Implications"
+      ],
+      "institution_raw": [
+        "University of California",
+        "Los Angeles Anderson School of Management"
+      ],
+      "institutions": [
+        "University of California",
+        "Los Angeles Anderson School of Management"
+      ],
+      "institution_ids": [
+        "inst_0fbadc849bc98650408e",
+        "inst_93f3d2dc59d6ade72a04"
+      ],
+      "person_id": "person_9284b4623aca69be319f"
+    },
+    {
+      "name": "Wendy Carlin",
+      "institution": "University College London",
+      "is_presenter": true,
+      "papers": [
+        "Is an Inequality Revolution Underway in New Keynesian Macroeconomics?"
+      ],
+      "institution_raw": "University College London",
+      "institutions": [
+        "University College London"
+      ],
+      "institution_ids": [
+        "inst_fa3c75d12710670b8e96"
+      ],
+      "person_id": "person_51d09d49843cac4f46f6"
+    },
+    {
+      "name": "Ugo Panizza",
+      "institution": "Geneva Graduate Institute",
+      "is_presenter": true,
+      "papers": [
+        "The Drivers of Bond Government Issuances in Emerging and Low Income Economies"
+      ],
+      "institution_raw": "Geneva Graduate Institute",
+      "institutions": [
+        "Geneva Graduate Institute"
+      ],
+      "institution_ids": [
+        "inst_84b1cec498b90cae2cf4"
+      ],
+      "person_id": "person_e179413149c39981f4b3"
+    },
+    {
+      "name": "Kalina Manova",
+      "institution": "University College London",
+      "is_presenter": true,
+      "papers": [
+        "Deep Integration and Trade: UK Firms in the Wake of Brexit"
+      ],
+      "institution_raw": "University College London",
+      "institutions": [
+        "University College London"
+      ],
+      "institution_ids": [
+        "inst_fa3c75d12710670b8e96"
+      ],
+      "person_id": "person_c52859d7f7febe2a7a57"
+    }
+  ]
+}

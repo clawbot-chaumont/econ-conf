@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-09-14T221146.632547Z",
+  "conference": "CMFR",
+  "source_url": "https://www.sec.gov/dera/announcement",
+  "retrieved_at": "2026-09-14T22:11:46.632547+00:00",
+  "scraper_succeeded": false,
+  "status": "rejected",
+  "quality_score": 0,
+  "reasons": [
+    "scraper failed, produced invalid JSON, or did not update the configured export"
+  ],
+  "sha256": null,
+  "files": [],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/cmfr2026/raw/2026-09-14T221146.632547Z/source.json",
+    "parsed": null,
+    "normalized": null,
+    "published": null
+  }
+}

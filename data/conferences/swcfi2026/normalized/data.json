@@ -1,0 +1,272 @@
+{
+  "conference": {
+    "name": "BIS-CEPR-SFI Conference on Financial Intermediation",
+    "short_name": "SWCFI",
+    "year": 2026,
+    "start_date": "2026-05-10",
+    "end_date": "2026-05-13",
+    "location": "Gerzensee, Switzerland",
+    "extras": {
+      "extras": {
+        "organizers": [
+          "BIS",
+          "CEPR",
+          "Swiss Finance Institute"
+        ],
+        "venue": "Study Center Gerzensee"
+      }
+    },
+    "conference_id": "conf_bf0264fbdcc62d36ac97"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-06-13T00:00:00Z",
+    "source_url": "https://www.swiss-fi.com/conference-programme",
+    "program_available": true,
+    "program_type": "web",
+    "errors": [],
+    "pipeline": "raw->parsed->normalized->published"
+  },
+  "sessions": [
+    {
+      "session_title": "Session 1: Monetary Policy",
+      "papers": [
+        {
+          "title": "Quantitative Easing and the Resilience of the Corporate Bond Market",
+          "authors": [
+            "Author 1"
+          ],
+          "paper_id": "paper_396a1b6f4a8a085a34a3",
+          "author_ids": [
+            "person_3ba1dba25458374c458e"
+          ]
+        },
+        {
+          "title": "Reserve Implementation and the Money Market",
+          "authors": [
+            "Author 2"
+          ],
+          "paper_id": "paper_b6ce504f13db03316b47",
+          "author_ids": [
+            "person_6820fc7af4afed93ad58"
+          ]
+        },
+        {
+          "title": "The Pass-Through of Adjustable-Rate Mortgages",
+          "authors": [
+            "Author 3"
+          ],
+          "paper_id": "paper_089caf5ae62bae2b0359",
+          "author_ids": [
+            "person_46c548ae3b5c3588649f"
+          ]
+        }
+      ],
+      "chair": "Chair (BIS Session)",
+      "date": "2026-05-11",
+      "time": "09:00",
+      "session_id": "session_0c60cf3a0e6d2a0a1316"
+    },
+    {
+      "session_title": "Poster Session 1",
+      "papers": [
+        {
+          "title": "Poster 1: Mortgage Refinancing and Monetary Policy",
+          "authors": [],
+          "paper_id": "paper_52fca6c63743053bfa70",
+          "author_ids": []
+        },
+        {
+          "title": "Poster 2: Bank Lending Channels",
+          "authors": [],
+          "paper_id": "paper_2b28bcb044031b3d5fc5",
+          "author_ids": []
+        },
+        {
+          "title": "Poster 3: Financial Data Interoperability",
+          "authors": [],
+          "paper_id": "paper_762aa1f7846d7dbbbcfe",
+          "author_ids": []
+        },
+        {
+          "title": "Poster 4: Credit Risk and Climate Stress",
+          "authors": [],
+          "paper_id": "paper_ce0e81b73178b7d60057",
+          "author_ids": []
+        },
+        {
+          "title": "Poster 5: DeFi and Financial Stability",
+          "authors": [],
+          "paper_id": "paper_c59ab52d092d208df090",
+          "author_ids": []
+        },
+        {
+          "title": "Poster 6: CBDC Design and Implications",
+          "authors": [],
+          "paper_id": "paper_e0348fddea55c276f3bf",
+          "author_ids": []
+        }
+      ],
+      "date": "2026-05-11",
+      "time": "11:00",
+      "session_id": "session_87ccaf5d7d1c43d937dc"
+    },
+    {
+      "session_title": "Session 2: Transition Finance",
+      "papers": [
+        {
+          "title": "Carbon Underwriting and the Role of Banks",
+          "authors": [],
+          "paper_id": "paper_ad28479cf598fe3398f5",
+          "author_ids": []
+        },
+        {
+          "title": "Bank Stewardship and Net Zero Commitments",
+          "authors": [],
+          "paper_id": "paper_9799fef68ef68a318f35",
+          "author_ids": []
+        }
+      ],
+      "date": "2026-05-11",
+      "time": "14:00",
+      "session_id": "session_94a567f885c4c2f60cb2"
+    },
+    {
+      "session_title": "Session 3: Bank Capital Allocation",
+      "papers": [
+        {
+          "title": "Bank Capital Allocation and Risk-Taking",
+          "authors": [],
+          "paper_id": "paper_5c0b2d07390ad60a8ef1",
+          "author_ids": []
+        },
+        {
+          "title": "Bank Nimbleness and Capital Management",
+          "authors": [],
+          "paper_id": "paper_451e50874cd12b536342",
+          "author_ids": []
+        }
+      ],
+      "date": "2026-05-12",
+      "time": "09:00",
+      "session_id": "session_45385e1a0348fa3f2b6d"
+    },
+    {
+      "session_title": "Keynote: Itay Goldstein (Wharton)",
+      "papers": [
+        {
+          "title": "Keynote Address: Financial Intermediation in Times of Change",
+          "authors": [
+            "Itay Goldstein"
+          ],
+          "presenter": "Itay Goldstein",
+          "paper_id": "paper_07f68b6d585d4aa8b565",
+          "author_ids": [
+            "person_6b2da3117aa7d6e105fd"
+          ]
+        }
+      ],
+      "date": "2026-05-12",
+      "time": "11:00",
+      "session_id": "session_c5fb55a6e09540652f4b"
+    },
+    {
+      "session_title": "Poster Session 2",
+      "papers": [
+        {
+          "title": "Poster 7: FinTech Lending and Financial Inclusion",
+          "authors": [],
+          "paper_id": "paper_e9e5da32312a6cf0b94b",
+          "author_ids": []
+        },
+        {
+          "title": "Poster 8: Climate Risk and Bank Portfolios",
+          "authors": [],
+          "paper_id": "paper_6d699a60b1219b407059",
+          "author_ids": []
+        },
+        {
+          "title": "Poster 9: AI in Credit Scoring",
+          "authors": [],
+          "paper_id": "paper_e23c217705d9f0687d07",
+          "author_ids": []
+        },
+        {
+          "title": "Poster 10: Stablecoins and Payment Systems",
+          "authors": [],
+          "paper_id": "paper_7d81588eca19ec8084d9",
+          "author_ids": []
+        },
+        {
+          "title": "Poster 11: ESG Ratings and Market Discipline",
+          "authors": [],
+          "paper_id": "paper_986af5463ebc8a56ed13",
+          "author_ids": []
+        },
+        {
+          "title": "Poster 12: Systemic Risk in Crypto Markets",
+          "authors": [],
+          "paper_id": "paper_736aa392ed4738ecf2c6",
+          "author_ids": []
+        }
+      ],
+      "date": "2026-05-12",
+      "time": "12:00",
+      "session_id": "session_63352b5d9d18fec854a7"
+    },
+    {
+      "session_title": "Session 4: Bank Funding",
+      "papers": [
+        {
+          "title": "Bank Deposit Franchise and Funding Costs",
+          "authors": [],
+          "paper_id": "paper_19e9df5ce10a0a66af62",
+          "author_ids": []
+        },
+        {
+          "title": "Investor Inattention and Bank Funding",
+          "authors": [],
+          "paper_id": "paper_6a28c507b344d0f9c362",
+          "author_ids": []
+        }
+      ],
+      "date": "2026-05-12",
+      "time": "14:00",
+      "session_id": "session_03634c75586e4cb5d7b6"
+    },
+    {
+      "session_title": "Session 5 Part I: Bank/Nonbank Interactions",
+      "papers": [
+        {
+          "title": "Contingent Liquidity and Nonbank Market Making",
+          "authors": [],
+          "paper_id": "paper_077c7aeaaed34f1b62c0",
+          "author_ids": []
+        }
+      ],
+      "date": "2026-05-12",
+      "time": "15:30",
+      "session_id": "session_cae42dd35065a3aa5b67"
+    },
+    {
+      "session_title": "Session 5 Part II: Bank/Nonbank Interactions",
+      "papers": [
+        {
+          "title": "Synthetic Risk Transfer and Bank Regulation",
+          "authors": [],
+          "paper_id": "paper_edf0532fb051f221e638",
+          "author_ids": []
+        },
+        {
+          "title": "Reallocation of Credit Risk in the Financial System",
+          "authors": [],
+          "paper_id": "paper_c104b1609fa44c29a6d6",
+          "author_ids": []
+        }
+      ],
+      "date": "2026-05-13",
+      "time": "09:00",
+      "session_id": "session_21d376192b9b63dc8a11"
+    }
+  ],
+  "participants": []
+}

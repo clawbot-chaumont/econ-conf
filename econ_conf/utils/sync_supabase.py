@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """
-Sync ALL_CONFERENCES_2026.json -> Supabase + Google spreadsheet metadata.
-Usage: python3 sync_to_supabase.py
+Sync ALL_CONFERENCES_2026.json -> Supabase + local conference-list metadata.
+Usage: python3 -m econ_conf.utils.sync_supabase
 """
-import json, os, httpx, re
+import json, os, httpx
 from datetime import datetime
+from datetime import date as date_type
 from collections import Counter, defaultdict
+
+from openpyxl import load_workbook
 
 try:
     from dotenv import load_dotenv
@@ -15,7 +18,13 @@ except ImportError:
 
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://hiqdoxzyxlytcdufokoa.supabase.co")
 SERVICE_KEY = os.environ.get("SUPABASE_SERVICE_KEY", "")
-JSON_PATH = os.path.expanduser("~/econ-conf/data/outputs/ALL_CONFERENCES_2026.json")
+from econ_conf.utils.paths import OUTPUTS_DIR
+
+JSON_PATH = str(OUTPUTS_DIR / "ALL_CONFERENCES_2026.json")
+CONFERENCE_LIST_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+    "data", "Conference_list.xlsx",
+)
 
 HEADERS = {
     "apikey": SERVICE_KEY,
@@ -27,43 +36,41 @@ HEADERS = {
 BASE = f"{SUPABASE_URL}/rest/v1"
 
 
-# ── Helpers: spreadsheet metadata ─────────────────────────────
+# ── Helpers: conference-list metadata ─────────────────────────
 
-def fetch_spreadsheet_metadata():
-    """Read the Google sheet and return {short_name: {col: value}}."""
-    from google.oauth2.credentials import Credentials
-    from googleapiclient.discovery import build
-
-    token_path = os.path.expanduser("~/.hermes/google_token.json")
-    if not os.path.exists(token_path):
-        print("  [WARN] No Google token — skipping spreadsheet metadata")
+def fetch_conference_metadata(path=CONFERENCE_LIST_PATH):
+    """Read the local XLSX and return ``{short_name: {column: value}}``."""
+    if not os.path.exists(path):
+        print(f"  [WARN] Conference list not found: {path}")
         return {}
 
-    with open(token_path) as f:
-        creds = Credentials.from_authorized_user_info(json.load(f))
-    service = build("sheets", "v4", credentials=creds)
-
-    result = service.spreadsheets().values().get(
-        spreadsheetId="1mEi2e8jQi0I7PA0TzoDmmAMkuOp2i8zzvi2-WnVZJHc",
-        range="Conferences!A:Q"
-    ).execute()
-    rows = result.get("values", [])
-    if not rows:
+    workbook = load_workbook(path, read_only=True, data_only=True)
+    worksheet = workbook["Conferences"]
+    rows = worksheet.iter_rows(values_only=True)
+    headers = next(rows, None)
+    if not headers:
         return {}
 
-    headers = rows[0]  #: row 1 = column names
-    # Build a map: short_name (col 2) -> dict of all columns
+    # Build a map: short_name (column 2) -> dict of all columns.
     meta = {}
-    for row in rows[1:]:
-        if len(row) < 2:
+    for values in rows:
+        if len(values) < 2 or values[1] is None:
             continue
-        short = row[1].strip()
-        meta[short] = {}
-        for i, h in enumerate(headers):
-            if i < len(row):
-                meta[short][h] = row[i].strip() if row[i].strip() else None
-    print(f"  {len(meta)} conferences with spreadsheet metadata")
+        short = str(values[1]).strip()
+        if not short:
+            continue
+        meta[short] = {
+            header: value
+            for header, value in zip(headers, values)
+            if header is not None
+        }
+    workbook.close()
+    print(f"  {len(meta)} conferences with XLSX metadata from {path}")
     return meta
+
+
+# Backward-compatible name for callers importing the old helper.
+fetch_spreadsheet_metadata = fetch_conference_metadata
 
 
 # Column-name mapping: spreadsheet header -> Supabase column
@@ -89,10 +96,12 @@ SHEET_TO_DB = {
 
 
 def parse_date(val):
-    """Try DD/MM/YYYY -> ISO date string. Return None if unparseable."""
+    """Convert Excel/Python dates or common date strings to ISO dates."""
     if not val:
         return None
-    val = val.strip()
+    if isinstance(val, (datetime, date_type)):
+        return val.strftime("%Y-%m-%d")
+    val = str(val).strip()
     for fmt in ("%d/%m/%Y", "%d/%m/%y", "%Y-%m-%d"):
         try:
             return datetime.strptime(val, fmt).strftime("%Y-%m-%d")
@@ -239,8 +248,8 @@ def main():
         data = json.load(f)
     print(f"{len(data)} conferences, {sum(len(c.get('participants',[])) for c in data.values())} participants")
 
-    print("\\nFetching spreadsheet metadata...")
-    sheet_meta = fetch_spreadsheet_metadata()
+    print("\\nLoading conference-list metadata...")
+    sheet_meta = fetch_conference_metadata()
 
     print("\\n1 Conferences...")
     conf_id_map = upsert_conferences(data, sheet_meta)

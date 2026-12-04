@@ -4,6 +4,8 @@ Scraper for RCEA 2026 conference program from EditorialExpress.
 Produces data.json v2 format with sessions, papers, and participants.
 """
 
+from __future__ import annotations
+
 import json
 import os
 import re

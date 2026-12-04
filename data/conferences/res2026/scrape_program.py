@@ -5,10 +5,12 @@ import asyncio
 import json
 import re
 import sys
+from pathlib import Path
 from playwright.async_api import async_playwright
 
 TARGET_URL = "https://virtual.oxfordabstracts.com/event/76093/program"
-OUTPUT_PATH = "/root/economics-conferences/res2026/data.json"
+HERE = Path(__file__).resolve().parent
+OUTPUT_PATH = HERE / "data.json"
 
 
 async def scrape_program():
@@ -99,7 +101,7 @@ async def scrape_program():
 
         # Get full HTML for analysis
         html = await page.content()
-        with open("/root/economics-conferences/res2026/full_page.html", "w") as f:
+        with (HERE / "full_page.html").open("w", encoding="utf-8") as f:
             f.write(html)
 
         await browser.close()
@@ -115,7 +117,7 @@ async def scrape_program():
         "note": "Program data may be rendered client-side - check full_page.html and api_responses for details"
     }
 
-    with open(OUTPUT_PATH, "w") as f:
+    with OUTPUT_PATH.open("w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, default=str)
 
     print(f"\nOutput saved to {OUTPUT_PATH}")

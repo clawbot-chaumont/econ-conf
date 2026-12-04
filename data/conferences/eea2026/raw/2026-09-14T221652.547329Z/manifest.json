@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-09-14T221652.547329Z",
+  "conference": "EEA",
+  "source_url": "https://eea2026.org/",
+  "retrieved_at": "2026-09-14T22:16:52.547329+00:00",
+  "scraper_succeeded": true,
+  "status": "rejected",
+  "quality_score": 1123,
+  "reasons": [
+    "candidate score 1123 is below existing best 1781"
+  ],
+  "sha256": "544ae5107ebce2442dd47e82bf8a1ee16298c4abec4e5ec4b96d64710d6c5eb5",
+  "files": [],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/eea2026/raw/2026-09-14T221652.547329Z/source.json",
+    "parsed": null,
+    "normalized": null,
+    "published": null
+  }
+}

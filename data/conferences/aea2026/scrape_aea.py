@@ -1,312 +1,224 @@
 #!/usr/bin/env python3
+"""Scrape the JavaScript-rendered AEA/ASSA 2026 program.
+
+The AEA page initially renders only 50 sessions and populates the results via
+``/conf2026/preliminary/search/index``.  Selecting the page's ``All`` option
+is more reliable than guessing pagination URLs.
 """
-Scrape the AEA 2026 Annual Meeting program.
-Uses Playwright for JS-rendered listing pages, then direct HTTP for detail pages.
-Updated to capture institutions and output v2 schema directly.
-"""
+
+from __future__ import annotations
+
 import json
 import os
+import sys
 import time
-import requests
-from collections import defaultdict
-from bs4 import BeautifulSoup
-from playwright.sync_api import sync_playwright
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+from urllib.parse import urljoin
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+import requests
+from bs4 import BeautifulSoup
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_playwright
+
+from econ_conf.utils.paths import CONFERENCES_DIR
 
 BASE_URL = "https://www.aeaweb.org"
-OUTPUT_DIR = os.path.expanduser("~/economics-conferences/aea2026")
-os.makedirs(OUTPUT_DIR, exist_ok=True)
+DEFAULT_PROGRAM_URL = "https://www.aeaweb.org/conference/2026/program"
+DEFAULT_OUTPUT_DIR = CONFERENCES_DIR / "aea2026"
+HEADERS = {"User-Agent": "econ-conf/1.0 (conference research data)"}
 
 
-def scrape_listing_page(browser, page_num):
-    """Scrape a single listing page for session metadata."""
-    url = f"{BASE_URL}/conference/2026/program?page={page_num}&per-page=50"
-    
-    page = browser.new_page()
-    sessions = []
+def _text(node) -> str:
+    return node.get_text(" ", strip=True) if node else ""
+
+
+def _session_from_article(article) -> dict:
+    link = article.select_one("h3.title a")
+    href = link.get("href", "") if link else ""
+    session_url = urljoin(BASE_URL + "/conference/2026/program", href)
+    title = _text(link)
+    if not title:
+        title = _text(article.select_one("h3.title"))
+
+    date_node = article.select_one(".date")
+    time_node = article.select_one(".date .time")
+    # The first `.location` is the session type span; the room is the div.
+    location = article.select_one("div.location")
+    location_text = _text(location)
+    date_text = _text(date_node)
+    time_text = _text(time_node)
+    if time_text and date_text.endswith(time_text):
+        date_text = date_text[:-len(time_text)].strip()
+
+    chairs = []
+    for item in article.select("li.presiding"):
+        name = _text(item.select_one(".name")).rstrip(",")
+        institution = _text(item.select_one(".organization"))
+        if name:
+            chairs.append({"name": name, "institution": institution})
+
+    return {
+        "source_id": href,
+        "title": title,
+        "url": session_url,
+        "type": _text(article.select_one("span.location")),
+        "date": date_text,
+        "time": time_text,
+        "room": location_text,
+        "chairs": chairs,
+    }
+
+
+def scrape_listing_page(program_url: str = DEFAULT_PROGRAM_URL) -> list[dict]:
+    """Load the complete JS result set, not just the initial 50 sessions."""
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+        page = browser.new_page()
+        try:
+            page.goto(program_url, timeout=60000, wait_until="domcontentloaded")
+            page.locator("#searchResults").wait_for(state="attached", timeout=30000)
+            page.wait_for_timeout(2500)
+            page.locator("#rppSelect").select_option("100000")
+            page.wait_for_function(
+                "document.querySelectorAll('#searchResults article.session-item').length > 50",
+                timeout=60000,
+            )
+            page.wait_for_timeout(1000)
+            soup = BeautifulSoup(page.locator("#searchResults").inner_html(), "html.parser")
+            sessions = [_session_from_article(article) for article in soup.select("article.session-item")]
+            unique = {}
+            for session in sessions:
+                if session["url"]:
+                    unique[session["url"]] = session
+            return list(unique.values())
+        except PlaywrightTimeoutError as exc:
+            raise RuntimeError("AEA program results did not load completely") from exc
+        finally:
+            browser.close()
+
+
+def scrape_session_detail_http(session: requests.Session, session_url: str) -> list[dict]:
+    """Fetch papers and authors from one AEA session detail page."""
     try:
-        page.goto(url, timeout=30000, wait_until='networkidle')
-        html = page.content()
-        soup = BeautifulSoup(html, 'html.parser')
-        
-        articles = soup.find_all('article', class_='session-item')
-        
-        for art in articles:
-            session_id = art.get('id', '')
-            
-            h3 = art.find('h3', class_='title')
-            title_link = h3.find('a') if h3 else None
-            session_title = title_link.get_text(strip=True) if title_link else ''
-            session_href = title_link.get('href', '') if title_link else ''
-            
-            # Build absolute URL
-            if session_href.startswith('/'):
-                session_url = BASE_URL + session_href
-            elif session_href.startswith('http'):
-                session_url = session_href
-            elif session_href:
-                session_url = BASE_URL + '/conference/2026/' + session_href
-            else:
-                session_url = ''
-            
-            # Session type
-            location_span = art.find('span', class_='location')
-            session_type = location_span.get_text(strip=True) if location_span else ''
-            
-            # Chair(s)
-            chairs = []
-            presiding_items = art.find_all('li', class_='presiding')
-            for item in presiding_items:
-                name_span = item.find('span', class_='name')
-                org_span = item.find('span', class_='organization')
-                name = name_span.get_text(strip=True).rstrip(',') if name_span else ''
-                org = org_span.get_text(strip=True) if org_span else ''
-                if name:
-                    chairs.append({'name': name, 'institution': org})
-            
-            sessions.append({
-                'id': session_id,
-                'title': session_title,
-                'url': session_url,
-                'type': session_type,
-                'chairs': chairs,
-            })
-    except Exception as e:
-        print(f"    Error on page {page_num}: {e}")
-    finally:
-        page.close()
-    
-    return sessions
-
-
-def scrape_session_detail_http(session_url):
-    """Scrape a session detail page with direct HTTP request.
-    Captures paper titles, authors, and their institutions."""
-    if not session_url:
+        response = session.get(session_url, headers=HEADERS, timeout=30)
+        response.raise_for_status()
+        soup = BeautifulSoup(response.content, "html.parser")
+    except requests.RequestException as exc:
+        print(f"  ⚠️ Detail failed: {session_url}: {exc}")
         return []
-    
+
     papers = []
-    try:
-        resp = requests.get(session_url, timeout=15, 
-                           headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36'})
-        if resp.status_code != 200:
-            return []
-        
-        soup = BeautifulSoup(resp.content, 'html.parser')
-        
-        paper_articles = soup.find_all('article', class_='paper')
-        
-        for paper_art in paper_articles:
-            title_el = paper_art.find('h3', class_='paper-title')
-            paper_title = title_el.get_text(strip=True) if title_el else ''
-            if not paper_title:
-                continue
-            
-            authors_list = []
-            author_divs = paper_art.find_all('div', class_='author')
-            for auth_div in author_divs:
-                name_div = auth_div.find('div', class_='name')
-                org_div = auth_div.find('div', class_='organization')
-                
-                name = name_div.get_text(strip=True) if name_div else ''
-                org = org_div.get_text(strip=True) if org_div else ''
-                
-                if name:
-                    authors_list.append({
-                        'name': name.rstrip(',').strip(),
-                        'institution': org
-                    })
-            
-            if paper_title and authors_list:
-                papers.append({
-                    'title': paper_title,
-                    'authors': authors_list
-                })
-    
-    except Exception as e:
-        pass
-    
+    for paper_article in soup.select("article.paper"):
+        title = _text(paper_article.select_one("h3.paper-title"))
+        if not title:
+            continue
+        authors = []
+        for author in paper_article.select(".author"):
+            name = _text(author.select_one(".name")).rstrip(",")
+            institution = _text(author.select_one(".organization"))
+            if name:
+                authors.append({"name": name, "institution": institution})
+        papers.append({"title": title, "authors": authors})
     return papers
 
 
-def main():
-    print("=== AEA 2026 Program Scraper (v2 — with institutions) ===")
-    start_time = time.time()
-    
-    all_sessions = []
-    
-    # Step 1: Scrape listing pages with Playwright
-    print("\n[Step 1] Scraping session listings (11 pages)...")
-    
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        
-        for page_num in range(1, 12):
-            print(f"  Page {page_num}/11...")
-            sessions = scrape_listing_page(browser, page_num)
-            all_sessions.extend(sessions)
-            print(f"    Found {len(sessions)} sessions (total: {len(all_sessions)})")
-        
-        browser.close()
-    
-    # Deduplicate by session ID (AEA pagination returns same 50 sessions on every page)
-    seen_ids = set()
-    unique_sessions = []
-    for s in all_sessions:
-        sid = s.get('id', '')
-        if sid and sid not in seen_ids:
-            seen_ids.add(sid)
-            unique_sessions.append(s)
-    dupes_removed = len(all_sessions) - len(unique_sessions)
-    all_sessions = unique_sessions
-    
-    # Save listing
-    meta_path = os.path.join(OUTPUT_DIR, 'sessions_meta.json')
-    with open(meta_path, 'w') as f:
-        json.dump(all_sessions, f, indent=2)
-    
-    sessions_with_urls = [s for s in all_sessions if s['url']]
-    print(f"\nTotal sessions (after dedup): {len(all_sessions)} (with URLs: {len(sessions_with_urls)}) (removed {dupes_removed} dupes)")
-    
-    # Step 2: Scrape session detail pages with concurrent HTTP
-    print(f"\n[Step 2] Scraping {len(sessions_with_urls)} session detail pages for papers + institutions...")
-    
-    session_papers = {}
-    failed = 0
-    
-    with ThreadPoolExecutor(max_workers=8) as executor:
-        future_to_sess = {
-            executor.submit(scrape_session_detail_http, s['url']): s 
-            for s in sessions_with_urls
-        }
-        
-        completed = 0
-        for future in as_completed(future_to_sess):
-            sess = future_to_sess[future]
-            try:
-                papers = future.result()
-                session_papers[sess['url']] = papers
-                if not papers:
-                    failed += 1
-            except Exception as e:
-                session_papers[sess['url']] = []
-                failed += 1
-            
-            completed += 1
-            if completed % 50 == 0:
-                print(f"  Progress: {completed}/{len(sessions_with_urls)}")
-    
-    total_with_papers = sum(1 for v in session_papers.values() if v)
-    total_paper_count = sum(len(v) for v in session_papers.values())
-    total_author_count = sum(len(p['authors']) for papers in session_papers.values() for p in papers)
-    total_inst_count = sum(sum(1 for a in p['authors'] if a.get('institution')) for papers in session_papers.values() for p in papers)
-    print(f"  Sessions with papers: {total_with_papers}")
-    print(f"  Total paper entries: {total_paper_count}")
-    print(f"  Total authors: {total_author_count}")
-    print(f"  Authors with institution: {total_inst_count}")
-    print(f"  Failed/empty sessions: {failed}")
-    
-    # Step 3: Build v2 output directly
-    print("\n[Step 3] Building final v2 output...")
-    
+def build_output(sessions: list[dict], details: dict[str, list[dict]], source_url: str) -> dict:
     v2_sessions = []
-    participant_data = {}
-    
-    for sess in all_sessions:
-        chair_str = '; '.join([c['name'] for c in sess['chairs']]) if sess['chairs'] else ''
-        
-        papers_for_session = session_papers.get(sess['url'], [])
-        paper_entries = []
-        
-        for p in papers_for_session:
-            # Group: unique paper title → list of authors (strings) + presenter
-            author_names = [a['name'] for a in p['authors']]
-            presenter = author_names[0] if author_names else ''
-            
-            paper_entries.append({
-                'title': p['title'],
-                'authors': author_names,
-                'presenter': presenter
+    participants = {}
+    for session in sessions:
+        chair = "; ".join(item["name"] for item in session["chairs"])
+        papers = []
+        for source_paper in details.get(session["url"], []):
+            authors = [author["name"] for author in source_paper["authors"]]
+            papers.append({
+                "title": source_paper["title"],
+                "authors": authors,
+                "presenter": authors[0] if authors else "",
             })
-            
-            # Build participant index with institutions
-            for author in p['authors']:
-                name = author['name']
-                inst = author['institution']
-                if name not in participant_data:
-                    participant_data[name] = {
-                        'name': name,
-                        'institution': inst if inst else '',
-                        'is_presenter': False,
-                        'papers': []
-                    }
-                if p['title'] not in participant_data[name]['papers']:
-                    participant_data[name]['papers'].append(p['title'])
-                # Only set institution if not already set (keep first known)
-                if inst and not participant_data[name]['institution']:
-                    participant_data[name]['institution'] = inst
-        
-        v2_session = {
-            'session_title': sess['title'],
-            'session_type': sess.get('type', ''),
+            for author in source_paper["authors"]:
+                person = participants.setdefault(author["name"], {
+                    "name": author["name"],
+                    "institution": author["institution"],
+                    "is_presenter": False,
+                    "papers": [],
+                })
+                if author["institution"] and not person["institution"]:
+                    person["institution"] = author["institution"]
+                if source_paper["title"] not in person["papers"]:
+                    person["papers"].append(source_paper["title"])
+                if authors and author["name"] == authors[0]:
+                    person["is_presenter"] = True
+
+        item = {
+            "session_title": session["title"],
+            "papers": papers,
         }
-        if chair_str:
-            v2_session['chair'] = chair_str
-        v2_session['papers'] = paper_entries
-        
-        v2_sessions.append(v2_session)
-    
-    # Mark presenters: first author of each paper is the presenter
-    for s in v2_sessions:
-        for p in s['papers']:
-            presenter = p.get('presenter', '')
-            if presenter and presenter in participant_data:
-                participant_data[presenter]['is_presenter'] = True
-    
-    participants_list = sorted(participant_data.values(), key=lambda x: x['name'])
-    
-    # Count institutions
-    inst_counts = defaultdict(int)
-    for p in participants_list:
-        if p.get('institution'):
-            inst_counts[p['institution']] += 1
-    top_insts = sorted(inst_counts.items(), key=lambda x: -x[1])[:5]
-    
-    output = {
-        'conference': {
-            'name': 'American Economic Association Annual Meeting',
-            'short_name': 'AEA',
-            'year': 2026,
-            'start_date': '2026-01-03',
-            'end_date': '2026-01-05',
-            'location': 'San Francisco, USA',
+        for key in ("type", "date", "time", "room"):
+            if session.get(key):
+                item[{"type": "session_type"}.get(key, key)] = session[key]
+        if chair:
+            item["chair"] = chair
+        v2_sessions.append(item)
+
+    return {
+        "conference": {
+            "name": "American Economic Association Annual Meeting",
+            "short_name": "AEA",
+            "year": 2026,
+            "start_date": "2026-01-03",
+            "end_date": "2026-01-05",
+            "location": "Philadelphia, PA, USA",
         },
-        'scrape_metadata': {
-            'scraped_at': time.strftime('%Y-%m-%dT%H:%M:%S'),
-            'source_url': 'https://www.aeaweb.org/conference/2026/program',
-            'program_available': True,
-            'program_type': 'web',
-            'errors': [],
+        "scrape_metadata": {
+            "scraped_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "source_url": source_url,
+            "program_available": bool(v2_sessions),
+            "program_type": "javascript_search_results",
+            "errors": [],
         },
-        'sessions': v2_sessions,
-        'participants': participants_list,
+        "sessions": v2_sessions,
+        "participants": sorted(participants.values(), key=lambda item: item["name"].casefold()),
     }
-    
-    output_path = os.path.join(OUTPUT_DIR, 'data.json')
-    with open(output_path, 'w') as f:
-        json.dump(output, f, indent=2, ensure_ascii=False)
-    
-    elapsed = time.time() - start_time
-    print(f"\n=== Done in {elapsed:.1f}s ===")
-    print(f"Sessions: {len(v2_sessions)}")
-    print(f"Papers: {sum(len(s['papers']) for s in v2_sessions)}")
-    print(f"Unique participants: {len(participants_list)}")
-    print(f"Participants with institution: {sum(1 for p in participants_list if p.get('institution'))}")
-    print(f"Output: {output_path}")
-    print(f"\nTop institutions:")
-    for inst, count in top_insts:
-        print(f"  {inst}: {count}")
 
 
-if __name__ == '__main__':
-    main()
+def main(program_url: str = DEFAULT_PROGRAM_URL, output_dir: str | Path = DEFAULT_OUTPUT_DIR) -> int:
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    print(f"=== AEA 2026 scraper ===\nSource: {program_url}")
+    sessions = scrape_listing_page(program_url)
+    print(f"Found {len(sessions)} sessions")
+    if not sessions:
+        raise RuntimeError("AEA scraper found no sessions")
+
+    details = {}
+    failures = 0
+    with requests.Session() as http, ThreadPoolExecutor(max_workers=8) as executor:
+        futures = {executor.submit(scrape_session_detail_http, http, item["url"]): item for item in sessions}
+        for index, future in enumerate(as_completed(futures), 1):
+            item = futures[future]
+            try:
+                details[item["url"]] = future.result()
+            except Exception as exc:
+                print(f"  ⚠️ Detail failed: {item['url']}: {exc}")
+                details[item["url"]] = []
+                failures += 1
+            if index % 50 == 0 or index == len(futures):
+                print(f"Details: {index}/{len(futures)}")
+
+    output = build_output(sessions, details, program_url)
+    output_path = output_dir / "data.json"
+    output_path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (output_dir / "sessions_meta.json").write_text(json.dumps(sessions, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    paper_count = sum(len(session["papers"]) for session in output["sessions"])
+    print(f"Wrote {output_path}: {len(sessions)} sessions, {paper_count} papers, {len(output['participants'])} participants, {failures} failures")
+    return 0
+
+
+if __name__ == "__main__":
+    url = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_PROGRAM_URL
+    destination = sys.argv[2] if len(sys.argv) > 2 else DEFAULT_OUTPUT_DIR
+    raise SystemExit(main(url, destination))

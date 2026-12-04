@@ -1,0 +1,4166 @@
+{
+  "conference": {
+    "name": "IRMC 2026",
+    "short_name": "IRMC",
+    "year": 2026,
+    "start_date": "2026-06-17",
+    "end_date": "2026-06-19",
+    "location": "International",
+    "conference_id": "conf_b6cc974a2d8a74475a61"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-06-13T07:46:41.695197",
+    "source_url": "https://www.therisksociety.com/irmc",
+    "program_available": true,
+    "program_type": "web",
+    "errors": [],
+    "notes": "36 sessions, 145 papers, 293 participants",
+    "pipeline": "raw->parsed->normalized->published"
+  },
+  "sessions": [
+    {
+      "session_title": "Plenary 1 – Opening & Keynote",
+      "papers": [
+        {
+          "title": "Registration",
+          "authors": [],
+          "paper_id": "paper_32e9a947581fd96055d5",
+          "author_ids": []
+        },
+        {
+          "title": "Opening Remarks",
+          "authors": [],
+          "paper_id": "paper_9fa6e0012e2b8d162ec5",
+          "author_ids": []
+        },
+        {
+          "title": "Opening Speech: Financial Sector Resilience in the Face of Emerging Risks",
+          "authors": [],
+          "paper_id": "paper_f2a07867042ac137d2ca",
+          "author_ids": []
+        },
+        {
+          "title": "Keynote: Artificial Intelligence for Prediction and Risk Management",
+          "authors": [],
+          "paper_id": "paper_e7b0fd5ebfbe69c57d50",
+          "author_ids": []
+        },
+        {
+          "title": "Discussant",
+          "authors": [],
+          "paper_id": "paper_18e6182d7adb361ef600",
+          "author_ids": []
+        },
+        {
+          "title": "Q&A",
+          "authors": [],
+          "paper_id": "paper_0436b05f33ce5642052e",
+          "author_ids": []
+        }
+      ],
+      "chair": "Oliviero Roggi (University of Catania and FDC)",
+      "date": "June 22, 2026",
+      "time": "8:00-10:45",
+      "room": "Room A, 2nd floor, Building A",
+      "session_id": "session_7575b94f63b77ba6bf82"
+    },
+    {
+      "session_title": "Coffee Break",
+      "papers": [],
+      "date": "June 22, 2026",
+      "time": "10:45-11:10",
+      "session_id": "session_bd2ad15131450b79c55d"
+    },
+    {
+      "session_title": "Parallel Session A1 – Systemic Risk, Financial Stability and Contagion",
+      "papers": [
+        {
+          "title": "Held-to-Maturity Accounting: Hidden Losses and Systemic Fragility",
+          "authors": [],
+          "paper_id": "paper_3aaf225331c40101915b",
+          "author_ids": []
+        },
+        {
+          "title": "Asset-Based Lending as a Leading Indicator of Systemic Crises",
+          "authors": [],
+          "paper_id": "paper_5c8983bb8ae7b217ff87",
+          "author_ids": []
+        },
+        {
+          "title": "How Systemic Risk Shapes European Banks' Capital Strength Through Crises",
+          "authors": [],
+          "paper_id": "paper_1af0f0633d2d4518e830",
+          "author_ids": []
+        },
+        {
+          "title": "Peer Fragility, Liquidity Preferences, and the Propagation of Financial Shocks",
+          "authors": [],
+          "paper_id": "paper_b947f72a18a3ab43065a",
+          "author_ids": []
+        },
+        {
+          "title": "Shock-Resilient or Vulnerable? Insurer Responses to Systemic Crises",
+          "authors": [],
+          "paper_id": "paper_bb5d993777394d3ea212",
+          "author_ids": []
+        }
+      ],
+      "chair": "C. Brunetti",
+      "date": "June 22, 2026",
+      "time": "11:10-13:15",
+      "room": "Room A207, 2nd floor, Building A",
+      "session_id": "session_35c596ec1427acdd53b6"
+    },
+    {
+      "session_title": "Parallel Session A2 – Banking, Financial Intermediation and Regulation",
+      "papers": [
+        {
+          "title": "Hybrid Bank Capital: The Economics of Uneconomic AT1 Calls",
+          "authors": [],
+          "paper_id": "paper_8658904c0ac041fa39c0",
+          "author_ids": []
+        },
+        {
+          "title": "Ambiguity and Credit? Empirical Evidence from the Syndicated Loan Market",
+          "authors": [],
+          "paper_id": "paper_b4ea8632f3fdbe9148f9",
+          "author_ids": []
+        },
+        {
+          "title": "Credit Risk Beyond Basel: Rule of Law and Bank Credit Risk — Cross-Country Evidence",
+          "authors": [],
+          "paper_id": "paper_24749560513b08383905",
+          "author_ids": []
+        },
+        {
+          "title": "Credibility, Bail-in, and Conflict in Bank Resolution",
+          "authors": [],
+          "paper_id": "paper_fef4826a7d935838d51d",
+          "author_ids": []
+        },
+        {
+          "title": "Geopolitics Meets Policy Uncertainty: The Dynamics of Systemic Risk",
+          "authors": [],
+          "paper_id": "paper_bb52008538e1bc2fdc8f",
+          "author_ids": []
+        }
+      ],
+      "chair": "M. Iwanicz-Drozdowska",
+      "date": "June 22, 2026",
+      "time": "11:10-13:15",
+      "room": "Room A221, 2nd floor, Building A",
+      "session_id": "session_730448a4a231b4ab049f"
+    },
+    {
+      "session_title": "Parallel Session A3 – Banking",
+      "papers": [
+        {
+          "title": "The Imitation Game: To Conform or to Perform?",
+          "authors": [],
+          "paper_id": "paper_1941cf099ad5e3c8d3aa",
+          "author_ids": []
+        },
+        {
+          "title": "Climate Risk Spillovers and Banking Stability: A Semi-Nonparametric Cross-Moment and Time-Frequency Framework",
+          "authors": [],
+          "paper_id": "paper_86a90ff748643798a2cb",
+          "author_ids": []
+        },
+        {
+          "title": "The Pass Through of Uncertainty Shocks: Evidence from the Banking System",
+          "authors": [],
+          "paper_id": "paper_e7abf0bd277e06a822cf",
+          "author_ids": []
+        },
+        {
+          "title": "Bank Risk Culture, Corporate Governance and the Financial Performance of Banks",
+          "authors": [],
+          "paper_id": "paper_a9a1c678ece39155747a",
+          "author_ids": []
+        },
+        {
+          "title": "Operational Risk in the AI Era: Extending Jarrow's Framework for Machine-Scale Autonomous Systems",
+          "authors": [],
+          "paper_id": "paper_d31af50721b66f2daa3c",
+          "author_ids": []
+        }
+      ],
+      "chair": "L. Pellegrini",
+      "date": "June 22, 2026",
+      "time": "11:10-13:15",
+      "room": "Room C104, 1st floor, Building C",
+      "session_id": "session_5d80cb9f35cf6116d3b8"
+    },
+    {
+      "session_title": "Parallel Session A4 – Financial Markets",
+      "papers": [
+        {
+          "title": "Sentiment-Driven Inefficiencies in Term SONIA: Evidence from Machine Learning-Based Anomaly Detection",
+          "authors": [],
+          "paper_id": "paper_ac1bdbf9cb99cbbd12e2",
+          "author_ids": []
+        },
+        {
+          "title": "(Every) 15 Seconds to Alpha: Long/Short Optimization with EVT",
+          "authors": [],
+          "paper_id": "paper_1fa1f38022266462e816",
+          "author_ids": []
+        },
+        {
+          "title": "Risk Shocks and Business Cycles: Evidence from Credit Options",
+          "authors": [],
+          "paper_id": "paper_685626852df744fb1a0b",
+          "author_ids": []
+        },
+        {
+          "title": "Crash Risk and Market Resilience in Retail-Dominated Markets",
+          "authors": [],
+          "paper_id": "paper_8bc497c01ea80811a07c",
+          "author_ids": []
+        },
+        {
+          "title": "The Hybrid Imperative in On-Chain Credit: A Convergence of Centralized and Decentralized Finance",
+          "authors": [],
+          "paper_id": "paper_8d98aa5217010a46f76d",
+          "author_ids": []
+        }
+      ],
+      "chair": "A. Kita",
+      "date": "June 22, 2026",
+      "time": "11:10-13:15",
+      "room": "Room C105, 1st floor, Building C",
+      "session_id": "session_83ef1403ec85b230dae8"
+    },
+    {
+      "session_title": "Parallel Session A5 – Asset Pricing and Portfolio Management",
+      "papers": [
+        {
+          "title": "Centralized Allocation Rules and Fund Flows",
+          "authors": [],
+          "paper_id": "paper_ee0d44644f11bf521f39",
+          "author_ids": []
+        },
+        {
+          "title": "Corporate Innovation, Macroeconomic Risk, and Stock Returns",
+          "authors": [],
+          "paper_id": "paper_c137dcebbd312ffe1773",
+          "author_ids": []
+        },
+        {
+          "title": "Non-Linear, Asymmetric Interactions Between the Corporate Bond Spread, USD Exchange Rate, VIX and US Treasuries",
+          "authors": [],
+          "paper_id": "paper_9c310dd5ebd178647b5d",
+          "author_ids": []
+        },
+        {
+          "title": "Price Impact, Market Elasticity, and the Slope of the Limit Order Book",
+          "authors": [],
+          "paper_id": "paper_3e817efd448e3897aee8",
+          "author_ids": []
+        },
+        {
+          "title": "How Does Convolutional Neural Network Predict Stock Returns?",
+          "authors": [],
+          "paper_id": "paper_35ae769ae3e63ae5f2b4",
+          "author_ids": []
+        }
+      ],
+      "chair": "F. Bazzana",
+      "date": "June 22, 2026",
+      "time": "11:10-13:15",
+      "room": "Room C106, 1st floor, Building C",
+      "session_id": "session_365adf247f0919a5df5b"
+    },
+    {
+      "session_title": "Parallel Session A6 – Corporate Finance",
+      "papers": [
+        {
+          "title": "Inflation Uncertainty, Idiosyncratic Volatility, and the Cost of Capital: A Dynamic Stochastic Model of Investment and R&D",
+          "authors": [],
+          "paper_id": "paper_49b18fb553ca4ee25842",
+          "author_ids": []
+        },
+        {
+          "title": "Political Risk and Corporate Investment Behavior: Flexible versus Irreversible Capital in Uncertain Times",
+          "authors": [],
+          "paper_id": "paper_e0357eb4ec640672ced3",
+          "author_ids": []
+        },
+        {
+          "title": "Reading between the Lines",
+          "authors": [],
+          "paper_id": "paper_761c355cfb26ca320e6c",
+          "author_ids": []
+        },
+        {
+          "title": "Sponsor Reputation and the Structure of SPAC Units",
+          "authors": [],
+          "paper_id": "paper_31c70d911ac77767ebf1",
+          "author_ids": []
+        },
+        {
+          "title": "Investment Insight: Security Analysts as the Lens for Peer Valuation",
+          "authors": [],
+          "paper_id": "paper_f2d9e50234d1d2a9e433",
+          "author_ids": []
+        }
+      ],
+      "chair": "L. Switzer",
+      "date": "June 22, 2026",
+      "time": "11:10-13:15",
+      "room": "Room C107, 1st floor, Building C",
+      "session_id": "session_be078085b4a98bfaad2f"
+    },
+    {
+      "session_title": "Lunch & Poster Session",
+      "papers": [
+        {
+          "title": "A Taxonomy of Digital Technology Risks for Business and Finance",
+          "authors": [],
+          "paper_id": "paper_adedf0a94b40473c9b52",
+          "author_ids": []
+        },
+        {
+          "title": "Financial Geoeconomics: A Conceptual Framework for Understanding the Weaponization of Finance and Its Implications for Risk Management",
+          "authors": [],
+          "paper_id": "paper_629273aaf9c82ef18e69",
+          "author_ids": []
+        },
+        {
+          "title": "Regulatory Framework Effectiveness in Banking: A Multi-Stakeholder Perception",
+          "authors": [],
+          "paper_id": "paper_f2c80925c19917ac431a",
+          "author_ids": []
+        },
+        {
+          "title": "Cyber Insurance as a Tool for Strengthening Organizational Cybersecurity Risk Management",
+          "authors": [],
+          "paper_id": "paper_a80baaf3a0b965032ad3",
+          "author_ids": []
+        },
+        {
+          "title": "The Term Structure of Analysts' Forecasts and Uncertainty",
+          "authors": [],
+          "paper_id": "paper_1508f4172b2d9e3619c5",
+          "author_ids": []
+        },
+        {
+          "title": "A Persistent Homology Early-Warning Index for Severe Equity Market Stress",
+          "authors": [],
+          "paper_id": "paper_3022fd079faa7461d010",
+          "author_ids": []
+        },
+        {
+          "title": "Systemic Risk in the Insurance Sector under Physical Climate Risk: A Spatio-Temporal Graph Neural Network Approach",
+          "authors": [],
+          "paper_id": "paper_f06571c3ce55d8408ed3",
+          "author_ids": []
+        },
+        {
+          "title": "Machine Learning in Bankruptcy Risk Assessment: Insights from Risk Management Experts in Poland",
+          "authors": [],
+          "paper_id": "paper_94bf56ca8d81a1ea8897",
+          "author_ids": []
+        },
+        {
+          "title": "Can Blended Finance Reinvigorate the Sustainability of Infrastructure Projects?",
+          "authors": [],
+          "paper_id": "paper_a2c79e28039326e6ebde",
+          "author_ids": []
+        },
+        {
+          "title": "ECB's Spillovers of Unconventional Monetary Policies in Nordic Countries: An Event Study Approach",
+          "authors": [],
+          "paper_id": "paper_36a96df3f4989192a663",
+          "author_ids": []
+        },
+        {
+          "title": "Embracing GenAI: A Cross-Country Comparison",
+          "authors": [],
+          "paper_id": "paper_83ed30d132a1bd441c6f",
+          "author_ids": []
+        },
+        {
+          "title": "Beyond Big Data: Interpretable Machine Learning for Market Outperformance on Small Tabular Financial Datasets",
+          "authors": [],
+          "paper_id": "paper_c90bb278631b84370793",
+          "author_ids": []
+        }
+      ],
+      "date": "June 22, 2026",
+      "time": "13:15-14:15",
+      "session_id": "session_373137d0897f48bb2824"
+    },
+    {
+      "session_title": "Parallel Session B1 – Quantitative Methods for Risk Management",
+      "papers": [
+        {
+          "title": "Does the Coskewness Premium Survive Lower-Tail Dependence?",
+          "authors": [],
+          "paper_id": "paper_10b93544ab619e189603",
+          "author_ids": []
+        },
+        {
+          "title": "Exploring Probabilistic Shallow Statistical Learning Architectures for Market Risk - A Comparative Study of Quantile and Distributional Forecasting Models",
+          "authors": [],
+          "paper_id": "paper_8445a2485374f9f25ddc",
+          "author_ids": []
+        },
+        {
+          "title": "In Search of Sparsity: Bayesian Sparse Factor Models and the Factor Zoo",
+          "authors": [],
+          "paper_id": "paper_95c6bf29ee3039eb7119",
+          "author_ids": []
+        },
+        {
+          "title": "Statistical Inference for the Public Market Equivalent: A Block Bootstrap Approach",
+          "authors": [],
+          "paper_id": "paper_93eaa0253b29d42d6fff",
+          "author_ids": []
+        },
+        {
+          "title": "Early Detection of VaR Model Deterioration: A Cantelli-Bound Ratio Approach for Proactive Risk Management",
+          "authors": [],
+          "paper_id": "paper_ccbf0441692a82992d47",
+          "author_ids": []
+        }
+      ],
+      "chair": "R. Hill",
+      "date": "June 22, 2026",
+      "time": "14:15-16:20",
+      "room": "Room A207, 2nd floor, Building A",
+      "session_id": "session_0f005baf24c93a5d594a"
+    },
+    {
+      "session_title": "Parallel Session B2 – Corporate Finance and ESG",
+      "papers": [
+        {
+          "title": "ESG and the Cost of Capital Puzzle: Opposing Effects on Equity and Debt in the Insurance Sector",
+          "authors": [],
+          "paper_id": "paper_03d30f5583bf9860a042",
+          "author_ids": []
+        },
+        {
+          "title": "Aggregate Confusion: An Empirical Analysis of the Disclosure-Performance Gap in European Capital Markets",
+          "authors": [],
+          "paper_id": "paper_667e1d7e20310e5cbf1b",
+          "author_ids": []
+        },
+        {
+          "title": "Developing A Z-ESG Score Model: An Application to the European Banking and Insurance Industry",
+          "authors": [],
+          "paper_id": "paper_4cdbff6a1ff322db47ff",
+          "author_ids": []
+        },
+        {
+          "title": "Physical Climate Risk, Tobins'Q and Credit Risk: Evidence from the Oil and Gas Industry",
+          "authors": [],
+          "paper_id": "paper_a13d931880c14724889a",
+          "author_ids": []
+        },
+        {
+          "title": "Regulation as a Financial Stabilizer: Environmental Policy Stringency and Corporate Default Risk",
+          "authors": [],
+          "paper_id": "paper_1ced20889647359481a3",
+          "author_ids": []
+        }
+      ],
+      "chair": "J.M. Mansilla Fernández",
+      "date": "June 22, 2026",
+      "time": "14:15-16:20",
+      "room": "Room A221, 2nd floor, Building A",
+      "session_id": "session_7329ca2450d976780ced"
+    },
+    {
+      "session_title": "Parallel Session B3 – Credit Risk",
+      "papers": [
+        {
+          "title": "Bayesian Clustering for Portfolio Credit Risk",
+          "authors": [],
+          "paper_id": "paper_1935b5691319ff8a2cd6",
+          "author_ids": []
+        },
+        {
+          "title": "From Industrial Process Control to Credit Risk Analytics: Capability Indices for Autocorrelated Dynamics",
+          "authors": [],
+          "paper_id": "paper_22eeb7191494b78e329b",
+          "author_ids": []
+        },
+        {
+          "title": "Hard Information and Anchoring in Credit Risk Assessment by Banks",
+          "authors": [],
+          "paper_id": "paper_e282b2651e359366502b",
+          "author_ids": []
+        },
+        {
+          "title": "Information Sharing and the Value of Private Credit Data: Evidence from Brazil",
+          "authors": [],
+          "paper_id": "paper_aeda715f37aca1c999ca",
+          "author_ids": []
+        },
+        {
+          "title": "Dynamic Financial Distress Prediction Incorporating Top Management Team Faultlines Based on the Bagging-LightGBM Machine Learning Model",
+          "authors": [],
+          "paper_id": "paper_f9754459aaa5ef3b5f2d",
+          "author_ids": []
+        }
+      ],
+      "chair": "E. I. Altman",
+      "date": "June 22, 2026",
+      "time": "14:15-16:20",
+      "room": "Room C104, 1st floor, Building C",
+      "session_id": "session_7125efe32eaf3d301da9"
+    },
+    {
+      "session_title": "Parallel Session B4 – Asset Pricing and Portfolio Management",
+      "papers": [
+        {
+          "title": "Climate Change Risk and Risk-Free Interest Rates",
+          "authors": [],
+          "paper_id": "paper_4bf234111d26dd976e7b",
+          "author_ids": []
+        },
+        {
+          "title": "Beyond the Short Run: The Term Structure of Implied Moment Risk Premia",
+          "authors": [],
+          "paper_id": "paper_24cc513fd8dcb4ae5e19",
+          "author_ids": []
+        },
+        {
+          "title": "An Excessive-Demand Measure Outperforms Other Demand Proxies in Explaining Lab Asset-Market Price Changes",
+          "authors": [],
+          "paper_id": "paper_3469b9087cf1afda4678",
+          "author_ids": []
+        },
+        {
+          "title": "AI Infrastructure and Financial Markets: Evidence from OpenAI Outages",
+          "authors": [],
+          "paper_id": "paper_a5acd5c9210e54b72c63",
+          "author_ids": []
+        },
+        {
+          "title": "Does Social Factor Matter in Financial Market?",
+          "authors": [],
+          "paper_id": "paper_8e4c98b922bdae9efa39",
+          "author_ids": []
+        }
+      ],
+      "chair": "C. Brunetti",
+      "date": "June 22, 2026",
+      "time": "14:15-16:20",
+      "room": "Room C105, 1st floor, Building C",
+      "session_id": "session_02148c048d59a7c72df3"
+    },
+    {
+      "session_title": "Parallel Session B5 – Macro Risks",
+      "papers": [
+        {
+          "title": "The Cyber Risk of Non Financial Firms",
+          "authors": [],
+          "paper_id": "paper_4053c562e484d4d4e22f",
+          "author_ids": []
+        },
+        {
+          "title": "Reassessing Growth-at-Risk Under Pandemic Uncertainty: Lessons from Covid-19",
+          "authors": [],
+          "paper_id": "paper_f7c6c4394e9d96dbf336",
+          "author_ids": []
+        },
+        {
+          "title": "Financial Reporting Credibility and Transmission of Monetary Policy: Evidence from PCAOB Inspection Access to EU Countries",
+          "authors": [],
+          "paper_id": "paper_8d831b6bd8eb7bb93452",
+          "author_ids": []
+        },
+        {
+          "title": "The Macroeconomic Effects of a Crypto Winter",
+          "authors": [],
+          "paper_id": "paper_12a354259c2b7c651e7d",
+          "author_ids": []
+        },
+        {
+          "title": "Who Arrives and Where Matters: Migrant Composition, Gateway Cities, and Housing Affordability in Europe",
+          "authors": [],
+          "paper_id": "paper_13a926b7a2c3a4a27a01",
+          "author_ids": []
+        }
+      ],
+      "chair": "D. Rappoport",
+      "date": "June 22, 2026",
+      "time": "14:15-16:20",
+      "room": "Room C106, 1st floor, Building C",
+      "session_id": "session_c4ddff70d9fd401517ac"
+    },
+    {
+      "session_title": "Parallel Session B6 – Bond Markets and Default Risk",
+      "papers": [
+        {
+          "title": "Structural Pricing Models for Corporate Bond Index Credit Spreads: Senior vs Subordinated",
+          "authors": [],
+          "paper_id": "paper_e30af438f91d757314d4",
+          "author_ids": []
+        },
+        {
+          "title": "Sell, Hold Out, or Accept: The Creditor's Trilemma in Distressed Debt Exchanges",
+          "authors": [],
+          "paper_id": "paper_823a4baebe47bbb64d74",
+          "author_ids": []
+        },
+        {
+          "title": "Default Risk and Disclosure Readability: Asymmetric Effects of Bad and Good News in 10-K Reports",
+          "authors": [],
+          "paper_id": "paper_b7d550cef93b104ce0ab",
+          "author_ids": []
+        },
+        {
+          "title": "Adaptive AI Frameworks for Financial Resilience: Leveraging Multimodal Deep Learning for Real-Time Crisis Management in Fintech Ecosystems",
+          "authors": [],
+          "paper_id": "paper_8a8cb93883b5a39b3d40",
+          "author_ids": []
+        },
+        {
+          "title": "The Role of Intrinsic and Extrinsic Moderators in the Impact of Physical Climate Risk on Corporate Default Risk",
+          "authors": [],
+          "paper_id": "paper_8b4a4bc16833d8d2084d",
+          "author_ids": []
+        }
+      ],
+      "chair": "R. Sieradzki",
+      "date": "June 22, 2026",
+      "time": "14:15-16:20",
+      "room": "Room C107, 1st floor, Building C",
+      "session_id": "session_9c2fac84fad3ed6eb623"
+    },
+    {
+      "session_title": "Parallel Session B7 – Corporate Finance",
+      "papers": [
+        {
+          "title": "The Economics of Financial and Operational Hedging: Insights from U.S. Power Plants",
+          "authors": [],
+          "paper_id": "paper_e737da857b781c13faa0",
+          "author_ids": []
+        },
+        {
+          "title": "Value Is in the Eye of the Beholder: Strategic Marking in Private Credit",
+          "authors": [],
+          "paper_id": "paper_fa62b4fb6cce4a077dd0",
+          "author_ids": []
+        },
+        {
+          "title": "Shortage, Liquidity, and the Effectiveness of Monetary Policy: Evidence from the U.S. Commodity Futures Markets",
+          "authors": [],
+          "paper_id": "paper_03d89e9e16ef66d0984e",
+          "author_ids": []
+        },
+        {
+          "title": "Short-Term Survival, Long-Term Failure? Evidence on the 'Pampering Effect' of Startup Incentives",
+          "authors": [],
+          "paper_id": "paper_f4216d70dbe75dc2ac67",
+          "author_ids": []
+        },
+        {
+          "title": "Demand for Greenness",
+          "authors": [],
+          "paper_id": "paper_642bcf43fd653ddeec37",
+          "author_ids": []
+        }
+      ],
+      "chair": "M. Mariani",
+      "date": "June 22, 2026",
+      "time": "14:15-16:20",
+      "room": "Room B105, 1st floor, Building B",
+      "session_id": "session_e8daa1075c7a17fbe067"
+    },
+    {
+      "session_title": "Coffee Break",
+      "papers": [],
+      "date": "June 22, 2026",
+      "time": "16:20-16:40",
+      "session_id": "session_649dedcaed444e8cb80f"
+    },
+    {
+      "session_title": "Plenary 2 – Keynote & Founder's Talk",
+      "papers": [
+        {
+          "title": "Keynote: Sanctions and the Shifting Landscape of International Trade",
+          "authors": [],
+          "paper_id": "paper_e7f0feb793c23e072d8c",
+          "author_ids": []
+        },
+        {
+          "title": "Discussant",
+          "authors": [],
+          "paper_id": "paper_745dd74911b77ca0dd92",
+          "author_ids": []
+        },
+        {
+          "title": "Q&A",
+          "authors": [],
+          "paper_id": "paper_7db1728f3f0a13cab2df",
+          "author_ids": []
+        },
+        {
+          "title": "Founder's Talk: Risk and Ambiguity: A Historical Perspective",
+          "authors": [],
+          "paper_id": "paper_d173d51c33697cd6799c",
+          "author_ids": []
+        },
+        {
+          "title": "Q&A",
+          "authors": [],
+          "paper_id": "paper_7db1728f3f0a13cab2df",
+          "author_ids": []
+        }
+      ],
+      "chair": "TBA",
+      "date": "June 22, 2026",
+      "time": "16:40-18:20",
+      "room": "Room A, 2nd floor, Building A",
+      "session_id": "session_c5e3c7635872bac18668"
+    },
+    {
+      "session_title": "Gala Dinner and Best Paper Awards Ceremony",
+      "papers": [],
+      "date": "June 22, 2026",
+      "time": "20:00",
+      "room": "Pod Gigantami Restaurant, Al. Ujazdowskie 24, Warsaw",
+      "session_id": "session_2629299cc44bc94634df"
+    },
+    {
+      "session_title": "Plenary 3 – Professional Workshop & Keynotes",
+      "papers": [
+        {
+          "title": "Founder's Talk: The Credit Cycle, the Rise (and Fall?) of Private Debt and Leveraged Finance",
+          "authors": [],
+          "paper_id": "paper_f371f7723932cb4255b4",
+          "author_ids": []
+        },
+        {
+          "title": "Managing Volatility Risk",
+          "authors": [],
+          "paper_id": "paper_7de8546b1698e39cb72e",
+          "author_ids": []
+        },
+        {
+          "title": "Are We Measuring What Matters? The Role of Non-Financial Risks in Bank Failures",
+          "authors": [],
+          "paper_id": "paper_ca98f688e16cb277e126",
+          "author_ids": []
+        },
+        {
+          "title": "Q&A",
+          "authors": [],
+          "paper_id": "paper_84106ca434d1a7ce57e6",
+          "author_ids": []
+        },
+        {
+          "title": "Coffee Break / Networking",
+          "authors": [],
+          "paper_id": "paper_129d37334238471e157b",
+          "author_ids": []
+        },
+        {
+          "title": "Roundtable: The New Risk Landscape in Financial Services: Resilience, Technology and Systemic Stability",
+          "authors": [],
+          "paper_id": "paper_101e94db6bdd942a244f",
+          "author_ids": []
+        }
+      ],
+      "date": "June 23, 2026",
+      "time": "8:45-11:30",
+      "room": "Room A, 2nd floor, Building A",
+      "session_id": "session_97c0ecfe9ff31d4a8eda"
+    },
+    {
+      "session_title": "Parallel Session C1 – Systemic Risk, Financial Stability and Contagion",
+      "papers": [
+        {
+          "title": "The Role of Social Capital in the Mitigation of Banks' Systemic Risk: Evidence from the COVID-19 Crisis",
+          "authors": [],
+          "paper_id": "paper_4ca625184afa15c8b721",
+          "author_ids": []
+        },
+        {
+          "title": "Africa in the Global Systemic Risk Network: A ΔCoVaR Perspective",
+          "authors": [],
+          "paper_id": "paper_53af1fb3050b69ab1e35",
+          "author_ids": []
+        },
+        {
+          "title": "Systemic Tail Risk and Dynamic Capital Adjustment in African Banks",
+          "authors": [],
+          "paper_id": "paper_e138ea3bec86ca91c03b",
+          "author_ids": []
+        },
+        {
+          "title": "Macroprudential Sanctions and Banks' Provisioning Behavior",
+          "authors": [],
+          "paper_id": "paper_2050bd7a5f8f2afc0cfa",
+          "author_ids": []
+        }
+      ],
+      "chair": "C. Bellavite Pellegrini",
+      "date": "June 23, 2026",
+      "time": "11:30-13:10",
+      "room": "Room A207, 2nd floor, Building A",
+      "session_id": "session_c65afe24cb55122f14f4"
+    },
+    {
+      "session_title": "Parallel Session C2 – Banking",
+      "papers": [
+        {
+          "title": "Bank Covenant Violations and Bond Credit Spreads",
+          "authors": [],
+          "paper_id": "paper_447858a27ca28465a4ea",
+          "author_ids": []
+        },
+        {
+          "title": "Market Value and Ownership Structure of Banks in Central European Countries",
+          "authors": [],
+          "paper_id": "paper_6e26c5eed3f47cc9b332",
+          "author_ids": []
+        },
+        {
+          "title": "The Role of Religious Communities for Local Banking in Germany",
+          "authors": [],
+          "paper_id": "paper_1a8a505a7b3976ad0469",
+          "author_ids": []
+        },
+        {
+          "title": "Loan Quality in Central European Banks: Do Shareholders and Downturns Matter?",
+          "authors": [],
+          "paper_id": "paper_5478f73fcfe43fe173bf",
+          "author_ids": []
+        }
+      ],
+      "chair": "S. Roszkowska",
+      "date": "June 23, 2026",
+      "time": "11:30-13:10",
+      "room": "Room A221, 2nd floor, Building A",
+      "session_id": "session_ce4a2eb2bdfa1875dfff"
+    },
+    {
+      "session_title": "Parallel Session C3 – Financial Markets",
+      "papers": [
+        {
+          "title": "Intermediating the Market for Index Derivatives: Theory and Empirical Evidence",
+          "authors": [],
+          "paper_id": "paper_36695da4492aa28d167e",
+          "author_ids": []
+        },
+        {
+          "title": "Cryptocurrency Market Activity During Extremely Volatile Periods",
+          "authors": [],
+          "paper_id": "paper_8f5175cdfbc905130adb",
+          "author_ids": []
+        },
+        {
+          "title": "Systemic Risk Patterns in the Stablecoin Market: Evidence from ΔCoVaR",
+          "authors": [],
+          "paper_id": "paper_fcf8f529fc3b6e2b3c6a",
+          "author_ids": []
+        },
+        {
+          "title": "Global Bonds Redux",
+          "authors": [],
+          "paper_id": "paper_f23439b68ffc69258b5e",
+          "author_ids": []
+        }
+      ],
+      "chair": "F. Longin",
+      "date": "June 23, 2026",
+      "time": "11:30-13:10",
+      "room": "Room C104, 1st floor, Building C",
+      "session_id": "session_b9e41dd668aeaa98e4f5"
+    },
+    {
+      "session_title": "Parallel Session C4 – Corporate Finance",
+      "papers": [
+        {
+          "title": "Weakening Shareholder Primacy and Workplace Safety Misconduct",
+          "authors": [],
+          "paper_id": "paper_ec8995ac95d6669d8db6",
+          "author_ids": []
+        },
+        {
+          "title": "The Managerial and Operational Drivers of ESG Adoption: Evidence from Saudi Arabia",
+          "authors": [],
+          "paper_id": "paper_6a45616db1e917f563a2",
+          "author_ids": []
+        },
+        {
+          "title": "Corporate Investment Dynamics under Economic Policy Uncertainty",
+          "authors": [],
+          "paper_id": "paper_a5f6a3aebbb48e2d3743",
+          "author_ids": []
+        },
+        {
+          "title": "Electricity Price Volatility and SME Credit Stress in Europe: Evidence from a Country-Level Panel, 2015–2024",
+          "authors": [],
+          "paper_id": "paper_6f636bcc8470f7e09541",
+          "author_ids": []
+        }
+      ],
+      "chair": "A. Giannozzi",
+      "date": "June 23, 2026",
+      "time": "11:30-13:10",
+      "room": "Room C105, 1st floor, Building C",
+      "session_id": "session_b0ef56a30af91b466acb"
+    },
+    {
+      "session_title": "Parallel Session C5 – Financial Markets",
+      "papers": [
+        {
+          "title": "Information in Cross Currency Options",
+          "authors": [],
+          "paper_id": "paper_39b9641947344701cff5",
+          "author_ids": []
+        },
+        {
+          "title": "Nonlinear Ex-Dividend Pricing: Disentangling Taxes and Frictions",
+          "authors": [],
+          "paper_id": "paper_c2fa7d9034e8e02224c7",
+          "author_ids": []
+        },
+        {
+          "title": "From Uninformed to Informed: Information Costs and Monitoring in Public Debt Markets",
+          "authors": [],
+          "paper_id": "paper_f327a0cb3eb7526342ad",
+          "author_ids": []
+        },
+        {
+          "title": "Cyclic Downside Risk Transmission in Global Equity Markets",
+          "authors": [],
+          "paper_id": "paper_83ef736173ecd8f47e2e",
+          "author_ids": []
+        }
+      ],
+      "chair": "D. Galai",
+      "date": "June 23, 2026",
+      "time": "11:30-13:10",
+      "room": "Room C106, 1st floor, Building C",
+      "session_id": "session_5aa880757175494b34ee"
+    },
+    {
+      "session_title": "Parallel Session C6 – Corporate Finance and Risk Management",
+      "papers": [
+        {
+          "title": "Constructing Financing and Operating Risk Measures from Textual Risk Disclosures",
+          "authors": [],
+          "paper_id": "paper_f3d2bd71afb99667a2e2",
+          "author_ids": []
+        },
+        {
+          "title": "When the State Holds the Purse: Ownership, Financing Constraints, and Corporate Investment in Europe",
+          "authors": [],
+          "paper_id": "paper_071e2b99255be4c9696a",
+          "author_ids": []
+        },
+        {
+          "title": "Risk Management with Inventory Buybacks",
+          "authors": [],
+          "paper_id": "paper_97f5b857190d9c813def",
+          "author_ids": []
+        },
+        {
+          "title": "Cyclic Downside Risk Transmission in Global Equity Markets",
+          "authors": [],
+          "paper_id": "paper_9aa0def0012d51a11301",
+          "author_ids": []
+        }
+      ],
+      "chair": "M. Thlon",
+      "date": "June 23, 2026",
+      "time": "11:30-13:10",
+      "room": "Room C107, 1st floor, Building C",
+      "session_id": "session_4a66652ee4f286532708"
+    },
+    {
+      "session_title": "Lunch",
+      "papers": [],
+      "date": "June 23, 2026",
+      "time": "13:10-14:10",
+      "session_id": "session_88fb255b819c3bb0d0b0"
+    },
+    {
+      "session_title": "Meet the Editors Session",
+      "papers": [
+        {
+          "title": "Meet the Editors",
+          "authors": [],
+          "paper_id": "paper_334d395b093bbfd710dc",
+          "author_ids": []
+        }
+      ],
+      "chair": "Malgorzata Olszak (University of Warsaw, Editor-in-chief of Journal of Banking and Financial Economics)",
+      "date": "June 23, 2026",
+      "time": "14:10-14:50",
+      "room": "Room A, 2nd floor, Building A",
+      "session_id": "session_3f210e91c421665c4de6"
+    },
+    {
+      "session_title": "Coffee Break",
+      "papers": [],
+      "date": "June 23, 2026",
+      "time": "14:50-15:10",
+      "session_id": "session_0b618f80c326d48224d6"
+    },
+    {
+      "session_title": "Parallel Session D1 – Banking",
+      "papers": [
+        {
+          "title": "Bilateral Tax Treaties, Tax Sparing and Cross-Border Banking",
+          "authors": [],
+          "paper_id": "paper_562d8e938d37f740046f",
+          "author_ids": []
+        },
+        {
+          "title": "Prepayment Forecasting in Low-Interest Rates Environment: Evidence from French Market",
+          "authors": [],
+          "paper_id": "paper_5e6a8b12b354ce0ab655",
+          "author_ids": []
+        },
+        {
+          "title": "Prior Lending Relationships and the Effectiveness of Commitments in Sustainability-Linked Loans",
+          "authors": [],
+          "paper_id": "paper_48287bf87d6f22821837",
+          "author_ids": []
+        },
+        {
+          "title": "Macroprudential Policy Meets Institutions: Evidence from Bank Provisioning",
+          "authors": [],
+          "paper_id": "paper_3493f6bd8f60a8e0cee9",
+          "author_ids": []
+        }
+      ],
+      "chair": "S. Roszkowska",
+      "date": "June 23, 2026",
+      "time": "15:10-17:15",
+      "room": "Room A207, 2nd floor, Building A",
+      "session_id": "session_14bb0b7b36a257800ac8"
+    },
+    {
+      "session_title": "Parallel Session D2 – Corporate Finance and ESG",
+      "papers": [
+        {
+          "title": "ESG Performance Spillovers from Suppliers to Customers: Evidence from Global Supply Chains",
+          "authors": [],
+          "paper_id": "paper_eff61ef5d328c03c4c12",
+          "author_ids": []
+        },
+        {
+          "title": "Innovation Failure and CEO Compensation Packages",
+          "authors": [],
+          "paper_id": "paper_9e35b2908a21f0d4ebc3",
+          "author_ids": []
+        },
+        {
+          "title": "Biodiversity Risks and Financing Constraints: International Evidence",
+          "authors": [],
+          "paper_id": "paper_0ee6947088475d24874b",
+          "author_ids": []
+        },
+        {
+          "title": "Does Biodiversity Risk Affect Financial Risk? Evidence from U.S. Firms",
+          "authors": [],
+          "paper_id": "paper_982e18f2fcfd2ac38f56",
+          "author_ids": []
+        }
+      ],
+      "chair": "F. Baldi",
+      "date": "June 23, 2026",
+      "time": "15:10-17:15",
+      "room": "Room A221, 2nd floor, Building A",
+      "session_id": "session_05572adc0ca9b412c097"
+    },
+    {
+      "session_title": "Parallel Session D3 – Corporate Finance",
+      "papers": [
+        {
+          "title": "Boardroom Gender Diversity Reforms and ESG-Tied Compensation",
+          "authors": [],
+          "paper_id": "paper_0582f4878c9017c4322b",
+          "author_ids": []
+        },
+        {
+          "title": "Stock-Market Events and Non-Financial Disclosure: Evidence from European Listings and Delistings",
+          "authors": [],
+          "paper_id": "paper_0b467b751e290fa8e09a",
+          "author_ids": []
+        },
+        {
+          "title": "Penalties for Environmental Crimes: Why Previous Green Communication Should Be an Aggravating Factor",
+          "authors": [],
+          "paper_id": "paper_fdbbd374ee27963d6460",
+          "author_ids": []
+        },
+        {
+          "title": "Hype or Discipline? Market Reactions to Energy Transition Listings",
+          "authors": [],
+          "paper_id": "paper_70148227f70f556a033f",
+          "author_ids": []
+        }
+      ],
+      "chair": "L. Bellardini",
+      "date": "June 23, 2026",
+      "time": "15:10-17:15",
+      "room": "Room C104, 1st floor, Building C",
+      "session_id": "session_52f22429b07b48f0a852"
+    },
+    {
+      "session_title": "Parallel Session D4 – Financial Markets",
+      "papers": [
+        {
+          "title": "Transformer-Based Sentiment Analysis for Stock Market Crash Risk",
+          "authors": [],
+          "paper_id": "paper_687dc9c0008b8fbcb8a8",
+          "author_ids": []
+        },
+        {
+          "title": "The Renewable Fuel Standard and Market Co-movements: Evidence from Option-Implied Volatility Correlations",
+          "authors": [],
+          "paper_id": "paper_8211f097a3f80cfa5584",
+          "author_ids": []
+        },
+        {
+          "title": "Monetary Policy and Housing Valuation in Israel: Do House Prices Respond Differently to Monetary Tightening under Bubble Conditions?",
+          "authors": [],
+          "paper_id": "paper_77a428171bd98a270efd",
+          "author_ids": []
+        },
+        {
+          "title": "Presidential Transitions and Uncertainty: Donald Trump in Two Acts",
+          "authors": [],
+          "paper_id": "paper_d4292acce41d7f17ac26",
+          "author_ids": []
+        }
+      ],
+      "chair": "M. Robe",
+      "date": "June 23, 2026",
+      "time": "15:10-17:15",
+      "room": "Room C105, 1st floor, Building C",
+      "session_id": "session_7fb0f090df0681007b6d"
+    },
+    {
+      "session_title": "Parallel Session D5 – Financial Markets and ESG",
+      "papers": [
+        {
+          "title": "Carbon Risk, Value-at-Risk, and Investment Styles in American Equity Retirement Funds",
+          "authors": [],
+          "paper_id": "paper_606effea709b46321a82",
+          "author_ids": []
+        },
+        {
+          "title": "From ESG to Security: Insurers' Capital Allocation to Conventional and AI-Driven Defence Technologies",
+          "authors": [],
+          "paper_id": "paper_669615dc19dfd5dabaa3",
+          "author_ids": []
+        },
+        {
+          "title": "Carbon Intensity and Global Capital Flows: Evidence from Mutual Fund Rebalancing",
+          "authors": [],
+          "paper_id": "paper_e2e4e3ff1e4d89b311f1",
+          "author_ids": []
+        },
+        {
+          "title": "From Green Talk to Green Walk: The Impact of Carbon Intensity on Default Risk and the Moderating Role of Female Leadership",
+          "authors": [],
+          "paper_id": "paper_0a85b0ce8ff291ffd497",
+          "author_ids": []
+        }
+      ],
+      "chair": "K. Puławska",
+      "date": "June 23, 2026",
+      "time": "15:10-17:15",
+      "room": "Room C106, 1st floor, Building C",
+      "session_id": "session_ca269db3da10253b44b1"
+    },
+    {
+      "session_title": "Parallel Session D6 – Financial Markets and Asset Pricing",
+      "papers": [
+        {
+          "title": "Market Volatility in Technological Revolutions: Evidence from AI Firms",
+          "authors": [],
+          "paper_id": "paper_2accc3f3d22987398581",
+          "author_ids": []
+        },
+        {
+          "title": "What Should Leaders Know About Quantum Computing?",
+          "authors": [],
+          "paper_id": "paper_b7f3012b4b64054ec59c",
+          "author_ids": []
+        },
+        {
+          "title": "When the Buffer Is Missing: Macroprudential Policy, Geopolitical Risk, and Stock Market Liquidity",
+          "authors": [],
+          "paper_id": "paper_eae5b0a507b7ce7de31a",
+          "author_ids": []
+        },
+        {
+          "title": "Green Investing Under Limited Attention",
+          "authors": [],
+          "paper_id": "paper_f1ce00a326e408147fb1",
+          "author_ids": []
+        }
+      ],
+      "chair": "M. Olszak",
+      "date": "June 23, 2026",
+      "time": "15:10-17:15",
+      "room": "Room C107, 1st floor, Building C",
+      "session_id": "session_b4cb2de7d420c084be55"
+    },
+    {
+      "session_title": "Closing – Final Remarks",
+      "papers": [
+        {
+          "title": "The Polish Economy – Current Challenges in the Global Context",
+          "authors": [],
+          "paper_id": "paper_1dadf05fcc250a385135",
+          "author_ids": []
+        },
+        {
+          "title": "Conclusions",
+          "authors": [],
+          "paper_id": "paper_998ceae115b0f3aa53c3",
+          "author_ids": []
+        }
+      ],
+      "date": "June 23, 2026",
+      "time": "16:50-17:15",
+      "room": "Room A, 2nd floor, Building A",
+      "session_id": "session_0ef25756ae6e80e2517e"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Oliviero Roggi (University of Catania and FDC)",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_bcc5adefd6e567c0718f"
+    },
+    {
+      "name": "C. Brunetti",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_edc566cfacbee10ec4b9"
+    },
+    {
+      "name": "M. Iwanicz-Drozdowska",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_c0117274ed975d22b23f"
+    },
+    {
+      "name": "L. Pellegrini",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_2c54d9b589e800c11a0a"
+    },
+    {
+      "name": "A. Kita",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_6171e9ff15ec91fcdfbe"
+    },
+    {
+      "name": "F. Bazzana",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_94d291bd6359332df7c2"
+    },
+    {
+      "name": "L. Switzer",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_b86ba96dd6c028dcc698"
+    },
+    {
+      "name": "R. Hill",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_2fd24f2bd2f06d13b95f"
+    },
+    {
+      "name": "J.M. Mansilla Fernández",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_92bcd5df654640b32ec1"
+    },
+    {
+      "name": "E. I. Altman",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_5f0df164d47848d3f0fb"
+    },
+    {
+      "name": "D. Rappoport",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_725079807e204fb11064"
+    },
+    {
+      "name": "R. Sieradzki",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_16ba85fc3940e404b683"
+    },
+    {
+      "name": "M. Mariani",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_e0c85337de7fce9f7c5e"
+    },
+    {
+      "name": "TBA",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_10cb355ea5717497659b"
+    },
+    {
+      "name": "C. Bellavite Pellegrini",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_3d356dfba39585335d69"
+    },
+    {
+      "name": "S. Roszkowska",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_390bb53329016d134781"
+    },
+    {
+      "name": "F. Longin",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_1b8d8ce8b8117ec39ddc"
+    },
+    {
+      "name": "A. Giannozzi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_6d3243dc85524e38ad41"
+    },
+    {
+      "name": "D. Galai",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_98adebd283af2adafa75"
+    },
+    {
+      "name": "M. Thlon",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_10c9712432df994643c4"
+    },
+    {
+      "name": "Malgorzata Olszak (University of Warsaw, Editor-in-chief of Journal of Banking and Financial Economics)",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_4e630a4950d864d8dd78"
+    },
+    {
+      "name": "F. Baldi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_88bf141530b67d2cb8b3"
+    },
+    {
+      "name": "L. Bellardini",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_405d9fde569bcdaf1082"
+    },
+    {
+      "name": "M. Robe",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_4d00dff998504e7b4bca"
+    },
+    {
+      "name": "K. Puławska",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_c7f5ab36f77fc1a3b0cf"
+    },
+    {
+      "name": "M. Olszak",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_4e0deac2d80736000185"
+    },
+    {
+      "name": "Edward I. Altman",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_9f9d72fef1131bf763de"
+    },
+    {
+      "name": "Oliviero Roggi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_f6ec7262491f54b48deb"
+    },
+    {
+      "name": "Celso Brunetti",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_5129b06d0a506cf00a24"
+    },
+    {
+      "name": "Alessandro Giannozzi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_899135287ef6515cc2d3"
+    },
+    {
+      "name": "Menachem Brenner",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_9d20e139bd34ba9472b6"
+    },
+    {
+      "name": "Grzegorz Karasiewicz",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_959767a8121521b0840a"
+    },
+    {
+      "name": "Malgorzata Olszak",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_325e4603587766f48a90"
+    },
+    {
+      "name": "Vasant Dhar",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_56bc324f66451aad2359"
+    },
+    {
+      "name": "Beata Javorcik",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_87ebad882d5ac36bfa83"
+    },
+    {
+      "name": "Heitor Almeida",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_7816ca0a44740ec5503c"
+    },
+    {
+      "name": "Jacek Jastrzębski",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_d5fda97b024b94d5dcd6"
+    },
+    {
+      "name": "Bruno Dupire",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_df1f6eb84eb6179e2454"
+    },
+    {
+      "name": "Maciej Szczęsny",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_85183c5f14d93edfe81a"
+    },
+    {
+      "name": "Łukasz Hardt",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_16e3cfe92242234073b2"
+    },
+    {
+      "name": "Krzysztof Jajuga",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_d560cb7451171e1b91f1"
+    },
+    {
+      "name": "Linda Allen",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_615ed79d5a15887b3e21"
+    },
+    {
+      "name": "Małgorzata Romaniuk",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_fc43b97293baf9a8ac77"
+    },
+    {
+      "name": "Dongxu Li",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_65b5e543ed0e9d97ca0d"
+    },
+    {
+      "name": "Steve Yang",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_7352c48440e9fad7a0eb"
+    },
+    {
+      "name": "Hao Ding",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_2593fc023846808af1a6"
+    },
+    {
+      "name": "April Goulding",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_eadcc0731b60b2da5e81"
+    },
+    {
+      "name": "Michał Boda",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_5be73d2c1cef9df42f55"
+    },
+    {
+      "name": "Marta Anita Karaś",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_d637008fd07f0b493ab9"
+    },
+    {
+      "name": "Michał Stachura",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_b780218361e6fd199053"
+    },
+    {
+      "name": "Aleksandra Rzeznik",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_7f16e5b36fbd0cf6dd4c"
+    },
+    {
+      "name": "Ben Sand",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_cfedfe13909537e9bb78"
+    },
+    {
+      "name": "Karolina Kozłowska-Kawycz",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_ff298a172e4c30c9ce21"
+    },
+    {
+      "name": "Karolina Puławska",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_0ca19ec841a756849910"
+    },
+    {
+      "name": "Wojciech Strzelczyk",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_bf86744d7efb62f61963"
+    },
+    {
+      "name": "Rasul Aliyev",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_7abc4ac3bbb3ef8e3e5b"
+    },
+    {
+      "name": "Mathi Danmark",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_4624a9d496b4b60ca29a"
+    },
+    {
+      "name": "David Lando",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_537070348bde0eaebd05"
+    },
+    {
+      "name": "Reina Renard",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_1c2c0a191b544300bee0"
+    },
+    {
+      "name": "Steven Ongena",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_ce7762c2399daf808478"
+    },
+    {
+      "name": "Ahmed Arif",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_37cb533b8e9697021f5c"
+    },
+    {
+      "name": "Nasrallah Aziz",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_9e5a83564996d3673858"
+    },
+    {
+      "name": "Mian Muhammad Atif",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_060e8dde144b2930ead6"
+    },
+    {
+      "name": "Andrzej Stopczyński",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_66f1041c520b592d673d"
+    },
+    {
+      "name": "Mohammad Bitar",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_e33b000aa07a7711ee46"
+    },
+    {
+      "name": "Amine Tarazi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_d4b224e952e358763d6b"
+    },
+    {
+      "name": "Dionisis Philippas",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_38b2572c9d89dc41a35c"
+    },
+    {
+      "name": "Costas Siriopoulos",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_8709324806681687ee9c"
+    },
+    {
+      "name": "Manos Sfakianakis",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_1d1fa04687cee356e1ca"
+    },
+    {
+      "name": "Javier Perote Peña",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_965165cf351533290fdc"
+    },
+    {
+      "name": "Rodney Ramcharan",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_70debefbfff8b312a0ae"
+    },
+    {
+      "name": "Saket Hegde",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_b381ac15a9ecf3f3182d"
+    },
+    {
+      "name": "Edison Yu",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_f10d58712788da039e3e"
+    },
+    {
+      "name": "Claudia Cannas",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_7a49926489eb4da4e583"
+    },
+    {
+      "name": "Carlo Bellavite Pellegrini",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_88d91f90d3c2e5ea439d"
+    },
+    {
+      "name": "Laura Pellegrini",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_be7ec71745081952c2f8"
+    },
+    {
+      "name": "Carina Zhao",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_a7bbe4a6b4496bf0548b"
+    },
+    {
+      "name": "Lina El-Jahel",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_bda1e7c7d471cf95703a"
+    },
+    {
+      "name": "Dimitris Margaritis",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_7256193204774e73c5b2"
+    },
+    {
+      "name": "Chi Cuong Nguyen",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_2796a0a1a91e8d96a99a"
+    },
+    {
+      "name": "Andreas Christopoulos",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_a5b668ebd8f883e9b736"
+    },
+    {
+      "name": "Joshua Barratt",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_c0941a1be8ce395c36a5"
+    },
+    {
+      "name": "Arben Kita",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_5ef6de41d001deaa9227"
+    },
+    {
+      "name": "Daniel Tortorice",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_3485a67f327566973927"
+    },
+    {
+      "name": "Mikhail Oet",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_70d39032e5a5731c1adb"
+    },
+    {
+      "name": "Pietro Lazzaretto",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_d69320e494ef31ef9162"
+    },
+    {
+      "name": "Omar Zidan",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_77b3184e135cb8b2aac4"
+    },
+    {
+      "name": "Imed Chkir",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_f4ec68d990db34d81586"
+    },
+    {
+      "name": "Adelphe Ekpnon",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_c5427bf048e5924e30b9"
+    },
+    {
+      "name": "Hyacinthe Y Somé",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_3b80d3bb60c202c0bb52"
+    },
+    {
+      "name": "Lucjan Orlowski",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_7870f92e0b5c6c6d1b9d"
+    },
+    {
+      "name": "Michele Candela",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_c9cface2418312c85eb3"
+    },
+    {
+      "name": "Flavio Bazzana",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_21152c0175f5d4b550a1"
+    },
+    {
+      "name": "Qi Zeng",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_dcc9506171de0ea0700d"
+    },
+    {
+      "name": "Stephen Dixon",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_693ddfc11d4ef19fd1e7"
+    },
+    {
+      "name": "Lorne Switzer",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_6aabba1dad2496cb73fb"
+    },
+    {
+      "name": "Nabil El-Meslmani",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_12661a171a1278890fa5"
+    },
+    {
+      "name": "Massimo Mariani",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_9892cfe5991d2b07832c"
+    },
+    {
+      "name": "Mauro Romano",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_a8477add1ecd1c8a5a15"
+    },
+    {
+      "name": "Giuseppe Fraccalvieri",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_a16445052eb8765a27e5"
+    },
+    {
+      "name": "Daniele Arcidiacono",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_a65355762a95bc897ca7"
+    },
+    {
+      "name": "Thomas Zhang",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_757295620a78476adb27"
+    },
+    {
+      "name": "Wolfgang Bessler",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_72c3f5d9014f7416a7f8"
+    },
+    {
+      "name": "Yueh-Hsiang Lin",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_deb554f0031c6b410901"
+    },
+    {
+      "name": "Yan-Zhi Wang",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_83be0ce54402c0b9c25b"
+    },
+    {
+      "name": "Ruei-Shian Wu",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_6c78d4a5a58e8cf5a401"
+    },
+    {
+      "name": "Kevin Tang",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_f61ba7ccea065d7d9513"
+    },
+    {
+      "name": "Meng Wee Andrew Koh",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_86013a2f3eea52a2d87e"
+    },
+    {
+      "name": "Frederic Lacombe",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_bb1b868c45eb19976a40"
+    },
+    {
+      "name": "Shiqing Liang",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_b60a0d7c7a81caf1fe12"
+    },
+    {
+      "name": "Enrico Onali",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_bc8dabe98250c98b85fa"
+    },
+    {
+      "name": "Xiaoxia Ye",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_f085008cd22af537cb31"
+    },
+    {
+      "name": "Vincent Anusic",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_805300a0eef755723ea0"
+    },
+    {
+      "name": "A. Denkowska",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_462edfdc012970f4876e"
+    },
+    {
+      "name": "M. Denkowski",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_24b6256c2535a787b016"
+    },
+    {
+      "name": "V. Lorenzoni",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_b5b0e640aed6f8113dcc"
+    },
+    {
+      "name": "S. Wanat",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_ef9c8ea612523a80595b"
+    },
+    {
+      "name": "Magdalena Hornik",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_5891b257f8518ea11811"
+    },
+    {
+      "name": "Wahyu Jatmiko",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_2b9a6fdcab53c7fab8c3"
+    },
+    {
+      "name": "Rafal Wojakowski",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_5783a87c63125f00b3e2"
+    },
+    {
+      "name": "Shahid Ebrahim",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_afbeffa69a040edb0299"
+    },
+    {
+      "name": "Novriana Sumarti",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_568484ef0803bc8af0f1"
+    },
+    {
+      "name": "Adelajda Matuka",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_455f1c3b6120a42dac38"
+    },
+    {
+      "name": "Luca Riccetti",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_20ecd6ae63bb2979559f"
+    },
+    {
+      "name": "Ilaria Supino",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_084fcf80e32ac7cbf602"
+    },
+    {
+      "name": "Leonardo Gambacorta",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_66377cac7fc5c4021c9e"
+    },
+    {
+      "name": "David LoSchiavo",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_ddfcd94640777c864c23"
+    },
+    {
+      "name": "Mirko Moscatelli",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_ccbb2bdc7ad590c0ea13"
+    },
+    {
+      "name": "Antonio Dalla Zuanna",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_a28ac1120fd38f34d729"
+    },
+    {
+      "name": "Olivier Armantier",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_6ad257301536e61eb9c2"
+    },
+    {
+      "name": "Ozancan Özdemir",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_82692b5ae7e3301e3ad7"
+    },
+    {
+      "name": "Nicolai Petkov",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_a5394b730c7087b01cab"
+    },
+    {
+      "name": "Cathrin Reismann",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_7dfc0e727b320e428538"
+    },
+    {
+      "name": "Lutz Hahnenstein",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_974fcd6c376eb9c65976"
+    },
+    {
+      "name": "Peter N. Posch",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_c2de9a6653abd529dbb0"
+    },
+    {
+      "name": "Michał Woźniak",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_c3129fa291b2a6ac65fc"
+    },
+    {
+      "name": "Robert Hill",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_03afec3cb38f5037967f"
+    },
+    {
+      "name": "Fahiz Baba-yara",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_200e07de058ff417eecb"
+    },
+    {
+      "name": "Massimiliano Bondatti",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_925c8ed758a7bcaa9319"
+    },
+    {
+      "name": "Corrado Botta",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_35de44c5fab6be3fc545"
+    },
+    {
+      "name": "Silvio Vismara",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_1eca86389605a497ae1b"
+    },
+    {
+      "name": "Rajarshi Dasgupta",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_697a475b80bd220cd236"
+    },
+    {
+      "name": "Malgorzata Snarska",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_9f6def3a87c7fc8cb8b6"
+    },
+    {
+      "name": "Mahbub Zaman",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_852bd9e535e5d9b5c57a"
+    },
+    {
+      "name": "Rafal Sieradzki",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_714a6883adf4ee116b5b"
+    },
+    {
+      "name": "Praveen Kumar Ashok Kumar",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_7513dde691cba28dc455"
+    },
+    {
+      "name": "Francesco Baldi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_8383f8483b0f65f0d500"
+    },
+    {
+      "name": "Renato Giovannini",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_e8c06a8db679c316103c"
+    },
+    {
+      "name": "Raffaele Oriani",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_f93088b1f599032babf7"
+    },
+    {
+      "name": "Antonio Garcia-Amate",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_85cd2350c800f330ce2f"
+    },
+    {
+      "name": "José Manuel Mansilla Fernández",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_6642910ea47f1fe99e4c"
+    },
+    {
+      "name": "Luis Muga",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_b14ab56797fd8e2f87d3"
+    },
+    {
+      "name": "Md Ismail Haidar",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_d80b80eab541b556bfe3"
+    },
+    {
+      "name": "Nam Nguyen",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_92677d232f162fd64d60"
+    },
+    {
+      "name": "Hieu Phan",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_13ea69635edec274ed32"
+    },
+    {
+      "name": "Christoph Frei",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_44672ed9a627b34ea784"
+    },
+    {
+      "name": "Bohdan Horak",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_0eae9bc5dacd7a8328fc"
+    },
+    {
+      "name": "Gustavo de Souza",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_8840c7b357858f03493b"
+    },
+    {
+      "name": "Fernando Luiz Pereira de Oliveira",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_45e28e41b59605b5e192"
+    },
+    {
+      "name": "Valentin Gachet",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_add391959248ecc17b0c"
+    },
+    {
+      "name": "Philippe Madiès",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_39046a0ca53b69177243"
+    },
+    {
+      "name": "Ahmad Chokor",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_380a61d4101f8e539498"
+    },
+    {
+      "name": "Ollivier Taramasco",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_700f070b64e8a3264f52"
+    },
+    {
+      "name": "Flavio Moraes",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_a485068cc170f1ff4343"
+    },
+    {
+      "name": "Jie Sun",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_6e83f4083e646ef085d4"
+    },
+    {
+      "name": "Nengfei Li",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_34fa3ffdd23c01b4d750"
+    },
+    {
+      "name": "Mengru Zhao",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_5836ca567c9827bb8b12"
+    },
+    {
+      "name": "Davide Avino",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_71f6e16b324527afaec5"
+    },
+    {
+      "name": "Meng Zhang",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_1c504bdd4bc2b1fe43c6"
+    },
+    {
+      "name": "Jose Olmo",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_3fe20c2ca862cda8947e"
+    },
+    {
+      "name": "John Haracz",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_cd2a9e42e771ff70c6f5"
+    },
+    {
+      "name": "David Rakowski",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_beafce37a8a59660a73e"
+    },
+    {
+      "name": "Mahnaz Paydarzarnaghi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_cecd33c56638cbf07181"
+    },
+    {
+      "name": "Feng Zhan",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_59995ac9d9d225682f55"
+    },
+    {
+      "name": "Xiaozhou Zhou",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_5799b7ff28c7dba27419"
+    },
+    {
+      "name": "Marco Orlandi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_047256397e37914ea968"
+    },
+    {
+      "name": "Rita Basto",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_ccb97b668c943fa69500"
+    },
+    {
+      "name": "Hsiao-Tang Hsu",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_3e24170a3e729ef4d81d"
+    },
+    {
+      "name": "Yutao Li",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_6f4230930be760337416"
+    },
+    {
+      "name": "Francesco Bianchi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_e8d8422e139edf350c4f"
+    },
+    {
+      "name": "Guillermo Ordonez",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_6e9600b0c6b6ee385d0a"
+    },
+    {
+      "name": "David Rappoport",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_6d19286e37a4de681df1"
+    },
+    {
+      "name": "Jose Juan de Leon",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_9425ae41c318fc258391"
+    },
+    {
+      "name": "Iga Purton",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_25bc4e85c6b73e4d2117"
+    },
+    {
+      "name": "Francesca Medda",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_6dc3b13a3301ac9f8ad1"
+    },
+    {
+      "name": "Alon Raviv",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_2bafc0a53302abf09b32"
+    },
+    {
+      "name": "Gil Krysa",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_ee1f3c9dc019cd88be1b"
+    },
+    {
+      "name": "Ana Gonzalez-Urteaga",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_771c4e66f8736a2996ca"
+    },
+    {
+      "name": "Isabel Abinzano",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_04cb7b4b4ee80737dcc1"
+    },
+    {
+      "name": "Beatriz Martinez",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_90e7d0f9192e868b5485"
+    },
+    {
+      "name": "Pablo Molina",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_d44ab370bb2a161d2be3"
+    },
+    {
+      "name": "Saksham Mishra",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_3e8b8ff3aa25775715a3"
+    },
+    {
+      "name": "Yi Zhang",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_b4b59b19498afc5c0d0d"
+    },
+    {
+      "name": "Alvin Chen",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_d36f71007bb44902adb5"
+    },
+    {
+      "name": "Ran Guo",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_2af55ca8d49b551599be"
+    },
+    {
+      "name": "Haohang Wu",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_286e655966b13ab955eb"
+    },
+    {
+      "name": "Dong Yan",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_22e8a1d56f0c7458b13a"
+    },
+    {
+      "name": "Sameh Marei",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_8db08a9933b25323eb2e"
+    },
+    {
+      "name": "Yuki Sato",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_a1d76c215e5c32733040"
+    },
+    {
+      "name": "Fabrizio Cipollini",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_f9d3de651562f26b8e16"
+    },
+    {
+      "name": "Francesca Pascale",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_a99b8785ac23e3ad329b"
+    },
+    {
+      "name": "Simona Zambelli",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_80d3e67ab575772bf2b8"
+    },
+    {
+      "name": "Hari Gopal Risal",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_fc83b6244f2713ecddc1"
+    },
+    {
+      "name": "Rachele Camacci",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_15b1a6541899e162e737"
+    },
+    {
+      "name": "Andrea Roncella",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_10d8a5ed02ac91541615"
+    },
+    {
+      "name": "Marta Karas",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_0f2a5ef4f2cc661f9a34"
+    },
+    {
+      "name": "Franz Toerien",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_29d73b65592ccae5bb23"
+    },
+    {
+      "name": "Eduard Toerien",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_3d16dbce2a8c0ce9ed4d"
+    },
+    {
+      "name": "Paweł Bojar",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_42948a7b8bc37a2c3ad6"
+    },
+    {
+      "name": "Christophe Godlewski",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_b1a5bbdf51526e2d418f"
+    },
+    {
+      "name": "Sylwia Roszkowska",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_80b66d998fd49ffcc0a9"
+    },
+    {
+      "name": "Salman Tahsin",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_9db49186e4b308c9b078"
+    },
+    {
+      "name": "Isarin Durongkadej",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_2d69290b8dd1d302ab6d"
+    },
+    {
+      "name": "Katarzyna Kwiatkowska",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_5efe3a31d42023040130"
+    },
+    {
+      "name": "Laurenz Weiße",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_17188d8d49b744f6266c"
+    },
+    {
+      "name": "Joanna Rachuba",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_cd71032e07654570c6d5"
+    },
+    {
+      "name": "Michal Czerwonko",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_105065896213e13fa1f5"
+    },
+    {
+      "name": "Stylianos Perrakis",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_774792b13f6aa8cf1c09"
+    },
+    {
+      "name": "François Longin",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_b6163c52838d5e85c4ab"
+    },
+    {
+      "name": "Marta Karaś",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_0f2a5ef4f2cc661f9a34"
+    },
+    {
+      "name": "Konrad Sobański",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_584edb258ad9a470d37a"
+    },
+    {
+      "name": "Bonnie Buchanan",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_835d38d4b1d935dac3b7"
+    },
+    {
+      "name": "Bo Han",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_43bc44266903cabab472"
+    },
+    {
+      "name": "Chen Yang",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_a66bc85421d6df6cfb73"
+    },
+    {
+      "name": "Tian Tao",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_3d78515caa4f630d93f9"
+    },
+    {
+      "name": "Xiangding Hou",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_e56eeaddcb9259ee8c64"
+    },
+    {
+      "name": "Fahad Alrobai",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_81e75331b79ffe45a915"
+    },
+    {
+      "name": "Carlos Alves",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_d3b95c773ff347e05a6e"
+    },
+    {
+      "name": "Bruno Cavalcante",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_06ed08006bf44e40b710"
+    },
+    {
+      "name": "Michal Thlon",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_27eb9346b3685643ffdd"
+    },
+    {
+      "name": "Pasquale Della Corte",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_60dcfa7a2f60d6dbbff3"
+    },
+    {
+      "name": "Roman Kozhan",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_b8e4286b33183a8cdb17"
+    },
+    {
+      "name": "Anthony Neuberger",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_1d62767243eec203db36"
+    },
+    {
+      "name": "Ketian Guan",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_6d7ed130ec99f5490390"
+    },
+    {
+      "name": "Guy Lakan",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_10715f88082aa1b2bb54"
+    },
+    {
+      "name": "Itay Kedmi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_66d23bc12fde33af6099"
+    },
+    {
+      "name": "Steven Li",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_5a15de0f927691d52cd1"
+    },
+    {
+      "name": "Kohei Marumo",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_72115bcc2e1168280d6a"
+    },
+    {
+      "name": "Bruce Grundy",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_63a87b042a5751341298"
+    },
+    {
+      "name": "Stefan Petry",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_324d24bfbbe42411a191"
+    },
+    {
+      "name": "Katarzyna Byrka-Kita",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_31b509ab58f6a7453c94"
+    },
+    {
+      "name": "Stephen P. Ferris",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_ab776415cec34d1f18c2"
+    },
+    {
+      "name": "Paweł Witkowski",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_bee76716781ef388fda5"
+    },
+    {
+      "name": "Jakub Lasota",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_c4e077f7a6533b73acbd"
+    },
+    {
+      "name": "Sung Kwan Lee",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_40add724abba190661d2"
+    },
+    {
+      "name": "Sunwoo Hwang",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_71312f48413daf11b7e9"
+    },
+    {
+      "name": "Céline Azémar",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_83d2773bb453ff270ac8"
+    },
+    {
+      "name": "Saqib Aziz",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_645fbcd3b695b0fd9bb3"
+    },
+    {
+      "name": "Michelangelo Fusaro",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_18aeb06cdc20a5ec2c3b"
+    },
+    {
+      "name": "Adamaria Perrotta",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_06d96913c00c6db3e052"
+    },
+    {
+      "name": "Andrea Monaco",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_413a1ea40538820004fe"
+    },
+    {
+      "name": "Pier Giuseppe Giribone",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_725a159e384044b9b0f7"
+    },
+    {
+      "name": "Gamze Danisman",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_a456f964614cdb29577b"
+    },
+    {
+      "name": "Jaideep Oberoi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_bcfc33866aebc2f57447"
+    },
+    {
+      "name": "Victor Osei",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_95fb8007abfc9f62332f"
+    },
+    {
+      "name": "Hanyu Song",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_69baf939d596f8da7e58"
+    },
+    {
+      "name": "Florina Silaghi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_85862f8c4462dd147c9b"
+    },
+    {
+      "name": "Redouane Elkamhi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_b0204ab94b4af02b6f32"
+    },
+    {
+      "name": "Barbara Abou Tanos",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_4eb9ed68ff90d9295b91"
+    },
+    {
+      "name": "Almudena Garcia-Sanz",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_af987e105d6b1db3e908"
+    },
+    {
+      "name": "Georgios Loukopoulos",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_c6e607c541ecb3fe1a18"
+    },
+    {
+      "name": "Gonul Colak",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_07fe6a64d5e91885971d"
+    },
+    {
+      "name": "Panagiotis Loukopoulos",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_59c643f23553d414b4df"
+    },
+    {
+      "name": "Luca Bellardini",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_aad35e0d289c5f671603"
+    },
+    {
+      "name": "Antonella Vaccaro",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_28a13aaf34856cba4bd4"
+    },
+    {
+      "name": "Edina Berlinger",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_b191ed35a1e6909dcbc5"
+    },
+    {
+      "name": "Ágnes Lublóy",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_99e257fba291bf6e2b94"
+    },
+    {
+      "name": "Judit Lilla Keresztúri",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_64e9f4d4e34feabe7ea6"
+    },
+    {
+      "name": "Alberto Dell'Acqua",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_325f33f6e30d2c050727"
+    },
+    {
+      "name": "Domenico Frascati",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_97a75b85ede5611b9746"
+    },
+    {
+      "name": "Francesco D'Ercole",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_01574f228b7e927b0a04"
+    },
+    {
+      "name": "Immanuel Staebler",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_c1c3391b5e5aeedc9ccc"
+    },
+    {
+      "name": "Raouf Birem",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_d0c8253823586340f9dd"
+    },
+    {
+      "name": "Barry Quinn",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_f5ea268757f347eb1014"
+    },
+    {
+      "name": "Zineb Abidi Perier",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_ee5af898de085cf8cffb"
+    },
+    {
+      "name": "Fearghal Kearney",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_b63aa4eb596514dea6ff"
+    },
+    {
+      "name": "Vikas Raman",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_f881cbfc92b0b2b12ae8"
+    },
+    {
+      "name": "Michel Robe",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_d98d0f7fb768495bc0ee"
+    },
+    {
+      "name": "Jan Szczygielski",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_e513d0dfcaaf2564fa45"
+    },
+    {
+      "name": "Ailie Charteris",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_50994914927fc21b5d7a"
+    },
+    {
+      "name": "Lidia Obojska",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_cfc59d0e6f7af9fb3893"
+    },
+    {
+      "name": "Bogna Janik",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_4abf66088539a74f98bf"
+    },
+    {
+      "name": "Yanxiang Qiao",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_0f559d6f905eb30dba40"
+    },
+    {
+      "name": "Feng Zhao",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_9127c4a370549e7c74fe"
+    },
+    {
+      "name": "Xueyong Zhang",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_a57eb335c0d6e6739ac9"
+    },
+    {
+      "name": "Isabel Abínzano",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_04cb7b4b4ee80737dcc1"
+    },
+    {
+      "name": "Jannine Poletti Hughes",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_36471fff1009f76a83d7"
+    },
+    {
+      "name": "Ke Wang",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_7b602e5a612222a7abc6"
+    },
+    {
+      "name": "Athina Ioannou",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_826485ecff5cd549f34b"
+    },
+    {
+      "name": "Szymon Stereńczak",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_f817323f1a1ca85f44c2"
+    },
+    {
+      "name": "Michael Donadelli",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_42835c0f26e9a8fe1282"
+    },
+    {
+      "name": "Andrea Mazzoran",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_2d4aeea6d2dc0db7cfe2"
+    },
+    {
+      "name": "Renatas Kizys",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_48d1ad4ab946a9b31fde"
+    }
+  ]
+}

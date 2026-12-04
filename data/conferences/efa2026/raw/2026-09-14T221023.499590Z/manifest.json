@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-09-14T221023.499590Z",
+  "conference": "EFA",
+  "source_url": "https://efa2026.org/",
+  "retrieved_at": "2026-09-14T22:10:23.499590+00:00",
+  "scraper_succeeded": false,
+  "status": "rejected",
+  "quality_score": 0,
+  "reasons": [
+    "scraper failed, produced invalid JSON, or did not update the configured export"
+  ],
+  "sha256": null,
+  "files": [],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/efa2026/raw/2026-09-14T221023.499590Z/source.json",
+    "parsed": null,
+    "normalized": null,
+    "published": null
+  }
+}

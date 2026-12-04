@@ -1,57 +1,50 @@
 {
   "conference": {
     "name": "5th Bank of Italy, Bocconi University, EIEF and CEPR Conference on Financial Stability and Regulation",
-    "short_name": "BFSR 2026",
+    "short_name": "BFSR",
     "year": 2026,
+    "edition": "5th",
     "start_date": "2026-03-23",
     "end_date": "2026-03-24",
     "location": "Rome, Italy",
+    "venue": "Carlo Azeglio Ciampi Centre for Monetary and Financial Education, Banca d'Italia",
+    "city": "Rome",
+    "country": "Italy",
+    "website": "https://www.bancaditalia.it/media/agenda/2026-03-23_fifth-edition-of-the-conference-on-financial-stability-and-regulation/",
+    "program_url": "https://www.bancaditalia.it/media/agenda/convegni-2026/5th-BdI-Bocconi-EIEF-CEPR-program.pdf",
+    "organizer": "Banca d'Italia, Bocconi University – Baffi, EIEF, CEPR",
+    "description": "The conference brings together leading world scholars and policy-makers to discuss financial stability and regulation.",
     "extras": {
-      "extras": {
-        "extras": {
-          "edition": "5th",
-          "venue": "Carlo Azeglio Ciampi Centre for Monetary and Financial Education, Banca d'Italia",
-          "city": "Rome",
-          "country": "Italy",
-          "website": "https://www.bancaditalia.it/media/agenda/2026-03-23_fifth-edition-of-the-conference-on-financial-stability-and-regulation/",
-          "program_url": "https://www.bancaditalia.it/media/agenda/convegni-2026/5th-BdI-Bocconi-EIEF-CEPR-program.pdf",
-          "organizer": "Banca d'Italia, Bocconi University – Baffi, EIEF, CEPR",
-          "description": "The conference brings together leading world scholars and policy-makers to discuss financial stability and regulation.",
-          "extras": {
-            "keynote_speaker": "Tano Santos (Columbia Business School and CEPR)",
-            "opening_remarks": "Chiara Scotti, Board Member, Banca d'Italia",
-            "program_committee": [
-              "Emilia Bonaccorsi di Patti (Banca d'Italia)",
-              "Elena Carletti (Bocconi University, CEPR)",
-              "Filippo De Marco (Bocconi University, CEPR)",
-              "Alessio De Vincenzo (Banca d'Italia)",
-              "Andrea Fabiani (Banca d'Italia)",
-              "Marco Pagano (University of Naples Federico II, EIEF, CEPR)",
-              "José Luis Peydró (LUISS, EIEF, CEPR)",
-              "Andrea Polo (LUISS, EIEF, CEPR)",
-              "Anatoli Segura (Banca d'Italia, CEPR)"
-            ]
-          }
-        }
-      }
-    }
+      "keynote_speaker": "Tano Santos (Columbia Business School and CEPR)",
+      "opening_remarks": "Chiara Scotti, Board Member, Banca d'Italia",
+      "program_committee": [
+        "Emilia Bonaccorsi di Patti (Banca d'Italia)",
+        "Elena Carletti (Bocconi University, CEPR)",
+        "Filippo De Marco (Bocconi University, CEPR)",
+        "Alessio De Vincenzo (Banca d'Italia)",
+        "Andrea Fabiani (Banca d'Italia)",
+        "Marco Pagano (University of Naples Federico II, EIEF, CEPR)",
+        "José Luis Peydró (LUISS, EIEF, CEPR)",
+        "Andrea Polo (LUISS, EIEF, CEPR)",
+        "Anatoli Segura (Banca d'Italia, CEPR)"
+      ]
+    },
+    "conference_id": "conf_525a9eb2c8690e33cb00"
   },
   "scrape_metadata": {
-    "scraped_at": "2026-06-13T07:56:37Z",
+    "scraped_at": "2026-09-15T00:11:44Z",
     "source_url": "https://www.bancaditalia.it/media/agenda/2026-03-23_fifth-edition-of-the-conference-on-financial-stability-and-regulation/",
     "program_url": "https://www.bancaditalia.it/media/agenda/convegni-2026/5th-BdI-Bocconi-EIEF-CEPR-program.pdf",
     "script_name": "scrape_bfsr.py",
     "program_available": true,
     "program_type": "pdf",
     "notes": "Program extracted from PDF. Sessions structured from PDF content.",
-    "errors": []
+    "errors": [],
+    "pipeline": "raw->parsed->normalized->published"
   },
   "sessions": [
     {
       "session_title": "Session I - Monetary Policy Transmission through Bank Balance Sheets",
-      "chair": "José Luis Peydró",
-      "date": "2026-03-23",
-      "time": "10:20 - 11:50",
       "papers": [
         {
           "title": "Securities Losses and the Bank Collateral Channel of Monetary Transmission",
@@ -61,7 +54,14 @@
             "Caterina Mendicino",
             "Dominik Supera"
           ],
-          "presenter": "Caterina Mendicino"
+          "presenter": "Caterina Mendicino",
+          "paper_id": "paper_a65328f97afd0049c838",
+          "author_ids": [
+            "person_7e855c1612fc9cd9fc0a",
+            "person_2fb3c354ed4b881a13c1",
+            "person_1167812e67441062b645",
+            "person_d5ac00efc122eea43550"
+          ]
         },
         {
           "title": "Quantitative Tightening: The Bank Liquidity-Duration Nexus",
@@ -70,37 +70,55 @@
             "Alba Patozi",
             "Mo Wazzi"
           ],
-          "presenter": "Matthieu Chavaz"
+          "presenter": "Matthieu Chavaz",
+          "paper_id": "paper_574bf815d3177b4a9d4c",
+          "author_ids": [
+            "person_17132fd844a9da71078d",
+            "person_62683ddb04b48a782e98",
+            "person_6c3906839b5b97be6e33"
+          ]
         }
-      ]
+      ],
+      "session_type": "Contributed",
+      "chair": "José Luis Peydró",
+      "date": "2026-03-23",
+      "time": "10:20 - 11:50",
+      "session_id": "session_b24bb6960ebc8b1884ce"
     },
     {
       "session_title": "Session II - Information, Platforms, and Algorithms in Credit Markets",
-      "chair": "Marco Pagano",
-      "date": "2026-03-23",
-      "time": "12:00 - 13:30",
       "papers": [
         {
           "title": "Platform finance",
           "authors": [
             "Yingjie Huang"
           ],
-          "presenter": "Yingjie Huang"
+          "presenter": "Yingjie Huang",
+          "paper_id": "paper_54a69814659ef0e416d7",
+          "author_ids": [
+            "person_0eef82f4876859a2f480"
+          ]
         },
         {
           "title": "Black Box Credit Scoring and Data Sharing",
           "authors": [
             "Alessio Ozanne"
           ],
-          "presenter": "Alessio Ozanne"
+          "presenter": "Alessio Ozanne",
+          "paper_id": "paper_573fbf6e5e0cc0373486",
+          "author_ids": [
+            "person_6e7888fbc00b2c30a9ed"
+          ]
         }
-      ]
+      ],
+      "session_type": "Contributed",
+      "chair": "Marco Pagano",
+      "date": "2026-03-23",
+      "time": "12:00 - 13:30",
+      "session_id": "session_325b1017dfcd85a632db"
     },
     {
       "session_title": "Session III - Safe Asset Market Fragility, Dealers, and Central Bank Interventions",
-      "chair": "Enrico Perotti",
-      "date": "2026-03-23",
-      "time": "14:30 - 16:00",
       "papers": [
         {
           "title": "Central Bank Balance Sheet and Treasury Market Disruptions",
@@ -109,7 +127,13 @@
             "Damon Petersen",
             "Quentin Vandeweyver"
           ],
-          "presenter": "Quentin Vandeweyver"
+          "presenter": "Quentin Vandeweyver",
+          "paper_id": "paper_1d8abefa4b05d7d9e9ff",
+          "author_ids": [
+            "person_57f89cecb9f39805f38b",
+            "person_5fde22b77993a81ef979",
+            "person_1f6237d3bc54b01aecee"
+          ]
         },
         {
           "title": "Dealers Information and Liquidity Crises in Safe Assets",
@@ -117,15 +141,22 @@
             "Robert Czech",
             "Win Monroe"
           ],
-          "presenter": "Win Monroe"
+          "presenter": "Win Monroe",
+          "paper_id": "paper_9fdcde81e08db170aa5a",
+          "author_ids": [
+            "person_d1201a6dace721d31c7c",
+            "person_76eaa7a715619586189b"
+          ]
         }
-      ]
+      ],
+      "session_type": "Contributed",
+      "chair": "Enrico Perotti",
+      "date": "2026-03-23",
+      "time": "14:30 - 16:00",
+      "session_id": "session_7c9e69c5d53824715c26"
     },
     {
       "session_title": "Session IV - Distressed Firms, Credit Misallocation, and Macroeconomic Trade-offs",
-      "chair": "Emilia Bonaccorsi di Patti",
-      "date": "2026-03-23",
-      "time": "16:30 - 18:00",
       "papers": [
         {
           "title": "Extend-and-Pretend in the U.S. CRE Market",
@@ -133,7 +164,12 @@
             "Matteo Crosignani",
             "Saketh Prazad"
           ],
-          "presenter": "Matteo Crosignani"
+          "presenter": "Matteo Crosignani",
+          "paper_id": "paper_eb1bc4cff8fead869e20",
+          "author_ids": [
+            "person_bcc7c9506dfbce8fb4f1",
+            "person_75bfb83eabda77378875"
+          ]
         },
         {
           "title": "Stabilization vs. Growth",
@@ -142,15 +178,23 @@
             "Pascal Paul",
             "Juan M. Sánchez"
           ],
-          "presenter": "Pascal Paul"
+          "presenter": "Pascal Paul",
+          "paper_id": "paper_27b4fb0f5bd5aad67c24",
+          "author_ids": [
+            "person_7b95f7ab0064f88781a7",
+            "person_fe44fa6dc404345cc817",
+            "person_2f12fb018e7b9ce49b18"
+          ]
         }
-      ]
+      ],
+      "session_type": "Contributed",
+      "chair": "Emilia Bonaccorsi di Patti",
+      "date": "2026-03-23",
+      "time": "16:30 - 18:00",
+      "session_id": "session_0c6e2ed6aa8ad3903e7a"
     },
     {
       "session_title": "Session V - Bank Regulation, Supervision, and Credit Allocation",
-      "chair": "Rafael Repullo",
-      "date": "2026-03-24",
-      "time": "09:30 - 11:00",
       "papers": [
         {
           "title": "Mitigating the risks of deregulation: The role of supervisory attention",
@@ -160,7 +204,14 @@
             "Alberto Manconi",
             "Isabella Wolfskeil"
           ],
-          "presenter": "Alberto Manconi"
+          "presenter": "Alberto Manconi",
+          "paper_id": "paper_0181c47ee0f31aaea06a",
+          "author_ids": [
+            "person_91b05815d52eb6a7c3b6",
+            "person_b97a313ec4e6e898206c",
+            "person_2048a3b45debf9784cae",
+            "person_27823a0e2fd1dce6f15b"
+          ]
         },
         {
           "title": "Supervisory-Driven Credit Reallocation",
@@ -171,22 +222,36 @@
             "Manju Puri",
             "Francesco Saverio Stentella Lopes"
           ],
-          "presenter": "A. Maddaloni"
+          "presenter": "A. Maddaloni",
+          "paper_id": "paper_7e174cf439c8863d146d",
+          "author_ids": [
+            "person_5b61a90e1b38c44dd025",
+            "person_7bd8fc2ded52ffd3ae7f",
+            "person_562cf5220a29e856e988",
+            "person_323a9d3480ccf060c2f1",
+            "person_4e67db825e68aae9dd28"
+          ]
         }
-      ]
+      ],
+      "session_type": "Contributed",
+      "chair": "Rafael Repullo",
+      "date": "2026-03-24",
+      "time": "09:30 - 11:00",
+      "session_id": "session_922400648fb17825638e"
     },
     {
       "session_title": "Session VI - Non-banks and Their Interconnections with Banks",
-      "chair": "Alessio De Vincenzo",
-      "date": "2026-03-24",
-      "time": "11:30 - 13:00",
       "papers": [
         {
           "title": "The Value of Contingent Liquidity from Banks to Nonbank Lenders",
           "authors": [
             "Chi Xu"
           ],
-          "presenter": "Chi Xu"
+          "presenter": "Chi Xu",
+          "paper_id": "paper_9400d665f42a7d5b9028",
+          "author_ids": [
+            "person_6e4c4e957030eded6304"
+          ]
         },
         {
           "title": "Life Insurers' Private Credit Investments and Annuity Market Share Capture",
@@ -195,9 +260,20 @@
             "Jackson Overpeck",
             "Andy Polacek"
           ],
-          "presenter": "Ralf Meisenzhal"
+          "presenter": "Ralf Meisenzhal",
+          "paper_id": "paper_98e5dcfc8d97dd62cf55",
+          "author_ids": [
+            "person_e2a36e15f0bcd37831e2",
+            "person_741d55d2f13bee6961b9",
+            "person_1fda096af59d294ac682"
+          ]
         }
-      ]
+      ],
+      "session_type": "Contributed",
+      "chair": "Alessio De Vincenzo",
+      "date": "2026-03-24",
+      "time": "11:30 - 13:00",
+      "session_id": "session_87745849afee0cf099c0"
     }
   ],
   "participants": [
@@ -205,13 +281,37 @@
       "name": "Chiara Scotti",
       "institution": "Banca d'Italia",
       "is_presenter": true,
-      "papers": []
+      "papers": [],
+      "institution_raw": "Banca d'Italia",
+      "institutions": [
+        "Banca d'Italia"
+      ],
+      "institution_ids": [
+        "inst_9ef6a9e52b4980786da6"
+      ],
+      "person_id": "person_582f1668c10838c6aac5"
     },
     {
       "name": "Tano Santos",
-      "institution": "Columbia Business School and CEPR",
+      "institution": [
+        "Columbia Business School",
+        "CEPR"
+      ],
       "is_presenter": true,
-      "papers": []
+      "papers": [],
+      "institution_raw": [
+        "Columbia Business School",
+        "CEPR"
+      ],
+      "institutions": [
+        "Columbia Business School",
+        "CEPR"
+      ],
+      "institution_ids": [
+        "inst_67377e42539d618e7581",
+        "inst_f68c7eb7671737de1a0c"
+      ],
+      "person_id": "person_211a594d4a836b0724c7"
     },
     {
       "name": "Elena Carletti",
@@ -219,21 +319,65 @@
       "is_presenter": false,
       "papers": [
         "Mitigating the risks of deregulation: The role of supervisory attention"
-      ]
+      ],
+      "institution_raw": "Bocconi and CEPR",
+      "institutions": [
+        "Bocconi and CEPR"
+      ],
+      "institution_ids": [
+        "inst_a0e286ddb4acfa956b1a"
+      ],
+      "person_id": "person_91b05815d52eb6a7c3b6"
     },
     {
       "name": "José Luis Peydró",
-      "institution": "LUISS, EIEF and CEPR",
+      "institution": [
+        "LUISS University",
+        "Einaudi Institute for Economics and Finance",
+        "CEPR"
+      ],
       "is_presenter": false,
-      "papers": []
+      "papers": [],
+      "institution_raw": [
+        "LUISS University",
+        "Einaudi Institute for Economics and Finance",
+        "CEPR"
+      ],
+      "institutions": [
+        "LUISS University",
+        "Einaudi Institute for Economics and Finance",
+        "CEPR"
+      ],
+      "institution_ids": [
+        "inst_de64422aff539bf1a532",
+        "inst_42c7853bc7d9c7616486",
+        "inst_f68c7eb7671737de1a0c"
+      ],
+      "person_id": "person_44b2cb302c510cee6141"
     },
     {
       "name": "Mariassunta Giannetti",
-      "institution": "Stockholm School of Economics and CEPR",
+      "institution": [
+        "Stockholm School of Economics",
+        "CEPR"
+      ],
       "is_presenter": false,
       "papers": [
         "Securities Losses and the Bank Collateral Channel of Monetary Transmission"
-      ]
+      ],
+      "institution_raw": [
+        "Stockholm School of Economics",
+        "CEPR"
+      ],
+      "institutions": [
+        "Stockholm School of Economics",
+        "CEPR"
+      ],
+      "institution_ids": [
+        "inst_9fae6f029cc80042a12c",
+        "inst_f68c7eb7671737de1a0c"
+      ],
+      "person_id": "person_7e855c1612fc9cd9fc0a"
     },
     {
       "name": "Martina Jasova",
@@ -241,7 +385,15 @@
       "is_presenter": false,
       "papers": [
         "Securities Losses and the Bank Collateral Channel of Monetary Transmission"
-      ]
+      ],
+      "institution_raw": "Columbia University",
+      "institutions": [
+        "Columbia University"
+      ],
+      "institution_ids": [
+        "inst_17bf653107a56b338b3b"
+      ],
+      "person_id": "person_2fb3c354ed4b881a13c1"
     },
     {
       "name": "Caterina Mendicino",
@@ -249,7 +401,15 @@
       "is_presenter": true,
       "papers": [
         "Securities Losses and the Bank Collateral Channel of Monetary Transmission"
-      ]
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [
+        "inst_f7157a064063d81988d7"
+      ],
+      "person_id": "person_1167812e67441062b645"
     },
     {
       "name": "Dominik Supera",
@@ -257,7 +417,15 @@
       "is_presenter": false,
       "papers": [
         "Securities Losses and the Bank Collateral Channel of Monetary Transmission"
-      ]
+      ],
+      "institution_raw": "Columbia Business School",
+      "institutions": [
+        "Columbia Business School"
+      ],
+      "institution_ids": [
+        "inst_67377e42539d618e7581"
+      ],
+      "person_id": "person_d5ac00efc122eea43550"
     },
     {
       "name": "Matthieu Chavaz",
@@ -265,7 +433,15 @@
       "is_presenter": true,
       "papers": [
         "Quantitative Tightening: The Bank Liquidity-Duration Nexus"
-      ]
+      ],
+      "institution_raw": "Bank for International Settlements",
+      "institutions": [
+        "Bank for International Settlements"
+      ],
+      "institution_ids": [
+        "inst_57b6c9c71343755e298e"
+      ],
+      "person_id": "person_17132fd844a9da71078d"
     },
     {
       "name": "Alba Patozi",
@@ -273,7 +449,15 @@
       "is_presenter": false,
       "papers": [
         "Quantitative Tightening: The Bank Liquidity-Duration Nexus"
-      ]
+      ],
+      "institution_raw": "Bank of England",
+      "institutions": [
+        "Bank of England"
+      ],
+      "institution_ids": [
+        "inst_a47af3e4356631ef3fa0"
+      ],
+      "person_id": "person_62683ddb04b48a782e98"
     },
     {
       "name": "Mo Wazzi",
@@ -281,13 +465,41 @@
       "is_presenter": false,
       "papers": [
         "Quantitative Tightening: The Bank Liquidity-Duration Nexus"
-      ]
+      ],
+      "institution_raw": "University of Oxford",
+      "institutions": [
+        "University of Oxford"
+      ],
+      "institution_ids": [
+        "inst_87d9a45b3389372f7ffd"
+      ],
+      "person_id": "person_6c3906839b5b97be6e33"
     },
     {
       "name": "Marco Pagano",
-      "institution": "University of Naples Federico II, EIEF and CEPR",
+      "institution": [
+        "University of Naples Federico II",
+        "Einaudi Institute for Economics and Finance",
+        "CEPR"
+      ],
       "is_presenter": false,
-      "papers": []
+      "papers": [],
+      "institution_raw": [
+        "University of Naples Federico II",
+        "Einaudi Institute for Economics and Finance",
+        "CEPR"
+      ],
+      "institutions": [
+        "University of Naples Federico II",
+        "Einaudi Institute for Economics and Finance",
+        "CEPR"
+      ],
+      "institution_ids": [
+        "inst_d046d2c57bb3a863a89a",
+        "inst_42c7853bc7d9c7616486",
+        "inst_f68c7eb7671737de1a0c"
+      ],
+      "person_id": "person_de8460091d6e91741a92"
     },
     {
       "name": "Yingjie Huang",
@@ -295,7 +507,15 @@
       "is_presenter": true,
       "papers": [
         "Platform finance"
-      ]
+      ],
+      "institution_raw": "University of Amsterdam",
+      "institutions": [
+        "University of Amsterdam"
+      ],
+      "institution_ids": [
+        "inst_4a9a14dbf4357b3807c3"
+      ],
+      "person_id": "person_0eef82f4876859a2f480"
     },
     {
       "name": "Alessio Ozanne",
@@ -303,29 +523,77 @@
       "is_presenter": true,
       "papers": [
         "Black Box Credit Scoring and Data Sharing"
-      ]
+      ],
+      "institution_raw": "University of Vienna",
+      "institutions": [
+        "University of Vienna"
+      ],
+      "institution_ids": [
+        "inst_9fa92db1d3d981f0cc94"
+      ],
+      "person_id": "person_6e7888fbc00b2c30a9ed"
     },
     {
       "name": "Enrico Perotti",
-      "institution": "University of Amsterdam and CEPR",
+      "institution": [
+        "University of Amsterdam",
+        "CEPR"
+      ],
       "is_presenter": false,
-      "papers": []
+      "papers": [],
+      "institution_raw": [
+        "University of Amsterdam",
+        "CEPR"
+      ],
+      "institutions": [
+        "University of Amsterdam",
+        "CEPR"
+      ],
+      "institution_ids": [
+        "inst_4a9a14dbf4357b3807c3",
+        "inst_f68c7eb7671737de1a0c"
+      ],
+      "person_id": "person_069626c44bcb82b115d4"
     },
     {
       "name": "Adrien d'Avernas",
-      "institution": "Stockholm School of Economics and CEPR",
+      "institution": [
+        "Stockholm School of Economics",
+        "CEPR"
+      ],
       "is_presenter": false,
       "papers": [
         "Central Bank Balance Sheet and Treasury Market Disruptions"
-      ]
+      ],
+      "institution_raw": [
+        "Stockholm School of Economics",
+        "CEPR"
+      ],
+      "institutions": [
+        "Stockholm School of Economics",
+        "CEPR"
+      ],
+      "institution_ids": [
+        "inst_9fae6f029cc80042a12c",
+        "inst_f68c7eb7671737de1a0c"
+      ],
+      "person_id": "person_57f89cecb9f39805f38b"
     },
     {
       "name": "Damon Petersen",
-      "institution": "MIT",
+      "institution": "Massachusetts Institute of Technology",
       "is_presenter": false,
       "papers": [
         "Central Bank Balance Sheet and Treasury Market Disruptions"
-      ]
+      ],
+      "institution_raw": "Massachusetts Institute of Technology",
+      "institutions": [
+        "Massachusetts Institute of Technology"
+      ],
+      "institution_ids": [
+        "inst_366058c27e3438744ac0"
+      ],
+      "person_id": "person_5fde22b77993a81ef979"
     },
     {
       "name": "Quentin Vandeweyver",
@@ -333,7 +601,15 @@
       "is_presenter": true,
       "papers": [
         "Central Bank Balance Sheet and Treasury Market Disruptions"
-      ]
+      ],
+      "institution_raw": "Chicago Booth",
+      "institutions": [
+        "Chicago Booth"
+      ],
+      "institution_ids": [
+        "inst_2a1b107fdb5a4f797870"
+      ],
+      "person_id": "person_1f6237d3bc54b01aecee"
     },
     {
       "name": "Robert Czech",
@@ -341,7 +617,15 @@
       "is_presenter": false,
       "papers": [
         "Dealers Information and Liquidity Crises in Safe Assets"
-      ]
+      ],
+      "institution_raw": "Bank of England",
+      "institutions": [
+        "Bank of England"
+      ],
+      "institution_ids": [
+        "inst_a47af3e4356631ef3fa0"
+      ],
+      "person_id": "person_d1201a6dace721d31c7c"
     },
     {
       "name": "Win Monroe",
@@ -349,13 +633,29 @@
       "is_presenter": true,
       "papers": [
         "Dealers Information and Liquidity Crises in Safe Assets"
-      ]
+      ],
+      "institution_raw": "Copenhagen Business School",
+      "institutions": [
+        "Copenhagen Business School"
+      ],
+      "institution_ids": [
+        "inst_53bc09403c62a3c84a0c"
+      ],
+      "person_id": "person_76eaa7a715619586189b"
     },
     {
       "name": "Emilia Bonaccorsi di Patti",
       "institution": "Banca d'Italia",
       "is_presenter": false,
-      "papers": []
+      "papers": [],
+      "institution_raw": "Banca d'Italia",
+      "institutions": [
+        "Banca d'Italia"
+      ],
+      "institution_ids": [
+        "inst_9ef6a9e52b4980786da6"
+      ],
+      "person_id": "person_3e3e79be7917ea42bb1f"
     },
     {
       "name": "Matteo Crosignani",
@@ -363,7 +663,15 @@
       "is_presenter": true,
       "papers": [
         "Extend-and-Pretend in the U.S. CRE Market"
-      ]
+      ],
+      "institution_raw": "Federal Reserve Bank of New York",
+      "institutions": [
+        "Federal Reserve Bank of New York"
+      ],
+      "institution_ids": [
+        "inst_1a2dad00c1f162f7b4fd"
+      ],
+      "person_id": "person_bcc7c9506dfbce8fb4f1"
     },
     {
       "name": "Saketh Prazad",
@@ -371,15 +679,31 @@
       "is_presenter": false,
       "papers": [
         "Extend-and-Pretend in the U.S. CRE Market"
-      ]
+      ],
+      "institution_raw": "Harvard University",
+      "institutions": [
+        "Harvard University"
+      ],
+      "institution_ids": [
+        "inst_5c3b510138928bf493a1"
+      ],
+      "person_id": "person_75bfb83eabda77378875"
     },
     {
       "name": "Miguel Faria-e-Castro",
-      "institution": "Federal Reserve Bank of Saint Louis",
+      "institution": "Federal Reserve Bank of St. Louis",
       "is_presenter": false,
       "papers": [
         "Stabilization vs. Growth"
-      ]
+      ],
+      "institution_raw": "Federal Reserve Bank of St. Louis",
+      "institutions": [
+        "Federal Reserve Bank of St. Louis"
+      ],
+      "institution_ids": [
+        "inst_0b6f4901534531485a3a"
+      ],
+      "person_id": "person_7b95f7ab0064f88781a7"
     },
     {
       "name": "Pascal Paul",
@@ -387,21 +711,53 @@
       "is_presenter": true,
       "papers": [
         "Stabilization vs. Growth"
-      ]
+      ],
+      "institution_raw": "Federal Reserve Bank of San Francisco",
+      "institutions": [
+        "Federal Reserve Bank of San Francisco"
+      ],
+      "institution_ids": [
+        "inst_7debf52c2684f980e850"
+      ],
+      "person_id": "person_fe44fa6dc404345cc817"
     },
     {
       "name": "Juan M. Sánchez",
-      "institution": "Federal Reserve Bank of Saint Louis",
+      "institution": "Federal Reserve Bank of St. Louis",
       "is_presenter": false,
       "papers": [
         "Stabilization vs. Growth"
-      ]
+      ],
+      "institution_raw": "Federal Reserve Bank of St. Louis",
+      "institutions": [
+        "Federal Reserve Bank of St. Louis"
+      ],
+      "institution_ids": [
+        "inst_0b6f4901534531485a3a"
+      ],
+      "person_id": "person_2f12fb018e7b9ce49b18"
     },
     {
       "name": "Rafael Repullo",
-      "institution": "CEMFI and CEPR",
+      "institution": [
+        "CEMFI",
+        "CEPR"
+      ],
       "is_presenter": false,
-      "papers": []
+      "papers": [],
+      "institution_raw": [
+        "CEMFI",
+        "CEPR"
+      ],
+      "institutions": [
+        "CEMFI",
+        "CEPR"
+      ],
+      "institution_ids": [
+        "inst_56e60abfda70d4932081",
+        "inst_f68c7eb7671737de1a0c"
+      ],
+      "person_id": "person_9dc9b5d6cfe930a0ec5b"
     },
     {
       "name": "Filippo De Marco",
@@ -409,7 +765,15 @@
       "is_presenter": false,
       "papers": [
         "Mitigating the risks of deregulation: The role of supervisory attention"
-      ]
+      ],
+      "institution_raw": "Bocconi and CEPR",
+      "institutions": [
+        "Bocconi and CEPR"
+      ],
+      "institution_ids": [
+        "inst_a0e286ddb4acfa956b1a"
+      ],
+      "person_id": "person_b97a313ec4e6e898206c"
     },
     {
       "name": "Alberto Manconi",
@@ -417,15 +781,31 @@
       "is_presenter": true,
       "papers": [
         "Mitigating the risks of deregulation: The role of supervisory attention"
-      ]
+      ],
+      "institution_raw": "Bocconi and CEPR",
+      "institutions": [
+        "Bocconi and CEPR"
+      ],
+      "institution_ids": [
+        "inst_a0e286ddb4acfa956b1a"
+      ],
+      "person_id": "person_2048a3b45debf9784cae"
     },
     {
       "name": "Isabella Wolfskeil",
-      "institution": "Federal Reserve Board of Governors",
+      "institution": "Federal Reserve Bank",
       "is_presenter": false,
       "papers": [
         "Mitigating the risks of deregulation: The role of supervisory attention"
-      ]
+      ],
+      "institution_raw": "Federal Reserve Bank",
+      "institutions": [
+        "Federal Reserve Bank"
+      ],
+      "institution_ids": [
+        "inst_81d03f2c6b8e10ea4ce6"
+      ],
+      "person_id": "person_27823a0e2fd1dce6f15b"
     },
     {
       "name": "F. Fiordelisi",
@@ -433,7 +813,15 @@
       "is_presenter": false,
       "papers": [
         "Supervisory-Driven Credit Reallocation"
-      ]
+      ],
+      "institution_raw": "University of Essex",
+      "institutions": [
+        "University of Essex"
+      ],
+      "institution_ids": [
+        "inst_b3dad45023816231e0ac"
+      ],
+      "person_id": "person_5b61a90e1b38c44dd025"
     },
     {
       "name": "A. Maddaloni",
@@ -441,7 +829,15 @@
       "is_presenter": true,
       "papers": [
         "Supervisory-Driven Credit Reallocation"
-      ]
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [
+        "inst_f7157a064063d81988d7"
+      ],
+      "person_id": "person_7bd8fc2ded52ffd3ae7f"
     },
     {
       "name": "David Marques Ibanez",
@@ -449,7 +845,15 @@
       "is_presenter": false,
       "papers": [
         "Supervisory-Driven Credit Reallocation"
-      ]
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [
+        "inst_f7157a064063d81988d7"
+      ],
+      "person_id": "person_562cf5220a29e856e988"
     },
     {
       "name": "Manju Puri",
@@ -457,7 +861,15 @@
       "is_presenter": false,
       "papers": [
         "Supervisory-Driven Credit Reallocation"
-      ]
+      ],
+      "institution_raw": "Duke University (Fuqua School of Business)",
+      "institutions": [
+        "Duke University (Fuqua School of Business)"
+      ],
+      "institution_ids": [
+        "inst_9e9401013152115ec88e"
+      ],
+      "person_id": "person_323a9d3480ccf060c2f1"
     },
     {
       "name": "Francesco Saverio Stentella Lopes",
@@ -465,21 +877,53 @@
       "is_presenter": false,
       "papers": [
         "Supervisory-Driven Credit Reallocation"
-      ]
+      ],
+      "institution_raw": "University of Roma Tre",
+      "institutions": [
+        "University of Roma Tre"
+      ],
+      "institution_ids": [
+        "inst_9ea052c6afad982e31de"
+      ],
+      "person_id": "person_4e67db825e68aae9dd28"
     },
     {
       "name": "Alessio De Vincenzo",
       "institution": "Banca d'Italia",
       "is_presenter": false,
-      "papers": []
+      "papers": [],
+      "institution_raw": "Banca d'Italia",
+      "institutions": [
+        "Banca d'Italia"
+      ],
+      "institution_ids": [
+        "inst_9ef6a9e52b4980786da6"
+      ],
+      "person_id": "person_d18f8892bb8796400f1e"
     },
     {
       "name": "Chi Xu",
-      "institution": "University of Pennsylvania - The Wharton School",
+      "institution": [
+        "University of Pennsylvania",
+        "Wharton School"
+      ],
       "is_presenter": true,
       "papers": [
         "The Value of Contingent Liquidity from Banks to Nonbank Lenders"
-      ]
+      ],
+      "institution_raw": [
+        "University of Pennsylvania",
+        "Wharton School"
+      ],
+      "institutions": [
+        "University of Pennsylvania",
+        "Wharton School"
+      ],
+      "institution_ids": [
+        "inst_9b1dca853f0d341bd883",
+        "inst_89090f3a867720c92505"
+      ],
+      "person_id": "person_6e4c4e957030eded6304"
     },
     {
       "name": "Ralf Meisenzhal",
@@ -487,7 +931,15 @@
       "is_presenter": true,
       "papers": [
         "Life Insurers' Private Credit Investments and Annuity Market Share Capture"
-      ]
+      ],
+      "institution_raw": "Federal Reserve Bank of Chicago",
+      "institutions": [
+        "Federal Reserve Bank of Chicago"
+      ],
+      "institution_ids": [
+        "inst_e5be84eeb7cb1c3414a4"
+      ],
+      "person_id": "person_e2a36e15f0bcd37831e2"
     },
     {
       "name": "Jackson Overpeck",
@@ -495,7 +947,15 @@
       "is_presenter": false,
       "papers": [
         "Life Insurers' Private Credit Investments and Annuity Market Share Capture"
-      ]
+      ],
+      "institution_raw": "Federal Reserve Bank of Chicago",
+      "institutions": [
+        "Federal Reserve Bank of Chicago"
+      ],
+      "institution_ids": [
+        "inst_e5be84eeb7cb1c3414a4"
+      ],
+      "person_id": "person_741d55d2f13bee6961b9"
     },
     {
       "name": "Andy Polacek",
@@ -503,7 +963,15 @@
       "is_presenter": false,
       "papers": [
         "Life Insurers' Private Credit Investments and Annuity Market Share Capture"
-      ]
+      ],
+      "institution_raw": "Federal Reserve Bank of Chicago",
+      "institutions": [
+        "Federal Reserve Bank of Chicago"
+      ],
+      "institution_ids": [
+        "inst_e5be84eeb7cb1c3414a4"
+      ],
+      "person_id": "person_1fda096af59d294ac682"
     }
   ]
 }

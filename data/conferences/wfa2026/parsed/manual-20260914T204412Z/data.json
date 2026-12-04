@@ -1,0 +1,6147 @@
+{
+  "conference": {
+    "name": "Western Finance Association Annual Meeting",
+    "short_name": "WFA",
+    "year": 2026,
+    "start_date": "2026-06-22",
+    "end_date": "2026-06-24",
+    "location": "Denver, CO, Hyatt Regency Denver",
+    "website": "https://westernfinance.org/conference-2026/",
+    "conference_id": "conf_029d03b25dba5344957c"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-06-13T21:51:16Z",
+    "source_url": "https://westernfinance-portal.org/conference",
+    "program_available": true,
+    "num_sessions": 48,
+    "num_papers": 156,
+    "num_participants": 542
+  },
+  "sessions": [
+    {
+      "session_title": "Climate Risk and Climate Policy",
+      "papers": [
+        {
+          "title": "Climate Disasters and Intergenerational Equity: A Fiscal Rule for Sustainable Development",
+          "authors": [
+            "Harrison Hong",
+            "Heqing Huang",
+            "Neng Wang"
+          ]
+        },
+        {
+          "title": "Insurance Guaranty Funds",
+          "authors": [
+            "Boaz Abramson",
+            "Parinitha Sastry",
+            "Ishita Sen",
+            "Ana-Maria Tenekedjieva"
+          ]
+        },
+        {
+          "title": "Climate Policy Abroad, Emissions at Home: Pollution Reshoring by U.S. Multinationals",
+          "authors": [
+            "Jing He",
+            "Vojislav Maksimovic",
+            "Daxuan Zhao"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Samuel Hartzmark",
+        "institution": "Boston College"
+      },
+      "date": "2026-06-22",
+      "time": "10:30 am - 12:15 pm"
+    },
+    {
+      "session_title": "Consumer Credit",
+      "papers": [
+        {
+          "title": "Information Sharing Regimes and Financial Inclusion",
+          "authors": [
+            "Agustin Hurtado"
+          ]
+        },
+        {
+          "title": "Adverse Selection and Learning in Consumer Credit Markets",
+          "authors": [
+            "Minnie Cui",
+            "Charles Smith"
+          ]
+        },
+        {
+          "title": "Credit Without Proximity: Informational Frictions and Unequal Gains from Technology",
+          "authors": [
+            "Erica Xuewei Jiang",
+            "Yeonjoon Lee",
+            "Quinn Maingi"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "James Vickery",
+        "institution": "Federal Reserve Bank of Philadelphia"
+      },
+      "date": "2026-06-22",
+      "time": "10:30 am - 12:15 pm"
+    },
+    {
+      "session_title": "Financial Intermediation Theory",
+      "papers": [
+        {
+          "title": "Dynamic Contracting with Many Agents",
+          "authors": [
+            "Ernst-Ludwig von Thadden",
+            "Bruno Biais",
+            "Hans Gersbach",
+            "Stéphane Villeneuve"
+          ]
+        },
+        {
+          "title": "Too Big to Fail, Too Small to Survive",
+          "authors": [
+            "Yilin (David) Yang",
+            "Redouane Elkamhi"
+          ]
+        },
+        {
+          "title": "Information-Concealing Credit Architecture",
+          "authors": [
+            "Gary Gorton",
+            "Ye Li",
+            "Guillermo Ordoñez"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Zhiguo He",
+        "institution": "Stanford University"
+      },
+      "date": "2026-06-22",
+      "time": "10:30 am - 12:15 pm"
+    },
+    {
+      "session_title": "Financing and Innovation",
+      "papers": [
+        {
+          "title": "Patent Disclosure and Reliance on External Financing",
+          "authors": [
+            "Donald Bowen",
+            "Kathleen Hanley",
+            "Sungjoung Kwon",
+            "William Mann",
+            "Qianqian Yu"
+          ]
+        },
+        {
+          "title": "Playing the Patent Lottery",
+          "authors": [
+            "Cameron Ellis",
+            "Johannes Jaspersen",
+            "Valentin Luz"
+          ]
+        },
+        {
+          "title": "Entrepreneurship on a Safety Net: Evidence from the World’s Largest Cash Transfer Program",
+          "authors": [
+            "Murillo Campello",
+            "Guilherme Junqueira",
+            "Spyridon Lagaras"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Lauren Cohen",
+        "institution": "Harvard University"
+      },
+      "date": "2026-06-22",
+      "time": "10:30 am - 12:15 pm"
+    },
+    {
+      "session_title": "Innovation and the Real Economy",
+      "papers": [
+        {
+          "title": "New Technology Sectoral Disruptions",
+          "authors": [
+            "Tolga Caskurlu",
+            "Gerard Hoberg",
+            "Gordon Phillips"
+          ]
+        },
+        {
+          "title": "Cournot Competition, Informational Feedback, and Real Efficiency",
+          "authors": [
+            "Will Cong",
+            "Xiaohong Huang",
+            "Siguang Li",
+            "Jian Ni"
+          ]
+        },
+        {
+          "title": "New Products",
+          "authors": [
+            "Abhiroop Mukerjee",
+            "Bruno Pellegrino",
+            "Alminas Zaldokas",
+            "Yiman Ren",
+            "Tomas Tornquist"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Song Ma",
+        "institution": "Yale University"
+      },
+      "date": "2026-06-22",
+      "time": "10:30 am - 12:15 pm"
+    },
+    {
+      "session_title": "The Fed and the Market",
+      "papers": [
+        {
+          "title": "Partisan Fed",
+          "authors": [
+            "Andrea Pagliuca"
+          ]
+        },
+        {
+          "title": "Did I Make Myself Clear? The Fed and the Market in the Post-2020 Framework Period",
+          "authors": [
+            "Anna Cieslak",
+            "Michael McMahon",
+            "Hao Pang"
+          ]
+        },
+        {
+          "title": "A Model of Fed Information Effect",
+          "authors": [
+            "Hengjie Ai",
+            "Xinxin Hu"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Annette Vissing-Jorgensen",
+        "institution": "Federal Reserve Board of Governors"
+      },
+      "date": "2026-06-22",
+      "time": "10:30 am - 12:15 pm"
+    },
+    {
+      "session_title": "Bank Liquidity and Trading",
+      "papers": [
+        {
+          "title": "Liquidity Flows to Bank-Affiliated Broker Dealers: Insights from Volumes and Prices",
+          "authors": [
+            "Jennie Bai",
+            "Erik Bostrom",
+            "Sebastian Infante",
+            "Victoria Ivashina"
+          ]
+        },
+        {
+          "title": "What Do Bank Trading Desks Do?",
+          "authors": [
+            "Lina Lu",
+            "Jonathan Wallen"
+          ]
+        },
+        {
+          "title": "Ample Reserves for Whom? The Role of Foreign Banks in U.S. Monetary Policy Implementation",
+          "authors": [
+            "Junko Oguri",
+            "Cristoforo Pizzimenti"
+          ]
+        },
+        {
+          "title": "Underwater: Strategic Trading and Risk Management in Bank Securities Portfolios",
+          "authors": [
+            "Andreas Fuster",
+            "Teodora Paligorova",
+            "James Vickery"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Juliane Begenau",
+        "institution": "Stanford University"
+      },
+      "date": "2026-06-22",
+      "time": "2:45 pm - 5:00 pm"
+    },
+    {
+      "session_title": "Executive Pay",
+      "papers": [
+        {
+          "title": "Beyond ESG: Executive Pay Metrics and Shareholder Support",
+          "authors": [
+            "Nickolay Gantchev",
+            "Mariassunta Giannetti",
+            "Marcus Hober"
+          ]
+        },
+        {
+          "title": "Discretionary Adjustments in Relative Performance Awards",
+          "authors": [
+            "John Bizjak",
+            "Swami Kalpathy",
+            "Jue Ren",
+            "Brian Young"
+          ]
+        },
+        {
+          "title": "Green Moral Hazard: Estimating the Financial and the Real Implications of CEO Incentives",
+          "authors": [
+            "Jaehoon Jung"
+          ]
+        },
+        {
+          "title": "Adjusting CEO Pay When Rules Re-present Pay",
+          "authors": [
+            "Zhi Li",
+            "Qiyuan Peng",
+            "Lingling Wang"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Moqi Xu",
+        "institution": "Queen Mary University of London"
+      },
+      "date": "2026-06-22",
+      "time": "2:45 pm - 5:00 pm"
+    },
+    {
+      "session_title": "Expectations in Asset Pricing",
+      "papers": [
+        {
+          "title": "CDX Markets, Time-Varying Fear, and Corporate Leverage",
+          "authors": [
+            "Artur Anschukov",
+            "Harjoat Bhamra",
+            "Lars-Alexander Kuehn"
+          ]
+        },
+        {
+          "title": "Exchange Rate Expectations and Currency Demand",
+          "authors": [
+            "Leonie Braeuer"
+          ]
+        },
+        {
+          "title": "Risk-Based Interest Rate Expectations",
+          "authors": [
+            "Robert Rogers"
+          ]
+        },
+        {
+          "title": "Tactical Asset Allocations of Large Asset Managers",
+          "authors": [
+            "Markus Ibert"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Lorenzo Garlappi",
+        "institution": "University of British Columbia"
+      },
+      "date": "2026-06-22",
+      "time": "2:45 pm - 5:00 pm"
+    },
+    {
+      "session_title": "Household Credit",
+      "papers": [
+        {
+          "title": "Student Debt and the Cinderella Effect",
+          "authors": [
+            "Jess Cornaggia",
+            "Kimberly Cornaggia",
+            "Qiang Wang",
+            "Han Xia"
+          ]
+        },
+        {
+          "title": "Misperceptions and Ordeals in Consumer Bankruptcy",
+          "authors": [
+            "Samuel Antill",
+            "Eleanor Jenke",
+            "Raymond Kluender"
+          ]
+        },
+        {
+          "title": "\"No-Interest\" Advertising in High-Interest Loan Markets",
+          "authors": [
+            "Yufeng Huang",
+            "Yukun Liu",
+            "Bowen Luo",
+            "Xi Wu"
+          ]
+        },
+        {
+          "title": "Nepo Credit: The Effect of Borrowed Credit Histories",
+          "authors": [
+            "Alexander Butler",
+            "Alan Crane",
+            "Erik Mayer",
+            "Asli Uyanik"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Sumit Agarwal",
+        "institution": "National University of Singapore"
+      },
+      "date": "2026-06-22",
+      "time": "2:45 pm - 5:00 pm"
+    },
+    {
+      "session_title": "Learning and Beliefs",
+      "papers": [
+        {
+          "title": "Learning About Discount Rates",
+          "authors": [
+            "Olivier Dessaint",
+            "Naveen Gondhi",
+            "Joel Peress"
+          ]
+        },
+        {
+          "title": "From Numbers to Words: Breaking Down Institutional Beliefs",
+          "authors": [
+            "Andrea Andolfatto",
+            "Federico Bastianello"
+          ]
+        },
+        {
+          "title": "Asset Pricing with the Awareness of New Risks",
+          "authors": [
+            "Christian Heyerdahl-Larsen",
+            "Philipp Illeditsch",
+            "Petra Sinagl"
+          ]
+        },
+        {
+          "title": "Uncertain Uncertainty",
+          "authors": [
+            "Richard Sias",
+            "Laura Starks",
+            "Harry Turtle"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Tim de Silva",
+        "institution": "Stanford University"
+      },
+      "date": "2026-06-22",
+      "time": "2:45 pm - 5:00 pm"
+    },
+    {
+      "session_title": "New Keynesian Asset Pricing",
+      "papers": [
+        {
+          "title": "The Austerity Threshold",
+          "authors": [
+            "Vadim Elenev",
+            "Tim Landvoigt",
+            "Stijn Van Nieuwerburgh"
+          ]
+        },
+        {
+          "title": "Innovation-Driven Contractions: A Missing Link for Asset Pricing Puzzles",
+          "authors": [
+            "Gill Segal",
+            "Chao Ying",
+            "Zhonghao Li"
+          ]
+        },
+        {
+          "title": "An Asset-Price Centric New Keynesian Model",
+          "authors": [
+            "Zheng Gong"
+          ]
+        },
+        {
+          "title": "State Ownership, Asset Prices, and Monetary Policy Transmission: A Tale of Two Sectors",
+          "authors": [
+            "Frederico Belo",
+            "Dapeng Hao",
+            "Xiaoji Lin",
+            "Zhigang Qiu",
+            "Jincheng Tong"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Jules van Binsbergen",
+        "institution": "University of Pennsylvania"
+      },
+      "date": "2026-06-22",
+      "time": "2:45 pm - 5:00 pm"
+    },
+    {
+      "session_title": "Credit Cycles and Monetary Policy",
+      "papers": [
+        {
+          "title": "What Does It Take? Quantifying Cross-Country Transfers in the Eurozone",
+          "authors": [
+            "YiLi Chien",
+            "Zhengyang Jiang",
+            "Matteo Leombroni",
+            "Hanno Lustig"
+          ]
+        },
+        {
+          "title": "The Global Credit Cycle",
+          "authors": [
+            "Nina Boyarchenko",
+            "Leonardo Elias"
+          ]
+        },
+        {
+          "title": "The Heterogeneous Bank Lending Channel of Monetary Policy",
+          "authors": [
+            "Saki Bigio",
+            "Galo Nuño",
+            "Jorge Abad"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Valentin Haddad",
+        "institution": "University of California-Los Angeles"
+      },
+      "date": "2026-06-22",
+      "time": "8:15 am - 10:00 am"
+    },
+    {
+      "session_title": "Demand Elasticities",
+      "papers": [
+        {
+          "title": "How (Not) to Identify Demand Elasticities in Dynamic Asset Markets",
+          "authors": [
+            "Christian Opp",
+            "Jules van Binsbergen",
+            "Benjamin David"
+          ]
+        },
+        {
+          "title": "Demand Elasticity in Dynamic Asset Pricing",
+          "authors": [
+            "Zhiguo He",
+            "Peter Kondor",
+            "Jessica Li"
+          ]
+        },
+        {
+          "title": "On the Recovery and Usage of Demand Elasticities in Dynamic Settings",
+          "authors": [
+            "Carter Davis",
+            "Mahyar Kargar",
+            "Jiacui Li",
+            "Dejanir Silva"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Daniel Neuhann",
+        "institution": "University of Texas-Austin"
+      },
+      "date": "2026-06-22",
+      "time": "8:15 am - 10:00 am"
+    },
+    {
+      "session_title": "Household Financial Advice and Belief Formation",
+      "papers": [
+        {
+          "title": "Financial Advisors and Retirees’ Risk-Taking",
+          "authors": [
+            "Allison Cole",
+            "Maarten Meeuwis",
+            "Alessandro Previtero",
+            "Noah Stoffman"
+          ]
+        },
+        {
+          "title": "AI Financial Advice: Supply, Demand, and Life Cycle Implications",
+          "authors": [
+            "Taha Choukhmane",
+            "Tim de Silva",
+            "Weidong Lin",
+            "Matthew Akuzawa"
+          ]
+        },
+        {
+          "title": "Fading-Memory Expectations in Equity Markets",
+          "authors": [
+            "Xinran Zhao",
+            "Naveen Gondhi",
+            "Anil Gaba"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Jonathan Reuter",
+        "institution": "Boston College"
+      },
+      "date": "2026-06-22",
+      "time": "8:15 am - 10:00 am"
+    },
+    {
+      "session_title": "Microstructure Theory",
+      "papers": [
+        {
+          "title": "Trading Against Expert Dealers Under Limited Information Spillovers",
+          "authors": [
+            "Maria Chaderina",
+            "Vincent Glode"
+          ]
+        },
+        {
+          "title": "Simplifying Auction Designs via Market Feedback",
+          "authors": [
+            "Dan Bernhardt",
+            "Tingjun Liu",
+            "Xiaorong Ma"
+          ]
+        },
+        {
+          "title": "Sustaining Trading Relationships with Lemons",
+          "authors": [
+            "John Chi-Fong Kuong"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Itay Goldstein",
+        "institution": "University of Pennsylvania"
+      },
+      "date": "2026-06-22",
+      "time": "8:15 am - 10:00 am"
+    },
+    {
+      "session_title": "Mutual Funds",
+      "papers": [
+        {
+          "title": "Passive Flows, Active Woes: Passive Investing and the Decline of Active Mutual Fund Alpha",
+          "authors": [
+            "Hannah Unterberg"
+          ]
+        },
+        {
+          "title": "Rethinking Mutual Fund Performance: From Traditional Alpha to Achievable Alpha",
+          "authors": [
+            "Victor DeMiguel",
+            "Alberto Martín-Utrera",
+            "Raman Uppal"
+          ]
+        },
+        {
+          "title": "Asset Reclassification and Mutual Fund Flows",
+          "authors": [
+            "Nick Bollen",
+            "Veronika Pool",
+            "Alexey Vasilenko"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Russell Wermers",
+        "institution": "University of Maryland"
+      },
+      "date": "2026-06-22",
+      "time": "8:15 am - 10:00 am"
+    },
+    {
+      "session_title": "Venture Capital and Private Equity",
+      "papers": [
+        {
+          "title": "How Do Global Investors Make Decisions? Evidence from Venture Capital and Private Equity",
+          "authors": [
+            "Emanuele Colonnelli",
+            "Marcio Cruz",
+            "Josh Lerner",
+            "Mariana Pereira-Lopez"
+          ]
+        },
+        {
+          "title": "Asset Sorting in Private Equity",
+          "authors": [
+            "Vladimir Gatchev",
+            "Vladimir Ivanov",
+            "Christo Pirinsky"
+          ]
+        },
+        {
+          "title": "Human Capital Breadth and the Financing of Innovative Startups",
+          "authors": [
+            "Teodor Duevski"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Matthew Denes",
+        "institution": "Carnegie Mellon University"
+      },
+      "date": "2026-06-22",
+      "time": "8:15 am - 10:00 am"
+    },
+    {
+      "session_title": "AI in Trading and Investing",
+      "papers": [
+        {
+          "title": "Human Edge, Machine Limits: AI-Human Competition in Financial Markets",
+          "authors": [
+            "Winston Dou",
+            "Itay Goldstein",
+            "Zigang Li",
+            "Liyan Yang"
+          ]
+        },
+        {
+          "title": "Trading against Algorithms: Price Dynamics and Risk-sharing in a Market with Q-Learners",
+          "authors": [
+            "Snehal Banerjee",
+            "Martin Szydlowski"
+          ]
+        },
+        {
+          "title": "Mimicking Finance",
+          "authors": [
+            "Lauren Cohen",
+            "Yiwen Lu",
+            "Quoc Nguyen"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Jean-Edouard Colliard",
+        "institution": "HEC Paris"
+      },
+      "date": "2026-06-23",
+      "time": "10:30 am - 12:15 pm"
+    },
+    {
+      "session_title": "Asset Demand",
+      "papers": [
+        {
+          "title": "A Trilemma for Asset Demand Estimation",
+          "authors": [
+            "William Fuchs",
+            "Satoshi Fukuda",
+            "Daniel Neuhann"
+          ]
+        },
+        {
+          "title": "Price Agnostic Demand",
+          "authors": [
+            "Samuel Hartzmark",
+            "Abigail Sussman"
+          ]
+        },
+        {
+          "title": "The Demand for Safe Assets",
+          "authors": [
+            "Filippo Cavaleri",
+            "Angelo Ranaldo",
+            "Enzo Rossi"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Christian Opp",
+        "institution": "University of Rochester"
+      },
+      "date": "2026-06-23",
+      "time": "10:30 am - 12:15 pm"
+    },
+    {
+      "session_title": "Financial Crises and Liquidity",
+      "papers": [
+        {
+          "title": "When is Less More? Bank Arrangements for Liquidity vs Central Bank Support",
+          "authors": [
+            "Viral Acharya",
+            "Raghuram Rajan",
+            "Bill Shu"
+          ]
+        },
+        {
+          "title": "Where Collateral Sleeps",
+          "authors": [
+            "Gary Gorton",
+            "Chase Ross",
+            "Sharon Ross"
+          ]
+        },
+        {
+          "title": "The Costs of Financial Crises in the United States",
+          "authors": [
+            "Joseph Hoon",
+            "Chang Liu",
+            "Karsten Müller",
+            "Jonathan Payne",
+            "Zhongxi Zheng"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Alan Moreira",
+        "institution": "New York University"
+      },
+      "date": "2026-06-23",
+      "time": "10:30 am - 12:15 pm"
+    },
+    {
+      "session_title": "Healthcare Finance and Governance",
+      "papers": [
+        {
+          "title": "What Constrains Medicare Fraud? The Role of Firm Culture in Nursing Homes",
+          "authors": [
+            "John Griffin",
+            "Alex Priest"
+          ]
+        },
+        {
+          "title": "No Margins, No Mission: The Effects of Immigration on the Hospital Sector",
+          "authors": [
+            "Katharina Lewellen",
+            "Giorgo Sertsios",
+            "Jiadi Xu"
+          ]
+        },
+        {
+          "title": "Driving a Bargain: Negotiation Skill and Price Dispersion",
+          "authors": [
+            "Kristine Hankins",
+            "Tong Liu",
+            "Denis Sosyura"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Christoph Herpfer",
+        "institution": "University of Virginia"
+      },
+      "date": "2026-06-23",
+      "time": "10:30 am - 12:15 pm"
+    },
+    {
+      "session_title": "Institutional Investors",
+      "papers": [
+        {
+          "title": "Do Index Funds Monitor? Revisited",
+          "authors": [
+            "Todd Gormley",
+            "Hwanki Brian Kim"
+          ]
+        },
+        {
+          "title": "Relative Performance Evaluation for Asset Managers: A Quantitative Assessment",
+          "authors": [
+            "Vincent Gregoire",
+            "Juan Sotes-Paladino"
+          ]
+        },
+        {
+          "title": "Does Fund Size Affect Private Equity Performance? Evidence from Donations to Private Universities",
+          "authors": [
+            "Abhishek Bhardwaj",
+            "Abhinav Gupta",
+            "Sabrina Howell",
+            "Kyle Zimmerschied"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Laura Starks",
+        "institution": "University of Texas-Austin"
+      },
+      "date": "2026-06-23",
+      "time": "10:30 am - 12:15 pm"
+    },
+    {
+      "session_title": "Mortgages",
+      "papers": [
+        {
+          "title": "Credit Crunch in Housing Under Regulation Q",
+          "authors": [
+            "Pauline Liang"
+          ]
+        },
+        {
+          "title": "Interest Rate Pass-Through With Adjustable Rate Mortgages",
+          "authors": [
+            "Manuel Adelino",
+            "Miguel Ferreira",
+            "Sujiao Zhao"
+          ]
+        },
+        {
+          "title": "Extend-and-Pretend in the U.S. CRE Market",
+          "authors": [
+            "Matteo Crosignani",
+            "Saketh Prazad"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Taylor Begley",
+        "institution": "University of Kentucky"
+      },
+      "date": "2026-06-23",
+      "time": "10:30 am - 12:15 pm"
+    },
+    {
+      "session_title": "Asset Pricing Under Unconventional Risks",
+      "papers": [
+        {
+          "title": "Uncertainty After Dark: Evidence from 19 Million Nights of Sleep",
+          "authors": [
+            "Fotis Grigoris",
+            "Gill Segal",
+            "Chao Ying"
+          ]
+        },
+        {
+          "title": "The Pricing of Geopolitical Tensions over a Century",
+          "authors": [
+            "Andrei Goncalves",
+            "Alessandro Melone",
+            "Andrea Ricciardi"
+          ]
+        },
+        {
+          "title": "The Options Market Pricing of Workforce Risk",
+          "authors": [
+            "Jie Cao",
+            "Amit Goyal",
+            "Yajing Wang",
+            "Xintong Zhan",
+            "Weiming (Elaine) Zhang"
+          ]
+        },
+        {
+          "title": "Unauthorized Immigration and Local Government Finances",
+          "authors": [
+            "Kimberly Cornaggia",
+            "Jess Cornaggia",
+            "Ryan Israelsen"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Jun Pan",
+        "institution": "Shanghai Jiao Tong University"
+      },
+      "date": "2026-06-23",
+      "time": "2:45 pm - 5:00 pm"
+    },
+    {
+      "session_title": "Empirical Asset Pricing",
+      "papers": [
+        {
+          "title": "The Hidden Cost of Stock Market Concentration: When Funds Hit Regulatory Limits",
+          "authors": [
+            "Lubos Pastor",
+            "Taisiya Sikorskaya",
+            "Jinrui Wang"
+          ]
+        },
+        {
+          "title": "Dirty Business: Transition Risk of Factor Portfolios",
+          "authors": [
+            "Ravi Jagannathan",
+            "Iwan Meier",
+            "Valeri Sokolovski"
+          ]
+        },
+        {
+          "title": "Haven’t We Seen This Before? Return Predictions from 200 Years of News",
+          "authors": [
+            "AJ Chen",
+            "Gerard Hoberg",
+            "Miao (Ben) Zhang"
+          ]
+        },
+        {
+          "title": "Asset Growth Effect and Q Theory of Investment",
+          "authors": [
+            "Leonid Kogan",
+            "Jun Li",
+            "Xiaotuo Qiao"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Mike Cooper",
+        "institution": "University of Utah"
+      },
+      "date": "2026-06-23",
+      "time": "2:45 pm - 5:00 pm"
+    },
+    {
+      "session_title": "Financial Markets and Information",
+      "papers": [
+        {
+          "title": "Breaking the Data Chain: The Ripple Effect of Data Sharing Restrictions on Financial Markets",
+          "authors": [
+            "Simona Abis",
+            "Bo Bian",
+            "Huan Tang"
+          ]
+        },
+        {
+          "title": "Breaching the Chinese Wall: Cross-Market Information Flow Following Financial Institution Mergers",
+          "authors": [
+            "Navid Akbaripour",
+            "Ehsan Mahdikhani"
+          ]
+        },
+        {
+          "title": "Inside Out: Who Trade Before the Start of Cyber Attacks?",
+          "authors": [
+            "Xi Dong",
+            "Edward Li",
+            "Xintian Lin",
+            "Xin Yuan"
+          ]
+        },
+        {
+          "title": "Valuation Models",
+          "authors": [
+            "Francesca Bastianello",
+            "Paul Décaire",
+            "Marius Guenzel"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Matthew Ringgenberg",
+        "institution": "University of Utah"
+      },
+      "date": "2026-06-23",
+      "time": "2:45 pm - 5:00 pm"
+    },
+    {
+      "session_title": "Household Beliefs and Biases",
+      "papers": [
+        {
+          "title": "Biases in Belief Updating Within and Across Domains",
+          "authors": [
+            "Francesca Bastianello",
+            "Alex Imas"
+          ]
+        },
+        {
+          "title": "Similarity in Financial Markets",
+          "authors": [
+            "Constantin Charles",
+            "Pengfei Sui"
+          ]
+        },
+        {
+          "title": "Sentiment About Others",
+          "authors": [
+            "Yukun Liu",
+            "Xiao Yin"
+          ]
+        },
+        {
+          "title": "Buy High, Cry Later: Beliefs-driven Cycles of Stock Market Participation",
+          "authors": [
+            "Paul Ehling",
+            "Christian Heyerdahl-Larsen",
+            "Zeshu Xu"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Ricardo Delao",
+        "institution": "University of Southern California"
+      },
+      "date": "2026-06-23",
+      "time": "2:45 pm - 5:00 pm"
+    },
+    {
+      "session_title": "Information, Expectations, and Asset Prices",
+      "papers": [
+        {
+          "title": "Forecast-Agnostic Portfolios",
+          "authors": [
+            "Hongye Guo",
+            "Jessica Wachter"
+          ]
+        },
+        {
+          "title": "Stocks for the Long Run or Liquidity? Tax Data Evidence and Portfolio Choice Implications",
+          "authors": [
+            "Patrick Adams"
+          ]
+        },
+        {
+          "title": "Macroeconomic Announcements and the Repricing of Earnings Risk",
+          "authors": [
+            "Leyla Jianyu Han",
+            "Ella Patelli"
+          ]
+        },
+        {
+          "title": "Addressing Anticipation Effects in Finance",
+          "authors": [
+            "Tomislav Ladika",
+            "Elisa Pazaj",
+            "Zacharias Sautner"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Hengjie Ai",
+        "institution": "University of Wisconsin-Madison"
+      },
+      "date": "2026-06-23",
+      "time": "2:45 pm - 5:00 pm"
+    },
+    {
+      "session_title": "Mergers and Acquisitions",
+      "papers": [
+        {
+          "title": "(Ir)responsible Takeovers",
+          "authors": [
+            "Philip Bond",
+            "Doron Levit"
+          ]
+        },
+        {
+          "title": "Deal Terms in Takeovers",
+          "authors": [
+            "Brett Green",
+            "Alexander Gorbenko",
+            "Shreye Mirani"
+          ]
+        },
+        {
+          "title": "On the Use of Failed Bids in Estimating the Treatment Effects of Mergers and Acquisitions",
+          "authors": [
+            "Hyunbok Wee"
+          ]
+        },
+        {
+          "title": "Takeovers and Knowledge Worker Productivity",
+          "authors": [
+            "Andras Danis",
+            "Evgeny Gushchin",
+            "Beate Thies"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Merih Sevilir",
+        "institution": "Halle Institute for Economic Research"
+      },
+      "date": "2026-06-23",
+      "time": "2:45 pm - 5:00 pm"
+    },
+    {
+      "session_title": "Asset Pricing Methodology",
+      "papers": [
+        {
+          "title": "Household Consumption Forecast Errors and Self-Control Risk",
+          "authors": [
+            "Lars Lochstoer",
+            "Stig Roar Lundeby",
+            "Zhaneta Tancheva"
+          ]
+        },
+        {
+          "title": "Resolving the Zero-Beta Rate Puzzle",
+          "authors": [
+            "Rong Wang"
+          ]
+        },
+        {
+          "title": "Causal Inference in Financial Event Studies",
+          "authors": [
+            "Paul Goldsmith-Pinkham",
+            "Tianshu Lyu"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Lawrence Jin",
+        "institution": "Cornell University"
+      },
+      "date": "2026-06-23",
+      "time": "8:15 am - 10:00 am"
+    },
+    {
+      "session_title": "Banks and Nonbanks in the Real Economy",
+      "papers": [
+        {
+          "title": "Shadows on Main Street: Local Financial Architecture and Asset Reallocation",
+          "authors": [
+            "Virginia Traweek",
+            "Amiyatosh Purnanandam",
+            "Taylor Begley"
+          ]
+        },
+        {
+          "title": "Leveraged Loans and the Transmission of Monetary Policy",
+          "authors": [
+            "Simon Mayer",
+            "Murillo Campello",
+            "Samuel Ross",
+            "Teng Wang"
+          ]
+        },
+        {
+          "title": "Banks as Stewards",
+          "authors": [
+            "Kristian Blickle",
+            "Adair Morse",
+            "Parinitha Sastry"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Nina Boyarchenko",
+        "institution": "Federal Reserve Bank of New York"
+      },
+      "date": "2026-06-23",
+      "time": "8:15 am - 10:00 am"
+    },
+    {
+      "session_title": "Politics and Finance",
+      "papers": [
+        {
+          "title": "Trickle-Down Ideology:  How CEO Politics Shape the Workforce",
+          "authors": [
+            "Elisabeth Kempf",
+            "Margarita Tsoutsoura",
+            "Qiping Xu"
+          ]
+        },
+        {
+          "title": "The Echoes of Muted Political Speech in Financial Speech",
+          "authors": [
+            "Utpal Bhattacharya",
+            "Tse-Chun Lin",
+            "Janghoon Shon"
+          ]
+        },
+        {
+          "title": "Politics and the Price of Housing",
+          "authors": [
+            "Marco Grotteria",
+            "Lakshmi Naaraayanan",
+            "Andrea Pagliuca"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Jarrad Harford",
+        "institution": "University of Washington"
+      },
+      "date": "2026-06-23",
+      "time": "8:15 am - 10:00 am"
+    },
+    {
+      "session_title": "Retirement Savings",
+      "papers": [
+        {
+          "title": "Default Options and Market Power: Evidence from Target-Date Funds",
+          "authors": [
+            "Hanbin Yang",
+            "Marco Loseto"
+          ]
+        },
+        {
+          "title": "Debt and Liquid Wealth: Evidence from Pension Fund Withdrawals",
+          "authors": [
+            "Enzo Cerletti",
+            "Tomas Cortes",
+            "Borja Larrain",
+            "Patricio Toro"
+          ]
+        },
+        {
+          "title": "The Design of Retirement Plan Match Schedules",
+          "authors": [
+            "Guillermo Carranza",
+            "Taha Choukhmane",
+            "Fiona Greig",
+            "Cormac O'Dea",
+            "Lawrence Schmidt"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Michaela Pagel",
+        "institution": "Washington University-St. Louis"
+      },
+      "date": "2026-06-23",
+      "time": "8:15 am - 10:00 am"
+    },
+    {
+      "session_title": "Sustainable Investing",
+      "papers": [
+        {
+          "title": "Value, Values, and Opportunities in Corporate Environmental Practices",
+          "authors": [
+            "Deqiu Chen",
+            "Haoyuan Li",
+            "Yujing Ma",
+            "Roni Michaely"
+          ]
+        },
+        {
+          "title": "Building Voice in Socially Responsible Investing",
+          "authors": [
+            "Richard Lowery",
+            "Michael Sockin"
+          ]
+        },
+        {
+          "title": "Ethical Capital, Coordination, and the Correction of Externalities",
+          "authors": [
+            "Harshini Shanker"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Lubos Pastor",
+        "institution": "University of Chicago"
+      },
+      "date": "2026-06-23",
+      "time": "8:15 am - 10:00 am"
+    },
+    {
+      "session_title": "Theory of Information",
+      "papers": [
+        {
+          "title": "Endogenous Misinformation and Source Authentication",
+          "authors": [
+            "Jaden Chen",
+            "Will Cong",
+            "Siguang Li"
+          ]
+        },
+        {
+          "title": "Equilibrium Spillover of Big Data",
+          "authors": [
+            "Maryam Farboodi",
+            "Peter Kondor",
+            "Pablo Kurlat"
+          ]
+        },
+        {
+          "title": "Confidentiality and Competition in Concurrent Bargaining",
+          "authors": [
+            "Jangwoo Lee"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Andrey Malenko",
+        "institution": "Boston College"
+      },
+      "date": "2026-06-23",
+      "time": "8:15 am - 10:00 am"
+    },
+    {
+      "session_title": "Bond Funds",
+      "papers": [
+        {
+          "title": "Global Investors in Local-Currency Bond Markets: Implications for Bond Yields and Exchange Rates",
+          "authors": [
+            "Pierre De Leo",
+            "Lorena Keller",
+            "Giuliano Simoncelli",
+            "Mauricio Villamizar Villegas",
+            "Tomas Williams"
+          ]
+        },
+        {
+          "title": "Credit Where It's Not Due: Misbenchmarking by Active Bond Funds",
+          "authors": [
+            "Caitlin Dannhauser",
+            "Michele Dathan",
+            "Michael Young",
+            "Qifei Zhu"
+          ]
+        },
+        {
+          "title": "Cross Trading in the Corporate Bond Market",
+          "authors": [
+            "Lina Han",
+            "Stacey Jacobsen",
+            "Jayoung Nam",
+            "Veronika Pool"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Jaewon Choi",
+        "institution": "Seoul National University"
+      },
+      "date": "2026-06-24",
+      "time": "10:30 am - 12:15 pm"
+    },
+    {
+      "session_title": "Debt and Interest Rates",
+      "papers": [
+        {
+          "title": "Valuing Sticky Deposits",
+          "authors": [
+            "Matthias Fleckenstein",
+            "Shohini Kundu",
+            "Francis Longstaff"
+          ]
+        },
+        {
+          "title": "Fiscal Insurance and the Pricing of Government Debt",
+          "authors": [
+            "Filippo Cavaleri"
+          ]
+        },
+        {
+          "title": "Monetary Policy and Investment Plans",
+          "authors": [
+            "Julia Selgrad",
+            "Kerry Siani"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Yoshio Nozawa",
+        "institution": "University of Toronto"
+      },
+      "date": "2026-06-24",
+      "time": "10:30 am - 12:15 pm"
+    },
+    {
+      "session_title": "Household Finance and Mortgage Markets",
+      "papers": [
+        {
+          "title": "Is There a Puzzle in Underwater Mortgage Default?",
+          "authors": [
+            "Lara Loewenstein",
+            "Paul Willen",
+            "Yuxi Yao",
+            "David Zhang"
+          ]
+        },
+        {
+          "title": "Do Lower Mortgage Rates Benefit First-Time Homebuyers?",
+          "authors": [
+            "Leonel Drukker"
+          ]
+        },
+        {
+          "title": "Global Housing Returns, \"Backcasting Finance\", and the Emergence of the Safe Asset, 1465-2025",
+          "authors": [
+            "Paul Schmelzing"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Xing Huang",
+        "institution": "Cornell University"
+      },
+      "date": "2026-06-24",
+      "time": "10:30 am - 12:15 pm"
+    },
+    {
+      "session_title": "Information Frictions and Market Efficiency",
+      "papers": [
+        {
+          "title": "Natural Centralization in Decentralized Finance",
+          "authors": [
+            "Pablo Azar",
+            "Adrian Casillas",
+            "Maryam Farboodi"
+          ]
+        },
+        {
+          "title": "Do GSEs Subsidize Mortgage Lending?",
+          "authors": [
+            "Thomas Flanagan"
+          ]
+        },
+        {
+          "title": "Hide in the Herd: Uncertainty and Informational Inefficiency",
+          "authors": [
+            "Wen Chen",
+            "Shen Zhao",
+            "Guofu Zhou"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Liyan Yang",
+        "institution": "University of Toronto"
+      },
+      "date": "2026-06-24",
+      "time": "10:30 am - 12:15 pm"
+    },
+    {
+      "session_title": "Market Microstructure",
+      "papers": [
+        {
+          "title": "Latency and the Look-Ahead Bias in Trade and Quote Data",
+          "authors": [
+            "Robert Battalio",
+            "Craig Holden",
+            "Matthew Pierson",
+            "John Shim",
+            "Jun Wu"
+          ]
+        },
+        {
+          "title": "Is 24/7 Trading Better?",
+          "authors": [
+            "Patrick Blonien",
+            "Alexander Ober"
+          ]
+        },
+        {
+          "title": "Does Internalization Impact Quote Competition?",
+          "authors": [
+            "Amber Anand",
+            "Dmitriy Muravyev"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Carole Comerton-Forde",
+        "institution": "University of Melbourne"
+      },
+      "date": "2026-06-24",
+      "time": "10:30 am - 12:15 pm"
+    },
+    {
+      "session_title": "Venture Capital and the Real Economy",
+      "papers": [
+        {
+          "title": "Buyouts with Payouts: The Impacts of Private Equity on Workers and Owners",
+          "authors": [
+            "Jordan Richmond",
+            "Adam Isen",
+            "Matthew Smith",
+            "Constantine Yannelis"
+          ]
+        },
+        {
+          "title": "Industrial Policy via Venture Capital",
+          "authors": [
+            "Martin Aragoneses",
+            "Sagar Saxena"
+          ]
+        },
+        {
+          "title": "Venture Capital Networks and Cross-Border Startup Knowledge Spillovers",
+          "authors": [
+            "Yinan Qiu"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "David Robinson",
+        "institution": "Duke University"
+      },
+      "date": "2026-06-24",
+      "time": "10:30 am - 12:15 pm"
+    },
+    {
+      "session_title": "Climate Finance",
+      "papers": [
+        {
+          "title": "Green Bonds: New Label, Same Projects",
+          "authors": [
+            "Pauline Lam",
+            "Jeffrey Wurgler"
+          ]
+        },
+        {
+          "title": "Green Waste",
+          "authors": [
+            "Ingvil Gaarder",
+            "Morten Grindaker",
+            "Tom Meling",
+            "Magne Mogstad"
+          ]
+        },
+        {
+          "title": "Green Coins",
+          "authors": [
+            "Mariano Croce",
+            "Nicolas Guinez",
+            "Alejandra Inzunza",
+            "Thien Nguyen",
+            "Claudio Tebaldi"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Janet Gao",
+        "institution": "Georgetown University"
+      },
+      "date": "2026-06-24",
+      "time": "8:15 am - 10:00 am"
+    },
+    {
+      "session_title": "Deposits: Sticky or Flighty",
+      "papers": [
+        {
+          "title": "Deposit Competition Beyond Rates",
+          "authors": [
+            "Matteo Benetton",
+            "Benjamin Hebert",
+            "Timothy McQuade"
+          ]
+        },
+        {
+          "title": "Large Depositors, Retail Depositors, and the Deposits Channel of Monetary Policy",
+          "authors": [
+            "Yevhenii Usenko"
+          ]
+        },
+        {
+          "title": "Market-Priced Savings, Bank Deposit Market Power, and Monetary Policy Transmission",
+          "authors": [
+            "Dominic Cucic",
+            "Christoph Basten",
+            "Glenn Schepens"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Amiyatosh Purnanandam",
+        "institution": "University of Texas-Austin"
+      },
+      "date": "2026-06-24",
+      "time": "8:15 am - 10:00 am"
+    },
+    {
+      "session_title": "Digital Finance and Data",
+      "papers": [
+        {
+          "title": "Consumer Surveillance and Financial Fraud",
+          "authors": [
+            "Bo Bian",
+            "Michaela Pagel",
+            "Devesh Raval",
+            "Huan Tang"
+          ]
+        },
+        {
+          "title": "Integrating Fragmented Networks: Interoperability in Money and Payments",
+          "authors": [
+            "Alexander Copestake",
+            "Divya Kirti",
+            "Sole Martinez Peria",
+            "Yao Zeng"
+          ]
+        },
+        {
+          "title": "Robo-Advising Meets Large Language Models: Educating Investors on Alpha and Beta of Mutual Funds and Stocks",
+          "authors": [
+            "Fangzhou Lu",
+            "Sixuan Li",
+            "Yingyan Shi"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Samuel Kruger",
+        "institution": "University of Texas-Austin"
+      },
+      "date": "2026-06-24",
+      "time": "8:15 am - 10:00 am"
+    },
+    {
+      "session_title": "Household Finance and Technology",
+      "papers": [
+        {
+          "title": "Discrimination During Eviction Moratoria",
+          "authors": [
+            "Alina Arefeva",
+            "Qihui Hu",
+            "Kay Jowers",
+            "Chris Timmins"
+          ]
+        },
+        {
+          "title": "Social Transmission of Consumption",
+          "authors": [
+            "Zhenyu Gao",
+            "Bing Han",
+            "Chanik Jo",
+            "Zhecheng Luo"
+          ]
+        },
+        {
+          "title": "How Does Human–Machine Collaboration Work? — Evidence From Auto Finance Leasing Transactions",
+          "authors": [
+            "Yao Lu",
+            "Hanqing Shi",
+            "Yanling Sun",
+            "Zhishu Yang"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Adair Morse",
+        "institution": "University of California-Berkeley"
+      },
+      "date": "2026-06-24",
+      "time": "8:15 am - 10:00 am"
+    },
+    {
+      "session_title": "Human Capital and Organizational Frictions",
+      "papers": [
+        {
+          "title": "Anti-Harassment Policy and the Startup Labor Market",
+          "authors": [
+            "Jun Chen",
+            "Song Ma",
+            "Feng Zhang"
+          ]
+        },
+        {
+          "title": "Investing in Human Capital Incubation",
+          "authors": [
+            "Seung Hyeong Lee",
+            "Bryan Seegmiller",
+            "Yufeng Wu",
+            "Miao Ben Zhang"
+          ]
+        },
+        {
+          "title": "The Glass Ceiling from Day Zero: Path Dependence in Financial Advisors’ Careers",
+          "authors": [
+            "Allison Cole",
+            "Ankit Kalda",
+            "Alessandro Previtero"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Jen Brown",
+        "institution": "University of Utah"
+      },
+      "date": "2026-06-24",
+      "time": "8:15 am - 10:00 am"
+    },
+    {
+      "session_title": "The Supply and Demand of US Treasury",
+      "papers": [
+        {
+          "title": "Granular Treasury Demand with Arbitrageurs",
+          "authors": [
+            "Kristy Jansen",
+            "Wenhao Li",
+            "Lukas Schmid"
+          ]
+        },
+        {
+          "title": "What Treasury Auctions Reveal About Investor Demand",
+          "authors": [
+            "Fabricius Somogyi",
+            "Jonathan Wallen",
+            "Lingdi Xu"
+          ]
+        },
+        {
+          "title": "The Debt Ceiling's Disruptive Impact: Evidence from Many Markets",
+          "authors": [
+            "William Cassidy",
+            "Shreye Mirani"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Haoxiang Zhu",
+        "institution": "Massachusetts Institute of Technology"
+      },
+      "date": "2026-06-24",
+      "time": "8:15 am - 10:00 am"
+    }
+  ],
+  "participants": [
+    {
+      "name": "AJ Chen",
+      "institution": "University of British Columbia",
+      "is_presenter": false,
+      "papers": [
+        "Haven’t We Seen This Before? Return Predictions from 200 Years of News"
+      ]
+    },
+    {
+      "name": "Abhinav Gupta",
+      "institution": "University of North Carolina-Chapel Hill",
+      "is_presenter": false,
+      "papers": [
+        "Does Fund Size Affect Private Equity Performance? Evidence from Donations to Private Universities",
+        "Investing in Human Capital Incubation",
+        "What Constrains Medicare Fraud? The Role of Firm Culture in Nursing Homes"
+      ]
+    },
+    {
+      "name": "Abhiroop Mukerjee",
+      "institution": "Hong Kong University of Science & Technology",
+      "is_presenter": false,
+      "papers": [
+        "New Products"
+      ]
+    },
+    {
+      "name": "Abhishek Bhardwaj",
+      "institution": "Tulane University",
+      "is_presenter": false,
+      "papers": [
+        "Does Fund Size Affect Private Equity Performance? Evidence from Donations to Private Universities"
+      ]
+    },
+    {
+      "name": "Abigail Sussman",
+      "institution": "University of Chicago",
+      "is_presenter": false,
+      "papers": [
+        "Price Agnostic Demand"
+      ]
+    },
+    {
+      "name": "Adair Morse",
+      "institution": "University of California-Berkeley",
+      "is_presenter": false,
+      "papers": [
+        "Banks as Stewards"
+      ]
+    },
+    {
+      "name": "Adam Isen",
+      "institution": "U.S. Department of the Treasury",
+      "is_presenter": false,
+      "papers": [
+        "Buyouts with Payouts: The Impacts of Private Equity on Workers and Owners"
+      ]
+    },
+    {
+      "name": "Adam Jorring",
+      "institution": "University of Massachusetts-Amherst",
+      "is_presenter": false,
+      "papers": [
+        "Credit Without Proximity: Informational Frictions and Unequal Gains from Technology"
+      ]
+    },
+    {
+      "name": "Aditya Chaudhry",
+      "institution": "Ohio State University",
+      "is_presenter": false,
+      "papers": [
+        "Asset Pricing with the Awareness of New Risks"
+      ]
+    },
+    {
+      "name": "Adrian Casillas",
+      "institution": "New York University",
+      "is_presenter": false,
+      "papers": [
+        "Natural Centralization in Decentralized Finance"
+      ]
+    },
+    {
+      "name": "Agustin Hurtado",
+      "institution": "University of Maryland",
+      "is_presenter": false,
+      "papers": [
+        "Information Sharing Regimes and Financial Inclusion"
+      ]
+    },
+    {
+      "name": "Aizhan Anarkulova",
+      "institution": "Emory University",
+      "is_presenter": false,
+      "papers": [
+        "AI Financial Advice: Supply, Demand, and Life Cycle Implications"
+      ]
+    },
+    {
+      "name": "Alan Crane",
+      "institution": "Rice University",
+      "is_presenter": false,
+      "papers": [
+        "Nepo Credit: The Effect of Borrowed Credit Histories"
+      ]
+    },
+    {
+      "name": "Alan Moreira",
+      "institution": "New York University",
+      "is_presenter": false,
+      "papers": [
+        "What Does It Take? Quantifying Cross-Country Transfers in the Eurozone"
+      ]
+    },
+    {
+      "name": "Alberto Martín-Utrera",
+      "institution": "Iowa State University",
+      "is_presenter": false,
+      "papers": [
+        "Rethinking Mutual Fund Performance: From Traditional Alpha to Achievable Alpha"
+      ]
+    },
+    {
+      "name": "Alejandra Inzunza",
+      "institution": "Università Bocconi",
+      "is_presenter": false,
+      "papers": [
+        "Green Coins"
+      ]
+    },
+    {
+      "name": "Alessandro Melone",
+      "institution": "Ohio State University",
+      "is_presenter": false,
+      "papers": [
+        "The Pricing of Geopolitical Tensions over a Century"
+      ]
+    },
+    {
+      "name": "Alessandro Previtero",
+      "institution": "Indiana University",
+      "is_presenter": false,
+      "papers": [
+        "The Glass Ceiling from Day Zero: Path Dependence in Financial Advisors’ Careers",
+        "Financial Advisors and Retirees’ Risk-Taking"
+      ]
+    },
+    {
+      "name": "Alex Imas",
+      "institution": "University of Chicago",
+      "is_presenter": false,
+      "papers": [
+        "Biases in Belief Updating Within and Across Domains"
+      ]
+    },
+    {
+      "name": "Alex Priest",
+      "institution": "University of Rochester",
+      "is_presenter": false,
+      "papers": [
+        "What Constrains Medicare Fraud? The Role of Firm Culture in Nursing Homes"
+      ]
+    },
+    {
+      "name": "Alexander Butler",
+      "institution": "Rice University",
+      "is_presenter": false,
+      "papers": [
+        "Nepo Credit: The Effect of Borrowed Credit Histories"
+      ]
+    },
+    {
+      "name": "Alexander Copestake",
+      "institution": "International Monetary Fund",
+      "is_presenter": false,
+      "papers": [
+        "Integrating Fragmented Networks: Interoperability in Money and Payments"
+      ]
+    },
+    {
+      "name": "Alexander Gorbenko",
+      "institution": "University College London",
+      "is_presenter": false,
+      "papers": [
+        "Deal Terms in Takeovers"
+      ]
+    },
+    {
+      "name": "Alexander Ober",
+      "institution": "Rice University",
+      "is_presenter": false,
+      "papers": [
+        "Is 24/7 Trading Better?"
+      ]
+    },
+    {
+      "name": "Alexey Vasilenko",
+      "institution": "Vanderbilt University",
+      "is_presenter": false,
+      "papers": [
+        "Asset Reclassification and Mutual Fund Flows"
+      ]
+    },
+    {
+      "name": "Alina Arefeva",
+      "institution": "University of Wisconsin-Madison",
+      "is_presenter": false,
+      "papers": [
+        "Discrimination During Eviction Moratoria"
+      ]
+    },
+    {
+      "name": "Allison Cole",
+      "institution": "Arizona State University",
+      "is_presenter": false,
+      "papers": [
+        "The Glass Ceiling from Day Zero: Path Dependence in Financial Advisors’ Careers",
+        "Financial Advisors and Retirees’ Risk-Taking"
+      ]
+    },
+    {
+      "name": "Alminas Zaldokas",
+      "institution": "National University of Singapore",
+      "is_presenter": false,
+      "papers": [
+        "New Products"
+      ]
+    },
+    {
+      "name": "Alvaro Mezza",
+      "institution": "Federal Reserve Board of Governors",
+      "is_presenter": false,
+      "papers": [
+        "Student Debt and the Cinderella Effect"
+      ]
+    },
+    {
+      "name": "Amber Anand",
+      "institution": "Syracuse University",
+      "is_presenter": false,
+      "papers": [
+        "Does Internalization Impact Quote Competition?"
+      ]
+    },
+    {
+      "name": "Amit Goyal",
+      "institution": "University of Lausanne",
+      "is_presenter": false,
+      "papers": [
+        "The Options Market Pricing of Workforce Risk",
+        "Forecast-Agnostic Portfolios"
+      ]
+    },
+    {
+      "name": "Amiyatosh Purnanandam",
+      "institution": "University of Texas-Austin",
+      "is_presenter": false,
+      "papers": [
+        "Shadows on Main Street: Local Financial Architecture and Asset Reallocation"
+      ]
+    },
+    {
+      "name": "Ana-Maria Tenekedjieva",
+      "institution": "Arizona State University",
+      "is_presenter": false,
+      "papers": [
+        "Insurance Guaranty Funds"
+      ]
+    },
+    {
+      "name": "Andras Danis",
+      "institution": "Central European University",
+      "is_presenter": false,
+      "papers": [
+        "Takeovers and Knowledge Worker Productivity"
+      ]
+    },
+    {
+      "name": "Andrea Andolfatto",
+      "institution": "Università Bocconi",
+      "is_presenter": false,
+      "papers": [
+        "From Numbers to Words: Breaking Down Institutional Beliefs"
+      ]
+    },
+    {
+      "name": "Andrea Buffa",
+      "institution": "University of Colorado-Boulder",
+      "is_presenter": false,
+      "papers": [
+        "Household Consumption Forecast Errors and Self-Control Risk"
+      ]
+    },
+    {
+      "name": "Andrea Pagliuca",
+      "institution": "London Business School",
+      "is_presenter": false,
+      "papers": [
+        "Politics and the Price of Housing",
+        "Partisan Fed"
+      ]
+    },
+    {
+      "name": "Andrea Ricciardi",
+      "institution": "Ohio State University",
+      "is_presenter": false,
+      "papers": [
+        "The Pricing of Geopolitical Tensions over a Century"
+      ]
+    },
+    {
+      "name": "Andrea Tamoni",
+      "institution": "University of Notre Dame",
+      "is_presenter": false,
+      "papers": [
+        "Price Agnostic Demand"
+      ]
+    },
+    {
+      "name": "Andreas Fuster",
+      "institution": "École Polytechnique Fédérale de Lausanne",
+      "is_presenter": false,
+      "papers": [
+        "Interest Rate Pass-Through With Adjustable Rate Mortgages",
+        "Underwater: Strategic Trading and Risk Management in Bank Securities Portfolios"
+      ]
+    },
+    {
+      "name": "Andrei Goncalves",
+      "institution": "Ohio State University",
+      "is_presenter": false,
+      "papers": [
+        "The Pricing of Geopolitical Tensions over a Century"
+      ]
+    },
+    {
+      "name": "Andrey Malenko",
+      "institution": "Boston College",
+      "is_presenter": false,
+      "papers": [
+        "Trading Against Expert Dealers Under Limited Information Spillovers"
+      ]
+    },
+    {
+      "name": "Angelo Ranaldo",
+      "institution": "Basel University",
+      "is_presenter": false,
+      "papers": [
+        "The Demand for Safe Assets"
+      ]
+    },
+    {
+      "name": "Anh Le",
+      "institution": "Pennsylvania State University",
+      "is_presenter": false,
+      "papers": [
+        "Granular Treasury Demand with Arbitrageurs"
+      ]
+    },
+    {
+      "name": "Anil Gaba",
+      "institution": "INSEAD",
+      "is_presenter": false,
+      "papers": [
+        "Fading-Memory Expectations in Equity Markets"
+      ]
+    },
+    {
+      "name": "Ankit Kalda",
+      "institution": "Indiana University",
+      "is_presenter": false,
+      "papers": [
+        "The Glass Ceiling from Day Zero: Path Dependence in Financial Advisors’ Careers"
+      ]
+    },
+    {
+      "name": "Anna Cieslak",
+      "institution": "Duke University",
+      "is_presenter": false,
+      "papers": [
+        "Did I Make Myself Clear? The Fed and the Market in the Post-2020 Framework Period"
+      ]
+    },
+    {
+      "name": "Annette Vissing-Jorgensen",
+      "institution": "Federal Reserve Board of Governors",
+      "is_presenter": false,
+      "papers": []
+    },
+    {
+      "name": "Anthony DeFusco",
+      "institution": "University of Wisconsin-Madison",
+      "is_presenter": false,
+      "papers": [
+        "Is There a Puzzle in Underwater Mortgage Default?"
+      ]
+    },
+    {
+      "name": "Anthony Diercks",
+      "institution": "Federal Reserve Board of Governors",
+      "is_presenter": false,
+      "papers": [
+        "Did I Make Myself Clear? The Fed and the Market in the Post-2020 Framework Period"
+      ]
+    },
+    {
+      "name": "Arkodipta Sarkar",
+      "institution": "National University of Singapore",
+      "is_presenter": false,
+      "papers": [
+        "Nepo Credit: The Effect of Borrowed Credit Histories"
+      ]
+    },
+    {
+      "name": "Artur Anschukov",
+      "institution": "Imperial College London",
+      "is_presenter": false,
+      "papers": [
+        "CDX Markets, Time-Varying Fear, and Corporate Leverage"
+      ]
+    },
+    {
+      "name": "Asli Uyanik",
+      "institution": "Rice University",
+      "is_presenter": false,
+      "papers": [
+        "Nepo Credit: The Effect of Borrowed Credit Histories"
+      ]
+    },
+    {
+      "name": "Ayako Yasuda",
+      "institution": "University of California-Davis",
+      "is_presenter": false,
+      "papers": [
+        "Does Fund Size Affect Private Equity Performance? Evidence from Donations to Private Universities"
+      ]
+    },
+    {
+      "name": "Beate Thies",
+      "institution": "University of Vienna",
+      "is_presenter": false,
+      "papers": [
+        "Takeovers and Knowledge Worker Productivity"
+      ]
+    },
+    {
+      "name": "Benedict Guttman-Kenney",
+      "institution": "Rice University",
+      "is_presenter": false,
+      "papers": [
+        "Information Sharing Regimes and Financial Inclusion"
+      ]
+    },
+    {
+      "name": "Benjamin David",
+      "institution": "University of Pennsylvania",
+      "is_presenter": false,
+      "papers": [
+        "How (Not) to Identify Demand Elasticities in Dynamic Asset Markets"
+      ]
+    },
+    {
+      "name": "Benjamin Golez",
+      "institution": "University of Notre Dame",
+      "is_presenter": false,
+      "papers": [
+        "A Model of Fed Information Effect"
+      ]
+    },
+    {
+      "name": "Benjamin Hebert",
+      "institution": "Stanford University",
+      "is_presenter": false,
+      "papers": [
+        "Deposit Competition Beyond Rates"
+      ]
+    },
+    {
+      "name": "Bill Shu",
+      "institution": "New York University",
+      "is_presenter": false,
+      "papers": [
+        "When is Less More? Bank Arrangements for Liquidity vs Central Bank Support"
+      ]
+    },
+    {
+      "name": "Bing Han",
+      "institution": "University of Toronto",
+      "is_presenter": false,
+      "papers": [
+        "Social Transmission of Consumption"
+      ]
+    },
+    {
+      "name": "Bo Bian",
+      "institution": "University of British Columbia",
+      "is_presenter": false,
+      "papers": [
+        "Breaking the Data Chain: The Ripple Effect of Data Sharing Restrictions on Financial Markets",
+        "Consumer Surveillance and Financial Fraud"
+      ]
+    },
+    {
+      "name": "Boaz Abramson",
+      "institution": "Columbia University",
+      "is_presenter": false,
+      "papers": [
+        "Discrimination During Eviction Moratoria",
+        "Insurance Guaranty Funds"
+      ]
+    },
+    {
+      "name": "Borja Larrain",
+      "institution": "Pontificia Universidad Católica de Chile",
+      "is_presenter": false,
+      "papers": [
+        "Debt and Liquid Wealth: Evidence from Pension Fund Withdrawals"
+      ]
+    },
+    {
+      "name": "Bowen Luo",
+      "institution": "University of Houston",
+      "is_presenter": false,
+      "papers": [
+        "\"No-Interest\" Advertising in High-Interest Loan Markets"
+      ]
+    },
+    {
+      "name": "Brett Green",
+      "institution": "Washington University-St. Louis",
+      "is_presenter": false,
+      "papers": [
+        "Confidentiality and Competition in Concurrent Bargaining",
+        "Deal Terms in Takeovers"
+      ]
+    },
+    {
+      "name": "Brian Young",
+      "institution": "Baylor University",
+      "is_presenter": false,
+      "papers": [
+        "Discretionary Adjustments in Relative Performance Awards"
+      ]
+    },
+    {
+      "name": "Bruno Biais",
+      "institution": "HEC Paris",
+      "is_presenter": false,
+      "papers": [
+        "Dynamic Contracting with Many Agents"
+      ]
+    },
+    {
+      "name": "Bruno Pellegrino",
+      "institution": "Columbia University",
+      "is_presenter": false,
+      "papers": [
+        "New Products"
+      ]
+    },
+    {
+      "name": "Bryan Seegmiller",
+      "institution": "Northwestern University",
+      "is_presenter": false,
+      "papers": [
+        "Investing in Human Capital Incubation",
+        "New Technology Sectoral Disruptions"
+      ]
+    },
+    {
+      "name": "Caitlin Dannhauser",
+      "institution": "Villanova University",
+      "is_presenter": false,
+      "papers": [
+        "Credit Where It's Not Due: Misbenchmarking by Active Bond Funds"
+      ]
+    },
+    {
+      "name": "Cameron Ellis",
+      "institution": "University of Iowa",
+      "is_presenter": false,
+      "papers": [
+        "Playing the Patent Lottery"
+      ]
+    },
+    {
+      "name": "Cameron LaPoint",
+      "institution": "Yale University",
+      "is_presenter": false,
+      "papers": [
+        "Global Housing Returns, \"Backcasting Finance\", and the Emergence of the Safe Asset, 1465-2025"
+      ]
+    },
+    {
+      "name": "Carole Comerton-Forde",
+      "institution": "University of Melbourne",
+      "is_presenter": false,
+      "papers": []
+    },
+    {
+      "name": "Carter Davis",
+      "institution": "Ohio State University",
+      "is_presenter": false,
+      "papers": [
+        "On the Recovery and Usage of Demand Elasticities in Dynamic Settings"
+      ]
+    },
+    {
+      "name": "Chang Liu",
+      "institution": "National University of Singapore",
+      "is_presenter": false,
+      "papers": [
+        "The Costs of Financial Crises in the United States"
+      ]
+    },
+    {
+      "name": "Chanik Jo",
+      "institution": "Chinese University of Hong Kong",
+      "is_presenter": false,
+      "papers": [
+        "Social Transmission of Consumption"
+      ]
+    },
+    {
+      "name": "Chao Ying",
+      "institution": "Chinese University of Hong Kong",
+      "is_presenter": false,
+      "papers": [
+        "Uncertainty After Dark: Evidence from 19 Million Nights of Sleep",
+        "Innovation-Driven Contractions: A Missing Link for Asset Pricing Puzzles"
+      ]
+    },
+    {
+      "name": "Chaojun Wang",
+      "institution": "University of Pennsylvania",
+      "is_presenter": false,
+      "papers": [
+        "Sustaining Trading Relationships with Lemons"
+      ]
+    },
+    {
+      "name": "Charles Smith",
+      "institution": "University of Wisconsin-Madison",
+      "is_presenter": false,
+      "papers": [
+        "Adverse Selection and Learning in Consumer Credit Markets"
+      ]
+    },
+    {
+      "name": "Chase Ross",
+      "institution": "Federal Reserve Board of Governors",
+      "is_presenter": false,
+      "papers": [
+        "Where Collateral Sleeps"
+      ]
+    },
+    {
+      "name": "Chen Wang",
+      "institution": "University of Notre Dame",
+      "is_presenter": false,
+      "papers": [
+        "Biases in Belief Updating Within and Across Domains"
+      ]
+    },
+    {
+      "name": "Chong Shu",
+      "institution": "University of Utah",
+      "is_presenter": false,
+      "papers": [
+        "Beyond ESG: Executive Pay Metrics and Shareholder Support"
+      ]
+    },
+    {
+      "name": "Chris Timmins",
+      "institution": "University of Wisconsin-Madison",
+      "is_presenter": false,
+      "papers": [
+        "Discrimination During Eviction Moratoria"
+      ]
+    },
+    {
+      "name": "Christian Heyerdahl-Larsen",
+      "institution": "BI Norwegian Business School",
+      "is_presenter": false,
+      "papers": [
+        "Buy High, Cry Later: Beliefs-driven Cycles of Stock Market Participation",
+        "Asset Pricing with the Awareness of New Risks"
+      ]
+    },
+    {
+      "name": "Christian Opp",
+      "institution": "University of Rochester",
+      "is_presenter": false,
+      "papers": [
+        "How (Not) to Identify Demand Elasticities in Dynamic Asset Markets",
+        "Climate Disasters and Intergenerational Equity: A Fiscal Rule for Sustainable Development"
+      ]
+    },
+    {
+      "name": "Christo Pirinsky",
+      "institution": "University of Central Florida",
+      "is_presenter": false,
+      "papers": [
+        "Asset Sorting in Private Equity"
+      ]
+    },
+    {
+      "name": "Christoph Basten",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "Market-Priced Savings, Bank Deposit Market Power, and Monetary Policy Transmission"
+      ]
+    },
+    {
+      "name": "Christoph Herpfer",
+      "institution": "University of Virginia",
+      "is_presenter": false,
+      "papers": []
+    },
+    {
+      "name": "Claudio Tebaldi",
+      "institution": "Università Bocconi",
+      "is_presenter": false,
+      "papers": [
+        "Green Coins"
+      ]
+    },
+    {
+      "name": "Constantin Charles",
+      "institution": "London School of Economics and Political Science",
+      "is_presenter": false,
+      "papers": [
+        "Similarity in Financial Markets"
+      ]
+    },
+    {
+      "name": "Constantine Yannelis",
+      "institution": "Cambridge University",
+      "is_presenter": false,
+      "papers": [
+        "Buyouts with Payouts: The Impacts of Private Equity on Workers and Owners"
+      ]
+    },
+    {
+      "name": "Cormac O'Dea",
+      "institution": "Yale University",
+      "is_presenter": false,
+      "papers": [
+        "The Design of Retirement Plan Match Schedules"
+      ]
+    },
+    {
+      "name": "Craig Holden",
+      "institution": "Indiana University",
+      "is_presenter": false,
+      "papers": [
+        "Latency and the Look-Ahead Bias in Trade and Quote Data"
+      ]
+    },
+    {
+      "name": "Cristoforo Pizzimenti",
+      "institution": "Northwestern University",
+      "is_presenter": false,
+      "papers": [
+        "Ample Reserves for Whom? The Role of Foreign Banks in U.S. Monetary Policy Implementation"
+      ]
+    },
+    {
+      "name": "Dan Bernhardt",
+      "institution": "University of Illinois-Urbana-Champaign",
+      "is_presenter": false,
+      "papers": [
+        "Simplifying Auction Designs via Market Feedback"
+      ]
+    },
+    {
+      "name": "Daniel Neuhann",
+      "institution": "University of Texas-Austin",
+      "is_presenter": false,
+      "papers": [
+        "A Trilemma for Asset Demand Estimation"
+      ]
+    },
+    {
+      "name": "Dapeng Hao",
+      "institution": "Renmin University of China",
+      "is_presenter": false,
+      "papers": [
+        "State Ownership, Asset Prices, and Monetary Policy Transmission: A Tale of Two Sectors"
+      ]
+    },
+    {
+      "name": "David Glancy",
+      "institution": "Federal Reserve Board of Governors",
+      "is_presenter": false,
+      "papers": [
+        "Extend-and-Pretend in the U.S. CRE Market"
+      ]
+    },
+    {
+      "name": "David Robinson",
+      "institution": "Duke University",
+      "is_presenter": false,
+      "papers": []
+    },
+    {
+      "name": "David Zhang",
+      "institution": "Rice University",
+      "is_presenter": false,
+      "papers": [
+        "Is There a Puzzle in Underwater Mortgage Default?"
+      ]
+    },
+    {
+      "name": "Daxuan Zhao",
+      "institution": "Renmin University of China",
+      "is_presenter": false,
+      "papers": [
+        "Climate Policy Abroad, Emissions at Home: Pollution Reshoring by U.S. Multinationals"
+      ]
+    },
+    {
+      "name": "Dejanir Silva",
+      "institution": "Purdue University",
+      "is_presenter": false,
+      "papers": [
+        "On the Recovery and Usage of Demand Elasticities in Dynamic Settings"
+      ]
+    },
+    {
+      "name": "Denis Sosyura",
+      "institution": "Arizona State University",
+      "is_presenter": false,
+      "papers": [
+        "Driving a Bargain: Negotiation Skill and Price Dispersion"
+      ]
+    },
+    {
+      "name": "Deqiu Chen",
+      "institution": "University of International Business",
+      "is_presenter": false,
+      "papers": [
+        "Value, Values, and Opportunities in Corporate Environmental Practices"
+      ]
+    },
+    {
+      "name": "Devesh Raval",
+      "institution": "Federal Trade Commission",
+      "is_presenter": false,
+      "papers": [
+        "Consumer Surveillance and Financial Fraud"
+      ]
+    },
+    {
+      "name": "Diego Garcia",
+      "institution": "University of Colorado-Boulder",
+      "is_presenter": false,
+      "papers": [
+        "Hide in the Herd: Uncertainty and Informational Inefficiency"
+      ]
+    },
+    {
+      "name": "Divya Kirti",
+      "institution": "International Monetary Fund",
+      "is_presenter": false,
+      "papers": [
+        "Integrating Fragmented Networks: Interoperability in Money and Payments"
+      ]
+    },
+    {
+      "name": "Dmitriy Muravyev",
+      "institution": "University of Illinois-Urbana-Champaign",
+      "is_presenter": false,
+      "papers": [
+        "Does Internalization Impact Quote Competition?"
+      ]
+    },
+    {
+      "name": "Dominic Cucic",
+      "institution": "Danmarks Nationalbank",
+      "is_presenter": false,
+      "papers": [
+        "Market-Priced Savings, Bank Deposit Market Power, and Monetary Policy Transmission"
+      ]
+    },
+    {
+      "name": "Donald Bowen",
+      "institution": "Lehigh University",
+      "is_presenter": false,
+      "papers": [
+        "Patent Disclosure and Reliance on External Financing"
+      ]
+    },
+    {
+      "name": "Dongchen Zou",
+      "institution": "Indiana University",
+      "is_presenter": false,
+      "papers": [
+        "Exchange Rate Expectations and Currency Demand"
+      ]
+    },
+    {
+      "name": "Doron Levit",
+      "institution": "University of Washington",
+      "is_presenter": false,
+      "papers": [
+        "Building Voice in Socially Responsible Investing",
+        "(Ir)responsible Takeovers"
+      ]
+    },
+    {
+      "name": "Edward Li",
+      "institution": "City University of New York",
+      "is_presenter": false,
+      "papers": [
+        "Inside Out: Who Trade Before the Start of Cyber Attacks?"
+      ]
+    },
+    {
+      "name": "Ehsan Mahdikhani",
+      "institution": "Stockholm School of Economics",
+      "is_presenter": false,
+      "papers": [
+        "Breaching the Chinese Wall: Cross-Market Information Flow Following Financial Institution Mergers"
+      ]
+    },
+    {
+      "name": "Eleanor Jenke",
+      "institution": "Harvard University",
+      "is_presenter": false,
+      "papers": [
+        "Misperceptions and Ordeals in Consumer Bankruptcy"
+      ]
+    },
+    {
+      "name": "Elisa Pazaj",
+      "institution": "University of Amsterdam",
+      "is_presenter": false,
+      "papers": [
+        "Addressing Anticipation Effects in Finance"
+      ]
+    },
+    {
+      "name": "Elisabeth Kempf",
+      "institution": "Harvard University",
+      "is_presenter": false,
+      "papers": [
+        "Trickle-Down Ideology:  How CEO Politics Shape the Workforce"
+      ]
+    },
+    {
+      "name": "Ella Patelli",
+      "institution": "University of British Columbia",
+      "is_presenter": false,
+      "papers": [
+        "Macroeconomic Announcements and the Repricing of Earnings Risk"
+      ]
+    },
+    {
+      "name": "Emanuele Colonnelli",
+      "institution": "University of Chicago",
+      "is_presenter": false,
+      "papers": [
+        "How Do Global Investors Make Decisions? Evidence from Venture Capital and Private Equity"
+      ]
+    },
+    {
+      "name": "Emily Gallagher",
+      "institution": "University of Colorado-Boulder",
+      "is_presenter": false,
+      "papers": [
+        "Insurance Guaranty Funds"
+      ]
+    },
+    {
+      "name": "Emmanuel Yimfor",
+      "institution": "Columbia University",
+      "is_presenter": false,
+      "papers": [
+        "Entrepreneurship on a Safety Net: Evidence from the World’s Largest Cash Transfer Program"
+      ]
+    },
+    {
+      "name": "Enzo Cerletti",
+      "institution": "Central Bank of Chile",
+      "is_presenter": false,
+      "papers": [
+        "Debt and Liquid Wealth: Evidence from Pension Fund Withdrawals"
+      ]
+    },
+    {
+      "name": "Enzo Rossi",
+      "institution": "Swiss National Bank",
+      "is_presenter": false,
+      "papers": [
+        "The Demand for Safe Assets"
+      ]
+    },
+    {
+      "name": "Erica Xuewei Jiang",
+      "institution": "University of California-Los Angeles",
+      "is_presenter": false,
+      "papers": [
+        "Credit Without Proximity: Informational Frictions and Unequal Gains from Technology",
+        "Shadows on Main Street: Local Financial Architecture and Asset Reallocation"
+      ]
+    },
+    {
+      "name": "Erik Bostrom",
+      "institution": "Federal Reserve Board of Governors",
+      "is_presenter": false,
+      "papers": [
+        "Liquidity Flows to Bank-Affiliated Broker Dealers: Insights from Volumes and Prices"
+      ]
+    },
+    {
+      "name": "Erik Loualiche",
+      "institution": "University of Minnesota",
+      "is_presenter": false,
+      "papers": [
+        "On the Recovery and Usage of Demand Elasticities in Dynamic Settings",
+        "Passive Flows, Active Woes: Passive Investing and the Decline of Active Mutual Fund Alpha"
+      ]
+    },
+    {
+      "name": "Erik Mayer",
+      "institution": "University of Wisconsin-Madison",
+      "is_presenter": false,
+      "papers": [
+        "Nepo Credit: The Effect of Borrowed Credit Histories"
+      ]
+    },
+    {
+      "name": "Ernst-Ludwig von Thadden",
+      "institution": "University of Mannheim",
+      "is_presenter": false,
+      "papers": [
+        "Dynamic Contracting with Many Agents"
+      ]
+    },
+    {
+      "name": "Evgeny Gushchin",
+      "institution": "Central European University",
+      "is_presenter": false,
+      "papers": [
+        "Takeovers and Knowledge Worker Productivity"
+      ]
+    },
+    {
+      "name": "Fabricius Somogyi",
+      "institution": "Northeastern University",
+      "is_presenter": false,
+      "papers": [
+        "What Treasury Auctions Reveal About Investor Demand"
+      ]
+    },
+    {
+      "name": "Fangyuan Ma",
+      "institution": "Peking University",
+      "is_presenter": false,
+      "papers": [
+        "Discretionary Adjustments in Relative Performance Awards"
+      ]
+    },
+    {
+      "name": "Fangzhou Lu",
+      "institution": "University of Hong Kong",
+      "is_presenter": false,
+      "papers": [
+        "Robo-Advising Meets Large Language Models: Educating Investors on Alpha and Beta of Mutual Funds and Stocks"
+      ]
+    },
+    {
+      "name": "Federico Bastianello",
+      "institution": "London Business School",
+      "is_presenter": false,
+      "papers": [
+        "Tactical Asset Allocations of Large Asset Managers",
+        "From Numbers to Words: Breaking Down Institutional Beliefs"
+      ]
+    },
+    {
+      "name": "Felix Feng",
+      "institution": "University of Georgia",
+      "is_presenter": false,
+      "papers": [
+        "Dynamic Contracting with Many Agents"
+      ]
+    },
+    {
+      "name": "Feng Zhang",
+      "institution": "Southern Methodist University",
+      "is_presenter": false,
+      "papers": [
+        "Anti-Harassment Policy and the Startup Labor Market"
+      ]
+    },
+    {
+      "name": "Filippo Cavaleri",
+      "institution": "University of Chicago",
+      "is_presenter": false,
+      "papers": [
+        "Fiscal Insurance and the Pricing of Government Debt",
+        "The Demand for Safe Assets"
+      ]
+    },
+    {
+      "name": "Fiona Greig",
+      "institution": "Vanguard Group",
+      "is_presenter": false,
+      "papers": [
+        "The Design of Retirement Plan Match Schedules"
+      ]
+    },
+    {
+      "name": "Fotis Grigoris",
+      "institution": "University of Iowa",
+      "is_presenter": false,
+      "papers": [
+        "Uncertainty After Dark: Evidence from 19 Million Nights of Sleep"
+      ]
+    },
+    {
+      "name": "Francesca Bastianello",
+      "institution": "University of Chicago",
+      "is_presenter": false,
+      "papers": [
+        "Valuation Models",
+        "Biases in Belief Updating Within and Across Domains"
+      ]
+    },
+    {
+      "name": "Francesco Beraldi",
+      "institution": "Duke University",
+      "is_presenter": false,
+      "papers": [
+        "Do Lower Mortgage Rates Benefit First-Time Homebuyers?"
+      ]
+    },
+    {
+      "name": "Francesco Sangiorgi",
+      "institution": "Frankfurt School of Finance",
+      "is_presenter": false,
+      "papers": [
+        "Trading against Algorithms: Price Dynamics and Risk-sharing in a Market with Q-Learners"
+      ]
+    },
+    {
+      "name": "Francis Longstaff",
+      "institution": "University of California-Los Angeles",
+      "is_presenter": false,
+      "papers": [
+        "Valuing Sticky Deposits"
+      ]
+    },
+    {
+      "name": "Frederico Belo",
+      "institution": "INSEAD",
+      "is_presenter": false,
+      "papers": [
+        "State Ownership, Asset Prices, and Monetary Policy Transmission: A Tale of Two Sectors"
+      ]
+    },
+    {
+      "name": "Galo Nuño",
+      "institution": "Bank of Spain",
+      "is_presenter": false,
+      "papers": [
+        "The Heterogeneous Bank Lending Channel of Monetary Policy"
+      ]
+    },
+    {
+      "name": "Gary Gorton",
+      "institution": "Yale University",
+      "is_presenter": false,
+      "papers": [
+        "Where Collateral Sleeps",
+        "Information-Concealing Credit Architecture"
+      ]
+    },
+    {
+      "name": "Gerard Hoberg",
+      "institution": "University of Southern California",
+      "is_presenter": false,
+      "papers": [
+        "Haven’t We Seen This Before? Return Predictions from 200 Years of News",
+        "New Technology Sectoral Disruptions"
+      ]
+    },
+    {
+      "name": "Giang Nguyen",
+      "institution": "Pennsylvania State University",
+      "is_presenter": false,
+      "papers": [
+        "The Options Market Pricing of Workforce Risk"
+      ]
+    },
+    {
+      "name": "Gill Segal",
+      "institution": "University of North Carolina-Chapel Hill",
+      "is_presenter": false,
+      "papers": [
+        "Uncertainty After Dark: Evidence from 19 Million Nights of Sleep",
+        "Innovation-Driven Contractions: A Missing Link for Asset Pricing Puzzles"
+      ]
+    },
+    {
+      "name": "Giorgo Sertsios",
+      "institution": "University of Wisconsin-Milwaukee",
+      "is_presenter": false,
+      "papers": [
+        "No Margins, No Mission: The Effects of Immigration on the Hospital Sector"
+      ]
+    },
+    {
+      "name": "Giuliano Simoncelli",
+      "institution": "University of Maryland",
+      "is_presenter": false,
+      "papers": [
+        "Global Investors in Local-Currency Bond Markets: Implications for Bond Yields and Exchange Rates"
+      ]
+    },
+    {
+      "name": "Glenn Schepens",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "Market-Priced Savings, Bank Deposit Market Power, and Monetary Policy Transmission"
+      ]
+    },
+    {
+      "name": "Gonzalo Maturana",
+      "institution": "Emory University",
+      "is_presenter": false,
+      "papers": [
+        "Consumer Surveillance and Financial Fraud"
+      ]
+    },
+    {
+      "name": "Gordon Phillips",
+      "institution": "Dartmouth College",
+      "is_presenter": false,
+      "papers": [
+        "New Technology Sectoral Disruptions"
+      ]
+    },
+    {
+      "name": "Guilherme Junqueira",
+      "institution": "University of Florida",
+      "is_presenter": false,
+      "papers": [
+        "Entrepreneurship on a Safety Net: Evidence from the World’s Largest Cash Transfer Program"
+      ]
+    },
+    {
+      "name": "Guillermo Carranza",
+      "institution": "Yale University",
+      "is_presenter": false,
+      "papers": [
+        "The Design of Retirement Plan Match Schedules"
+      ]
+    },
+    {
+      "name": "Guillermo Ordoñez",
+      "institution": "University of Pennsylvania",
+      "is_presenter": false,
+      "papers": [
+        "Information-Concealing Credit Architecture"
+      ]
+    },
+    {
+      "name": "Guofu Zhou",
+      "institution": "Washington University-St. Louis",
+      "is_presenter": false,
+      "papers": [
+        "Hide in the Herd: Uncertainty and Informational Inefficiency"
+      ]
+    },
+    {
+      "name": "Günter Strobl",
+      "institution": "University of Vienna",
+      "is_presenter": false,
+      "papers": [
+        "(Ir)responsible Takeovers"
+      ]
+    },
+    {
+      "name": "Han Xia",
+      "institution": "University of Texas-Dallas",
+      "is_presenter": false,
+      "papers": [
+        "Student Debt and the Cinderella Effect"
+      ]
+    },
+    {
+      "name": "Hanbin Yang",
+      "institution": "London Business School",
+      "is_presenter": false,
+      "papers": [
+        "Default Options and Market Power: Evidence from Target-Date Funds"
+      ]
+    },
+    {
+      "name": "Hannah Unterberg",
+      "institution": "University of California-Irvine",
+      "is_presenter": false,
+      "papers": [
+        "Passive Flows, Active Woes: Passive Investing and the Decline of Active Mutual Fund Alpha"
+      ]
+    },
+    {
+      "name": "Hanno Lustig",
+      "institution": "Stanford University",
+      "is_presenter": false,
+      "papers": [
+        "What Does It Take? Quantifying Cross-Country Transfers in the Eurozone"
+      ]
+    },
+    {
+      "name": "Hanqing Shi",
+      "institution": "Tsinghua University",
+      "is_presenter": false,
+      "papers": [
+        "How Does Human–Machine Collaboration Work? — Evidence From Auto Finance Leasing Transactions"
+      ]
+    },
+    {
+      "name": "Hans Gersbach",
+      "institution": "ETH Zürich",
+      "is_presenter": false,
+      "papers": [
+        "Dynamic Contracting with Many Agents"
+      ]
+    },
+    {
+      "name": "Hanyi Livia Yi",
+      "institution": "Boston College",
+      "is_presenter": false,
+      "papers": [
+        "Unauthorized Immigration and Local Government Finances"
+      ]
+    },
+    {
+      "name": "Hao Pang",
+      "institution": "University of Texas-Dallas",
+      "is_presenter": false,
+      "papers": [
+        "Did I Make Myself Clear? The Fed and the Market in the Post-2020 Framework Period"
+      ]
+    },
+    {
+      "name": "Haoxiang Zhu",
+      "institution": "Massachusetts Institute of Technology",
+      "is_presenter": false,
+      "papers": [
+        "What Do Bank Trading Desks Do?"
+      ]
+    },
+    {
+      "name": "Haoyuan Li",
+      "institution": "University of International Business",
+      "is_presenter": false,
+      "papers": [
+        "Value, Values, and Opportunities in Corporate Environmental Practices"
+      ]
+    },
+    {
+      "name": "Harjoat Bhamra",
+      "institution": "Imperial College London",
+      "is_presenter": false,
+      "papers": [
+        "CDX Markets, Time-Varying Fear, and Corporate Leverage",
+        "Macroeconomic Announcements and the Repricing of Earnings Risk"
+      ]
+    },
+    {
+      "name": "Harrison Hong",
+      "institution": "Columbia University",
+      "is_presenter": false,
+      "papers": [
+        "Climate Disasters and Intergenerational Equity: A Fiscal Rule for Sustainable Development"
+      ]
+    },
+    {
+      "name": "Harry Turtle",
+      "institution": "Colorado State University",
+      "is_presenter": false,
+      "papers": [
+        "Uncertain Uncertainty"
+      ]
+    },
+    {
+      "name": "Harshini Shanker",
+      "institution": "London Business School",
+      "is_presenter": false,
+      "papers": [
+        "Ethical Capital, Coordination, and the Correction of Externalities"
+      ]
+    },
+    {
+      "name": "Hengjie Ai",
+      "institution": "University of Wisconsin-Madison",
+      "is_presenter": false,
+      "papers": [
+        "A Model of Fed Information Effect",
+        "Demand Elasticity in Dynamic Asset Pricing"
+      ]
+    },
+    {
+      "name": "Heqing Huang",
+      "institution": "National University of Singapore",
+      "is_presenter": false,
+      "papers": [
+        "Climate Disasters and Intergenerational Equity: A Fiscal Rule for Sustainable Development"
+      ]
+    },
+    {
+      "name": "Hong Yan",
+      "institution": "Shanghai Jiao Tong University",
+      "is_presenter": false,
+      "papers": [
+        "Relative Performance Evaluation for Asset Managers: A Quantitative Assessment"
+      ]
+    },
+    {
+      "name": "Hongye Guo",
+      "institution": "University of Hong Kong",
+      "is_presenter": false,
+      "papers": [
+        "Forecast-Agnostic Portfolios"
+      ]
+    },
+    {
+      "name": "Huan Tang",
+      "institution": "University of Pennsylvania",
+      "is_presenter": false,
+      "papers": [
+        "Breaking the Data Chain: The Ripple Effect of Data Sharing Restrictions on Financial Markets",
+        "Consumer Surveillance and Financial Fraud"
+      ]
+    },
+    {
+      "name": "Hwanki Brian Kim",
+      "institution": "Baylor University",
+      "is_presenter": false,
+      "papers": [
+        "Do Index Funds Monitor? Revisited"
+      ]
+    },
+    {
+      "name": "Hyunbok Wee",
+      "institution": "Tulane University",
+      "is_presenter": false,
+      "papers": [
+        "On the Use of Failed Bids in Estimating the Treatment Effects of Mergers and Acquisitions"
+      ]
+    },
+    {
+      "name": "Ingvil Gaarder",
+      "institution": "University of Chicago",
+      "is_presenter": false,
+      "papers": [
+        "Green Waste"
+      ]
+    },
+    {
+      "name": "Ishita Sen",
+      "institution": "Harvard University",
+      "is_presenter": false,
+      "papers": [
+        "Insurance Guaranty Funds"
+      ]
+    },
+    {
+      "name": "Itay Goldstein",
+      "institution": "University of Pennsylvania",
+      "is_presenter": false,
+      "papers": [
+        "Human Edge, Machine Limits: AI-Human Competition in Financial Markets"
+      ]
+    },
+    {
+      "name": "Iwan Meier",
+      "institution": "HEC Montréal",
+      "is_presenter": false,
+      "papers": [
+        "Dirty Business: Transition Risk of Factor Portfolios"
+      ]
+    },
+    {
+      "name": "J. Anthony Cookson",
+      "institution": "Pennsylvania State University",
+      "is_presenter": false,
+      "papers": [
+        "Sentiment About Others"
+      ]
+    },
+    {
+      "name": "Jacelly Cespedes",
+      "institution": "University of Minnesota",
+      "is_presenter": false,
+      "papers": [
+        "Integrating Fragmented Networks: Interoperability in Money and Payments"
+      ]
+    },
+    {
+      "name": "Jaden Chen",
+      "institution": "University of North Carolina-Chapel Hill",
+      "is_presenter": false,
+      "papers": [
+        "Endogenous Misinformation and Source Authentication"
+      ]
+    },
+    {
+      "name": "Jaehoon Jung",
+      "institution": "New York University",
+      "is_presenter": false,
+      "papers": [
+        "Green Moral Hazard: Estimating the Financial and the Real Implications of CEO Incentives"
+      ]
+    },
+    {
+      "name": "Jaewon Choi",
+      "institution": "Seoul National University",
+      "is_presenter": false,
+      "papers": []
+    },
+    {
+      "name": "James Vickery",
+      "institution": "Federal Reserve Bank of Philadelphia",
+      "is_presenter": false,
+      "papers": [
+        "Underwater: Strategic Trading and Risk Management in Bank Securities Portfolios"
+      ]
+    },
+    {
+      "name": "Jan Schneemeier",
+      "institution": "Michigan State University",
+      "is_presenter": false,
+      "papers": [
+        "Ethical Capital, Coordination, and the Correction of Externalities"
+      ]
+    },
+    {
+      "name": "Janet Gao",
+      "institution": "Georgetown University",
+      "is_presenter": false,
+      "papers": [
+        "Politics and the Price of Housing"
+      ]
+    },
+    {
+      "name": "Janghoon Shon",
+      "institution": "University of New South Wales",
+      "is_presenter": false,
+      "papers": [
+        "The Echoes of Muted Political Speech in Financial Speech"
+      ]
+    },
+    {
+      "name": "Jangwoo Lee",
+      "institution": "Chinese University of Hong Kong",
+      "is_presenter": false,
+      "papers": [
+        "Confidentiality and Competition in Concurrent Bargaining"
+      ]
+    },
+    {
+      "name": "Jarrad Harford",
+      "institution": "University of Washington",
+      "is_presenter": false,
+      "papers": []
+    },
+    {
+      "name": "Jason Allen",
+      "institution": "University of Wisconsin-Madison",
+      "is_presenter": false,
+      "papers": [
+        "The Demand for Safe Assets"
+      ]
+    },
+    {
+      "name": "Jason Kotter",
+      "institution": "Brigham Young University",
+      "is_presenter": false,
+      "papers": [
+        "Breaching the Chinese Wall: Cross-Market Information Flow Following Financial Institution Mergers"
+      ]
+    },
+    {
+      "name": "Jason Sandvik",
+      "institution": "University of Arizona",
+      "is_presenter": false,
+      "papers": [
+        "The Glass Ceiling from Day Zero: Path Dependence in Financial Advisors’ Careers"
+      ]
+    },
+    {
+      "name": "Jayoung Nam",
+      "institution": "Southern Methodist University",
+      "is_presenter": false,
+      "papers": [
+        "Cross Trading in the Corporate Bond Market"
+      ]
+    },
+    {
+      "name": "Jean-Edouard Colliard",
+      "institution": "HEC Paris",
+      "is_presenter": false,
+      "papers": []
+    },
+    {
+      "name": "Jeffrey Wurgler",
+      "institution": "New York University",
+      "is_presenter": false,
+      "papers": [
+        "Green Bonds: New Label, Same Projects"
+      ]
+    },
+    {
+      "name": "Jen Brown",
+      "institution": "University of Utah",
+      "is_presenter": false,
+      "papers": []
+    },
+    {
+      "name": "Jennie Bai",
+      "institution": "Georgetown University",
+      "is_presenter": false,
+      "papers": [
+        "Liquidity Flows to Bank-Affiliated Broker Dealers: Insights from Volumes and Prices"
+      ]
+    },
+    {
+      "name": "Jess Cornaggia",
+      "institution": "Pennsylvania State University",
+      "is_presenter": false,
+      "papers": [
+        "Student Debt and the Cinderella Effect",
+        "Unauthorized Immigration and Local Government Finances"
+      ]
+    },
+    {
+      "name": "Jessica Bai",
+      "institution": "Georgetown University",
+      "is_presenter": false,
+      "papers": [
+        "Venture Capital Networks and Cross-Border Startup Knowledge Spillovers"
+      ]
+    },
+    {
+      "name": "Jessica Li",
+      "institution": "University of Chicago",
+      "is_presenter": false,
+      "papers": [
+        "Demand Elasticity in Dynamic Asset Pricing",
+        "Liquidity Flows to Bank-Affiliated Broker Dealers: Insights from Volumes and Prices"
+      ]
+    },
+    {
+      "name": "Jessica Wachter",
+      "institution": "University of Pennsylvania",
+      "is_presenter": false,
+      "papers": [
+        "Forecast-Agnostic Portfolios"
+      ]
+    },
+    {
+      "name": "Jiacui Li",
+      "institution": "University of Utah",
+      "is_presenter": false,
+      "papers": [
+        "On the Recovery and Usage of Demand Elasticities in Dynamic Settings"
+      ]
+    },
+    {
+      "name": "Jiadi Xu",
+      "institution": "University of Wisconsin-Milwaukee",
+      "is_presenter": false,
+      "papers": [
+        "No Margins, No Mission: The Effects of Immigration on the Hospital Sector"
+      ]
+    },
+    {
+      "name": "Jian Li",
+      "institution": "Columbia University",
+      "is_presenter": false,
+      "papers": [
+        "Information-Concealing Credit Architecture"
+      ]
+    },
+    {
+      "name": "Jian Ni",
+      "institution": "Southwestern University of Finance",
+      "is_presenter": false,
+      "papers": [
+        "Cournot Competition, Informational Feedback, and Real Efficiency"
+      ]
+    },
+    {
+      "name": "Jianfeng Yu",
+      "institution": "Tsinghua University",
+      "is_presenter": false,
+      "papers": [
+        "Buy High, Cry Later: Beliefs-driven Cycles of Stock Market Participation"
+      ]
+    },
+    {
+      "name": "Jiatao Liu",
+      "institution": "Xi'an Jiaotong-Liverpool University",
+      "is_presenter": false,
+      "papers": [
+        "The Pricing of Geopolitical Tensions over a Century"
+      ]
+    },
+    {
+      "name": "Jie Cao",
+      "institution": "Hong Kong Polytechnic University",
+      "is_presenter": false,
+      "papers": [
+        "The Options Market Pricing of Workforce Risk"
+      ]
+    },
+    {
+      "name": "Jincheng Tong",
+      "institution": "University of Toronto",
+      "is_presenter": false,
+      "papers": [
+        "State Ownership, Asset Prices, and Monetary Policy Transmission: A Tale of Two Sectors",
+        "Stocks for the Long Run or Liquidity? Tax Data Evidence and Portfolio Choice Implications"
+      ]
+    },
+    {
+      "name": "Jing He",
+      "institution": "Renmin University of China",
+      "is_presenter": false,
+      "papers": [
+        "Climate Policy Abroad, Emissions at Home: Pollution Reshoring by U.S. Multinationals"
+      ]
+    },
+    {
+      "name": "Jinrui Wang",
+      "institution": "University of Chicago",
+      "is_presenter": false,
+      "papers": [
+        "The Hidden Cost of Stock Market Concentration: When Funds Hit Regulatory Limits"
+      ]
+    },
+    {
+      "name": "Joan Farre-Mensa",
+      "institution": "University of Illinois-Chicago",
+      "is_presenter": false,
+      "papers": [
+        "Playing the Patent Lottery"
+      ]
+    },
+    {
+      "name": "Joao Granja",
+      "institution": "University of Chicago",
+      "is_presenter": false,
+      "papers": [
+        "Underwater: Strategic Trading and Risk Management in Bank Securities Portfolios",
+        "Banks as Stewards"
+      ]
+    },
+    {
+      "name": "Joel Peress",
+      "institution": "INSEAD",
+      "is_presenter": false,
+      "papers": [
+        "Learning About Discount Rates"
+      ]
+    },
+    {
+      "name": "Johan Cassel",
+      "institution": "Vanderbilt University",
+      "is_presenter": false,
+      "papers": [
+        "Industrial Policy via Venture Capital"
+      ]
+    },
+    {
+      "name": "Johannes Jaspersen",
+      "institution": "Ludwig-Maximilian University of Munich",
+      "is_presenter": false,
+      "papers": [
+        "Playing the Patent Lottery"
+      ]
+    },
+    {
+      "name": "John Barry",
+      "institution": "Rice University",
+      "is_presenter": false,
+      "papers": [
+        "Green Moral Hazard: Estimating the Financial and the Real Implications of CEO Incentives"
+      ]
+    },
+    {
+      "name": "John Bizjak",
+      "institution": "Texas Christian University",
+      "is_presenter": false,
+      "papers": [
+        "Discretionary Adjustments in Relative Performance Awards"
+      ]
+    },
+    {
+      "name": "John Chi-Fong Kuong",
+      "institution": "Chinese University of Hong Kong",
+      "is_presenter": false,
+      "papers": [
+        "Sustaining Trading Relationships with Lemons"
+      ]
+    },
+    {
+      "name": "John Griffin",
+      "institution": "University of Texas-Austin",
+      "is_presenter": false,
+      "papers": [
+        "What Constrains Medicare Fraud? The Role of Firm Culture in Nursing Homes"
+      ]
+    },
+    {
+      "name": "John Shim",
+      "institution": "University of Notre Dame",
+      "is_presenter": false,
+      "papers": [
+        "Latency and the Look-Ahead Bias in Trade and Quote Data"
+      ]
+    },
+    {
+      "name": "Jonathan Brogaard",
+      "institution": "University of Utah",
+      "is_presenter": false,
+      "papers": [
+        "The Hidden Cost of Stock Market Concentration: When Funds Hit Regulatory Limits"
+      ]
+    },
+    {
+      "name": "Jonathan Payne",
+      "institution": "Princeton University",
+      "is_presenter": false,
+      "papers": [
+        "The Costs of Financial Crises in the United States"
+      ]
+    },
+    {
+      "name": "Jonathan Reuter",
+      "institution": "Boston College",
+      "is_presenter": false,
+      "papers": []
+    },
+    {
+      "name": "Jonathan Wallen",
+      "institution": "Harvard University",
+      "is_presenter": false,
+      "papers": [
+        "What Treasury Auctions Reveal About Investor Demand",
+        "What Do Bank Trading Desks Do?"
+      ]
+    },
+    {
+      "name": "Jordan Richmond",
+      "institution": "University of Maryland",
+      "is_presenter": false,
+      "papers": [
+        "Buyouts with Payouts: The Impacts of Private Equity on Workers and Owners"
+      ]
+    },
+    {
+      "name": "Jorge Abad",
+      "institution": "CEMFI",
+      "is_presenter": false,
+      "papers": [
+        "The Heterogeneous Bank Lending Channel of Monetary Policy"
+      ]
+    },
+    {
+      "name": "Joseph Hoon",
+      "institution": "National University of Singapore",
+      "is_presenter": false,
+      "papers": [
+        "The Costs of Financial Crises in the United States"
+      ]
+    },
+    {
+      "name": "Joseph Pacelli",
+      "institution": "Harvard University",
+      "is_presenter": false,
+      "papers": [
+        "The Echoes of Muted Political Speech in Financial Speech"
+      ]
+    },
+    {
+      "name": "Josh Lerner",
+      "institution": "Harvard University",
+      "is_presenter": false,
+      "papers": [
+        "How Do Global Investors Make Decisions? Evidence from Venture Capital and Private Equity"
+      ]
+    },
+    {
+      "name": "Juan Sotes-Paladino",
+      "institution": "Universidad de los Andes",
+      "is_presenter": false,
+      "papers": [
+        "Relative Performance Evaluation for Asset Managers: A Quantitative Assessment"
+      ]
+    },
+    {
+      "name": "Jue Ren",
+      "institution": "Texas Christian University",
+      "is_presenter": false,
+      "papers": [
+        "Discretionary Adjustments in Relative Performance Awards"
+      ]
+    },
+    {
+      "name": "Jules van Binsbergen",
+      "institution": "University of Pennsylvania",
+      "is_presenter": false,
+      "papers": [
+        "How (Not) to Identify Demand Elasticities in Dynamic Asset Markets",
+        "An Asset-Price Centric New Keynesian Model"
+      ]
+    },
+    {
+      "name": "Julia Selgrad",
+      "institution": "University of Chicago",
+      "is_presenter": false,
+      "papers": [
+        "Monetary Policy and Investment Plans"
+      ]
+    },
+    {
+      "name": "Juliane Begenau",
+      "institution": "Stanford University",
+      "is_presenter": false,
+      "papers": [
+        "Asset Sorting in Private Equity"
+      ]
+    },
+    {
+      "name": "Julie Zhiyu Fu",
+      "institution": "Washington University-St. Louis",
+      "is_presenter": false,
+      "papers": [
+        "Global Investors in Local-Currency Bond Markets: Implications for Bond Yields and Exchange Rates"
+      ]
+    },
+    {
+      "name": "Jun Chen",
+      "institution": "University of Illinois-Chicago",
+      "is_presenter": false,
+      "papers": [
+        "Anti-Harassment Policy and the Startup Labor Market"
+      ]
+    },
+    {
+      "name": "Jun Li",
+      "institution": "University of Texas-Dallas",
+      "is_presenter": false,
+      "papers": [
+        "Asset Growth Effect and Q Theory of Investment"
+      ]
+    },
+    {
+      "name": "Jun Pan",
+      "institution": "Shanghai Jiao Tong University",
+      "is_presenter": false,
+      "papers": []
+    },
+    {
+      "name": "Jun Wu",
+      "institution": "University of Pennsylvania",
+      "is_presenter": false,
+      "papers": [
+        "Latency and the Look-Ahead Bias in Trade and Quote Data"
+      ]
+    },
+    {
+      "name": "Junko Oguri",
+      "institution": "Northwestern University",
+      "is_presenter": false,
+      "papers": [
+        "Ample Reserves for Whom? The Role of Foreign Banks in U.S. Monetary Policy Implementation"
+      ]
+    },
+    {
+      "name": "Karsten Müller",
+      "institution": "National University of Singapore",
+      "is_presenter": false,
+      "papers": [
+        "The Costs of Financial Crises in the United States"
+      ]
+    },
+    {
+      "name": "Katharina Lewellen",
+      "institution": "Dartmouth College",
+      "is_presenter": false,
+      "papers": [
+        "No Margins, No Mission: The Effects of Immigration on the Hospital Sector"
+      ]
+    },
+    {
+      "name": "Kathleen Hanley",
+      "institution": "Lehigh University",
+      "is_presenter": false,
+      "papers": [
+        "Patent Disclosure and Reliance on External Financing"
+      ]
+    },
+    {
+      "name": "Kay Jowers",
+      "institution": "Duke University",
+      "is_presenter": false,
+      "papers": [
+        "Discrimination During Eviction Moratoria"
+      ]
+    },
+    {
+      "name": "Kerry Siani",
+      "institution": "Massachusetts Institute of Technology",
+      "is_presenter": false,
+      "papers": [
+        "Monetary Policy and Investment Plans",
+        "The Global Credit Cycle"
+      ]
+    },
+    {
+      "name": "Kevin Mullally",
+      "institution": "University of Central Florida",
+      "is_presenter": false,
+      "papers": [
+        "Credit Where It's Not Due: Misbenchmarking by Active Bond Funds"
+      ]
+    },
+    {
+      "name": "Kimberly Cornaggia",
+      "institution": "Pennsylvania State University",
+      "is_presenter": false,
+      "papers": [
+        "Student Debt and the Cinderella Effect",
+        "Unauthorized Immigration and Local Government Finances"
+      ]
+    },
+    {
+      "name": "Kristian Blickle",
+      "institution": "Federal Reserve Bank of New York",
+      "is_presenter": false,
+      "papers": [
+        "Banks as Stewards"
+      ]
+    },
+    {
+      "name": "Kristine Hankins",
+      "institution": "University of Kentucky",
+      "is_presenter": false,
+      "papers": [
+        "Driving a Bargain: Negotiation Skill and Price Dispersion"
+      ]
+    },
+    {
+      "name": "Kristy Jansen",
+      "institution": "University of Southern California",
+      "is_presenter": false,
+      "papers": [
+        "Granular Treasury Demand with Arbitrageurs"
+      ]
+    },
+    {
+      "name": "Kuntara Pukthuanthong",
+      "institution": "University of Missouri",
+      "is_presenter": false,
+      "papers": [
+        "Haven’t We Seen This Before? Return Predictions from 200 Years of News"
+      ]
+    },
+    {
+      "name": "Kyle Zimmerschied",
+      "institution": "University of Missouri",
+      "is_presenter": false,
+      "papers": [
+        "Does Fund Size Affect Private Equity Performance? Evidence from Donations to Private Universities"
+      ]
+    },
+    {
+      "name": "Lakshmi Naaraayanan",
+      "institution": "London Business School",
+      "is_presenter": false,
+      "papers": [
+        "Politics and the Price of Housing"
+      ]
+    },
+    {
+      "name": "Lara Loewenstein",
+      "institution": "Federal Reserve Bank of Cleveland",
+      "is_presenter": false,
+      "papers": [
+        "Is There a Puzzle in Underwater Mortgage Default?"
+      ]
+    },
+    {
+      "name": "Lars Lochstoer",
+      "institution": "University of California-Los Angeles",
+      "is_presenter": false,
+      "papers": [
+        "Household Consumption Forecast Errors and Self-Control Risk",
+        "Innovation-Driven Contractions: A Missing Link for Asset Pricing Puzzles"
+      ]
+    },
+    {
+      "name": "Lars-Alexander Kuehn",
+      "institution": "Carnegie Mellon University",
+      "is_presenter": false,
+      "papers": [
+        "CDX Markets, Time-Varying Fear, and Corporate Leverage"
+      ]
+    },
+    {
+      "name": "Laura Starks",
+      "institution": "University of Texas-Austin",
+      "is_presenter": false,
+      "papers": [
+        "Uncertain Uncertainty"
+      ]
+    },
+    {
+      "name": "Lauren Cohen",
+      "institution": "Harvard University",
+      "is_presenter": false,
+      "papers": [
+        "Mimicking Finance"
+      ]
+    },
+    {
+      "name": "Lawrence Jin",
+      "institution": "Cornell University",
+      "is_presenter": false,
+      "papers": []
+    },
+    {
+      "name": "Lawrence Schmidt",
+      "institution": "Massachusetts Institute of Technology",
+      "is_presenter": false,
+      "papers": [
+        "The Design of Retirement Plan Match Schedules"
+      ]
+    },
+    {
+      "name": "Leland Bybee",
+      "institution": "University of Chicago",
+      "is_presenter": false,
+      "papers": [
+        "Robo-Advising Meets Large Language Models: Educating Investors on Alpha and Beta of Mutual Funds and Stocks"
+      ]
+    },
+    {
+      "name": "Leonardo Elias",
+      "institution": "Federal Reserve Bank of New York",
+      "is_presenter": false,
+      "papers": [
+        "The Global Credit Cycle"
+      ]
+    },
+    {
+      "name": "Leonel Drukker",
+      "institution": "University of California-Berkeley",
+      "is_presenter": false,
+      "papers": [
+        "Do Lower Mortgage Rates Benefit First-Time Homebuyers?"
+      ]
+    },
+    {
+      "name": "Leonid Kogan",
+      "institution": "Massachusetts Institute of Technology",
+      "is_presenter": false,
+      "papers": [
+        "Asset Growth Effect and Q Theory of Investment"
+      ]
+    },
+    {
+      "name": "Leonie Braeuer",
+      "institution": "University of Geneva",
+      "is_presenter": false,
+      "papers": [
+        "Exchange Rate Expectations and Currency Demand"
+      ]
+    },
+    {
+      "name": "Leyla Jianyu Han",
+      "institution": "Boston University",
+      "is_presenter": false,
+      "papers": [
+        "Macroeconomic Announcements and the Repricing of Earnings Risk"
+      ]
+    },
+    {
+      "name": "Lina Han",
+      "institution": "University of Massachusetts-Amherst",
+      "is_presenter": false,
+      "papers": [
+        "Cross Trading in the Corporate Bond Market"
+      ]
+    },
+    {
+      "name": "Lina Lu",
+      "institution": "Federal Reserve Bank of Boston",
+      "is_presenter": false,
+      "papers": [
+        "What Do Bank Trading Desks Do?"
+      ]
+    },
+    {
+      "name": "Lingdi Xu",
+      "institution": "Harvard University",
+      "is_presenter": false,
+      "papers": [
+        "What Treasury Auctions Reveal About Investor Demand"
+      ]
+    },
+    {
+      "name": "Lingling Wang",
+      "institution": "University of Connecticut",
+      "is_presenter": false,
+      "papers": [
+        "Adjusting CEO Pay When Rules Re-present Pay"
+      ]
+    },
+    {
+      "name": "Liu Ee Chia",
+      "institution": "National University of Singapore",
+      "is_presenter": false,
+      "papers": [
+        "Misperceptions and Ordeals in Consumer Bankruptcy"
+      ]
+    },
+    {
+      "name": "Liyan Yang",
+      "institution": "University of Toronto",
+      "is_presenter": false,
+      "papers": [
+        "Human Edge, Machine Limits: AI-Human Competition in Financial Markets",
+        "Simplifying Auction Designs via Market Feedback"
+      ]
+    },
+    {
+      "name": "Lorena Keller",
+      "institution": "Texas A&M University",
+      "is_presenter": false,
+      "papers": [
+        "Global Investors in Local-Currency Bond Markets: Implications for Bond Yields and Exchange Rates"
+      ]
+    },
+    {
+      "name": "Lorenzo Garlappi",
+      "institution": "University of British Columbia",
+      "is_presenter": false,
+      "papers": [
+        "Fiscal Insurance and the Pricing of Government Debt"
+      ]
+    },
+    {
+      "name": "Lubos Pastor",
+      "institution": "University of Chicago",
+      "is_presenter": false,
+      "papers": [
+        "The Hidden Cost of Stock Market Concentration: When Funds Hit Regulatory Limits"
+      ]
+    },
+    {
+      "name": "Luca Benzoni",
+      "institution": "Federal Reserve Bank of Chicago",
+      "is_presenter": false,
+      "papers": [
+        "CDX Markets, Time-Varying Fear, and Corporate Leverage"
+      ]
+    },
+    {
+      "name": "Lucian Taylor",
+      "institution": "University of Pennsylvania",
+      "is_presenter": false,
+      "papers": [
+        "Green Waste"
+      ]
+    },
+    {
+      "name": "Lukas Schmid",
+      "institution": "University of Southern California",
+      "is_presenter": false,
+      "papers": [
+        "Granular Treasury Demand with Arbitrageurs",
+        "The Austerity Threshold"
+      ]
+    },
+    {
+      "name": "Maarten Meeuwis",
+      "institution": "Washington University-St. Louis",
+      "is_presenter": false,
+      "papers": [
+        "Financial Advisors and Retirees’ Risk-Taking"
+      ]
+    },
+    {
+      "name": "Magne Mogstad",
+      "institution": "University of Chicago",
+      "is_presenter": false,
+      "papers": [
+        "Green Waste"
+      ]
+    },
+    {
+      "name": "Mahyar Kargar",
+      "institution": "University of Illinois-Urbana-Champaign",
+      "is_presenter": false,
+      "papers": [
+        "On the Recovery and Usage of Demand Elasticities in Dynamic Settings"
+      ]
+    },
+    {
+      "name": "Manuel Adelino",
+      "institution": "Duke University",
+      "is_presenter": false,
+      "papers": [
+        "Interest Rate Pass-Through With Adjustable Rate Mortgages"
+      ]
+    },
+    {
+      "name": "Marcio Cruz",
+      "institution": "International Finance Corporation",
+      "is_presenter": false,
+      "papers": [
+        "How Do Global Investors Make Decisions? Evidence from Venture Capital and Private Equity"
+      ]
+    },
+    {
+      "name": "Marco Grotteria",
+      "institution": "London Business School",
+      "is_presenter": false,
+      "papers": [
+        "Politics and the Price of Housing"
+      ]
+    },
+    {
+      "name": "Marco Loseto",
+      "institution": "Università Bocconi",
+      "is_presenter": false,
+      "papers": [
+        "Default Options and Market Power: Evidence from Target-Date Funds"
+      ]
+    },
+    {
+      "name": "Marcus Hober",
+      "institution": "Stockholm School of Economics",
+      "is_presenter": false,
+      "papers": [
+        "Beyond ESG: Executive Pay Metrics and Shareholder Support"
+      ]
+    },
+    {
+      "name": "Margarita Tsoutsoura",
+      "institution": "Washington University-St. Louis",
+      "is_presenter": false,
+      "papers": [
+        "Trickle-Down Ideology:  How CEO Politics Shape the Workforce"
+      ]
+    },
+    {
+      "name": "Maria Chaderina",
+      "institution": "University of Oregon",
+      "is_presenter": false,
+      "papers": [
+        "Trading Against Expert Dealers Under Limited Information Spillovers"
+      ]
+    },
+    {
+      "name": "Mariana Pereira-Lopez",
+      "institution": "International Finance Corporation",
+      "is_presenter": false,
+      "papers": [
+        "How Do Global Investors Make Decisions? Evidence from Venture Capital and Private Equity"
+      ]
+    },
+    {
+      "name": "Mariano Croce",
+      "institution": "Università Bocconi",
+      "is_presenter": false,
+      "papers": [
+        "Green Coins"
+      ]
+    },
+    {
+      "name": "Mariassunta Giannetti",
+      "institution": "Stockholm School of Economics",
+      "is_presenter": false,
+      "papers": [
+        "Beyond ESG: Executive Pay Metrics and Shareholder Support"
+      ]
+    },
+    {
+      "name": "Marina Gertsberg",
+      "institution": "University of Melbourne",
+      "is_presenter": false,
+      "papers": [
+        "Anti-Harassment Policy and the Startup Labor Market"
+      ]
+    },
+    {
+      "name": "Marius Guenzel",
+      "institution": "University of Pennsylvania",
+      "is_presenter": false,
+      "papers": [
+        "Valuation Models"
+      ]
+    },
+    {
+      "name": "Markus Ibert",
+      "institution": "Copenhagen Business School",
+      "is_presenter": false,
+      "papers": [
+        "Fading-Memory Expectations in Equity Markets",
+        "Tactical Asset Allocations of Large Asset Managers"
+      ]
+    },
+    {
+      "name": "Martin Aragoneses",
+      "institution": "INSEAD",
+      "is_presenter": false,
+      "papers": [
+        "Industrial Policy via Venture Capital"
+      ]
+    },
+    {
+      "name": "Martin Szydlowski",
+      "institution": "Hong Kong University of Science & Technology",
+      "is_presenter": false,
+      "papers": [
+        "Trading against Algorithms: Price Dynamics and Risk-sharing in a Market with Q-Learners"
+      ]
+    },
+    {
+      "name": "Maryam Farboodi",
+      "institution": "Massachusetts Institute of Technology",
+      "is_presenter": false,
+      "papers": [
+        "Equilibrium Spillover of Big Data",
+        "Natural Centralization in Decentralized Finance"
+      ]
+    },
+    {
+      "name": "Matteo Benetton",
+      "institution": "University of California-Berkeley",
+      "is_presenter": false,
+      "papers": [
+        "Deposit Competition Beyond Rates"
+      ]
+    },
+    {
+      "name": "Matteo Crosignani",
+      "institution": "Federal Reserve Bank of New York",
+      "is_presenter": false,
+      "papers": [
+        "Extend-and-Pretend in the U.S. CRE Market"
+      ]
+    },
+    {
+      "name": "Matteo Leombroni",
+      "institution": "Boston College",
+      "is_presenter": false,
+      "papers": [
+        "Risk-Based Interest Rate Expectations",
+        "What Does It Take? Quantifying Cross-Country Transfers in the Eurozone"
+      ]
+    },
+    {
+      "name": "Matthew Akuzawa",
+      "institution": "Massachusetts Institute of Technology",
+      "is_presenter": false,
+      "papers": [
+        "AI Financial Advice: Supply, Demand, and Life Cycle Implications"
+      ]
+    },
+    {
+      "name": "Matthew Baron",
+      "institution": "Georgetown University",
+      "is_presenter": false,
+      "papers": [
+        "Credit Crunch in Housing Under Regulation Q",
+        "The Costs of Financial Crises in the United States"
+      ]
+    },
+    {
+      "name": "Matthew Denes",
+      "institution": "Carnegie Mellon University",
+      "is_presenter": false,
+      "papers": []
+    },
+    {
+      "name": "Matthew Pierson",
+      "institution": "University of Pennsylvania",
+      "is_presenter": false,
+      "papers": [
+        "Latency and the Look-Ahead Bias in Trade and Quote Data"
+      ]
+    },
+    {
+      "name": "Matthew Ringgenberg",
+      "institution": "University of Utah",
+      "is_presenter": false,
+      "papers": []
+    },
+    {
+      "name": "Matthew Smith",
+      "institution": "U.S. Department of the Treasury",
+      "is_presenter": false,
+      "papers": [
+        "Buyouts with Payouts: The Impacts of Private Equity on Workers and Owners"
+      ]
+    },
+    {
+      "name": "Matthias Fleckenstein",
+      "institution": "University of Delaware",
+      "is_presenter": false,
+      "papers": [
+        "The Debt Ceiling's Disruptive Impact: Evidence from Many Markets",
+        "Valuing Sticky Deposits"
+      ]
+    },
+    {
+      "name": "Mauricio Villamizar Villegas",
+      "institution": "Banco de la República (The Central Bank of Colombia)",
+      "is_presenter": false,
+      "papers": [
+        "Global Investors in Local-Currency Bond Markets: Implications for Bond Yields and Exchange Rates"
+      ]
+    },
+    {
+      "name": "Maxime Bonelli",
+      "institution": "London Business School",
+      "is_presenter": false,
+      "papers": [
+        "Mimicking Finance"
+      ]
+    },
+    {
+      "name": "Merih Sevilir",
+      "institution": "Halle Institute for Economic Research",
+      "is_presenter": false,
+      "papers": []
+    },
+    {
+      "name": "Miao (Ben) Zhang",
+      "institution": "University of Southern California",
+      "is_presenter": false,
+      "papers": [
+        "Haven’t We Seen This Before? Return Predictions from 200 Years of News"
+      ]
+    },
+    {
+      "name": "Miao Ben Zhang",
+      "institution": "University of Southern California",
+      "is_presenter": false,
+      "papers": [
+        "Investing in Human Capital Incubation"
+      ]
+    },
+    {
+      "name": "Michael Boutros",
+      "institution": "University of Toronto",
+      "is_presenter": false,
+      "papers": [
+        "The Design of Retirement Plan Match Schedules"
+      ]
+    },
+    {
+      "name": "Michael McMahon",
+      "institution": "University of Oxford",
+      "is_presenter": false,
+      "papers": [
+        "Did I Make Myself Clear? The Fed and the Market in the Post-2020 Framework Period"
+      ]
+    },
+    {
+      "name": "Michael Sockin",
+      "institution": "University of Texas-Austin",
+      "is_presenter": false,
+      "papers": [
+        "Building Voice in Socially Responsible Investing",
+        "Natural Centralization in Decentralized Finance"
+      ]
+    },
+    {
+      "name": "Michael Woeppel",
+      "institution": "Indiana University",
+      "is_presenter": false,
+      "papers": [
+        "On the Use of Failed Bids in Estimating the Treatment Effects of Mergers and Acquisitions"
+      ]
+    },
+    {
+      "name": "Michael Young",
+      "institution": "University of Missouri",
+      "is_presenter": false,
+      "papers": [
+        "Credit Where It's Not Due: Misbenchmarking by Active Bond Funds"
+      ]
+    },
+    {
+      "name": "Michaela Pagel",
+      "institution": "Washington University-St. Louis",
+      "is_presenter": false,
+      "papers": [
+        "Social Transmission of Consumption",
+        "Consumer Surveillance and Financial Fraud"
+      ]
+    },
+    {
+      "name": "Michele Dathan",
+      "institution": "Federal Reserve Board of Governors",
+      "is_presenter": false,
+      "papers": [
+        "Credit Where It's Not Due: Misbenchmarking by Active Bond Funds"
+      ]
+    },
+    {
+      "name": "Miguel Ferreira",
+      "institution": "Universidade Nova de Lisboa",
+      "is_presenter": false,
+      "papers": [
+        "Interest Rate Pass-Through With Adjustable Rate Mortgages"
+      ]
+    },
+    {
+      "name": "Mihai Ion",
+      "institution": "University of Oklahoma",
+      "is_presenter": false,
+      "papers": [
+        "Asset Growth Effect and Q Theory of Investment"
+      ]
+    },
+    {
+      "name": "Mike Cooper",
+      "institution": "University of Utah",
+      "is_presenter": false,
+      "papers": []
+    },
+    {
+      "name": "Minnie Cui",
+      "institution": "University of Wisconsin-Madison",
+      "is_presenter": false,
+      "papers": [
+        "Adverse Selection and Learning in Consumer Credit Markets"
+      ]
+    },
+    {
+      "name": "Moqi Xu",
+      "institution": "Queen Mary University of London",
+      "is_presenter": false,
+      "papers": []
+    },
+    {
+      "name": "Morten Grindaker",
+      "institution": "BI Norwegian Business School",
+      "is_presenter": false,
+      "papers": [
+        "Green Waste"
+      ]
+    },
+    {
+      "name": "Murillo Campello",
+      "institution": "University of Florida",
+      "is_presenter": false,
+      "papers": [
+        "Entrepreneurship on a Safety Net: Evidence from the World’s Largest Cash Transfer Program",
+        "Leveraged Loans and the Transmission of Monetary Policy"
+      ]
+    },
+    {
+      "name": "Nathaniel Pancost",
+      "institution": "University of Texas-Austin",
+      "is_presenter": false,
+      "papers": [
+        "Deposit Competition Beyond Rates"
+      ]
+    },
+    {
+      "name": "Naveen Gondhi",
+      "institution": "INSEAD",
+      "is_presenter": false,
+      "papers": [
+        "Fading-Memory Expectations in Equity Markets",
+        "Learning About Discount Rates"
+      ]
+    },
+    {
+      "name": "Navid Akbaripour",
+      "institution": "Stockholm School of Economics",
+      "is_presenter": false,
+      "papers": [
+        "Breaching the Chinese Wall: Cross-Market Information Flow Following Financial Institution Mergers"
+      ]
+    },
+    {
+      "name": "Naz Koont",
+      "institution": "Stanford University",
+      "is_presenter": false,
+      "papers": [
+        "Large Depositors, Retail Depositors, and the Deposits Channel of Monetary Policy"
+      ]
+    },
+    {
+      "name": "Neng Wang",
+      "institution": "Columbia University",
+      "is_presenter": false,
+      "papers": [
+        "Climate Disasters and Intergenerational Equity: A Fiscal Rule for Sustainable Development"
+      ]
+    },
+    {
+      "name": "Nick Bollen",
+      "institution": "Vanderbilt University",
+      "is_presenter": false,
+      "papers": [
+        "Asset Reclassification and Mutual Fund Flows"
+      ]
+    },
+    {
+      "name": "Nickolay Gantchev",
+      "institution": "University of Virginia",
+      "is_presenter": false,
+      "papers": [
+        "Beyond ESG: Executive Pay Metrics and Shareholder Support"
+      ]
+    },
+    {
+      "name": "Nicolas Guinez",
+      "institution": "Università Bocconi",
+      "is_presenter": false,
+      "papers": [
+        "Green Coins"
+      ]
+    },
+    {
+      "name": "Nina Boyarchenko",
+      "institution": "Federal Reserve Bank of New York",
+      "is_presenter": false,
+      "papers": [
+        "The Global Credit Cycle"
+      ]
+    },
+    {
+      "name": "Noah Lyman",
+      "institution": "University of Warwick",
+      "is_presenter": false,
+      "papers": [
+        "Default Options and Market Power: Evidence from Target-Date Funds"
+      ]
+    },
+    {
+      "name": "Noah Stoffman",
+      "institution": "Indiana University",
+      "is_presenter": false,
+      "papers": [
+        "Financial Advisors and Retirees’ Risk-Taking"
+      ]
+    },
+    {
+      "name": "Ofer Eldar",
+      "institution": "University of California-Berkeley",
+      "is_presenter": false,
+      "papers": [
+        "Deal Terms in Takeovers"
+      ]
+    },
+    {
+      "name": "Olivier Dessaint",
+      "institution": "INSEAD",
+      "is_presenter": false,
+      "papers": [
+        "Learning About Discount Rates"
+      ]
+    },
+    {
+      "name": "Pablo Azar",
+      "institution": "Federal Reserve Bank of New York",
+      "is_presenter": false,
+      "papers": [
+        "Natural Centralization in Decentralized Finance"
+      ]
+    },
+    {
+      "name": "Pablo Kurlat",
+      "institution": "University of Southern California",
+      "is_presenter": false,
+      "papers": [
+        "Equilibrium Spillover of Big Data"
+      ]
+    },
+    {
+      "name": "Parinitha Sastry",
+      "institution": "University of Pennsylvania",
+      "is_presenter": false,
+      "papers": [
+        "Insurance Guaranty Funds",
+        "Banks as Stewards"
+      ]
+    },
+    {
+      "name": "Patricio Toro",
+      "institution": "Central Bank of Chile",
+      "is_presenter": false,
+      "papers": [
+        "Debt and Liquid Wealth: Evidence from Pension Fund Withdrawals"
+      ]
+    },
+    {
+      "name": "Patrick Adams",
+      "institution": "Massachusetts Institute of Technology",
+      "is_presenter": false,
+      "papers": [
+        "Stocks for the Long Run or Liquidity? Tax Data Evidence and Portfolio Choice Implications"
+      ]
+    },
+    {
+      "name": "Patrick Blonien",
+      "institution": "Carnegie Mellon University",
+      "is_presenter": false,
+      "papers": [
+        "Is 24/7 Trading Better?"
+      ]
+    },
+    {
+      "name": "Paul Décaire",
+      "institution": "Arizona State University",
+      "is_presenter": false,
+      "papers": [
+        "Value, Values, and Opportunities in Corporate Environmental Practices",
+        "Valuation Models"
+      ]
+    },
+    {
+      "name": "Paul Ehling",
+      "institution": "BI Norwegian Business School",
+      "is_presenter": false,
+      "papers": [
+        "Buy High, Cry Later: Beliefs-driven Cycles of Stock Market Participation"
+      ]
+    },
+    {
+      "name": "Paul Goldsmith-Pinkham",
+      "institution": "Yale University",
+      "is_presenter": false,
+      "papers": [
+        "Causal Inference in Financial Event Studies"
+      ]
+    },
+    {
+      "name": "Paul Schmelzing",
+      "institution": "Boston College",
+      "is_presenter": false,
+      "papers": [
+        "Global Housing Returns, \"Backcasting Finance\", and the Emergence of the Safe Asset, 1465-2025"
+      ]
+    },
+    {
+      "name": "Paul Willen",
+      "institution": "Federal Reserve Bank of Boston",
+      "is_presenter": false,
+      "papers": [
+        "Is There a Puzzle in Underwater Mortgage Default?"
+      ]
+    },
+    {
+      "name": "Pauline Lam",
+      "institution": "New York University",
+      "is_presenter": false,
+      "papers": [
+        "Green Bonds: New Label, Same Projects"
+      ]
+    },
+    {
+      "name": "Pauline Liang",
+      "institution": "Stanford University",
+      "is_presenter": false,
+      "papers": [
+        "Credit Crunch in Housing Under Regulation Q"
+      ]
+    },
+    {
+      "name": "Pavel Zryumov",
+      "institution": "University of Rochester",
+      "is_presenter": false,
+      "papers": [
+        "Equilibrium Spillover of Big Data"
+      ]
+    },
+    {
+      "name": "Paymon Khorrami",
+      "institution": "Duke University",
+      "is_presenter": false,
+      "papers": [
+        "A Trilemma for Asset Demand Estimation"
+      ]
+    },
+    {
+      "name": "Pengfei Sui",
+      "institution": "Chinese University of Hong Kong-Shenzhen",
+      "is_presenter": false,
+      "papers": [
+        "Similarity in Financial Markets"
+      ]
+    },
+    {
+      "name": "Peter Kondor",
+      "institution": "London School of Economics and Political Science",
+      "is_presenter": false,
+      "papers": [
+        "Demand Elasticity in Dynamic Asset Pricing",
+        "Equilibrium Spillover of Big Data"
+      ]
+    },
+    {
+      "name": "Petra Sinagl",
+      "institution": "University of Iowa",
+      "is_presenter": false,
+      "papers": [
+        "Asset Pricing with the Awareness of New Risks"
+      ]
+    },
+    {
+      "name": "Philip Bond",
+      "institution": "University of Washington",
+      "is_presenter": false,
+      "papers": [
+        "(Ir)responsible Takeovers"
+      ]
+    },
+    {
+      "name": "Philipp Illeditsch",
+      "institution": "Texas A&M University",
+      "is_presenter": false,
+      "papers": [
+        "Asset Pricing with the Awareness of New Risks"
+      ]
+    },
+    {
+      "name": "Philippe van der Beck",
+      "institution": "Harvard University",
+      "is_presenter": false,
+      "papers": [
+        "How (Not) to Identify Demand Elasticities in Dynamic Asset Markets",
+        "From Numbers to Words: Breaking Down Institutional Beliefs"
+      ]
+    },
+    {
+      "name": "Pierre De Leo",
+      "institution": "University of Maryland",
+      "is_presenter": false,
+      "papers": [
+        "Global Investors in Local-Currency Bond Markets: Implications for Bond Yields and Exchange Rates"
+      ]
+    },
+    {
+      "name": "Qiang Wang",
+      "institution": "University of Calgary",
+      "is_presenter": false,
+      "papers": [
+        "Student Debt and the Cinderella Effect"
+      ]
+    },
+    {
+      "name": "Qianqian Yu",
+      "institution": "Lehigh University",
+      "is_presenter": false,
+      "papers": [
+        "Patent Disclosure and Reliance on External Financing"
+      ]
+    },
+    {
+      "name": "Qifei Zhu",
+      "institution": "National University of Singapore",
+      "is_presenter": false,
+      "papers": [
+        "Credit Where It's Not Due: Misbenchmarking by Active Bond Funds"
+      ]
+    },
+    {
+      "name": "Qihui Hu",
+      "institution": "Carnegie Mellon University",
+      "is_presenter": false,
+      "papers": [
+        "Discrimination During Eviction Moratoria"
+      ]
+    },
+    {
+      "name": "Qiping Xu",
+      "institution": "University of Illinois-Urbana-Champaign",
+      "is_presenter": false,
+      "papers": [
+        "Trickle-Down Ideology:  How CEO Politics Shape the Workforce",
+        "Monetary Policy and Investment Plans"
+      ]
+    },
+    {
+      "name": "Qiyuan Peng",
+      "institution": "University of Dayton",
+      "is_presenter": false,
+      "papers": [
+        "Adjusting CEO Pay When Rules Re-present Pay"
+      ]
+    },
+    {
+      "name": "Quinn Maingi",
+      "institution": "University of Southern California",
+      "is_presenter": false,
+      "papers": [
+        "Credit Without Proximity: Informational Frictions and Unequal Gains from Technology"
+      ]
+    },
+    {
+      "name": "Quoc Nguyen",
+      "institution": "DePaul University",
+      "is_presenter": false,
+      "papers": [
+        "Mimicking Finance"
+      ]
+    },
+    {
+      "name": "Raghuram Rajan",
+      "institution": "University of Chicago",
+      "is_presenter": false,
+      "papers": [
+        "When is Less More? Bank Arrangements for Liquidity vs Central Bank Support"
+      ]
+    },
+    {
+      "name": "Ralf Meisenzahl",
+      "institution": "Federal Reserve Bank of Chicago",
+      "is_presenter": false,
+      "papers": [
+        "Leveraged Loans and the Transmission of Monetary Policy"
+      ]
+    },
+    {
+      "name": "Raluca Roman",
+      "institution": "Federal Reserve Bank of Philadelphia",
+      "is_presenter": false,
+      "papers": [
+        "\"No-Interest\" Advertising in High-Interest Loan Markets"
+      ]
+    },
+    {
+      "name": "Raman Uppal",
+      "institution": "EDHEC Business School",
+      "is_presenter": false,
+      "papers": [
+        "Rethinking Mutual Fund Performance: From Traditional Alpha to Achievable Alpha"
+      ]
+    },
+    {
+      "name": "Ravi Jagannathan",
+      "institution": "Northwestern University",
+      "is_presenter": false,
+      "papers": [
+        "Dirty Business: Transition Risk of Factor Portfolios"
+      ]
+    },
+    {
+      "name": "Raymond Kluender",
+      "institution": "Harvard University",
+      "is_presenter": false,
+      "papers": [
+        "Misperceptions and Ordeals in Consumer Bankruptcy"
+      ]
+    },
+    {
+      "name": "Redouane Elkamhi",
+      "institution": "University of Toronto",
+      "is_presenter": false,
+      "papers": [
+        "Too Big to Fail, Too Small to Survive"
+      ]
+    },
+    {
+      "name": "Ricardo Delao",
+      "institution": "University of Southern California",
+      "is_presenter": false,
+      "papers": [
+        "Resolving the Zero-Beta Rate Puzzle",
+        "Learning About Discount Rates"
+      ]
+    },
+    {
+      "name": "Richard Evans",
+      "institution": "University of Virginia",
+      "is_presenter": false,
+      "papers": [
+        "Asset Reclassification and Mutual Fund Flows"
+      ]
+    },
+    {
+      "name": "Richard Lowery",
+      "institution": "University of Texas-Austin",
+      "is_presenter": false,
+      "papers": [
+        "Building Voice in Socially Responsible Investing"
+      ]
+    },
+    {
+      "name": "Richard Sias",
+      "institution": "University of Arizona",
+      "is_presenter": false,
+      "papers": [
+        "Uncertain Uncertainty"
+      ]
+    },
+    {
+      "name": "Richard Thakor",
+      "institution": "University of Minnesota",
+      "is_presenter": false,
+      "papers": [
+        "Driving a Bargain: Negotiation Skill and Price Dispersion"
+      ]
+    },
+    {
+      "name": "Robert Battalio",
+      "institution": "University of Notre Dame",
+      "is_presenter": false,
+      "papers": [
+        "Latency and the Look-Ahead Bias in Trade and Quote Data"
+      ]
+    },
+    {
+      "name": "Robert Rogers",
+      "institution": "London School of Economics and Political Science",
+      "is_presenter": false,
+      "papers": [
+        "Risk-Based Interest Rate Expectations"
+      ]
+    },
+    {
+      "name": "Rong Wang",
+      "institution": "Duke University",
+      "is_presenter": false,
+      "papers": [
+        "Resolving the Zero-Beta Rate Puzzle"
+      ]
+    },
+    {
+      "name": "Roni Michaely",
+      "institution": "University of Hong Kong",
+      "is_presenter": false,
+      "papers": [
+        "Value, Values, and Opportunities in Corporate Environmental Practices"
+      ]
+    },
+    {
+      "name": "Rui Silva",
+      "institution": "Nova School of Business",
+      "is_presenter": false,
+      "papers": [
+        "Takeovers and Knowledge Worker Productivity"
+      ]
+    },
+    {
+      "name": "Russell Wermers",
+      "institution": "University of Maryland",
+      "is_presenter": false,
+      "papers": [
+        "Cross Trading in the Corporate Bond Market"
+      ]
+    },
+    {
+      "name": "Rustam Abuzov",
+      "institution": "University of Virginia",
+      "is_presenter": false,
+      "papers": [
+        "Human Capital Breadth and the Financing of Innovative Startups"
+      ]
+    },
+    {
+      "name": "Ryan Israelsen",
+      "institution": "Michigan State University",
+      "is_presenter": false,
+      "papers": [
+        "Uncertainty After Dark: Evidence from 19 Million Nights of Sleep",
+        "Unauthorized Immigration and Local Government Finances"
+      ]
+    },
+    {
+      "name": "Sabrina Howell",
+      "institution": "New York University",
+      "is_presenter": false,
+      "papers": [
+        "Does Fund Size Affect Private Equity Performance? Evidence from Donations to Private Universities"
+      ]
+    },
+    {
+      "name": "Sagar Saxena",
+      "institution": "University of Pennsylvania",
+      "is_presenter": false,
+      "papers": [
+        "Industrial Policy via Venture Capital"
+      ]
+    },
+    {
+      "name": "Saketh Prazad",
+      "institution": "Harvard University",
+      "is_presenter": false,
+      "papers": [
+        "Extend-and-Pretend in the U.S. CRE Market"
+      ]
+    },
+    {
+      "name": "Saki Bigio",
+      "institution": "University of California-Los Angeles",
+      "is_presenter": false,
+      "papers": [
+        "The Heterogeneous Bank Lending Channel of Monetary Policy"
+      ]
+    },
+    {
+      "name": "Samuel Antill",
+      "institution": "Harvard University",
+      "is_presenter": false,
+      "papers": [
+        "Misperceptions and Ordeals in Consumer Bankruptcy"
+      ]
+    },
+    {
+      "name": "Samuel Hartzmark",
+      "institution": "Boston College",
+      "is_presenter": false,
+      "papers": [
+        "Valuation Models",
+        "Price Agnostic Demand"
+      ]
+    },
+    {
+      "name": "Samuel Kruger",
+      "institution": "University of Texas-Austin",
+      "is_presenter": false,
+      "papers": []
+    },
+    {
+      "name": "Samuel Ross",
+      "institution": "Harvard University",
+      "is_presenter": false,
+      "papers": [
+        "Leveraged Loans and the Transmission of Monetary Policy"
+      ]
+    },
+    {
+      "name": "Satoshi Fukuda",
+      "institution": "Università Bocconi",
+      "is_presenter": false,
+      "papers": [
+        "A Trilemma for Asset Demand Estimation"
+      ]
+    },
+    {
+      "name": "Scott Nelson",
+      "institution": "University of Chicago",
+      "is_presenter": false,
+      "papers": [
+        "How Does Human–Machine Collaboration Work? — Evidence From Auto Finance Leasing Transactions"
+      ]
+    },
+    {
+      "name": "Sebastian Infante",
+      "institution": "Federal Reserve Board of Governors",
+      "is_presenter": false,
+      "papers": [
+        "Liquidity Flows to Bank-Affiliated Broker Dealers: Insights from Volumes and Prices"
+      ]
+    },
+    {
+      "name": "Sehoon Kim",
+      "institution": "University of Florida",
+      "is_presenter": false,
+      "papers": [
+        "Climate Policy Abroad, Emissions at Home: Pollution Reshoring by U.S. Multinationals"
+      ]
+    },
+    {
+      "name": "Seung Hyeong Lee",
+      "institution": "Northwestern University",
+      "is_presenter": false,
+      "papers": [
+        "Investing in Human Capital Incubation"
+      ]
+    },
+    {
+      "name": "Shaojun Zhang",
+      "institution": "Ohio State University",
+      "is_presenter": false,
+      "papers": [
+        "Dirty Business: Transition Risk of Factor Portfolios",
+        "Addressing Anticipation Effects in Finance"
+      ]
+    },
+    {
+      "name": "Sharada Sridhar",
+      "institution": "Georgia Institute of Technology",
+      "is_presenter": false,
+      "papers": [
+        "Debt and Liquid Wealth: Evidence from Pension Fund Withdrawals"
+      ]
+    },
+    {
+      "name": "Sharon Ross",
+      "institution": "Federal Reserve Board of Governors",
+      "is_presenter": false,
+      "papers": [
+        "Where Collateral Sleeps"
+      ]
+    },
+    {
+      "name": "Shen Zhao",
+      "institution": "University of Macau",
+      "is_presenter": false,
+      "papers": [
+        "Hide in the Herd: Uncertainty and Informational Inefficiency"
+      ]
+    },
+    {
+      "name": "Shohini Kundu",
+      "institution": "University of California-Los Angeles",
+      "is_presenter": false,
+      "papers": [
+        "Valuing Sticky Deposits"
+      ]
+    },
+    {
+      "name": "Shreye Mirani",
+      "institution": "Washington University-St. Louis",
+      "is_presenter": false,
+      "papers": [
+        "The Debt Ceiling's Disruptive Impact: Evidence from Many Markets",
+        "Deal Terms in Takeovers"
+      ]
+    },
+    {
+      "name": "Siguang Li",
+      "institution": "Hong Kong University of Science & Technology",
+      "is_presenter": false,
+      "papers": [
+        "Cournot Competition, Informational Feedback, and Real Efficiency",
+        "Endogenous Misinformation and Source Authentication"
+      ]
+    },
+    {
+      "name": "Simon Mayer",
+      "institution": "Carnegie Mellon University",
+      "is_presenter": false,
+      "papers": [
+        "Adverse Selection and Learning in Consumer Credit Markets",
+        "Leveraged Loans and the Transmission of Monetary Policy"
+      ]
+    },
+    {
+      "name": "Simona Abis",
+      "institution": "University of Colorado-Boulder",
+      "is_presenter": false,
+      "papers": [
+        "Breaking the Data Chain: The Ripple Effect of Data Sharing Restrictions on Financial Markets"
+      ]
+    },
+    {
+      "name": "Sixuan Li",
+      "institution": "University of Hong Kong",
+      "is_presenter": false,
+      "papers": [
+        "Robo-Advising Meets Large Language Models: Educating Investors on Alpha and Beta of Mutual Funds and Stocks"
+      ]
+    },
+    {
+      "name": "Snehal Banerjee",
+      "institution": "University of Michigan",
+      "is_presenter": false,
+      "papers": [
+        "Trading against Algorithms: Price Dynamics and Risk-sharing in a Market with Q-Learners",
+        "Endogenous Misinformation and Source Authentication"
+      ]
+    },
+    {
+      "name": "Sofonias Alemu Korsaye",
+      "institution": "Johns Hopkins University",
+      "is_presenter": false,
+      "papers": [
+        "Causal Inference in Financial Event Studies"
+      ]
+    },
+    {
+      "name": "Sole Martinez Peria",
+      "institution": "International Monetary Fund",
+      "is_presenter": false,
+      "papers": [
+        "Integrating Fragmented Networks: Interoperability in Money and Payments"
+      ]
+    },
+    {
+      "name": "Song Ma",
+      "institution": "Yale University",
+      "is_presenter": false,
+      "papers": [
+        "Anti-Harassment Policy and the Startup Labor Market"
+      ]
+    },
+    {
+      "name": "Sophie Moinas",
+      "institution": "Toulouse School of Economics",
+      "is_presenter": false,
+      "papers": [
+        "Is 24/7 Trading Better?"
+      ]
+    },
+    {
+      "name": "Spyridon Lagaras",
+      "institution": "University of Illinois-Urbana-Champaign",
+      "is_presenter": false,
+      "papers": [
+        "Entrepreneurship on a Safety Net: Evidence from the World’s Largest Cash Transfer Program"
+      ]
+    },
+    {
+      "name": "Stacey Jacobsen",
+      "institution": "Southern Methodist University",
+      "is_presenter": false,
+      "papers": [
+        "Latency and the Look-Ahead Bias in Trade and Quote Data",
+        "Cross Trading in the Corporate Bond Market"
+      ]
+    },
+    {
+      "name": "Stefan Obernberger",
+      "institution": "Erasmus University",
+      "is_presenter": false,
+      "papers": [
+        "Buyouts with Payouts: The Impacts of Private Equity on Workers and Owners"
+      ]
+    },
+    {
+      "name": "Stephen Glaeser",
+      "institution": "University of North Carolina-Chapel Hill",
+      "is_presenter": false,
+      "papers": [
+        "Patent Disclosure and Reliance on External Financing"
+      ]
+    },
+    {
+      "name": "Stig Roar Lundeby",
+      "institution": "BI Norwegian Business School",
+      "is_presenter": false,
+      "papers": [
+        "Household Consumption Forecast Errors and Self-Control Risk"
+      ]
+    },
+    {
+      "name": "Stijn Van Nieuwerburgh",
+      "institution": "Columbia University",
+      "is_presenter": false,
+      "papers": [
+        "The Austerity Threshold"
+      ]
+    },
+    {
+      "name": "Stéphane Villeneuve",
+      "institution": "University of Toulouse",
+      "is_presenter": false,
+      "papers": [
+        "Dynamic Contracting with Many Agents"
+      ]
+    },
+    {
+      "name": "Sujiao Zhao",
+      "institution": "University of Hong Kong",
+      "is_presenter": false,
+      "papers": [
+        "Interest Rate Pass-Through With Adjustable Rate Mortgages"
+      ]
+    },
+    {
+      "name": "Sumit Agarwal",
+      "institution": "National University of Singapore",
+      "is_presenter": false,
+      "papers": []
+    },
+    {
+      "name": "Sungjoung Kwon",
+      "institution": "Wayne State University",
+      "is_presenter": false,
+      "papers": [
+        "Patent Disclosure and Reliance on External Financing"
+      ]
+    },
+    {
+      "name": "Swami Kalpathy",
+      "institution": "Texas Christian University",
+      "is_presenter": false,
+      "papers": [
+        "Discretionary Adjustments in Relative Performance Awards"
+      ]
+    },
+    {
+      "name": "Taha Choukhmane",
+      "institution": "Massachusetts Institute of Technology",
+      "is_presenter": false,
+      "papers": [
+        "AI Financial Advice: Supply, Demand, and Life Cycle Implications",
+        "The Design of Retirement Plan Match Schedules"
+      ]
+    },
+    {
+      "name": "Taisiya Sikorskaya",
+      "institution": "University of Chicago",
+      "is_presenter": false,
+      "papers": [
+        "The Hidden Cost of Stock Market Concentration: When Funds Hit Regulatory Limits"
+      ]
+    },
+    {
+      "name": "Taylor Begley",
+      "institution": "University of Kentucky",
+      "is_presenter": false,
+      "papers": [
+        "Shadows on Main Street: Local Financial Architecture and Asset Reallocation"
+      ]
+    },
+    {
+      "name": "Teng Wang",
+      "institution": "University of Texas-Arlington",
+      "is_presenter": false,
+      "papers": [
+        "Leveraged Loans and the Transmission of Monetary Policy"
+      ]
+    },
+    {
+      "name": "Teodor Duevski",
+      "institution": "HEC Paris",
+      "is_presenter": false,
+      "papers": [
+        "Human Capital Breadth and the Financing of Innovative Startups"
+      ]
+    },
+    {
+      "name": "Teodora Paligorova",
+      "institution": "Federal Reserve Board of Governors",
+      "is_presenter": false,
+      "papers": [
+        "Underwater: Strategic Trading and Risk Management in Bank Securities Portfolios"
+      ]
+    },
+    {
+      "name": "Thien Nguyen",
+      "institution": "Federal Reserve Board of Governors",
+      "is_presenter": false,
+      "papers": [
+        "Green Coins"
+      ]
+    },
+    {
+      "name": "Thomas Drechsel",
+      "institution": "University of Maryland",
+      "is_presenter": false,
+      "papers": [
+        "Partisan Fed"
+      ]
+    },
+    {
+      "name": "Thomas Ernst",
+      "institution": "University of Maryland",
+      "is_presenter": false,
+      "papers": [
+        "Does Internalization Impact Quote Competition?"
+      ]
+    },
+    {
+      "name": "Thomas Flanagan",
+      "institution": "Ohio State University",
+      "is_presenter": false,
+      "papers": [
+        "Do GSEs Subsidize Mortgage Lending?"
+      ]
+    },
+    {
+      "name": "Tianshu Lyu",
+      "institution": "Yale University",
+      "is_presenter": false,
+      "papers": [
+        "New Products",
+        "Causal Inference in Financial Event Studies"
+      ]
+    },
+    {
+      "name": "Tim Landvoigt",
+      "institution": "University of Pennsylvania",
+      "is_presenter": false,
+      "papers": [
+        "The Austerity Threshold"
+      ]
+    },
+    {
+      "name": "Tim Liu",
+      "institution": "University of Utah",
+      "is_presenter": false,
+      "papers": [
+        "Inside Out: Who Trade Before the Start of Cyber Attacks?"
+      ]
+    },
+    {
+      "name": "Tim de Silva",
+      "institution": "Stanford University",
+      "is_presenter": false,
+      "papers": [
+        "AI Financial Advice: Supply, Demand, and Life Cycle Implications"
+      ]
+    },
+    {
+      "name": "Timothy McQuade",
+      "institution": "University of California-Berkeley",
+      "is_presenter": false,
+      "papers": [
+        "Deposit Competition Beyond Rates"
+      ]
+    },
+    {
+      "name": "Tingjun Liu",
+      "institution": "University of Hong Kong",
+      "is_presenter": false,
+      "papers": [
+        "Simplifying Auction Designs via Market Feedback"
+      ]
+    },
+    {
+      "name": "Todd Gormley",
+      "institution": "Washington University-St. Louis",
+      "is_presenter": false,
+      "papers": [
+        "Do Index Funds Monitor? Revisited"
+      ]
+    },
+    {
+      "name": "Tolga Caskurlu",
+      "institution": "University of Amsterdam",
+      "is_presenter": false,
+      "papers": [
+        "New Technology Sectoral Disruptions"
+      ]
+    },
+    {
+      "name": "Tom Meling",
+      "institution": "Ohio State University",
+      "is_presenter": false,
+      "papers": [
+        "Green Waste"
+      ]
+    },
+    {
+      "name": "Tomas Cortes",
+      "institution": "Central Bank of Chile",
+      "is_presenter": false,
+      "papers": [
+        "Debt and Liquid Wealth: Evidence from Pension Fund Withdrawals"
+      ]
+    },
+    {
+      "name": "Tomas Tornquist",
+      "institution": "Abu Dhabi Investment Authority",
+      "is_presenter": false,
+      "papers": [
+        "New Products"
+      ]
+    },
+    {
+      "name": "Tomas Williams",
+      "institution": "George Washington University",
+      "is_presenter": false,
+      "papers": [
+        "Global Investors in Local-Currency Bond Markets: Implications for Bond Yields and Exchange Rates"
+      ]
+    },
+    {
+      "name": "Tomislav Ladika",
+      "institution": "University of Amsterdam",
+      "is_presenter": false,
+      "papers": [
+        "Addressing Anticipation Effects in Finance"
+      ]
+    },
+    {
+      "name": "Tong Liu",
+      "institution": "Massachusetts Institute of Technology",
+      "is_presenter": false,
+      "papers": [
+        "Driving a Bargain: Negotiation Skill and Price Dispersion"
+      ]
+    },
+    {
+      "name": "Torsten Jochem",
+      "institution": "University of Amsterdam",
+      "is_presenter": false,
+      "papers": [
+        "Adjusting CEO Pay When Rules Re-present Pay"
+      ]
+    },
+    {
+      "name": "Travis Johnson",
+      "institution": "University of Texas-Austin",
+      "is_presenter": false,
+      "papers": [
+        "Do Index Funds Monitor? Revisited"
+      ]
+    },
+    {
+      "name": "Tse-Chun Lin",
+      "institution": "University of Hong Kong",
+      "is_presenter": false,
+      "papers": [
+        "The Echoes of Muted Political Speech in Financial Speech"
+      ]
+    },
+    {
+      "name": "Tuomas Tomunen",
+      "institution": "Boston College",
+      "is_presenter": false,
+      "papers": [
+        "Green Bonds: New Label, Same Projects"
+      ]
+    },
+    {
+      "name": "Utpal Bhattacharya",
+      "institution": "Hong Kong University of Science & Technology",
+      "is_presenter": false,
+      "papers": [
+        "The Echoes of Muted Political Speech in Financial Speech"
+      ]
+    },
+    {
+      "name": "Vadim Elenev",
+      "institution": "Johns Hopkins University",
+      "is_presenter": false,
+      "papers": [
+        "The Austerity Threshold"
+      ]
+    },
+    {
+      "name": "Valentin Haddad",
+      "institution": "University of California-Los Angeles",
+      "is_presenter": false,
+      "papers": [
+        "What Treasury Auctions Reveal About Investor Demand"
+      ]
+    },
+    {
+      "name": "Valentin Luz",
+      "institution": "Ludwig-Maximilian University of Munich",
+      "is_presenter": false,
+      "papers": [
+        "Playing the Patent Lottery"
+      ]
+    },
+    {
+      "name": "Valeri Sokolovski",
+      "institution": "University of Alberta",
+      "is_presenter": false,
+      "papers": [
+        "Dirty Business: Transition Risk of Factor Portfolios"
+      ]
+    },
+    {
+      "name": "Veronika Pool",
+      "institution": "Vanderbilt University",
+      "is_presenter": false,
+      "papers": [
+        "Asset Reclassification and Mutual Fund Flows",
+        "Cross Trading in the Corporate Bond Market"
+      ]
+    },
+    {
+      "name": "Victor DeMiguel",
+      "institution": "London Business School",
+      "is_presenter": false,
+      "papers": [
+        "Rethinking Mutual Fund Performance: From Traditional Alpha to Achievable Alpha"
+      ]
+    },
+    {
+      "name": "Victoria Ivashina",
+      "institution": "Harvard University",
+      "is_presenter": false,
+      "papers": [
+        "Liquidity Flows to Bank-Affiliated Broker Dealers: Insights from Volumes and Prices"
+      ]
+    },
+    {
+      "name": "Vincent Glode",
+      "institution": "University of Pennsylvania",
+      "is_presenter": false,
+      "papers": [
+        "Trading Against Expert Dealers Under Limited Information Spillovers"
+      ]
+    },
+    {
+      "name": "Vincent Gregoire",
+      "institution": "HEC Montréal",
+      "is_presenter": false,
+      "papers": [
+        "Relative Performance Evaluation for Asset Managers: A Quantitative Assessment"
+      ]
+    },
+    {
+      "name": "Viral Acharya",
+      "institution": "New York University",
+      "is_presenter": false,
+      "papers": [
+        "When is Less More? Bank Arrangements for Liquidity vs Central Bank Support"
+      ]
+    },
+    {
+      "name": "Virginia Traweek",
+      "institution": "Texas Christian University",
+      "is_presenter": false,
+      "papers": [
+        "Shadows on Main Street: Local Financial Architecture and Asset Reallocation"
+      ]
+    },
+    {
+      "name": "Vladimir Gatchev",
+      "institution": "University of Central Florida",
+      "is_presenter": false,
+      "papers": [
+        "Asset Sorting in Private Equity"
+      ]
+    },
+    {
+      "name": "Vladimir Ivanov",
+      "institution": "Securities and Exchange Commission",
+      "is_presenter": false,
+      "papers": [
+        "Asset Sorting in Private Equity"
+      ]
+    },
+    {
+      "name": "Vojislav Maksimovic",
+      "institution": "University of Maryland",
+      "is_presenter": false,
+      "papers": [
+        "Climate Policy Abroad, Emissions at Home: Pollution Reshoring by U.S. Multinationals"
+      ]
+    },
+    {
+      "name": "Weidong Lin",
+      "institution": "Massachusetts Institute of Technology",
+      "is_presenter": false,
+      "papers": [
+        "AI Financial Advice: Supply, Demand, and Life Cycle Implications"
+      ]
+    },
+    {
+      "name": "Weiming (Elaine) Zhang",
+      "institution": "IE Business School",
+      "is_presenter": false,
+      "papers": [
+        "The Options Market Pricing of Workforce Risk"
+      ]
+    },
+    {
+      "name": "Wen Chen",
+      "institution": "Texas Tech University",
+      "is_presenter": false,
+      "papers": [
+        "Hide in the Herd: Uncertainty and Informational Inefficiency"
+      ]
+    },
+    {
+      "name": "Wenhao Li",
+      "institution": "University of Southern California",
+      "is_presenter": false,
+      "papers": [
+        "Granular Treasury Demand with Arbitrageurs",
+        "Ample Reserves for Whom? The Role of Foreign Banks in U.S. Monetary Policy Implementation",
+        "The Heterogeneous Bank Lending Channel of Monetary Policy"
+      ]
+    },
+    {
+      "name": "Will Cong",
+      "institution": "Nanyang Technological University",
+      "is_presenter": false,
+      "papers": [
+        "Cournot Competition, Informational Feedback, and Real Efficiency",
+        "Endogenous Misinformation and Source Authentication"
+      ]
+    },
+    {
+      "name": "Will Gornall",
+      "institution": "University of British Columbia",
+      "is_presenter": false,
+      "papers": [
+        "How Do Global Investors Make Decisions? Evidence from Venture Capital and Private Equity"
+      ]
+    },
+    {
+      "name": "William Cassidy",
+      "institution": "Washington University-St. Louis",
+      "is_presenter": false,
+      "papers": [
+        "The Debt Ceiling's Disruptive Impact: Evidence from Many Markets",
+        "State Ownership, Asset Prices, and Monetary Policy Transmission: A Tale of Two Sectors"
+      ]
+    },
+    {
+      "name": "William Diamond",
+      "institution": "University of Wisconsin-Madison",
+      "is_presenter": false,
+      "papers": [
+        "Where Collateral Sleeps",
+        "Too Big to Fail, Too Small to Survive"
+      ]
+    },
+    {
+      "name": "William Fuchs",
+      "institution": "University of Texas-Austin",
+      "is_presenter": false,
+      "papers": [
+        "A Trilemma for Asset Demand Estimation"
+      ]
+    },
+    {
+      "name": "William Mann",
+      "institution": "Emory University",
+      "is_presenter": false,
+      "papers": [
+        "Patent Disclosure and Reliance on External Financing"
+      ]
+    },
+    {
+      "name": "William Mullins",
+      "institution": "University of California-San Diego",
+      "is_presenter": false,
+      "papers": [
+        "Trickle-Down Ideology:  How CEO Politics Shape the Workforce"
+      ]
+    },
+    {
+      "name": "Winston Dou",
+      "institution": "University of Pennsylvania",
+      "is_presenter": false,
+      "papers": [
+        "Cournot Competition, Informational Feedback, and Real Efficiency",
+        "Human Edge, Machine Limits: AI-Human Competition in Financial Markets",
+        "Rethinking Mutual Fund Performance: From Traditional Alpha to Achievable Alpha"
+      ]
+    },
+    {
+      "name": "Xi Dong",
+      "institution": "Baruch College",
+      "is_presenter": false,
+      "papers": [
+        "Inside Out: Who Trade Before the Start of Cyber Attacks?"
+      ]
+    },
+    {
+      "name": "Xi Wu",
+      "institution": "University of California-Berkeley",
+      "is_presenter": false,
+      "papers": [
+        "\"No-Interest\" Advertising in High-Interest Loan Markets"
+      ]
+    },
+    {
+      "name": "Xiao Yin",
+      "institution": "University College London",
+      "is_presenter": false,
+      "papers": [
+        "Sentiment About Others"
+      ]
+    },
+    {
+      "name": "Xiaohong Huang",
+      "institution": "Southwestern University of Finance",
+      "is_presenter": false,
+      "papers": [
+        "Cournot Competition, Informational Feedback, and Real Efficiency"
+      ]
+    },
+    {
+      "name": "Xiaoji Lin",
+      "institution": "University of Minnesota",
+      "is_presenter": false,
+      "papers": [
+        "State Ownership, Asset Prices, and Monetary Policy Transmission: A Tale of Two Sectors"
+      ]
+    },
+    {
+      "name": "Xiaorong Ma",
+      "institution": "University of Macau",
+      "is_presenter": false,
+      "papers": [
+        "Simplifying Auction Designs via Market Feedback"
+      ]
+    },
+    {
+      "name": "Xiaotuo Qiao",
+      "institution": "Harbin Institute of Technology-Shenzhen",
+      "is_presenter": false,
+      "papers": [
+        "Asset Growth Effect and Q Theory of Investment"
+      ]
+    },
+    {
+      "name": "Xin Yuan",
+      "institution": "Dongbei University of Finance",
+      "is_presenter": false,
+      "papers": [
+        "Inside Out: Who Trade Before the Start of Cyber Attacks?"
+      ]
+    },
+    {
+      "name": "Xindi He",
+      "institution": "Georgia Institute of Technology",
+      "is_presenter": false,
+      "papers": [
+        "Uncertain Uncertainty"
+      ]
+    },
+    {
+      "name": "Xing Huang",
+      "institution": "Cornell University",
+      "is_presenter": false,
+      "papers": [
+        "Similarity in Financial Markets"
+      ]
+    },
+    {
+      "name": "Xinran Zhao",
+      "institution": "INSEAD",
+      "is_presenter": false,
+      "papers": [
+        "Fading-Memory Expectations in Equity Markets"
+      ]
+    },
+    {
+      "name": "Xintian Lin",
+      "institution": "Central University of Finance",
+      "is_presenter": false,
+      "papers": [
+        "Inside Out: Who Trade Before the Start of Cyber Attacks?"
+      ]
+    },
+    {
+      "name": "Xintong Zhan",
+      "institution": "Fudan University",
+      "is_presenter": false,
+      "papers": [
+        "The Options Market Pricing of Workforce Risk"
+      ]
+    },
+    {
+      "name": "Xinxin Hu",
+      "institution": "University of Wisconsin-Madison",
+      "is_presenter": false,
+      "papers": [
+        "A Model of Fed Information Effect"
+      ]
+    },
+    {
+      "name": "Xu Lu",
+      "institution": "University of Washington",
+      "is_presenter": false,
+      "papers": [
+        "Market-Priced Savings, Bank Deposit Market Power, and Monetary Policy Transmission"
+      ]
+    },
+    {
+      "name": "Xuelin Li",
+      "institution": "Columbia University",
+      "is_presenter": false,
+      "papers": [
+        "No Margins, No Mission: The Effects of Immigration on the Hospital Sector"
+      ]
+    },
+    {
+      "name": "Yajing Wang",
+      "institution": "Hong Kong Polytechnic University",
+      "is_presenter": false,
+      "papers": [
+        "The Options Market Pricing of Workforce Risk"
+      ]
+    },
+    {
+      "name": "Yajun Wang",
+      "institution": "Baruch College",
+      "is_presenter": false,
+      "papers": [
+        "Human Edge, Machine Limits: AI-Human Competition in Financial Markets"
+      ]
+    },
+    {
+      "name": "Yang Sun",
+      "institution": "Brandeis University",
+      "is_presenter": false,
+      "papers": [
+        "Financial Advisors and Retirees’ Risk-Taking"
+      ]
+    },
+    {
+      "name": "Yanling Sun",
+      "institution": "Tsinghua University",
+      "is_presenter": false,
+      "papers": [
+        "How Does Human–Machine Collaboration Work? — Evidence From Auto Finance Leasing Transactions"
+      ]
+    },
+    {
+      "name": "Yao Lu",
+      "institution": "Tsinghua University",
+      "is_presenter": false,
+      "papers": [
+        "How Does Human–Machine Collaboration Work? — Evidence From Auto Finance Leasing Transactions"
+      ]
+    },
+    {
+      "name": "Yao Zeng",
+      "institution": "University of Pennsylvania",
+      "is_presenter": false,
+      "papers": [
+        "Integrating Fragmented Networks: Interoperability in Money and Payments",
+        "When is Less More? Bank Arrangements for Liquidity vs Central Bank Support"
+      ]
+    },
+    {
+      "name": "Ye Li",
+      "institution": "University of Washington",
+      "is_presenter": false,
+      "papers": [
+        "Information-Concealing Credit Architecture"
+      ]
+    },
+    {
+      "name": "Yeonjoon Lee",
+      "institution": "Federal Reserve Bank of Richmond",
+      "is_presenter": false,
+      "papers": [
+        "Credit Without Proximity: Informational Frictions and Unequal Gains from Technology"
+      ]
+    },
+    {
+      "name": "Yevhenii Usenko",
+      "institution": "Massachusetts Institute of Technology",
+      "is_presenter": false,
+      "papers": [
+        "Large Depositors, Retail Depositors, and the Deposits Channel of Monetary Policy"
+      ]
+    },
+    {
+      "name": "YiLi Chien",
+      "institution": "Federal Reserve Bank of St. Louis",
+      "is_presenter": false,
+      "papers": [
+        "What Does It Take? Quantifying Cross-Country Transfers in the Eurozone"
+      ]
+    },
+    {
+      "name": "Yilin (David) Yang",
+      "institution": "University of Minnesota",
+      "is_presenter": false,
+      "papers": [
+        "Too Big to Fail, Too Small to Survive"
+      ]
+    },
+    {
+      "name": "Yiman Ren",
+      "institution": "University of Michigan",
+      "is_presenter": false,
+      "papers": [
+        "New Products"
+      ]
+    },
+    {
+      "name": "Yinan Qiu",
+      "institution": "Princeton University",
+      "is_presenter": false,
+      "papers": [
+        "Venture Capital Networks and Cross-Border Startup Knowledge Spillovers"
+      ]
+    },
+    {
+      "name": "Yingyan Shi",
+      "institution": "University of Hong Kong",
+      "is_presenter": false,
+      "papers": [
+        "Robo-Advising Meets Large Language Models: Educating Investors on Alpha and Beta of Mutual Funds and Stocks"
+      ]
+    },
+    {
+      "name": "Yiwen Lu",
+      "institution": "University of Pennsylvania",
+      "is_presenter": false,
+      "papers": [
+        "Mimicking Finance"
+      ]
+    },
+    {
+      "name": "Yoshio Nozawa",
+      "institution": "University of Toronto",
+      "is_presenter": false,
+      "papers": []
+    },
+    {
+      "name": "Yu An",
+      "institution": "Johns Hopkins University",
+      "is_presenter": false,
+      "papers": [
+        "Do GSEs Subsidize Mortgage Lending?"
+      ]
+    },
+    {
+      "name": "Yufeng Huang",
+      "institution": "University of Rochester",
+      "is_presenter": false,
+      "papers": [
+        "\"No-Interest\" Advertising in High-Interest Loan Markets"
+      ]
+    },
+    {
+      "name": "Yufeng Wu",
+      "institution": "Ohio State University",
+      "is_presenter": false,
+      "papers": [
+        "Investing in Human Capital Incubation",
+        "Valuing Sticky Deposits"
+      ]
+    },
+    {
+      "name": "Yujing Ma",
+      "institution": "Hong Kong Polytechnic University",
+      "is_presenter": false,
+      "papers": [
+        "Value, Values, and Opportunities in Corporate Environmental Practices"
+      ]
+    },
+    {
+      "name": "Yukun Liu",
+      "institution": "University of Rochester",
+      "is_presenter": false,
+      "papers": [
+        "\"No-Interest\" Advertising in High-Interest Loan Markets",
+        "Breaking the Data Chain: The Ripple Effect of Data Sharing Restrictions on Financial Markets",
+        "Green Coins",
+        "Sentiment About Others"
+      ]
+    },
+    {
+      "name": "Yuxi Yao",
+      "institution": "University of Nebraska-Lincoln",
+      "is_presenter": false,
+      "papers": [
+        "Is There a Puzzle in Underwater Mortgage Default?"
+      ]
+    },
+    {
+      "name": "Zacharias Sautner",
+      "institution": "University of Zurich",
+      "is_presenter": false,
+      "papers": [
+        "Addressing Anticipation Effects in Finance"
+      ]
+    },
+    {
+      "name": "Zeshu Xu",
+      "institution": "BI Norwegian Business School",
+      "is_presenter": false,
+      "papers": [
+        "Buy High, Cry Later: Beliefs-driven Cycles of Stock Market Participation"
+      ]
+    },
+    {
+      "name": "Zhaneta Tancheva",
+      "institution": "BI Norwegian Business School",
+      "is_presenter": false,
+      "papers": [
+        "Household Consumption Forecast Errors and Self-Control Risk"
+      ]
+    },
+    {
+      "name": "Zhecheng Luo",
+      "institution": "Chinese University of Hong Kong",
+      "is_presenter": false,
+      "papers": [
+        "Social Transmission of Consumption"
+      ]
+    },
+    {
+      "name": "Zheng Gong",
+      "institution": "University of Bonn",
+      "is_presenter": false,
+      "papers": [
+        "An Asset-Price Centric New Keynesian Model"
+      ]
+    },
+    {
+      "name": "Zhengyang Jiang",
+      "institution": "Northwestern University",
+      "is_presenter": false,
+      "papers": [
+        "What Does It Take? Quantifying Cross-Country Transfers in the Eurozone"
+      ]
+    },
+    {
+      "name": "Zhenyu Gao",
+      "institution": "Chinese University of Hong Kong",
+      "is_presenter": false,
+      "papers": [
+        "Social Transmission of Consumption"
+      ]
+    },
+    {
+      "name": "Zhi Li",
+      "institution": "Chapman University",
+      "is_presenter": false,
+      "papers": [
+        "Adjusting CEO Pay When Rules Re-present Pay"
+      ]
+    },
+    {
+      "name": "Zhigang Qiu",
+      "institution": "Renmin University of China",
+      "is_presenter": false,
+      "papers": [
+        "State Ownership, Asset Prices, and Monetary Policy Transmission: A Tale of Two Sectors"
+      ]
+    },
+    {
+      "name": "Zhiguo He",
+      "institution": "Stanford University",
+      "is_presenter": false,
+      "papers": [
+        "Demand Elasticity in Dynamic Asset Pricing"
+      ]
+    },
+    {
+      "name": "Zhishu Yang",
+      "institution": "Tsinghua University",
+      "is_presenter": false,
+      "papers": [
+        "How Does Human–Machine Collaboration Work? — Evidence From Auto Finance Leasing Transactions"
+      ]
+    },
+    {
+      "name": "Zhonghao Li",
+      "institution": "Nanjing University",
+      "is_presenter": false,
+      "papers": [
+        "Innovation-Driven Contractions: A Missing Link for Asset Pricing Puzzles"
+      ]
+    },
+    {
+      "name": "Zhongxi Zheng",
+      "institution": "National University of Singapore",
+      "is_presenter": false,
+      "papers": [
+        "The Costs of Financial Crises in the United States"
+      ]
+    },
+    {
+      "name": "Zigang Li",
+      "institution": "University of Toronto",
+      "is_presenter": false,
+      "papers": [
+        "Human Edge, Machine Limits: AI-Human Competition in Financial Markets"
+      ]
+    }
+  ]
+}

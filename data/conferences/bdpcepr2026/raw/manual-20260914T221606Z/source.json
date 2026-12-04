@@ -1,0 +1,842 @@
+{
+  "conference": {
+    "name": "Banco de Portugal and CEPR Conference on Financial Intermediation",
+    "short_name": "BDPCEPR",
+    "year": 2026,
+    "start_date": "2026-06-19",
+    "end_date": "2026-06-20",
+    "location": "Ponta Delgada, Azores, Portugal",
+    "extras": {
+      "website": "https://cepr.org/events/banco-de-portugal-and-cepr-conference-financial-intermediation-2026",
+      "host": "Banco de Portugal",
+      "organizer": "CEPR",
+      "program_pdf": "https://cepr.org/system/files/2026-05/Conference%20programme%20%28preliminary%29%20%282%29.pdf"
+    },
+    "conference_id": "conf_5541210f0678cd97794e"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-06-13T00:00:00Z",
+    "source_url": "https://cepr.org/system/files/2026-05/Conference%20programme%20%28preliminary%29%20%282%29.pdf",
+    "script_name": "scrape_bdpcepr.py",
+    "program_available": true,
+    "program_type": "pdf",
+    "errors": [],
+    "pipeline": "raw->parsed->normalized->published"
+  },
+  "sessions": [
+    {
+      "session_title": "Session 1: Financial Stability and Banking",
+      "papers": [
+        {
+          "title": "Bank Runs in the Digital Era",
+          "authors": [
+            "Juan Cruz Llambias",
+            "Guillermo Ordonez",
+            "Edoardo Rainone"
+          ],
+          "presenter": "Juan Cruz Llambias",
+          "paper_id": "paper_8d1c914362f4444fd758",
+          "author_ids": [
+            "person_3a2a5b7b8cdceb611606",
+            "person_205e3b332efd94ad08fc",
+            "person_7962c6e77ff17216aec0"
+          ]
+        },
+        {
+          "title": "Banks, venture capitalists and low innovation traps",
+          "authors": [
+            "Anatoli Segura",
+            "Javier Suarez"
+          ],
+          "presenter": "Anatoli Segura",
+          "paper_id": "paper_55bc4698c87a79abcd04",
+          "author_ids": [
+            "person_4d20de26fa97d919345e",
+            "person_5ead37068b0a06aafe2b"
+          ]
+        },
+        {
+          "title": "Technology, Online Banks, and Credit Market Segmentation",
+          "authors": [
+            "Laura Bottazzi",
+            "Chiara Farronato",
+            "Rachel J. Nam",
+            "Loriana Pelizzon"
+          ],
+          "presenter": "Laura Bottazzi",
+          "paper_id": "paper_dcfafb6e11cd13f6fa7a",
+          "author_ids": [
+            "person_2550a67d2e12b560de84",
+            "person_691cfccaeaece0fcb83c",
+            "person_a0beb250246ead7aab56",
+            "person_ad500933611744939422"
+          ]
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Diana Bonfim",
+      "date": "2026-06-19",
+      "time": "09:30 - 12:30",
+      "session_id": "session_73680ae4bafd295f4e24"
+    },
+    {
+      "session_title": "Session 2: Banking and Credit Markets",
+      "papers": [
+        {
+          "title": "Lending Relationships Within Supply Chains",
+          "authors": [
+            "Miguel Ferreira",
+            "António Santos"
+          ],
+          "presenter": "Miguel Ferreira",
+          "paper_id": "paper_fb38a7f6579d801188a0",
+          "author_ids": [
+            "person_a0ecae8c66afe4d2b4b8",
+            "person_a69bdded2bdb31db16c4"
+          ]
+        },
+        {
+          "title": "Inflation and Floating-Rate Loans: Evidence from the Euro-Area",
+          "authors": [
+            "Fabrizio Core",
+            "Filippo De Marco",
+            "Tim Eisert",
+            "Glenn Schepens"
+          ],
+          "presenter": "Fabrizio Core",
+          "paper_id": "paper_becaf51100bfac4ebbc9",
+          "author_ids": [
+            "person_8e3dd72161cc36b2ceb7",
+            "person_ccfa706fdf2f7bac11e4",
+            "person_5b6a51ea5b486b06d2c2",
+            "person_a3688a8a8d753392f490"
+          ]
+        },
+        {
+          "title": "Bank to Non-Bank Lending and the Reallocation of Credit",
+          "authors": [
+            "Jian Li",
+            "Yiming Ma",
+            "Caterina Mendicino",
+            "Dominik Supera"
+          ],
+          "presenter": "Jian Li",
+          "paper_id": "paper_120ba65770879e9b8e51",
+          "author_ids": [
+            "person_80cf2b59bc67b98bbd02",
+            "person_15edccd4ca72354849cf",
+            "person_02b1fa2b7a6fc7d9cd57",
+            "person_b32c150a2daa2b6b7b4e"
+          ]
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Nuno Silva",
+      "date": "2026-06-19",
+      "time": "14:00 - 17:00",
+      "session_id": "session_7a70e4275f56dcfecaaf"
+    },
+    {
+      "session_title": "Session 3: Regulation and Financial Markets",
+      "papers": [
+        {
+          "title": "Mitigating the risks of deregulation: The role of supervisory attention",
+          "authors": [
+            "Elena Carletti",
+            "Filippo De Marco",
+            "Alberto Manconi",
+            "Isabella Wolfskeil"
+          ],
+          "presenter": "Elena Carletti",
+          "paper_id": "paper_5c58dd22335987f1222f",
+          "author_ids": [
+            "person_b5f6a39c7fa2dee14234",
+            "person_ccfa706fdf2f7bac11e4",
+            "person_431f99db62b6790c2836",
+            "person_f60e1c147739aebe4000"
+          ]
+        },
+        {
+          "title": "How do Government Guarantees Affect Deposit Supply?",
+          "authors": [
+            "Thomas Flanagan",
+            "Edward T. Kim",
+            "Shohini Kundu",
+            "Amiyatosh Purnanandam"
+          ],
+          "presenter": "Thomas Flanagan",
+          "paper_id": "paper_9dd68c0a4945261b8e2b",
+          "author_ids": [
+            "person_1733097b270ffca96d71",
+            "person_7e26dc20bd948708c130",
+            "person_85248f00aa5e7f7cb15c",
+            "person_7b859b75073e6d56c1a1"
+          ]
+        },
+        {
+          "title": "Financial Skills and Search in the Mortgage Market",
+          "authors": [
+            "Marta Cota",
+            "Ante Sterc"
+          ],
+          "presenter": "Marta Cota",
+          "paper_id": "paper_010ffd7eebc2af12e821",
+          "author_ids": [
+            "person_ce2449f4172c4deb9a47",
+            "person_61f791fea7227042237e"
+          ]
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "João Santos",
+      "date": "2026-06-20",
+      "time": "09:30 - 12:30",
+      "session_id": "session_699a4ca562f34b178916"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Diana Bonfim",
+      "institution": [
+        "European Central Bank",
+        "Catolica-Lisbon"
+      ],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [
+        "European Central Bank",
+        "Catolica-Lisbon"
+      ],
+      "institutions": [
+        "European Central Bank",
+        "Catolica-Lisbon"
+      ],
+      "institution_ids": [
+        "inst_f7157a064063d81988d7",
+        "inst_18ab1768d5e9551eef78"
+      ],
+      "person_id": "person_0c01ee5d6bfe1cff281e"
+    },
+    {
+      "name": "Nuno Silva",
+      "institution": "Banco de Portugal",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Banco de Portugal",
+      "institutions": [
+        "Banco de Portugal"
+      ],
+      "institution_ids": [
+        "inst_c9189748a5fe452a9f00"
+      ],
+      "person_id": "person_de19adc289a5f06e03ba"
+    },
+    {
+      "name": "João Santos",
+      "institution": "Federal Reserve Bank of New York",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Federal Reserve Bank of New York",
+      "institutions": [
+        "Federal Reserve Bank of New York"
+      ],
+      "institution_ids": [
+        "inst_1a2dad00c1f162f7b4fd"
+      ],
+      "person_id": "person_870edbc751b55436c52a"
+    },
+    {
+      "name": "Juan Cruz Llambias",
+      "institution": "University of Pennsylvania",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "University of Pennsylvania",
+      "institutions": [
+        "University of Pennsylvania"
+      ],
+      "institution_ids": [
+        "inst_9b1dca853f0d341bd883"
+      ],
+      "person_id": "person_3a2a5b7b8cdceb611606"
+    },
+    {
+      "name": "Guillermo Ordonez",
+      "institution": "University of Pennsylvania",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "University of Pennsylvania",
+      "institutions": [
+        "University of Pennsylvania"
+      ],
+      "institution_ids": [
+        "inst_9b1dca853f0d341bd883"
+      ],
+      "person_id": "person_205e3b332efd94ad08fc"
+    },
+    {
+      "name": "Edoardo Rainone",
+      "institution": "Banca d'Italia",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Banca d'Italia",
+      "institutions": [
+        "Banca d'Italia"
+      ],
+      "institution_ids": [
+        "inst_9ef6a9e52b4980786da6"
+      ],
+      "person_id": "person_7962c6e77ff17216aec0"
+    },
+    {
+      "name": "Charles Kahn",
+      "institution": "University of Illinois",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "University of Illinois",
+      "institutions": [
+        "University of Illinois"
+      ],
+      "institution_ids": [
+        "inst_558410948b61741f769c"
+      ],
+      "person_id": "person_400fbf63f5e0675b56a5"
+    },
+    {
+      "name": "Anatoli Segura",
+      "institution": "Banca d'Italia",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Banca d'Italia",
+      "institutions": [
+        "Banca d'Italia"
+      ],
+      "institution_ids": [
+        "inst_9ef6a9e52b4980786da6"
+      ],
+      "person_id": "person_4d20de26fa97d919345e"
+    },
+    {
+      "name": "Javier Suarez",
+      "institution": "CEMFI",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "CEMFI",
+      "institutions": [
+        "CEMFI"
+      ],
+      "institution_ids": [
+        "inst_56e60abfda70d4932081"
+      ],
+      "person_id": "person_5ead37068b0a06aafe2b"
+    },
+    {
+      "name": "Eva Schliephake",
+      "institution": "Catolica-Lisbon",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Catolica-Lisbon",
+      "institutions": [
+        "Catolica-Lisbon"
+      ],
+      "institution_ids": [
+        "inst_18ab1768d5e9551eef78"
+      ],
+      "person_id": "person_c90cf8132ecf89fceda8"
+    },
+    {
+      "name": "Laura Bottazzi",
+      "institution": "University of Bologna",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "University of Bologna",
+      "institutions": [
+        "University of Bologna"
+      ],
+      "institution_ids": [
+        "inst_e73ae6a6d6ff3735f995"
+      ],
+      "person_id": "person_2550a67d2e12b560de84"
+    },
+    {
+      "name": "Chiara Farronato",
+      "institution": "Harvard University",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Harvard University",
+      "institutions": [
+        "Harvard University"
+      ],
+      "institution_ids": [
+        "inst_5c3b510138928bf493a1"
+      ],
+      "person_id": "person_691cfccaeaece0fcb83c"
+    },
+    {
+      "name": "Rachel J. Nam",
+      "institution": [
+        "USI Lugano",
+        "Swiss Finance Institute"
+      ],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [
+        "USI Lugano",
+        "Swiss Finance Institute"
+      ],
+      "institutions": [
+        "USI Lugano",
+        "Swiss Finance Institute"
+      ],
+      "institution_ids": [
+        "inst_ef7403504448ac67f171",
+        "inst_17fd2167bbf6bcbc61b3"
+      ],
+      "person_id": "person_a0beb250246ead7aab56"
+    },
+    {
+      "name": "Loriana Pelizzon",
+      "institution": [
+        "SAFE",
+        "Goethe University"
+      ],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [
+        "SAFE",
+        "Goethe University"
+      ],
+      "institutions": [
+        "SAFE",
+        "Goethe University"
+      ],
+      "institution_ids": [
+        "inst_8b3369944dd2a3fab39e",
+        "inst_4955b71f28083fbeedd7"
+      ],
+      "person_id": "person_ad500933611744939422"
+    },
+    {
+      "name": "Vasso Ioannidou",
+      "institution": "Bayes Business School",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Bayes Business School",
+      "institutions": [
+        "Bayes Business School"
+      ],
+      "institution_ids": [
+        "inst_570923e6c2269f0d2d8b"
+      ],
+      "person_id": "person_cc7001cff0a52400ca54"
+    },
+    {
+      "name": "Miguel Ferreira",
+      "institution": [
+        "Nova School of Business",
+        "Economics"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Nova School of Business",
+        "Economics"
+      ],
+      "institutions": [
+        "Nova School of Business",
+        "Economics"
+      ],
+      "institution_ids": [
+        "inst_168625a63ad053cd6d7e",
+        "inst_5e9ad751b5e6102bb17b"
+      ],
+      "person_id": "person_a0ecae8c66afe4d2b4b8"
+    },
+    {
+      "name": "António Santos",
+      "institution": [
+        "Banco de Portugal",
+        "Nova School of Business",
+        "Economics"
+      ],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [
+        "Banco de Portugal",
+        "Nova School of Business",
+        "Economics"
+      ],
+      "institutions": [
+        "Banco de Portugal",
+        "Nova School of Business",
+        "Economics"
+      ],
+      "institution_ids": [
+        "inst_c9189748a5fe452a9f00",
+        "inst_168625a63ad053cd6d7e",
+        "inst_5e9ad751b5e6102bb17b"
+      ],
+      "person_id": "person_a69bdded2bdb31db16c4"
+    },
+    {
+      "name": "Fabrizio Core",
+      "institution": "LUISS University",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "LUISS University",
+      "institutions": [
+        "LUISS University"
+      ],
+      "institution_ids": [
+        "inst_de64422aff539bf1a532"
+      ],
+      "person_id": "person_8e3dd72161cc36b2ceb7"
+    },
+    {
+      "name": "Filippo De Marco",
+      "institution": "Bocconi University",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Bocconi University",
+      "institutions": [
+        "Bocconi University"
+      ],
+      "institution_ids": [
+        "inst_fad91a71ed4583c32263"
+      ],
+      "person_id": "person_ccfa706fdf2f7bac11e4"
+    },
+    {
+      "name": "Tim Eisert",
+      "institution": [
+        "Nova School of Business",
+        "Economics"
+      ],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [
+        "Nova School of Business",
+        "Economics"
+      ],
+      "institutions": [
+        "Nova School of Business",
+        "Economics"
+      ],
+      "institution_ids": [
+        "inst_168625a63ad053cd6d7e",
+        "inst_5e9ad751b5e6102bb17b"
+      ],
+      "person_id": "person_5b6a51ea5b486b06d2c2"
+    },
+    {
+      "name": "Glenn Schepens",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [
+        "inst_f7157a064063d81988d7"
+      ],
+      "person_id": "person_a3688a8a8d753392f490"
+    },
+    {
+      "name": "Arnoud Boot",
+      "institution": "University of Amsterdam",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "University of Amsterdam",
+      "institutions": [
+        "University of Amsterdam"
+      ],
+      "institution_ids": [
+        "inst_4a9a14dbf4357b3807c3"
+      ],
+      "person_id": "person_a40ac4116114c0bec247"
+    },
+    {
+      "name": "Jian Li",
+      "institution": "Columbia Business School",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Columbia Business School",
+      "institutions": [
+        "Columbia Business School"
+      ],
+      "institution_ids": [
+        "inst_67377e42539d618e7581"
+      ],
+      "person_id": "person_80cf2b59bc67b98bbd02"
+    },
+    {
+      "name": "Yiming Ma",
+      "institution": "Columbia Business School",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Columbia Business School",
+      "institutions": [
+        "Columbia Business School"
+      ],
+      "institution_ids": [
+        "inst_67377e42539d618e7581"
+      ],
+      "person_id": "person_15edccd4ca72354849cf"
+    },
+    {
+      "name": "Caterina Mendicino",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [
+        "inst_f7157a064063d81988d7"
+      ],
+      "person_id": "person_02b1fa2b7a6fc7d9cd57"
+    },
+    {
+      "name": "Dominik Supera",
+      "institution": "Columbia Business School",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Columbia Business School",
+      "institutions": [
+        "Columbia Business School"
+      ],
+      "institution_ids": [
+        "inst_67377e42539d618e7581"
+      ],
+      "person_id": "person_b32c150a2daa2b6b7b4e"
+    },
+    {
+      "name": "Carla Soares",
+      "institution": "Banco de Portugal",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Banco de Portugal",
+      "institutions": [
+        "Banco de Portugal"
+      ],
+      "institution_ids": [
+        "inst_c9189748a5fe452a9f00"
+      ],
+      "person_id": "person_5c3fdf9635b3b3306370"
+    },
+    {
+      "name": "Elena Carletti",
+      "institution": "Bocconi University",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Bocconi University",
+      "institutions": [
+        "Bocconi University"
+      ],
+      "institution_ids": [
+        "inst_fad91a71ed4583c32263"
+      ],
+      "person_id": "person_b5f6a39c7fa2dee14234"
+    },
+    {
+      "name": "Alberto Manconi",
+      "institution": "Bocconi University",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Bocconi University",
+      "institutions": [
+        "Bocconi University"
+      ],
+      "institution_ids": [
+        "inst_fad91a71ed4583c32263"
+      ],
+      "person_id": "person_431f99db62b6790c2836"
+    },
+    {
+      "name": "Isabella Wolfskeil",
+      "institution": "Federal Reserve Bank",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Federal Reserve Bank",
+      "institutions": [
+        "Federal Reserve Bank"
+      ],
+      "institution_ids": [
+        "inst_81d03f2c6b8e10ea4ce6"
+      ],
+      "person_id": "person_f60e1c147739aebe4000"
+    },
+    {
+      "name": "Anna Kovner",
+      "institution": "Federal Reserve Bank of Richmond",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Federal Reserve Bank of Richmond",
+      "institutions": [
+        "Federal Reserve Bank of Richmond"
+      ],
+      "institution_ids": [
+        "inst_ff9eade78ad6a8699cb1"
+      ],
+      "person_id": "person_bd658b8d5aaf5a820f0f"
+    },
+    {
+      "name": "Thomas Flanagan",
+      "institution": [
+        "Fisher College of Business",
+        "Ohio State University"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Fisher College of Business",
+        "Ohio State University"
+      ],
+      "institutions": [
+        "Fisher College of Business",
+        "Ohio State University"
+      ],
+      "institution_ids": [
+        "inst_38c724c2158eedd3929b",
+        "inst_857981dd5927838312da"
+      ],
+      "person_id": "person_1733097b270ffca96d71"
+    },
+    {
+      "name": "Edward T. Kim",
+      "institution": [
+        "Stephen M. Ross School of Business",
+        "University of Michigan"
+      ],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [
+        "Stephen M. Ross School of Business",
+        "University of Michigan"
+      ],
+      "institutions": [
+        "Stephen M. Ross School of Business",
+        "University of Michigan"
+      ],
+      "institution_ids": [
+        "inst_7e852d189e53e149857b",
+        "inst_89b9b3962b3327c86a1c"
+      ],
+      "person_id": "person_7e26dc20bd948708c130"
+    },
+    {
+      "name": "Shohini Kundu",
+      "institution": [
+        "University of California",
+        "Los Angeles Anderson School of Management"
+      ],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "University of California, Los Angeles Anderson School of Management",
+      "institutions": [
+        "University of California",
+        "Los Angeles Anderson School of Management"
+      ],
+      "institution_ids": [
+        "inst_0fbadc849bc98650408e",
+        "inst_93f3d2dc59d6ade72a04"
+      ],
+      "person_id": "person_85248f00aa5e7f7cb15c"
+    },
+    {
+      "name": "Amiyatosh Purnanandam",
+      "institution": [
+        "McCombs School of Business",
+        "University of Texas at Austin"
+      ],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [
+        "McCombs School of Business",
+        "University of Texas at Austin"
+      ],
+      "institutions": [
+        "McCombs School of Business",
+        "University of Texas at Austin"
+      ],
+      "institution_ids": [
+        "inst_2f3dff675188e9ba82f3",
+        "inst_5d8a75c45c7dbfa4e238"
+      ],
+      "person_id": "person_7b859b75073e6d56c1a1"
+    },
+    {
+      "name": "Florian Heider",
+      "institution": [
+        "SAFE",
+        "Goethe University"
+      ],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [
+        "SAFE",
+        "Goethe University"
+      ],
+      "institutions": [
+        "SAFE",
+        "Goethe University"
+      ],
+      "institution_ids": [
+        "inst_8b3369944dd2a3fab39e",
+        "inst_4955b71f28083fbeedd7"
+      ],
+      "person_id": "person_b9f9ca0efce56bbdcbd0"
+    },
+    {
+      "name": "Marta Cota",
+      "institution": [
+        "Nova School of Business",
+        "Economics"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Nova School of Business",
+        "Economics"
+      ],
+      "institutions": [
+        "Nova School of Business",
+        "Economics"
+      ],
+      "institution_ids": [
+        "inst_168625a63ad053cd6d7e",
+        "inst_5e9ad751b5e6102bb17b"
+      ],
+      "person_id": "person_ce2449f4172c4deb9a47"
+    },
+    {
+      "name": "Ante Sterc",
+      "institution": "Banco de Portugal",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Banco de Portugal",
+      "institutions": [
+        "Banco de Portugal"
+      ],
+      "institution_ids": [
+        "inst_c9189748a5fe452a9f00"
+      ],
+      "person_id": "person_61f791fea7227042237e"
+    },
+    {
+      "name": "George Pennachi",
+      "institution": "University of Illinois",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "University of Illinois",
+      "institutions": [
+        "University of Illinois"
+      ],
+      "institution_ids": [
+        "inst_558410948b61741f769c"
+      ],
+      "person_id": "person_5332986359531965e179"
+    }
+  ]
+}

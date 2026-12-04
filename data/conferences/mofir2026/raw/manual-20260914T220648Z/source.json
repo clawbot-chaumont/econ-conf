@@ -1,0 +1,878 @@
+{
+  "conference": {
+    "name": "MoFiR 2026 - 15th MoFiR Workshop on Banking",
+    "short_name": "MOFIR",
+    "year": 2026,
+    "start_date": "2026-07-06",
+    "end_date": "2026-07-08",
+    "location": "Università degli Studi dell'Insubria, Varese, Italy",
+    "extras": {
+      "extras": {
+        "dates": "6-8 July 2026",
+        "venue": "Università degli Studi dell'Insubria, Varese",
+        "organizers": [
+          "Andrea Bellucci",
+          "Serena Fatica",
+          "Rossella Locatelli",
+          "Andrea Presbitero",
+          "Alberto Zazzaro"
+        ],
+        "url": "https://cepr.org/events/15th-mofir-workshop-banking"
+      }
+    },
+    "conference_id": "conf_6e647eaca15cbe736f24"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-06-13T17:31:04",
+    "source_url": "https://cepr.org/events/15th-mofir-workshop-banking",
+    "program_available": true,
+    "program_type": "pdf",
+    "errors": [],
+    "pipeline": "raw->parsed->normalized->published"
+  },
+  "sessions": [
+    {
+      "session_title": "Geopolitics and financial interconnections",
+      "papers": [
+        {
+          "title": "The Pricing of Geopolitical Tensions over a Century",
+          "authors": [
+            "{'name': 'Alessandro Melone', 'institution': 'Ohio State University'}"
+          ],
+          "paper_id": "paper_0ae8a9aeebc5c2c43d05",
+          "author_ids": [
+            "person_e4953252b2cdf5fb5952"
+          ]
+        },
+        {
+          "title": "CBDCs, Payment Firms, and Geopolitics",
+          "authors": [
+            "{'name': 'Jan Keil', 'institution': 'Humboldt University of Berlin'}"
+          ],
+          "paper_id": "paper_a257570e5e010b960cec",
+          "author_ids": [
+            "person_63c6ff93a373535fdb9c"
+          ]
+        }
+      ],
+      "date": "Monday 6 July",
+      "time": "14:00-15:00",
+      "session_id": "session_a8c5508bfa4043d78717"
+    },
+    {
+      "session_title": "Conflicts and banks",
+      "papers": [
+        {
+          "title": "A Geopolitical Shock to Bank Assets and Monetary Policy Transmission",
+          "authors": [
+            "{'name': 'Björn Imbierowicz', 'institution': 'Deutsche Bundesbank'}"
+          ],
+          "paper_id": "paper_264108f1c14d226d05ce",
+          "author_ids": [
+            "person_ec92b647d25027035cf8"
+          ]
+        },
+        {
+          "title": "Violent Conflict and Cross-Border Lending",
+          "authors": [
+            "{'name': 'Ralph De Haas', 'institution': 'EBRD'}"
+          ],
+          "paper_id": "paper_77a93614a12885760853",
+          "author_ids": [
+            "person_67bda62e192c5bd110eb"
+          ]
+        }
+      ],
+      "date": "Monday 6 July",
+      "time": "15:00-16:00",
+      "session_id": "session_85d4e0faa33b9662caaf"
+    },
+    {
+      "session_title": "Policy and Industry Panel: Geopolitical Risks and the Financial Sector",
+      "papers": [
+        {
+          "title": "Panel Discussion",
+          "authors": [
+            "{'name': 'Stephan Fahr', 'institution': 'European Central Bank'}",
+            "{'name': 'Andrea Presbitero', 'institution': 'International Monetary Fund and CEPR'}",
+            "{'name': 'Davide Alfonsi', 'institution': 'Intesa Sanpaolo'}",
+            "{'name': 'Aurelio Maccario', 'institution': 'UniCredit'}"
+          ],
+          "paper_id": "paper_aacbd98c578574b1e88d",
+          "author_ids": [
+            "person_2df2f870b102711c2ff6",
+            "person_fb6c398f279dbf909759",
+            "person_4a1d56f094dcab96fab3",
+            "person_1976e868e61ab7a29073"
+          ]
+        }
+      ],
+      "date": "Monday 6 July",
+      "time": "16:30-18:00",
+      "session_id": "session_bee0c4535d5675287ba2"
+    },
+    {
+      "session_title": "Mortgage Market",
+      "papers": [
+        {
+          "title": "Inflation Through the Mortgage Market",
+          "authors": [
+            "{'name': 'Arpit Gupta', 'institution': 'New York University Stern School of Business'}"
+          ],
+          "paper_id": "paper_ee8fddd4a2ef85004fd7",
+          "author_ids": [
+            "person_d71fbde494b67600f74f"
+          ]
+        },
+        {
+          "title": "Interest Rate Pass-Through With Adjustable Rate Mortgages",
+          "authors": [
+            "{'name': 'Miguel Ferreira', 'institution': 'Nova School of Business'}"
+          ],
+          "paper_id": "paper_94acca18954313dbfbc6",
+          "author_ids": [
+            "person_dcb2b587baf528dd97b3"
+          ]
+        }
+      ],
+      "date": "Tuesday 7 July",
+      "time": "09:00-10:40",
+      "session_id": "session_bae0aae1996dc7c8b96f"
+    },
+    {
+      "session_title": "Keynote Lecture",
+      "papers": [
+        {
+          "title": "Keynote Address",
+          "authors": [
+            "{'name': 'Steven Ongena', 'institution': 'University of Zurich'}"
+          ],
+          "paper_id": "paper_35f3026b47c63da043ce",
+          "author_ids": [
+            "person_a5c39a3cee1b1c5029b7"
+          ]
+        }
+      ],
+      "date": "Tuesday 7 July",
+      "time": "11:00-12:30",
+      "session_id": "session_4eccbbe49e763509debb"
+    },
+    {
+      "session_title": "Networks and Shock Transmission",
+      "papers": [
+        {
+          "title": "Bank Specialization within Production Networks",
+          "authors": [
+            "{'name': 'Yushi Peng', 'institution': 'Tilburg University'}"
+          ],
+          "paper_id": "paper_d343da21f6dacdd33751",
+          "author_ids": [
+            "person_b680840acb6ce47cd7b1"
+          ]
+        },
+        {
+          "title": "Banks, Firms, and Households: Credit Shock Amplification and Real Effects",
+          "authors": [
+            "{'name': 'Cédric Huylebroek', 'institution': 'KU Leuven'}"
+          ],
+          "paper_id": "paper_4c7a2d5e2d17e20eacc9",
+          "author_ids": [
+            "person_fcdf8bc20dba827ac7a6"
+          ]
+        }
+      ],
+      "date": "Tuesday 7 July",
+      "time": "13:30-15:10",
+      "session_id": "session_1db0cfa4a321444bcdf3"
+    },
+    {
+      "session_title": "Session 3",
+      "papers": [
+        {
+          "title": "Common Investors Across the Capital Structure: Private Debt Funds as Dual Holders",
+          "authors": [
+            "{'name': 'Tatyana Marchuk', 'institution': 'Nova School of Business & Economics, CEPR'}"
+          ],
+          "paper_id": "paper_f0600e983113ab24286d",
+          "author_ids": [
+            "person_b0237bebbeacc700bf2c"
+          ]
+        },
+        {
+          "title": "The Interoperability of Financial Data",
+          "authors": [
+            "{'name': 'Elif Cansu Akoguz', 'institution': 'KU Leuven'}"
+          ],
+          "paper_id": "paper_7be13fa80f0c4740b5e0",
+          "author_ids": [
+            "person_0b38d3410ffc5f668fcc"
+          ]
+        },
+        {
+          "title": "Quantitative Tightening: The Bank Liquidity-Duration Nexus",
+          "authors": [
+            "{'name': 'Alba Patozi', 'institution': 'Bank of England'}"
+          ],
+          "paper_id": "paper_9a933d4b0a432335f6d0",
+          "author_ids": [
+            "person_dc26a30b8b261bddba13"
+          ]
+        }
+      ],
+      "date": "Tuesday 7 July",
+      "time": "15:30-17:30",
+      "session_id": "session_91fe9967ccaabf7de8a0"
+    },
+    {
+      "session_title": "PhD Student Presentations",
+      "papers": [
+        {
+          "title": "Green or Brown, Small or Big? How Nonbanks Reshape Monetary Transmission and Credit Allocation",
+          "authors": [
+            "{'name': 'Francesco Febbraro', 'institution': 'University of Groningen'}"
+          ],
+          "paper_id": "paper_38ccf98b63d7d9b8cc17",
+          "author_ids": [
+            "person_a2a6cf182c70cde69919"
+          ]
+        },
+        {
+          "title": "Political Shifts, Mortgage Drifts: Evidence from U.S. Special Elections",
+          "authors": [
+            "{'name': 'Ioannis Moustakis', 'institution': 'University of Southern California'}"
+          ],
+          "paper_id": "paper_17ed22db7192ad33a97e",
+          "author_ids": [
+            "person_429a0b7fef69df45d7bb"
+          ]
+        },
+        {
+          "title": "Tight Capital, Loose Money: How Stress-Tested Banks Responded to Quantitative Easing",
+          "authors": [
+            "{'name': 'Chiara Vergeat', 'institution': 'London Business School'}"
+          ],
+          "paper_id": "paper_9ceac8a070ae60e3f281",
+          "author_ids": [
+            "person_4aa766da591093c48efb"
+          ]
+        },
+        {
+          "title": "Down Payments, Deferred Homes: How LTV Restrictions Reshape Household Consumption",
+          "authors": [
+            "{'name': 'Yann Cerasi', 'institution': 'University of Zurich'}"
+          ],
+          "paper_id": "paper_52f7be8804ccb31a6f78",
+          "author_ids": [
+            "person_87d60d1400d742cd2edf"
+          ]
+        },
+        {
+          "title": "Pioneering Unbanked Markets: The Catalytic Role of a Public Commercial Bank",
+          "authors": [
+            "{'name': 'Roberto Melis', 'institution': 'University of Agder'}"
+          ],
+          "paper_id": "paper_5164faaddba2400d8d98",
+          "author_ids": [
+            "person_5832e41a760f4e72961c"
+          ]
+        }
+      ],
+      "chair": {
+        "name": "Alberto Zazzaro",
+        "institution": "University of Naples Federico II"
+      },
+      "date": "Wednesday 8 July",
+      "time": "09:00-10:00",
+      "session_id": "session_81a1f2c066903ebbe8bc"
+    },
+    {
+      "session_title": "Bank Funding",
+      "papers": [
+        {
+          "title": "Large Depositors, Retail Depositors, and the Deposits Channel of Monetary Policy",
+          "authors": [
+            "{'name': 'Yevhenii Usenko', 'institution': 'MIT Sloan'}"
+          ],
+          "paper_id": "paper_db0efde709d475f8fbeb",
+          "author_ids": [
+            "person_f8e745cd7bcc976b1f8f"
+          ]
+        },
+        {
+          "title": "Wholesale Funding Crises since 1800",
+          "authors": [
+            "{'name': 'Rustam Jamilov', 'institution': 'University of Oxford'}"
+          ],
+          "paper_id": "paper_df6aca04272ba52fcf60",
+          "author_ids": [
+            "person_f395420d057440fb9ab4"
+          ]
+        }
+      ],
+      "date": "Wednesday 8 July",
+      "time": "10:20-12:00",
+      "session_id": "session_7cb137b9c5d4e352d152"
+    },
+    {
+      "session_title": "Session 6",
+      "papers": [
+        {
+          "title": "Competing for Loan Informal Seniority: Theory and Evidence",
+          "authors": [
+            "{'name': 'Bernardo Ricca', 'institution': 'Insper'}"
+          ],
+          "paper_id": "paper_cf817889326341a7784a",
+          "author_ids": [
+            "person_d031557fc36a9c83af86"
+          ]
+        },
+        {
+          "title": "Debt Flexibility",
+          "authors": [
+            "{'name': 'Rhys Bidder', 'institution': \"King's Business School\"}"
+          ],
+          "paper_id": "paper_2da88c1155acff9ca025",
+          "author_ids": [
+            "person_7e75d0ab5699860e088d"
+          ]
+        }
+      ],
+      "date": "Wednesday 8 July",
+      "time": "13:00-14:40",
+      "session_id": "session_77b7654a249b8eb9e492"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Alessandro Melone",
+      "institution": "Ohio State University",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Ohio State University",
+      "institutions": [
+        "Ohio State University"
+      ],
+      "institution_ids": [
+        "inst_857981dd5927838312da"
+      ],
+      "person_id": "person_09c334c1dceb93b1d6a5"
+    },
+    {
+      "name": "Jan Keil",
+      "institution": "Humboldt University of Berlin",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Humboldt University of Berlin",
+      "institutions": [
+        "Humboldt University of Berlin"
+      ],
+      "institution_ids": [
+        "inst_805791a41fc543914af2"
+      ],
+      "person_id": "person_6fbf65088740b7608106"
+    },
+    {
+      "name": "Björn Imbierowicz",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Deutsche Bundesbank",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [
+        "inst_fa042772219a0a0eca44"
+      ],
+      "person_id": "person_e0ba27050fb21eae1598"
+    },
+    {
+      "name": "Ralph De Haas",
+      "institution": "European Bank for Reconstruction and Development",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "EBRD",
+      "institutions": [
+        "European Bank for Reconstruction and Development"
+      ],
+      "institution_ids": [
+        "inst_e249627e866eb2b5fa3f"
+      ],
+      "person_id": "person_33b81b875c3ebdb9d35b"
+    },
+    {
+      "name": "Stephan Fahr",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [
+        "inst_f7157a064063d81988d7"
+      ],
+      "person_id": "person_c145363da08dd5479426"
+    },
+    {
+      "name": "Andrea Presbitero",
+      "institution": [
+        "International Monetary Fund",
+        "CEPR"
+      ],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "International Monetary Fund and CEPR",
+      "institutions": [
+        "International Monetary Fund",
+        "CEPR"
+      ],
+      "institution_ids": [
+        "inst_292cb926b7b05748774f",
+        "inst_f68c7eb7671737de1a0c"
+      ],
+      "person_id": "person_5db005da435735283500"
+    },
+    {
+      "name": "Davide Alfonsi",
+      "institution": "Intesa Sanpaolo",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Intesa Sanpaolo",
+      "institutions": [
+        "Intesa Sanpaolo"
+      ],
+      "institution_ids": [
+        "inst_165f5fbcfba1b833df45"
+      ],
+      "person_id": "person_95a636224e532f76778c"
+    },
+    {
+      "name": "Aurelio Maccario",
+      "institution": "UniCredit",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "UniCredit",
+      "institutions": [
+        "UniCredit"
+      ],
+      "institution_ids": [
+        "inst_8405abeec4a40aeabe31"
+      ],
+      "person_id": "person_df0dd7a846ec8c803d3a"
+    },
+    {
+      "name": "Arpit Gupta",
+      "institution": "New York University Stern School of Business",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "New York University Stern School of Business",
+      "institutions": [
+        "New York University Stern School of Business"
+      ],
+      "institution_ids": [
+        "inst_ab4b74f59eb093fe42ca"
+      ],
+      "person_id": "person_9362c10662ad31ec82e8"
+    },
+    {
+      "name": "Miguel Ferreira",
+      "institution": "Nova School of Business",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Nova School of Business",
+      "institutions": [
+        "Nova School of Business"
+      ],
+      "institution_ids": [
+        "inst_168625a63ad053cd6d7e"
+      ],
+      "person_id": "person_adb3c52dd3aa12e37712"
+    },
+    {
+      "name": "Pedro Gete",
+      "institution": "IE University",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "IE University",
+      "institutions": [
+        "IE University"
+      ],
+      "institution_ids": [
+        "inst_3fd47b1e13bd12eaf750"
+      ],
+      "person_id": "person_91d453a3a6f011b524b8"
+    },
+    {
+      "name": "Giulio Cornelli",
+      "institution": "Bank for International Settlements",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "BIS",
+      "institutions": [
+        "Bank for International Settlements"
+      ],
+      "institution_ids": [
+        "inst_57b6c9c71343755e298e"
+      ],
+      "person_id": "person_8461bfa983a1da2413e1"
+    },
+    {
+      "name": "Steven Ongena",
+      "institution": "University of Zurich",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "University of Zurich",
+      "institutions": [
+        "University of Zurich"
+      ],
+      "institution_ids": [
+        "inst_aa6fa1fe7779eb5ccade"
+      ],
+      "person_id": "person_505a43f04929dc161856"
+    },
+    {
+      "name": "Yushi Peng",
+      "institution": "Tilburg University",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Tilburg University",
+      "institutions": [
+        "Tilburg University"
+      ],
+      "institution_ids": [
+        "inst_5e520dd2cd0a49c8e38a"
+      ],
+      "person_id": "person_ec732617d40aeb7fe707"
+    },
+    {
+      "name": "Cédric Huylebroek",
+      "institution": "KU Leuven",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "KU Leuven",
+      "institutions": [
+        "KU Leuven"
+      ],
+      "institution_ids": [
+        "inst_cf1c67afebae55480450"
+      ],
+      "person_id": "person_1f811d1394c7cbeb9344"
+    },
+    {
+      "name": "David Martizez Miera",
+      "institution": "Universidad Carlos III de Madrid",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Universidad Carlos III de Madrid",
+      "institutions": [
+        "Universidad Carlos III de Madrid"
+      ],
+      "institution_ids": [
+        "inst_797529bc6ad7d4fad663"
+      ],
+      "person_id": "person_b517303d04cfcfc5dc78"
+    },
+    {
+      "name": "Roman Goncharenko",
+      "institution": "Central Bank of Ireland",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Central Bank of Ireland",
+      "institutions": [
+        "Central Bank of Ireland"
+      ],
+      "institution_ids": [
+        "inst_47372a54a15b844106d5"
+      ],
+      "person_id": "person_df2853e2716b688ffd35"
+    },
+    {
+      "name": "Tatyana Marchuk",
+      "institution": [
+        "Nova School of Business",
+        "Economics",
+        "CEPR"
+      ],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Nova School of Business & Economics, CEPR",
+      "institutions": [
+        "Nova School of Business",
+        "Economics",
+        "CEPR"
+      ],
+      "institution_ids": [
+        "inst_168625a63ad053cd6d7e",
+        "inst_5e9ad751b5e6102bb17b",
+        "inst_f68c7eb7671737de1a0c"
+      ],
+      "person_id": "person_4e9b5a3a0f811dc193a6"
+    },
+    {
+      "name": "Elif Cansu Akoguz",
+      "institution": "KU Leuven",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "KU Leuven",
+      "institutions": [
+        "KU Leuven"
+      ],
+      "institution_ids": [
+        "inst_cf1c67afebae55480450"
+      ],
+      "person_id": "person_a4de7f7519393252dad4"
+    },
+    {
+      "name": "Alba Patozi",
+      "institution": "Bank of England",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Bank of England",
+      "institutions": [
+        "Bank of England"
+      ],
+      "institution_ids": [
+        "inst_a47af3e4356631ef3fa0"
+      ],
+      "person_id": "person_772bb544ca19676831b1"
+    },
+    {
+      "name": "Ben Charoenwong",
+      "institution": "Insead",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Insead",
+      "institutions": [
+        "Insead"
+      ],
+      "institution_ids": [
+        "inst_babad7ea8ad530b44f70"
+      ],
+      "person_id": "person_399a0d0db92b5eaf8e66"
+    },
+    {
+      "name": "Raoul Minetti",
+      "institution": "Michigan State University",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "MSU",
+      "institutions": [
+        "Michigan State University"
+      ],
+      "institution_ids": [
+        "inst_cd887bf808040e615ec9"
+      ],
+      "person_id": "person_475ebd778a87241aa9a3"
+    },
+    {
+      "name": "Alberto Zazzaro",
+      "institution": "University of Naples Federico II",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "University of Naples Federico II",
+      "institutions": [
+        "University of Naples Federico II"
+      ],
+      "institution_ids": [
+        "inst_d046d2c57bb3a863a89a"
+      ],
+      "person_id": "person_e3745553ae4c9213634e"
+    },
+    {
+      "name": "Francesco Febbraro",
+      "institution": "University of Groningen",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "University of Groningen",
+      "institutions": [
+        "University of Groningen"
+      ],
+      "institution_ids": [
+        "inst_16778e7f0ed2b60bb89d"
+      ],
+      "person_id": "person_1eeca50b768e98fa493f"
+    },
+    {
+      "name": "Ioannis Moustakis",
+      "institution": "University of Southern California",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "University of Southern California",
+      "institutions": [
+        "University of Southern California"
+      ],
+      "institution_ids": [
+        "inst_6432056cdf12bb16c731"
+      ],
+      "person_id": "person_fec53b1663ec4b970e2e"
+    },
+    {
+      "name": "Chiara Vergeat",
+      "institution": "London Business School",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "London Business School",
+      "institutions": [
+        "London Business School"
+      ],
+      "institution_ids": [
+        "inst_e4095cde4c157a52ff78"
+      ],
+      "person_id": "person_f8b6a9e2b64fa53c910f"
+    },
+    {
+      "name": "Yann Cerasi",
+      "institution": "University of Zurich",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "University of Zurich",
+      "institutions": [
+        "University of Zurich"
+      ],
+      "institution_ids": [
+        "inst_aa6fa1fe7779eb5ccade"
+      ],
+      "person_id": "person_cfca0b0581644318cc4a"
+    },
+    {
+      "name": "Roberto Melis",
+      "institution": "University of Agder",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "University of Agder",
+      "institutions": [
+        "University of Agder"
+      ],
+      "institution_ids": [
+        "inst_51bbeb5bfb404721257d"
+      ],
+      "person_id": "person_f13890ab7ac77e580431"
+    },
+    {
+      "name": "Yevhenii Usenko",
+      "institution": "Massachusetts Institute of Technology Sloan",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "MIT Sloan",
+      "institutions": [
+        "Massachusetts Institute of Technology Sloan"
+      ],
+      "institution_ids": [
+        "inst_800e47185590cb6a5550"
+      ],
+      "person_id": "person_ccde433a753820a3734a"
+    },
+    {
+      "name": "Rustam Jamilov",
+      "institution": "University of Oxford",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "University of Oxford",
+      "institutions": [
+        "University of Oxford"
+      ],
+      "institution_ids": [
+        "inst_87d9a45b3389372f7ffd"
+      ],
+      "person_id": "person_e68cbdaaf5bb7398f369"
+    },
+    {
+      "name": "Christopher Basten",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [
+        "inst_f7157a064063d81988d7"
+      ],
+      "person_id": "person_b35b87e04cce14553b04"
+    },
+    {
+      "name": "Bernardo Ricca",
+      "institution": "Insper",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Insper",
+      "institutions": [
+        "Insper"
+      ],
+      "institution_ids": [
+        "inst_f7c5934936dce26a8626"
+      ],
+      "person_id": "person_7edc97458f63014e90fe"
+    },
+    {
+      "name": "Rhys Bidder",
+      "institution": "King's Business School",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "King's Business School",
+      "institutions": [
+        "King's Business School"
+      ],
+      "institution_ids": [
+        "inst_2cb960b2d784a8806000"
+      ],
+      "person_id": "person_998dcbdff4cf03a0857e"
+    },
+    {
+      "name": "Nicola Limodio",
+      "institution": "Bocconi University",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Bocconi University",
+      "institutions": [
+        "Bocconi University"
+      ],
+      "institution_ids": [
+        "inst_fad91a71ed4583c32263"
+      ],
+      "person_id": "person_31fe72c1716306cd46f6"
+    },
+    {
+      "name": "Andrea Bellucci",
+      "institution": "Universita degli Studi dell'Insubria",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Università degli Studi dell'Insubria",
+      "institutions": [
+        "Universita degli Studi dell'Insubria"
+      ],
+      "institution_ids": [
+        "inst_b5a5b018ddda732416ff"
+      ],
+      "person_id": "person_460b95825f675ef3c0ad"
+    },
+    {
+      "name": "Serena Fatica",
+      "institution": "European Commission",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "European Commission",
+      "institutions": [
+        "European Commission"
+      ],
+      "institution_ids": [
+        "inst_e8f321cc7e28c04e82a0"
+      ],
+      "person_id": "person_069dbde51d483b90d9f6"
+    },
+    {
+      "name": "Rossella Locatelli",
+      "institution": "Universita degli Studi dell'Insubria",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Università degli Studi dell'Insubria",
+      "institutions": [
+        "Universita degli Studi dell'Insubria"
+      ],
+      "institution_ids": [
+        "inst_b5a5b018ddda732416ff"
+      ],
+      "person_id": "person_d2e124c470bb3a3bc659"
+    }
+  ]
+}

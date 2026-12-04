@@ -8,10 +8,16 @@ Usage:
 
 Examples:
     python3 conftool_scraper.py "https://www.conftool.com/efa2026"
-    python3 conftool_scraper.py "https://www.conftool.com/efa2026" ~/economics-conferences/efa2026
+    python3 conftool_scraper.py "https://www.conftool.com/efa2026" data/conferences/efa2026
 """
 import re, json, time, urllib.request, urllib.error, sys, os, unicodedata
 from collections import OrderedDict, Counter
+
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+from econ_conf.utils.paths import CONFERENCES_DIR
 
 BASE_URL = "https://www.conftool.com/efa2026"
 
@@ -384,7 +390,7 @@ def deduplicate_institutions(data):
 if __name__ == "__main__":
     url = sys.argv[1] if len(sys.argv) > 1 else BASE_URL
     conf_name = os.path.basename(url.rstrip('/'))
-    outdir = sys.argv[2] if len(sys.argv) > 2 else os.path.expanduser(f"~/economics-conferences/{conf_name}")
+    outdir = sys.argv[2] if len(sys.argv) > 2 else str(CONFERENCES_DIR / conf_name)
 
     os.makedirs(outdir, exist_ok=True)
     data = scrape(url)

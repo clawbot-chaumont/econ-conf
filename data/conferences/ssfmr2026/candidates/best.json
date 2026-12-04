@@ -1,0 +1,1300 @@
+{
+  "conference": {
+    "name": "Annual Meeting of the Swiss Society for Financial Market Research (SGF Conference)",
+    "short_name": "SSFMR",
+    "year": 2026,
+    "edition": "28th Annual Meeting",
+    "start_date": "2026-03-27",
+    "end_date": "2026-03-27",
+    "location": "Zurich, Switzerland",
+    "venue": "SIX ConventionPoint",
+    "city": "Zurich",
+    "country": "Switzerland",
+    "website": "https://www.df.uzh.ch/en/news-events/events/2026/2026-SGF-conference.html",
+    "program_url": "https://www.conftool.net/sgf2026/sessions.php",
+    "organizer": "Swiss Society for Financial Market Research (SGF), Department of Finance, University of Zurich",
+    "description": "Annual meeting bringing together researchers from across the field of finance to foster collaboration and exchange of latest insights.",
+    "extras": {
+      "chair": "Alexander Wagner (University of Zurich)",
+      "best_paper_award": "SGF Best Paper Award 2026: 'Text Is All You Need: Asset Pricing Without Returns' by Christian Breitung (Technical University of Munich)",
+      "poster_session": true,
+      "conference_dinner": "Zunfthaus zur Waag, March 26, 2026 (by invitation)",
+      "submission_system": "ConfTool"
+    },
+    "conference_id": "conf_71176359ac13869088c8"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-09-15T00:12:22Z",
+    "source_url": "https://www.df.uzh.ch/en/news-events/events/2026/2026-SGF-conference.html",
+    "program_url": "https://www.conftool.net/sgf2026/sessions.php",
+    "script_name": "scrape_ssfmr.py",
+    "program_available": true,
+    "program_type": "web",
+    "notes": "Full program scraped from ConfTool. Multiple parallel tracks.",
+    "errors": [],
+    "pipeline": "raw->parsed->normalized->published"
+  },
+  "sessions": [
+    {
+      "session_title": "A1: Climate Investment and Climate Risk Transfer",
+      "papers": [
+        {
+          "title": "Carbon Pricing and Investment",
+          "authors": [
+            "Gustav Martinsson",
+            "James Brown",
+            "Per Strömberg",
+            "Christian Thomann"
+          ],
+          "presenter": "Gustav Martinsson",
+          "paper_id": "paper_1cb27884b66f8c2b1752",
+          "author_ids": [
+            "person_cc03202527859d3196cc",
+            "person_d457f9690d7180d0fd09",
+            "person_a96c2c2004ea704e7732",
+            "person_67a53798dac04fd0428b"
+          ]
+        },
+        {
+          "title": "Cap and Trade with Imperfect Hedging",
+          "authors": [
+            "Johan Hombert",
+            "Bruno Biais",
+            "Daniel Schmidt",
+            "Pierre-Olivier Weill"
+          ],
+          "presenter": "Johan Hombert",
+          "paper_id": "paper_17d3f0d9ca7808fdb834",
+          "author_ids": [
+            "person_c9fc745786bc34f75eff",
+            "person_c3f29b3cba33781ff76d",
+            "person_cec58652141e29812a53",
+            "person_8aeb1bc5b4a455b2987d"
+          ]
+        },
+        {
+          "title": "Insurers' Carbon Underwriting Policies",
+          "authors": [
+            "Olimpia Carradori",
+            "Felix von Meyerinck",
+            "Zacharias Sautner"
+          ],
+          "presenter": "Olimpia Carradori",
+          "paper_id": "paper_5b88c11ba4c2f21476ee",
+          "author_ids": [
+            "person_216e6ef13be0394b7979",
+            "person_d246db9f36c1c54e0d94",
+            "person_c190cc94b541558e95bc"
+          ]
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Olimpia Carradori",
+      "date": "2026-03-27",
+      "time": "09:00 - 10:45",
+      "room": "Auditorium",
+      "session_id": "session_14adc5488fb5fa4bc45c"
+    },
+    {
+      "session_title": "B1: Monetary Information, Beliefs, and Asset Prices",
+      "papers": [
+        {
+          "title": "Financial Market Effects of FOMC Communication: Evidence from a New Event-Study Database",
+          "authors": [
+            "Miguel Acosta",
+            "Andrea Ajello",
+            "Michael Bauer",
+            "Francesca Loria",
+            "Silvia Miranda-Agrippino"
+          ],
+          "presenter": "Michael Bauer",
+          "paper_id": "paper_3b1259c69a896671ea0a",
+          "author_ids": [
+            "person_fbf601fe17ac7d5b5cc3",
+            "person_4ef02fd0b9c5d33591f4",
+            "person_a5574c23b38a80a2aa33",
+            "person_d5ad7b1b386b6a660641",
+            "person_82fc3e0b0b2a20a91836"
+          ]
+        },
+        {
+          "title": "Monetary Transmission in Equity Markets: Evidence from Financial Intermediaries",
+          "authors": [
+            "Pranav Garg",
+            "Matthew Famiglietti"
+          ],
+          "presenter": "Pranav Garg",
+          "paper_id": "paper_79fc7b4b3d883aa49a54",
+          "author_ids": [
+            "person_cd72da65401625b74be9",
+            "person_29dcc5094d8376e4eadd"
+          ]
+        },
+        {
+          "title": "Under Pressure? Central Bank Independence Meets Blockchain Prediction Markets",
+          "authors": [
+            "Barry Eichengreen",
+            "Ganesh Viswanath-Natraj",
+            "Junxuan Wang",
+            "Zijie Wang"
+          ],
+          "presenter": "Ganesh Viswanath-Natraj",
+          "paper_id": "paper_bb7b84fa978927308e41",
+          "author_ids": [
+            "person_5147694711750c67acc0",
+            "person_5eccb7fc6a8beea7ac72",
+            "person_2cf28e84181c36307bb8",
+            "person_642b817545c9146ac9c7"
+          ]
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Ganesh Viswanath",
+      "date": "2026-03-27",
+      "time": "09:00 - 10:45",
+      "room": "Link",
+      "session_id": "session_ded1f22f7c1e255fe10e"
+    },
+    {
+      "session_title": "C1: Banking",
+      "papers": [
+        {
+          "title": "Perils of Cross-Selling: How Lack of Diversification between Deposit and Loan Clients Can Engender Bank Fragility",
+          "authors": [
+            "Karolis Liaudinskas",
+            "Christoph Basten",
+            "Ragnar Juelsrud",
+            "Viral Acharya"
+          ],
+          "presenter": "Karolis Liaudinskas",
+          "paper_id": "paper_45e33d68c3f6edcb5a66",
+          "author_ids": [
+            "person_3a254f4dc998036925e1",
+            "person_de4c6f1a95ff7d397740",
+            "person_29b254ab2263f23b54db",
+            "person_d4d072956c75e828afc0"
+          ]
+        },
+        {
+          "title": "Banking on Bundles: Identifying Cross-Selling in Retail Banking",
+          "authors": [
+            "Fatima Zahra Filali Adib",
+            "Steffen Andersen",
+            "Kasper Meisner Nielsen",
+            "Yingjie Qi"
+          ],
+          "presenter": "Fatima Zahra Filali Adib",
+          "paper_id": "paper_599739cfa4bd2d456024",
+          "author_ids": [
+            "person_8f20cffc07d9fdb365a2",
+            "person_e3ef395f528f11b8c9a9",
+            "person_57c97a5a7f2d50a5e88a",
+            "person_d0b5d689209bb8820930"
+          ]
+        },
+        {
+          "title": "Bank Specialization within Production Networks",
+          "authors": [
+            "Olivier De Jonghe",
+            "Yushi Peng",
+            "Tong Zhao"
+          ],
+          "presenter": "Yushi Peng",
+          "paper_id": "paper_72cf17d6ebbee96bab41",
+          "author_ids": [
+            "person_1fc66965053238978e41",
+            "person_102030674559b76ba4b2",
+            "person_602ce60a761346e7c183"
+          ]
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Yushi Peng",
+      "date": "2026-03-27",
+      "time": "09:00 - 10:45",
+      "room": "Connect",
+      "session_id": "session_327d33a89426b5b3249d"
+    },
+    {
+      "session_title": "D1: Macro Forces and Valuation",
+      "papers": [
+        {
+          "title": "The Global Credit Cycle",
+          "authors": [
+            "Nina Boyarchenko",
+            "Leonardo Elias"
+          ],
+          "presenter": "Nina Boyarchenko",
+          "paper_id": "paper_bd1a87d9082d2769f0c8",
+          "author_ids": [
+            "person_ddd1b30e86f6baf57db6",
+            "person_7f21148be55582d7e6ec"
+          ]
+        },
+        {
+          "title": "Macro Strikes Back: Term Structure of Risk Premia",
+          "authors": [
+            "Svetlana Bryzgalova",
+            "Jiantao Huang",
+            "Christian Julliard"
+          ],
+          "presenter": "Svetlana Bryzgalova",
+          "paper_id": "paper_b23836cfa975a1f23bb7",
+          "author_ids": [
+            "person_21212212f42049e7b2eb",
+            "person_4c8defe40ca4ad87d00a",
+            "person_953891f6ac9fe7dfb7a3"
+          ]
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Sebastian Hillenbrand",
+      "date": "2026-03-27",
+      "time": "09:00 - 10:45",
+      "room": "Venture",
+      "session_id": "session_d830322a8acea1466698"
+    },
+    {
+      "session_title": "A2: Asset Allocation and Portfolio Choice",
+      "papers": [
+        {
+          "title": "Optimal Portfolio Choice with ESG Preferences",
+          "authors": [],
+          "paper_id": "paper_4c9cd510482472c6b15f",
+          "author_ids": []
+        },
+        {
+          "title": "Climate Risk and Institutional Investors",
+          "authors": [],
+          "paper_id": "paper_e05fb944f8b4ae457183",
+          "author_ids": []
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Mariassunta Giannetti",
+      "date": "2026-03-27",
+      "time": "10:45 - 12:15",
+      "room": "Auditorium",
+      "session_id": "session_8b5f4d4d936d2768b8b1"
+    },
+    {
+      "session_title": "A3: Climate Finance and ESG",
+      "papers": [
+        {
+          "title": "Green Bond Markets and Greenium",
+          "authors": [],
+          "paper_id": "paper_a836be24297e1d607d1d",
+          "author_ids": []
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "TBA",
+      "date": "2026-03-27",
+      "time": "13:10 - 15:00",
+      "room": "Auditorium",
+      "session_id": "session_9cf80b28d2d8b2609c07"
+    },
+    {
+      "session_title": "B3: Household Finance",
+      "papers": [
+        {
+          "title": "Gambling with Dividends",
+          "authors": [
+            "Alexander Klos",
+            "Jan Müller-Dethard",
+            "Niklas Reinhardt",
+            "Martin Weber"
+          ],
+          "presenter": "Alexander Klos",
+          "paper_id": "paper_9bcd5a62e60e9b9cf0d4",
+          "author_ids": [
+            "person_5e2f44665f16d32dc549",
+            "person_9d3de54bbae493ca523f",
+            "person_282a72ddb739d3f5914e",
+            "person_5d415114cd795c3f092f"
+          ]
+        },
+        {
+          "title": "Investing When Fewer Expect to Parent: Fertility Expectations and Financial Risk-Taking",
+          "authors": [
+            "Judith Bohnenkamp",
+            "Ville Rantala",
+            "Melina Vosse"
+          ],
+          "presenter": "Judith Bohnenkamp",
+          "paper_id": "paper_ed2f2fceeefb1512908d",
+          "author_ids": [
+            "person_f448b976ed79ca132667",
+            "person_72e0d0493245ddb2c4b1",
+            "person_81f6a76ad229135aa760"
+          ]
+        },
+        {
+          "title": "Monetary Policy Wealth Effects: Evidence from the 2015 Swiss Franc Shock",
+          "authors": [
+            "Martin Brown",
+            "Daniel Hoechle",
+            "Alejandra Perez",
+            "Markus Schmid"
+          ],
+          "presenter": "Martin Brown",
+          "paper_id": "paper_2b53d22708e90f2d0e52",
+          "author_ids": [
+            "person_9a2117228cee5c195fb4",
+            "person_0874dd9ff8dc8d640238",
+            "person_a7d19cc314a019780938",
+            "person_cd854b80611017486200"
+          ]
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Martin Brown",
+      "date": "2026-03-27",
+      "time": "13:10 - 15:00",
+      "room": "Link",
+      "session_id": "session_beb6f0499bd0b08190d2"
+    },
+    {
+      "session_title": "C3: Credit Markets",
+      "papers": [
+        {
+          "title": "Collateral Law and Enforcement Risk: Evidence from Native American Reservations",
+          "authors": [
+            "Leo Leitzinger"
+          ],
+          "presenter": "Leo Leitzinger",
+          "paper_id": "paper_0142da2e1a4266db4ae4",
+          "author_ids": [
+            "person_d04b3638bf77ff1c8505"
+          ]
+        },
+        {
+          "title": "Loan Spreads and Interest Rates: The Role of The Deposit Channel and Lending Market Power",
+          "authors": [
+            "Antoine Hubert de Fraisse",
+            "Pierre Dubuis"
+          ],
+          "presenter": "Antoine Hubert de Fraisse",
+          "paper_id": "paper_e382e77c83ea064093de",
+          "author_ids": [
+            "person_436326093bd4019cb688",
+            "person_88520bc5603bbee51012"
+          ]
+        },
+        {
+          "title": "Does Your Neighbor's Debt Crowd Out Yours?",
+          "authors": [
+            "Irem Demirci",
+            "Alberto Manconi",
+            "Sameh Marei"
+          ],
+          "presenter": "Alberto Manconi",
+          "paper_id": "paper_4aea50ded1ae8b37e94b",
+          "author_ids": [
+            "person_49a1eaaf1d9a11a1f004",
+            "person_f8bc1aad2f3814a1326a",
+            "person_6fd5e9e8ce0715f418ec"
+          ]
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Alberto Manconi",
+      "date": "2026-03-27",
+      "time": "13:10 - 15:00",
+      "room": "Connect",
+      "session_id": "session_1b9ba3ee74ba52d73ae2"
+    },
+    {
+      "session_title": "D3: Asset Pricing with Rich Information Sets",
+      "papers": [
+        {
+          "title": "Text Is All You Need: Asset Pricing Without Returns",
+          "authors": [
+            "Christian Breitung"
+          ],
+          "presenter": "Christian Breitung",
+          "paper_id": "paper_ec23147703dc14fd311b",
+          "author_ids": [
+            "person_692814f5fff2c6c4c153"
+          ]
+        },
+        {
+          "title": "Beyond Carr–Madan: A Projection Approach to Risk-Neutral Moment Estimation",
+          "authors": [
+            "Tjeerd de Vries"
+          ],
+          "presenter": "Tjeerd de Vries",
+          "paper_id": "paper_035368512f7d0c358884",
+          "author_ids": [
+            "person_ba30b3551b72becf692d"
+          ]
+        },
+        {
+          "title": "When Complexity Outpaces Factor Models: A Unified Theory for High-Dimensional Asset-Pricing Puzzles",
+          "authors": [
+            "Carter Davis",
+            "Alejandro Lopez Lira"
+          ],
+          "presenter": "Alejandro Lopez Lira",
+          "paper_id": "paper_00763a3cc69c4c1f18ec",
+          "author_ids": [
+            "person_b6bb2936a7beffaba964",
+            "person_d5ce6619968001f52533"
+          ]
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Alejandro Lopez Lira",
+      "date": "2026-03-27",
+      "time": "13:10 - 15:00",
+      "room": "Venture",
+      "session_id": "session_a62321c22dd0c9940598"
+    },
+    {
+      "session_title": "E3: Beliefs",
+      "papers": [
+        {
+          "title": "Survey Expectations Meet Option Prices: New Insights from the FX Market",
+          "authors": [
+            "Pasquale Della Corte",
+            "Alexander Jeanneret",
+            "Can Gao"
+          ],
+          "presenter": "Can Gao",
+          "paper_id": "paper_6fb64f3b2da471849246",
+          "author_ids": [
+            "person_011af9a7969f66428d8c",
+            "person_6ccfd0358844481aa1cd",
+            "person_9841cd37730001cd01b3"
+          ]
+        },
+        {
+          "title": "Demand-Based Expected Returns",
+          "authors": [
+            "Alessandro Crescini",
+            "Fabio Trojani",
+            "Andrea Vedolin"
+          ],
+          "presenter": "Alessandro Crescini",
+          "paper_id": "paper_78c85cf9112ae4a18978",
+          "author_ids": [
+            "person_c522258ea4380a48d23d",
+            "person_673d6c0fd864ab0d0cda",
+            "person_03f8cdf81422495ff09d"
+          ]
+        },
+        {
+          "title": "Pricing News and No News with Heterogeneous Beliefs",
+          "authors": [
+            "Can Gao",
+            "Brandon Yueyang Han"
+          ],
+          "presenter": "Brandon Yueyang Han",
+          "paper_id": "paper_0fa340efef448d16baba",
+          "author_ids": [
+            "person_9841cd37730001cd01b3",
+            "person_adf21e3cacee47923809"
+          ]
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Brandon Yueyang Han",
+      "date": "2026-03-27",
+      "time": "13:10 - 15:00",
+      "room": "Create",
+      "session_id": "session_c12002589e68af705bbe"
+    },
+    {
+      "session_title": "A4: Private Equity and Venture Capital",
+      "papers": [
+        {
+          "title": "Do Public Equities Span Private Equity Returns?",
+          "authors": [
+            "Eric Ghysels",
+            "Oleg Gredil",
+            "Mirco Rubin"
+          ],
+          "presenter": "Oleg Gredil",
+          "paper_id": "paper_a2062c50c32705e631f7",
+          "author_ids": [
+            "person_342cf66e1c07f2f99a51",
+            "person_1ddfdb0c67068ba3e158",
+            "person_9ec31e67151812861a06"
+          ]
+        },
+        {
+          "title": "Industrial Policy via Venture Capital",
+          "authors": [
+            "Martin Aragoneses",
+            "Sagar Saxena"
+          ],
+          "presenter": "Martin Aragoneses",
+          "paper_id": "paper_4967ff60e7c3d0abedb2",
+          "author_ids": [
+            "person_5c204c233a1293a83a0b",
+            "person_1543a27d7598988b4aa9"
+          ]
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Martin Aragoneses",
+      "date": "2026-03-27",
+      "time": "16:20 - 17:30",
+      "room": "Auditorium",
+      "session_id": "session_4bbaf9a42cfc9b405286"
+    },
+    {
+      "session_title": "B4: Fintech and Household Welfare",
+      "papers": [
+        {
+          "title": "Fintech to the (Worker) Rescue: Earned Wage Access, Financial Health and Employee Retention",
+          "authors": [
+            "Jose Murillo",
+            "Boris Vallee",
+            "Dolly Yu"
+          ],
+          "presenter": "Boris Vallee",
+          "paper_id": "paper_234cb191d9bb3335ef39",
+          "author_ids": [
+            "person_e60ff77124682390e143",
+            "person_81767ca9c82891f6b917",
+            "person_8f7ee1226ae3e79a7aa0"
+          ]
+        },
+        {
+          "title": "The Participation Puzzle",
+          "authors": [
+            "Roxana Mihet",
+            "Federico Mainardi",
+            "Laura Veldkamp"
+          ],
+          "presenter": "Roxana Mihet",
+          "paper_id": "paper_91e88e9a73f0d5400967",
+          "author_ids": [
+            "person_cef0c231b8a053a49a50",
+            "person_4a47be64bf9142d312d5",
+            "person_725b63ccc7895bef7f15"
+          ]
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Roxana Mihet",
+      "date": "2026-03-27",
+      "time": "16:20 - 17:30",
+      "room": "Link",
+      "session_id": "session_bc6132ad02e7ee540d14"
+    },
+    {
+      "session_title": "C4: Corporate Policies",
+      "papers": [
+        {
+          "title": "AI in Corporate Governance: Can Machines Recover Corporate Purpose?",
+          "authors": [
+            "Boris Nikolov",
+            "Norman Schürhoff",
+            "Sam Wagner"
+          ],
+          "presenter": "Boris Nikolov",
+          "paper_id": "paper_a855029d71f24c9a1c67",
+          "author_ids": [
+            "person_045bb642c7398b486f40",
+            "person_6b5e74c4c4fc34730489",
+            "person_75300333a37ac18f1687"
+          ]
+        },
+        {
+          "title": "Corporate policies and the term structure of risk",
+          "authors": [
+            "Matthijs Bruegem",
+            "Roberto Marfe",
+            "Francesca Zucchi"
+          ],
+          "presenter": "Francesca Zucchi",
+          "paper_id": "paper_f6f3200af84ae744c0e9",
+          "author_ids": [
+            "person_8b020cf76b48a9a3e457",
+            "person_4a4bea94332aac7c3394",
+            "person_bc251cdf3566b92ff3da"
+          ]
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Francesca Zucchi",
+      "date": "2026-03-27",
+      "time": "16:20 - 17:30",
+      "room": "Connect",
+      "session_id": "session_3ffcf8721f9dc1d8b712"
+    },
+    {
+      "session_title": "D4: Housing Finance",
+      "papers": [
+        {
+          "title": "Partisan Inequality in Property Tax Assessments: The Hidden Fiscal Burden on Political Minorities",
+          "authors": [
+            "Ankit Kalda",
+            "Vikas Soni",
+            "Qianfan Wu"
+          ],
+          "presenter": "Ankit Kalda",
+          "paper_id": "paper_5cb20a1805b261c3c083",
+          "author_ids": [
+            "person_ed868aa48898047dd6c4",
+            "person_a434a44070d6718237d5",
+            "person_c956134a403a8b3524a0"
+          ]
+        },
+        {
+          "title": "Giving up on the Home? How Downpayment Requirements Shape Consumption and Saving",
+          "authors": [
+            "Yann Cerasi",
+            "Gazi Kabas",
+            "Steven Ongena",
+            "Kasper Roszbach"
+          ],
+          "presenter": "Yann Cerasi",
+          "paper_id": "paper_7a58333e6fa916303cdd",
+          "author_ids": [
+            "person_bb691ce66d0d5686c2fa",
+            "person_a0f35a97098dd5481c8e",
+            "person_e1c2ed63e255bfd96695",
+            "person_d3b5bce7fdb6c8bff105"
+          ]
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Yann Cerasi",
+      "date": "2026-03-27",
+      "time": "16:20 - 17:30",
+      "room": "Venture",
+      "session_id": "session_44eb75675b71558c26bb"
+    },
+    {
+      "session_title": "E4: Climate Disclosure and Financial Market Effects",
+      "papers": [
+        {
+          "title": "Disclosure and Liquidity: The Ownership Channel",
+          "authors": [
+            "Adrian Finke",
+            "Julia Meyer",
+            "Martin Nerlinger",
+            "Ryan Riordan",
+            "Sebastian Utz"
+          ],
+          "presenter": "Adrian Finke",
+          "paper_id": "paper_769e2f38573b1f442158",
+          "author_ids": [
+            "person_3bd18ee702209b968fc5",
+            "person_4918641d7b3066d16a1a",
+            "person_99d2eaacbff9d63f1a41",
+            "person_a094f07f25fc31de3ee7",
+            "person_46cd05cfb7ccf33f6f4b"
+          ]
+        },
+        {
+          "title": "Green Silence: Double machine learning carbon emissions under sample selection bias",
+          "authors": [
+            "Cathy Yi-Hsuan Chen",
+            "Abraham Lioui",
+            "Olivier Scaillet"
+          ],
+          "presenter": "Olivier Scaillet",
+          "paper_id": "paper_8fabfff20c927efa0d3f",
+          "author_ids": [
+            "person_85ae4b77567177f3c6ce",
+            "person_d89bd4f843a54a794463",
+            "person_dbe42e980535c211dba8"
+          ]
+        }
+      ],
+      "session_type": "Contributed",
+      "chair": "Olivier Scaillet",
+      "date": "2026-03-27",
+      "time": "16:20 - 17:30",
+      "room": "Create",
+      "session_id": "session_a2dd34ba5db2b10d46d9"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Olimpia Carradori",
+      "institution": [
+        "Swiss Finance Institute",
+        "University of Zurich"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Insurers' Carbon Underwriting Policies"
+      ],
+      "institution_raw": "Swiss Finance Institute and University of Zurich",
+      "institutions": [
+        "Swiss Finance Institute",
+        "University of Zurich"
+      ],
+      "institution_ids": [
+        "inst_17fd2167bbf6bcbc61b3",
+        "inst_aa6fa1fe7779eb5ccade"
+      ],
+      "person_id": "person_216e6ef13be0394b7979"
+    },
+    {
+      "name": "Gustav Martinsson",
+      "institution": "Stockholm University",
+      "is_presenter": true,
+      "papers": [
+        "Carbon Pricing and Investment"
+      ],
+      "institution_raw": "Stockholm University",
+      "institutions": [
+        "Stockholm University"
+      ],
+      "institution_ids": [
+        "inst_98d6c02091fe3347fd8b"
+      ],
+      "person_id": "person_cc03202527859d3196cc"
+    },
+    {
+      "name": "Johan Hombert",
+      "institution": "HEC Paris",
+      "is_presenter": true,
+      "papers": [
+        "Cap and Trade with Imperfect Hedging"
+      ],
+      "institution_raw": "HEC Paris",
+      "institutions": [
+        "HEC Paris"
+      ],
+      "institution_ids": [
+        "inst_626857b303058d7e54a1"
+      ],
+      "person_id": "person_c9fc745786bc34f75eff"
+    },
+    {
+      "name": "Michael Bauer",
+      "institution": "Federal Reserve Bank of San Francisco",
+      "is_presenter": true,
+      "papers": [
+        "Financial Market Effects of FOMC Communication: Evidence from a New Event-Study Database"
+      ],
+      "institution_raw": "Federal Reserve Bank of San Francisco",
+      "institutions": [
+        "Federal Reserve Bank of San Francisco"
+      ],
+      "institution_ids": [
+        "inst_7debf52c2684f980e850"
+      ],
+      "person_id": "person_a5574c23b38a80a2aa33"
+    },
+    {
+      "name": "Pranav Garg",
+      "institution": "Yale University",
+      "is_presenter": true,
+      "papers": [
+        "Monetary Transmission in Equity Markets: Evidence from Financial Intermediaries"
+      ],
+      "institution_raw": "Yale University",
+      "institutions": [
+        "Yale University"
+      ],
+      "institution_ids": [
+        "inst_0d3d34a24da6435314d9"
+      ],
+      "person_id": "person_cd72da65401625b74be9"
+    },
+    {
+      "name": "Ganesh Viswanath-Natraj",
+      "institution": "Warwick Business School",
+      "is_presenter": true,
+      "papers": [
+        "Under Pressure? Central Bank Independence Meets Blockchain Prediction Markets"
+      ],
+      "institution_raw": "Warwick Business School",
+      "institutions": [
+        "Warwick Business School"
+      ],
+      "institution_ids": [
+        "inst_12a5d8ffdcaa6cae6368"
+      ],
+      "person_id": "person_5eccb7fc6a8beea7ac72"
+    },
+    {
+      "name": "Karolis Liaudinskas",
+      "institution": "Norges bank",
+      "is_presenter": true,
+      "papers": [
+        "Perils of Cross-Selling: How Lack of Diversification between Deposit and Loan Clients Can Engender Bank Fragility"
+      ],
+      "institution_raw": "Norges bank",
+      "institutions": [
+        "Norges bank"
+      ],
+      "institution_ids": [
+        "inst_6f1de6ba2ddadd218142"
+      ],
+      "person_id": "person_3a254f4dc998036925e1"
+    },
+    {
+      "name": "Fatima Zahra Filali Adib",
+      "institution": "Copenhagen Business School",
+      "is_presenter": true,
+      "papers": [
+        "Banking on Bundles: Identifying Cross-Selling in Retail Banking"
+      ],
+      "institution_raw": "Copenhagen Business School",
+      "institutions": [
+        "Copenhagen Business School"
+      ],
+      "institution_ids": [
+        "inst_53bc09403c62a3c84a0c"
+      ],
+      "person_id": "person_8f20cffc07d9fdb365a2"
+    },
+    {
+      "name": "Yushi Peng",
+      "institution": "Tilburg University",
+      "is_presenter": true,
+      "papers": [
+        "Bank Specialization within Production Networks"
+      ],
+      "institution_raw": "Tilburg University",
+      "institutions": [
+        "Tilburg University"
+      ],
+      "institution_ids": [
+        "inst_5e520dd2cd0a49c8e38a"
+      ],
+      "person_id": "person_102030674559b76ba4b2"
+    },
+    {
+      "name": "Nina Boyarchenko",
+      "institution": "Federal Reserve Bank of New York",
+      "is_presenter": true,
+      "papers": [
+        "The Global Credit Cycle"
+      ],
+      "institution_raw": "Federal Reserve Bank of New York",
+      "institutions": [
+        "Federal Reserve Bank of New York"
+      ],
+      "institution_ids": [
+        "inst_1a2dad00c1f162f7b4fd"
+      ],
+      "person_id": "person_ddd1b30e86f6baf57db6"
+    },
+    {
+      "name": "Svetlana Bryzgalova",
+      "institution": "London Business School",
+      "is_presenter": true,
+      "papers": [
+        "Macro Strikes Back: Term Structure of Risk Premia"
+      ],
+      "institution_raw": "London Business School",
+      "institutions": [
+        "London Business School"
+      ],
+      "institution_ids": [
+        "inst_e4095cde4c157a52ff78"
+      ],
+      "person_id": "person_21212212f42049e7b2eb"
+    },
+    {
+      "name": "Alexander Klos",
+      "institution": "Kiel University",
+      "is_presenter": true,
+      "papers": [
+        "Gambling with Dividends"
+      ],
+      "institution_raw": "Kiel University",
+      "institutions": [
+        "Kiel University"
+      ],
+      "institution_ids": [
+        "inst_b0c637535609b3d798b4"
+      ],
+      "person_id": "person_5e2f44665f16d32dc549"
+    },
+    {
+      "name": "Judith Bohnenkamp",
+      "institution": "University of Miami",
+      "is_presenter": true,
+      "papers": [
+        "Investing When Fewer Expect to Parent: Fertility Expectations and Financial Risk-Taking"
+      ],
+      "institution_raw": "University of Miami",
+      "institutions": [
+        "University of Miami"
+      ],
+      "institution_ids": [
+        "inst_787f1b72765413c9ba34"
+      ],
+      "person_id": "person_f448b976ed79ca132667"
+    },
+    {
+      "name": "Martin Brown",
+      "institution": "Study Center Gerzensee",
+      "is_presenter": true,
+      "papers": [
+        "Monetary Policy Wealth Effects: Evidence from the 2015 Swiss Franc Shock"
+      ],
+      "institution_raw": "Study Center Gerzensee",
+      "institutions": [
+        "Study Center Gerzensee"
+      ],
+      "institution_ids": [
+        "inst_c440bc9d974733e4a0b2"
+      ],
+      "person_id": "person_9a2117228cee5c195fb4"
+    },
+    {
+      "name": "Leo Leitzinger",
+      "institution": "Goethe University Frankfurt",
+      "is_presenter": true,
+      "papers": [
+        "Collateral Law and Enforcement Risk: Evidence from Native American Reservations"
+      ],
+      "institution_raw": "Goethe University Frankfurt",
+      "institutions": [
+        "Goethe University Frankfurt"
+      ],
+      "institution_ids": [
+        "inst_a00bfe93f245c1b38a1e"
+      ],
+      "person_id": "person_d04b3638bf77ff1c8505"
+    },
+    {
+      "name": "Antoine Hubert de Fraisse",
+      "institution": [
+        "London School of Economics and Political Science (LSE)",
+        "NBER"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Loan Spreads and Interest Rates: The Role of The Deposit Channel and Lending Market Power"
+      ],
+      "institution_raw": "London School of Economics and NBER",
+      "institutions": [
+        "London School of Economics and Political Science (LSE)",
+        "NBER"
+      ],
+      "institution_ids": [
+        "inst_bd8f3e2f174b645d19fe",
+        "inst_c8cfd9c2a22b9231271f"
+      ],
+      "person_id": "person_436326093bd4019cb688"
+    },
+    {
+      "name": "Alberto Manconi",
+      "institution": "Bocconi University",
+      "is_presenter": true,
+      "papers": [
+        "Does Your Neighbor's Debt Crowd Out Yours?"
+      ],
+      "institution_raw": "Bocconi University",
+      "institutions": [
+        "Bocconi University"
+      ],
+      "institution_ids": [
+        "inst_fad91a71ed4583c32263"
+      ],
+      "person_id": "person_f8bc1aad2f3814a1326a"
+    },
+    {
+      "name": "Christian Breitung",
+      "institution": "Technical University of Munich",
+      "is_presenter": true,
+      "papers": [
+        "Text Is All You Need: Asset Pricing Without Returns"
+      ],
+      "institution_raw": "Technical University of Munich",
+      "institutions": [
+        "Technical University of Munich"
+      ],
+      "institution_ids": [
+        "inst_f42de06978b10eb590bd"
+      ],
+      "person_id": "person_692814f5fff2c6c4c153"
+    },
+    {
+      "name": "Tjeerd de Vries",
+      "institution": "HEC Paris",
+      "is_presenter": true,
+      "papers": [
+        "Beyond Carr–Madan: A Projection Approach to Risk-Neutral Moment Estimation"
+      ],
+      "institution_raw": "HEC Paris",
+      "institutions": [
+        "HEC Paris"
+      ],
+      "institution_ids": [
+        "inst_626857b303058d7e54a1"
+      ],
+      "person_id": "person_ba30b3551b72becf692d"
+    },
+    {
+      "name": "Alejandro Lopez Lira",
+      "institution": "University of Florida",
+      "is_presenter": true,
+      "papers": [
+        "When Complexity Outpaces Factor Models: A Unified Theory for High-Dimensional Asset-Pricing Puzzles"
+      ],
+      "institution_raw": "University of Florida",
+      "institutions": [
+        "University of Florida"
+      ],
+      "institution_ids": [
+        "inst_f07e0ac30cc938447033"
+      ],
+      "person_id": "person_d5ce6619968001f52533"
+    },
+    {
+      "name": "Can Gao",
+      "institution": [
+        "University of St. Gallen",
+        "Swiss Finance Institute"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Survey Expectations Meet Option Prices: New Insights from the FX Market",
+        "Pricing News and No News with Heterogeneous Beliefs"
+      ],
+      "institution_raw": "University of St. Gallen and Swiss Finance Institute",
+      "institutions": [
+        "University of St. Gallen",
+        "Swiss Finance Institute"
+      ],
+      "institution_ids": [
+        "inst_e6a89a6961262911a90b",
+        "inst_17fd2167bbf6bcbc61b3"
+      ],
+      "person_id": "person_9841cd37730001cd01b3"
+    },
+    {
+      "name": "Alessandro Crescini",
+      "institution": [
+        "University of Geneva",
+        "Swiss Finance Institute"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Demand-Based Expected Returns"
+      ],
+      "institution_raw": "University of Geneva and Swiss Finance Institute",
+      "institutions": [
+        "University of Geneva",
+        "Swiss Finance Institute"
+      ],
+      "institution_ids": [
+        "inst_276a66e300f2f4f8d8e5",
+        "inst_17fd2167bbf6bcbc61b3"
+      ],
+      "person_id": "person_c522258ea4380a48d23d"
+    },
+    {
+      "name": "Brandon Yueyang Han",
+      "institution": "University of Maryland",
+      "is_presenter": true,
+      "papers": [
+        "Pricing News and No News with Heterogeneous Beliefs"
+      ],
+      "institution_raw": "University of Maryland",
+      "institutions": [
+        "University of Maryland"
+      ],
+      "institution_ids": [
+        "inst_13f7c73ae8019e756ce4"
+      ],
+      "person_id": "person_adf21e3cacee47923809"
+    },
+    {
+      "name": "Oleg Gredil",
+      "institution": "Tulane University Freeman School of Business",
+      "is_presenter": true,
+      "papers": [
+        "Do Public Equities Span Private Equity Returns?"
+      ],
+      "institution_raw": "Tulane University Freeman School of Business",
+      "institutions": [
+        "Tulane University Freeman School of Business"
+      ],
+      "institution_ids": [
+        "inst_00ef69f23eaa821c745e"
+      ],
+      "person_id": "person_1ddfdb0c67068ba3e158"
+    },
+    {
+      "name": "Martin Aragoneses",
+      "institution": "INSEAD",
+      "is_presenter": true,
+      "papers": [
+        "Industrial Policy via Venture Capital"
+      ],
+      "institution_raw": "INSEAD",
+      "institutions": [
+        "INSEAD"
+      ],
+      "institution_ids": [
+        "inst_babad7ea8ad530b44f70"
+      ],
+      "person_id": "person_5c204c233a1293a83a0b"
+    },
+    {
+      "name": "Boris Vallee",
+      "institution": "INSEAD",
+      "is_presenter": true,
+      "papers": [
+        "Fintech to the (Worker) Rescue: Earned Wage Access, Financial Health and Employee Retention"
+      ],
+      "institution_raw": "INSEAD",
+      "institutions": [
+        "INSEAD"
+      ],
+      "institution_ids": [
+        "inst_babad7ea8ad530b44f70"
+      ],
+      "person_id": "person_81767ca9c82891f6b917"
+    },
+    {
+      "name": "Roxana Mihet",
+      "institution": [
+        "University of Lausanne",
+        "Swiss Finance Institute",
+        "CEPR"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "The Participation Puzzle"
+      ],
+      "institution_raw": "University of Lausanne, Swiss Finance Institute, CEPR",
+      "institutions": [
+        "University of Lausanne",
+        "Swiss Finance Institute",
+        "CEPR"
+      ],
+      "institution_ids": [
+        "inst_85fc97eb57a44bd36527",
+        "inst_17fd2167bbf6bcbc61b3",
+        "inst_f68c7eb7671737de1a0c"
+      ],
+      "person_id": "person_cef0c231b8a053a49a50"
+    },
+    {
+      "name": "Boris Nikolov",
+      "institution": "University of Lausanne",
+      "is_presenter": true,
+      "papers": [
+        "AI in Corporate Governance: Can Machines Recover Corporate Purpose?"
+      ],
+      "institution_raw": "University of Lausanne",
+      "institutions": [
+        "University of Lausanne"
+      ],
+      "institution_ids": [
+        "inst_85fc97eb57a44bd36527"
+      ],
+      "person_id": "person_045bb642c7398b486f40"
+    },
+    {
+      "name": "Francesca Zucchi",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Corporate policies and the term structure of risk"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [
+        "inst_f7157a064063d81988d7"
+      ],
+      "person_id": "person_bc251cdf3566b92ff3da"
+    },
+    {
+      "name": "Ankit Kalda",
+      "institution": "Indiana University",
+      "is_presenter": true,
+      "papers": [
+        "Partisan Inequality in Property Tax Assessments: The Hidden Fiscal Burden on Political Minorities"
+      ],
+      "institution_raw": "Indiana University",
+      "institutions": [
+        "Indiana University"
+      ],
+      "institution_ids": [
+        "inst_4c6b8eaa9cee97d792f2"
+      ],
+      "person_id": "person_ed868aa48898047dd6c4"
+    },
+    {
+      "name": "Yann Cerasi",
+      "institution": [
+        "University of Zurich",
+        "Swiss Finance Institute"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Giving up on the Home? How Downpayment Requirements Shape Consumption and Saving"
+      ],
+      "institution_raw": "University of Zurich and Swiss Finance Institute",
+      "institutions": [
+        "University of Zurich",
+        "Swiss Finance Institute"
+      ],
+      "institution_ids": [
+        "inst_aa6fa1fe7779eb5ccade",
+        "inst_17fd2167bbf6bcbc61b3"
+      ],
+      "person_id": "person_bb691ce66d0d5686c2fa"
+    },
+    {
+      "name": "Adrian Finke",
+      "institution": "University of Augsburg",
+      "is_presenter": true,
+      "papers": [
+        "Disclosure and Liquidity: The Ownership Channel"
+      ],
+      "institution_raw": "University of Augsburg",
+      "institutions": [
+        "University of Augsburg"
+      ],
+      "institution_ids": [
+        "inst_ed8e73ec51fdf87c64e8"
+      ],
+      "person_id": "person_3bd18ee702209b968fc5"
+    },
+    {
+      "name": "Olivier Scaillet",
+      "institution": [
+        "University of Geneva",
+        "Swiss Finance Institute"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Green Silence: Double machine learning carbon emissions under sample selection bias"
+      ],
+      "institution_raw": "University of Geneva and Swiss Finance Institute",
+      "institutions": [
+        "University of Geneva",
+        "Swiss Finance Institute"
+      ],
+      "institution_ids": [
+        "inst_276a66e300f2f4f8d8e5",
+        "inst_17fd2167bbf6bcbc61b3"
+      ],
+      "person_id": "person_dbe42e980535c211dba8"
+    },
+    {
+      "name": "Alexander Wagner",
+      "institution": "University of Zurich",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "University of Zurich",
+      "institutions": [
+        "University of Zurich"
+      ],
+      "institution_ids": [
+        "inst_aa6fa1fe7779eb5ccade"
+      ],
+      "person_id": "person_81c83fc860855cd411b0"
+    }
+  ]
+}

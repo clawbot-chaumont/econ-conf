@@ -8,13 +8,19 @@ Usage:
 
 Examples:
     # From conference home page (auto-detect PDF)
-    python3 sciencesconf_scraper.py "https://afse2026.sciencesconf.org" ~/data/afse2026
+    python3 sciencesconf_scraper.py "https://afse2026.sciencesconf.org" data/conferences/afse2026
 
     # Direct PDF URL
     python3 sciencesconf_scraper.py "/path/to/program.pdf" ~/data/afse2026
 """
 import re, json, sys, os, urllib.request, urllib.error
 from collections import Counter, defaultdict
+
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+from econ_conf.utils.paths import CONFERENCES_DIR
 
 # ── Shared normalization (import from conftool_scraper) ──────────
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -326,6 +332,6 @@ if __name__ == "__main__":
 
     url = sys.argv[1]
     conf_name = re.sub(r'[^a-zA-Z0-9]+', '-', os.path.basename(url.rstrip('/')).replace('.pdf', ''))
-    outdir = sys.argv[2] if len(sys.argv) > 2 else os.path.expanduser(f"~/economics-conferences/{conf_name}")
+    outdir = sys.argv[2] if len(sys.argv) > 2 else str(CONFERENCES_DIR / conf_name)
 
     scrape(url, outdir)

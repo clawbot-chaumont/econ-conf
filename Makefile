@@ -1,58 +1,46 @@
-.PHONY: all build normalize upload status scrape process full clean install
+.PHONY: all build normalize status scrape scrape-all process process-all full full-all push clean install test
 
-# Default: build JSON from latest data
 all: build
 
-# Build JSON dataset
 build:
-	python run.py
+	python3 run.py --build
 
-# Run institution normalization
 normalize:
-	python run.py --normalize
-	python run.py
+	python3 run.py --normalize
+	python3 run.py --build
 
-# Build + upload to Google Drive
-upload:
-	python run.py --upload
-
-# Show conference coverage status
 status:
-	python run.py --status
+	python3 run.py --status
 
-# Scrape one conference:  make scrape KEY=AEA
 scrape:
-	python run.py --scrape $(KEY)
+	python3 run.py --scrape $(KEY)
 
-# Scrape all conferences
 scrape-all:
-	python run.py --scrape-all
+	python3 scripts/run_all_scrapers.py
 
-# Process one conference (sheet + Drive):  make process KEY=AEA
 process:
-	python run.py --process $(KEY)
+	python3 run.py --normalize --build
 
-# Process all conferences
 process-all:
-	python run.py --process-all
+	python3 run.py --normalize --build
 
-# Full pipeline for one conference:  make full KEY=AEA
 full:
-	python run.py --full $(KEY)
+	python3 run.py --full $(KEY)
 
-# Push to Supabase
+full-all:
+	python3 run.py --full-all
+
 push:
-	python run.py --push
+	python3 -m econ_conf.utils.sync_supabase
 
-# Full pipeline + Supabase
 full-sync: full-all push
 
-# Install package in development mode
 install:
-	pip install -e .
-	pip install rapidfuzz
+	python3 -m pip install -e '.[dev]'
 
-# Clean generated files
+test:
+	python3 -m pytest -q
+
 clean:
 	rm -f data/outputs/ALL_CONFERENCES_2026.json
 	rm -rf econ_conf.egg-info

@@ -1,7 +1,7 @@
 {
   "conference": {
     "name": "Community Banking Research Conference",
-    "short_name": "CMRC 2026",
+    "short_name": "CMRC",
     "year": 2026,
     "start_date": "2026-10-06",
     "end_date": "2026-10-07",
@@ -47,7 +47,8 @@
           "author_notification": "2026-06-22"
         }
       }
-    }
+    },
+    "conference_id": "conf_5f28f92f81108c08a5cc"
   },
   "scrape_metadata": {
     "scraped_at": "2026-06-13T07:49:43.688920",
@@ -59,7 +60,8 @@
     "notes": "Conference website is an AngularJS SPA. Detailed program (sessions, paper presentations) not yet published as of June 2026. Call for papers closed May 1, 2026; author notifications by June 22, 2026.",
     "errors": [
       "Detailed program/sessions not published yet"
-    ]
+    ],
+    "pipeline": "raw->parsed->normalized->published"
   },
   "sessions": [],
   "participants": [
@@ -67,25 +69,57 @@
       "name": "Jill Castilla",
       "institution": "Citizens Bank of Edmond",
       "is_presenter": true,
-      "papers": []
+      "papers": [],
+      "institution_raw": "Citizens Bank of Edmond",
+      "institutions": [
+        "Citizens Bank of Edmond"
+      ],
+      "institution_ids": [
+        "inst_33595a2c139c40e05f58"
+      ],
+      "person_id": "person_c11d7fac173b22bad512"
     },
     {
       "name": "Aidan Hathaway",
       "institution": "University of Alabama",
       "is_presenter": true,
-      "papers": []
+      "papers": [],
+      "institution_raw": "University of Alabama",
+      "institutions": [
+        "University of Alabama"
+      ],
+      "institution_ids": [
+        "inst_77a3e1e4dbc1acc80f4d"
+      ],
+      "person_id": "person_553e4701a0b3065ded7c"
     },
     {
       "name": "Jeffrey Jou",
       "institution": "University of Pennsylvania",
       "is_presenter": true,
-      "papers": []
+      "papers": [],
+      "institution_raw": "University of Pennsylvania",
+      "institutions": [
+        "University of Pennsylvania"
+      ],
+      "institution_ids": [
+        "inst_9b1dca853f0d341bd883"
+      ],
+      "person_id": "person_da6395b6c87ae3cce71b"
     },
     {
       "name": "Asli Uyanik",
       "institution": "Rice University",
       "is_presenter": true,
-      "papers": []
+      "papers": [],
+      "institution_raw": "Rice University",
+      "institutions": [
+        "Rice University"
+      ],
+      "institution_ids": [
+        "inst_072bb9d713f7530c9a32"
+      ],
+      "person_id": "person_5042b19fadbc3b02a633"
     }
   ]
 }

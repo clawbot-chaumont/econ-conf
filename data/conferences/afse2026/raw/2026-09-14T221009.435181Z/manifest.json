@@ -1,0 +1,22 @@
+{
+  "run_id": "2026-09-14T221009.435181Z",
+  "conference": "AFSE",
+  "source_url": "https://afse2026.sciencesconf.org/",
+  "retrieved_at": "2026-09-14T22:10:09.435181+00:00",
+  "scraper_succeeded": false,
+  "status": "rejected",
+  "quality_score": 0,
+  "reasons": [
+    "scraper failed, produced invalid JSON, or did not update the configured export"
+  ],
+  "sha256": null,
+  "files": [
+    "program.pdf"
+  ],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/afse2026/raw/2026-09-14T221009.435181Z/source.json",
+    "parsed": null,
+    "normalized": null,
+    "published": null
+  }
+}

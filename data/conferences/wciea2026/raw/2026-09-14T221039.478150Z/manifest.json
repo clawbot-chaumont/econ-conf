@@ -1,0 +1,18 @@
+{
+  "run_id": "2026-09-14T221039.478150Z",
+  "conference": "WCIEA",
+  "source_url": "https://www.iea-world.org/congress",
+  "retrieved_at": "2026-09-14T22:10:39.478150+00:00",
+  "scraper_succeeded": true,
+  "status": "published",
+  "quality_score": 58,
+  "reasons": [],
+  "sha256": "5be71b817e09118aece2b7083e8f9aa978ff196d683e8ae3c78d070474658e89",
+  "files": [],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/wciea2026/raw/2026-09-14T221039.478150Z/source.json",
+    "parsed": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/wciea2026/parsed/2026-09-14T221039.478150Z/data.json",
+    "normalized": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/wciea2026/normalized/data.json",
+    "published": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/wciea2026/published/data.json"
+  }
+}

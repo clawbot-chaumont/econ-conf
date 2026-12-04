@@ -5,14 +5,16 @@
     "year": 2026,
     "start_date": "2026-08-27",
     "end_date": "2026-08-28",
-    "location": "USA"
+    "location": "USA",
+    "conference_id": "conf_73c3f8b62cfd4d782689"
   },
   "scrape_metadata": {
     "scraped_at": "2026-06-13T17:47:13.449604",
     "source_url": "https://cebra.org/meeting/",
     "program_available": false,
     "program_type": "web",
-    "errors": []
+    "errors": [],
+    "pipeline": "raw->parsed->normalized->published"
   },
   "sessions": [],
   "participants": []
