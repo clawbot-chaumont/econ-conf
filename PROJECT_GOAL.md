@@ -283,7 +283,7 @@ This section is informational; §1–§8 are the target.
 - ConfTool collector + per-author extractor; EFA 2026 re-run: 93 unique sessions,
   243 papers, 641 unique authors, 337 institutions, 0 validation errors.
 - `make check` green; lint 0 errors; package builds.
-- 136 tests passed, 3 xfailed (the xfails are the documented legacy affiliation
+- 137 tests passed, 3 xfailed (the xfails are the documented legacy affiliation
   splitter defect ADR-014; new pipeline must have zero xfails).
 
 **Not done**

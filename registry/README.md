@@ -46,6 +46,12 @@ edition discovery in Stage 1). Leave them `null` when the workbook had no value.
   Never create a second series for a new year of the same conference.
 - Keep `id` stable; it is referenced by the database and by the raw archive path.
 - `status` only moves `discovered → collected → extracted`, or `→ gone`.
+- `program_url` is the actual program source used for collection (a PDF or a
+  platform URL such as ConfTool). `website_url` is the official conference site.
+  They may differ: EFA’s program is `www.conftool.com/efa2026`, while its website is
+  `efa2026.org`.
+- `legacy.scraper_url` is the URL used by the old scraper; `legacy.scraper_type`
+  identifies the family. Do not treat the legacy JSON links as current sources.
 - Leave a field `null` when the source does not provide it. Never guess.
 - `program_url` may contain a PDF or an HTML page; `source_family` is a hint that
   Stage 2 confirms.

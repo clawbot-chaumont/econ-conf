@@ -215,6 +215,14 @@ def test_pilot_aliases_cover_assA(series):
     assert len(all_aliases) == len(set(all_aliases))
 
 
+def test_efa_program_url_is_the_actual_conftool_source(editions):
+    efa = next(edition for edition in editions if edition["id"] == "efa-2026")
+    assert efa["program_url"] == "https://www.conftool.com/efa2026"
+    assert efa["website_url"] == "https://efa2026.org/"
+    assert efa["legacy"]["scraper_url"] == "https://www.conftool.com/efa2026"
+    assert efa["source_family"] == "conftool"
+
+
 def test_legacy_references_and_folders(editions, repo_root):
     for edition in editions:
         legacy = edition["legacy"]

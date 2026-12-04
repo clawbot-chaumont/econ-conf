@@ -664,11 +664,12 @@ series:
   name: European Finance Association Annual Meeting
   short_name: EFA
   aliases: []
+  notes: "Program is hosted on ConfTool at https://www.conftool.com/efa2026. The workbook/registry dates (2026-08-24/26) disagree with the archived program pages (2026-08-19/22); keep visible until the owner confirms."
   editions:
   - id: efa-2026
     year: 2026
     status: discovered
-    program_url: https://efa2026.org/
+    program_url: https://www.conftool.com/efa2026
     website_url: https://efa2026.org/
     host_institution: Hanken School of Economics
     location:
@@ -688,7 +689,7 @@ series:
       folder: efa2026
       scraper_type: conftool
       scraper_script: null
-      scraper_url: https://efa2026.org/
+      scraper_url: https://www.conftool.com/efa2026
       program_json_url: https://drive.google.com/file/d/1GUlY9RUN-8UXzrbzRwf91zM3H21NnwUj/view
       program_scraped: true
       published_json: data/conferences/efa2026/published/data.json
