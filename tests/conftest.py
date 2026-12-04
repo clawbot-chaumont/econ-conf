@@ -68,3 +68,10 @@ def dataset_baseline() -> dict:
     return yaml.safe_load(
         (FIXTURES / "legacy_dataset_snapshot.yaml").read_text(encoding="utf-8")
     )
+
+
+@pytest.fixture(scope="session")
+def affiliation_quality_baseline() -> dict:
+    return yaml.safe_load(
+        (FIXTURES / "affiliation_quality.yaml").read_text(encoding="utf-8")
+    )

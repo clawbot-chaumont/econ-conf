@@ -256,8 +256,14 @@ numbers. One stage or one source family at a time.
    cached by `sha256(prompt_version + input)`.
 - Below-threshold matches get `status='review'` and are never exposed by the app.
 - Confirmed decisions create permanent aliases reused later.
+- **Known defect to avoid (ADR-014):** the legacy `split_affiliations` split compound
+  names on "and" and produced 383 false multi-affiliations dataset-wide (95 in AEA;
+  e.g. "London School of Economics and Political Science", "Shanghai University of
+  Finance and Economics"). Match compound names whole first; split only on
+  unambiguous separators and known-institution conjunctions; preserve the raw string.
 - Acceptance: ≥95% of affiliations for the 200 most frequent institutions map
-  correctly; no low-confidence match published without review.
+  correctly; zero false splits on the pilot sample; no low-confidence match
+  published without review.
 
 ### Stage 4 — `app/`
 

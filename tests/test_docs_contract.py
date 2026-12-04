@@ -102,16 +102,25 @@ def test_spec_records_ror_deferral(spec_text):
 
 
 def test_decision_log_has_all_adrs(decisions_text):
-    for number in range(1, 14):
+    for number in range(1, 15):
         heading = f"## ADR-{number:03d} "
         assert heading in decisions_text, heading
     statuses = [line for line in decisions_text.splitlines() if line.startswith("**Status:**")]
-    assert len(statuses) == 13
+    assert len(statuses) == 14
 
 
 def test_decision_log_covers_owner_decisions(decisions_text):
     lowered = decisions_text.lower()
-    for keyword in ("sqlite", "supabase", "ror", "pilot", "append-only", "assA".lower()):
+    for keyword in (
+        "sqlite",
+        "supabase",
+        "ror",
+        "pilot",
+        "append-only",
+        "assa",
+        "false split",
+        "daniel o'connor",
+    ):
         assert keyword in lowered, keyword
     assert "[owner]" in decisions_text
 

@@ -284,4 +284,43 @@ Supabase code stays in `legacy/` as reference only.
 - Large exports stay local; the owner controls distribution.
 - A future hosted deployment requires a new ADR (database migration + auth).
 
+---
+
+## ADR-014 — The legacy affiliation splitter is defective; do not port it
+
+**Status:** accepted (2026-12-04) **[owner]**
+
+**Context.** The owner challenged the AEA multi-affiliation counts. Audit of the
+frozen output shows the counts are real records but partly false: the legacy
+`split_affiliations` splits on " and " whenever both fragments contain institution
+keywords, turning one institution into two or three:
+
+- "London School of Economics and Political Science" → LSE + "Political Science (LSE…)"
+- "Shanghai University of Finance and Economics" → "Shanghai University of Finance" + "Economics"
+- "Faculty of Business and Economics, University of Basel" → three entries
+
+Measured on 2026-12-04: AEA has 4,527 participants, 4,257 with exactly one
+affiliation (94.0%) and 270 multi-affiliation records (6.0%), of which **95 are
+false splits** — only 148 of the 241 "two-affiliation" records are plausible. EEA:
+69 multi, 16 false. Dataset-wide: 2,790 multi records, **383 false splits**. The
+owner-reported case is stored correctly: Daniel O'Connor, "Strategic Disintegration"
+(session "Geoeconomics, Trade and Industrial Policy") has exactly one affiliation,
+University of Michigan.
+
+**Decision.** Do not port `split_affiliations` to `normalize/`. Stage 3:
+- matches compound names whole against aliases/ROR before attempting any split;
+- splits only on unambiguous separators (semicolon, slash, spaced dash) and on
+  ` & ` / ` and ` only when both sides are known institutions in the local registry;
+- preserves the original string and sends low-confidence matches to review.
+
+**Consequences.**
+- The frozen legacy numbers stay as-is (immutable reference), but
+  `tests/test_affiliation_quality.py` freezes the defect inventory and xfails
+  `false_split_records == 0`; when Stage 3 runs on fresh data those xfails must go.
+- Stage 3 acceptance adds "zero false splits on the pilot sample" to the plan's
+  95% / review criteria.
+- Institution counts in `data/outputs/ALL_CONFERENCES_2026.json` must not be
+  quoted as correct; the new SQLite output is the reference.
+
+
 

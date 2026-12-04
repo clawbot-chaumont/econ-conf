@@ -85,7 +85,11 @@ def test_every_author_name_is_a_participant(key, pilot_documents):
 
 @pytest.mark.parametrize("key", PILOT_KEYS)
 def test_authors_with_two_affiliations(key, pilot_documents, pilot_stats):
-    """The owner-requested metric: how many authors list exactly two institutions."""
+    """Owner-requested metric: authors listing exactly two institutions.
+
+    These are raw legacy counts and include false splits from the legacy
+    `split_affiliations`; see tests/test_affiliation_quality.py (ADR-014).
+    """
     stats = edition_stats(pilot_documents[key])
     expected = pilot_stats[key]
     assert stats["participants_two_affiliations"] == expected["participants_two_affiliations"]

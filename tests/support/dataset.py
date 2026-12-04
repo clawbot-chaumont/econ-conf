@@ -6,9 +6,34 @@ they can also be used to audit the new pipeline output later.
 from __future__ import annotations
 
 import json
+import re
+import unicodedata
 from collections import Counter
 from pathlib import Path
 from typing import Any
+
+# Terms that, alone in an affiliation list, reveal a bad split of a single
+# institution ("Shanghai University of Finance" + "Economics").
+FIELD_WORDS = {
+    "economics",
+    "political science",
+    "finance",
+    "management",
+    "business",
+    "law",
+    "sociology",
+    "statistics",
+    "econometrics",
+    "public policy",
+    "accounting",
+    "marketing",
+    "economic history",
+    "international affairs",
+    "government",
+    "policy",
+    "science",
+    "social science",
+}
 
 
 def load_json(path: Path) -> Any:
@@ -175,4 +200,59 @@ def flatten_editions(registry: dict) -> list[dict]:
 def published_path(root: Path, edition: dict) -> Path | None:
     relative = (edition.get("legacy") or {}).get("published_json")
     return (root / relative) if relative else None
+
+
+def normalize_affiliation(value: str) -> str:
+    text = unicodedata.normalize("NFKD", value)
+    text = "".join(c for c in text if unicodedata.category(c) != "Mn")
+    return re.sub(r"[^a-z0-9 ]+", " ", text.casefold()).strip()
+
+
+def affiliation_looks_like_split(values: list[str]) -> bool:
+    """Heuristic: does this list look like one institution wrongly split in two?
+
+    Flags generic field words ("Economics") and pairs where one affiliation is a
+    substring of the other ("LSE" vs "Political Science (LSE)").
+    """
+    if len(values) < 2:
+        return False
+    normed = [normalize_affiliation(value) for value in values]
+    for value in normed:
+        if value in FIELD_WORDS or len(value) <= 2:
+            return True
+    for index, left in enumerate(normed):
+        for right in normed[index + 1 :]:
+            if left != right and (left in right or right in left):
+                return True
+    return False
+
+
+def affiliation_quality(document: dict) -> dict[str, int]:
+    """Count real vs suspicious multi-affiliation records for one edition."""
+    participants = iter_participants(document)
+    counts = [len(affiliations(p)) for p in participants]
+    multi = [p for p in participants if len(affiliations(p)) >= 2]
+    false_splits = [p for p in multi if affiliation_looks_like_split(affiliations(p))]
+    return {
+        "participants": len(participants),
+        "single_affiliation": sum(1 for c in counts if c == 1),
+        "two_affiliation_records": sum(1 for c in counts if c == 2),
+        "clean_two_affiliation_records": sum(
+            1
+            for p in participants
+            if len(affiliations(p)) == 2
+            and not affiliation_looks_like_split(affiliations(p))
+        ),
+        "multi_affiliation_records": len(multi),
+        "false_split_records": len(false_splits),
+        "clean_multi_affiliation_records": len(multi) - len(false_splits),
+    }
+
+
+def dataset_affiliation_quality(documents: dict[str, dict]) -> dict[str, int]:
+    totals: Counter[str] = Counter()
+    for document in documents.values():
+        totals.update(affiliation_quality(document))
+    return dict(totals)
+
 

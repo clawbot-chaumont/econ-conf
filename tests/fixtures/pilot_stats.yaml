@@ -59,7 +59,7 @@ aea:
   duplicate_person_ids: 2
   author_names_missing_from_participants: 0
   participants_missing_name: 0
-  known_gap: "62 sessions have no paper rows and 2 person ids are duplicated within the edition."
+  known_gap: "62 sessions have no paper rows, 2 person ids are duplicated, and 95 of the 270 multi-affiliation records are false splits (LSE, University of Finance and Economics); only 175 are plausible."
 
 eea:
   folder: eea2026
@@ -84,4 +84,4 @@ eea:
   duplicate_person_ids: 0
   author_names_missing_from_participants: 0
   participants_missing_name: 0
-  known_gap: "137 participants have no institution and 69 have two or more affiliations."
+  known_gap: "137 participants have no institution; 69 have two or more affiliations, of which 16 are false splits (LSE, Finance and Economics)."

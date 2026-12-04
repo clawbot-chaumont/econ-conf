@@ -86,6 +86,9 @@ Optional extras for later stages: `pip install -e '.[collect]'`,
 - IDs are deterministic content hashes (see `legacy/econ_conf/utils/ids.py` for the
   reference implementation); never positional or timestamp-based.
 - Timestamps are UTC ISO-8601 (`2026-12-04T21:00:00+00:00`).
+- Do not port the legacy `split_affiliations`: it produced 383 false multi-affiliations
+  dataset-wide (ADR-014). Match compound names whole; split only on unambiguous
+  separators and known-institution conjunctions.
 - Anything under `legacy/` is read-only. Port logic into the new packages; never edit it.
 - Network code belongs in `collect/` only. `extract/` and `normalize/` read local files.
 - Every stage ships with tests first; report acceptance numbers, not impressions.

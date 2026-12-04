@@ -83,3 +83,25 @@ This is exactly why the new pipeline requires one extractor per source family an
 single validated `Document` contract (`docs/spec.md` §7), instead of assuming one
 JSON shape everywhere.
 
+## Known affiliation defect — do not port `split_affiliations`
+
+The published multi-affiliation counts are partly wrong. `split_affiliations` splits
+on " and " whenever both fragments contain an institution keyword, so compound names
+become several institutions:
+
+- "London School of Economics and Political Science" → LSE + "Political Science (LSE…)"
+- "Shanghai University of Finance and Economics" → "Shanghai University of Finance" + "Economics"
+- "Faculty of Business and Economics, University of Basel" → three entries
+
+Measured 2026-12-04: AEA 270 multi-affiliation records of which **95 are false**
+(241 "two-affiliation" records → only 148 plausible); EEA 69 → 16 false;
+dataset-wide 2,790 → **383 false**. The AEA scraper itself stored the clean strings
+(e.g. "Shanghai University of Finance and Economics"); the inflation is introduced
+by the normalizer, which runs before publication.
+
+The owner's reference case is correct: Daniel O'Connor, "Strategic Disintegration",
+session "Geoeconomics, Trade and Industrial Policy", has exactly one affiliation
+(University of Michigan). See `docs/decisions.md` ADR-014 and
+`tests/test_affiliation_quality.py`.
+
+
