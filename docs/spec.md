@@ -223,6 +223,10 @@ numbers. One stage or one source family at a time.
 - Loads `registry/conferences.yaml`, validates it, and syncs series/editions to SQLite.
 - `fetch(edition) -> raw_file`: honest `User-Agent`, robots.txt check, per-host rate
   limit, retries/backoff, stores bytes + metadata under `data/raw/<edition_id>/`.
+- **ConfTool family (implemented in `collect/conftool.py`):** day-page discovery of
+  `form_session` ids, sequential 1.5 s requests, content-addressed HTML archive and a
+  fetch-run report. `robots.txt` is checked by default; `--ignore-robots` is only for
+  the owner-authorized EFA source (ADR-015).
 - Re-collecting unchanged content creates no duplicate (same sha256); changed content
   creates a new raw file and keeps the old one.
 - Unreachable source marks the edition `gone`; nothing is deleted.
@@ -237,6 +241,13 @@ numbers. One stage or one source family at a time.
   authors (`author_name_raw`, `affiliation_raw`), validated against the schema.
 - One extractor per source family: `pdf`, `static_html`, `conftool`, `sciencesconf`,
   `custom` (JS-rendered, Playwright offline replay). No network calls.
+- **ConfTool family (implemented in `extract/conftool.py`):** each paper has a
+  numbered affiliation list and each author carries `<sup>N</sup>` markers. Map each
+  author to only their numbered institution(s); never assign the whole paper list to
+  every author. Capture abstracts (joining paragraphs), discussants, PDF links,
+  chair institution and external paper ids. Validate unresolved superscripts, missing
+  mappings and HTML artefacts. Legacy evidence: IFABS 2026 has 96 of 174 multi-author
+  papers with every author sharing the same ≥2 institutions (ADR-015).
 - Every title/author is verified against the raw text; failures are flagged, not
   silently accepted. Sanity checks: minimum paper count per edition, required
   fields, no empty results, duplicate detection → an `extraction_run` with

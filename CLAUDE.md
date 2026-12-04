@@ -45,8 +45,13 @@ legacy/                     frozen pre-refactor code and tests — never modify
 
 - **Phase 0 done**: code frozen under `legacy/`, five-folder skeleton, registry YAML,
   spec + decision log, baseline tests. `legacy/` is read-only reference.
-- **Next**: Stage 0 (`schema/`) — SQLite migrations implementing `docs/spec.md` §6.
-- Stage 1/2/3/4 are empty packages with a README stating their contract.
+- **ConfTool collector + extractor implemented**: `collect/conftool.py` archives
+  day/session pages (owner-authorized, 1.5 s delay); `extract/conftool.py` maps each
+  author to their own numbered institution. EFA 2026 re-run: 93 sessions, 243 papers,
+  641 unique authors, 0 validation errors (`docs/efa-2026-conftool.md`).
+- **Next**: Stage 0 (`schema/`) — SQLite migrations implementing `docs/spec.md` §6,
+  then load the EFA extraction into it.
+- Stage 1/2/3/4 packages carry their contract; only ConfTool is implemented.
 
 ## Pilot editions (validate every change against these three)
 
@@ -67,6 +72,8 @@ registry; the three pilots are the only ones that must pass the full test suite.
 - `settings.default_year: 2025` — app default filter year, as instructed by the owner.
 - ROR will be the canonical institution source **later**; do not download it now.
 - Keep all 45 editions; do not delete legacy data.
+- ConfTool collection is authorized for EFA only; `--ignore-robots` is tied to that
+  permission (ADR-015) and must not be reused for another host.
 
 ## Commands
 
@@ -75,6 +82,9 @@ make install        # pip install -e '.[dev]' (python3 must be 3.11+)
 make test           # full suite
 make registry-check # registry YAML invariants
 make data-audit     # legacy dataset baselines (pilots + all editions)
+make conftool-check # ConfTool collector/extractor tests
+make crawl-conftool # archive EFA 2026 (robots override, owner-authorized)
+make parse-conftool # offline parse into data/outputs/efa-2026
 ```
 
 Optional extras for later stages: `pip install -e '.[collect]'`,

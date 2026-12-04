@@ -322,5 +322,42 @@ University of Michigan.
 - Institution counts in `data/outputs/ALL_CONFERENCES_2026.json` must not be
   quoted as correct; the new SQLite output is the reference.
 
+---
+
+## ADR-015 — ConfTool collection and per-author affiliation mapping
+
+**Status:** accepted (2026-12-04) **[owner]**
+
+**Context.** `https://www.conftool.com/robots.txt` returns `User-agent: *` /
+`Disallow: /`. The owner explicitly confirmed permission to collect the EFA 2026
+program. The legacy ConfTool parser reads the paper-level
+`paper_organisation` string (`1: …; 2: …; 3: …`) and assigns the whole list to every
+author; the normalizer then mangles it (`:&nbsp;` artefacts, false multi-affiliations).
+On IFABS 2026, 96 of 174 multi-author papers have every author sharing the same ≥2
+institutions. EFA was scraped on 2026-06-13 with `program_available: false`, before
+the program was published, which is why it has 0 sessions despite 641 participants.
+
+**Decision.** Collect ConfTool program pages only for sources the owner has
+authorized (currently EFA 2026), with:
+- sequential requests, 1.5 s minimum delay, retries with exponential backoff;
+- honest User-Agent identifying the crawler;
+- `robots.txt` checked by default; `--ignore-robots` is an explicit override tied to
+  this permission and must not be reused for another host;
+- bytes archived content-addressed under `data/raw/<edition_id>/`, never parsed in
+  `collect/`.
+
+Extraction stays offline and maps each author to only the institutions referenced by
+their `<sup>` markers. It captures abstracts, discussants, PDF links and chair
+institutions, and validates unresolved superscripts and HTML artefacts. The legacy
+paper-level assignment is not ported.
+
+**Consequences.**
+- `collect/conftool.py` and `extract/conftool.py` implement the family; tests use the
+  real EFA session 570 fixture.
+- EFA needs a fresh crawl now that the program is published; IFABS and SFS need a
+  re-extraction to fix author affiliations (their raw pages must be archived first).
+- Any other ConfTool conference requires its own authorization before crawling.
+
+
 
 

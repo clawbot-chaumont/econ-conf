@@ -102,11 +102,11 @@ def test_spec_records_ror_deferral(spec_text):
 
 
 def test_decision_log_has_all_adrs(decisions_text):
-    for number in range(1, 15):
+    for number in range(1, 16):
         heading = f"## ADR-{number:03d} "
         assert heading in decisions_text, heading
     statuses = [line for line in decisions_text.splitlines() if line.startswith("**Status:**")]
-    assert len(statuses) == 14
+    assert len(statuses) == 15
 
 
 def test_decision_log_covers_owner_decisions(decisions_text):
@@ -120,6 +120,8 @@ def test_decision_log_covers_owner_decisions(decisions_text):
         "assa",
         "false split",
         "daniel o'connor",
+        "robots.txt",
+        "superscript",
     ):
         assert keyword in lowered, keyword
     assert "[owner]" in decisions_text

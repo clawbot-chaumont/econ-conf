@@ -1,6 +1,6 @@
 # `collect/` — collection (Stage 1)
 
-**Status:** skeleton.
+**Status:** ConfTool collector implemented; other source families pending.
 
 ## Responsibility
 
@@ -25,6 +25,33 @@
   new raw file and keeps the old one.
 - A removed/unreachable source marks the edition `gone`.
 - A test proves no parsing library is imported by this package.
+
+## Implementation — ConfTool
+
+`python -m collect.conftool` downloads day overviews and session pages, discovers
+`form_session` ids, and writes content-addressed artifacts:
+
+```
+data/raw/<edition_id>/<sha256>.html       payload bytes
+data/raw/<edition_id>/<sha256>.meta.json  url, captured_at, http_status, sha256, ...
+data/raw/<edition_id>/fetch-runs/<ts>.json  one report per crawl
+```
+
+```bash
+# one day, first two sessions (safe smoke test)
+python -m collect.conftool --edition efa-2026 --date 2026-08-20 \
+    --max-sessions 2 --ignore-robots
+
+# full EFA program (owner-authorized; robots.txt currently disallows)
+python -m collect.conftool --edition efa-2026 --ignore-robots
+```
+
+- Sequential requests only, `delay=1.5 s`, retry with exponential backoff.
+- Honest User-Agent (`econ-conf/0.3 ... owner-authorized`).
+- `robots.txt` is checked by default; `--ignore-robots` is only allowed because the
+  owner confirmed permission (ADR-015). Do not reuse the override for another host.
+- Discovery reads only `form_session` links. No title, author, paper or affiliation
+  is parsed here.
 
 ## Do not
 

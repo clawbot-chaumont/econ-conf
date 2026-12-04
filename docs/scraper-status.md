@@ -82,3 +82,27 @@ Definitions: *papers* = paper records in sessions; *clean authors* = usable auth
 6. **Minor gaps:** ICMAIF 2 papers, AFFI 1, SSFMR 3 plus 65 unlinked author names; BDPCEPR 39 participants unlinked; WCIEA (19) and RFILB (2) name mismatches.
 
 Pilots are clean: AEA 2,192 papers / 4,527 authors / 4,527 participants; EEA 787 / 778 / 778; AFSE 129 / 128 / 128 (AFSE has no affiliations in the source).
+
+## Update — EFA 2026 ConfTool re-run (2026-12-04)
+
+The table above is the frozen legacy snapshot. EFA has since been re-collected and
+re-extracted with the new `collect/conftool.py` + `extract/conftool.py`:
+
+| Metric | Legacy EFA | New EFA |
+|---|---:|---:|
+| Sessions | 0 | **93** (81 with papers, 12 social/empty) |
+| Papers | 0 | **243** |
+| Author slots | 0 | 707 |
+| Unique authors | 641 participants | **641** (639 name overlap) |
+| Authors with affiliation | 0 linked | 632 slots / 89.4% |
+| Distinct institutions | 284 (with 3 field-word artefacts) | **337 (0 artefacts)** |
+| Multi-affiliation authors | 69 records / 16 false splits | **43 unique authors, 0 false splits** |
+| Validation errors | n/a | **0** |
+
+The 75 authors without affiliation are on papers whose source has no
+`paper_organisation` block; they stay `null`. See `docs/efa-2026-conftool.md` for the
+full report and `tests/test_conftool_extract.py` for the real session-570 fixture.
+
+IFABS 2026 and SFS 2026 still need the same re-collection/re-extraction; the legacy
+IFABS output has 96 of 174 multi-author papers with every author sharing the same
+≥2 institutions.
