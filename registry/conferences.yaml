@@ -1,0 +1,1558 @@
+# Conference registry — the single human-editable source of conference metadata.
+#
+# Edit this file to add a series or an edition. One edition = one year of one
+# conference. `status` moves discovered -> collected -> extracted, or -> gone.
+# `pilot: true` marks the three editions used to validate every pipeline change.
+# See docs/spec.md (registry section) and docs/decisions.md (ADR-004).
+#
+# Fields:
+#   settings.default_year  app default year filter (owner instruction)
+#   settings.database      SQLite file (not versioned)
+#   settings.raw_archive   immutable raw capture root (not versioned)
+#   series[].aliases       other names users may type (e.g. ASSA for AEA)
+#   editions[].source_family  extraction family hint, confirmed in Stage 2
+#   editions[].administrative  deadlines from the workbook (null when absent)
+#   editions[].legacy      reference to the frozen pre-refactor output
+
+schema_version: 1
+generated_from:
+  file: data/Conferences_list.xlsx
+  sheet: Conferences
+  selected_year: 2026
+  generated_on: '2026-12-04'
+  note: Generated once from the owner's workbook; edit this file by hand from now on.
+settings:
+  default_year: 2025
+  database: data/conferences.sqlite
+  raw_archive: data/raw
+vocabulary:
+  edition_status:
+  - discovered
+  - collected
+  - extracted
+  - gone
+  source_family:
+  - pdf
+  - static_html
+  - conftool
+  - sciencesconf
+  - editorial_express
+  - wfa_portal
+  - custom
+  - unknown
+series:
+- id: 3cmfi
+  name: Third International Conference on the Climate-Macro-Finance Interface
+  short_name: 3CMFI
+  aliases: []
+  editions:
+  - id: 3cmfi-2026
+    year: 2026
+    status: discovered
+    program_url: https://editorialexpress.com/conference/3CMFI/program/3CMFI.html
+    website_url: https://editorialexpress.com/conference/3CMFI/
+    host_institution: Leibniz Institute for Financial Research SAFE / RCEA-Europe / Deutsche Bundesbank
+      / ECB
+    location:
+      city: Frankfurt
+      country: Germany
+    dates:
+      start: '2026-03-23'
+      end: '2026-03-24'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: editorial_express
+    last_scanned_at: null
+    legacy:
+      folder: 3cmfi2026
+      scraper_type: editorial_express
+      scraper_script: 3cmfi2026/scrape_3cmfi_v4.py
+      scraper_url: https://editorialexpress.com/conference/3CMFI/
+      program_json_url: https://drive.google.com/file/d/1F_aQiMzT5hyU_WpM9J0ohyO79Qebz0-A/view
+      program_scraped: true
+      published_json: data/conferences/3cmfi2026/published/data.json
+- id: acmfr
+  name: Annual Conference on Macro-Finance Research
+  short_name: ACMFR
+  aliases: []
+  editions:
+  - id: acmfr-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.frbsf.org/news-and-media/events/conferences/2026/10/conference-on-macro-finance-research-2026/
+    website_url: https://www.frbsf.org/news-and-media/events/conferences/2026/10/conference-on-macro-finance-research-2026/
+    host_institution: Federal Reserve Bank of San Francisco (Center for Monetary Research)
+    location:
+      city: San Francisco
+      country: USA
+    dates:
+      start: '2026-10-09'
+      end: '2026-10-09'
+    administrative:
+      submission_deadline: '2026-06-15'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: editorial_express
+    last_scanned_at: null
+    legacy:
+      folder: ac-mfr
+      scraper_type: editorial_express
+      scraper_script: ac-mfr/scrape_acmfr.py
+      scraper_url: https://editorialexpress.com/conference/ACMFR/
+      program_json_url: https://drive.google.com/file/d/1SwOwFmtJMHPtcKKUzA5zlrbW4Q5GoPcT/view
+      program_scraped: false
+      published_json: data/conferences/ac-mfr/published/data.json
+- id: aea
+  name: American Economic Association Annual Meeting
+  short_name: AEA
+  aliases:
+  - ASSA
+  - AEA Annual Meeting
+  notes: ASSA is the Allied Social Science Associations meeting; the AEA program page is the tracked source.
+  editions:
+  - id: aea-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.aeaweb.org/conference/2026/program
+    website_url: https://www.aeaweb.org/conference/2026
+    host_institution: American Economic Association
+    location:
+      city: San Francisco, CA
+      country: USA
+    dates:
+      start: '2026-01-03'
+      end: '2026-01-05'
+    administrative:
+      submission_deadline: '2025-04-10'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: '2025-06-20'
+    source_family: custom
+    last_scanned_at: null
+    legacy:
+      folder: aea2026
+      scraper_type: custom
+      scraper_script: aea2026/scrape_aea.py
+      scraper_url: https://www.aeaweb.org/conference/2026/program
+      program_json_url: https://drive.google.com/file/d/1Hhs9Q-oiW01F9fc8O_WoY4UwNDbWj2O4/view
+      program_scraped: true
+      published_json: data/conferences/aea2026/published/data.json
+    pilot: true
+- id: afa
+  name: American Finance Association Annual Meeting
+  short_name: AFA
+  aliases: []
+  editions:
+  - id: afa-2026
+    year: 2026
+    status: discovered
+    program_url: https://afajof.org/2026-annual-meeting-and-panel-sessions/
+    website_url: https://afajof.org/2026-annual-meeting-and-panel-sessions/
+    host_institution: American Finance Association
+    location:
+      city: Philadelphia
+      country: USA
+    dates:
+      start: '2026-01-03'
+      end: '2026-01-05'
+    administrative:
+      submission_deadline: '2025-03-15'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: afa2026
+      scraper_type: web
+      scraper_script: afa2026/scrape_afa_program.py
+      scraper_url: https://www.afajof.org/annual-meeting/
+      program_json_url: https://drive.google.com/file/d/1oTQYMT2qCO_-GKGPRKnKHr3wWpLcR8-f/view
+      program_scraped: true
+      published_json: data/conferences/afa2026/published/data.json
+- id: affi
+  name: International Conference of the French Finance Association
+  short_name: AFFI
+  aliases: []
+  editions:
+  - id: affi-2026
+    year: 2026
+    status: discovered
+    program_url: https://affi2026.sciencesconf.org/page/page_personnalisable_2?lang=en
+    website_url: https://affi2026.sciencesconf.org/
+    host_institution: Universite Paris-Dauphine
+    location:
+      city: Paris
+      country: France
+    dates:
+      start: '2026-05-26'
+      end: '2026-05-28'
+    administrative:
+      submission_deadline: '2026-01-15'
+      acceptance_date: '2026-02-28'
+      registration_deadline: '2026-04-15'
+      program_publication: null
+    source_family: sciencesconf
+    last_scanned_at: null
+    legacy:
+      folder: affi2026
+      scraper_type: sciencesconf
+      scraper_script: null
+      scraper_url: https://affi2026.sciencesconf.org/
+      program_json_url: https://drive.google.com/file/d/11qp5ksmqwntjwqyqSWqzHfcugrdVm12r/view
+      program_scraped: true
+      published_json: data/conferences/affi2026/published/data.json
+- id: afse
+  name: Association Francaise de Sciences Economiques (AFSE) - 74e Congres
+  short_name: AFSE
+  aliases:
+  - Association Francaise de Sciences Economiques
+  editions:
+  - id: afse-2026
+    year: 2026
+    status: discovered
+    program_url: https://afse2026.sciencesconf.org/page/detailedprogram_page?lang=en
+    website_url: https://afse2026.sciencesconf.org/
+    host_institution: Universite de Nantes / LEMNA
+    location:
+      city: Nantes
+      country: France
+    dates:
+      start: '2026-06-17'
+      end: '2026-06-19'
+    administrative:
+      submission_deadline: '2026-02-09'
+      acceptance_date: '2026-03-23'
+      registration_deadline: '2026-05-05'
+      program_publication: null
+    source_family: sciencesconf
+    last_scanned_at: null
+    legacy:
+      folder: afse2026
+      scraper_type: sciencesconf
+      scraper_script: null
+      scraper_url: https://afse2026.sciencesconf.org/
+      program_json_url: https://drive.google.com/file/d/1ebqrCibTIZ5NACGypvsTiozQVM5-E_19/view
+      program_scraped: true
+      published_json: data/conferences/afse2026/published/data.json
+    pilot: true
+- id: bdpcepr
+  name: Banco de Portugal and CEPR Conference on Financial Intermediation
+  short_name: BDPCEPR
+  aliases: []
+  editions:
+  - id: bdpcepr-2026
+    year: 2026
+    status: discovered
+    program_url: https://cepr.org/system/files/2026-05/Conference%20programme%20%28preliminary%29%20%282%29.pdf
+    website_url: https://cepr.org/events/banco-de-portugal-and-cepr-conference-financial-intermediation-2026
+    host_institution: Banco de Portugal / CEPR
+    location:
+      city: Ponta Delgada, Azores
+      country: Portugal
+    dates:
+      start: '2026-06-19'
+      end: '2026-06-20'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: null
+    legacy:
+      folder: bdpcepr2026
+      scraper_type: pdf
+      scraper_script: bdpcepr2026/scrape_bdpcepr.py
+      scraper_url: https://www.bportugal.pt/en/page/conference-financial-intermediation-0
+      program_json_url: https://drive.google.com/file/d/1VMr0sDaPXRkEEn1m4IKaCfzfJFbuA1RU/view
+      program_scraped: false
+      published_json: data/conferences/bdpcepr2026/published/data.json
+- id: bfsr
+  name: Bocconi Financial Stability and Regulation Conference
+  short_name: BFSR
+  aliases: []
+  editions:
+  - id: bfsr-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.bancaditalia.it/pubblicazioni/altri-convegni/2026-bocconi/index.html
+    website_url: https://www.bancaditalia.it/pubblicazioni/altri-convegni/2026-bocconi/index.html
+    host_institution: Bocconi University / Bank of Italy / CEPR
+    location:
+      city: Milan
+      country: Italy
+    dates:
+      start: '2026-06-25'
+      end: '2026-06-26'
+    administrative:
+      submission_deadline: '2026-02-15'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: null
+    legacy:
+      folder: bfsr2026
+      scraper_type: pdf
+      scraper_script: bfsr2026/scrape_bfsr.py
+      scraper_url: https://www.bancaditalia.it/chi-siamo/ricerche-convegni/2026-financial-stability/
+      program_json_url: https://drive.google.com/file/d/1btBUkPgQ_cjlr8xIA3uOSGMsTemj6adz/view
+      program_scraped: true
+      published_json: data/conferences/bfsr2026/published/data.json
+- id: bwbfi
+  name: Bristol Workshop on Banking and Financial Intermediation
+  short_name: BWBFI
+  aliases: []
+  editions:
+  - id: bwbfi-2026
+    year: 2026
+    status: discovered
+    program_url: https://bristol.ac.uk/efm/events/bwbfi2026
+    website_url: https://bristol.ac.uk/efm/events/bwbfi2026
+    host_institution: University of Bristol
+    location:
+      city: Bristol
+      country: United Kingdom
+    dates:
+      start: '2026-06-08'
+      end: '2026-06-09'
+    administrative:
+      submission_deadline: '2026-03-01'
+      acceptance_date: '2026-05-01'
+      registration_deadline: '2026-06-01'
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: bwbfi2026
+      scraper_type: web
+      scraper_script: null
+      scraper_url: https://www.bristol.ac.uk/efm/events/2026/bwbfi/
+      program_json_url: https://drive.google.com/file/d/1lO1oRoN_dCHi5APqo88WVZ8cW50YPiW0/view
+      program_scraped: true
+      published_json: data/conferences/bwbfi2026/published/data.json
+- id: cea
+  name: Canadian Economic Association Annual Conference
+  short_name: CEA
+  aliases: []
+  editions:
+  - id: cea-2026
+    year: 2026
+    status: discovered
+    program_url: https://economics.ca/2026/
+    website_url: https://economics.ca/2026/
+    host_institution: Universite du Quebec a Montreal / CEA
+    location:
+      city: Montreal
+      country: Canada
+    dates:
+      start: '2026-06-04'
+      end: '2026-06-06'
+    administrative:
+      submission_deadline: '2026-02-28'
+      acceptance_date: '2026-03-31'
+      registration_deadline: '2026-05-15'
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: cea2026
+      scraper_type: web
+      scraper_script: null
+      scraper_url: https://economics.ca/2026/
+      program_json_url: https://drive.google.com/file/d/1GYGFXWsDvD50DQ_CX3oeVV4qt-70jZqL/view
+      program_scraped: true
+      published_json: data/conferences/cea2026/published/data.json
+- id: cebra
+  name: Central Bank Research Association Annual Meeting
+  short_name: CEBRA
+  aliases: []
+  editions:
+  - id: cebra-2026
+    year: 2026
+    status: discovered
+    program_url: https://centralbankresearch.org/meeting2026
+    website_url: https://centralbankresearch.org/meeting2026
+    host_institution: Bank of Canada
+    location:
+      city: Ottawa
+      country: Canada
+    dates:
+      start: '2026-08-26'
+      end: '2026-08-28'
+    administrative:
+      submission_deadline: '2026-03-01'
+      acceptance_date: '2026-05-01'
+      registration_deadline: '2026-07-01'
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: cebra2026
+      scraper_type: web
+      scraper_script: null
+      scraper_url: https://www.cebra.org/
+      program_json_url: https://drive.google.com/file/d/12zq_yqmS_-7U6_6HEy2oyuUNSJAOZ__g/view
+      program_scraped: false
+      published_json: data/conferences/cebra2026/published/data.json
+- id: ceprps
+  name: CEPR Paris Symposium
+  short_name: CEPRPS
+  aliases: []
+  editions:
+  - id: ceprps-2026
+    year: 2026
+    status: discovered
+    program_url: https://cepr.org/events/cepr-paris-symposium-2026
+    website_url: https://cepr.org/events/cepr-paris-symposium-2026
+    host_institution: CEPR / Banque de France
+    location:
+      city: Paris
+      country: France
+    dates:
+      start: '2026-09-08'
+      end: '2026-09-09'
+    administrative:
+      submission_deadline: '2026-04-30'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: null
+    legacy:
+      folder: ceprps2026
+      scraper_type: pdf
+      scraper_script: null
+      scraper_url: https://cepr.org/paris-symposium-2026
+      program_json_url: https://drive.google.com/file/d/1315TbeuDt3wUw2lLlytPSPiB4ed83LYP/view
+      program_scraped: false
+      published_json: data/conferences/ceprps2026/published/data.json
+- id: cmfr
+  name: Conference on Financial Market Regulation (SEC/DERA)
+  short_name: CMFR
+  aliases: []
+  editions:
+  - id: cmfr-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.sec.gov/dera/announcement
+    website_url: https://www.sec.gov/dera/announcement
+    host_institution: U.S. Securities and Exchange Commission (DERA)
+    location:
+      city: Washington, D.C.
+      country: USA
+    dates:
+      start: '2026-06-04'
+      end: '2026-06-05'
+    administrative:
+      submission_deadline: '2026-02-06'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: editorial_express
+    last_scanned_at: null
+    legacy:
+      folder: cmfr2026
+      scraper_type: editorial_express
+      scraper_script: cmfr2026/scrape_cfmr.py
+      scraper_url: https://editorialexpress.com/conference/CFMR2026/
+      program_json_url: https://drive.google.com/file/d/1CUfWIuXSowL-i5ihAvhYonMOxGSRS_at/view
+      program_scraped: true
+      published_json: data/conferences/cmfr2026/published/data.json
+- id: cmrc
+  name: Community Banking Research Conference
+  short_name: CMRC
+  aliases: []
+  editions:
+  - id: cmrc-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.communitybanking.org/conferences/2026
+    website_url: https://www.communitybanking.org/conferences/2026
+    host_institution: Federal Reserve System / CSBS / FDIC
+    location:
+      city: null
+      country: USA
+    dates:
+      start: '2026-10-06'
+      end: '2026-10-07'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: cmrc2026
+      scraper_type: web
+      scraper_script: null
+      scraper_url: https://www.communitybanking.org/
+      program_json_url: https://drive.google.com/file/d/1YGo40xjThWdEnFO8Gq0tOXC1kSdGGsPr/view
+      program_scraped: true
+      published_json: data/conferences/cmrc2026/published/data.json
+- id: csra
+  name: 11th Bank of Finland and ESRB Joint Conference on AI and Systemic Risk Analytics
+  short_name: CSRA
+  aliases: []
+  editions:
+  - id: csra-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.suomenpankki.fi/en/money-and-banking/events/2026/ai-and-systemic-risk-analytics/
+    website_url: https://www.suomenpankki.fi/en/money-and-banking/events/2026/ai-and-systemic-risk-analytics/
+    host_institution: Bank of Finland / ESRB
+    location:
+      city: Helsinki
+      country: Finland
+    dates:
+      start: '2026-06-03'
+      end: '2026-06-04'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: csra2026
+      scraper_type: web
+      scraper_script: null
+      scraper_url: https://www.esrb.europa.eu/
+      program_json_url: https://drive.google.com/file/d/1r_8FrtH5Xp7l49paSqmpAwuMaItW86hV/view
+      program_scraped: true
+      published_json: data/conferences/csra2026/published/data.json
+- id: des
+  name: Danish Economic Society Annual Meeting
+  short_name: DES
+  aliases: []
+  editions:
+  - id: des-2026
+    year: 2026
+    status: discovered
+    program_url: https://nof.econ.ku.dk/arrangementer/årsmoeder/
+    website_url: https://www.econ.ku.dk/
+    host_institution: Danish Economic Society
+    location:
+      city: Kolding
+      country: Denmark
+    dates:
+      start: '2026-01-09'
+      end: '2026-01-10'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: null
+    legacy:
+      folder: des2026
+      scraper_type: pdf
+      scraper_script: null
+      scraper_url: https://www.econ.ku.dk/
+      program_json_url: https://drive.google.com/file/d/1nhvYkPH0NnpD6lJdFd9ioJdl4PiPIvhD/view
+      program_scraped: true
+      published_json: data/conferences/des2026/published/data.json
+- id: ecbarc
+  name: ECB Annual Research Conference
+  short_name: ECBARC
+  aliases: []
+  editions:
+  - id: ecbarc-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.ecb.europa.eu/pub/conferences/html/20261007_ecb_annual_research_conference.en.html
+    website_url: https://www.ecb.europa.eu/pub/conferences/html/20261007_ecb_annual_research_conference.en.html
+    host_institution: European Central Bank
+    location:
+      city: Frankfurt
+      country: Germany
+    dates:
+      start: '2026-10-07'
+      end: '2026-10-08'
+    administrative:
+      submission_deadline: '2026-05-15'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: ecbarc2026
+      scraper_type: web
+      scraper_script: null
+      scraper_url: https://www.ecb.europa.eu/
+      program_json_url: https://drive.google.com/file/d/1zFhhKiILtm5XwjiBP7igX5Z4B0ij5nEN/view
+      program_scraped: false
+      published_json: data/conferences/ecbarc2026/published/data.json
+- id: eea
+  name: European Economic Association Congress
+  short_name: EEA
+  aliases:
+  - EEA-ESEM
+  - European Economic Association
+  notes: Joint EEA-ESEM congress; program page is the tracked source.
+  editions:
+  - id: eea-2026
+    year: 2026
+    status: discovered
+    program_url: https://eea2026.org/
+    website_url: https://eea2026.org/
+    host_institution: University of Amsterdam
+    location:
+      city: Amsterdam
+      country: Netherlands
+    dates:
+      start: '2026-08-24'
+      end: '2026-08-27'
+    administrative:
+      submission_deadline: '2026-03-01'
+      acceptance_date: '2026-06-01'
+      registration_deadline: '2026-07-01'
+      program_publication: '2026-06-20'
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: eea2026
+      scraper_type: drupal
+      scraper_script: eea2026/eea_scraper_v3.py
+      scraper_url: https://www.eea-esem-congresses.org/
+      program_json_url: https://drive.google.com/file/d/1uk0B4FpnJ7vZf-1ISekg0gPYh36oro9W/view
+      program_scraped: true
+      published_json: data/conferences/eea2026/published/data.json
+    pilot: true
+- id: eea-america
+  name: Eastern Economics Association Annual Meeting
+  short_name: EEA_AMERICA
+  aliases: []
+  editions:
+  - id: eea-america-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.easterneconomics.org/meetings
+    website_url: https://www.easterneconomics.org/meetings
+    host_institution: Eastern Economics Association
+    location:
+      city: New York
+      country: USA
+    dates:
+      start: '2026-02-26'
+      end: '2026-02-28'
+    administrative:
+      submission_deadline: '2025-10-15'
+      acceptance_date: '2025-12-01'
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: eea_america2026
+      scraper_type: web
+      scraper_script: null
+      scraper_url: https://www.easterneconomics.org/meetings
+      program_json_url: null
+      program_scraped: false
+      published_json: null
+- id: efa
+  name: European Finance Association Annual Meeting
+  short_name: EFA
+  aliases: []
+  editions:
+  - id: efa-2026
+    year: 2026
+    status: discovered
+    program_url: https://efa2026.org/
+    website_url: https://efa2026.org/
+    host_institution: Hanken School of Economics
+    location:
+      city: Helsinki
+      country: Finland
+    dates:
+      start: '2026-08-24'
+      end: '2026-08-26'
+    administrative:
+      submission_deadline: '2026-02-01'
+      acceptance_date: '2026-04-15'
+      registration_deadline: '2026-07-15'
+      program_publication: null
+    source_family: conftool
+    last_scanned_at: null
+    legacy:
+      folder: efa2026
+      scraper_type: conftool
+      scraper_script: null
+      scraper_url: https://efa2026.org/
+      program_json_url: https://drive.google.com/file/d/1GUlY9RUN-8UXzrbzRwf91zM3H21NnwUj/view
+      program_scraped: true
+      published_json: data/conferences/efa2026/published/data.json
+- id: essfm
+  name: European Summer Symposium in Financial Markets (CEPR Gerzensee)
+  short_name: ESSFM
+  aliases: []
+  editions:
+  - id: essfm-2026
+    year: 2026
+    status: discovered
+    program_url: https://cepr.org/events/essfm-2026
+    website_url: https://cepr.org/events/essfm-2026
+    host_institution: Study Center Gerzensee
+    location:
+      city: Gerzensee
+      country: Switzerland
+    dates:
+      start: '2026-06-26'
+      end: '2026-07-03'
+    administrative:
+      submission_deadline: '2026-02-01'
+      acceptance_date: '2026-04-01'
+      registration_deadline: '2026-06-01'
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: essfm2026
+      scraper_type: web
+      scraper_script: essfm2026/scrape_essfm.py
+      scraper_url: https://cepr.org/essfm-2026
+      program_json_url: https://drive.google.com/file/d/1iigI127cBgsbzKR5CkewsQnO1d_5qoZe/view
+      program_scraped: false
+      published_json: data/conferences/essfm2026/published/data.json
+- id: gdre
+  name: Symposium on Money Banking and Finance (GDR Economie Monetaire)
+  short_name: GDRE
+  aliases: []
+  editions:
+  - id: gdre-2026
+    year: 2026
+    status: discovered
+    program_url: https://gdre2026.sciencesconf.org/
+    website_url: https://gdre2026.sciencesconf.org/
+    host_institution: Universite dOrleans - LEO
+    location:
+      city: Orleans
+      country: France
+    dates:
+      start: '2026-06-10'
+      end: '2026-06-12'
+    administrative:
+      submission_deadline: '2026-02-15'
+      acceptance_date: '2026-03-31'
+      registration_deadline: '2026-05-15'
+      program_publication: null
+    source_family: sciencesconf
+    last_scanned_at: null
+    legacy:
+      folder: gdre2026
+      scraper_type: sciencesconf
+      scraper_script: null
+      scraper_url: https://gdre2026.sciencesconf.org/
+      program_json_url: https://drive.google.com/file/d/1AAYRKLsi3ACIN4OXfWL6WnpZez5LRCIl/view
+      program_scraped: false
+      published_json: data/conferences/gdre2026/published/data.json
+- id: gfa
+  name: German Finance Association / DGF Jahrestagung
+  short_name: GFA
+  aliases: []
+  editions:
+  - id: gfa-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.dgf.info/
+    website_url: https://www.dgf.info/
+    host_institution: German Finance Association (DGF)
+    location:
+      city: Muenster
+      country: Germany
+    dates:
+      start: '2026-09-16'
+      end: '2026-09-18'
+    administrative:
+      submission_deadline: '2026-04-30'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: gfa2026
+      scraper_type: web
+      scraper_script: gfa2026/scrape_gfa.py
+      scraper_url: https://gfa2026.org/
+      program_json_url: https://drive.google.com/file/d/1h3MpflLsaHcABDQR0Xlauj4sWesdF8wC/view
+      program_scraped: false
+      published_json: data/conferences/gfa2026/published/data.json
+- id: iaae
+  name: International Association for Applied Econometrics Annual Conference
+  short_name: IAAE
+  aliases: []
+  editions:
+  - id: iaae-2026
+    year: 2026
+    status: discovered
+    program_url: https://iaae2026.org/
+    website_url: https://iaae2026.org/
+    host_institution: University of Tokyo
+    location:
+      city: Tokyo
+      country: Japan
+    dates:
+      start: '2026-07-06'
+      end: '2026-07-09'
+    administrative:
+      submission_deadline: '2026-02-01'
+      acceptance_date: '2026-04-01'
+      registration_deadline: '2026-06-01'
+      program_publication: null
+    source_family: editorial_express
+    last_scanned_at: null
+    legacy:
+      folder: iaae2026
+      scraper_type: editorial_express
+      scraper_script: null
+      scraper_url: https://editorialexpress.com/conference/IAAE2026/
+      program_json_url: https://drive.google.com/file/d/18-98BNSxWOj3gCWz1NDIsxEg2s4Gjv-w/view
+      program_scraped: true
+      published_json: data/conferences/iaae2026/published/data.json
+- id: icmaif
+  name: International Conference on Macroeconomic Analysis and International Finance
+  short_name: ICMAIF
+  aliases: []
+  editions:
+  - id: icmaif-2026
+    year: 2026
+    status: discovered
+    program_url: https://icmaif.soc.uoc.gr/
+    website_url: https://icmaif.univ-angers.fr/
+    host_institution: University of Angers
+    location:
+      city: Rethymno
+      country: Greece
+    dates:
+      start: '2026-05-27'
+      end: '2026-05-30'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: null
+    legacy:
+      folder: icmaif2026
+      scraper_type: pdf
+      scraper_script: icmaif2026/scrape_icmaif.py
+      scraper_url: https://icmaif.univ-angers.fr/
+      program_json_url: https://drive.google.com/file/d/1s_kYIaUBl1xcIxAdAU68o3gew8161u6e/view
+      program_scraped: true
+      published_json: data/conferences/icmaif2026/published/data.json
+- id: ifabs
+  name: International Finance and Banking Society (IFABS) Annual Conference
+  short_name: IFABS
+  aliases: []
+  editions:
+  - id: ifabs-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.conftool.com/ifabs2026-london/index.php?page=browseSessions
+    website_url: https://www.ifabs.org/london2026
+    host_institution: Bayes Business School (City St George's, University of London)
+    location:
+      city: London
+      country: United Kingdom
+    dates:
+      start: '2026-07-13'
+      end: '2026-07-15'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: conftool
+    last_scanned_at: null
+    legacy:
+      folder: ifabs2026
+      scraper_type: conftool
+      scraper_script: null
+      scraper_url: https://www.conftool.com/ifabs2026-london
+      program_json_url: https://drive.google.com/file/d/1JDASRHhlTnztTSCm8owLbnsYN5ARc5Bo/view
+      program_scraped: true
+      published_json: data/conferences/ifabs2026/published/data.json
+- id: irmc
+  name: International Risk Management Conference
+  short_name: IRMC
+  aliases: []
+  editions:
+  - id: irmc-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.therisksociety.com/irmc/
+    website_url: https://www.therisksociety.com/irmc/
+    host_institution: The Risk Banking and Finance Society
+    location:
+      city: Warsaw
+      country: Poland
+    dates:
+      start: '2026-06-22'
+      end: '2026-06-23'
+    administrative:
+      submission_deadline: '2026-02-28'
+      acceptance_date: '2026-03-31'
+      registration_deadline: '2026-05-01'
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: irmc2026
+      scraper_type: web
+      scraper_script: null
+      scraper_url: https://www.irmc2026.org/
+      program_json_url: https://drive.google.com/file/d/1ad2T2zOy_d1rcwu8SonALp3m-QrMuSLe/view
+      program_scraped: true
+      published_json: data/conferences/irmc2026/published/data.json
+- id: jma
+  name: Journees de Microeconomie Appliquee
+  short_name: JMA
+  aliases: []
+  editions:
+  - id: jma-2026
+    year: 2026
+    status: discovered
+    program_url: https://jma2026.sciencesconf.org/program?lang=fr
+    website_url: https://jma2026.sciencesconf.org/
+    host_institution: Universite Paris 8
+    location:
+      city: Saint-Denis
+      country: France
+    dates:
+      start: '2026-05-28'
+      end: '2026-05-29'
+    administrative:
+      submission_deadline: '2026-01-10'
+      acceptance_date: '2026-02-15'
+      registration_deadline: '2026-04-15'
+      program_publication: '2026-05-01'
+    source_family: sciencesconf
+    last_scanned_at: null
+    legacy:
+      folder: jma2026
+      scraper_type: sciencesconf
+      scraper_script: null
+      scraper_url: https://jma2026.sciencesconf.org/
+      program_json_url: https://drive.google.com/file/d/1X1arlYskwHAN6vCnyI1QcLjaPAA2LeRe/view
+      program_scraped: true
+      published_json: data/conferences/jma2026/published/data.json
+- id: mea
+  name: Midwest Economics Association Annual Meeting
+  short_name: MEA
+  aliases: []
+  editions:
+  - id: mea-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.midwesteconomics.org/meetings
+    website_url: https://www.midwesteconomics.org/meetings
+    host_institution: Midwest Economics Association
+    location:
+      city: Chicago
+      country: USA
+    dates:
+      start: '2026-03-26'
+      end: '2026-03-28'
+    administrative:
+      submission_deadline: '2026-01-15'
+      acceptance_date: '2026-02-15'
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: mea2026
+      scraper_type: web
+      scraper_script: null
+      scraper_url: https://www.midwesteconomics.org/meetings
+      program_json_url: null
+      program_scraped: false
+      published_json: null
+- id: mofir
+  name: Money and Finance Research Group - 15th MoFiR Workshop on Banking
+  short_name: MOFIR
+  aliases: []
+  editions:
+  - id: mofir-2026
+    year: 2026
+    status: discovered
+    program_url: https://cepr.org/events/15th-mofir-workshop-banking
+    website_url: https://cepr.org/events/15th-mofir-workshop-banking
+    host_institution: Universita dellInsubria / European Commission JRC
+    location:
+      city: Varese
+      country: Italy
+    dates:
+      start: '2026-07-07'
+      end: '2026-07-08'
+    administrative:
+      submission_deadline: null
+      acceptance_date: '2026-03-30'
+      registration_deadline: null
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: null
+    legacy:
+      folder: mofir2026
+      scraper_type: pdf
+      scraper_script: null
+      scraper_url: https://mofir.univ-lyon2.fr/
+      program_json_url: https://drive.google.com/file/d/1XsQQCIjckEWlxhWe-C-0zRbIcYdKxc5z/view
+      program_scraped: true
+      published_json: data/conferences/mofir2026/published/data.json
+- id: mprc
+  name: ECB/IMF Macroprudential Policy and Research Conference
+  short_name: MPRC
+  aliases: []
+  editions:
+  - id: mprc-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.ecb.europa.eu/pub/conferences/html/20260520_ecb_imf_macroprudential_conference.en.html
+    website_url: https://www.ecb.europa.eu/pub/conferences/html/20260520_ecb_imf_macroprudential_conference.en.html
+    host_institution: European Central Bank / IMF
+    location:
+      city: Frankfurt
+      country: Germany
+    dates:
+      start: '2026-05-20'
+      end: '2026-05-21'
+    administrative:
+      submission_deadline: '2026-01-10'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: mprc2026
+      scraper_type: web
+      scraper_script: mprc2026/scrape_mprc.py
+      scraper_url: https://www.ecb.europa.eu/
+      program_json_url: https://drive.google.com/file/d/164a-CwIT9a4zsIzBeJvg-nMA6fAoB5LR/view
+      program_scraped: false
+      published_json: data/conferences/mprc2026/published/data.json
+- id: mye
+  name: Spring Meeting of Young Economists (SMYE)
+  short_name: MYE
+  aliases: []
+  editions:
+  - id: mye-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.smye.org/
+    website_url: https://www.smye.org/
+    host_institution: University of Bari Aldo Moro
+    location:
+      city: Bari
+      country: Italy
+    dates:
+      start: '2026-05-27'
+      end: '2026-05-29'
+    administrative:
+      submission_deadline: '2025-12-15'
+      acceptance_date: '2026-02-15'
+      registration_deadline: '2026-05-01'
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: mye2026
+      scraper_type: web
+      scraper_script: mye2026/scrape_mye_v3.py
+      scraper_url: https://eaye.info/eayeam/
+      program_json_url: https://drive.google.com/file/d/10pkCHkCrBTJ5YmTKeGCUlwonW-kLj1n-/view
+      program_scraped: true
+      published_json: data/conferences/mye2026/published/data.json
+- id: nber-si
+  name: NBER Summer Institute 2026
+  short_name: NBER_SI
+  aliases: []
+  editions:
+  - id: nber-si-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.nber.org/conferences/summer-institute-2026
+    website_url: https://www.nber.org/conferences/summer-institute-2026
+    host_institution: NBER
+    location:
+      city: Cambridge
+      country: USA
+    dates:
+      start: '2026-07-06'
+      end: '2026-07-24'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: nber2026
+      scraper_type: web
+      scraper_script: null
+      scraper_url: https://www.nber.org/conferences/si2026
+      program_json_url: null
+      program_scraped: true
+      published_json: data/conferences/nber2026/published/data.json
+- id: pdfm
+  name: Paris December Finance Meeting (EUROFIDAI-ESSEC)
+  short_name: PDFM
+  aliases: []
+  editions:
+  - id: pdfm-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.paris-december.eu/
+    website_url: https://www.paris-december.eu/
+    host_institution: EUROFIDAI / ESSEC Business School
+    location:
+      city: Paris
+      country: France
+    dates:
+      start: '2026-12-15'
+      end: '2026-12-17'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: '2026-11-15'
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: pdfm2026
+      scraper_type: web
+      scraper_script: pdfm2026/scrape_pdfm.py
+      scraper_url: https://www.parisdecemberfinance.com/
+      program_json_url: https://drive.google.com/file/d/1hWPlpl_KStVHHmgamnlBWXJGWLLCN3oh/view
+      program_scraped: false
+      published_json: data/conferences/pdfm2026/published/data.json
+- id: rcea
+  name: RCEA International Conference in Economics, Econometrics, and Finance
+  short_name: RCEA
+  aliases: []
+  editions:
+  - id: rcea-2026
+    year: 2026
+    status: discovered
+    program_url: https://editorialexpress.com/conference/202_RCEA_ICEEF/program/202_RCEA_ICEEF.html
+    website_url: https://editorialexpress.com/conference/RCEA2026/
+    host_institution: RCEA
+    location:
+      city: Madrid
+      country: Spain
+    dates:
+      start: '2026-05-25'
+      end: '2026-05-27'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: editorial_express
+    last_scanned_at: null
+    legacy:
+      folder: rcea2026
+      scraper_type: editorial_express
+      scraper_script: rcea2026/scrape_rcea.py
+      scraper_url: https://editorialexpress.com/conference/RCEA2026/
+      program_json_url: https://drive.google.com/file/d/1Yo6Sho_pPbKbcJoLQ3EHbi-WjCcnxiIH/view
+      program_scraped: true
+      published_json: data/conferences/rcea2026/published/data.json
+- id: res
+  name: Royal Economic Society Annual Conference
+  short_name: RES
+  aliases: []
+  editions:
+  - id: res-2026
+    year: 2026
+    status: discovered
+    program_url: https://res.org.uk/event-listing/res-2026-annual-conference/
+    website_url: https://res.org.uk/event-listing/res-2026-annual-conference/
+    host_institution: University of Glasgow / Royal Economic Society
+    location:
+      city: Glasgow
+      country: United Kingdom
+    dates:
+      start: '2026-04-21'
+      end: '2026-04-23'
+    administrative:
+      submission_deadline: '2025-11-30'
+      acceptance_date: '2026-02-01'
+      registration_deadline: '2026-03-01'
+      program_publication: '2026-03-01'
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: res2026
+      scraper_type: web
+      scraper_script: res2026/scrape_program.py
+      scraper_url: https://www.res.org.uk/
+      program_json_url: https://drive.google.com/file/d/1X596nUcqigXETd0ZzeGbWtZp6WdR-52N/view
+      program_scraped: true
+      published_json: data/conferences/res2026/published/data.json
+- id: rfilb
+  name: Financial Risks International Forum (RFILB)
+  short_name: RFILB
+  aliases: []
+  editions:
+  - id: rfilb-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.risks-forum.org/PROGRAM
+    website_url: https://www.risks-forum.org/PROGRAM
+    host_institution: Financial Risks International Forum
+    location:
+      city: Paris
+      country: France
+    dates:
+      start: '2026-03-30'
+      end: '2026-03-31'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: rfilb2026
+      scraper_type: web
+      scraper_script: rfilb2026/scrape_rfilb.py
+      scraper_url: https://www.rfilb.org/
+      program_json_url: https://drive.google.com/file/d/11mdrCtHzzUrBQVogpN9LmaD7YXr_Ta7S/view
+      program_scraped: true
+      published_json: data/conferences/rfilb2026/published/data.json
+- id: scficf
+  name: 8th Summer Conference on Financial Intermediation and Corporate Finance
+  short_name: SCFICF
+  aliases: []
+  editions:
+  - id: scficf-2026
+    year: 2026
+    status: discovered
+    program_url: https://fffba7fb-132b-4a16-acf0-2f7622399059.filesusr.com/ugd/4b4d08_788e1dec7eaf4c239ad7be95b37206e4.pdf
+    website_url: https://summerfinconf.wixsite.com/mysite
+    host_institution: Audencia Business School / Banque de Grèce / CEPR
+    location:
+      city: Athens (Vouliagmeni)
+      country: Greece
+    dates:
+      start: '2026-06-29'
+      end: '2026-07-01'
+    administrative:
+      submission_deadline: '2026-02-15'
+      acceptance_date: '2026-03-31'
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: scficf
+      scraper_type: web
+      scraper_script: null
+      scraper_url: https://scficf.org/
+      program_json_url: https://drive.google.com/file/d/1OYym61oviDGkL97G0no05YYsDkYpaOJA/view
+      program_scraped: true
+      published_json: data/conferences/scficf/published/data.json
+- id: sea
+  name: Southern Economics Association Annual Meeting
+  short_name: SEA
+  aliases: []
+  editions:
+  - id: sea-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.southerneconomics.org/meetings
+    website_url: https://www.southerneconomics.org/meetings
+    host_institution: Southern Economics Association
+    location:
+      city: Washington D.C.
+      country: USA
+    dates:
+      start: '2026-11-21'
+      end: '2026-11-23'
+    administrative:
+      submission_deadline: '2026-05-01'
+      acceptance_date: '2026-08-01'
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: sea2026
+      scraper_type: web
+      scraper_script: sea2026/scrape_sea.py
+      scraper_url: https://www.southerneconomics.org/
+      program_json_url: https://drive.google.com/file/d/1SPIcZDfLYmk5EeIU3mKGhFuquP10J_3v/view
+      program_scraped: false
+      published_json: data/conferences/sea2026/published/data.json
+- id: sfs
+  name: Society for Financial Studies Cavalcade North America 2026
+  short_name: SFS
+  aliases: []
+  editions:
+  - id: sfs-2026
+    year: 2026
+    status: discovered
+    program_url: https://sfs.org/sfs-cavalcade-north-america-2026/
+    website_url: https://sfs.org/sfs-cavalcade-north-america-2026/
+    host_institution: Darden Graduate School of Business, University of Virginia
+    location:
+      city: Charlottesville, VA
+      country: USA
+    dates:
+      start: '2026-05-18'
+      end: '2026-05-21'
+    administrative:
+      submission_deadline: '2025-12-15'
+      acceptance_date: '2026-01-31'
+      registration_deadline: '2026-04-01'
+      program_publication: null
+    source_family: conftool
+    last_scanned_at: null
+    legacy:
+      folder: sfs2026
+      scraper_type: conftool
+      scraper_script: null
+      scraper_url: https://sfs-cavalcade.com/
+      program_json_url: https://drive.google.com/file/d/1zBfcCi6guVJ1A8f_uNavXe1TNe38hxlf/view
+      program_scraped: true
+      published_json: data/conferences/sfs2026/published/data.json
+- id: sfwfir
+  name: BSE Summer Forum - Financial Intermediation and Risk
+  short_name: SFWFIR
+  aliases: []
+  editions:
+  - id: sfwfir-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.bse.eu/events/2026-summer-forum-financial-intermediation-and-risk
+    website_url: https://www.bse.eu/events/2026-summer-forum-financial-intermediation-and-risk
+    host_institution: Barcelona School of Economics
+    location:
+      city: Barcelona
+      country: Spain
+    dates:
+      start: '2026-06-23'
+      end: '2026-06-24'
+    administrative:
+      submission_deadline: '2026-03-15'
+      acceptance_date: '2026-04-15'
+      registration_deadline: '2026-06-15'
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: null
+    legacy:
+      folder: sfwfir2026
+      scraper_type: pdf
+      scraper_script: sfwfir2026/scrape_sfwfir.py
+      scraper_url: https://www.bse.eu/
+      program_json_url: https://drive.google.com/file/d/1tVDR6-cvsPDOLE2I1IWTcouKNvLfSpAy/view
+      program_scraped: true
+      published_json: data/conferences/sfwfir2026/published/data.json
+- id: sic
+  name: NBER Summer Institute
+  short_name: SIC
+  aliases: []
+  editions:
+  - id: sic-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.nber.org/conferences/summer-institute
+    website_url: https://www.nber.org/conferences/summer-institute
+    host_institution: National Bureau of Economic Research
+    location:
+      city: Cambridge, MA
+      country: USA
+    dates:
+      start: '2026-07-06'
+      end: '2026-07-31'
+    administrative:
+      submission_deadline: '2026-02-03'
+      acceptance_date: '2026-03-15'
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: sic2026
+      scraper_type: web
+      scraper_script: null
+      scraper_url: https://www.nber.org/conferences/si2026
+      program_json_url: https://drive.google.com/file/d/1jkngN7LwZndWMOGT-UW-CPVMFwoYSSRG/view
+      program_scraped: true
+      published_json: data/conferences/sic2026/published/data.json
+- id: ssfmr
+  name: Annual Meeting of the Swiss Society for Financial Market Research (SGF)
+  short_name: SSFMR
+  aliases: []
+  editions:
+  - id: ssfmr-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.fmpm.ch/sgf-conference/
+    website_url: https://www.fmpm.ch/sgf-conference/
+    host_institution: University of Zurich - Dept of Finance
+    location:
+      city: Zurich
+      country: Switzerland
+    dates:
+      start: '2026-06-08'
+      end: '2026-06-10'
+    administrative:
+      submission_deadline: '2026-02-15'
+      acceptance_date: '2026-04-15'
+      registration_deadline: '2026-06-01'
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: ssfmr2026
+      scraper_type: web
+      scraper_script: ssfmr2026/scrape_ssfmr.py
+      scraper_url: https://www.sgf2026.ch/
+      program_json_url: https://drive.google.com/file/d/1oNEZE5uho5BDw3USbY5R2bOqyx9hD0Mo/view
+      program_scraped: true
+      published_json: data/conferences/ssfmr2026/published/data.json
+- id: swcfi
+  name: BIS-CEPR Conference on Financial Intermediation
+  short_name: SWCFI
+  aliases: []
+  editions:
+  - id: swcfi-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.bis.org/events/swcfi2026
+    website_url: https://www.bis.org/events/swcfi2026
+    host_institution: Bank for International Settlements
+    location:
+      city: Basel
+      country: Switzerland
+    dates:
+      start: '2026-09-17'
+      end: '2026-09-18'
+    administrative:
+      submission_deadline: '2026-05-01'
+      acceptance_date: '2026-07-01'
+      registration_deadline: '2026-09-01'
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: swcfi2026
+      scraper_type: web
+      scraper_script: null
+      scraper_url: https://www.bis.org/
+      program_json_url: https://drive.google.com/file/d/1LH_TV8gPqN-0kujAHlJnhtxgY37tPjUs/view
+      program_scraped: true
+      published_json: data/conferences/swcfi2026/published/data.json
+- id: wciea
+  name: World Congress of the International Economic Association
+  short_name: WCIEA
+  aliases: []
+  editions:
+  - id: wciea-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.iea-world.org/congress
+    website_url: https://www.iea-world.org/congress
+    host_institution: IEA / King Saud University
+    location:
+      city: Riyad
+      country: Saudi Arabia
+    dates:
+      start: '2026-12-11'
+      end: '2026-12-15'
+    administrative:
+      submission_deadline: '2026-03-15'
+      acceptance_date: '2026-06-15'
+      registration_deadline: null
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: null
+    legacy:
+      folder: wciea2026
+      scraper_type: pdf
+      scraper_script: wciea2026/scrape_wciea.py
+      scraper_url: https://www.iea-world.org/
+      program_json_url: https://drive.google.com/file/d/1YaNEWt28cg-HdWMfwttnld4t22cLr5SZ/view
+      program_scraped: true
+      published_json: data/conferences/wciea2026/published/data.json
+- id: weai
+  name: Western Economics Association International Annual Conference
+  short_name: WEAI
+  aliases: []
+  editions:
+  - id: weai-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.weai.org/annual-conference
+    website_url: https://www.weai.org/annual-conference
+    host_institution: Western Economics Association International
+    location:
+      city: Denver
+      country: USA
+    dates:
+      start: '2026-06-29'
+      end: '2026-07-03'
+    administrative:
+      submission_deadline: '2026-01-15'
+      acceptance_date: '2026-03-15'
+      registration_deadline: '2026-06-01'
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+    legacy:
+      folder: weai2026
+      scraper_type: web
+      scraper_script: null
+      scraper_url: https://www.weai.org/
+      program_json_url: https://drive.google.com/file/d/1BCm2CXNAwBLk_2-935-gWQH7LZGzZlV4/view
+      program_scraped: true
+      published_json: data/conferences/weai2026/published/data.json
+- id: wfa
+  name: Western Finance Association Annual Meeting
+  short_name: WFA
+  aliases: []
+  editions:
+  - id: wfa-2026
+    year: 2026
+    status: discovered
+    program_url: https://westernfinance-portal.org/conference
+    website_url: https://westernfinance.org/conference-2026/
+    host_institution: Western Finance Association
+    location:
+      city: Denver, CO
+      country: USA
+    dates:
+      start: '2026-06-22'
+      end: '2026-06-24'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: wfa_portal
+    last_scanned_at: null
+    legacy:
+      folder: wfa2026
+      scraper_type: wfa_portal
+      scraper_script: wfa2026/scrape_wfa_portal.py
+      scraper_url: https://www.westernfinance.org/
+      program_json_url: https://drive.google.com/file/d/1WTB26nBHmaD657wJalaeB76ROG9pVYRY/view
+      program_scraped: false
+      published_json: data/conferences/wfa2026/published/data.json

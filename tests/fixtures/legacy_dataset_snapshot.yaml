@@ -1,0 +1,41 @@
+# Frozen baseline for the whole legacy dataset (all editions with published output).
+#
+# Source: data/conferences/*/published/data.json, measured 2026-12-04.
+# See docs/decisions.md ADR-012: this detects accidental dataset changes; it is
+# not a quality target and must never be edited to make a test pass.
+
+published_editions: 45
+
+# Editions whose published output has zero sessions. They are registered in the
+# registry and must stay visible as known gaps until the new pipeline re-extracts
+# them successfully (an empty program is never a valid success).
+empty_editions:
+  - ac-mfr
+  - cebra2026
+  - ceprps2026
+  - cmrc2026
+  - ecbarc2026
+  - efa2026
+  - essfm2026
+  - gdre2026
+  - gfa2026
+  - mprc2026
+  - pdfm2026
+  - sea2026
+
+totals:
+  sessions: 2323
+  papers: 8579
+  participants: 16056
+  empty_sessions: 254
+  papers_without_authors: 516
+  papers_without_title: 0
+  participants_without_name: 0
+  participants_without_institution: 1267
+  participants_two_affiliations: 1991
+  participants_multi_affiliation: 2790
+  duplicate_person_ids: 5
+
+pilots:
+  authors_in_at_least_two_conferences: 59
+  authors_in_all_three_conferences: 0

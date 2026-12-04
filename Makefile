@@ -1,47 +1,25 @@
-.PHONY: all build normalize status scrape scrape-all process process-all full full-all push clean install test
+PYTHON ?= python3
 
-all: build
-
-build:
-	python3 run.py --build
-
-normalize:
-	python3 run.py --normalize
-	python3 run.py --build
-
-status:
-	python3 run.py --status
-
-scrape:
-	python3 run.py --scrape $(KEY)
-
-scrape-all:
-	python3 scripts/run_all_scrapers.py
-
-process:
-	python3 run.py --normalize --build
-
-process-all:
-	python3 run.py --normalize --build
-
-full:
-	python3 run.py --full $(KEY)
-
-full-all:
-	python3 run.py --full-all
-
-push:
-	python3 -m econ_conf.utils.sync_supabase
-
-full-sync: full-all push
+.PHONY: install test registry-check data-audit docs-check clean
 
 install:
-	python3 -m pip install -e '.[dev]'
+	$(PYTHON) -m pip install -e '.[dev]'
 
 test:
-	python3 -m pytest -q
+	$(PYTHON) -m pytest -q
+
+registry-check:
+	$(PYTHON) -m pytest -q tests/test_registry.py
+
+data-audit:
+	$(PYTHON) -m pytest -q tests/test_pilot_dataset.py tests/test_dataset_snapshot.py
+
+docs-check:
+	$(PYTHON) -m pytest -q tests/test_docs_contract.py tests/test_layout.py
 
 clean:
-	rm -f data/outputs/ALL_CONFERENCES_2026.json
-	rm -rf econ_conf.egg-info
-	find . -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true
+	rm -rf .pytest_cache .ruff_cache
+	find . -name __pycache__ -not -path './legacy/*' -not -path './.venv/*' -exec rm -rf {} +
+
+# Stage 0 (schema/) will add:
+#   db-migrate: $(PYTHON) -m schema.migrate

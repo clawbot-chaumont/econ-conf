@@ -1,0 +1,158 @@
+"""Documentation contract: the spec, decision log and session card stay complete."""
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = ROOT / "docs" / "spec.md"
+DECISIONS = ROOT / "docs" / "decisions.md"
+CLAUDE = ROOT / "CLAUDE.md"
+README = ROOT / "README.md"
+REGISTRY_README = ROOT / "registry" / "README.md"
+
+ENTITIES = (
+    "series",
+    "series_alias",
+    "edition",
+    "raw_file",
+    "session",
+    "paper",
+    "paper_author",
+    "institution",
+    "institution_alias",
+    "affiliation_match",
+    "extraction_run",
+    "schema_migration",
+    "audit_event",
+)
+COLUMNS = (
+    "raw_file_id",
+    "sha256",
+    "captured_at",
+    "http_status",
+    "storage_path",
+    "extractor_name",
+    "extractor_version",
+    "extracted_at",
+    "confidence",
+    "method",
+    "status",
+    "supersedes",
+)
+
+
+@pytest.fixture(scope="module")
+def spec_text() -> str:
+    return SPEC.read_text(encoding="utf-8")
+
+
+@pytest.fixture(scope="module")
+def decisions_text() -> str:
+    return DECISIONS.read_text(encoding="utf-8")
+
+
+@pytest.fixture(scope="module")
+def claude_text() -> str:
+    return CLAUDE.read_text(encoding="utf-8")
+
+
+def test_spec_has_required_sections(spec_text):
+    for heading in (
+        "## 1. Objective",
+        "## 2. Scope of V0",
+        "## 3. Architecture",
+        "## 4. Repository layout",
+        "## 5. Configuration and data stores",
+        "## 6. Proposed schema",
+        "## 7. Stage contracts",
+        "## 8. Test strategy",
+        "## 9. Open questions",
+    ):
+        assert heading in spec_text, heading
+
+
+def test_spec_documents_every_entity_and_provenance_column(spec_text):
+    for entity in ENTITIES:
+        assert f"`{entity}`" in spec_text, entity
+    for column in COLUMNS:
+        assert column in spec_text, column
+
+
+def test_spec_documents_storage_paths_and_boundaries(spec_text):
+    lowered = spec_text.lower()
+    assert "data/conferences.sqlite" in spec_text
+    assert "data/raw/<edition_id>/<sha256>.<ext>" in spec_text
+    assert "collection never parses" in lowered
+    assert "extraction never touches the network" in lowered
+    assert "append-only" in lowered
+    assert "BEFORE UPDATE" in spec_text
+
+
+def test_spec_records_the_year_decision(spec_text):
+    assert "`settings.default_year: 2025`" in spec_text
+    assert "contains only **2026** editions" in spec_text
+
+
+def test_spec_records_ror_deferral(spec_text):
+    assert "ROR" in spec_text
+    assert "later" in spec_text.lower()
+    assert "do not download" in spec_text.lower()
+
+
+def test_decision_log_has_all_adrs(decisions_text):
+    for number in range(1, 14):
+        heading = f"## ADR-{number:03d} "
+        assert heading in decisions_text, heading
+    statuses = [line for line in decisions_text.splitlines() if line.startswith("**Status:**")]
+    assert len(statuses) == 13
+
+
+def test_decision_log_covers_owner_decisions(decisions_text):
+    lowered = decisions_text.lower()
+    for keyword in ("sqlite", "supabase", "ror", "pilot", "append-only", "assA".lower()):
+        assert keyword in lowered, keyword
+    assert "[owner]" in decisions_text
+
+
+def test_claude_card_matches_the_plan(claude_text):
+    assert "Non-negotiable rules" in claude_text
+    for folder in ("schema/", "collect/", "extract/", "normalize/", "app/", "legacy/"):
+        assert folder in claude_text, folder
+    for pilot in ("afse-2026", "aea-2026", "eea-2026"):
+        assert pilot in claude_text, pilot
+    for command in ("make install", "make test", "make registry-check", "make data-audit"):
+        assert command in claude_text, command
+    assert "Local only" in claude_text
+    assert "SQLite" in claude_text
+    assert "do not download" in claude_text.lower()
+
+
+def test_readme_plan_is_preserved():
+    text = README.read_text(encoding="utf-8")
+    for marker in (
+        "## 2. Non-negotiable rules",
+        "## 4. Stages",
+        "schema/",
+        "collect/",
+        "extract/",
+        "normalize/",
+        "app/",
+        "legacy/",
+        "CLAUDE.md",
+    ):
+        assert marker in text, marker
+
+
+def test_registry_readme_documents_editing_rules():
+    text = REGISTRY_README.read_text(encoding="utf-8")
+    for marker in (
+        "discovered",
+        "collected",
+        "extracted",
+        "gone",
+        "pilot",
+        "conferences.yaml",
+    ):
+        assert marker in text, marker

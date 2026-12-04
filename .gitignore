@@ -3,7 +3,18 @@ __pycache__/
 *.egg-info/
 .venv/
 .env
-data/outputs/
-*.csv
 node_modules/
 .DS_Store
+
+# Generated / derived data (the raw archive is local-only, see docs/spec.md)
+data/outputs/
+data/raw/*
+!data/raw/.gitkeep
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.csv
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/

@@ -1,0 +1,315 @@
+# Specification — Economics Conference Presentation Tracker
+
+Status: Phase 0 baseline (2026-12-04). Owner: the economist running the project.
+Source of truth for requirements: `README.md`. This file translates them into an
+implementable design. Decisions and their rationale are in `docs/decisions.md`.
+
+## 1. Objective
+
+Answer one question for a given institution and year:
+
+> Which papers did researchers affiliated with institution X present at tracked
+> economics conferences, in which session, at which conference edition?
+
+The app is read-only. The engineering effort goes into a pipeline that is
+traceable (every record points to a captured source), replayable (rebuild from raw
+archives gives identical output) and tolerant of unstable, heterogeneous sources.
+
+## 2. Scope of V0
+
+| Item | V0 |
+|---|---|
+| Editions ingested | 10 diverse editions (registry keeps all 47 as metadata) |
+| Pilot editions | `afse-2026` (sciencesconf), `aea-2026` (JS-rendered), `eea-2026` (static HTML) |
+| Years served | `settings.default_year: 2025` (owner instruction); registered editions are 2026 |
+| Storage | Local SQLite (`data/conferences.sqlite`) + local raw archive (`data/raw/`) |
+| App | Streamlit, read-only, shared password |
+| Out of scope | accounts, payments, schedulers, autonomous agents, cloud sync |
+
+Note: the owner-provided workbook contains only **2026** editions. The registry
+therefore records `year: 2026` for every edition and `settings.default_year: 2025`
+as the app's filter default. Collecting 2025 editions is a future registry edit,
+not an invention of data.
+
+## 3. Architecture
+
+```
+registry/conferences.yaml
+        │  (series, editions, status)
+        ▼
+   collect/ ──────────► data/raw/<edition>/<sha256>.<ext>   immutable bytes
+        │               + raw_file row (url, captured_at, http_status, sha256)
+        ▼
+   extract/  (reads raw files only) ──► session, paper, paper_author (+ extraction_run)
+        │
+        ▼
+   normalize/ (no network) ──► institution, institution_alias, affiliation_match
+        │
+        ▼
+      app/  (SQLite opened read-only)
+```
+
+Hard boundaries:
+
+- `collect/` may use the network; it never parses program content.
+- `extract/` reads only files recorded in `raw_file`; it never opens a socket.
+- `normalize/` reads `paper_author.affiliation_raw` and local reference data only.
+- `app/` opens the database with `mode=ro`.
+
+In the plan's words: **collection never parses; extraction never touches the network.**
+
+## 4. Repository layout
+
+```
+registry/   conferences.yaml (versioned, human-edited)
+schema/     models + SQL migrations (built first; everything depends on it)
+collect/    registry loading, edition discovery, download, raw archiving
+extract/    raw file -> structured records; one extractor per source family
+normalize/  institution consolidation (ROR later; deterministic first)
+app/        minimal read-only Streamlit interface
+data/       raw archive + SQLite DB (not versioned) + frozen legacy output
+tests/      unit/integration tests + frozen baseline fixtures
+docs/       spec.md, decisions.md
+legacy/     frozen pre-refactor code and tests (read-only, never modified)
+CLAUDE.md   session-start card
+```
+
+`registry/` is support data, kept out of `data/` because it **is** versioned and
+hand-edited; `data/` holds only machine-generated, non-versioned artifacts.
+
+## 5. Configuration and data stores
+
+### 5.1 Registry YAML
+
+`registry/conferences.yaml` is the single source of conference metadata:
+
+- `settings.default_year` — app default year filter (2025).
+- `settings.database` — `data/conferences.sqlite`.
+- `settings.raw_archive` — `data/raw`.
+- `series[]` — `id`, `name`, `short_name`, `aliases[]`, optional `notes`, `editions[]`.
+- `editions[]` — `id`, `year`, `status`, `program_url`, `website_url`,
+  `host_institution`, `location{city,country}`, `dates{start,end}`,
+  `administrative{submission_deadline,acceptance_date,registration_deadline,program_publication}`,
+  `source_family`, `last_scanned_at`, `legacy{…}`, optional `pilot: true`.
+
+Invariants (enforced by `tests/test_registry.py`):
+
+- one `series` per conference family, one `edition` per year;
+- `edition.id == f"{series.id}-{edition.year}"`;
+- `status` ∈ {`discovered`, `collected`, `extracted`, `gone`};
+- unique series ids, edition ids, short names and legacy folders;
+- `pilot: true` only on AFSE, AEA, EEA;
+- `legacy.folder` points at the frozen per-conference directory; folders absent on
+  disk are explicitly listed in the test (`eea_america2026`, `mea2026`).
+
+The xlsx workbook (`data/Conferences_list.xlsx`) is frozen historical input. It is
+used once to generate the YAML and is checked for consistency by a test; all future
+edits happen in the YAML.
+
+### 5.2 Raw archive (immutable)
+
+```
+data/raw/<edition_id>/<sha256>.<ext>      payload bytes, exactly as downloaded
+data/raw/<edition_id>/<sha256>.meta.json  url, captured_at, http_status, content_type,
+                                          redirect chain, headers, fetch method, edition_id
+```
+
+- Content-addressed: re-collecting identical bytes writes no new payload; a changed
+  page writes a new file and the old one is kept.
+- No process may modify or delete a file under `data/raw/`.
+- Unreachable/removed sources set `edition.status = 'gone'`; nothing is deleted.
+- Dynamic sites (ConfTool, JS pages) archive the rendered HTML and, where practical,
+  the JSON responses used to render it.
+
+### 5.3 SQLite database
+
+- One file: `data/conferences.sqlite` (gitignored, WAL mode).
+- `PRAGMA foreign_keys = ON` on every connection.
+- Opened read-only (`mode=ro` URI) by `app/` and by any analytics/test code that
+  must not mutate data.
+- Migrations are ordered SQL files in `schema/migrations/`, applied by
+  `schema/migrate.py`, recorded in `schema_migration`.
+
+### 5.4 Frozen legacy output
+
+`data/conferences/<folder>/{raw,parsed,normalized,published,candidates}` is the
+pre-refactor pipeline output. It is **read-only reference** (see ADR-008):
+
+- used to port extraction logic and as a data baseline;
+- its `raw/` directories contain parsed JSON, not source bytes — they are not a
+  valid raw archive for the new pipeline;
+- it is never modified by the new code.
+
+## 6. Proposed schema (Stage 0)
+
+Conventions:
+
+- SQLite 3, `TEXT` ids, UTC ISO-8601 timestamps, `NULL` means "not in the source".
+- Content-derived ids (deterministic hashes), never list positions or scrape times.
+- **Append-only tables**: `raw_file`, `session`, `paper`, `paper_author`,
+  `extraction_run`, `affiliation_match`. No `UPDATE`, no `DELETE`.
+- **Current-state tables**: `series`, `edition`, `institution`,
+  `institution_alias`. Every mutation is written to `audit_event`.
+- Workflow corrections never rewrite history: a review inserts a new
+  `affiliation_match` row that supersedes the previous one, and a confirmed match
+  inserts a permanent `institution_alias`.
+
+### 6.1 Core entities
+
+| Table | Columns (PK first) | Constraints / notes |
+|---|---|---|
+| `series` | `series_id`, `name`, `short_name`, `notes`, `created_at` | `short_name` unique; mirrors registry `series[]` |
+| `series_alias` | `series_id`, `alias` | PK(series_id, alias); searchable names (ASSA, EEA-ESEM) |
+| `edition` | `edition_id`, `series_id`, `year`, `status`, `program_url`, `website_url`, `host_institution`, `city`, `country`, `start_date`, `end_date`, `last_scanned_at`, `created_at` | FK series; `status` CHECK; UNIQUE(series_id, year) |
+| `raw_file` | `raw_file_id`, `edition_id`, `source_url`, `captured_at`, `http_status`, `content_type`, `sha256`, `storage_path`, `byte_size`, `headers_json`, `fetch_method` | FK edition; UNIQUE(edition_id, sha256); `fetch_method` ∈ static/rendered/api; immutable |
+| `session` | `session_id`, `edition_id`, `raw_file_id`, `name`, `starts_at`, `room`, `ordinal`, `extractor_name`, `extractor_version`, `extracted_at` | FKs; `raw_file_id` NOT NULL; append-only |
+| `paper` | `paper_id`, `session_id`, `raw_file_id`, `title`, `abstract`, `verify_status`, `extractor_name`, `extractor_version`, `extracted_at` | FKs; `title` NOT NULL; `verify_status` ∈ verified/missing_from_raw; append-only |
+| `paper_author` | `paper_author_id`, `paper_id`, `raw_file_id`, `author_name_raw`, `affiliation_raw`, `position`, `is_presenter`, `extractor_name`, `extractor_version`, `extracted_at` | FK paper; UNIQUE(paper_id, position); raw text preserved verbatim |
+| `institution` | `institution_id`, `ror_id`, `canonical_name`, `country`, `source`, `created_at` | `ror_id` UNIQUE NULL; `source` ∈ ror/local/manual |
+| `institution_alias` | `alias`, `institution_id`, `source`, `created_at` | normalized alias PK; `source` ∈ exact/alias/manual/llm |
+| `affiliation_match` | `affiliation_match_id`, `paper_author_id`, `affiliation_raw`, `institution_id`, `method`, `confidence`, `status`, `evidence_json`, `supersedes`, `created_at` | FK paper_author; `method` ∈ exact/alias/fuzzy/llm/manual; `status` ∈ auto/review/confirmed/rejected; `confidence` 0–1; append-only; `supersedes` → previous match |
+
+### 6.2 Supporting tables
+
+| Table | Purpose |
+|---|---|
+| `extraction_run` | one row per extractor execution: `run_id`, `edition_id`, `raw_file_id`, `extractor_name`, `extractor_version`, `status`, `metrics_json`, `started_at`, `finished_at`, `error` |
+| `schema_migration` | `version`, `name`, `applied_at`, `checksum` — applied migration ledger |
+| `audit_event` | `event_id`, `entity`, `entity_id`, `field`, `old_value`, `new_value`, `actor`, `created_at` — records every mutation of a current-state table |
+
+### 6.3 Provenance chain (traceability requirement)
+
+```
+series ← edition ← raw_file ← session ← paper ← paper_author ← affiliation_match → institution
+                                  paper.raw_file_id          paper_author.raw_file_id
+```
+
+- Every `paper`, `session` and `paper_author` carries the exact `raw_file_id` it was
+  extracted from, plus extractor name/version and timestamp.
+- `raw_file` carries URL, capture timestamp, HTTP status, sha256 and storage path.
+- Walking `paper_author → raw_file` must always succeed (FK, tested).
+
+### 6.4 Indexes
+
+`paper(session_id)`, `paper_author(paper_id)`, `affiliation_match(paper_author_id)`,
+`affiliation_match(status)`, `raw_file(edition_id)`, `raw_file(sha256)`,
+`institution(canonical_name)`, `institution_alias(institution_id)`,
+`session(edition_id)`.
+
+### 6.5 Append-only enforcement
+
+- SQL triggers `BEFORE UPDATE`/`BEFORE DELETE` raise `ABORT` on append-only tables.
+- `tests/test_schema_migrations.py` (Stage 0) scans migration SQL and fails on
+  `DELETE FROM` / `TRUNCATE` / `DROP TABLE` outside the ledger.
+- No operation in the pipeline issues `UPDATE` on derived record tables; rescans
+  insert a new `extraction_run` + new records.
+
+### 6.6 Stage 0 acceptance test (to implement next)
+
+Insert one series → edition → raw_file → session → paper → paper_author →
+affiliation_match, then:
+
+1. join back to `raw_file.sha256` and storage path — must match the captured file;
+2. attempt `UPDATE paper SET title=…` and `DELETE FROM paper` — both must abort;
+3. rerun the migration on a fresh database — identical schema (`sqlite_master`).
+
+## 7. Stage contracts and acceptance criteria
+
+Working protocol: tests first, then implementation, then a report with measured
+numbers. One stage or one source family at a time.
+
+### Stage 1 — `collect/`
+
+- Loads `registry/conferences.yaml`, validates it, and syncs series/editions to SQLite.
+- `fetch(edition) -> raw_file`: honest `User-Agent`, robots.txt check, per-host rate
+  limit, retries/backoff, stores bytes + metadata under `data/raw/<edition_id>/`.
+- Re-collecting unchanged content creates no duplicate (same sha256); changed content
+  creates a new raw file and keeps the old one.
+- Unreachable source marks the edition `gone`; nothing is deleted.
+- **No program parsing in this package.**
+- Acceptance: replaying a fetch does not duplicate; a changed fixture creates a new
+  raw file; `gone` transition is recorded; a test asserts `collect/` never imports
+  `extract/` and never calls `BeautifulSoup`/`fitz`.
+
+### Stage 2 — `extract/`
+
+- Contract: `extract(raw_file) -> Document` where Document = sessions, papers,
+  authors (`author_name_raw`, `affiliation_raw`), validated against the schema.
+- One extractor per source family: `pdf`, `static_html`, `conftool`, `sciencesconf`,
+  `custom` (JS-rendered, Playwright offline replay). No network calls.
+- Every title/author is verified against the raw text; failures are flagged, not
+  silently accepted. Sanity checks: minimum paper count per edition, required
+  fields, no empty results, duplicate detection → an `extraction_run` with
+  `status='failed'`, never partial silent data.
+- Tests use real archived fixtures with hand-written expected output for 3–4
+  sessions per pilot edition.
+- Acceptance: ≥95% papers recovered, ≥98% fields correct on a hand-verified sample;
+  zero/anomalous output raises an error.
+
+### Stage 3 — `normalize/`
+
+1. Reference registry: ROR (later, not downloaded in V0 kickoff) + local additions
+   for central banks/think tanks.
+2. Deterministic: exact → alias → fuzzy (accents, case, punctuation, abbreviations,
+   language variants). Every match stores method and confidence.
+3. LLM only for ambiguous candidates: structured output, may answer "unknown",
+   cached by `sha256(prompt_version + input)`.
+- Below-threshold matches get `status='review'` and are never exposed by the app.
+- Confirmed decisions create permanent aliases reused later.
+- Acceptance: ≥95% of affiliations for the 200 most frequent institutions map
+  correctly; no low-confidence match published without review.
+
+### Stage 4 — `app/`
+
+- Streamlit, read-only SQLite (`mode=ro`).
+- Institution search with autocomplete over canonical names and aliases.
+- Year filter default `settings.default_year` (2025).
+- Results: conference, edition, session, paper title, authors, affiliations.
+- CSV export; shared password for the pilot.
+- Acceptance: known-institution query returns correct results in seconds and the
+  owner confirms a few cases by hand.
+
+## 8. Test strategy and frozen baselines
+
+- `tests/test_registry.py` — registry YAML invariants + consistency with the frozen
+  workbook (47 editions, 3 pilots, unique ids, valid statuses/URLs/dates).
+- `tests/test_pilot_dataset.py` — exact statistics for AFSE/AEA/EEA: sessions,
+  papers, author slots, unique authors, participants, participants without
+  affiliation, two-affiliation authors, multi-affiliation authors, duplicate ids,
+  sessions without papers. Plus structural invariants (every paper has an author,
+  every author is a known participant, unique session/paper ids).
+- `tests/test_dataset_snapshot.py` — dataset-wide baseline over all 45 published
+  editions: totals, the 12 known empty editions, 1,267 participants without
+  affiliation, 2,790 with ≥2 affiliations, 5 duplicate person ids.
+- `tests/test_docs_contract.py` — spec/decisions/CLAUDE documents keep all required
+  entities, ADRs and layout references.
+- `tests/test_layout.py` — five-folder skeleton, packaging, ignore rules, no
+  cross-stage imports, no cloud (Supabase) dependency.
+- The pilot fixtures are a **frozen legacy baseline**, not a quality target. They
+  change only when the new pipeline deliberately replaces the legacy output, and
+  the change must be explained in `docs/decisions.md`.
+
+Baseline (measured 2026-12-04 on the frozen legacy output):
+
+| Pilot | Sessions | Papers | Author slots | Participants | No affiliation | ≥2 affiliations |
+|---|---|---|---|---|---|---|
+| AFSE | 39 | 129 | 129 | 128 | 128 | 0 |
+| AEA/ASSA | 534 | 2,192 | 5,263 | 4,527 | 0 | 270 |
+| EEA | 216 | 787 | 787 | 778 | 137 | 69 |
+
+## 9. Open questions / deferred decisions
+
+1. **ROR import** — deferred by owner. Do not download ROR in this phase; it needs a
+   licence and refresh-policy decision later.
+2. **LLM provider and budget** — no LLM calls are implemented or authorised yet; the
+   design reserves a schema-constrained, hash-cached adapter.
+3. **2025 editions** — the workbook only contains 2026; adding 2025 editions is a
+   registry edit plus collection run, not a code change.
+4. **Series names** — `series.name` was copied from the workbook and may contain
+   edition-specific text (e.g. "74e Congres"). Clean it up by hand when adding a
+   second edition to a series.
+5. **Legacy data removal** — `data/conferences/` (166 MB) stays for reference; a
+   future decision will archive or drop it once the new pipeline reproduces the
+   pilots.
+
+

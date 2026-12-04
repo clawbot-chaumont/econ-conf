@@ -1,28 +1,37 @@
 [build-system]
-requires = ["setuptools>=64"]
-build-backend = "setuptools.backends._legacy:_Backend"
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "econ-conf"
-version = "0.2.0"
-description = "Economics Conference Data Pipeline — scrape, normalize, build"
+version = "0.3.0"
+description = "Economics conference presentation tracker — local pipeline and app"
 requires-python = ">=3.11"
 dependencies = [
-    "rapidfuzz>=3.0",
-    "google-api-python-client>=2.0",
-    "google-auth-httplib2>=0.1",
-    "google-auth-oauthlib>=1.0",
-    "openpyxl>=3.1",
-    "beautifulsoup4>=4.12",
-    "requests>=2.31",
-    "playwright>=1.40",
-    "pymupdf>=1.23",
-    "httpx>=0.27",
-    "python-dotenv>=1.0",
+    "PyYAML>=6.0",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "ruff>=0.6"]
+# Stage 1 — collection
+collect = ["httpx>=0.27"]
+# Stage 2 — extraction
+extract = ["beautifulsoup4>=4.12", "pymupdf>=1.23", "playwright>=1.40"]
+# Stage 3 — institution normalization
+normalize = ["rapidfuzz>=3.0"]
+# Stage 4 — read-only app
+app = ["streamlit>=1.35"]
+# Tests and tooling
+dev = ["pytest>=8.0", "openpyxl>=3.1", "ruff>=0.6"]
 
-[project.scripts]
-econ-build-json = "econ_conf.build.json_builder:main"
+[tool.setuptools]
+packages = ["schema", "collect", "extract", "normalize", "app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["legacy", "data", ".venv"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+exclude = ["legacy", "data"]

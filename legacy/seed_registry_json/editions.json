@@ -1,0 +1,26 @@
+[
+  {
+    "edition_id": "aea_2026",
+    "series_id": "series_aea",
+    "short_name": "AEA",
+    "year": 2026,
+    "folder": "aea2026",
+    "source_urls": [
+      "https://www.aeaweb.org/conference/2026/program"
+    ],
+    "scraper_type": "dedicated",
+    "scraper_script": "data/conferences/aea2026/scrape_aea.py"
+  },
+  {
+    "edition_id": "efa_2026",
+    "series_id": "series_efa",
+    "short_name": "EFA",
+    "year": 2026,
+    "folder": "efa2026",
+    "source_urls": [
+      "https://www.conftool.com/efa2026"
+    ],
+    "scraper_type": "conftool",
+    "scraper_script": "econ_conf/scrapers/conftool_scraper.py"
+  }
+]

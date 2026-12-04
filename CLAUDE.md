@@ -1,0 +1,92 @@
+# CLAUDE.md — session start card
+
+> Read `README.md` (the owner's plan) and `docs/spec.md` before coding.
+> If anything here conflicts with `README.md`, flag the conflict and ask the owner.
+
+## Mission
+
+Answer: **"For institution X, which papers did its researchers present at economics
+conferences, and where?"** — papers, authors, session, conference edition, year.
+
+First users: the owner's colleagues (pilot). The hard part is the pipeline
+(traceability, replayability, tolerance to messy sources), not the UI.
+
+## Non-negotiable rules (violating one is a bug, even if tests pass)
+
+1. Raw data is immutable — never modify or delete an archived raw file.
+2. Structured data is append-only — a rescan creates new records, never overwrites.
+3. Collection never parses; extraction never touches the network.
+4. Rebuilds from raw archives must reproduce identical results (LLM calls cached by hash).
+5. Every structured record links to URL, capture timestamp and raw file id.
+6. Low-confidence institution matches go to a review queue, never silently published.
+7. Never invent data — missing fields are `null`, extraction is verifiable against raw text.
+8. Respect sources: robots.txt, rate limits, honest crawler identity. Stop and ask if unclear.
+
+## Repository layout (current)
+
+```
+registry/conferences.yaml   human-editable registry: series + editions (47 editions, 3 pilots)
+schema/                     data model + SQL migrations            [Stage 0 — next]
+collect/                    registry loading, download, raw archive [Stage 1]
+extract/                    raw file -> structured records          [Stage 2]
+normalize/                  institution consolidation (ROR later)  [Stage 3]
+app/                        minimal read-only Streamlit interface  [Stage 4]
+data/                       raw archive + SQLite database (NOT versioned)
+  conferences/              frozen legacy per-conference output (read-only reference)
+  raw/                      new immutable raw captures (gitignored)
+  conferences.sqlite        new database (gitignored)
+tests/                      all new tests + frozen baselines
+docs/spec.md                target design, schema proposal
+docs/decisions.md           architecture decision log (ADR-001…)
+legacy/                     frozen pre-refactor code and tests — never modify
+```
+
+## Current status
+
+- **Phase 0 done**: code frozen under `legacy/`, five-folder skeleton, registry YAML,
+  spec + decision log, baseline tests. `legacy/` is read-only reference.
+- **Next**: Stage 0 (`schema/`) — SQLite migrations implementing `docs/spec.md` §6.
+- Stage 1/2/3/4 are empty packages with a README stating their contract.
+
+## Pilot editions (validate every change against these three)
+
+| Pilot | Registry id | Legacy folder | Family |
+|---|---|---|---|
+| AFSE 2026 | `afse-2026` | `afse2026` | sciencesconf (PDF/HTML) |
+| AEA/ASSA 2026 | `aea-2026` | `aea2026` | custom (JS-rendered) |
+| EEA 2026 | `eea-2026` | `eea2026` | drupal (static HTML) |
+
+Aliases are searchable: AEA is also known as ASSA. All 47 editions stay in the
+registry; the three pilots are the only ones that must pass the full test suite.
+
+## Owner decisions already made
+
+- **Local only.** SQLite for the database; Supabase is abandoned (no cloud sync).
+- **Python 3.11+**, `pytest` for tests, no external services required to run tests.
+- Registry is YAML (human-editable). The xlsx workbook is frozen historical input.
+- `settings.default_year: 2025` — app default filter year, as instructed by the owner.
+- ROR will be the canonical institution source **later**; do not download it now.
+- Keep all 45 editions; do not delete legacy data.
+
+## Commands
+
+```
+make install        # pip install -e '.[dev]' (python3 must be 3.11+)
+make test           # full suite
+make registry-check # registry YAML invariants
+make data-audit     # legacy dataset baselines (pilots + all editions)
+```
+
+Optional extras for later stages: `pip install -e '.[collect]'`,
+`.[extract]`, `.[normalize]`, `.[app]`. Playwright also needs
+`playwright install chromium`.
+
+## Conventions
+
+- IDs are deterministic content hashes (see `legacy/econ_conf/utils/ids.py` for the
+  reference implementation); never positional or timestamp-based.
+- Timestamps are UTC ISO-8601 (`2026-12-04T21:00:00+00:00`).
+- Anything under `legacy/` is read-only. Port logic into the new packages; never edit it.
+- Network code belongs in `collect/` only. `extract/` and `normalize/` read local files.
+- Every stage ships with tests first; report acceptance numbers, not impressions.
+- When a source's terms or a schema choice is ambiguous, ask the owner.

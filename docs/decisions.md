@@ -1,0 +1,287 @@
+# Architecture decision log
+
+Format: one ADR per decision. New decisions are appended; superseded ADRs are kept
+with `Status: superseded by ADR-xxx`. Owner decisions are marked **[owner]**.
+
+---
+
+## ADR-001 — Local-only architecture; SQLite as the database
+
+**Status:** accepted (2026-12-04) **[owner]**
+
+**Context.** The previous implementation pushed the aggregate JSON to Supabase and
+kept a Google Drive/Sheets integration. The owner wants the project to run entirely
+locally, without cloud accounts or service keys, while still being usable by a few
+colleagues.
+
+**Decision.** The database is a single local SQLite file
+`data/conferences.sqlite`. The raw archive is local (`data/raw/`). No Supabase,
+Google Drive, or other remote service is part of the pipeline. The app opens
+SQLite read-only.
+
+**Consequences.**
+- No secrets or `.env` are required; tests never touch the network.
+- Migration to Postgres remains possible later because access goes through a small
+  data layer, but it is explicitly out of scope for V0.
+- `legacy/econ_conf/utils/{sync_supabase,drive}.py` are reference only and must not
+  be ported.
+
+---
+
+## ADR-002 — Five code folders plus `registry/` support directory
+
+**Status:** accepted (2026-12-04)
+
+**Context.** `README.md` prescribes `schema/ collect/ extract/ normalize/ app/` plus
+`data/ tests/ docs/ legacy/` and `CLAUDE.md`. The conference registry needs a home
+that is versioned and hand-edited, which excludes `data/` (machine-generated,
+not versioned).
+
+**Decision.** Create exactly the five code packages plus the support directories.
+The human-edited registry lives in `registry/conferences.yaml` (new support folder,
+documented in `docs/spec.md` §4). `data/` keeps only generated, non-versioned data.
+
+**Consequences.**
+- `pyproject.toml` declares the five packages explicitly.
+- `tests/test_layout.py` fails if a folder disappears or a package is added without
+  updating packaging.
+- `registry/` is the only versioned YAML data file; everything else in `data/` is
+  reproducible from raw plus migrations.
+
+---
+
+## ADR-003 — Registry is human-editable YAML; the workbook is frozen
+
+**Status:** accepted (2026-12-04) **[owner]**
+
+**Context.** Conference metadata lived in `data/Conferences_list.xlsx`, read at
+import time by `econ_conf/config.py`. The owner wants a file that a human can edit
+directly and review in Git.
+
+**Decision.** `registry/conferences.yaml` is the single source of conference
+metadata (series + editions + settings). It was generated once from the workbook on
+2026-12-04 and is now edited by hand. The workbook stays in `data/` as frozen
+historical input; a test checks that the YAML still describes the same 47 editions.
+
+**Consequences.**
+- Adding a conference or a new year is a YAML edit, reviewed like code.
+- No runtime dependency on `openpyxl` (it is only a dev/test dependency used by the
+  workbook consistency test).
+- YAML must be validated by `tests/test_registry.py` before any collection run.
+
+---
+
+## ADR-004 — Freeze the old implementation under `legacy/`; do not modify it
+
+**Status:** accepted (2026-12-04)
+
+**Context.** The previous pipeline (`scraper → parsed JSON → normalized JSON →
+published JSON`) is working data-wise but violates the plan's invariants
+(collection parses, "raw" is derived JSON, tables are overwritten). Rewriting in
+place would lose the only working extraction logic.
+
+**Decision.** Move `econ_conf/`, `scripts/`, `run.py`, `Makefile`, `pyproject.toml`,
+the old tests, the merge reports, and the two-file JSON seed registry under
+`legacy/`. The directory is read-only reference: logic is ported, never edited.
+The already-created snapshot `../econ-conf-legacy-20261204/econ-conf-snapshot.tgz`
+remains the runnable archive of the pre-refactor state.
+
+**Consequences.**
+- `pytest` ignores `legacy/` (`norecursedirs`); old tests belong to the snapshot.
+- Old entry points are not part of the new project; run them from a copy of the
+  snapshot, not in place (paths resolve inside `legacy/`).
+- Porting extraction logic is explicit work in Stage 2, not an import.
+
+---
+
+## ADR-005 — Pilot editions: AFSE, AEA/ASSA, EEA
+
+**Status:** accepted (2026-12-04) **[owner]**
+
+**Context.** The plan requires two pilots first, then a diverse set of about ten.
+The owner asked to validate every change on AFSE, ASSA (American Economic
+Association) and EEA.
+
+**Decision.** The three pilot editions are `afse-2026` (sciencesconf, PDF/HTML
+program), `aea-2026` (custom, JavaScript-rendered program) and `eea-2026`
+(static/Drupal HTML). They are marked `pilot: true` in the registry and are the
+only editions required to pass the full extract/normalize/app tests in Stage 1–4.
+The other 44 editions remain registered, with legacy output available for porting.
+
+**Consequences.**
+- Tests are parametrized over the pilots first; widening to ten editions happens
+  only after the pilots pass their acceptance numbers.
+- AEA is the JS-rendered family (Playwright offline replay), EEA the static HTML
+  family, AFSE covers the PDF/sciencesconf family — this covers the required format
+  diversity early.
+
+---
+
+## ADR-006 — Edition year 2026, app default year 2025
+
+**Status:** accepted (2026-12-04) **[owner]**
+
+**Context.** `README.md` §4 says the app defaults to "previous year". The owner
+stated "this year is 2025". The supplied workbook, however, contains only 2026
+editions (47 rows, event dates in 2026), and the legacy scrapes are 2026 programs.
+
+**Decision.** The registry keeps `year: 2026` for every edition because that is what
+the sources say (never invent data). `settings.default_year: 2025` is the app's
+default year filter, as instructed by the owner. The mismatch is visible and
+configurable in one YAML line.
+
+**Consequences.**
+- The app will show an explicit empty state for 2025 until 2025 editions are added
+  to the registry and collected. That is preferable to inventing a 2025 label for
+  2026 data.
+- Adding 2025 editions is a registry edit plus a collection run (no code change).
+
+---
+
+## ADR-007 — SQLite schema: content ids, append-only records, current-state tables
+
+**Status:** accepted (2026-12-04)
+
+**Context.** The plan requires append-only structured data and full traceability.
+The legacy pipeline overwrote `normalized/` and `published/` on every run and stored
+no `raw_file_id` on records.
+
+**Decision.** Implement the schema in `docs/spec.md` §6:
+- content-derived ids, UTC ISO timestamps, `NULL` for absent fields;
+- append-only tables (`raw_file`, `session`, `paper`, `paper_author`,
+  `extraction_run`, `affiliation_match`) protected by `BEFORE UPDATE/DELETE`
+  triggers;
+- current-state tables (`series`, `edition`, `institution`, `institution_alias`)
+  whose mutations are written to `audit_event`;
+- review decisions insert a new `affiliation_match` row with `supersedes`, and a
+  confirmed match inserts a permanent `institution_alias`.
+
+**Consequences.**
+- A rescan adds rows; it never updates or deletes extracted records.
+- "Which paper was extracted from which file" is a foreign-key join, not metadata.
+- Storage grows with rescans, which is accepted for V0 (10 editions).
+
+---
+
+## ADR-008 — Raw archive is content-addressed; legacy `raw/` is not raw
+
+**Status:** accepted (2026-12-04)
+
+**Context.** The legacy per-conference `raw/<run>/source.json` contains the
+scraper's parsed output (357 JSON files vs 3 PDFs). It cannot be replayed and does
+not satisfy "collection never parses".
+
+**Decision.** The new archive stores downloaded bytes only:
+`data/raw/<edition_id>/<sha256>.<ext>` plus a `<sha256>.meta.json` manifest. Files
+are never modified or deleted; identical content is not duplicated; changed content
+creates a new file. Legacy `raw/` stays frozen for porting and is not treated as a
+source of truth.
+
+**Consequences.**
+- Replayability comes from bytes, not from JSON snapshots.
+- `data/raw/` is gitignored and must be backed up separately by the owner.
+- The Stage 1 tests use local fixture files, never the network.
+
+---
+
+## ADR-009 — Python 3.11+, minimal base dependencies
+
+**Status:** accepted (2026-12-04)
+
+**Context.** The old `.venv` was Python 3.9 while `pyproject.toml` declared `>=3.11`;
+most declared dependencies were not installed, and the build backend
+(`setuptools.backends._legacy:_Backend`) was invalid, so `pip install -e .` could
+not work.
+
+**Decision.** Target Python 3.11. Use `build-backend = "setuptools.build_meta"`.
+The base dependency is only `PyYAML`. Stage dependencies are optional extras:
+`collect` (httpx), `extract` (beautifulsoup4, pymupdf, playwright), `normalize`
+(rapidfuzz), `app` (streamlit), `dev` (pytest, openpyxl, ruff). Tests run with
+`make install && make test`.
+
+**Consequences.**
+- The Phase 0 test suite needs only PyYAML, pytest and openpyxl.
+- Heavy dependencies (Playwright, Streamlit) are installed per stage, not upfront.
+- A future CI can install `.[dev]` and run the suite without network access.
+
+---
+
+## ADR-010 — ROR is the future canonical institution source; deferred for now
+
+**Status:** accepted (2026-12-04) **[owner]**
+
+**Context.** The plan names ROR as the reference registry. The legacy code instead
+hash-IDs cleaned strings and auto-merged fuzzy matches without review.
+
+**Decision.** Do not download or integrate ROR in this phase. Until then,
+`normalize/` uses a local institution table seeded by deterministic matching and
+manual aliases. ROR integration will be a separate ADR with its own licence and
+refresh policy.
+
+**Consequences.**
+- Institution ids are local and stable; `institution.ror_id` stays `NULL`.
+- No fuzzy match is published without a confirmation; the review queue exists from
+  Stage 3 day one.
+- Migrating to ROR later means filling `ror_id` and merging duplicates, not
+  redesigning the tables.
+
+---
+
+## ADR-011 — LLM usage is optional, schema-constrained and cached
+
+**Status:** accepted (2026-12-04)
+
+**Context.** The plan allows LLMs for messy layouts and ambiguous affiliations, but
+demands deterministic replays and no hallucinations.
+
+**Decision.** No LLM call is implemented or authorised in Phase 0. When added:
+- deterministic parsing first; LLM only for layouts/affiliations that fail it;
+- structured output validated against the schema; abstention ("unknown") allowed;
+- cache key `sha256(prompt_version + normalized_input)` on disk, so replays are free;
+- extracted titles/names are verified against raw text, otherwise flagged.
+
+**Consequences.**
+- Tests and replays never depend on a remote model.
+- The owner must approve provider, key handling and budget before Stage 2/3 uses it.
+
+---
+
+## ADR-012 — Frozen legacy baselines as tests, not quality targets
+
+**Status:** accepted (2026-12-04)
+
+**Context.** The owner asked for many tests verifying that the data makes sense
+(paper counts, author counts, authors with two affiliations, …).
+
+**Decision.** Snapshot the current legacy output in
+`tests/fixtures/{pilot_stats,legacy_dataset_snapshot}.yaml` and test it exactly.
+These baselines detect accidental dataset changes while the new pipeline is built.
+They are not acceptance criteria: known gaps (AFSE has no affiliations, EEA has 137
+participants without affiliation, AEA has 62 empty sessions) are documented in the
+fixtures and must be re-measured, not assumed fixed, by the new pipeline.
+
+**Consequences.**
+- A red baseline test means "the frozen legacy data changed", never "improve the
+  numbers to make it green".
+- Stage 2/3 acceptance uses hand-verified samples and its own measured metrics.
+- Updating a baseline requires an entry in this log.
+
+---
+
+## ADR-013 — Supabase removed; export is CSV from the local app
+
+**Status:** accepted (2026-12-04) **[owner]**
+
+**Context.** The legacy `Makefile` had `make push` and `sync_supabase.py` uploaded
+the aggregate to a hosted Postgres instance with a service key.
+
+**Decision.** Remove all cloud sync from the project. Sharing with colleagues is
+done through the local read-only app, with CSV export for offline use. The
+Supabase code stays in `legacy/` as reference only.
+
+**Consequences.**
+- No `.env`, no service key, no external account is needed anywhere.
+- Large exports stay local; the owner controls distribution.
+- A future hosted deployment requires a new ADR (database migration + auth).
+
+

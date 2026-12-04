@@ -1,0 +1,87 @@
+# Frozen baseline of the legacy published output for the three pilot editions.
+#
+# Source: data/conferences/<folder>/published/data.json, measured 2026-12-04.
+# These numbers describe the PRE-refactor pipeline. They are not a quality target
+# (see docs/decisions.md ADR-012). Update only when the new pipeline deliberately
+# replaces the legacy output, and record the reason in docs/decisions.md.
+#
+# Key meanings:
+#   author_slots  = author appearances across papers (co-authors counted each time)
+#   participants  = unique person entries in the program
+#   participants_two_affiliations = authors with exactly two affiliations
+#   participants_multi_affiliation = authors with two or more affiliations
+
+afse:
+  folder: afse2026
+  pilot: AFSE 2026 (sciencesconf, PDF/HTML program)
+  sessions: 39
+  papers: 129
+  papers_without_authors: 0
+  author_slots: 129
+  unique_author_names: 128
+  participants: 128
+  unique_participant_names: 128
+  participants_without_institution: 128
+  participants_single_affiliation: 0
+  participants_two_affiliations: 0
+  participants_multi_affiliation: 0
+  max_affiliations: 0
+  sessions_without_papers: 0
+  duplicate_paper_titles: 0
+  papers_per_session_mean: 3.31
+  duplicate_session_ids: 0
+  duplicate_paper_ids: 0
+  duplicate_person_ids: 0
+  author_names_missing_from_participants: 0
+  participants_missing_name: 0
+  known_gap: "The PDF program does not publish affiliations: all 128 participants have none."
+
+aea:
+  folder: aea2026
+  pilot: AEA/ASSA 2026 (custom scraper, JavaScript-rendered program)
+  sessions: 534
+  papers: 2192
+  papers_without_authors: 0
+  author_slots: 5263
+  unique_author_names: 4527
+  participants: 4527
+  unique_participant_names: 4527
+  participants_without_institution: 0
+  participants_single_affiliation: 4257
+  participants_two_affiliations: 241
+  participants_multi_affiliation: 270
+  max_affiliations: 5
+  sessions_without_papers: 62
+  duplicate_paper_titles: 4
+  papers_per_session_mean: 4.1
+  duplicate_session_ids: 0
+  duplicate_paper_ids: 0
+  duplicate_person_ids: 2
+  author_names_missing_from_participants: 0
+  participants_missing_name: 0
+  known_gap: "62 sessions have no paper rows and 2 person ids are duplicated within the edition."
+
+eea:
+  folder: eea2026
+  pilot: EEA 2026 (Drupal/static HTML program)
+  sessions: 216
+  papers: 787
+  papers_without_authors: 0
+  author_slots: 787
+  unique_author_names: 778
+  participants: 778
+  unique_participant_names: 778
+  participants_without_institution: 137
+  participants_single_affiliation: 572
+  participants_two_affiliations: 63
+  participants_multi_affiliation: 69
+  max_affiliations: 6
+  sessions_without_papers: 0
+  duplicate_paper_titles: 9
+  papers_per_session_mean: 3.64
+  duplicate_session_ids: 0
+  duplicate_paper_ids: 0
+  duplicate_person_ids: 0
+  author_names_missing_from_participants: 0
+  participants_missing_name: 0
+  known_gap: "137 participants have no institution and 69 have two or more affiliations."
