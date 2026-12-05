@@ -2,7 +2,7 @@ BOOTSTRAP_PYTHON ?= python3
 VENV ?= .venv
 PYTHON ?= $(VENV)/bin/python
 
-.PHONY: install test lint build coverage check verify registry-check data-audit docs-check crawl-conftool crawl-all parse-conftool conftool-check crawl-cebra parse-cebra publishcheck parse-cepr crawl-paris parse-paris parse-gdre parse-acmfr parse-ecbarc parse-mprc parse-gfa parse-pdfm clean
+.PHONY: install test lint build coverage check verify registry-check data-audit docs-check schema-check db-migrate db-rebuild crawl-conftool crawl-all parse-conftool conftool-check crawl-cebra parse-cebra publishcheck parse-cepr crawl-paris parse-paris parse-gdre parse-acmfr parse-ecbarc parse-mprc parse-gfa parse-pdfm clean
 
 install:
 	@test -x $(PYTHON) || $(BOOTSTRAP_PYTHON) -m venv $(VENV)
@@ -27,7 +27,7 @@ coverage:
 check: lint test build
 
 # Final gate: only green when the project is finished (see PROJECT_GOAL.md).
-verify: check coverage registry-check data-audit docs-check conftool-check
+verify: check coverage registry-check data-audit docs-check schema-check conftool-check
 
 registry-check:
 	$(PYTHON) -m pytest -q tests/test_registry.py
@@ -40,6 +40,16 @@ docs-check:
 
 conftool-check:
 	$(PYTHON) -m pytest -q tests/test_conftool_extract.py tests/test_conftool_collect.py
+
+# Stage 0 — schema, migrations, append-only/audit and rebuild tests.
+schema-check:
+	$(PYTHON) -m pytest -q tests/test_schema.py
+
+db-migrate:
+	$(PYTHON) -m schema.migrate
+
+db-rebuild:
+	$(PYTHON) -m schema.rebuild
 
 # Owner-authorized: conftool.com robots.txt currently disallows generic crawlers.
 crawl-conftool:
@@ -117,8 +127,4 @@ crawl-all:
 clean:
 	rm -rf .pytest_cache .ruff_cache dist build .coverage htmlcov
 	find . -name __pycache__ -not -path './legacy/*' -not -path './.venv/*' -exec rm -rf {} +
-
-# Stage 0 (schema/) will add:
-#   db-migrate: $(PYTHON) -m schema.migrate
-#   db-rebuild: $(PYTHON) -m schema.rebuild
 

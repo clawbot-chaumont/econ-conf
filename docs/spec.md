@@ -167,7 +167,7 @@ Conventions:
 | `paper_author` | `paper_author_id`, `paper_id`, `raw_file_id`, `author_name_raw`, `affiliation_raw`, `position`, `is_presenter`, `extractor_name`, `extractor_version`, `extracted_at` | FK paper; UNIQUE(paper_id, position); raw text preserved verbatim |
 | `institution` | `institution_id`, `ror_id`, `canonical_name`, `country`, `source`, `created_at` | `ror_id` UNIQUE NULL; `source` ∈ ror/local/manual |
 | `institution_alias` | `alias`, `institution_id`, `source`, `created_at` | normalized alias PK; `source` ∈ exact/alias/manual/llm |
-| `affiliation_match` | `affiliation_match_id`, `paper_author_id`, `affiliation_raw`, `institution_id`, `method`, `confidence`, `status`, `evidence_json`, `supersedes`, `created_at` | FK paper_author; `method` ∈ exact/alias/fuzzy/llm/manual; `status` ∈ auto/review/confirmed/rejected; `confidence` 0–1; append-only; `supersedes` → previous match |
+| `affiliation_match` | `affiliation_match_id`, `paper_author_id`, `raw_file_id`, `affiliation_raw`, `institution_id`, `method`, `confidence`, `status`, `evidence_json`, `supersedes`, `created_at` | FK paper_author; `raw_file_id` NOT NULL; `method` ∈ exact/alias/fuzzy/llm/manual; `status` ∈ auto/review/confirmed/rejected; `confidence` 0–1; append-only; `supersedes` → previous match |
 
 ### 6.2 Supporting tables
 
@@ -181,11 +181,12 @@ Conventions:
 
 ```
 series ← edition ← raw_file ← session ← paper ← paper_author ← affiliation_match → institution
-                                  paper.raw_file_id          paper_author.raw_file_id
+                                  paper.raw_file_id   paper_author.raw_file_id   affiliation_match.raw_file_id
 ```
 
-- Every `paper`, `session` and `paper_author` carries the exact `raw_file_id` it was
-  extracted from, plus extractor name/version and timestamp.
+- Every `paper`, `session`, `paper_author`, `extraction_run` and `affiliation_match`
+  carries the exact `raw_file_id` it was derived from, plus extractor name/version
+  and timestamp where applicable.
 - `raw_file` carries URL, capture timestamp, HTTP status, sha256 and storage path.
 - Walking `paper_author → raw_file` must always succeed (FK, tested).
 
@@ -199,19 +200,28 @@ series ← edition ← raw_file ← session ← paper ← paper_author ← affil
 ### 6.5 Append-only enforcement
 
 - SQL triggers `BEFORE UPDATE`/`BEFORE DELETE` raise `ABORT` on append-only tables.
-- `tests/test_schema_migrations.py` (Stage 0) scans migration SQL and fails on
-  `DELETE FROM` / `TRUNCATE` / `DROP TABLE` outside the ledger.
+- `tests/test_schema.py` scans migration SQL and fails on `DELETE FROM` /
+  `TRUNCATE` / `DROP TABLE`, and the migration ledger rejects a changed checksum.
 - No operation in the pipeline issues `UPDATE` on derived record tables; rescans
   insert a new `extraction_run` + new records.
+- Current-state tables are audited by SQL triggers: `edition.status` (plus reason
+  and evidence), `institution` and `institution_alias` writes append to `audit_event`.
 
-### 6.6 Stage 0 acceptance test (to implement next)
+### 6.6 Stage 0 acceptance test (implemented)
 
-Insert one series → edition → raw_file → session → paper → paper_author →
-affiliation_match, then:
+`schema/migrate.py` applies `schema/migrations/0001_initial.sql` and records it in
+`schema_migration` (version, name, checksum, applied_at). `schema/rebuild.py` wipes
+the database file and replays the migrations; the raw archive is never touched.
+`tests/test_schema.py` inserts one series → edition → raw_file → session → paper →
+paper_author → affiliation_match and verifies:
 
-1. join back to `raw_file.sha256` and storage path — must match the captured file;
-2. attempt `UPDATE paper SET title=…` and `DELETE FROM paper` — both must abort;
-3. rerun the migration on a fresh database — identical schema (`sqlite_master`).
+1. the join back to `raw_file.sha256`/storage path matches the captured file;
+2. `UPDATE`/`DELETE` on every append-only table abort;
+3. rerunning migrations is a no-op and a changed applied migration is rejected;
+4. `PRAGMA foreign_key_check` is empty and a `mode=ro` connection cannot write;
+5. rebuilding produces the same `sqlite_master` as a fresh migration.
+
+Commands: `make db-migrate`, `make db-rebuild`, `make schema-check`.
 
 ## 7. Stage contracts and acceptance criteria
 
@@ -288,6 +298,9 @@ numbers. One stage or one source family at a time.
 
 ## 8. Test strategy and frozen baselines
 
+- `tests/test_schema.py` — Stage 0 migrations/ledger, all tables, NOT NULL
+  `raw_file_id`, append-only triggers, audit events, traceability, FK/read-only
+  connection and rebuild.
 - `tests/test_registry.py` — registry YAML invariants + consistency with the frozen
   registry (43 editions, 3 pilots, unique ids, valid statuses/URLs/dates).
 - `tests/test_pilot_dataset.py` — exact statistics for AFSE/AEA/EEA: sessions,

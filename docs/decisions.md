@@ -424,6 +424,41 @@ reach a terminal state. Frozen legacy folders that exist on disk
   re-add; only the Makefile target and registry entry are removed.
 - Re-adding any of them later is a registry edit plus collection/extraction run.
 
+---
+
+## ADR-019 — Stage 0 SQLite implementation: migration ledger, triggers, file rebuild
+
+**Status:** accepted (2026-12-05)
+
+**Context.** `docs/spec.md` §6 fixes the tables but leaves the mechanism open: how
+migrations are ordered and protected, how append-only and audit rules are enforced,
+and what "rebuild" means before Stage 1 has a raw-replay pipeline.
+
+**Decision.**
+- `schema/migrations/0001_initial.sql` defines all tables, constraints, indexes and
+  triggers. Applied migrations are immutable; a change requires a new numbered file.
+- `schema/migrate.py` creates the `schema_migration` ledger, applies files in filename
+  order, records `(version, name, checksum, applied_at)`, skips applied versions, and
+  rejects an applied file whose checksum changed.
+- Append-only enforcement lives in `BEFORE UPDATE/DELETE` triggers on `raw_file`,
+  `session`, `paper`, `paper_author`, `extraction_run` and `affiliation_match`.
+- Current-state auditing lives in `AFTER INSERT/UPDATE/DELETE` triggers on `edition`
+  (status, reason, evidence), `institution` and `institution_alias`; they append to
+  `audit_event`. The helpers in `schema/audit.py` do not bypass these triggers.
+- `schema.db.connect` enables `PRAGMA foreign_keys = ON` and WAL for writable
+  connections; `readonly=True` opens `mode=ro`.
+- `schema/rebuild.py` removes the SQLite file (and WAL/SHM sidecars) and replays all
+  migrations. It never touches `data/raw/`.
+
+**Consequences.**
+- At Stage 0 a rebuild is a schema replay only. Stage 1 adds raw replay and Stage 2
+  adds extraction replay after the migrations; the file-rebuild contract stays the
+  same.
+- Because triggers audit direct SQL, a future code path cannot mutate an edition or
+  institution without an `audit_event` row.
+- Rebuild costs a full re-seed of current-state and derived rows, which is acceptable
+  locally and is what replayability requires.
+
 
 
 

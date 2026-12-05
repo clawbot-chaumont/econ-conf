@@ -72,9 +72,15 @@ legacy/                     frozen pre-refactor code and tests — never modify
   papers). All publish to `data/conferences/{ecbarc2026,mprc2026,ac-mfr,gfa2026,pdfm2026}/`
   with 0 validation errors and full/high affiliation coverage; registry entries set
   to `extracted`. Makefile targets `parse-{ecbarc,mprc,acmfr,gfa,pdfm}`.
-- **Next**: Stage 0 (`schema/`) — SQLite migrations implementing `docs/spec.md` §6,
-  then load the EFA extraction into it.
-- Stage 1/2/3/4 packages carry their contract; only ConfTool is implemented.
+- **Stage 0 done (2026-12-05)**: `schema/migrations/0001_initial.sql` implements
+  `docs/spec.md` §6; `schema/migrate.py` applies ordered migrations with a checksum
+  ledger; `schema/rebuild.py` wipes and replays; append-only triggers and audit
+  triggers are in place; `schema/db.py` opens `mode=ro` for read-only consumers.
+  `tests/test_schema.py` covers S0-01…S0-10 at 100% schema coverage.
+- **Next**: Stage 1 (`collect/`) — registry sync, raw-file rows, status/evidence and
+  all 43 editions terminal. Then load existing extracts into the DB.
+- Stage 2/3/4 packages carry their contract; families beyond ConfTool/PDF/HTML are
+  implemented offline against archived fixtures.
 
 ## Pilot editions (validate every change against these three)
 
@@ -110,6 +116,9 @@ make coverage       # final gate: ≥80% overall
 make verify         # final gate: check + coverage + all project checks
 make registry-check # registry YAML invariants
 make data-audit     # legacy dataset baselines (pilots + all editions)
+make schema-check   # Stage 0 migrations/triggers/audit/rebuild tests
+make db-migrate     # apply schema/migrations to data/conferences.sqlite
+make db-rebuild     # wipe the DB and replay migrations
 make conftool-check # ConfTool collector/extractor tests
 make crawl-conftool # archive EFA 2026 (robots override, owner-authorized)
 make parse-conftool # offline parse into data/outputs/efa-2026

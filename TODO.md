@@ -1,8 +1,9 @@
 # TODO — PROJECT_GOAL execution
 
 Updated: 2026-12-04. Owner plan: `PROJECT_GOAL.md` (acceptance ids) and `README.md`.
-Status: Phase 0 + ConfTool done; **Stage 0 is next**. `make check` is green;
-`make verify` is red on coverage (69.44% < 80%).
+Status: Phase 0 + ConfTool + **Stage 0 schema** done; **Stage 1 is next**.
+`make check` and `make schema-check` are green; `make verify` is still red on overall
+coverage (schema coverage itself is 100%).
 
 Rules: link every item to an acceptance id; update after every step; do not ask for
 confirmation between steps; if blocked, document the assumption in
@@ -19,18 +20,18 @@ confirmation between steps; if blocked, document the assumption in
 - [x] EFA 2026 re-run: 93 sessions, 243 papers, 641 unique authors, 0 validation errors
 - [x] `make check` (lint + tests + build) and `PROJECT_GOAL.md` contract tests
 
-## Stage 0 — Schema (`schema/`)
+## Stage 0 — Schema (`schema/`) — done
 
-- [ ] S0-01 migrations + `schema_migration` ledger
-- [ ] S0-02 all tables
-- [ ] S0-03 NOT NULL `raw_file_id` on derived records
-- [ ] S0-04 append-only triggers
-- [ ] S0-05 `audit_event` helpers
-- [ ] S0-06 terminal status/reason/evidence
-- [ ] S0-07 traceability insert test
-- [ ] S0-08 FK + read-only connection
-- [ ] S0-09 `make db-migrate`, `make db-rebuild`
-- [ ] S0-10 schema coverage ≥75%
+- [x] S0-01 migrations + `schema_migration` ledger (checksum-guarded, idempotent)
+- [x] S0-02 all tables
+- [x] S0-03 NOT NULL `raw_file_id` on derived records
+- [x] S0-04 append-only triggers
+- [x] S0-05 `audit_event` triggers + helpers
+- [x] S0-06 terminal status/reason/evidence
+- [x] S0-07 traceability insert test
+- [x] S0-08 FK + read-only connection
+- [x] S0-09 `make db-migrate`, `make db-rebuild`
+- [x] S0-10 schema coverage ≥75% (measured 100%; ADR-019)
 
 ## Stage 1 — Collection (`collect/`)
 

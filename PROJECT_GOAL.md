@@ -120,11 +120,13 @@ and `npm run build` do not apply. The exact equivalents are:
 | Full test suite | `make test` | `.venv/bin/python -m pytest -q` |
 | Package build | `make build` | `.venv/bin/python -m build` |
 | Coverage gate | `make coverage` | `.venv/bin/python -m pytest -q --cov=schema --cov=collect --cov=extract --cov=normalize --cov=app --cov-report=term-missing --cov-fail-under=80` |
-| **Final gate** | `make verify` | `make check coverage registry-check data-audit docs-check conftool-check` (plus DB/replay/app checks added in Stage 0/1) |
+| **Final gate** | `make verify` | `make check coverage registry-check data-audit docs-check schema-check conftool-check` (plus replay/app checks added in Stage 1/4) |
 | Registry invariants | `make registry-check` | `pytest -q tests/test_registry.py` |
 | Legacy data baselines | `make data-audit` | `pytest -q tests/test_pilot_dataset.py tests/test_dataset_snapshot.py` |
 | Docs/layout contract | `make docs-check` | `pytest -q tests/test_docs_contract.py tests/test_layout.py` |
 | ConfTool tests | `make conftool-check` | `pytest -q tests/test_conftool_extract.py tests/test_conftool_collect.py` |
+| Schema/DB tests | `make schema-check` | `pytest -q tests/test_schema.py` |
+| Migrate / rebuild | `make db-migrate`, `make db-rebuild` | `python -m schema.migrate`, `python -m schema.rebuild` |
 | ConfTool collect/parse | `make crawl-conftool`, `make parse-conftool` | see `collect/README.md`, `extract/README.md` |
 
 ### 4.1 Quality thresholds
@@ -289,7 +291,9 @@ This section is informational; §1–§8 are the target.
   splitter defect ADR-014; new pipeline must have zero xfails).
 
 **Not done**
-- Stage 0: no SQLite schema/migrations/DB.
+- Stage 0: **done** — `schema/migrations/0001_initial.sql`, checksum ledger,
+  append-only/audit triggers, `mode=ro` connection and rebuild; schema coverage 100%
+  (`tests/test_schema.py`, ADR-019). The DB is not yet populated from the pipeline.
 - Stage 1: only ConfTool/EFA collected; 2 editions never attempted; 10 programs not
   published in the legacy capture; no status reasons/evidence in a DB yet.
 - Stage 2: 32 legacy editions have papers but many defects: 2,140 of 8,579 papers need
