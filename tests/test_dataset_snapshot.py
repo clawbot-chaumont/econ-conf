@@ -34,17 +34,9 @@ REQUIRED_PARTICIPANT = {
     "person_id",
 }
 EMPTY_EDITIONS = {
-    "ac-mfr",
-    "cebra2026",
-    "ceprps2026",
     "cmrc2026",
-    "ecbarc2026",
     "efa2026",
     "essfm2026",
-    "gdre2026",
-    "gfa2026",
-    "mprc2026",
-    "pdfm2026",
     "sea2026",
 }
 
@@ -121,14 +113,14 @@ def test_participant_institution_field_is_polymorphic(all_published):
 def test_dataset_totals_are_explicit(all_published):
     snapshot = dataset_snapshot(all_published)
     totals = snapshot["totals"]
-    assert totals["sessions"] == 2323
-    assert totals["papers"] == 8579
-    assert totals["participants"] == 16056
-    assert totals["participants_multi_affiliation"] == 2790
-    assert totals["participants_two_affiliations"] == 1991
-    assert totals["participants_without_institution"] == 1267
+    assert totals["sessions"] == 2518
+    assert totals["papers"] == 9065
+    assert totals["participants"] == 17372
+    assert totals["participants_multi_affiliation"] == 2954
+    assert totals["participants_two_affiliations"] == 2124
+    assert totals["participants_without_institution"] == 1657
     assert totals["duplicate_person_ids"] == 5
-    assert totals["papers_without_authors"] == 516
+    assert totals["papers_without_authors"] == 517
     assert totals["papers_without_title"] == 0
     assert totals["participants_without_name"] == 0
 

@@ -10,7 +10,9 @@ confirmation between steps; if blocked, document the assumption in
 
 ## Done
 
-- [x] Freeze legacy under `legacy/`; five-package skeleton; registry YAML (47/3 pilots)
+- [x] Freeze legacy under `legacy/`; five-package skeleton; registry YAML (43/3 pilots)
+- [x] Retire workbook; YAML is the sole source (ADR-017); abandon SEA, MEA,
+  EEA_AMERICA and ESSFM for now (ADR-018)
 - [x] `docs/spec.md`, `docs/decisions.md` (ADR-001…015), `CLAUDE.md`
 - [x] Legacy baselines + affiliation-quality audit (383 false splits documented)
 - [x] ConfTool collector (`collect/conftool.py`) + offline extractor (`extract/conftool.py`)
@@ -38,7 +40,7 @@ confirmation between steps; if blocked, document the assumption in
 - [ ] S1-03 content-addressed dedupe/immutability
 - [ ] S1-04 robots/delay/backoff
 - [ ] S1-05 `gone` reasons + evidence
-- [ ] S1-06 all 47 editions terminal
+- [ ] S1-06 all 43 editions terminal
 - [ ] S1-07 V0 ten + 2 missing + 10 unpublished resolved
 - [ ] S1-08/09 import/test boundaries; S1-10 collect coverage ≥75%
 

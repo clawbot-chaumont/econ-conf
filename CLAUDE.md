@@ -29,7 +29,7 @@ First users: the owner's colleagues (pilot). The hard part is the pipeline
 ## Repository layout (current)
 
 ```
-registry/conferences.yaml   human-editable registry: series + editions (47 editions, 3 pilots)
+registry/conferences.yaml   human-editable registry: series + editions (43 editions, 3 pilots)
 schema/                     data model + SQL migrations            [Stage 0 — next]
 collect/                    registry loading, download, raw archive [Stage 1]
 extract/                    raw file -> structured records          [Stage 2]
@@ -53,6 +53,25 @@ legacy/                     frozen pre-refactor code and tests — never modify
   day/session pages (owner-authorized, 1.5 s delay); `extract/conftool.py` maps each
   author to their own numbered institution. EFA 2026 re-run: 93 sessions, 243 papers,
   641 unique authors, 0 validation errors (`docs/efa-2026-conftool.md`).
+- **CEPR + GDRE extractors implemented (2026-12-05)**: `extract/cepr.py` parses the
+  CEPR Paris Symposium and ESSFM PDFs (owner-supplied; cepr.org is behind a Cloudflare
+  challenge) into sessions/papers/authors/chairs/discussants. `extract/sciencesconf.py`
+  parses GDRE 2026 from the archived `program/details` + week pages (22 sessions, 65
+  papers, 0 validation errors). `collect/sciencesconf.py` best-effort archives the
+  login-gated contribution pages for co-author enrichment.
+- **CEPR Paris HTML path (2026-12-05)**: `collect/cepr_browser.py` renders the two
+  public Paris event pages in headless Chromium past the Cloudflare challenge and
+  archives them under `data/raw/ceprps-2026/`; `extract/cepr_paris_html.py` parses
+  them offline into 47 sessions, 63 papers, 135 participants (0 validation errors),
+  published to `data/conferences/ceprps2026/`. ESSFM was abandoned for now (ADR-018);
+  the extractor and fixture remain for a future re-add.
+- **Five more extractors implemented (2026-12-05)**: `extract/ecb_html.py` (ECBARC
+  2026: 5 sessions/8 papers; MPRC 2026: 6 sessions/17 papers), `extract/frbsf.py`
+  (ACMRF: 3 sessions/7 papers), `extract/dgf_pdf.py` (GFA/DGF programme PDF: 31
+  sessions/96 papers), and `extract/paris_december.py` (PDFM: 24 sessions/78
+  papers). All publish to `data/conferences/{ecbarc2026,mprc2026,ac-mfr,gfa2026,pdfm2026}/`
+  with 0 validation errors and full/high affiliation coverage; registry entries set
+  to `extracted`. Makefile targets `parse-{ecbarc,mprc,acmfr,gfa,pdfm}`.
 - **Next**: Stage 0 (`schema/`) — SQLite migrations implementing `docs/spec.md` §6,
   then load the EFA extraction into it.
 - Stage 1/2/3/4 packages carry their contract; only ConfTool is implemented.
@@ -65,17 +84,17 @@ legacy/                     frozen pre-refactor code and tests — never modify
 | AEA/ASSA 2026 | `aea-2026` | `aea2026` | custom (JS-rendered) |
 | EEA 2026 | `eea-2026` | `eea2026` | drupal (static HTML) |
 
-Aliases are searchable: AEA is also known as ASSA. All 47 editions stay in the
+Aliases are searchable: AEA is also known as ASSA. All 43 editions stay in the
 registry; the three pilots are the only ones that must pass the full test suite.
 
 ## Owner decisions already made
 
 - **Local only.** SQLite for the database; Supabase is abandoned (no cloud sync).
 - **Python 3.11+**, `pytest` for tests, no external services required to run tests.
-- Registry is YAML (human-editable). The xlsx workbook is frozen historical input.
+- Registry is YAML (human-editable) and the sole conference list; the legacy xlsx workbook was retired (ADR-017).
 - `settings.default_year: 2025` — app default filter year, as instructed by the owner.
 - ROR will be the canonical institution source **later**; do not download it now.
-- Keep all 45 editions; do not delete legacy data.
+- Keep all legacy conference folders (45 on disk); do not delete legacy data. The registry tracks 43 editions after ADR-018.
 - ConfTool collection is authorized for EFA only; `--ignore-robots` is tied to that
   permission (ADR-015) and must not be reused for another host.
 

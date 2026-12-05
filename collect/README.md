@@ -55,10 +55,50 @@ python -m collect.conftool --edition efa-2026 --ignore-robots
 
 **Transitional limitation:** the EFA base URL/dates in `collect/conftool.py` are
 temporarily hard-coded. Stage 1 must load `program_url`/dates from
-`registry/conferences.yaml` and remove these defaults. The workbook is never read by
-runtime code.
+`registry/conferences.yaml` and remove these defaults. Runtime code reads the YAML;
+the retired workbook is never read.
 
 ## Do not
 
 - Do not write `session`/`paper` rows or import `extract/`.
 - Do not edit or delete existing files under `data/raw/`.
+
+## Implementation — CEBRA (authenticated dynamic site)
+
+`python -m collect.cebra` drives Chromium through Playwright because
+`cebra-events.org` requires a login and serves `session-detail` / `person-profile`
+behind Cloudflare. It logs in with `CEBRA_USER` / `CEBRA_PASS` from the environment
+(never stored in the repo), walks the paginated `full-conference-program-2026`
+(pages discovered from the pager, no empty trailing page), then archives every
+session page and one profile per unique person id. A re-run resumes from the last
+fetch-run report and skips already captured URLs.
+
+```bash
+CEBRA_USER=... CEBRA_PASS=... python -m collect.cebra --edition cebra-2026
+```
+
+## Sciencesconf contributions (`collect/sciencesconf.py`)
+
+Best-effort co-author enrichment. The public program index lists only the scheduled
+speaker; the per-contribution pages that would list every author are frequently
+login-gated or empty for anonymous visitors. The collector archives each
+`/program/contribution/<id>` page reachable from `program/details`, records robots,
+HTTP status and whether the page mentions authors, and never aborts the batch:
+
+```bash
+python -m collect.sciencesconf --edition gdre-2026 --program-url https://gdre-2026.sciencesconf.org/program/details
+```
+
+## CEPR event pages via a real browser (`collect/cepr_browser.py`)
+
+cepr.org answers plain HTTP clients (curl, webfetch, jina) with a Cloudflare JS
+challenge (HTTP 403), so the only reproducible route to its public event pages is a
+real browser. This collector drives Playwright's headless Chromium, waits out the
+challenge and archives the rendered DOM exactly like `collect.program` does for
+static pages — content-addressed bytes plus a fetch-run report, no parsing. It is
+owner-authorized, fetches one page per URL, rate-limited (`--delay`) and honours
+robots.txt. Extraction is offline in `extract/cepr_paris_html.py`.
+
+```bash
+python -m collect.cepr_browser --edition ceprps-2026
+```

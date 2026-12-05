@@ -11,16 +11,16 @@
 #   settings.raw_archive   immutable raw capture root (not versioned)
 #   series[].aliases       other names users may type (e.g. ASSA for AEA)
 #   editions[].source_family  extraction family hint, confirmed in Stage 2
-#   editions[].administrative  deadlines from the workbook (null when absent)
+#   editions[].administrative  deadlines captured from the conference source (null when absent)
 #   editions[].legacy      reference to the frozen pre-refactor output
 
 schema_version: 1
 generated_from:
-  file: data/Conferences_list.xlsx
-  sheet: Conferences
+  file: registry/conferences.yaml
+  sheet: null
   selected_year: 2026
   generated_on: '2026-12-04'
-  note: Generated once from the owner's workbook; edit this file by hand from now on.
+  note: "The legacy Conferences_list.xlsx workbook was retired on 2026-12-05; this YAML is the sole hand-maintained source of truth (ADR-017)."
 settings:
   default_year: 2025
   database: data/conferences.sqlite
@@ -81,7 +81,7 @@ series:
   editions:
   - id: acmfr-2026
     year: 2026
-    status: discovered
+    status: extracted
     program_url: https://www.frbsf.org/news-and-media/events/conferences/2026/10/conference-on-macro-finance-research-2026/
     website_url: https://www.frbsf.org/news-and-media/events/conferences/2026/10/conference-on-macro-finance-research-2026/
     host_institution: Federal Reserve Bank of San Francisco (Center for Monetary Research)
@@ -96,8 +96,8 @@ series:
       acceptance_date: null
       registration_deadline: null
       program_publication: null
-    source_family: editorial_express
-    last_scanned_at: null
+    source_family: static_html
+    last_scanned_at: '2026-12-05T16:39:38+00:00'
     legacy:
       folder: ac-mfr
       scraper_type: editorial_express
@@ -375,62 +375,63 @@ series:
   editions:
   - id: cebra-2026
     year: 2026
-    status: discovered
-    program_url: https://centralbankresearch.org/meeting2026
-    website_url: https://centralbankresearch.org/meeting2026
-    host_institution: Bank of Canada
+    status: extracted
+    program_url: https://www.cebra-events.org/full-conference-program-2026
+    website_url: https://cebra.org/events/annual-meeting/
+    host_institution: Danmarks Nationalbank and University of Copenhagen
     location:
-      city: Ottawa
-      country: Canada
+      city: Copenhagen
+      country: Denmark
     dates:
-      start: '2026-08-26'
-      end: '2026-08-28'
+      start: '2026-06-22'
+      end: '2026-06-24'
     administrative:
       submission_deadline: '2026-03-01'
       acceptance_date: '2026-05-01'
       registration_deadline: '2026-07-01'
       program_publication: null
-    source_family: static_html
-    last_scanned_at: null
+    source_family: custom
+    last_scanned_at: '2026-12-05T15:10:21+00:00'
     legacy:
       folder: cebra2026
       scraper_type: web
-      scraper_script: null
-      scraper_url: https://www.cebra.org/
+      scraper_script: collect/cebra.py
+      scraper_url: https://www.cebra-events.org/full-conference-program-2026
       program_json_url: https://drive.google.com/file/d/12zq_yqmS_-7U6_6HEy2oyuUNSJAOZ__g/view
-      program_scraped: false
+      program_scraped: true
       published_json: data/conferences/cebra2026/published/data.json
 - id: ceprps
   name: CEPR Paris Symposium
   short_name: CEPRPS
   aliases: []
+  notes: "cepr.org is behind a Cloudflare JS challenge (HTTP 403 to curl, the fetch tool and jina). The public event pages were captured in a real headless Chromium via collect/cepr_browser.py and archived under data/raw/ceprps-2026; extract/cepr_paris_html.py parses them offline."
   editions:
   - id: ceprps-2026
     year: 2026
-    status: discovered
-    program_url: https://cepr.org/events/cepr-paris-symposium-2026
-    website_url: https://cepr.org/events/cepr-paris-symposium-2026
+    status: extracted
+    program_url: https://cepr.org/events/event-series/cepr-paris-symposium/cepr-paris-symposium-2026
+    website_url: https://cepr.org/events/event-series/cepr-paris-symposium/cepr-paris-symposium-2026
     host_institution: CEPR / Banque de France
     location:
       city: Paris
       country: France
     dates:
-      start: '2026-09-08'
-      end: '2026-09-09'
+      start: '2026-12-04'
+      end: '2026-12-08'
     administrative:
       submission_deadline: '2026-04-30'
       acceptance_date: null
       registration_deadline: null
       program_publication: null
-    source_family: pdf
-    last_scanned_at: null
+    source_family: static_html
+    last_scanned_at: '2026-12-05'
     legacy:
       folder: ceprps2026
-      scraper_type: pdf
+      scraper_type: static_html
       scraper_script: null
-      scraper_url: https://cepr.org/paris-symposium-2026
-      program_json_url: https://drive.google.com/file/d/1315TbeuDt3wUw2lLlytPSPiB4ed83LYP/view
-      program_scraped: false
+      scraper_url: https://cepr.org/research-policy-networks-sessions-paris-symposium
+      program_json_url: null
+      program_scraped: true
       published_json: data/conferences/ceprps2026/published/data.json
 - id: cmfr
   name: Conference on Financial Market Regulation (SEC/DERA)
@@ -567,23 +568,23 @@ series:
   editions:
   - id: ecbarc-2026
     year: 2026
-    status: discovered
-    program_url: https://www.ecb.europa.eu/pub/conferences/html/20261007_ecb_annual_research_conference.en.html
-    website_url: https://www.ecb.europa.eu/pub/conferences/html/20261007_ecb_annual_research_conference.en.html
+    status: extracted
+    program_url: https://www.ecb.europa.eu/press/conferences/html/20260916_11th_ecb_annual_research_conference.en.html
+    website_url: https://www.ecb.europa.eu/press/conferences/html/20260916_11th_ecb_annual_research_conference.en.html
     host_institution: European Central Bank
     location:
       city: Frankfurt
       country: Germany
     dates:
-      start: '2026-10-07'
-      end: '2026-10-08'
+      start: '2026-09-16'
+      end: '2026-09-17'
     administrative:
       submission_deadline: '2026-05-15'
       acceptance_date: null
       registration_deadline: null
       program_publication: null
     source_family: static_html
-    last_scanned_at: null
+    last_scanned_at: '2026-12-05T16:39:38+00:00'
     legacy:
       folder: ecbarc2026
       scraper_type: web
@@ -628,38 +629,6 @@ series:
       program_scraped: true
       published_json: data/conferences/eea2026/published/data.json
     pilot: true
-- id: eea-america
-  name: Eastern Economics Association Annual Meeting
-  short_name: EEA_AMERICA
-  aliases: []
-  editions:
-  - id: eea-america-2026
-    year: 2026
-    status: discovered
-    program_url: https://www.easterneconomics.org/meetings
-    website_url: https://www.easterneconomics.org/meetings
-    host_institution: Eastern Economics Association
-    location:
-      city: New York
-      country: USA
-    dates:
-      start: '2026-02-26'
-      end: '2026-02-28'
-    administrative:
-      submission_deadline: '2025-10-15'
-      acceptance_date: '2025-12-01'
-      registration_deadline: null
-      program_publication: null
-    source_family: static_html
-    last_scanned_at: null
-    legacy:
-      folder: eea_america2026
-      scraper_type: web
-      scraper_script: null
-      scraper_url: https://www.easterneconomics.org/meetings
-      program_json_url: null
-      program_scraped: false
-      published_json: null
 - id: efa
   name: European Finance Association Annual Meeting
   short_name: EFA
@@ -693,38 +662,6 @@ series:
       program_json_url: https://drive.google.com/file/d/1GUlY9RUN-8UXzrbzRwf91zM3H21NnwUj/view
       program_scraped: true
       published_json: data/conferences/efa2026/published/data.json
-- id: essfm
-  name: European Summer Symposium in Financial Markets (CEPR Gerzensee)
-  short_name: ESSFM
-  aliases: []
-  editions:
-  - id: essfm-2026
-    year: 2026
-    status: discovered
-    program_url: https://cepr.org/events/essfm-2026
-    website_url: https://cepr.org/events/essfm-2026
-    host_institution: Study Center Gerzensee
-    location:
-      city: Gerzensee
-      country: Switzerland
-    dates:
-      start: '2026-06-26'
-      end: '2026-07-03'
-    administrative:
-      submission_deadline: '2026-02-01'
-      acceptance_date: '2026-04-01'
-      registration_deadline: '2026-06-01'
-      program_publication: null
-    source_family: static_html
-    last_scanned_at: null
-    legacy:
-      folder: essfm2026
-      scraper_type: web
-      scraper_script: essfm2026/scrape_essfm.py
-      scraper_url: https://cepr.org/essfm-2026
-      program_json_url: https://drive.google.com/file/d/1iigI127cBgsbzKR5CkewsQnO1d_5qoZe/view
-      program_scraped: false
-      published_json: data/conferences/essfm2026/published/data.json
 - id: gdre
   name: Symposium on Money Banking and Finance (GDR Economie Monetaire)
   short_name: GDRE
@@ -732,7 +669,7 @@ series:
   editions:
   - id: gdre-2026
     year: 2026
-    status: discovered
+    status: extracted
     program_url: https://gdre2026.sciencesconf.org/
     website_url: https://gdre2026.sciencesconf.org/
     host_institution: Universite dOrleans - LEO
@@ -764,28 +701,28 @@ series:
   editions:
   - id: gfa-2026
     year: 2026
-    status: discovered
-    program_url: https://www.dgf.info/
-    website_url: https://www.dgf.info/
+    status: extracted
+    program_url: https://www.whu.edu/de/news-insights/events/dgf2026/
+    website_url: https://www.whu.edu/de/news-insights/events/dgf2026/
     host_institution: German Finance Association (DGF)
     location:
-      city: Muenster
+      city: Duesseldorf
       country: Germany
     dates:
-      start: '2026-09-16'
-      end: '2026-09-18'
+      start: '2026-09-24'
+      end: '2026-09-26'
     administrative:
       submission_deadline: '2026-04-30'
       acceptance_date: null
       registration_deadline: null
       program_publication: null
-    source_family: static_html
-    last_scanned_at: null
+    source_family: pdf
+    last_scanned_at: '2026-12-05T16:39:38+00:00'
     legacy:
       folder: gfa2026
       scraper_type: web
       scraper_script: gfa2026/scrape_gfa.py
-      scraper_url: https://gfa2026.org/
+      scraper_url: https://www.whu.edu/de/news-insights/events/dgf2026/
       program_json_url: https://drive.google.com/file/d/1h3MpflLsaHcABDQR0Xlauj4sWesdF8wC/view
       program_scraped: false
       published_json: data/conferences/gfa2026/published/data.json
@@ -949,38 +886,6 @@ series:
       program_json_url: https://drive.google.com/file/d/1X1arlYskwHAN6vCnyI1QcLjaPAA2LeRe/view
       program_scraped: true
       published_json: data/conferences/jma2026/published/data.json
-- id: mea
-  name: Midwest Economics Association Annual Meeting
-  short_name: MEA
-  aliases: []
-  editions:
-  - id: mea-2026
-    year: 2026
-    status: discovered
-    program_url: https://www.midwesteconomics.org/meetings
-    website_url: https://www.midwesteconomics.org/meetings
-    host_institution: Midwest Economics Association
-    location:
-      city: Chicago
-      country: USA
-    dates:
-      start: '2026-03-26'
-      end: '2026-03-28'
-    administrative:
-      submission_deadline: '2026-01-15'
-      acceptance_date: '2026-02-15'
-      registration_deadline: null
-      program_publication: null
-    source_family: static_html
-    last_scanned_at: null
-    legacy:
-      folder: mea2026
-      scraper_type: web
-      scraper_script: null
-      scraper_url: https://www.midwesteconomics.org/meetings
-      program_json_url: null
-      program_scraped: false
-      published_json: null
 - id: mofir
   name: Money and Finance Research Group - 15th MoFiR Workshop on Banking
   short_name: MOFIR
@@ -1020,23 +925,23 @@ series:
   editions:
   - id: mprc-2026
     year: 2026
-    status: discovered
-    program_url: https://www.ecb.europa.eu/pub/conferences/html/20260520_ecb_imf_macroprudential_conference.en.html
-    website_url: https://www.ecb.europa.eu/pub/conferences/html/20260520_ecb_imf_macroprudential_conference.en.html
+    status: extracted
+    program_url: https://www.ecb.europa.eu/press/conferences/html/20261202_financial_stability.en.html
+    website_url: https://www.ecb.europa.eu/press/conferences/html/20261202_financial_stability.en.html
     host_institution: European Central Bank / IMF
     location:
       city: Frankfurt
       country: Germany
     dates:
-      start: '2026-05-20'
-      end: '2026-05-21'
+      start: '2026-12-02'
+      end: '2026-12-03'
     administrative:
       submission_deadline: '2026-01-10'
       acceptance_date: null
       registration_deadline: null
       program_publication: null
     source_family: static_html
-    last_scanned_at: null
+    last_scanned_at: '2026-12-05T16:39:38+00:00'
     legacy:
       folder: mprc2026
       scraper_type: web
@@ -1116,7 +1021,7 @@ series:
   editions:
   - id: pdfm-2026
     year: 2026
-    status: discovered
+    status: extracted
     program_url: https://www.paris-december.eu/
     website_url: https://www.paris-december.eu/
     host_institution: EUROFIDAI / ESSEC Business School
@@ -1124,7 +1029,7 @@ series:
       city: Paris
       country: France
     dates:
-      start: '2026-12-15'
+      start: '2026-12-17'
       end: '2026-12-17'
     administrative:
       submission_deadline: null
@@ -1132,7 +1037,7 @@ series:
       registration_deadline: '2026-11-15'
       program_publication: null
     source_family: static_html
-    last_scanned_at: null
+    last_scanned_at: '2026-12-05T16:39:38+00:00'
     legacy:
       folder: pdfm2026
       scraper_type: web
@@ -1269,38 +1174,6 @@ series:
       program_json_url: https://drive.google.com/file/d/1OYym61oviDGkL97G0no05YYsDkYpaOJA/view
       program_scraped: true
       published_json: data/conferences/scficf/published/data.json
-- id: sea
-  name: Southern Economics Association Annual Meeting
-  short_name: SEA
-  aliases: []
-  editions:
-  - id: sea-2026
-    year: 2026
-    status: discovered
-    program_url: https://www.southerneconomics.org/meetings
-    website_url: https://www.southerneconomics.org/meetings
-    host_institution: Southern Economics Association
-    location:
-      city: Washington D.C.
-      country: USA
-    dates:
-      start: '2026-11-21'
-      end: '2026-11-23'
-    administrative:
-      submission_deadline: '2026-05-01'
-      acceptance_date: '2026-08-01'
-      registration_deadline: null
-      program_publication: null
-    source_family: static_html
-    last_scanned_at: null
-    legacy:
-      folder: sea2026
-      scraper_type: web
-      scraper_script: sea2026/scrape_sea.py
-      scraper_url: https://www.southerneconomics.org/
-      program_json_url: https://drive.google.com/file/d/1SPIcZDfLYmk5EeIU3mKGhFuquP10J_3v/view
-      program_scraped: false
-      published_json: data/conferences/sea2026/published/data.json
 - id: sfs
   name: Society for Financial Studies Cavalcade North America 2026
   short_name: SFS

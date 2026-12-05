@@ -3,19 +3,4405 @@
     "name": "CEPR Paris Symposium",
     "short_name": "CEPRPS",
     "year": 2026,
-    "start_date": "2026-12-08",
-    "end_date": "2026-12-10",
+    "start_date": "2026-12-03",
+    "end_date": "2026-12-08",
     "location": "Paris, France",
-    "conference_id": "conf_aa61427d4957e6bab346"
+    "conference_id": "ceprps-2026"
   },
   "scrape_metadata": {
-    "scraped_at": "2026-06-13T17:47:19.576940",
-    "source_url": "https://cepr.org/paris-symposium-2026",
-    "program_available": false,
-    "program_type": "web",
+    "scraped_at": "2026-12-05T16:26:04.102868+00:00",
+    "source_url": "https://cepr.org/events/event-series/cepr-paris-symposium/cepr-paris-symposium-2026",
+    "program_available": true,
+    "program_type": "cepr_paris_html",
     "errors": [],
-    "pipeline": "raw->parsed->normalized->published"
+    "pipeline": {
+      "extractor": "extract.cepr_paris_html",
+      "extractor_version": "0.1.0",
+      "sessions": 47,
+      "papers": 63,
+      "participants": 135,
+      "affiliation_coverage": 0.4593
+    },
+    "validation_errors": []
   },
-  "sessions": [],
-  "participants": []
+  "sessions": [
+    {
+      "session_title": "Asia and Climate",
+      "papers": [
+        {
+          "title": "Asia and Climate",
+          "authors": [
+            "Beatrice Weder di Mauro",
+            "Erik Berglöf",
+            "Patrick Bolton",
+            "Haizhou Huang",
+            "Mar Reguant"
+          ],
+          "author_ids": [
+            "person_5f81d281da553d46626a",
+            "person_429661bf644c86b651f2",
+            "person_9e68df1b1656c5aa4faf",
+            "person_08b9b72f04b620155cd5",
+            "person_c2ab03c8d21119697116"
+          ],
+          "author_institutions": {
+            "Beatrice Weder di Mauro": [
+              "Geneva Graduate Institute, President"
+            ],
+            "Erik Berglöf": [
+              "Stockholm School of Economics"
+            ],
+            "Patrick Bolton": [
+              "Columbia University",
+              "Imperial College London"
+            ],
+            "Haizhou Huang": [
+              "External Member",
+              "Monetary Policy Committee",
+              "People's Bank of China"
+            ],
+            "Mar Reguant": [
+              "IAE-CSIC",
+              "Barcelona School of Economics",
+              "Northwestern University"
+            ]
+          },
+          "presenter": null,
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_ef913a782e38d6247168",
+          "time": null
+        }
+      ],
+      "chair": "Beatrice Weder di Mauro",
+      "chair_institutions": [
+        "Geneva Graduate Institute, President"
+      ],
+      "date": "2026-12-04",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_ef913a782e38d6247168"
+    },
+    {
+      "session_title": "Global Imbalances",
+      "papers": [
+        {
+          "title": "Global Imbalances",
+          "authors": [
+            "Jeromin Zettelmeyer",
+            "Chong-En Bai",
+            "Pierre-Olivier Gourinchas",
+            "Signe Krogstrup",
+            "Cédric Tille"
+          ],
+          "author_ids": [
+            "person_be093886aff222535041",
+            "person_3011d58eac7d627acfbb",
+            "person_7739a7cb105060706d24",
+            "person_28dbe7a25daf286706de",
+            "person_cdeef6d7c7ab32a1c36e"
+          ],
+          "author_institutions": {
+            "Jeromin Zettelmeyer": [
+              "Bruegel"
+            ],
+            "Chong-En Bai": [
+              "Dean",
+              "Tsinghua University School of Economics, Management",
+              "Distinguished Fellow"
+            ],
+            "Pierre-Olivier Gourinchas": [
+              "University of California, Berkeley"
+            ],
+            "Signe Krogstrup": [
+              "Danmarks Nationalbank"
+            ],
+            "Cédric Tille": [
+              "Geneva Graduate Institute"
+            ]
+          },
+          "presenter": null,
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_e86619449a2f3ccd170a",
+          "time": null
+        }
+      ],
+      "chair": "Jeromin Zettelmeyer",
+      "chair_institutions": [
+        "Bruegel"
+      ],
+      "date": "2026-12-04",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_e86619449a2f3ccd170a"
+    },
+    {
+      "session_title": "The Challenges Facing the New ECB President and the Euro Area",
+      "papers": [
+        {
+          "title": "The Challenges Facing the New ECB President and the Euro Area",
+          "authors": [
+            "Chris Giles",
+            "Klaus Adam",
+            "Athanasios Orphanides",
+            "Lucrezia Reichlin"
+          ],
+          "author_ids": [
+            "person_9d55930596dc6f9d8c8e",
+            "person_3c5c38b305c1b83f0bac",
+            "person_fd21b3427bf0a9ce1c53",
+            "person_d3f8e30584d9b93a7624"
+          ],
+          "author_institutions": {
+            "Chris Giles": [
+              "Financial Times"
+            ],
+            "Klaus Adam": [
+              "University of Mannheim"
+            ],
+            "Athanasios Orphanides": [
+              "Massachusetts Institute of Technology"
+            ],
+            "Lucrezia Reichlin": [
+              "London Business School"
+            ]
+          },
+          "presenter": null,
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_33651ca81e2ea741009f",
+          "time": null
+        }
+      ],
+      "chair": "Chris Giles",
+      "chair_institutions": [
+        "Financial Times"
+      ],
+      "date": "2026-12-04",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_33651ca81e2ea741009f"
+    },
+    {
+      "session_title": "Political Economy of Migration RPN Session",
+      "papers": [
+        {
+          "title": "Do anti-immigration attitudes discourage immigration? Evidence from a new instrument",
+          "authors": [
+            "Michel Beine",
+            "Etienne Bacher",
+            "Hillel Rapoport"
+          ],
+          "author_ids": [
+            "person_1f6c2880baabc0df5a32",
+            "person_7ecccd9155736afd2fa4",
+            "person_4e1b6d03a844bb0ca429"
+          ],
+          "author_institutions": {
+            "Michel Beine": [
+              "University of Luxembourg"
+            ],
+            "Etienne Bacher": [],
+            "Hillel Rapoport": []
+          },
+          "presenter": "Michel Beine",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_e6f1a832087db28c60f4",
+          "time": "14:00 - 16:00"
+        },
+        {
+          "title": "Church, State, and Education: School Funding and the Assimilation of Catholic Immigrants in the U.S.",
+          "authors": [
+            "Stefano Gagliarducci",
+            "Mara Squiccarini",
+            "Marco Tabellini"
+          ],
+          "author_ids": [
+            "person_b80a5a39c092403d7972",
+            "person_fbe0b53465ad1b3967dd",
+            "person_d1cf7a5c8916ce16a96a"
+          ],
+          "author_institutions": {
+            "Stefano Gagliarducci": [
+              "Yale University"
+            ],
+            "Mara Squiccarini": [],
+            "Marco Tabellini": []
+          },
+          "presenter": "Stefano Gagliarducci",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_86e175d103cb34183538",
+          "time": "14:00 - 16:00"
+        },
+        {
+          "title": "Social Ties and Residential Choice: Micro Evidence and Equilibrium Implications",
+          "authors": [
+            "Martin Koenen",
+            "Drew Johnston"
+          ],
+          "author_ids": [
+            "person_758742ca0cb289863663",
+            "person_96af8b8bf0c7807f512c"
+          ],
+          "author_institutions": {
+            "Martin Koenen": [
+              "IIES Stockholm University"
+            ],
+            "Drew Johnston": []
+          },
+          "presenter": "Martin Koenen",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_49b0afb40502e17aec5f",
+          "time": "14:00 - 16:00"
+        },
+        {
+          "title": "Immigration and the political behaviour of immigrant-background Americans",
+          "authors": [
+            "Ernesto Tiburcio",
+            "Vasiliki Fouka",
+            "Marco Tabellini"
+          ],
+          "author_ids": [
+            "person_88adf121220725d3c98a",
+            "person_92e25ea597d2b9ac2c55",
+            "person_d1cf7a5c8916ce16a96a"
+          ],
+          "author_institutions": {
+            "Ernesto Tiburcio": [
+              "University of California, Berkeley"
+            ],
+            "Vasiliki Fouka": [],
+            "Marco Tabellini": []
+          },
+          "presenter": "Ernesto Tiburcio",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_528db0bd32865c278c12",
+          "time": "14:00 - 16:00"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-04",
+      "time": "14:00 - 16:00",
+      "room": null,
+      "venue": "Banque de France, 31 Rue Croix des Petits Champs, 75001 Paris",
+      "session_id": "session_d1356e537e221be77930"
+    },
+    {
+      "session_title": "Fintech and Digital Currencies RPN Session",
+      "papers": [
+        {
+          "title": "Banking with Stablecoins",
+          "authors": [
+            "Giovanni Dell’Arricia",
+            "Itai Agur",
+            "Alex Copestake",
+            "Marco Reuter"
+          ],
+          "author_ids": [
+            "person_941deb153ece5f4c600a",
+            "person_1bcf3018d0f9d790bbfa",
+            "person_84ae5d23ca15203234c7",
+            "person_29f8a449e6782e7726ad"
+          ],
+          "author_institutions": {
+            "Giovanni Dell’Arricia": [
+              "International Monetary Fund"
+            ],
+            "Itai Agur": [],
+            "Alex Copestake": [],
+            "Marco Reuter": []
+          },
+          "presenter": "Giovanni Dell’Arricia",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_c3a52934149ed00b1e66",
+          "time": "16:15 - 17:15"
+        },
+        {
+          "title": "Fee Volatility and Strategic Attacks in Bitcoin Mining",
+          "authors": [
+            "Dario Thürkauf",
+            "Fabian Schär",
+            "David Yermack"
+          ],
+          "author_ids": [
+            "person_182c15a8d0c88b1f4aeb",
+            "person_c1d079d1cf9c2e77a761",
+            "person_fd343cc2d04b3f5ed096"
+          ],
+          "author_institutions": {
+            "Dario Thürkauf": [
+              "University of Basel"
+            ],
+            "Fabian Schär": [],
+            "David Yermack": []
+          },
+          "presenter": "Dario Thürkauf",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_2ba229d8066818f650ff",
+          "time": "16:15 - 17:15"
+        },
+        {
+          "title": "Digital Ownership: The Tokenization of Real-World Assets",
+          "authors": [
+            "Katrin Tinn",
+            "Gilles Chemla"
+          ],
+          "author_ids": [
+            "person_57c787847dc67dac339e",
+            "person_87bdf89f0c83696c47eb"
+          ],
+          "author_institutions": {
+            "Katrin Tinn": [
+              "McGill University"
+            ],
+            "Gilles Chemla": []
+          },
+          "presenter": "Katrin Tinn",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_fc2ca42cfe8793f24e0f",
+          "time": "16:15 - 17:15"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-04",
+      "time": "16:15 - 17:15",
+      "room": null,
+      "venue": "Banque de France, 31 Rue Croix des Petits Champs, 75001 Paris",
+      "session_id": "session_f3888ac20cf10766c662"
+    },
+    {
+      "session_title": "Conversation on Financial Volatility and Global Risks",
+      "papers": [
+        {
+          "title": "Conversation on Financial Volatility and Global Risks",
+          "authors": [
+            "Beatrice Weder di Mauro",
+            "Tobias Adrian",
+            "Philip Lane"
+          ],
+          "author_ids": [
+            "person_5f81d281da553d46626a",
+            "person_fb4492ab0cfa7ca3e8b4",
+            "person_b6470098431eb5f45ea9"
+          ],
+          "author_institutions": {
+            "Beatrice Weder di Mauro": [
+              "Geneva Graduate Institute, President"
+            ],
+            "Tobias Adrian": [
+              "International Monetary Fund"
+            ],
+            "Philip Lane": [
+              "European Central Bank"
+            ]
+          },
+          "presenter": null,
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_f0038722ca2a88d9b963",
+          "time": null
+        }
+      ],
+      "chair": "Beatrice Weder di Mauro",
+      "chair_institutions": [
+        "Geneva Graduate Institute, President"
+      ],
+      "date": "2026-12-05",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_f0038722ca2a88d9b963"
+    },
+    {
+      "session_title": "Conversation on Trade and Productivity",
+      "papers": [
+        {
+          "title": "Conversation on Trade and Productivity",
+          "authors": [
+            "Ceyla Pazarbasioglu",
+            "Richard Baldwin",
+            "John Van Reenen"
+          ],
+          "author_ids": [
+            "person_7a76bc9f909b69947375",
+            "person_681f16ec54dadd1df643",
+            "person_4753794ac20abbe6a8a4"
+          ],
+          "author_institutions": {
+            "Ceyla Pazarbasioglu": [
+              "Group of 30",
+              "Distinguished Fellow"
+            ],
+            "Richard Baldwin": [
+              "IMD Business School"
+            ],
+            "John Van Reenen": [
+              "London School of Economics"
+            ]
+          },
+          "presenter": null,
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_a52f3fb1248134dacfcd",
+          "time": null
+        }
+      ],
+      "chair": "Ceyla Pazarbasioglu",
+      "chair_institutions": [
+        "Group of 30",
+        "Distinguished Fellow"
+      ],
+      "date": "2026-12-05",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_a52f3fb1248134dacfcd"
+    },
+    {
+      "session_title": "Panel on AI Economics",
+      "papers": [
+        {
+          "title": "Panel on AI Economics",
+          "authors": [
+            "Anna Salomons",
+            "Jean-Charles Bricongne",
+            "Joshua Gans",
+            "Minouche Shafik",
+            "David Yanagizawa-Drott"
+          ],
+          "author_ids": [
+            "person_f46911992fef636696b9",
+            "person_99e64e84a8c6be606b4d",
+            "person_9f86b6bd5ee4214ab301",
+            "person_ef493f50d725369bb4c4",
+            "person_df655a8d2156668f1533"
+          ],
+          "author_institutions": {
+            "Anna Salomons": [
+              "Tilburg University",
+              "Utrecht University"
+            ],
+            "Jean-Charles Bricongne": [
+              "Banque de France"
+            ],
+            "Joshua Gans": [
+              "University of Toronto"
+            ],
+            "Minouche Shafik": [
+              "London School of Economics",
+              "House of Lords",
+              "Distinguished Fellow"
+            ],
+            "David Yanagizawa-Drott": [
+              "University of Zurich"
+            ]
+          },
+          "presenter": null,
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_ad94d1d276d4d6ef6c60",
+          "time": null
+        }
+      ],
+      "chair": "Anna Salomons",
+      "chair_institutions": [
+        "Tilburg University",
+        "Utrecht University"
+      ],
+      "date": "2026-12-05",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_ad94d1d276d4d6ef6c60"
+    },
+    {
+      "session_title": "Ageing and Longevity RPN Session",
+      "papers": [
+        {
+          "title": "The demographic origins of premature deindustrialization",
+          "authors": [
+            "Marta Dominguez Jimenez"
+          ],
+          "author_ids": [
+            "person_8264e1c5c7a75cd564b8"
+          ],
+          "author_institutions": {
+            "Marta Dominguez Jimenez": [
+              "CEMFI"
+            ]
+          },
+          "presenter": "Marta Dominguez Jimenez",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_ad36d4fd3ef022f2a383",
+          "time": "09:00 - 11:00"
+        },
+        {
+          "title": "The Medical Expansion, Life Expectancy and Endogenous Directed Technical Change",
+          "authors": [
+            "Leon Heutsch",
+            "Dirk Krueger",
+            "Alexander Ludwig"
+          ],
+          "author_ids": [
+            "person_45aced61c387178a217d",
+            "person_70679e1ebfd91ac550f9",
+            "person_eb47792837a582a66bbe"
+          ],
+          "author_institutions": {
+            "Leon Heutsch": [
+              "University of Lausanne"
+            ],
+            "Dirk Krueger": [],
+            "Alexander Ludwig": []
+          },
+          "presenter": "Leon Heutsch",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_4da9c039367f6cf75ffc",
+          "time": "09:00 - 11:00"
+        },
+        {
+          "title": "Unequal Lives, Unequal Benefits: Life Expectancy and Social Security Rules",
+          "authors": [
+            "Virginia Sánchez-Marcos",
+            "Javier Fernández-Blanco"
+          ],
+          "author_ids": [
+            "person_e60fb1109ce12c149807",
+            "person_fbf27c987cbd00376bfe"
+          ],
+          "author_institutions": {
+            "Virginia Sánchez-Marcos": [
+              "Universidad de Cantabria"
+            ],
+            "Javier Fernández-Blanco": []
+          },
+          "presenter": "Virginia Sánchez-Marcos",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_cdaff3d52d50dc3befab",
+          "time": "09:00 - 11:00"
+        },
+        {
+          "title": "Prevention and Health Trajectories over the Life cycle",
+          "authors": [
+            "Julian Ashwin",
+            "Yannis Kastis",
+            "Andrew Scott",
+            "Johannes Spinnewijn"
+          ],
+          "author_ids": [
+            "person_2ec640b2ed70d699e53a",
+            "person_afa796016b012172387e",
+            "person_b3de82bab79fe3f0cd3b",
+            "person_87c22bbc64b383ba8add"
+          ],
+          "author_institutions": {
+            "Julian Ashwin": [
+              "Maastricht University"
+            ],
+            "Yannis Kastis": [],
+            "Andrew Scott": [],
+            "Johannes Spinnewijn": []
+          },
+          "presenter": "Julian Ashwin",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_7df70831bd6bf121460d",
+          "time": "09:00 - 11:00"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-05",
+      "time": "09:00 - 11:00",
+      "room": null,
+      "venue": "Sciences Po, 27 Rue Saint Guillaume, 75007 Paris",
+      "session_id": "session_3f7a8be9d360407a180d"
+    },
+    {
+      "session_title": "Household Finance RPN Session",
+      "papers": [
+        {
+          "title": "The Response of Debtors to Rate Changes",
+          "authors": [
+            "Philip Schnorpfeil",
+            "Andreas Fuster",
+            "Virginia Gianinazzi",
+            "Andreas Hackethal",
+            "Michael Weber"
+          ],
+          "author_ids": [
+            "person_f1559ef5d506a7ac4656",
+            "person_0d7fd5afe4d3265a63d7",
+            "person_95b31e07e45612178dc5",
+            "person_19c845556264c8fb439b",
+            "person_68f7655a00f8ffb70d6c"
+          ],
+          "author_institutions": {
+            "Philip Schnorpfeil": [
+              "Goethe University Frankfurt"
+            ],
+            "Andreas Fuster": [],
+            "Virginia Gianinazzi": [],
+            "Andreas Hackethal": [],
+            "Michael Weber": []
+          },
+          "presenter": "Philip Schnorpfeil",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_b9e90f63f6188748a741",
+          "time": "11:20 - 13:20"
+        },
+        {
+          "title": "Distress deferred? The impact of buy now pay later credit on consumer indebtedness and arrears",
+          "authors": [
+            "Jonathan Shaw",
+            "Edwin Chan",
+            "Andrea de Mauro",
+            "Sam Hainsworth",
+            "Mark Mitchell",
+            "Helena Norrgren",
+            "Christopher Firth",
+            "Jesal D. Sheth"
+          ],
+          "author_ids": [
+            "person_3f59b1d7cf707c937634",
+            "person_d6ce139142eaad739d31",
+            "person_7d3b4c87f9c00946d75f",
+            "person_1cf3dbb3b9ee93260c55",
+            "person_83c5437d01bc03240594",
+            "person_e67f3f192f53c671149b",
+            "person_ebed0ff71407904b14ec",
+            "person_68292328afafd7622e1e"
+          ],
+          "author_institutions": {
+            "Jonathan Shaw": [
+              "Financial Conduct Authority",
+              "Institute for Fiscal Studies"
+            ],
+            "Edwin Chan": [],
+            "Andrea de Mauro": [],
+            "Sam Hainsworth": [],
+            "Mark Mitchell": [],
+            "Helena Norrgren": [],
+            "Christopher Firth": [],
+            "Jesal D. Sheth": []
+          },
+          "presenter": "Jonathan Shaw",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_0fc3e0bf5f456c7c56dd",
+          "time": "11:20 - 13:20"
+        },
+        {
+          "title": "Inherited Returns or Learned Skill? Evidence from Stock Portfolios",
+          "authors": [
+            "Claudio Daminato",
+            "Petter Lundborg",
+            "Kaveh Majlesi"
+          ],
+          "author_ids": [
+            "person_9fde2c73f49cdc7d27b1",
+            "person_801205406c39e8f07406",
+            "person_731df547942f5ff2478c"
+          ],
+          "author_institutions": {
+            "Claudio Daminato": [
+              "Lund University"
+            ],
+            "Petter Lundborg": [],
+            "Kaveh Majlesi": []
+          },
+          "presenter": "Claudio Daminato",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_f07a80c633180de4fe6d",
+          "time": "11:20 - 13:20"
+        },
+        {
+          "title": "Mental Accounting for Credit: Evidence from a Large-Scale Credit-Limit Experiment",
+          "authors": [
+            "Sean Higgins",
+            "Raymond Kluender"
+          ],
+          "author_ids": [
+            "person_abc8cec3ee3a78d3d3c8",
+            "person_6f8076a29f083a803676"
+          ],
+          "author_institutions": {
+            "Sean Higgins": [
+              "Northwestern University"
+            ],
+            "Raymond Kluender": []
+          },
+          "presenter": "Sean Higgins",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_df0dcc07fea380422166",
+          "time": "11:20 - 13:20"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-05",
+      "time": "11:20 - 13:20",
+      "room": null,
+      "venue": "Sciences Po, 27 Rue Saint Guillaume, 75007 Paris",
+      "session_id": "session_c0cebafe6cf207790afc"
+    },
+    {
+      "session_title": "Artificial Intelligence RPN Session",
+      "papers": [
+        {
+          "title": "AI and Jobs. A review of theory, estimates and evidence",
+          "authors": [],
+          "author_ids": [],
+          "author_institutions": {},
+          "presenter": null,
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_4a320218d11a58092583",
+          "time": "15:30 - 16:30"
+        },
+        {
+          "title": "Human vs AI in Startup Evaluation: Evidence from HEC Incubateur",
+          "authors": [
+            "Andrew Henry Aurelio Funck"
+          ],
+          "author_ids": [
+            "person_f4871678e878f5f9cacc"
+          ],
+          "author_institutions": {
+            "Andrew Henry Aurelio Funck": [
+              "HEC Paris"
+            ]
+          },
+          "presenter": "Andrew Henry Aurelio Funck",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_16e062eac4c3977a88cf",
+          "time": "15:30 - 16:30"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-05",
+      "time": "15:30 - 16:30",
+      "room": null,
+      "venue": "Sciences Po, 27 Rue Saint Guillaume, 75007 Paris",
+      "session_id": "session_3095b58d673bf2c6ff54"
+    },
+    {
+      "session_title": "Conversation on AI, Polarization, and Democracy in Europe",
+      "papers": [
+        {
+          "title": "Conversation on AI, Polarization, and Democracy in Europe",
+          "authors": [
+            "Ruben Durante",
+            "Elliott Ash",
+            "Julia Cagé"
+          ],
+          "author_ids": [
+            "person_0c9bc2c0155a98471061",
+            "person_c48aa03be79bc0653262",
+            "person_c3aeaf7d661aeb55691e"
+          ],
+          "author_institutions": {
+            "Ruben Durante": [
+              "National University of Singapore",
+              "Universitat Pompeu Fabra",
+              "Barcelona School of Economics"
+            ],
+            "Elliott Ash": [
+              "ETH Zurich"
+            ],
+            "Julia Cagé": [
+              "Sciences Po"
+            ]
+          },
+          "presenter": null,
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_767c663de67c9057fae4",
+          "time": null
+        }
+      ],
+      "chair": "Ruben Durante",
+      "chair_institutions": [
+        "National University of Singapore",
+        "Universitat Pompeu Fabra",
+        "Barcelona School of Economics"
+      ],
+      "date": "2026-12-07",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_767c663de67c9057fae4"
+    },
+    {
+      "session_title": "Panel on the Future of Money and Finance in Europe",
+      "papers": [
+        {
+          "title": "Panel on the Future of Money and Finance in Europe",
+          "authors": [
+            "Panel on the Future of Money and Finance in Europe Opening remarks by Claudia Buch",
+            "Xavier Debrun",
+            "Tobias Adrian",
+            "Claudia Buch",
+            "Isabelle Mateos y Lago",
+            "Michael Theurer"
+          ],
+          "author_ids": [
+            "person_f6e7dc59ad8733d7a05a",
+            "person_771a237a3022eb86fae8",
+            "person_fb4492ab0cfa7ca3e8b4",
+            "person_2e67a44761a2612cf35f",
+            "person_1f2f902ff6c960dd88ee",
+            "person_147dd95cae5d411d6fef"
+          ],
+          "author_institutions": {
+            "Panel on the Future of Money and Finance in Europe Opening remarks by Claudia Buch": [
+              "Chair",
+              "Supervisory Board",
+              "European Central Bank"
+            ],
+            "Xavier Debrun": [
+              "Banque de France"
+            ],
+            "Tobias Adrian": [
+              "International Monetary Fund"
+            ],
+            "Claudia Buch": [
+              "Chair",
+              "Supervisory Board",
+              "European Central Bank"
+            ],
+            "Isabelle Mateos y Lago": [
+              "BNP Paribas",
+              "Associate Fellow"
+            ],
+            "Michael Theurer": [
+              "Deutsche Bundesbank"
+            ]
+          },
+          "presenter": null,
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_d94a240d5112d1dc807f",
+          "time": null
+        }
+      ],
+      "chair": "Xavier Debrun",
+      "chair_institutions": [
+        "Banque de France"
+      ],
+      "date": "2026-12-07",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_d94a240d5112d1dc807f"
+    },
+    {
+      "session_title": "Competition Policy RPN Session",
+      "papers": [
+        {
+          "title": "Mergers and the Demand for Protectionism",
+          "authors": [
+            "Felix Montag"
+          ],
+          "author_ids": [
+            "person_ffc55b0d99858269575c"
+          ],
+          "author_institutions": {
+            "Felix Montag": [
+              "New York University"
+            ]
+          },
+          "presenter": "Felix Montag",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_37aa5d7af68654115fe4",
+          "time": "08:45 - 09:45"
+        },
+        {
+          "title": "An Empirical Framework for Platform Markets",
+          "authors": [
+            "Lapo Filistrucchi",
+            "Tobias Klein"
+          ],
+          "author_ids": [
+            "person_7ceec213d559f05f82ad",
+            "person_ddee85e0c9f2850804b6"
+          ],
+          "author_institutions": {
+            "Lapo Filistrucchi": [
+              "University of Florence"
+            ],
+            "Tobias Klein": []
+          },
+          "presenter": "Lapo Filistrucchi",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_d14b3b1d41e80bdba80e",
+          "time": "08:45 - 09:45"
+        },
+        {
+          "title": "Demand Steering and Market Selection: Vertical Contracts and Algorithmic Allocation",
+          "authors": [
+            "Muxin Li",
+            "Ksenia Shakhgildyan"
+          ],
+          "author_ids": [
+            "person_0dd92ad27b749e96b45f",
+            "person_11ed8be058cc9650d4c4"
+          ],
+          "author_institutions": {
+            "Muxin Li": [
+              "Fudan University"
+            ],
+            "Ksenia Shakhgildyan": []
+          },
+          "presenter": "Muxin Li",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_0d5810a33e79aa248229",
+          "time": "08:45 - 09:45"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-07",
+      "time": "08:45 - 09:45",
+      "room": null,
+      "venue": "Banque de France, 31 Rue Croix des Petits Champs, 75001 Paris",
+      "session_id": "session_5ec4fc184940e3daa78c"
+    },
+    {
+      "session_title": "Media Plurality RPN Session",
+      "papers": [
+        {
+          "title": "AI Images, Trust and News Demand",
+          "authors": [
+            "Eleonora Alabrese",
+            "Maja Adena",
+            "Francesco Capozza",
+            "Isabelle Leader"
+          ],
+          "author_ids": [
+            "person_f1d13d12e530fb86e76a",
+            "person_0f14b3ddde0715ae21dc",
+            "person_0ca2209387fc6c9c8c9a",
+            "person_c7b75f801e1f676e9c5f"
+          ],
+          "author_institutions": {
+            "Eleonora Alabrese": [
+              "University of Bath"
+            ],
+            "Maja Adena": [],
+            "Francesco Capozza": [],
+            "Isabelle Leader": []
+          },
+          "presenter": "Eleonora Alabrese",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_8e232a4d4c3a46d407f9",
+          "time": "09:45 - 10:45"
+        },
+        {
+          "title": "Fact-Checking and Misinformation: Evidence from the Market Leader",
+          "authors": [
+            "Emeric Henry",
+            "Julia Cagé",
+            "Nathan Gallo",
+            "Moritz Hengel",
+            "Yuchen Huang"
+          ],
+          "author_ids": [
+            "person_d7b4e19fcd6aa690efc7",
+            "person_c3aeaf7d661aeb55691e",
+            "person_865a61a6051f223e7063",
+            "person_bb69a8bce9880674d5d2",
+            "person_5e166ef13fa7779f237c"
+          ],
+          "author_institutions": {
+            "Emeric Henry": [
+              "Sciences Po"
+            ],
+            "Julia Cagé": [],
+            "Nathan Gallo": [],
+            "Moritz Hengel": [],
+            "Yuchen Huang": []
+          },
+          "presenter": "Emeric Henry",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_fc96d0d3c3aa26fca5f8",
+          "time": "09:45 - 10:45"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-07",
+      "time": "09:45 - 10:45",
+      "room": null,
+      "venue": "Banque de France, 31 Rue Croix des Petits Champs, 75001 Paris",
+      "session_id": "session_5c1101cba9450ee0ed91"
+    },
+    {
+      "session_title": "Keynote: Esther Duflo",
+      "papers": [
+        {
+          "title": "Keynote: Esther Duflo",
+          "authors": [
+            "Esther Duflo"
+          ],
+          "author_ids": [
+            "person_63eb2e430d0b360a79db"
+          ],
+          "author_institutions": {
+            "Esther Duflo": [
+              "Abdul Latif Jameel Poverty Action Lab",
+              "Massachusetts Institute of Technology",
+              "University of Zurich"
+            ]
+          },
+          "presenter": null,
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_b3346f47a001f3311485",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_b3346f47a001f3311485"
+    },
+    {
+      "session_title": "Keynote: Ufuk Akcigit",
+      "papers": [
+        {
+          "title": "Keynote: Ufuk Akcigit",
+          "authors": [
+            "Ufuk Akcigit"
+          ],
+          "author_ids": [
+            "person_cd21576b02b8f53e00e6"
+          ],
+          "author_institutions": {
+            "Ufuk Akcigit": [
+              "Deputy Chief Economist",
+              "Director of Private Markets",
+              "World Bank Group"
+            ]
+          },
+          "presenter": null,
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_c7699d430778cdb9c527",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_c7699d430778cdb9c527"
+    },
+    {
+      "session_title": "Panel on the Future of Aid in the Context of Tight Budgets, Growing Development Gaps, and Private Sector Expectations",
+      "papers": [
+        {
+          "title": "Panel on the Future of Aid in the Context of Tight Budgets, Growing Development Gaps, and Private Sector Expectations",
+          "authors": [
+            "Private Sector Expectations Opening remarks by Eléonore Caroit",
+            "Martin Raiser",
+            "Ufuk Akcigit",
+            "Esther Duflo",
+            "Arancha González",
+            "Tristan-Aurel Mouline",
+            "Sérgio Pimenta"
+          ],
+          "author_ids": [
+            "person_baefe3fcfe5dfaa2a374",
+            "person_4af73da9973db1f2fd6b",
+            "person_cd21576b02b8f53e00e6",
+            "person_63eb2e430d0b360a79db",
+            "person_67607a03e8e418f35a12",
+            "person_b74db60ed2c0ff359439",
+            "person_b2d1edc86f2f39c8c8bd"
+          ],
+          "author_institutions": {
+            "Private Sector Expectations Opening remarks by Eléonore Caroit": [
+              "Minister Delegate for Francophonie",
+              "International Partnerships",
+              "French Nationals Abroad"
+            ],
+            "Martin Raiser": [
+              "Senior Representative for European Economic Cooperation",
+              "World Bank Group"
+            ],
+            "Ufuk Akcigit": [
+              "Deputy Chief Economist",
+              "Director of Private Markets",
+              "World Bank Group"
+            ],
+            "Esther Duflo": [
+              "Abdul Latif Jameel Poverty Action Lab",
+              "Massachusetts Institute of Technology",
+              "University of Zurich"
+            ],
+            "Arancha González": [
+              "Dean",
+              "Paris School of International Affairs",
+              "Sciences Po"
+            ],
+            "Tristan-Aurel Mouline": [
+              "Deputy Chief Executive Officer",
+              "Agence Française de Développement"
+            ],
+            "Sérgio Pimenta": [
+              "Africa50 Infrastructure Acceleration Fund"
+            ]
+          },
+          "presenter": null,
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_5b32d302775fae0bbc6b",
+          "time": null
+        }
+      ],
+      "chair": "Martin Raiser",
+      "chair_institutions": [
+        "Senior Representative for European Economic Cooperation",
+        "World Bank Group"
+      ],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_5b32d302775fae0bbc6b"
+    },
+    {
+      "session_title": "Poster: A Conductive Measure of Chinese Monetary Policy",
+      "papers": [
+        {
+          "title": "A Conductive Measure of Chinese Monetary Policy",
+          "authors": [
+            "Mahmut Ipek"
+          ],
+          "author_ids": [
+            "person_1f30c7e9029360758dfa"
+          ],
+          "author_institutions": {
+            "Mahmut Ipek": []
+          },
+          "presenter": "Mahmut Ipek",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_df65240825500091547d",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_df65240825500091547d"
+    },
+    {
+      "session_title": "Poster: Anchored expectations? Institutional and household demand for inflation protection",
+      "papers": [
+        {
+          "title": "Anchored expectations? Institutional and household demand for inflation protection",
+          "authors": [
+            "Francesco Brunamonti"
+          ],
+          "author_ids": [
+            "person_1a149326dc9efb188fee"
+          ],
+          "author_institutions": {
+            "Francesco Brunamonti": []
+          },
+          "presenter": "Francesco Brunamonti",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_fba14ffd39f60336985a",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_fba14ffd39f60336985a"
+    },
+    {
+      "session_title": "Poster: Bidding-up Treasuries: A New Theory for Asset Purchase Programs",
+      "papers": [
+        {
+          "title": "Bidding-up Treasuries: A New Theory for Asset Purchase Programs",
+          "authors": [
+            "Antonio Giribaldi"
+          ],
+          "author_ids": [
+            "person_2f5c4af25f9abce62e47"
+          ],
+          "author_institutions": {
+            "Antonio Giribaldi": []
+          },
+          "presenter": "Antonio Giribaldi",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_c08a3bc9db678ef9b4df",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_c08a3bc9db678ef9b4df"
+    },
+    {
+      "session_title": "Poster: Brainrot? The Effect of Short-Form Content on Long-Form Attention",
+      "papers": [
+        {
+          "title": "Brainrot? The Effect of Short-Form Content on Long-Form Attention",
+          "authors": [
+            "Adam Di Lizia"
+          ],
+          "author_ids": [
+            "person_c91ee4fbb750298680ef"
+          ],
+          "author_institutions": {
+            "Adam Di Lizia": []
+          },
+          "presenter": "Adam Di Lizia",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_f0b1778e5bf5a2f9fa13",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_f0b1778e5bf5a2f9fa13"
+    },
+    {
+      "session_title": "Poster: Climate Change, Labour Markets, and Wage Inequality",
+      "papers": [
+        {
+          "title": "Climate Change, Labour Markets, and Wage Inequality",
+          "authors": [
+            "Philipp Bothe"
+          ],
+          "author_ids": [
+            "person_e255487e07d360797ec1"
+          ],
+          "author_institutions": {
+            "Philipp Bothe": []
+          },
+          "presenter": "Philipp Bothe",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_917b8f695f4f7a037e5e",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_917b8f695f4f7a037e5e"
+    },
+    {
+      "session_title": "Poster: Coffeehouses and the Rise of Science",
+      "papers": [
+        {
+          "title": "Coffeehouses and the Rise of Science",
+          "authors": [
+            "Monir Bounadi"
+          ],
+          "author_ids": [
+            "person_cfc26c9b1259d50e2cc6"
+          ],
+          "author_institutions": {
+            "Monir Bounadi": []
+          },
+          "presenter": "Monir Bounadi",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_e0351d8ce28ed6d54f6a",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_e0351d8ce28ed6d54f6a"
+    },
+    {
+      "session_title": "Poster: Collateral Damage: Systematic Housing Risk and the Equity Extraction Gap",
+      "papers": [
+        {
+          "title": "Collateral Damage: Systematic Housing Risk and the Equity Extraction Gap",
+          "authors": [
+            "Aditya Khemka"
+          ],
+          "author_ids": [
+            "person_43018cd73a62bfa34de6"
+          ],
+          "author_institutions": {
+            "Aditya Khemka": []
+          },
+          "presenter": "Aditya Khemka",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_150686c175f4c33aba77",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_150686c175f4c33aba77"
+    },
+    {
+      "session_title": "Poster: Decentralized Autonomous Organizations and the Limits of Shareholder Democracy",
+      "papers": [
+        {
+          "title": "Decentralized Autonomous Organizations and the Limits of Shareholder Democracy",
+          "authors": [
+            "Romain Rossello"
+          ],
+          "author_ids": [
+            "person_dae1029e8d5c520168d7"
+          ],
+          "author_institutions": {
+            "Romain Rossello": []
+          },
+          "presenter": "Romain Rossello",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_e59af865a509c21b438c",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_e59af865a509c21b438c"
+    },
+    {
+      "session_title": "Poster: Doomscrolling: TikTok and News Consumption",
+      "papers": [
+        {
+          "title": "Doomscrolling: TikTok and News Consumption",
+          "authors": [
+            "Gísli Gylfason"
+          ],
+          "author_ids": [
+            "person_7cba2b72b76b6af15106"
+          ],
+          "author_institutions": {
+            "Gísli Gylfason": []
+          },
+          "presenter": "Gísli Gylfason",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_9f41a6d7416320d18f8f",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_9f41a6d7416320d18f8f"
+    },
+    {
+      "session_title": "Poster: Employment Protection and Consumption: Evidence from Italy",
+      "papers": [
+        {
+          "title": "Employment Protection and Consumption: Evidence from Italy",
+          "authors": [
+            "Nello Esposito"
+          ],
+          "author_ids": [
+            "person_2446b1ae102227b9dd0c"
+          ],
+          "author_institutions": {
+            "Nello Esposito": []
+          },
+          "presenter": "Nello Esposito",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_e7892259e1bca091791d",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_e7892259e1bca091791d"
+    },
+    {
+      "session_title": "Poster: Formality as a Financing Decision",
+      "papers": [
+        {
+          "title": "Formality as a Financing Decision",
+          "authors": [
+            "David Morales"
+          ],
+          "author_ids": [
+            "person_fc0254e740da47032239"
+          ],
+          "author_institutions": {
+            "David Morales": []
+          },
+          "presenter": "David Morales",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_8d6520bb4b50668cdaa3",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_8d6520bb4b50668cdaa3"
+    },
+    {
+      "session_title": "Poster: From Annual Income to Lifetime Emissions: A Lifecycle Theory of Carbon Inequality",
+      "papers": [
+        {
+          "title": "From Annual Income to Lifetime Emissions: A Lifecycle Theory of Carbon Inequality",
+          "authors": [
+            "Nicole Berr"
+          ],
+          "author_ids": [
+            "person_736fbf0c63fdd7a5c93a"
+          ],
+          "author_institutions": {
+            "Nicole Berr": []
+          },
+          "presenter": "Nicole Berr",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_c7543592bc014833a8e7",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_c7543592bc014833a8e7"
+    },
+    {
+      "session_title": "Poster: Introduction of minimum wage, Informality and Gender Inequality",
+      "papers": [
+        {
+          "title": "Introduction of minimum wage, Informality and Gender Inequality",
+          "authors": [
+            "Jeteesha Foollee"
+          ],
+          "author_ids": [
+            "person_b12d8fe607a56ffdb871"
+          ],
+          "author_institutions": {
+            "Jeteesha Foollee": []
+          },
+          "presenter": "Jeteesha Foollee",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_3e91668034994886c968",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_3e91668034994886c968"
+    },
+    {
+      "session_title": "Poster: Job-to-job Mobility, Outside Options, and Bargaining: a Machine Learning Approach",
+      "papers": [
+        {
+          "title": "Job-to-job Mobility, Outside Options, and Bargaining: a Machine Learning Approach",
+          "authors": [
+            "Pietro Leone Geuna"
+          ],
+          "author_ids": [
+            "person_fa08b63b6a971415c533"
+          ],
+          "author_institutions": {
+            "Pietro Leone Geuna": []
+          },
+          "presenter": "Pietro Leone Geuna",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_6a3ec8d2774c59bfeca1",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_6a3ec8d2774c59bfeca1"
+    },
+    {
+      "session_title": "Poster: Large Language Models as Priors for Randomized Experiments",
+      "papers": [
+        {
+          "title": "Large Language Models as Priors for Randomized Experiments",
+          "authors": [
+            "Alexis Perakis"
+          ],
+          "author_ids": [
+            "person_29822e6032404238b5c1"
+          ],
+          "author_institutions": {
+            "Alexis Perakis": []
+          },
+          "presenter": "Alexis Perakis",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_ec79058d9519605e3ec2",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_ec79058d9519605e3ec2"
+    },
+    {
+      "session_title": "Poster: On the Other Side of the Creek: Historical Exclusion, Neighborhood Ties, and Human Capital Gaps",
+      "papers": [
+        {
+          "title": "On the Other Side of the Creek: Historical Exclusion, Neighborhood Ties, and Human Capital Gaps",
+          "authors": [
+            "Guillermo Woo-Mora"
+          ],
+          "author_ids": [
+            "person_ac8bcc344a000adfa552"
+          ],
+          "author_institutions": {
+            "Guillermo Woo-Mora": []
+          },
+          "presenter": "Guillermo Woo-Mora",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_4f36badb683bb1b524d1",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_4f36badb683bb1b524d1"
+    },
+    {
+      "session_title": "Poster: Repeated procurement auctions with incumbents and mandatory switching",
+      "papers": [
+        {
+          "title": "Repeated procurement auctions with incumbents and mandatory switching",
+          "authors": [
+            "Augustus Smith"
+          ],
+          "author_ids": [
+            "person_4d421bb76b073988b445"
+          ],
+          "author_institutions": {
+            "Augustus Smith": []
+          },
+          "presenter": "Augustus Smith",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_06a0a333f42ea61c41cf",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_06a0a333f42ea61c41cf"
+    },
+    {
+      "session_title": "Poster: Stablecoins, CBDC, and Monetary Sovereignty",
+      "papers": [
+        {
+          "title": "Stablecoins, CBDC, and Monetary Sovereignty",
+          "authors": [
+            "Juan Pablo Ugarte Checura"
+          ],
+          "author_ids": [
+            "person_d3473ee1c25e64159934"
+          ],
+          "author_institutions": {
+            "Juan Pablo Ugarte Checura": []
+          },
+          "presenter": "Juan Pablo Ugarte Checura",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_17ea2120a3f262d0be1e",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_17ea2120a3f262d0be1e"
+    },
+    {
+      "session_title": "Poster: The Cost of Search before Job Loss",
+      "papers": [
+        {
+          "title": "The Cost of Search before Job Loss",
+          "authors": [
+            "Francesco Armillei"
+          ],
+          "author_ids": [
+            "person_9431e644c78ede818e72"
+          ],
+          "author_institutions": {
+            "Francesco Armillei": []
+          },
+          "presenter": "Francesco Armillei",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_3a6c4c392b7381096ece",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_3a6c4c392b7381096ece"
+    },
+    {
+      "session_title": "Poster: The Early Saver Catches the Low Rate: Mortgage Spreads and Life-Cycle Saving",
+      "papers": [
+        {
+          "title": "The Early Saver Catches the Low Rate: Mortgage Spreads and Life-Cycle Saving",
+          "authors": [
+            "Lea Fricke"
+          ],
+          "author_ids": [
+            "person_db93cf9ac5b43c1caf50"
+          ],
+          "author_institutions": {
+            "Lea Fricke": []
+          },
+          "presenter": "Lea Fricke",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_a885fea895e40c333803",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_a885fea895e40c333803"
+    },
+    {
+      "session_title": "Poster: The Impact of Conflict Resolution through Restorative Practices: Experimental Evidence from Schools in Bogotá",
+      "papers": [
+        {
+          "title": "The Impact of Conflict Resolution through Restorative Practices: Experimental Evidence from Schools in Bogotá",
+          "authors": [
+            "Oscar Mauricio Diaz Botia"
+          ],
+          "author_ids": [
+            "person_92a14e619371190f2ac4"
+          ],
+          "author_institutions": {
+            "Oscar Mauricio Diaz Botia": []
+          },
+          "presenter": "Oscar Mauricio Diaz Botia",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_500d1e0953f1b3f31f73",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_500d1e0953f1b3f31f73"
+    },
+    {
+      "session_title": "Poster: The Price of Goodwill: Foreign Aid and Media Narratives in Developing Countries",
+      "papers": [
+        {
+          "title": "The Price of Goodwill: Foreign Aid and Media Narratives in Developing Countries",
+          "authors": [
+            "Shang Yang"
+          ],
+          "author_ids": [
+            "person_654f8151acb8f2e35cef"
+          ],
+          "author_institutions": {
+            "Shang Yang": []
+          },
+          "presenter": "Shang Yang",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_797057ce330daea953ca",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_797057ce330daea953ca"
+    },
+    {
+      "session_title": "Poster: Too Old to Search? Age Structure and Price Dispersion in French Retail Fuel Markets",
+      "papers": [
+        {
+          "title": "Too Old to Search? Age Structure and Price Dispersion in French Retail Fuel Markets",
+          "authors": [
+            "Yuxuan Xu"
+          ],
+          "author_ids": [
+            "person_5af8397a7f890a01a39d"
+          ],
+          "author_institutions": {
+            "Yuxuan Xu": []
+          },
+          "presenter": "Yuxuan Xu",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_584a62c7521eca6973ca",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_584a62c7521eca6973ca"
+    },
+    {
+      "session_title": "Poster: Trade Policy and Gendered Labour Market Outcomes: Evidence from India's Textile Sector",
+      "papers": [
+        {
+          "title": "Trade Policy and Gendered Labour Market Outcomes: Evidence from India's Textile Sector",
+          "authors": [
+            "Aratrika Roy Chowdhury"
+          ],
+          "author_ids": [
+            "person_716b044e7dc67f838a30"
+          ],
+          "author_institutions": {
+            "Aratrika Roy Chowdhury": []
+          },
+          "presenter": "Aratrika Roy Chowdhury",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_cf4c869cfd56f3902008",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_cf4c869cfd56f3902008"
+    },
+    {
+      "session_title": "Poster: Weathering the Storm: The Impact of Flooding on Corporate M&A Activity",
+      "papers": [
+        {
+          "title": "Weathering the Storm: The Impact of Flooding on Corporate M&A Activity",
+          "authors": [
+            "Anggita Leviastuti"
+          ],
+          "author_ids": [
+            "person_779b2477686a9b3f0110"
+          ],
+          "author_institutions": {
+            "Anggita Leviastuti": []
+          },
+          "presenter": "Anggita Leviastuti",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_220fe57c9903b98562e5",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_220fe57c9903b98562e5"
+    },
+    {
+      "session_title": "Poster: When Is Aggregate Peer Information More Informative?",
+      "papers": [
+        {
+          "title": "When Is Aggregate Peer Information More Informative?",
+          "authors": [
+            "Kanying Xu"
+          ],
+          "author_ids": [
+            "person_f00243d2a923a1b3f7e2"
+          ],
+          "author_institutions": {
+            "Kanying Xu": []
+          },
+          "presenter": "Kanying Xu",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_4302bc6fefd7ff6c6c0f",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_4302bc6fefd7ff6c6c0f"
+    },
+    {
+      "session_title": "Poster: Who Votes and Who Wins? Income Shocks, Inequality, and Political Realignment",
+      "papers": [
+        {
+          "title": "Who Votes and Who Wins? Income Shocks, Inequality, and Political Realignment",
+          "authors": [
+            "Álvaro Zuniga-Cordero"
+          ],
+          "author_ids": [
+            "person_16dbd158346f55e4e8ed"
+          ],
+          "author_institutions": {
+            "Álvaro Zuniga-Cordero": []
+          },
+          "presenter": "Álvaro Zuniga-Cordero",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_877392ae513d9cc515a2",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_877392ae513d9cc515a2"
+    },
+    {
+      "session_title": "Poster: Women's political mobilization and gender roles",
+      "papers": [
+        {
+          "title": "Women's political mobilization and gender roles",
+          "authors": [
+            "Jade Ponsard"
+          ],
+          "author_ids": [
+            "person_73dbdd189d5969082eda"
+          ],
+          "author_institutions": {
+            "Jade Ponsard": []
+          },
+          "presenter": "Jade Ponsard",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_5cb71f448bcf58ff18de",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_5cb71f448bcf58ff18de"
+    },
+    {
+      "session_title": "Preventing Conflict: Policies for Peace RPN Session",
+      "papers": [
+        {
+          "title": "Economic Preferences Are Stable, Political Preferences Are Not: Evidence from Wartime Israel",
+          "authors": [
+            "Esteban Klor",
+            "Inbar Avni",
+            "Shahar Lahad",
+            "Asaf Zussman"
+          ],
+          "author_ids": [
+            "person_8014c6e21f9f6976fcb1",
+            "person_6ea24c7f6073610d3b23",
+            "person_57219e2ca869b23dd8f7",
+            "person_5d291608a91184a68b54"
+          ],
+          "author_institutions": {
+            "Esteban Klor": [
+              "Hebrew University of Jerusalem"
+            ],
+            "Inbar Avni": [],
+            "Shahar Lahad": [],
+            "Asaf Zussman": []
+          },
+          "presenter": "Esteban Klor",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_0ea69e7da04f1f61ca6c",
+          "time": "09:00 - 11:00"
+        },
+        {
+          "title": "Paying Not to Know: News Avoidance in Times of War",
+          "authors": [
+            "Ro’ee Levy",
+            "Moses Shayo",
+            "Guy Yanay"
+          ],
+          "author_ids": [
+            "person_0ee673c813864e4db5c7",
+            "person_788f908ff4782fb2083f",
+            "person_8e5da76a3479898f4170"
+          ],
+          "author_institutions": {
+            "Ro’ee Levy": [
+              "Tel Aviv University"
+            ],
+            "Moses Shayo": [],
+            "Guy Yanay": []
+          },
+          "presenter": "Ro’ee Levy",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_91c6bc3b74c175d65d93",
+          "time": "09:00 - 11:00"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "09:00 - 11:00",
+      "room": null,
+      "venue": "The World Bank, 66 avenue d'Iéna 75116 Paris",
+      "session_id": "session_947a2c8f748eefed3633"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Adam Di Lizia",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Brainrot? The Effect of Short-Form Content on Long-Form Attention"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_c91ee4fbb750298680ef"
+    },
+    {
+      "name": "Aditya Khemka",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Collateral Damage: Systematic Housing Risk and the Equity Extraction Gap"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_43018cd73a62bfa34de6"
+    },
+    {
+      "name": "Alex Copestake",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Banking with Stablecoins"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_84ae5d23ca15203234c7"
+    },
+    {
+      "name": "Alexander Ludwig",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Medical Expansion, Life Expectancy and Endogenous Directed Technical Change"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_eb47792837a582a66bbe"
+    },
+    {
+      "name": "Alexis Perakis",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Large Language Models as Priors for Randomized Experiments"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_29822e6032404238b5c1"
+    },
+    {
+      "name": "Andrea de Mauro",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Distress deferred? The impact of buy now pay later credit on consumer indebtedness and arrears"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_7d3b4c87f9c00946d75f"
+    },
+    {
+      "name": "Andreas Fuster",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Response of Debtors to Rate Changes"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_0d7fd5afe4d3265a63d7"
+    },
+    {
+      "name": "Andreas Hackethal",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Response of Debtors to Rate Changes"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_19c845556264c8fb439b"
+    },
+    {
+      "name": "Andrew Henry Aurelio Funck",
+      "institution": "HEC Paris",
+      "is_presenter": true,
+      "papers": [
+        "Human vs AI in Startup Evaluation: Evidence from HEC Incubateur"
+      ],
+      "institution_raw": "HEC Paris",
+      "institutions": [
+        "HEC Paris"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f4871678e878f5f9cacc"
+    },
+    {
+      "name": "Andrew Scott",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Prevention and Health Trajectories over the Life cycle"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_b3de82bab79fe3f0cd3b"
+    },
+    {
+      "name": "Anggita Leviastuti",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Weathering the Storm: The Impact of Flooding on Corporate M&A Activity"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_779b2477686a9b3f0110"
+    },
+    {
+      "name": "Anna Salomons",
+      "institution": [
+        "Tilburg University",
+        "Utrecht University"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Panel on AI Economics"
+      ],
+      "institution_raw": [
+        "Tilburg University",
+        "Utrecht University"
+      ],
+      "institutions": [
+        "Tilburg University",
+        "Utrecht University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "co-author"
+      ],
+      "person_id": "person_f46911992fef636696b9"
+    },
+    {
+      "name": "Antonio Giribaldi",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Bidding-up Treasuries: A New Theory for Asset Purchase Programs"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2f5c4af25f9abce62e47"
+    },
+    {
+      "name": "Arancha González",
+      "institution": [
+        "Dean",
+        "Paris School of International Affairs",
+        "Sciences Po"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Panel on the Future of Aid in the Context of Tight Budgets, Growing Development Gaps, and Private Sector Expectations"
+      ],
+      "institution_raw": [
+        "Dean",
+        "Paris School of International Affairs",
+        "Sciences Po"
+      ],
+      "institutions": [
+        "Dean",
+        "Paris School of International Affairs",
+        "Sciences Po"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_67607a03e8e418f35a12"
+    },
+    {
+      "name": "Aratrika Roy Chowdhury",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Trade Policy and Gendered Labour Market Outcomes: Evidence from India's Textile Sector"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_716b044e7dc67f838a30"
+    },
+    {
+      "name": "Asaf Zussman",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Economic Preferences Are Stable, Political Preferences Are Not: Evidence from Wartime Israel"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_5d291608a91184a68b54"
+    },
+    {
+      "name": "Athanasios Orphanides",
+      "institution": "Massachusetts Institute of Technology",
+      "is_presenter": false,
+      "papers": [
+        "The Challenges Facing the New ECB President and the Euro Area"
+      ],
+      "institution_raw": "Massachusetts Institute of Technology",
+      "institutions": [
+        "Massachusetts Institute of Technology"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_fd21b3427bf0a9ce1c53"
+    },
+    {
+      "name": "Augustus Smith",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Repeated procurement auctions with incumbents and mandatory switching"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_4d421bb76b073988b445"
+    },
+    {
+      "name": "Beatrice Weder di Mauro",
+      "institution": "Geneva Graduate Institute, President",
+      "is_presenter": false,
+      "papers": [
+        "Asia and Climate",
+        "Conversation on Financial Volatility and Global Risks"
+      ],
+      "institution_raw": "Geneva Graduate Institute, President",
+      "institutions": [
+        "Geneva Graduate Institute, President"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "co-author"
+      ],
+      "person_id": "person_5f81d281da553d46626a"
+    },
+    {
+      "name": "Ceyla Pazarbasioglu",
+      "institution": [
+        "Group of 30",
+        "Distinguished Fellow"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Conversation on Trade and Productivity"
+      ],
+      "institution_raw": [
+        "Group of 30",
+        "Distinguished Fellow"
+      ],
+      "institutions": [
+        "Group of 30",
+        "Distinguished Fellow"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "co-author"
+      ],
+      "person_id": "person_7a76bc9f909b69947375"
+    },
+    {
+      "name": "Chong-En Bai",
+      "institution": [
+        "Dean",
+        "Tsinghua University School of Economics, Management",
+        "Distinguished Fellow"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Global Imbalances"
+      ],
+      "institution_raw": [
+        "Dean",
+        "Tsinghua University School of Economics, Management",
+        "Distinguished Fellow"
+      ],
+      "institutions": [
+        "Dean",
+        "Tsinghua University School of Economics, Management",
+        "Distinguished Fellow"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_3011d58eac7d627acfbb"
+    },
+    {
+      "name": "Chris Giles",
+      "institution": "Financial Times",
+      "is_presenter": false,
+      "papers": [
+        "The Challenges Facing the New ECB President and the Euro Area"
+      ],
+      "institution_raw": "Financial Times",
+      "institutions": [
+        "Financial Times"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "co-author"
+      ],
+      "person_id": "person_9d55930596dc6f9d8c8e"
+    },
+    {
+      "name": "Christopher Firth",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Distress deferred? The impact of buy now pay later credit on consumer indebtedness and arrears"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_ebed0ff71407904b14ec"
+    },
+    {
+      "name": "Claudia Buch",
+      "institution": [
+        "Chair",
+        "Supervisory Board",
+        "European Central Bank"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Panel on the Future of Money and Finance in Europe"
+      ],
+      "institution_raw": [
+        "Chair",
+        "Supervisory Board",
+        "European Central Bank"
+      ],
+      "institutions": [
+        "Chair",
+        "Supervisory Board",
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_2e67a44761a2612cf35f"
+    },
+    {
+      "name": "Claudio Daminato",
+      "institution": "Lund University",
+      "is_presenter": true,
+      "papers": [
+        "Inherited Returns or Learned Skill? Evidence from Stock Portfolios"
+      ],
+      "institution_raw": "Lund University",
+      "institutions": [
+        "Lund University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_9fde2c73f49cdc7d27b1"
+    },
+    {
+      "name": "Cédric Tille",
+      "institution": "Geneva Graduate Institute",
+      "is_presenter": false,
+      "papers": [
+        "Global Imbalances"
+      ],
+      "institution_raw": "Geneva Graduate Institute",
+      "institutions": [
+        "Geneva Graduate Institute"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_cdeef6d7c7ab32a1c36e"
+    },
+    {
+      "name": "Dario Thürkauf",
+      "institution": "University of Basel",
+      "is_presenter": true,
+      "papers": [
+        "Fee Volatility and Strategic Attacks in Bitcoin Mining"
+      ],
+      "institution_raw": "University of Basel",
+      "institutions": [
+        "University of Basel"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_182c15a8d0c88b1f4aeb"
+    },
+    {
+      "name": "David Morales",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Formality as a Financing Decision"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_fc0254e740da47032239"
+    },
+    {
+      "name": "David Yanagizawa-Drott",
+      "institution": "University of Zurich",
+      "is_presenter": false,
+      "papers": [
+        "Panel on AI Economics"
+      ],
+      "institution_raw": "University of Zurich",
+      "institutions": [
+        "University of Zurich"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_df655a8d2156668f1533"
+    },
+    {
+      "name": "David Yermack",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Fee Volatility and Strategic Attacks in Bitcoin Mining"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_fd343cc2d04b3f5ed096"
+    },
+    {
+      "name": "Dirk Krueger",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Medical Expansion, Life Expectancy and Endogenous Directed Technical Change"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_70679e1ebfd91ac550f9"
+    },
+    {
+      "name": "Drew Johnston",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Social Ties and Residential Choice: Micro Evidence and Equilibrium Implications"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_96af8b8bf0c7807f512c"
+    },
+    {
+      "name": "Edwin Chan",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Distress deferred? The impact of buy now pay later credit on consumer indebtedness and arrears"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_d6ce139142eaad739d31"
+    },
+    {
+      "name": "Eleonora Alabrese",
+      "institution": "University of Bath",
+      "is_presenter": true,
+      "papers": [
+        "AI Images, Trust and News Demand"
+      ],
+      "institution_raw": "University of Bath",
+      "institutions": [
+        "University of Bath"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f1d13d12e530fb86e76a"
+    },
+    {
+      "name": "Elliott Ash",
+      "institution": "ETH Zurich",
+      "is_presenter": false,
+      "papers": [
+        "Conversation on AI, Polarization, and Democracy in Europe"
+      ],
+      "institution_raw": "ETH Zurich",
+      "institutions": [
+        "ETH Zurich"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_c48aa03be79bc0653262"
+    },
+    {
+      "name": "Emeric Henry",
+      "institution": "Sciences Po",
+      "is_presenter": true,
+      "papers": [
+        "Fact-Checking and Misinformation: Evidence from the Market Leader"
+      ],
+      "institution_raw": "Sciences Po",
+      "institutions": [
+        "Sciences Po"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d7b4e19fcd6aa690efc7"
+    },
+    {
+      "name": "Erik Berglöf",
+      "institution": "Stockholm School of Economics",
+      "is_presenter": false,
+      "papers": [
+        "Asia and Climate"
+      ],
+      "institution_raw": "Stockholm School of Economics",
+      "institutions": [
+        "Stockholm School of Economics"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_429661bf644c86b651f2"
+    },
+    {
+      "name": "Ernesto Tiburcio",
+      "institution": "University of California, Berkeley",
+      "is_presenter": true,
+      "papers": [
+        "Immigration and the political behaviour of immigrant-background Americans"
+      ],
+      "institution_raw": "University of California, Berkeley",
+      "institutions": [
+        "University of California, Berkeley"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_88adf121220725d3c98a"
+    },
+    {
+      "name": "Esteban Klor",
+      "institution": "Hebrew University of Jerusalem",
+      "is_presenter": true,
+      "papers": [
+        "Economic Preferences Are Stable, Political Preferences Are Not: Evidence from Wartime Israel"
+      ],
+      "institution_raw": "Hebrew University of Jerusalem",
+      "institutions": [
+        "Hebrew University of Jerusalem"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_8014c6e21f9f6976fcb1"
+    },
+    {
+      "name": "Esther Duflo",
+      "institution": [
+        "Abdul Latif Jameel Poverty Action Lab",
+        "Massachusetts Institute of Technology",
+        "University of Zurich"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Keynote: Esther Duflo",
+        "Panel on the Future of Aid in the Context of Tight Budgets, Growing Development Gaps, and Private Sector Expectations"
+      ],
+      "institution_raw": [
+        "Abdul Latif Jameel Poverty Action Lab",
+        "Massachusetts Institute of Technology",
+        "University of Zurich"
+      ],
+      "institutions": [
+        "Abdul Latif Jameel Poverty Action Lab",
+        "Massachusetts Institute of Technology",
+        "University of Zurich"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_63eb2e430d0b360a79db"
+    },
+    {
+      "name": "Etienne Bacher",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Do anti-immigration attitudes discourage immigration? Evidence from a new instrument"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_7ecccd9155736afd2fa4"
+    },
+    {
+      "name": "Fabian Schär",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Fee Volatility and Strategic Attacks in Bitcoin Mining"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_c1d079d1cf9c2e77a761"
+    },
+    {
+      "name": "Felix Montag",
+      "institution": "New York University",
+      "is_presenter": true,
+      "papers": [
+        "Mergers and the Demand for Protectionism"
+      ],
+      "institution_raw": "New York University",
+      "institutions": [
+        "New York University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ffc55b0d99858269575c"
+    },
+    {
+      "name": "Francesco Armillei",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "The Cost of Search before Job Loss"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_9431e644c78ede818e72"
+    },
+    {
+      "name": "Francesco Brunamonti",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Anchored expectations? Institutional and household demand for inflation protection"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_1a149326dc9efb188fee"
+    },
+    {
+      "name": "Francesco Capozza",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "AI Images, Trust and News Demand"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_0ca2209387fc6c9c8c9a"
+    },
+    {
+      "name": "Gilles Chemla",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Digital Ownership: The Tokenization of Real-World Assets"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_87bdf89f0c83696c47eb"
+    },
+    {
+      "name": "Giovanni Dell’Arricia",
+      "institution": "International Monetary Fund",
+      "is_presenter": true,
+      "papers": [
+        "Banking with Stablecoins"
+      ],
+      "institution_raw": "International Monetary Fund",
+      "institutions": [
+        "International Monetary Fund"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_941deb153ece5f4c600a"
+    },
+    {
+      "name": "Guillermo Woo-Mora",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "On the Other Side of the Creek: Historical Exclusion, Neighborhood Ties, and Human Capital Gaps"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ac8bcc344a000adfa552"
+    },
+    {
+      "name": "Guy Yanay",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Paying Not to Know: News Avoidance in Times of War"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_8e5da76a3479898f4170"
+    },
+    {
+      "name": "Gísli Gylfason",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Doomscrolling: TikTok and News Consumption"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_7cba2b72b76b6af15106"
+    },
+    {
+      "name": "Haizhou Huang",
+      "institution": [
+        "External Member",
+        "Monetary Policy Committee",
+        "People's Bank of China"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Asia and Climate"
+      ],
+      "institution_raw": [
+        "External Member",
+        "Monetary Policy Committee",
+        "People's Bank of China"
+      ],
+      "institutions": [
+        "External Member",
+        "Monetary Policy Committee",
+        "People's Bank of China"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_08b9b72f04b620155cd5"
+    },
+    {
+      "name": "Helena Norrgren",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Distress deferred? The impact of buy now pay later credit on consumer indebtedness and arrears"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_e67f3f192f53c671149b"
+    },
+    {
+      "name": "Hillel Rapoport",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Do anti-immigration attitudes discourage immigration? Evidence from a new instrument"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_4e1b6d03a844bb0ca429"
+    },
+    {
+      "name": "Inbar Avni",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Economic Preferences Are Stable, Political Preferences Are Not: Evidence from Wartime Israel"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_6ea24c7f6073610d3b23"
+    },
+    {
+      "name": "Isabelle Leader",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "AI Images, Trust and News Demand"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_c7b75f801e1f676e9c5f"
+    },
+    {
+      "name": "Isabelle Mateos y Lago",
+      "institution": [
+        "BNP Paribas",
+        "Associate Fellow"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Panel on the Future of Money and Finance in Europe"
+      ],
+      "institution_raw": [
+        "BNP Paribas",
+        "Associate Fellow"
+      ],
+      "institutions": [
+        "BNP Paribas",
+        "Associate Fellow"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_1f2f902ff6c960dd88ee"
+    },
+    {
+      "name": "Itai Agur",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Banking with Stablecoins"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_1bcf3018d0f9d790bbfa"
+    },
+    {
+      "name": "Jade Ponsard",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Women's political mobilization and gender roles"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_73dbdd189d5969082eda"
+    },
+    {
+      "name": "Javier Fernández-Blanco",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Unequal Lives, Unequal Benefits: Life Expectancy and Social Security Rules"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_fbf27c987cbd00376bfe"
+    },
+    {
+      "name": "Jean-Charles Bricongne",
+      "institution": "Banque de France",
+      "is_presenter": false,
+      "papers": [
+        "Panel on AI Economics"
+      ],
+      "institution_raw": "Banque de France",
+      "institutions": [
+        "Banque de France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_99e64e84a8c6be606b4d"
+    },
+    {
+      "name": "Jeromin Zettelmeyer",
+      "institution": "Bruegel",
+      "is_presenter": false,
+      "papers": [
+        "Global Imbalances"
+      ],
+      "institution_raw": "Bruegel",
+      "institutions": [
+        "Bruegel"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "co-author"
+      ],
+      "person_id": "person_be093886aff222535041"
+    },
+    {
+      "name": "Jesal D. Sheth",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Distress deferred? The impact of buy now pay later credit on consumer indebtedness and arrears"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_68292328afafd7622e1e"
+    },
+    {
+      "name": "Jeteesha Foollee",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Introduction of minimum wage, Informality and Gender Inequality"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_b12d8fe607a56ffdb871"
+    },
+    {
+      "name": "Johannes Spinnewijn",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Prevention and Health Trajectories over the Life cycle"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_87c22bbc64b383ba8add"
+    },
+    {
+      "name": "John Van Reenen",
+      "institution": "London School of Economics",
+      "is_presenter": false,
+      "papers": [
+        "Conversation on Trade and Productivity"
+      ],
+      "institution_raw": "London School of Economics",
+      "institutions": [
+        "London School of Economics"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_4753794ac20abbe6a8a4"
+    },
+    {
+      "name": "Jonathan Shaw",
+      "institution": [
+        "Financial Conduct Authority",
+        "Institute for Fiscal Studies"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Distress deferred? The impact of buy now pay later credit on consumer indebtedness and arrears"
+      ],
+      "institution_raw": [
+        "Financial Conduct Authority",
+        "Institute for Fiscal Studies"
+      ],
+      "institutions": [
+        "Financial Conduct Authority",
+        "Institute for Fiscal Studies"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_3f59b1d7cf707c937634"
+    },
+    {
+      "name": "Joshua Gans",
+      "institution": "University of Toronto",
+      "is_presenter": false,
+      "papers": [
+        "Panel on AI Economics"
+      ],
+      "institution_raw": "University of Toronto",
+      "institutions": [
+        "University of Toronto"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_9f86b6bd5ee4214ab301"
+    },
+    {
+      "name": "Juan Pablo Ugarte Checura",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Stablecoins, CBDC, and Monetary Sovereignty"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d3473ee1c25e64159934"
+    },
+    {
+      "name": "Julia Cagé",
+      "institution": "Sciences Po",
+      "is_presenter": false,
+      "papers": [
+        "Conversation on AI, Polarization, and Democracy in Europe",
+        "Fact-Checking and Misinformation: Evidence from the Market Leader"
+      ],
+      "institution_raw": "Sciences Po",
+      "institutions": [
+        "Sciences Po"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_c3aeaf7d661aeb55691e"
+    },
+    {
+      "name": "Julian Ashwin",
+      "institution": "Maastricht University",
+      "is_presenter": true,
+      "papers": [
+        "Prevention and Health Trajectories over the Life cycle"
+      ],
+      "institution_raw": "Maastricht University",
+      "institutions": [
+        "Maastricht University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2ec640b2ed70d699e53a"
+    },
+    {
+      "name": "Kanying Xu",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "When Is Aggregate Peer Information More Informative?"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f00243d2a923a1b3f7e2"
+    },
+    {
+      "name": "Katrin Tinn",
+      "institution": "McGill University",
+      "is_presenter": true,
+      "papers": [
+        "Digital Ownership: The Tokenization of Real-World Assets"
+      ],
+      "institution_raw": "McGill University",
+      "institutions": [
+        "McGill University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_57c787847dc67dac339e"
+    },
+    {
+      "name": "Kaveh Majlesi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Inherited Returns or Learned Skill? Evidence from Stock Portfolios"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_731df547942f5ff2478c"
+    },
+    {
+      "name": "Klaus Adam",
+      "institution": "University of Mannheim",
+      "is_presenter": false,
+      "papers": [
+        "The Challenges Facing the New ECB President and the Euro Area"
+      ],
+      "institution_raw": "University of Mannheim",
+      "institutions": [
+        "University of Mannheim"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_3c5c38b305c1b83f0bac"
+    },
+    {
+      "name": "Ksenia Shakhgildyan",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Demand Steering and Market Selection: Vertical Contracts and Algorithmic Allocation"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_11ed8be058cc9650d4c4"
+    },
+    {
+      "name": "Lapo Filistrucchi",
+      "institution": "University of Florence",
+      "is_presenter": true,
+      "papers": [
+        "An Empirical Framework for Platform Markets"
+      ],
+      "institution_raw": "University of Florence",
+      "institutions": [
+        "University of Florence"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_7ceec213d559f05f82ad"
+    },
+    {
+      "name": "Lea Fricke",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "The Early Saver Catches the Low Rate: Mortgage Spreads and Life-Cycle Saving"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_db93cf9ac5b43c1caf50"
+    },
+    {
+      "name": "Leon Heutsch",
+      "institution": "University of Lausanne",
+      "is_presenter": true,
+      "papers": [
+        "The Medical Expansion, Life Expectancy and Endogenous Directed Technical Change"
+      ],
+      "institution_raw": "University of Lausanne",
+      "institutions": [
+        "University of Lausanne"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_45aced61c387178a217d"
+    },
+    {
+      "name": "Lucrezia Reichlin",
+      "institution": "London Business School",
+      "is_presenter": false,
+      "papers": [
+        "The Challenges Facing the New ECB President and the Euro Area"
+      ],
+      "institution_raw": "London Business School",
+      "institutions": [
+        "London Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_d3f8e30584d9b93a7624"
+    },
+    {
+      "name": "Mahmut Ipek",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "A Conductive Measure of Chinese Monetary Policy"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_1f30c7e9029360758dfa"
+    },
+    {
+      "name": "Maja Adena",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "AI Images, Trust and News Demand"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_0f14b3ddde0715ae21dc"
+    },
+    {
+      "name": "Mar Reguant",
+      "institution": [
+        "IAE-CSIC",
+        "Barcelona School of Economics",
+        "Northwestern University"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Asia and Climate"
+      ],
+      "institution_raw": [
+        "IAE-CSIC",
+        "Barcelona School of Economics",
+        "Northwestern University"
+      ],
+      "institutions": [
+        "IAE-CSIC",
+        "Barcelona School of Economics",
+        "Northwestern University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_c2ab03c8d21119697116"
+    },
+    {
+      "name": "Mara Squiccarini",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Church, State, and Education: School Funding and the Assimilation of Catholic Immigrants in the U.S."
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_fbe0b53465ad1b3967dd"
+    },
+    {
+      "name": "Marco Reuter",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Banking with Stablecoins"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_29f8a449e6782e7726ad"
+    },
+    {
+      "name": "Marco Tabellini",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Church, State, and Education: School Funding and the Assimilation of Catholic Immigrants in the U.S.",
+        "Immigration and the political behaviour of immigrant-background Americans"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_d1cf7a5c8916ce16a96a"
+    },
+    {
+      "name": "Mark Mitchell",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Distress deferred? The impact of buy now pay later credit on consumer indebtedness and arrears"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_83c5437d01bc03240594"
+    },
+    {
+      "name": "Marta Dominguez Jimenez",
+      "institution": "CEMFI",
+      "is_presenter": true,
+      "papers": [
+        "The demographic origins of premature deindustrialization"
+      ],
+      "institution_raw": "CEMFI",
+      "institutions": [
+        "CEMFI"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_8264e1c5c7a75cd564b8"
+    },
+    {
+      "name": "Martin Koenen",
+      "institution": "IIES Stockholm University",
+      "is_presenter": true,
+      "papers": [
+        "Social Ties and Residential Choice: Micro Evidence and Equilibrium Implications"
+      ],
+      "institution_raw": "IIES Stockholm University",
+      "institutions": [
+        "IIES Stockholm University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_758742ca0cb289863663"
+    },
+    {
+      "name": "Martin Raiser",
+      "institution": [
+        "Senior Representative for European Economic Cooperation",
+        "World Bank Group"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Panel on the Future of Aid in the Context of Tight Budgets, Growing Development Gaps, and Private Sector Expectations"
+      ],
+      "institution_raw": [
+        "Senior Representative for European Economic Cooperation",
+        "World Bank Group"
+      ],
+      "institutions": [
+        "Senior Representative for European Economic Cooperation",
+        "World Bank Group"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "co-author"
+      ],
+      "person_id": "person_4af73da9973db1f2fd6b"
+    },
+    {
+      "name": "Michael Theurer",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": false,
+      "papers": [
+        "Panel on the Future of Money and Finance in Europe"
+      ],
+      "institution_raw": "Deutsche Bundesbank",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_147dd95cae5d411d6fef"
+    },
+    {
+      "name": "Michael Weber",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Response of Debtors to Rate Changes"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_68f7655a00f8ffb70d6c"
+    },
+    {
+      "name": "Michel Beine",
+      "institution": "University of Luxembourg",
+      "is_presenter": true,
+      "papers": [
+        "Do anti-immigration attitudes discourage immigration? Evidence from a new instrument"
+      ],
+      "institution_raw": "University of Luxembourg",
+      "institutions": [
+        "University of Luxembourg"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_1f6c2880baabc0df5a32"
+    },
+    {
+      "name": "Minouche Shafik",
+      "institution": [
+        "London School of Economics",
+        "House of Lords",
+        "Distinguished Fellow"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Panel on AI Economics"
+      ],
+      "institution_raw": [
+        "London School of Economics",
+        "House of Lords",
+        "Distinguished Fellow"
+      ],
+      "institutions": [
+        "London School of Economics",
+        "House of Lords",
+        "Distinguished Fellow"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_ef493f50d725369bb4c4"
+    },
+    {
+      "name": "Monir Bounadi",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Coffeehouses and the Rise of Science"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_cfc26c9b1259d50e2cc6"
+    },
+    {
+      "name": "Moritz Hengel",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Fact-Checking and Misinformation: Evidence from the Market Leader"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_bb69a8bce9880674d5d2"
+    },
+    {
+      "name": "Moses Shayo",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Paying Not to Know: News Avoidance in Times of War"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_788f908ff4782fb2083f"
+    },
+    {
+      "name": "Muxin Li",
+      "institution": "Fudan University",
+      "is_presenter": true,
+      "papers": [
+        "Demand Steering and Market Selection: Vertical Contracts and Algorithmic Allocation"
+      ],
+      "institution_raw": "Fudan University",
+      "institutions": [
+        "Fudan University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_0dd92ad27b749e96b45f"
+    },
+    {
+      "name": "Nathan Gallo",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Fact-Checking and Misinformation: Evidence from the Market Leader"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_865a61a6051f223e7063"
+    },
+    {
+      "name": "Nello Esposito",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Employment Protection and Consumption: Evidence from Italy"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2446b1ae102227b9dd0c"
+    },
+    {
+      "name": "Nicole Berr",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "From Annual Income to Lifetime Emissions: A Lifecycle Theory of Carbon Inequality"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_736fbf0c63fdd7a5c93a"
+    },
+    {
+      "name": "Oscar Mauricio Diaz Botia",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "The Impact of Conflict Resolution through Restorative Practices: Experimental Evidence from Schools in Bogotá"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_92a14e619371190f2ac4"
+    },
+    {
+      "name": "Panel on the Future of Money and Finance in Europe Opening remarks by Claudia Buch",
+      "institution": [
+        "Chair",
+        "Supervisory Board",
+        "European Central Bank"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Panel on the Future of Money and Finance in Europe"
+      ],
+      "institution_raw": [
+        "Chair",
+        "Supervisory Board",
+        "European Central Bank"
+      ],
+      "institutions": [
+        "Chair",
+        "Supervisory Board",
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_f6e7dc59ad8733d7a05a"
+    },
+    {
+      "name": "Patrick Bolton",
+      "institution": [
+        "Columbia University",
+        "Imperial College London"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Asia and Climate"
+      ],
+      "institution_raw": [
+        "Columbia University",
+        "Imperial College London"
+      ],
+      "institutions": [
+        "Columbia University",
+        "Imperial College London"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_9e68df1b1656c5aa4faf"
+    },
+    {
+      "name": "Petter Lundborg",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Inherited Returns or Learned Skill? Evidence from Stock Portfolios"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_801205406c39e8f07406"
+    },
+    {
+      "name": "Philip Lane",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "Conversation on Financial Volatility and Global Risks"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_b6470098431eb5f45ea9"
+    },
+    {
+      "name": "Philip Schnorpfeil",
+      "institution": "Goethe University Frankfurt",
+      "is_presenter": true,
+      "papers": [
+        "The Response of Debtors to Rate Changes"
+      ],
+      "institution_raw": "Goethe University Frankfurt",
+      "institutions": [
+        "Goethe University Frankfurt"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f1559ef5d506a7ac4656"
+    },
+    {
+      "name": "Philipp Bothe",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Climate Change, Labour Markets, and Wage Inequality"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e255487e07d360797ec1"
+    },
+    {
+      "name": "Pierre-Olivier Gourinchas",
+      "institution": "University of California, Berkeley",
+      "is_presenter": false,
+      "papers": [
+        "Global Imbalances"
+      ],
+      "institution_raw": "University of California, Berkeley",
+      "institutions": [
+        "University of California, Berkeley"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_7739a7cb105060706d24"
+    },
+    {
+      "name": "Pietro Leone Geuna",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Job-to-job Mobility, Outside Options, and Bargaining: a Machine Learning Approach"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_fa08b63b6a971415c533"
+    },
+    {
+      "name": "Private Sector Expectations Opening remarks by Eléonore Caroit",
+      "institution": [
+        "Minister Delegate for Francophonie",
+        "International Partnerships",
+        "French Nationals Abroad"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Panel on the Future of Aid in the Context of Tight Budgets, Growing Development Gaps, and Private Sector Expectations"
+      ],
+      "institution_raw": [
+        "Minister Delegate for Francophonie",
+        "International Partnerships",
+        "French Nationals Abroad"
+      ],
+      "institutions": [
+        "Minister Delegate for Francophonie",
+        "International Partnerships",
+        "French Nationals Abroad"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_baefe3fcfe5dfaa2a374"
+    },
+    {
+      "name": "Raymond Kluender",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Mental Accounting for Credit: Evidence from a Large-Scale Credit-Limit Experiment"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_6f8076a29f083a803676"
+    },
+    {
+      "name": "Richard Baldwin",
+      "institution": "IMD Business School",
+      "is_presenter": false,
+      "papers": [
+        "Conversation on Trade and Productivity"
+      ],
+      "institution_raw": "IMD Business School",
+      "institutions": [
+        "IMD Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_681f16ec54dadd1df643"
+    },
+    {
+      "name": "Romain Rossello",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Decentralized Autonomous Organizations and the Limits of Shareholder Democracy"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_dae1029e8d5c520168d7"
+    },
+    {
+      "name": "Ro’ee Levy",
+      "institution": "Tel Aviv University",
+      "is_presenter": true,
+      "papers": [
+        "Paying Not to Know: News Avoidance in Times of War"
+      ],
+      "institution_raw": "Tel Aviv University",
+      "institutions": [
+        "Tel Aviv University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_0ee673c813864e4db5c7"
+    },
+    {
+      "name": "Ruben Durante",
+      "institution": [
+        "National University of Singapore",
+        "Universitat Pompeu Fabra",
+        "Barcelona School of Economics"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Conversation on AI, Polarization, and Democracy in Europe"
+      ],
+      "institution_raw": [
+        "National University of Singapore",
+        "Universitat Pompeu Fabra",
+        "Barcelona School of Economics"
+      ],
+      "institutions": [
+        "National University of Singapore",
+        "Universitat Pompeu Fabra",
+        "Barcelona School of Economics"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "co-author"
+      ],
+      "person_id": "person_0c9bc2c0155a98471061"
+    },
+    {
+      "name": "Sam Hainsworth",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Distress deferred? The impact of buy now pay later credit on consumer indebtedness and arrears"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_1cf3dbb3b9ee93260c55"
+    },
+    {
+      "name": "Sean Higgins",
+      "institution": "Northwestern University",
+      "is_presenter": true,
+      "papers": [
+        "Mental Accounting for Credit: Evidence from a Large-Scale Credit-Limit Experiment"
+      ],
+      "institution_raw": "Northwestern University",
+      "institutions": [
+        "Northwestern University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_abc8cec3ee3a78d3d3c8"
+    },
+    {
+      "name": "Shahar Lahad",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Economic Preferences Are Stable, Political Preferences Are Not: Evidence from Wartime Israel"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_57219e2ca869b23dd8f7"
+    },
+    {
+      "name": "Shang Yang",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "The Price of Goodwill: Foreign Aid and Media Narratives in Developing Countries"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_654f8151acb8f2e35cef"
+    },
+    {
+      "name": "Signe Krogstrup",
+      "institution": "Danmarks Nationalbank",
+      "is_presenter": false,
+      "papers": [
+        "Global Imbalances"
+      ],
+      "institution_raw": "Danmarks Nationalbank",
+      "institutions": [
+        "Danmarks Nationalbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_28dbe7a25daf286706de"
+    },
+    {
+      "name": "Stefano Gagliarducci",
+      "institution": "Yale University",
+      "is_presenter": true,
+      "papers": [
+        "Church, State, and Education: School Funding and the Assimilation of Catholic Immigrants in the U.S."
+      ],
+      "institution_raw": "Yale University",
+      "institutions": [
+        "Yale University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_b80a5a39c092403d7972"
+    },
+    {
+      "name": "Sérgio Pimenta",
+      "institution": "Africa50 Infrastructure Acceleration Fund",
+      "is_presenter": false,
+      "papers": [
+        "Panel on the Future of Aid in the Context of Tight Budgets, Growing Development Gaps, and Private Sector Expectations"
+      ],
+      "institution_raw": "Africa50 Infrastructure Acceleration Fund",
+      "institutions": [
+        "Africa50 Infrastructure Acceleration Fund"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_b2d1edc86f2f39c8c8bd"
+    },
+    {
+      "name": "Tobias Adrian",
+      "institution": "International Monetary Fund",
+      "is_presenter": false,
+      "papers": [
+        "Conversation on Financial Volatility and Global Risks",
+        "Panel on the Future of Money and Finance in Europe"
+      ],
+      "institution_raw": "International Monetary Fund",
+      "institutions": [
+        "International Monetary Fund"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_fb4492ab0cfa7ca3e8b4"
+    },
+    {
+      "name": "Tobias Klein",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "An Empirical Framework for Platform Markets"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_ddee85e0c9f2850804b6"
+    },
+    {
+      "name": "Tristan-Aurel Mouline",
+      "institution": [
+        "Deputy Chief Executive Officer",
+        "Agence Française de Développement"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Panel on the Future of Aid in the Context of Tight Budgets, Growing Development Gaps, and Private Sector Expectations"
+      ],
+      "institution_raw": [
+        "Deputy Chief Executive Officer",
+        "Agence Française de Développement"
+      ],
+      "institutions": [
+        "Deputy Chief Executive Officer",
+        "Agence Française de Développement"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_b74db60ed2c0ff359439"
+    },
+    {
+      "name": "Ufuk Akcigit",
+      "institution": [
+        "Deputy Chief Economist",
+        "Director of Private Markets",
+        "World Bank Group"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Keynote: Ufuk Akcigit",
+        "Panel on the Future of Aid in the Context of Tight Budgets, Growing Development Gaps, and Private Sector Expectations"
+      ],
+      "institution_raw": [
+        "Deputy Chief Economist",
+        "Director of Private Markets",
+        "World Bank Group"
+      ],
+      "institutions": [
+        "Deputy Chief Economist",
+        "Director of Private Markets",
+        "World Bank Group"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_cd21576b02b8f53e00e6"
+    },
+    {
+      "name": "Vasiliki Fouka",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Immigration and the political behaviour of immigrant-background Americans"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_92e25ea597d2b9ac2c55"
+    },
+    {
+      "name": "Virginia Gianinazzi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Response of Debtors to Rate Changes"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_95b31e07e45612178dc5"
+    },
+    {
+      "name": "Virginia Sánchez-Marcos",
+      "institution": "Universidad de Cantabria",
+      "is_presenter": true,
+      "papers": [
+        "Unequal Lives, Unequal Benefits: Life Expectancy and Social Security Rules"
+      ],
+      "institution_raw": "Universidad de Cantabria",
+      "institutions": [
+        "Universidad de Cantabria"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e60fb1109ce12c149807"
+    },
+    {
+      "name": "Xavier Debrun",
+      "institution": "Banque de France",
+      "is_presenter": false,
+      "papers": [
+        "Panel on the Future of Money and Finance in Europe"
+      ],
+      "institution_raw": "Banque de France",
+      "institutions": [
+        "Banque de France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "co-author"
+      ],
+      "person_id": "person_771a237a3022eb86fae8"
+    },
+    {
+      "name": "Yannis Kastis",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Prevention and Health Trajectories over the Life cycle"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_afa796016b012172387e"
+    },
+    {
+      "name": "Yuchen Huang",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Fact-Checking and Misinformation: Evidence from the Market Leader"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_5e166ef13fa7779f237c"
+    },
+    {
+      "name": "Yuxuan Xu",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Too Old to Search? Age Structure and Price Dispersion in French Retail Fuel Markets"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_5af8397a7f890a01a39d"
+    },
+    {
+      "name": "Álvaro Zuniga-Cordero",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Who Votes and Who Wins? Income Shocks, Inequality, and Political Realignment"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_16dbd158346f55e4e8ed"
+    }
+  ]
 }

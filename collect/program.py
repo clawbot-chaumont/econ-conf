@@ -1,0 +1,604 @@
+"""Polite program capture for every registered edition (Stage 1).
+
+The collector fetches each edition's registered programme source, follows
+program-relevant links on the same host, and archives every byte content-addressed
+under ``data/raw/<edition_id>/``. It never interprets paper/session content: field
+extraction belongs to :mod:`extract`.
+
+Usage::
+
+    python -m collect.program --edition aea-2026 --ignore-robots
+    python -m collect.program --all --exclude efa-2026 --ignore-robots --delay 1.0
+
+A per-edition report is written to ``data/raw/<edition_id>/fetch-runs/``; the
+aggregate report is written to ``data/outputs/rescrape/``.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from dataclasses import dataclass
+from datetime import date, timedelta
+from pathlib import Path
+from urllib.parse import urljoin, urlparse
+
+import yaml
+
+from collect.archive import (
+    DEFAULT_ARCHIVE_ROOT,
+    USER_AGENT,
+    archive_page,
+    now_iso,
+    write_run_report,
+)
+from collect.conftool import PoliteFetcher, crawl
+
+DEFAULT_REGISTRY = Path("registry/conferences.yaml")
+DEFAULT_REPORT_DIR = Path("data/outputs/rescrape")
+MIN_USABLE_BYTES = 2000
+
+#: Programme sources that are not (or no longer) the registry ``program_url``.
+#: Every entry records the evidence so a substitution is never silent.
+SOURCE_OVERRIDES: dict[str, dict] = {
+    "aea-2026": {
+        "extra_urls": ["https://www.aeaweb.org/conf2026/preliminary/search/index"],
+        "reason": (
+            "the /conference/2026/program page renders only the first 50 sessions; the "
+            "site's own search endpoint returns the complete formatted listing "
+            "(documented in data/conferences/aea2026/scrape_aea.py)"
+        ),
+    },
+    "eea-2026": {
+        "program_url": "https://eea-esem-congresses.org/full-programme",
+        "reason": (
+            "registry program_url https://eea2026.org/ does not resolve (DNS NXDOMAIN "
+            "on 2026-12-05); the live programme is the one referenced by "
+            "data/conferences/eea2026/eea_scraper_v3.py"
+        ),
+    },
+    "ifabs-2026": {
+        "conftool_base": "https://www.conftool.com/ifabs2026-london",
+        "reason": "ConfTool base taken from data/conferences/ifabs2026/scrape_ifabs.py",
+    },
+    "sfs-2026": {
+        "conftool_base": "https://www.conftool.com/sfs-cavalcade-2026",
+        "reason": (
+            "registry program_url is the host society page; the legacy normalized "
+            "metadata records the ConfTool programme at "
+            "https://www.conftool.com/sfs-cavalcade-2026/sessions.php"
+        ),
+    },
+    "cmfr-2026": {
+        "family": "conftool",
+        "conftool_base": "https://www.conftool.org/cfmr2026",
+        "reason": (
+            "registry program_url is the SEC announcement page (HTTP 403 for automated "
+            "clients); the ConfTool programme used by the legacy scraper is "
+            "https://www.conftool.org/cfmr2026 (data/conferences/cmfr2026/scrape_cfmr.py)"
+        ),
+    },
+}
+
+_ASSET_SUFFIXES = (
+    ".css",
+    ".js",
+    ".mjs",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".svg",
+    ".ico",
+    ".woff",
+    ".woff2",
+    ".ttf",
+    ".eot",
+    ".map",
+)
+
+#: Path fragments that are site navigation rather than programme content. Link
+#: discovery only; the deny-list keeps the page budget for real program pages.
+_LINK_DENY = (
+    "/wp-json",
+    "/feed",
+    "/login",
+    "/logout",
+    "/register",
+    "/registration",
+    "/account",
+    "/user/",
+    "/about",
+    "/contact",
+    "/news",
+    "/press",
+    "/committees",
+    "/membership",
+    "/careers",
+    "/donate",
+    "/subscribe",
+    "/privacy",
+    "/terms",
+    "/cookie",
+    "/accessibility",
+    "/programs-projects",
+    "/calls-papers",
+    "application",
+    "expenses",
+    "policy",
+    "template",
+    "guideline",
+    "instruction",
+    "hotel",
+    "visa",
+)
+
+#: Link keywords that identify program pages per source family. Link discovery only:
+#: the bytes themselves are never interpreted.
+FAMILY_HINTS: dict[str, tuple[str, ...]] = {
+    "editorial_express": ("program", "session", ".pdf"),
+    "sciencesconf": ("session", "program", "paper", ".pdf"),
+    "static_html": (
+        "session",
+        "program",
+        "programme",
+        "agenda",
+        "schedule",
+        "timetable",
+        "detailed",
+        ".pdf",
+    ),
+    "pdf": (".pdf", "program", "programme", "paper", "session"),
+    "custom": ("session", "program", "paper"),
+    "wfa_portal": ("conferencesession", "viewpaper", "session", "paper"),
+    "unknown": ("program", "programme", "paper", "session"),
+}
+
+FAMILY_PAGE_LIMITS: dict[str, int] = {
+    "editorial_express": 40,
+    "sciencesconf": 40,
+    "static_html": 300,
+    "pdf": 40,
+    "custom": 600,
+    "wfa_portal": 200,
+    "unknown": 40,
+}
+
+
+@dataclass(frozen=True)
+class Edition:
+    """One registered edition, flattened from the registry YAML."""
+
+    id: str
+    short_name: str
+    family: str
+    program_url: str | None
+    website_url: str | None
+    start: str
+    end: str
+
+
+def load_editions(registry_path: str | Path = DEFAULT_REGISTRY) -> list[Edition]:
+    """Return every edition from ``registry/conferences.yaml`` in file order."""
+    data = yaml.safe_load(Path(registry_path).read_text(encoding="utf-8"))
+    editions: list[Edition] = []
+    for series in data["series"]:
+        for edition in series["editions"]:
+            editions.append(
+                Edition(
+                    id=edition["id"],
+                    short_name=series["short_name"],
+                    family=edition.get("source_family") or "unknown",
+                    program_url=edition.get("program_url"),
+                    website_url=edition.get("website_url"),
+                    start=edition["dates"]["start"],
+                    end=edition["dates"]["end"],
+                )
+            )
+    return editions
+
+
+def edition_dates(edition: Edition) -> list[str]:
+    """Expand the edition's start/end dates into an inclusive list of ISO days."""
+    start = date.fromisoformat(edition.start)
+    end = date.fromisoformat(edition.end)
+    if end < start:
+        raise ValueError(f"{edition.id}: end date precedes start date")
+    return [
+        (start + timedelta(days=offset)).isoformat()
+        for offset in range((end - start).days + 1)
+    ]
+
+
+def conftool_base_url(program_url: str) -> str:
+    """Strip a ConfTool entry page down to the conference base URL."""
+    parsed = urlparse(program_url)
+    path = parsed.path
+    for tail in ("/index.php", "/sessions.php"):
+        path = path.removesuffix(tail)
+    return f"{parsed.scheme}://{parsed.netloc}{path.rstrip('/')}"
+
+
+def program_source(edition: Edition) -> str | None:
+    """Return the effective programme URL, honouring the documented overrides."""
+    override = SOURCE_OVERRIDES.get(edition.id, {})
+    return override.get("program_url") or edition.program_url
+
+
+def effective_family(edition: Edition) -> str:
+    """Return the source family after documented overrides."""
+    return SOURCE_OVERRIDES.get(edition.id, {}).get("family") or edition.family
+
+
+def seed_urls(edition: Edition, include_website: bool = True) -> list[str]:
+    """Return the ordered, de-duplicated seed URLs for one edition."""
+    override = SOURCE_OVERRIDES.get(edition.id, {})
+    candidates: list[str | None] = [program_source(edition)]
+    candidates.extend(override.get("extra_urls", []))
+    if include_website and effective_family(edition) != "conftool":
+        candidates.append(edition.website_url)
+    seeds: list[str] = []
+    for url in candidates:
+        if url and url not in seeds:
+            seeds.append(url)
+    return seeds
+
+
+def discover_links(body: bytes, base_url: str, hints: tuple[str, ...]) -> list[str]:
+    """Return same-host links whose path/query matches a program keyword.
+
+    This is link discovery, not content parsing: only ``href`` targets are read.
+    """
+    text = body.decode("utf-8", errors="replace")
+    raw_links = re.findall(r'href=["\']([^"\']+)["\']', text)
+    raw_links += re.findall(r'href=\\"([^"\\]+)\\"', text)
+    host = urlparse(base_url).netloc.lower()
+    found: list[str] = []
+    for raw in raw_links:
+        candidate = (
+            raw.replace("\\/", "/").replace("\\u0026", "&").replace("&amp;", "&").strip()
+        )
+        if not candidate or candidate.startswith(("#", "mailto:", "javascript:", "tel:")):
+            continue
+        parts = urlparse(urljoin(base_url, candidate))
+        if parts.scheme not in {"http", "https"} or parts.netloc.lower() != host:
+            continue
+        if parts.path.lower().endswith(_ASSET_SUFFIXES):
+            continue
+        haystack = f"{parts.path}?{parts.query}".lower()
+        if any(stop in haystack for stop in _LINK_DENY):
+            continue
+        if hints and not any(hint in haystack for hint in hints):
+            continue
+        target = parts._replace(fragment="").geturl()
+        if target not in found:
+            found.append(target)
+    return found
+
+
+def _page_record(archived, result, kind: str) -> dict:
+    return {
+        "url": result.url,
+        "final_url": result.final_url,
+        "kind": kind,
+        "http_status": result.http_status,
+        "content_type": result.content_type,
+        "sha256": archived.sha256,
+        "byte_size": len(result.body),
+        "created": archived.created,
+    }
+
+
+def _robots_verdict(fetcher, url: str) -> bool | None:
+    """Record what robots.txt says for the host (None when it cannot be read)."""
+    try:
+        return bool(fetcher.robots_allows(url))
+    except Exception:  # noqa: BLE001 - evidence only, never fatal
+        return None
+
+
+def _count_new_payloads(report: dict) -> int:
+    created = sum(1 for day in report["dates"].values() if day["day_created"])
+    created += sum(
+        1
+        for day in report["dates"].values()
+        for session in day["sessions"]
+        if session["created"]
+    )
+    return created
+
+
+def _capture_conftool(
+    fetcher,
+    edition: Edition,
+    archive_root: str | Path,
+    max_pages: int | None,
+) -> dict:
+    override = SOURCE_OVERRIDES.get(edition.id, {})
+    base_url = override.get("conftool_base") or conftool_base_url(edition.program_url or "")
+    dates = edition_dates(edition)
+    report = crawl(
+        fetcher=fetcher,
+        archive_root=archive_root,
+        edition_id=edition.id,
+        base_url=base_url,
+        dates=dates,
+        max_sessions=max_pages,
+    )
+    session_pages = sum(len(day["sessions"]) for day in report["dates"].values())
+    day_pages = len(report["dates"])
+    notes = [f"source override: {override['reason']}"] if override else []
+    return {
+        "edition_id": edition.id,
+        "short_name": edition.short_name,
+        "family": effective_family(edition),
+        "program_url": program_source(edition),
+        "base_url": base_url,
+        "dates": dates,
+        "status": "captured" if session_pages else ("empty" if day_pages else "failed"),
+        "page_count": day_pages + session_pages,
+        "session_pages": session_pages,
+        "new_payloads": _count_new_payloads(report),
+        "bytes_total": None,
+        "errors": report["errors"],
+        "notes": notes,
+        "run_report": report["report_path"],
+    }
+
+
+def capture_edition(
+    fetcher,
+    edition: Edition,
+    archive_root: str | Path = DEFAULT_ARCHIVE_ROOT,
+    max_pages: int | None = None,
+    include_website: bool = True,
+    record_robots: bool = True,
+) -> dict:
+    """Archive one edition's programme source(s) and return a run summary."""
+    started_at = now_iso()
+    family = effective_family(edition)
+    if family == "conftool":
+        summary = _capture_conftool(fetcher, edition, archive_root, max_pages)
+        summary["started_at"] = started_at
+        summary["finished_at"] = now_iso()
+        summary["robots"] = (
+            {urlparse(summary["base_url"]).netloc: _robots_verdict(fetcher, summary["base_url"])}
+            if record_robots
+            else {}
+        )
+        write_run_report(summary, archive_root, edition.id)
+        return summary
+
+    limit = max_pages if max_pages is not None else FAMILY_PAGE_LIMITS.get(family, 40)
+    seeds = seed_urls(edition, include_website=include_website)
+    summary: dict = {
+        "edition_id": edition.id,
+        "short_name": edition.short_name,
+        "family": family,
+        "program_url": program_source(edition),
+        "seeds": seeds,
+        "started_at": started_at,
+        "finished_at": None,
+        "status": "failed",
+        "page_count": 0,
+        "new_payloads": 0,
+        "bytes_total": 0,
+        "robots": {},
+        "pages": [],
+        "errors": [],
+        "notes": [],
+        "run_report": None,
+    }
+    override = SOURCE_OVERRIDES.get(edition.id)
+    if override:
+        summary["notes"].append(f"source override: {override['reason']}")
+    if not seeds:
+        summary["status"] = "no_source"
+        summary["finished_at"] = now_iso()
+        summary["run_report"] = write_run_report(summary, archive_root, edition.id)
+        return summary
+
+    if record_robots:
+        for seed in seeds:
+            host = urlparse(seed).netloc
+            summary["robots"].setdefault(host, _robots_verdict(fetcher, seed))
+
+    hints = FAMILY_HINTS.get(family, FAMILY_HINTS["unknown"])
+    queue: list[tuple[str, str]] = [(url, "program") for url in seeds]
+    seen: set[str] = set()
+    while queue and len(summary["pages"]) < limit:
+        url, kind = queue.pop(0)
+        if url in seen:
+            continue
+        seen.add(url)
+        try:
+            result = fetcher.get(url)
+        except Exception as exc:  # noqa: BLE001 - recorded, never hidden
+            summary["errors"].append({"url": url, "error": repr(exc)})
+            print(f"  {kind} {url}: ERROR {exc!r}", flush=True)
+            continue
+        archived = archive_page(result, archive_root, edition.id, kind)
+        summary["pages"].append(_page_record(archived, result, kind))
+        summary["new_payloads"] += int(archived.created)
+        summary["bytes_total"] += len(result.body)
+        print(
+            f"  {kind} {url}: {archived.sha256[:12]} {len(result.body)}B "
+            f"({'new' if archived.created else 'unchanged'})",
+            flush=True,
+        )
+        looks_like_markup = result.content_type.lower().startswith(
+            ("text/html", "application/json")
+        ) or result.body.lstrip()[:1] in (b"{", b"[")
+        if looks_like_markup:
+            for link in discover_links(result.body, result.final_url, hints):
+                if link not in seen:
+                    queue.append((link, "page"))
+
+    usable = [page for page in summary["pages"] if page["byte_size"] >= MIN_USABLE_BYTES]
+    summary["status"] = "captured" if usable else ("thin" if summary["pages"] else "failed")
+    summary["page_count"] = len(summary["pages"])
+    summary["finished_at"] = now_iso()
+    summary["run_report"] = write_run_report(summary, archive_root, edition.id)
+    return summary
+
+
+def capture_all(
+    editions: list[Edition],
+    fetcher,
+    archive_root: str | Path = DEFAULT_ARCHIVE_ROOT,
+    max_pages: int | None = None,
+    include_website: bool = True,
+    record_robots: bool = True,
+) -> list[dict]:
+    """Capture every supplied edition, never aborting the batch on one failure."""
+    summaries: list[dict] = []
+    for index, edition in enumerate(editions, start=1):
+        print(f"\n[{index}/{len(editions)}] {edition.id} ({edition.family})", flush=True)
+        try:
+            summary = capture_edition(
+                fetcher,
+                edition,
+                archive_root=archive_root,
+                max_pages=max_pages,
+                include_website=include_website,
+                record_robots=record_robots,
+            )
+        except Exception as exc:  # noqa: BLE001 - one edition must not stop the batch
+            summary = {
+                "edition_id": edition.id,
+                "short_name": edition.short_name,
+                "family": edition.family,
+                "status": "failed",
+                "errors": [{"url": None, "error": repr(exc)}],
+                "page_count": 0,
+                "new_payloads": 0,
+                "notes": [],
+                "run_report": None,
+            }
+        print(
+            f"  => {summary['status']}: {summary.get('page_count', 0)} pages, "
+            f"{len(summary.get('errors', []))} errors",
+            flush=True,
+        )
+        summaries.append(summary)
+    return summaries
+
+
+def render_markdown(summaries: list[dict], generated_at: str) -> str:
+    """Render a readable per-edition report."""
+    order = {"captured": 0, "thin": 1, "empty": 2, "no_source": 3, "failed": 4}
+    rows = sorted(summaries, key=lambda item: (order.get(item["status"], 9), item["edition_id"]))
+    lines = [
+        "# Re-scrape run report",
+        "",
+        f"Generated: {generated_at}",
+        "",
+        f"User agent: `{USER_AGENT}`",
+        "",
+        "| Edition | Conference | Family | Status | Pages | New | Bytes | Errors |",
+        "|---|---|---|---|---:|---:|---:|---:|",
+    ]
+    for summary in rows:
+        lines.append(
+            f"| `{summary['edition_id']}` | {summary.get('short_name', '')} | "
+            f"{summary.get('family', '')} | **{summary['status']}** | "
+            f"{summary.get('page_count', 0)} | {summary.get('new_payloads', 0)} | "
+            f"{summary.get('bytes_total') or 0} | {len(summary.get('errors', []))} |"
+        )
+    notes = [summary for summary in summaries if summary.get("notes")]
+    if notes:
+        lines.extend(["", "## Source overrides and notes", ""])
+        for summary in notes:
+            for note in summary["notes"]:
+                lines.append(f"- `{summary['edition_id']}`: {note}")
+    failures = [summary for summary in summaries if summary.get("errors")]
+    if failures:
+        lines.extend(["", "## Errors", ""])
+        for summary in failures:
+            for error in summary["errors"]:
+                lines.append(
+                    f"- `{summary['edition_id']}` {error.get('url')}: {error.get('error')}"
+                )
+    lines.append("")
+    return "\n".join(lines)
+
+
+def write_reports(summaries: list[dict], report_dir: str | Path = DEFAULT_REPORT_DIR) -> dict:
+    """Write the aggregate JSON and Markdown reports."""
+    directory = Path(report_dir)
+    directory.mkdir(parents=True, exist_ok=True)
+    generated_at = now_iso()
+    payload = {"generated_at": generated_at, "user_agent": USER_AGENT, "editions": summaries}
+    json_path = directory / "latest.json"
+    json_path.write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    markdown_path = directory / "latest.md"
+    markdown_path.write_text(render_markdown(summaries, generated_at), encoding="utf-8")
+    return {"json": str(json_path), "markdown": str(markdown_path)}
+
+
+def _select_editions(editions: list[Edition], wanted: list[str] | None, excluded: list[str] | None):
+    selected = editions
+    if wanted:
+        wanted_ids = set(wanted)
+        unknown = wanted_ids - {edition.id for edition in editions}
+        if unknown:
+            raise SystemExit(f"unknown edition id(s): {', '.join(sorted(unknown))}")
+        selected = [edition for edition in selected if edition.id in wanted_ids]
+    if excluded:
+        excluded_ids = set(excluded)
+        selected = [edition for edition in selected if edition.id not in excluded_ids]
+    return selected
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Archive registered conference programmes")
+    parser.add_argument("--edition", nargs="+", default=None, help="edition id(s) to capture")
+    parser.add_argument("--all", action="store_true", help="capture every registered edition")
+    parser.add_argument("--exclude", nargs="+", default=None, help="edition id(s) to skip")
+    parser.add_argument("--registry", default=str(DEFAULT_REGISTRY))
+    parser.add_argument("--archive-root", default=str(DEFAULT_ARCHIVE_ROOT))
+    parser.add_argument("--report-dir", default=str(DEFAULT_REPORT_DIR))
+    parser.add_argument("--delay", type=float, default=1.0, help="minimum seconds per request")
+    parser.add_argument("--max-pages", type=int, default=None, help="cap pages per edition")
+    parser.add_argument(
+        "--no-website",
+        action="store_true",
+        help="do not use website_url as a seed (registry program_url only)",
+    )
+    parser.add_argument(
+        "--ignore-robots",
+        action="store_true",
+        help="proceed despite robots.txt (requires explicit owner permission)",
+    )
+    args = parser.parse_args(argv)
+
+    if not args.all and not args.edition:
+        parser.error("pass --edition ID... or --all")
+
+    editions = _select_editions(load_editions(args.registry), args.edition, args.exclude)
+    if not editions:
+        parser.error("no edition left to capture")
+
+    fetcher = PoliteFetcher(delay=args.delay, skip_robots=args.ignore_robots)
+    if args.ignore_robots:
+        print("WARNING: robots.txt override enabled by explicit owner permission", flush=True)
+    summaries = capture_all(
+        editions,
+        fetcher,
+        archive_root=args.archive_root,
+        max_pages=args.max_pages,
+        include_website=not args.no_website,
+    )
+    reports = write_reports(summaries, args.report_dir)
+    counts: dict[str, int] = {}
+    for summary in summaries:
+        counts[summary["status"]] = counts.get(summary["status"], 0) + 1
+    print("\nsummary:", ", ".join(f"{key}={value}" for key, value in sorted(counts.items())))
+    print(f"report: {reports['markdown']}")
+    return 0 if counts.get("failed", 0) == 0 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

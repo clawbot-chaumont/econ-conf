@@ -3,11 +3,15 @@
 Measured 2026-12-04 from `data/conferences/*/published/data.json`.
 Definitions: *papers* = paper records in sessions; *clean authors* = usable author names (dict strings and 'Author N' placeholders excluded); *bad papers* = papers whose author list is empty, malformed or placeholder-only.
 
+> This is a frozen legacy measurement. The registry now tracks **43** editions:
+> SEA, MEA, EEA_AMERICA and ESSFM were abandoned for now on 2026-12-05 (ADR-018).
+> Their historical rows remain below for reference.
+
 ## Totals
 
 | Metric | Value |
 |---|---|
-| Registered editions | 47 |
+| Legacy editions measured | 47 |
 | With published output | 45 |
 | Papers | 8,579 |
 | Clean author slots | 12,925 |
@@ -77,8 +81,8 @@ Definitions: *papers* = paper records in sessions; *clean authors* = usable auth
 1. **Parser fix, no network (1,943 papers):** NBER_SI (672), CEA (651), IAAE (505), JMA (93), MOFIR (22) publish author objects as Python-dict strings such as `"{'name': '...', 'institution': '...'}"`. The raw scraper output has proper `list[dict]` authors; fixing the parse layer recovers names, affiliations and participant links without re-downloading.
 2. **Author extraction (191 papers):** IRMC (145) and SCFICF (18) have papers with zero authors although participant lists exist (293 and 30 people, none linked); SWCFI (24) uses `Author 1..N` placeholders and has no participant index; CSRA (4) mixes name and affiliation in one string.
 3. **Program structure:** RES has 123 sessions but zero papers; EFA has 641 participants with paper titles but zero sessions.
-4. **Never scraped (2):** EEA_AMERICA and MEA have no folder and no output.
-5. **Wait for program publication (10):** ACMFR, CEBRA, CEPRPS, ECBARC, ESSFM, GDRE, GFA, MPRC, PDFM, SEA have `program_available: false` and zero records. CMRC (4 participants) also has no published program.
+4. **Never scraped (2, now abandoned):** EEA_AMERICA and MEA have no folder and no output.
+5. **Wait for program publication (10, now resolved or abandoned):** the eight remaining registered editions (ACMFR, CEBRA, CEPRPS, ECBARC, GDRE, GFA, MPRC, PDFM) have since been extracted; ESSFM and SEA are abandoned (ADR-018). CMRC (4 participants) also has no published program.
 6. **Minor gaps:** ICMAIF 2 papers, AFFI 1, SSFMR 3 plus 65 unlinked author names; BDPCEPR 39 participants unlinked; WCIEA (19) and RFILB (2) name mismatches.
 
 Pilots are clean: AEA 2,192 papers / 4,527 authors / 4,527 participants; EEA 787 / 778 / 778; AFSE 129 / 128 / 128 (AFSE has no affiliations in the source).

@@ -1,10 +1,9 @@
 # `registry/` — conference registry (human-editable)
 
 `conferences.yaml` is the single source of conference metadata. It is versioned and
-edited by hand. The xlsx workbook in `data/` is frozen historical input; it was used
-once to generate this file and is only used by a consistency test. **Runtime code
-(`schema/`, `collect/`, `extract/`, `normalize/`, `app/`) must read this YAML, never
-the workbook.**
+edited by hand. The legacy `data/Conferences_list.xlsx` workbook was retired on
+2026-12-05 (ADR-017). **Runtime code (`schema/`, `collect/`, `extract/`,
+`normalize/`, `app/`) must read this YAML only.**
 
 ## Structure
 
@@ -28,7 +27,7 @@ series:
         host_institution: ...
         location: {city: ..., country: ...}
         dates: {start: ..., end: ...}
-        administrative:              # deadlines from the workbook, null when absent
+        administrative:              # deadlines from the source, null when absent
           submission_deadline: ...
           acceptance_date: ...
           registration_deadline: ...
@@ -39,8 +38,8 @@ series:
         pilot: true                 # only AFSE, AEA, EEA
 ```
 
-`administrative` keeps the remaining useful workbook fields (deadlines help
-edition discovery in Stage 1). Leave them `null` when the workbook had no value.
+`administrative` keeps useful deadline fields (they help edition discovery in
+Stage 1). Leave them `null` when the source has no value.
 
 ## Editing rules
 

@@ -120,8 +120,8 @@ def test_collect_does_not_parse_programs():
             assert forbidden not in content, (path, forbidden)
 
 
-def test_runtime_packages_do_not_read_the_workbook():
-    """The YAML registry is the runtime source; the xlsx is frozen provenance."""
+def test_runtime_packages_do_not_read_the_retired_workbook():
+    """The YAML registry is the sole source; the legacy xlsx was retired (ADR-017)."""
     for package in PACKAGES:
         for path in python_files(package):
             content = path.read_text(encoding="utf-8")
@@ -149,8 +149,8 @@ def test_legacy_is_read_only_reference():
 
 def test_data_and_registry_layout(repo_root):
     assert (repo_root / "data" / "raw").is_dir()
-    assert (repo_root / "data" / "Conferences_list.xlsx").is_file()
     assert (repo_root / "registry" / "conferences.yaml").is_file()
+    assert not (repo_root / "data" / "Conferences_list.xlsx").exists()
     assert (repo_root / "schema" / "migrations").is_dir()
     folders = [
         path

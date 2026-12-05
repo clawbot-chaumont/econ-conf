@@ -52,7 +52,7 @@ documented in `docs/spec.md` §4). `data/` keeps only generated, non-versioned d
 
 ## ADR-003 — Registry is human-editable YAML; the workbook is frozen
 
-**Status:** accepted (2026-12-04) **[owner]**
+**Status:** accepted (2026-12-04), amended by ADR-017 (2026-12-05) **[owner]**
 
 **Context.** Conference metadata lived in `data/Conferences_list.xlsx`, read at
 import time by `econ_conf/config.py`. The owner wants a file that a human can edit
@@ -60,13 +60,12 @@ directly and review in Git.
 
 **Decision.** `registry/conferences.yaml` is the single source of conference
 metadata (series + editions + settings). It was generated once from the workbook on
-2026-12-04 and is now edited by hand. The workbook stays in `data/` as frozen
-historical input; a test checks that the YAML still describes the same 47 editions.
+2026-12-04 and is now edited by hand. The workbook was retired on 2026-12-05
+(ADR-017); it is no longer part of the repository or the test suite.
 
 **Consequences.**
 - Adding a conference or a new year is a YAML edit, reviewed like code.
-- No runtime dependency on `openpyxl` (it is only a dev/test dependency used by the
-  workbook consistency test).
+- No runtime dependency on `openpyxl`; it was also removed from the dev extras.
 - YAML must be validated by `tests/test_registry.py` before any collection run.
 
 ---
@@ -196,11 +195,11 @@ not work.
 **Decision.** Target Python 3.11. Use `build-backend = "setuptools.build_meta"`.
 The base dependency is only `PyYAML`. Stage dependencies are optional extras:
 `collect` (httpx), `extract` (beautifulsoup4, pymupdf, playwright), `normalize`
-(rapidfuzz), `app` (streamlit), `dev` (pytest, openpyxl, ruff). Tests run with
+(rapidfuzz), `app` (streamlit), `dev` (pytest, ruff). Tests run with
 `make install && make test`.
 
 **Consequences.**
-- The Phase 0 test suite needs only PyYAML, pytest and openpyxl.
+- The Phase 0 test suite needs only PyYAML and pytest.
 - Heavy dependencies (Playwright, Streamlit) are installed per stage, not upfront.
 - A future CI can install `.[dev]` and run the suite without network access.
 
@@ -381,6 +380,49 @@ verification; extraction failures are never masked as `gone` — they must be fi
 - The final registry coverage query can prove that no edition is silently unhandled.
 - The registry YAML remains human-editable; reasons/evidence live in the database and
   raw archive, not in the YAML.
+
+---
+
+## ADR-017 — The YAML registry is the sole conference list; the workbook is retired
+
+**Status:** accepted (2026-12-05) **[owner]**
+
+**Context.** `data/Conferences_list.xlsx` was generated from the owner's original
+spreadsheet and used once to seed the registry. It duplicated the YAML, needed a
+special dependency (`openpyxl`), and could drift from the hand-maintained registry.
+
+**Decision.** Remove `data/Conferences_list.xlsx` from the repository.
+`registry/conferences.yaml` is the official, hand-maintained list and the only
+conference source for every stage. No test, build step or runtime package may depend
+on the workbook or on `openpyxl`.
+
+**Consequences.**
+- `openpyxl` is removed from the dev extras; the workbook consistency test is gone.
+- A layout test asserts the workbook is absent and that no package references it.
+- Adding or changing a conference is a YAML edit within `registry/`.
+
+---
+
+## ADR-018 — Four editions abandoned for now
+
+**Status:** accepted (2026-12-05) **[owner]**
+
+**Context.** Four registered editions have no usable 2026 program: SEA (Southern
+Economics Association), MEA (Midwest Economics Association), EEA_AMERICA (Eastern
+Economics Association) and ESSFM (European Summer Symposium in Financial Markets).
+Two have no legacy folder at all, and the others never published a program.
+
+**Decision.** Remove these four editions from `registry/conferences.yaml` for now.
+They are no longer part of the tracked edition set (47 → 43) and are not required to
+reach a terminal state. Frozen legacy folders that exist on disk
+(`sea2026`, `essfm2026`) are read-only reference and stay untouched.
+
+**Consequences.**
+- Registry and documentation counts drop from 47 to 43 editions; no folder is now
+  missing relative to the registry.
+- `extract/cepr.py` and its ESSFM fixture remain as tested capability for a future
+  re-add; only the Makefile target and registry entry are removed.
+- Re-adding any of them later is a registry edit plus collection/extraction run.
 
 
 

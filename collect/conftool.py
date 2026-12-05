@@ -12,22 +12,46 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import hashlib
-import json
 import re
 import time
-from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
-USER_AGENT = "econ-conf/0.3 (academic conference tracker; owner-authorized)"
+from collect.archive import (
+    DEFAULT_ARCHIVE_ROOT,
+    USER_AGENT,
+    ArchivedPage,
+    FetchResult,
+    archive_page,
+    sha256_bytes,
+    write_run_report,
+)
+from collect.archive import (
+    now_iso as _now,
+)
+
+__all__ = [
+    "DEFAULT_ARCHIVE_ROOT",
+    "EFA",
+    "USER_AGENT",
+    "ArchivedPage",
+    "FetchResult",
+    "PoliteFetcher",
+    "RobotsDisallowed",
+    "archive_page",
+    "crawl",
+    "day_url",
+    "discover_session_ids",
+    "parse_robots",
+    "session_url",
+    "sha256_bytes",
+]
+
 DEFAULT_DELAY = 1.5
 DEFAULT_TIMEOUT = 30
 DEFAULT_RETRIES = 3
-DEFAULT_ARCHIVE_ROOT = Path("data/raw")
 
 EFA = {
     "edition_id": "efa-2026",
@@ -38,36 +62,6 @@ EFA = {
 
 class RobotsDisallowed(RuntimeError):
     """Raised when robots.txt forbids collection and no explicit override is set."""
-
-
-def _now() -> str:
-    return datetime.now(UTC).isoformat()
-
-
-def sha256_bytes(payload: bytes) -> str:
-    return hashlib.sha256(payload).hexdigest()
-
-
-@dataclass(frozen=True)
-class FetchResult:
-    url: str
-    final_url: str
-    http_status: int
-    content_type: str
-    body: bytes
-    captured_at: str
-
-
-@dataclass(frozen=True)
-class ArchivedPage:
-    sha256: str
-    storage_path: Path
-    meta_path: Path
-    source_url: str
-    http_status: int
-    content_type: str
-    captured_at: str
-    created: bool
 
 
 def parse_robots(text: str, user_agent: str = USER_AGENT) -> bool:
@@ -191,59 +185,6 @@ class PoliteFetcher:
         return self._robots[origin]
 
 
-def archive_page(
-    result: FetchResult,
-    archive_root: str | Path = DEFAULT_ARCHIVE_ROOT,
-    edition_id: str = EFA["edition_id"],
-    kind: str = "page",
-) -> ArchivedPage:
-    """Store downloaded bytes under a content-addressed immutable path."""
-    root = Path(archive_root)
-    directory = root / edition_id
-    directory.mkdir(parents=True, exist_ok=True)
-    digest = sha256_bytes(result.body)
-    is_html = "html" in result.content_type.lower() or result.body.lstrip().startswith(
-        (b"<", b"<!doctype")
-    )
-    suffix = ".html" if is_html else ".bin"
-    storage_path = directory / f"{digest}{suffix}"
-    meta_path = directory / f"{digest}.meta.json"
-    created = False
-    if not storage_path.exists():
-        with storage_path.open("xb") as stream:
-            stream.write(result.body)
-        created = True
-    if not meta_path.exists():
-        metadata = {
-            "artifact_id": f"raw_{digest[:20]}",
-            "edition_id": edition_id,
-            "kind": kind,
-            "source_url": result.url,
-            "final_url": result.final_url,
-            "captured_at": result.captured_at,
-            "http_status": result.http_status,
-            "content_type": result.content_type,
-            "sha256": digest,
-            "byte_size": len(result.body),
-            "storage_path": str(storage_path),
-            "fetched_by": USER_AGENT,
-        }
-        with meta_path.open("x", encoding="utf-8") as stream:
-            json.dump(metadata, stream, indent=2, ensure_ascii=False)
-            stream.write("\n")
-    metadata = json.loads(meta_path.read_text(encoding="utf-8"))
-    return ArchivedPage(
-        sha256=digest,
-        storage_path=storage_path,
-        meta_path=meta_path,
-        source_url=metadata["source_url"],
-        http_status=metadata["http_status"],
-        content_type=metadata["content_type"],
-        captured_at=metadata["captured_at"],
-        created=created,
-    )
-
-
 def discover_session_ids(html: str | bytes) -> list[int]:
     """Return every ``form_session`` id found in a ConfTool day page.
 
@@ -335,14 +276,8 @@ def crawl(
                 print(f"  session {session_id}: ERROR {exc!r}", flush=True)
 
     report["finished_at"] = _now()
-    runs_dir = Path(archive_root) / edition_id / "fetch-runs"
-    runs_dir.mkdir(parents=True, exist_ok=True)
-    run_id = datetime.now(UTC).strftime("%Y-%m-%dT%H%M%S.%fZ")
-    report_path = runs_dir / f"{run_id}.json"
-    with report_path.open("x", encoding="utf-8") as stream:
-        json.dump(report, stream, indent=2, ensure_ascii=False)
-        stream.write("\n")
-    report["report_path"] = str(report_path)
+    report_path = write_run_report(report, archive_root, edition_id)
+    report["report_path"] = report_path
     return report
 
 

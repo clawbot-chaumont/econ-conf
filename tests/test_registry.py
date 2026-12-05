@@ -4,8 +4,6 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-import pytest
-
 from tests.support.dataset import published_path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,9 +25,9 @@ PILOTS = {
     "aea-2026": {"folder": "aea2026", "family": "custom"},
     "eea-2026": {"folder": "eea2026", "family": "static_html"},
 }
-KNOWN_MISSING_FOLDERS = {"eea_america2026", "mea2026"}
-EXPECTED_EDITIONS = 47
-EXPECTED_FOLDERS_ON_DISK = 45
+KNOWN_MISSING_FOLDERS: set[str] = set()
+EXPECTED_EDITIONS = 43
+EXPECTED_FOLDERS_ON_DISK = 43
 
 EDITION_REQUIRED = {
     "id",
@@ -70,8 +68,7 @@ def test_registry_file_and_top_level(registry):
     assert REGISTRY_PATH.is_file()
     assert set(registry) == TOP_LEVEL
     assert registry["schema_version"] == 1
-    assert registry["generated_from"]["file"] == "data/Conferences_list.xlsx"
-    assert registry["generated_from"]["sheet"] == "Conferences"
+    assert registry["generated_from"]["file"] == "registry/conferences.yaml"
     assert registry["generated_from"]["selected_year"] == 2026
 
 
@@ -139,8 +136,10 @@ def test_one_edition_per_series_and_year(editions):
 def test_statuses_and_current_truth(editions):
     for edition in editions:
         assert edition["status"] in ALLOWED_STATUSES, edition["id"]
-    # The new pipeline has not run yet: nothing may claim to be collected/extracted.
-    assert {e["status"] for e in editions} == {"discovered"}
+    # Most editions are still discovered; eight have been extracted so far.
+    statuses = {e["status"] for e in editions}
+    assert statuses <= ALLOWED_STATUSES
+    assert "discovered" in statuses
 
 
 def test_source_families(editions):
@@ -191,7 +190,9 @@ def test_location_and_host_fields(editions):
         assert set(edition["location"]) == {"city", "country"}
         host = edition["host_institution"]
         assert host is None or isinstance(host, str)
-        assert edition["last_scanned_at"] is None
+        assert edition["last_scanned_at"] is None or isinstance(
+            edition["last_scanned_at"], str
+        )
 
 
 def test_pilots_are_the_three_owner_selected_editions(editions):
@@ -252,31 +253,10 @@ def test_legacy_references_and_folders(editions, repo_root):
     assert len(folders & on_disk) == EXPECTED_FOLDERS_ON_DISK
 
 
-def test_registry_matches_the_frozen_workbook(editions, repo_root):
-    openpyxl = pytest.importorskip("openpyxl")
-    workbook = openpyxl.load_workbook(
-        repo_root / "data" / "Conferences_list.xlsx", read_only=True, data_only=True
-    )
-    worksheet = workbook["Conferences"]
-    rows = list(worksheet.iter_rows(values_only=True))
-    headers = list(rows[0])
-    workbook.close()
-
-    index = {name: position for position, name in enumerate(headers) if name}
-    width = max(index.values()) + 1
-    workbook_rows = [
-        row
-        for row in rows[1:]
-        if len(row) >= width
-        and str(row[index["Year"]]).strip() == "2026"
-        and str(row[index["Name_conference_short"]] or "").strip()
-    ]
-    assert len(workbook_rows) == EXPECTED_EDITIONS
-
-    workbook_short = {
-        str(row[index["Name_conference_short"]]).strip().upper() for row in workbook_rows
-    }
-    workbook_folders = {str(row[index["Data_folder"]]).strip() for row in workbook_rows}
-    assert workbook_short == {e["short_name"] for e in editions}
-    assert workbook_folders == {e["legacy"]["folder"] for e in editions}
+def test_registry_short_names_and_folders_are_one_to_one(editions):
+    assert len(editions) == EXPECTED_EDITIONS
+    short_names = [e["short_name"] for e in editions]
+    folders = [e["legacy"]["folder"] for e in editions]
+    assert len(short_names) == len(set(short_names))
+    assert len(folders) == len(set(folders))
 

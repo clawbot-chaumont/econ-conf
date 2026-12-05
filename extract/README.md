@@ -1,6 +1,6 @@
 # `extract/` — extraction (Stage 2)
 
-**Status:** ConfTool extractor implemented; other source families pending.
+**Status:** ConfTool, CEBRA, CEPR (PDF + Paris HTML) and Sciencesconf extractors implemented; other source families pending.
 
 ## Contract
 
@@ -67,3 +67,114 @@ Tests in `tests/test_conftool_extract.py` use the real EFA 2026 session 570
 
 - Do not fetch URLs, follow links, or import `collect/`/`httpx`.
 - Do not update or delete previously extracted rows; insert a new run.
+
+## Implementation — CEBRA
+
+`python -m extract.cebra` reads the newest fetch-run report and parses the archived
+program, session and person pages offline. Session titles, tracks, dates, times,
+rooms, chairs and presenting authors come from the paginated program; papers and
+co-authors come from each session page; affiliations come from person profiles.
+Co-authors without a linked profile keep `null`/empty institutions rather than an
+invented value.
+
+```bash
+python -m extract.cebra   # writes data/outputs/cebra-2026/data.json + published
+```
+
+## Implementation — CEPR agenda PDFs (`extract/cepr.py`)
+
+Offline parse of an archived CEPR agenda PDF for the Paris Symposium
+(`ceprps-2026`). ESSFM (`essfm-2026`) remains supported by the parser and fixture but
+is abandoned for now (ADR-018). PyMuPDF extracts word coordinates; words
+sharing a baseline are grouped into cells split at wide gaps, and each cell is
+snapped to a document-wide column anchor so parallel rooms line up even when one is
+empty. A `Session` row registers one session per room column; slots open a paper,
+wrapped title/author lines extend it, `with` marks co-authors and `*` marks the
+presenter (Paris falls back to first author), `Discussant:` attaches to the paper in
+its column, and `and CEPR` is dropped as a membership rather than a home institution.
+
+```bash
+# cepr.org is behind a Cloudflare challenge; the owner drops the PDFs in data/raw.
+make parse-cepr    # ceprps-2026, strict
+```
+
+## Implementation — CEPR Paris web pages (`extract/cepr_paris_html.py`)
+
+The Paris Symposium also publishes a full programme as ordinary HTML, which
+`collect/cepr_browser.py` renders in headless Chromium past the Cloudflare JS
+challenge and archives under `data/raw/ceprps-2026/`. Two pages are merged offline:
+the event-series page (panels, conversations, keynotes, PhD posters, day
+accordions) and the research-policy-networks page (the eight 2026 parallel paper
+sessions). The parser breaks at the "2025" recap heading and keeps only
+`2026-12-*` days. Reuses the PDF extractor's `Session`/`Paper` model and shared
+`build` envelope, so it emits the same `author_ids`/`person_id`/institution shape.
+
+```bash
+make crawl-paris   # headless Chromium render + archive (honours robots.txt)
+make parse-paris   # ceprps-2026 HTML, strict → data/conferences/ceprps2026/
+```
+
+## Implementation — Sciencesconf (`extract/sciencesconf.py`)
+
+Offline parse of an archived Sciencesconf program (GDRE 2026). The list view
+(`program/details`) gives one table per day: a session row (time, title, room,
+chair) followed by its paper rows; the week view (`program/graphic/date/<day>`) is
+merged in for anything the list view omits. Each paper exposes one scheduled
+speaker (presenter) plus a free-text `Name, Institution, ...` field; institutions
+are attached to that speaker verbatim and never split further, and missing
+affiliations stay `null`. Panel sessions keep their panelists.
+
+```bash
+make parse-gdre    # requires data/raw/gdre-2026 to be collected first
+```
+
+## Implementation — ECB event pages (`extract/ecb_html.py`)
+
+One parser for two ECB conference pages archived under `data/raw/ecbarc2026/` and
+`data/raw/mprc2026/`: the ECB Annual Research Conference (ECBARC 2026) and the
+ECB/IMF Conference on Financial Stability and Macroprudential Policy (MPRC 2026).
+Each day is a `div.definition-list` block whose `<dl>` pairs a start time with an
+entry carrying `<h3>`/`<h4>` headings, author `<li>`s (a `*` marks the presenter)
+and `Discussant:`/`Chair:` lines; lightning sessions live in an `div.accordion`.
+
+```bash
+make parse-ecbarc
+make parse-mprc
+```
+
+## Implementation — FRBSF macro-finance page (`extract/frbsf.py`)
+
+The ACMFR (Conference on Macro-Finance Research, FRBSF) programme is a WordPress
+page. `h4.wp-block-heading` rows introduce sessions and papers; papers are laid out
+in 25%/75% label/value column pairs (`Speaker:`, `Chair:`, `Authors:`,
+`Discussant:`), with the presenter marked by an underlined span and the institution
+in `<em>`.
+
+```bash
+make parse-acmfr
+```
+
+## Implementation — DGF/GFA programme PDF (`extract/dgf_pdf.py`)
+
+The German Finance Association (DGF, "GFA") annual-meeting programme is a
+single-column PDF (programme from page 19). Each paper block is a time range,
+title, `Authors with superscripts`, a numbered affiliation legend (`1: Inst; ...`),
+`Discussant: Name (Inst)`, the abstract, and a `*.pdf` filename. The programme does
+not mark a presenter, so the first author is treated as the presenter (same
+fallback as the CEPR Paris PDF path). Break/registration/lunch rows are dropped.
+
+```bash
+make parse-gfa
+```
+
+## Implementation — Paris December Finance Meeting (`extract/paris_december.py`)
+
+The PDFM programme is embedded in the site homepage as the `#pills-Program` tab
+pane (archived under `data/raw/pdfm2026/`). Each paper session is an accordion card
+with a `div.session` (`Presiding : Name (Inst)`) and one `div.paper` per paper
+carrying explicit `Authors :`, `Presenter :` and `Discussant :` lines. Presenter
+matching is token-set based so `Ma Hao` (authors) matches `Hao Ma` (presenter).
+
+```bash
+make parse-pdfm
+```

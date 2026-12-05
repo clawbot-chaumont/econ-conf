@@ -19,14 +19,14 @@ archives gives identical output) and tolerant of unstable, heterogeneous sources
 
 | Item | V0 |
 |---|---|
-| Editions ingested | 10 diverse editions (registry keeps all 47 as metadata) |
+| Editions ingested | 10 diverse editions (registry keeps all 43 as metadata) |
 | Pilot editions | `afse-2026` (sciencesconf), `aea-2026` (JS-rendered), `eea-2026` (static HTML) |
 | Years served | `settings.default_year: 2025` (owner instruction); registered editions are 2026 |
 | Storage | Local SQLite (`data/conferences.sqlite`) + local raw archive (`data/raw/`) |
 | App | Streamlit, read-only, shared password |
 | Out of scope | accounts, payments, schedulers, autonomous agents, cloud sync |
 
-Note: the owner-provided workbook contains only **2026** editions. The registry
+Note: the registry currently contains only **2026** editions. The registry
 therefore records `year: 2026` for every edition and `settings.default_year: 2025`
 as the app's filter default. Collecting 2025 editions is a future registry edit,
 not an invention of data.
@@ -99,12 +99,12 @@ Invariants (enforced by `tests/test_registry.py`):
 - `status` ∈ {`discovered`, `collected`, `extracted`, `gone`};
 - unique series ids, edition ids, short names and legacy folders;
 - `pilot: true` only on AFSE, AEA, EEA;
-- `legacy.folder` points at the frozen per-conference directory; folders absent on
-  disk are explicitly listed in the test (`eea_america2026`, `mea2026`).
+- `legacy.folder` points at the frozen per-conference directory; every registry
+  folder exists on disk (no missing folders after ADR-018).
 
-The xlsx workbook (`data/Conferences_list.xlsx`) is frozen historical input. It is
-used once to generate the YAML and is checked for consistency by a test; all future
-edits happen in the YAML. Runtime code must not read the workbook.
+The legacy xlsx workbook (`data/Conferences_list.xlsx`) was retired on 2026-12-05
+(ADR-017). `registry/conferences.yaml` is the sole source; all edits happen in the
+YAML. Runtime code must read the YAML, never a workbook.
 
 ### 5.2 Raw archive (immutable)
 
@@ -289,7 +289,7 @@ numbers. One stage or one source family at a time.
 ## 8. Test strategy and frozen baselines
 
 - `tests/test_registry.py` — registry YAML invariants + consistency with the frozen
-  workbook (47 editions, 3 pilots, unique ids, valid statuses/URLs/dates).
+  registry (43 editions, 3 pilots, unique ids, valid statuses/URLs/dates).
 - `tests/test_pilot_dataset.py` — exact statistics for AFSE/AEA/EEA: sessions,
   papers, author slots, unique authors, participants, participants without
   affiliation, two-affiliation authors, multi-affiliation authors, duplicate ids,
@@ -320,9 +320,9 @@ Baseline (measured 2026-12-04 on the frozen legacy output):
    licence and refresh-policy decision later.
 2. **LLM provider and budget** — no LLM calls are implemented or authorised yet; the
    design reserves a schema-constrained, hash-cached adapter.
-3. **2025 editions** — the workbook only contains 2026; adding 2025 editions is a
+3. **2025 editions** — the registry currently contains only 2026; adding 2025 editions is a
    registry edit plus collection run, not a code change.
-4. **Series names** — `series.name` was copied from the workbook and may contain
+4. **Series names** — `series.name` was copied from the original workbook and may contain
    edition-specific text (e.g. "74e Congres"). Clean it up by hand when adding a
    second edition to a series.
 5. **Legacy data removal** — `data/conferences/` (166 MB) stays for reference; a

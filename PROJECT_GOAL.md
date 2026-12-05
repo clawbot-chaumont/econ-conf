@@ -70,7 +70,9 @@ the V0 ten. At the end, every edition in `registry/conferences.yaml` has exactly
 `discovered`, `collected` or any `review` institution match at verification time means
 the project is **not finished**. If a future program is simply not published yet, it
 is `gone` with `status_reason=program_not_published` and the captured empty/placeholder
-page as evidence; it is not silently skipped.
+page as evidence; it is not silently skipped. SEA, MEA, EEA_AMERICA and ESSFM 2026 are
+abandoned for now (ADR-018) and are not registered, so they are not required to reach
+a terminal state.
 
 ### 2.3 V0 target set (minimum end-to-end)
 
@@ -166,13 +168,13 @@ claiming its acceptance criteria. Every criterion below needs an automated test.
 
 | ID | Acceptance criterion | Verification |
 |---|---|---|
-| S1-01 | Registry sync: all 47 series/editions load from `registry/conferences.yaml` and are inserted/updated with audit events; no hard-coded conference records | registry+DB test |
+| S1-01 | Registry sync: all 43 series/editions load from `registry/conferences.yaml` and are inserted/updated with audit events; no hard-coded conference records | registry+DB test |
 | S1-02 | Raw artifact metadata includes `source_url`, `final_url`, `captured_at`, `http_status`, `content_type`, `sha256`, `storage_path`, `byte_size`, `fetch_method`, `edition_id` | metadata schema test |
 | S1-03 | Re-collecting identical bytes creates **no** new payload; changed bytes create a new payload and keep the old one; raw bytes are never modified/deleted | temp-archive tests; hash before/after |
 | S1-04 | Every source is fetched sequentially with an honest UA, robots.txt check, per-host delay and exponential-backoff retries; no parallel crawl | unit tests with fake transport; code review |
 | S1-05 | Unreachable/removed source → `edition.status='gone'`, `status_reason` set, evidence raw_file retained for a `robots_disallowed`, `unreachable`, `removed` or `program_not_published` outcome | status transition tests |
-| S1-06 | All 47 editions are attempted at least once; each ends `collected` or `gone` with evidence; no `discovered` at final verification | registry-coverage test |
-| S1-07 | V0 ten (§2.3) are collected from their real source; the 2 never-scraped editions (`EEA_AMERICA`, `MEA`) and the 10 legacy "program not published" editions are retried and resolved | per-edition status report |
+| S1-06 | All 43 editions are attempted at least once; each ends `collected` or `gone` with evidence; no `discovered` at final verification | registry-coverage test |
+| S1-07 | V0 ten (§2.3) are collected from their real source; every remaining registered edition without a program is retried and resolved | per-edition status report |
 | S1-08 | `collect/` imports no parsing library (`bs4`, `fitz`, `pymupdf`, `lxml`, `pypdf`) and does not import `extract/`/`normalize/`/`app/` | import-boundary test |
 | S1-09 | `collect/` tests never hit the network; all transports are fakes/fixtures | test isolation check |
 | S1-10 | Coverage of `collect/` ≥ 75% | `make coverage` |
@@ -228,20 +230,20 @@ not be lowered without an ADR and a new hand count.
 | S4-09 | A query for a known institution returns correct results in ≤ 2 seconds on the V0 database | timing test (generous CI margin) |
 | S4-10 | Coverage of `app/` ≥ 60%; tests do not launch a browser/network | `make coverage`; test isolation |
 
-## 6. Edition coverage (all 47 registered)
+## 6. Edition coverage (all 43 registered)
 
 `registry/conferences.yaml` is the source of truth. At final verification:
 
 | Requirement | Test |
 |---|---|
-| Exactly 47 editions, 3 pilots, unique ids/folders | `make registry-check` |
+| Exactly 43 editions, 3 pilots, unique ids/folders | `make registry-check` |
 | Every edition has a terminal state (`extracted` or `gone` + evidence) | registry↔DB query returns 0 non-terminal |
 | V0 ten (§2.3) are `extracted` | per-edition test |
 | Every `extracted` edition has ≥ its minimum paper count | `extraction_minimums.yaml` test |
 | Every extracted paper has ≥1 author; every paper/author traceable | DB invariants |
 | No edition is `extracted` with 0 papers, unresolved superscripts, dict-string authors or validation errors | QA query = 0 |
 | `gone` editions have `status_reason` ∈ {`unreachable`,`removed`,`robots_disallowed`,`program_not_published`} and a raw evidence file | DB + file check |
-| The 2 missing folders (`eea_america2026`, `mea2026`) are attempted and resolved | status test |
+| No registry folder is missing; the 4 abandoned editions (SEA, MEA, EEA_AMERICA, ESSFM) are excluded per ADR-018, not silently skipped | status test |
 | The 10 legacy “program not published” editions are retried; if still empty, `gone` with evidence | status report |
 | IFABS/SFS/other ConfTool editions use per-author institution mapping | regression fixture |
 | All source families are represented and tested | family coverage test |
@@ -278,7 +280,7 @@ affiliations), NBER_SI/CEA/IAAE/JMA/MOFIR (dict-string authors), RES (123 sessio
 This section is informational; §1–§8 are the target.
 
 **Done**
-- Phase 0: legacy frozen, five-package skeleton, YAML registry (47 editions, 3 pilots),
+- Phase 0: legacy frozen, five-package skeleton, YAML registry (43 editions, 3 pilots),
   spec/decision log/CLAUDE, baseline tests.
 - ConfTool collector + per-author extractor; EFA 2026 re-run: 93 unique sessions,
   243 papers, 641 unique authors, 337 institutions, 0 validation errors.
@@ -328,7 +330,7 @@ This section is informational; §1–§8 are the target.
 1. **Stage 0 schema** — migrations, tables, triggers, audit, db-migrate/db-rebuild,
    acceptance tests, schema coverage.
 2. **Stage 1 collection** — registry sync, HTTP/PDF/JS/ConfTool collectors, status
-   reasons/evidence, all 47 attempts, 2 missing + 10 unpublished resolutions,
+   reasons/evidence, all 43 attempts, 10 unpublished resolutions,
    collection coverage.
 3. **Stage 2 extraction** — contract, one extractor per family, golden fixtures,
    per-edition minimums, defect regressions, all collected editions, coverage.
@@ -357,11 +359,13 @@ This section is informational; §1–§8 are the target.
 - LLM use is optional, schema-constrained and hash-cached (ADR-011); no LLM call is
   required to finish V0.
 - The legacy directory and datasets are frozen reference; never edited.
-- `registry/conferences.yaml` is the sole runtime source of conference metadata.
-  `data/Conferences_list.xlsx` is frozen provenance and must not be read by
-  `schema/`, `collect/`, `extract/`, `normalize/` or `app/`. Stage 1 must load
-  `program_url`/dates from the YAML and remove the temporary hard-coded EFA defaults
-  in `collect/conftool.py`.
+- `registry/conferences.yaml` is the sole runtime source of conference metadata
+  (ADR-017). The legacy `data/Conferences_list.xlsx` workbook is retired and must not
+  be read by `schema/`, `collect/`, `extract/`, `normalize/` or `app/`. Stage 1 must
+  load `program_url`/dates from the YAML and remove the temporary hard-coded EFA
+  defaults in `collect/conftool.py`.
+- SEA, MEA, EEA_AMERICA and ESSFM 2026 are abandoned for now (ADR-018); they are not
+  registered editions and are not required to reach a terminal state.
 - The prompt's `DECISIONS.md` refers to `docs/decisions.md`.
 
 ## 13. References
