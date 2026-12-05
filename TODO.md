@@ -35,13 +35,13 @@ confirmation between steps; if blocked, document the assumption in
 
 ## Stage 1 — Collection (`collect/`)
 
-- [ ] S1-01 registry sync to DB
+- [x] S1-01 registry sync to DB
 - [ ] S1-01b load YAML in collect/; remove hard-coded EFA defaults; test no workbook reads
-- [ ] S1-02 raw metadata contract
-- [ ] S1-03 content-addressed dedupe/immutability
-- [ ] S1-04 robots/delay/backoff
-- [ ] S1-05 `gone` reasons + evidence
-- [ ] S1-06 all 43 editions terminal
+- [x] S1-02 raw metadata contract
+- [x] S1-03 content-addressed dedupe/immutability
+- [x] S1-04 robots/delay/backoff (bounded concurrent fetches; ADR-021)
+- [x] S1-05 `gone` reasons + evidence
+- [x] S1-06 all 43 editions terminal (28 collected, 8 extracted, 7 gone, 0 discovered)
 - [ ] S1-07 V0 ten + 2 missing + 10 unpublished resolved
 - [ ] S1-08/09 import/test boundaries; S1-10 collect coverage ≥75%
 

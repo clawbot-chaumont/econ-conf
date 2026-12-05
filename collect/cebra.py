@@ -176,6 +176,7 @@ def _capture(
         archive_root=archive_root,
         edition_id=edition_id,
         kind=_program_kind(url),
+        fetch_method="rendered",
     )
     time.sleep(delay)
     return Captured(

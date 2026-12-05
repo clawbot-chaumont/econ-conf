@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 import json
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
 
-from collect.archive import FetchResult
+from collect.archive import FetchResult, archive_page
 from collect.program import (
     SOURCE_OVERRIDES,
     Edition,
@@ -148,6 +151,56 @@ def test_discover_links_skips_site_navigation():
     assert links == ["https://www.example.test/conference/sessions/day-1"]
 
 
+def test_discover_links_skips_paper_and_powerpoint_attachments():
+    body = b"""
+    <a href="/conference/2026/program/2185?q=abc">session</a>
+    <a href="/conference/2026/program/paper/3rGaFk8A">paper pdf</a>
+    <a href="/conference/2026/program/powerpoint/39trsabE">slides</a>
+    <a href="/files/handout.pptx">deck</a>
+    """
+    links = discover_links(
+        body, "https://www.example.test/conference/2026/program", ("session", "program")
+    )
+    assert links == ["https://www.example.test/conference/2026/program/2185?q=abc"]
+
+
+def test_discover_links_skips_session_return_backlinks():
+    body = b"""
+    <a href="../program?q=abc&amp;return=2307">back to listing</a>
+    <a href="../program?q=abc&amp;return=1120">back to listing</a>
+    <a href="/conference/2026/program/session/42">session</a>
+    """
+    links = discover_links(
+        body, "https://www.example.test/conference/2026/program/92", ("session", "program")
+    )
+    assert links == ["https://www.example.test/conference/2026/program/session/42"]
+
+
+def test_capture_edition_archives_http_error_body_as_evidence(tmp_path):
+    import io
+    from urllib.error import HTTPError
+
+    class ErrorFetcher:
+        def get(self, url: str) -> FetchResult:
+            raise HTTPError(
+                url,
+                404,
+                "Not Found",
+                {"Content-Type": "text/html"},
+                io.BytesIO(b"<html>" + b"gone" * 600 + b"</html>"),
+            )
+
+        def robots_allows(self, url: str) -> bool:
+            return True
+
+    summary = capture_edition(ErrorFetcher(), make_edition(), archive_root=tmp_path)
+    assert summary["status"] == "failed"
+    assert summary["page_count"] == 1
+    assert summary["pages"][0]["http_status"] == 404
+    assert summary["errors"][0]["error"] == "HTTP 404"
+    assert list((tmp_path / "example-2026").glob("*.html"))
+
+
 def test_effective_family_honours_overrides():
     cmfr = next(e for e in load_editions() if e.id == "cmfr-2026")
     assert cmfr.family == "editorial_express"
@@ -199,6 +252,74 @@ def test_capture_edition_flags_thin_pages(tmp_path):
     fetcher = FakeFetcher({"https://example.test/program": b"<html>coming soon</html>"})
     summary = capture_edition(fetcher, make_edition(), archive_root=tmp_path)
     assert summary["status"] == "thin"
+
+
+class ConcurrencyFetcher(FakeFetcher):
+    """FakeFetcher that records how many downloads overlap and adds latency."""
+
+    def __init__(self, pages: dict[str, bytes]):
+        super().__init__(pages)
+        self._lock = threading.Lock()
+        self.inflight = 0
+        self.max_inflight = 0
+
+    def get(self, url: str) -> FetchResult:
+        with self._lock:
+            self.inflight += 1
+            self.max_inflight = max(self.max_inflight, self.inflight)
+        try:
+            time.sleep(0.05)
+            return super().get(url)
+        finally:
+            with self._lock:
+                self.inflight -= 1
+
+
+def _fanout_fixture() -> dict[str, bytes]:
+    links = "".join(f'<a href="/sessions/{i}">s{i}</a>' for i in range(12))
+    pages = {"https://example.test/program": (b"<html>" + links.encode() + PAD + b"</html>")}
+    for i in range(12):
+        pages[f"https://example.test/sessions/{i}"] = (
+            b"<html>session " + str(i).encode() + PAD + b"</html>"
+        )
+    return pages
+
+
+def test_capture_edition_is_concurrent_and_deterministic(tmp_path):
+    concurrent_fetcher = ConcurrencyFetcher(_fanout_fixture())
+    parallel = capture_edition(
+        concurrent_fetcher, make_edition(), archive_root=tmp_path / "parallel", workers=4
+    )
+    sequential = capture_edition(
+        FakeFetcher(_fanout_fixture()), make_edition(), archive_root=tmp_path / "serial", workers=1
+    )
+    assert concurrent_fetcher.max_inflight >= 2
+    assert parallel["page_count"] == sequential["page_count"] == 13
+    assert parallel["new_payloads"] == sequential["new_payloads"] == 13
+    assert parallel["errors"] == sequential["errors"] == []
+
+    def snapshot(summary: dict) -> list[tuple[str, int]]:
+        return sorted((page["sha256"], page["byte_size"]) for page in summary["pages"])
+
+    assert snapshot(parallel) == snapshot(sequential)
+
+
+def test_archive_page_tolerates_concurrent_identical_writes(tmp_path):
+    result = FetchResult(
+        url="https://example.test/program",
+        final_url="https://example.test/program",
+        http_status=200,
+        content_type="text/html",
+        body=b"<html>same bytes</html>",
+        captured_at="2026-12-05T00:00:00+00:00",
+    )
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        archived = list(pool.map(lambda _: archive_page(result, tmp_path, "example-2026"), range(8)))
+    assert sum(item.created for item in archived) == 1
+    assert len(list((tmp_path / "example-2026").glob("*.html"))) == 1
+    meta = json.loads(archived[0].meta_path.read_text())
+    assert meta["sha256"] == archived[0].sha256
+
 
 
 def test_capture_edition_without_source_is_reported(tmp_path):

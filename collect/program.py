@@ -18,9 +18,11 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urljoin, urlparse
 
 import yaml
@@ -28,6 +30,7 @@ import yaml
 from collect.archive import (
     DEFAULT_ARCHIVE_ROOT,
     USER_AGENT,
+    FetchResult,
     archive_page,
     now_iso,
     write_run_report,
@@ -37,6 +40,11 @@ from collect.conftool import PoliteFetcher, crawl
 DEFAULT_REGISTRY = Path("registry/conferences.yaml")
 DEFAULT_REPORT_DIR = Path("data/outputs/rescrape")
 MIN_USABLE_BYTES = 2000
+
+#: Concurrent fetches per edition. Politeness is preserved by the fetcher's
+#: per-origin throttle (one request started per ``delay`` seconds); concurrency
+#: hides each request's transfer latency, which dominates on slow origins.
+DEFAULT_WORKERS = 8
 
 #: Programme sources that are not (or no longer) the registry ``program_url``.
 #: Every entry records the evidence so a substitution is never silent.
@@ -60,6 +68,24 @@ SOURCE_OVERRIDES: dict[str, dict] = {
     "ifabs-2026": {
         "conftool_base": "https://www.conftool.com/ifabs2026-london",
         "reason": "ConfTool base taken from data/conferences/ifabs2026/scrape_ifabs.py",
+    },
+    "iaae-2026": {
+        "program_url": "https://editorialexpress.com/conference/IAAE2026/program/IAAE2026.html",
+        "skip_website": True,
+        "reason": (
+            "registry program_url https://iaae2026.org/ is DNS NXDOMAIN (2026-12-05); "
+            "the public Editorial Express programme page is the source recorded in "
+            "data/conferences/iaae2026 (program_json_url / Editorial Express scraper)"
+        ),
+    },
+    "mye-2026": {
+        "program_url": "https://www.eaye.info/eayeam/",
+        "skip_website": True,
+        "reason": (
+            "registry program_url https://www.smye.org/ now returns a parked JS "
+            "redirect to /lander; the society site recorded by the legacy scraper is "
+            "https://eaye.info/eayeam/ (data/conferences/mye2026/scrape_mye_v3.py)"
+        ),
     },
     "sfs-2026": {
         "conftool_base": "https://www.conftool.com/sfs-cavalcade-2026",
@@ -95,6 +121,14 @@ _ASSET_SUFFIXES = (
     ".ttf",
     ".eot",
     ".map",
+    ".pptx",
+    ".ppt",
+    ".doc",
+    ".docx",
+    ".xls",
+    ".xlsx",
+    ".zip",
+    ".mp4",
 )
 
 #: Path fragments that are site navigation rather than programme content. Link
@@ -123,6 +157,11 @@ _LINK_DENY = (
     "/accessibility",
     "/programs-projects",
     "/calls-papers",
+    "/program/paper/",
+    "/program/powerpoint/",
+    "/program/poster/",
+    "powerpoint",
+    "return=",
     "application",
     "expenses",
     "policy",
@@ -149,7 +188,7 @@ FAMILY_HINTS: dict[str, tuple[str, ...]] = {
         ".pdf",
     ),
     "pdf": (".pdf", "program", "programme", "paper", "session"),
-    "custom": ("session", "program", "paper"),
+    "custom": ("session", "program"),
     "wfa_portal": ("conferencesession", "viewpaper", "session", "paper"),
     "unknown": ("program", "programme", "paper", "session"),
 }
@@ -235,7 +274,9 @@ def seed_urls(edition: Edition, include_website: bool = True) -> list[str]:
     override = SOURCE_OVERRIDES.get(edition.id, {})
     candidates: list[str | None] = [program_source(edition)]
     candidates.extend(override.get("extra_urls", []))
-    if include_website and effective_family(edition) != "conftool":
+    if include_website and effective_family(edition) != "conftool" and not override.get(
+        "skip_website"
+    ):
         candidates.append(edition.website_url)
     seeds: list[str] = []
     for url in candidates:
@@ -287,6 +328,35 @@ def _page_record(archived, result, kind: str) -> dict:
         "byte_size": len(result.body),
         "created": archived.created,
     }
+
+
+def _fetch_and_archive(fetcher, url: str, kind: str, archive_root, edition_id: str) -> dict:
+    """Fetch one URL and archive it; runs in a worker thread.
+
+    Network I/O and the content-addressed write happen off the main thread so
+    independent downloads overlap. HTTP errors are archived as ``error`` evidence.
+    """
+    try:
+        result = fetcher.get(url)
+    except HTTPError as exc:
+        body = exc.read() or b""
+        result = FetchResult(
+            url=url,
+            final_url=url,
+            http_status=exc.code,
+            content_type=exc.headers.get("Content-Type", ""),
+            body=body,
+            captured_at=now_iso(),
+        )
+        archived = archive_page(result, archive_root, edition_id, "error")
+        return {"url": url, "kind": "error", "result": result, "archived": archived,
+                "http_error": exc.code, "exc": None}
+    except Exception as exc:  # noqa: BLE001 - recorded, never hidden
+        return {"url": url, "kind": kind, "result": None, "archived": None,
+                "http_error": None, "exc": exc}
+    archived = archive_page(result, archive_root, edition_id, kind)
+    return {"url": url, "kind": kind, "result": result, "archived": archived,
+            "http_error": None, "exc": None}
 
 
 def _robots_verdict(fetcher, url: str) -> bool | None:
@@ -353,6 +423,7 @@ def capture_edition(
     max_pages: int | None = None,
     include_website: bool = True,
     record_robots: bool = True,
+    workers: int | None = None,
 ) -> dict:
     """Archive one edition's programme source(s) and return a run summary."""
     started_at = now_iso()
@@ -406,36 +477,86 @@ def capture_edition(
     hints = FAMILY_HINTS.get(family, FAMILY_HINTS["unknown"])
     queue: list[tuple[str, str]] = [(url, "program") for url in seeds]
     seen: set[str] = set()
-    while queue and len(summary["pages"]) < limit:
-        url, kind = queue.pop(0)
-        if url in seen:
-            continue
-        seen.add(url)
-        try:
-            result = fetcher.get(url)
-        except Exception as exc:  # noqa: BLE001 - recorded, never hidden
-            summary["errors"].append({"url": url, "error": repr(exc)})
-            print(f"  {kind} {url}: ERROR {exc!r}", flush=True)
-            continue
-        archived = archive_page(result, archive_root, edition.id, kind)
-        summary["pages"].append(_page_record(archived, result, kind))
-        summary["new_payloads"] += int(archived.created)
-        summary["bytes_total"] += len(result.body)
-        print(
-            f"  {kind} {url}: {archived.sha256[:12]} {len(result.body)}B "
-            f"({'new' if archived.created else 'unchanged'})",
-            flush=True,
-        )
-        looks_like_markup = result.content_type.lower().startswith(
-            ("text/html", "application/json")
-        ) or result.body.lstrip()[:1] in (b"{", b"[")
-        if looks_like_markup:
-            for link in discover_links(result.body, result.final_url, hints):
-                if link not in seen:
-                    queue.append((link, "page"))
+    workers = workers or (override or {}).get("workers") or DEFAULT_WORKERS
+    workers = max(1, int(workers))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        while queue and len(summary["pages"]) < limit:
+            frontier: list[tuple[str, str]] = []
+            while (
+                queue
+                and len(frontier) < workers * 2
+                and len(summary["pages"]) + len(frontier) < limit
+            ):
+                url, kind = queue.pop(0)
+                if url in seen:
+                    continue
+                seen.add(url)
+                frontier.append((url, kind))
+            if not frontier:
+                break
+            outcomes = list(
+                pool.map(
+                    lambda item: _fetch_and_archive(
+                        fetcher, item[0], item[1], archive_root, edition.id
+                    ),
+                    frontier,
+                )
+            )
+            for outcome in outcomes:  # deterministic: preserve frontier order
+                url = outcome["url"]
+                if outcome["exc"] is not None:
+                    summary["errors"].append({"url": url, "error": repr(outcome["exc"])})
+                    print(f"  {outcome['kind']} {url}: ERROR {outcome['exc']!r}", flush=True)
+                    continue
+                result = outcome["result"]
+                archived = outcome["archived"]
+                if outcome["http_error"] is not None:
+                    summary["pages"].append(_page_record(archived, result, "error"))
+                    summary["new_payloads"] += int(archived.created)
+                    summary["bytes_total"] += len(result.body)
+                    summary["errors"].append(
+                        {"url": url, "error": f"HTTP {outcome['http_error']}"}
+                    )
+                    print(
+                        f"  error {url}: HTTP {outcome['http_error']} "
+                        f"{archived.sha256[:12]} {len(result.body)}B",
+                        flush=True,
+                    )
+                    continue
+                summary["pages"].append(_page_record(archived, result, outcome["kind"]))
+                summary["new_payloads"] += int(archived.created)
+                summary["bytes_total"] += len(result.body)
+                print(
+                    f"  {outcome['kind']} {url}: {archived.sha256[:12]} "
+                    f"{len(result.body)}B "
+                    f"({'new' if archived.created else 'unchanged'})",
+                    flush=True,
+                )
+                looks_like_markup = result.content_type.lower().startswith(
+                    ("text/html", "application/json")
+                ) or result.body.lstrip()[:1] in (b"{", b"[")
+                if looks_like_markup:
+                    for link in discover_links(result.body, result.final_url, hints):
+                        if link not in seen:
+                            queue.append((link, "page"))
 
-    usable = [page for page in summary["pages"] if page["byte_size"] >= MIN_USABLE_BYTES]
-    summary["status"] = "captured" if usable else ("thin" if summary["pages"] else "failed")
+    usable = [
+        page
+        for page in summary["pages"]
+        if page["byte_size"] >= MIN_USABLE_BYTES
+        and (page["http_status"] is None or 200 <= page["http_status"] < 300)
+    ]
+    successful = [
+        page
+        for page in summary["pages"]
+        if page["http_status"] is None or 200 <= page["http_status"] < 300
+    ]
+    if usable:
+        summary["status"] = "captured"
+    elif successful:
+        summary["status"] = "thin"
+    else:
+        summary["status"] = "failed"
     summary["page_count"] = len(summary["pages"])
     summary["finished_at"] = now_iso()
     summary["run_report"] = write_run_report(summary, archive_root, edition.id)
@@ -449,6 +570,7 @@ def capture_all(
     max_pages: int | None = None,
     include_website: bool = True,
     record_robots: bool = True,
+    workers: int | None = None,
 ) -> list[dict]:
     """Capture every supplied edition, never aborting the batch on one failure."""
     summaries: list[dict] = []
@@ -462,6 +584,7 @@ def capture_all(
                 max_pages=max_pages,
                 include_website=include_website,
                 record_robots=record_robots,
+                workers=workers,
             )
         except Exception as exc:  # noqa: BLE001 - one edition must not stop the batch
             summary = {
@@ -563,6 +686,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--delay", type=float, default=1.0, help="minimum seconds per request")
     parser.add_argument("--max-pages", type=int, default=None, help="cap pages per edition")
     parser.add_argument(
+        "--workers",
+        type=int,
+        default=None,
+        help=f"concurrent fetches per edition (default {DEFAULT_WORKERS})",
+    )
+    parser.add_argument(
         "--no-website",
         action="store_true",
         help="do not use website_url as a seed (registry program_url only)",
@@ -590,6 +719,7 @@ def main(argv: list[str] | None = None) -> int:
         archive_root=args.archive_root,
         max_pages=args.max_pages,
         include_website=not args.no_website,
+        workers=args.workers,
     )
     reports = write_reports(summaries, args.report_dir)
     counts: dict[str, int] = {}

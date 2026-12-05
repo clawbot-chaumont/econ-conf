@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import threading
 import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -121,18 +122,29 @@ class PoliteFetcher:
         self.timeout = timeout
         self.user_agent = user_agent
         self.skip_robots = skip_robots
-        self._last_request = 0.0
+        self._last_request: dict[str, float] = {}
+        self._throttle_lock = threading.Lock()
         self._robots: dict[str, bool] = {}
 
-    def _throttle(self) -> None:
-        remaining = self.delay - (time.monotonic() - self._last_request)
-        if remaining > 0:
-            time.sleep(remaining)
-        self._last_request = time.monotonic()
+    def _throttle(self, origin: str) -> None:
+        """Reserve the next request slot for ``origin`` (thread-safe).
+
+        Concurrency hides per-request latency without exceeding one request per
+        ``delay`` seconds to any single host: each caller reserves a distinct
+        spaced slot and only then sleeps until it is allowed to start.
+        """
+        with self._throttle_lock:
+            now = time.monotonic()
+            next_ok = max(now, self._last_request.get(origin, 0.0))
+            self._last_request[origin] = next_ok + self.delay
+        wait = next_ok - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
 
     def get(self, url: str) -> FetchResult:
         if not self.skip_robots and not self.robots_allows(url):
             raise RobotsDisallowed(url)
+        origin = f"{urlparse(url).scheme}://{urlparse(url).netloc}"
         request = Request(
             url,
             headers={
@@ -141,7 +153,7 @@ class PoliteFetcher:
             },
         )
         for attempt in range(self.retries):
-            self._throttle()
+            self._throttle(origin)
             try:
                 with urlopen(request, timeout=self.timeout) as response:
                     body = response.read()
@@ -170,7 +182,7 @@ class PoliteFetcher:
         if origin not in self._robots:
             robots_url = f"{origin}/robots.txt"
             request = Request(robots_url, headers={"User-Agent": self.user_agent})
-            self._throttle()
+            self._throttle(origin)
             try:
                 with urlopen(request, timeout=self.timeout) as response:
                     text = response.read().decode("utf-8", errors="replace")

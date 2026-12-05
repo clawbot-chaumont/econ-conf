@@ -240,6 +240,11 @@ numbers. One stage or one source family at a time.
 - Re-collecting unchanged content creates no duplicate (same sha256); changed content
   creates a new raw file and keeps the old one.
 - Unreachable source marks the edition `gone`; nothing is deleted.
+- **Stage 1 implementation:** `collect/registry.py` syncs all 43 YAML editions and
+  aliases into SQLite with an `audit_event` per insert/change (monotonic status);
+  `collect/register.py` inserts `raw_file` rows from the immutable `<sha256>.meta.json`
+  sidecars and drives each edition to `collected` or `gone` with a reason and an
+  evidence `raw_file_id`. `make db-sync` and `make db-register` are the entry points.
 - **No program parsing in this package.**
 - Acceptance: replaying a fetch does not duplicate; a changed fixture creates a new
   raw file; `gone` transition is recorded; a test asserts `collect/` never imports

@@ -137,7 +137,9 @@ def collect(
         except Exception as exc:  # noqa: BLE001 - recorded, never hidden
             summary["errors"].append({"url": url, "error": repr(exc)})
             continue
-        archived = archive_page(result, archive_root, edition_id, "program")
+        archived = archive_page(
+            result, archive_root, edition_id, "program", fetch_method="rendered"
+        )
         summary["pages"].append(
             {
                 "url": url,

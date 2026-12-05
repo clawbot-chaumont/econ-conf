@@ -1,6 +1,9 @@
 # `collect/` — collection (Stage 1)
 
-**Status:** ConfTool collector implemented; other source families pending.
+**Status:** implemented. `collect/program.py` captures every registered edition,
+`collect/registry.py` syncs the YAML registry to SQLite with audit events, and
+`collect/register.py` turns archived sidecars into `raw_file` rows and drives each
+edition to `collected` or `gone` with evidence.
 
 ## Responsibility
 
@@ -13,7 +16,8 @@
 ## Rules
 
 - **Collection never parses.** No HTML/PDF interpretation, no field extraction.
-- Honest `User-Agent`, robots.txt check, per-host rate limit, retry with backoff.
+- Honest `User-Agent`, robots.txt check, per-host rate limit with bounded
+  concurrent fetches, retry with backoff.
 - Content-addressed archive: same sha256 → no duplicate; changed bytes → new file.
 - Dynamic sites: archive rendered HTML and, when practical, the JSON responses.
 - Only this package may import `httpx` or open a socket.
@@ -57,6 +61,44 @@ python -m collect.conftool --edition efa-2026 --ignore-robots
 temporarily hard-coded. Stage 1 must load `program_url`/dates from
 `registry/conferences.yaml` and remove these defaults. Runtime code reads the YAML;
 the retired workbook is never read.
+
+## Implementation — registry sync and raw registration
+
+```bash
+make db-sync      # python -m collect.registry
+make db-register  # python -m collect.register
+```
+
+- `collect/registry.py` inserts every series, alias and edition and appends an
+  `audit_event` for each insert or changed field. Status merging is monotonic, so a
+  resync never downgrades `collected`/`extracted` and never overwrites `gone`.
+- `collect/register.py` reads every `<sha256>.meta.json` sidecar (including browser
+  captures) and inserts a `raw_file` row; `UNIQUE(edition_id, sha256)` makes reruns
+  idempotent. `fetch_method` is recorded as `static`, `rendered` or `api`.
+- It then drives status: one usable 2xx payload (≥ 2000 bytes) means `collected`;
+  otherwise the edition becomes `gone` with `status_reason` and an evidence
+  `raw_file_id`. When nothing could be fetched, the newest fetch-run report is
+  retained under `data/raw/<edition>/evidence/` as the evidence artifact.
+
+## Implementation — generic program capture (`collect/program.py`)
+
+```bash
+python -m collect.program --edition pdfm-2026 --ignore-robots --workers 8
+make crawl-all   # every edition except EFA (already collected)
+```
+
+- BFS over same-host program links in deterministic waves. Each wave is fetched by a
+  bounded `ThreadPoolExecutor` (`--workers`, default 8), and results are processed in
+  frontier order, so link discovery and page ordering stay deterministic.
+- Politeness is unchanged: `PoliteFetcher` reserves one request slot per host every
+  `--delay` seconds. Concurrency hides per-request transfer latency (the dominant cost
+  on slow origins such as `paris-december.eu`, ~0.13 MB/s per connection) without
+  sending requests faster than the delay allows.
+- `archive_page` tolerates two workers archiving identical bytes at once: the first
+  creates the payload/sidecar, the rest reuse it.
+- `SOURCE_OVERRIDES` records every source substitution with its evidence (dead
+  `program_url`, parked domain, ConfTool base). Overrides may set `program_url`,
+  `extra_urls`, `family`, `conftool_base`, `workers`, and `skip_website`.
 
 ## Do not
 

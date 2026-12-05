@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -90,13 +91,31 @@ class ArchivedPage:
     created: bool
 
 
+FETCH_METHODS = ("static", "rendered", "api")
+
+
+def _read_meta(meta_path: Path, attempts: int = 50) -> dict:
+    """Read a sidecar, tolerating a concurrent writer that has not closed yet."""
+    for attempt in range(attempts):
+        try:
+            return json.loads(meta_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(0.01)
+    raise RuntimeError("unreachable")
+
+
 def archive_page(
     result: FetchResult,
     archive_root: str | Path = DEFAULT_ARCHIVE_ROOT,
     edition_id: str = DEFAULT_EDITION_ID,
     kind: str = "page",
+    fetch_method: str = "static",
 ) -> ArchivedPage:
     """Store downloaded bytes under a content-addressed immutable path."""
+    if fetch_method not in FETCH_METHODS:
+        raise ValueError(f"unknown fetch_method: {fetch_method!r}")
     root = Path(archive_root)
     directory = root / edition_id
     directory.mkdir(parents=True, exist_ok=True)
@@ -106,9 +125,12 @@ def archive_page(
     meta_path = directory / f"{digest}.meta.json"
     created = False
     if not storage_path.exists():
-        with storage_path.open("xb") as stream:
-            stream.write(result.body)
-        created = True
+        try:
+            with storage_path.open("xb") as stream:
+                stream.write(result.body)
+            created = True
+        except FileExistsError:  # another worker archived identical bytes first
+            created = False
     if not meta_path.exists():
         metadata = {
             "artifact_id": f"raw_{digest[:20]}",
@@ -122,12 +144,16 @@ def archive_page(
             "sha256": digest,
             "byte_size": len(result.body),
             "storage_path": str(storage_path),
+            "fetch_method": fetch_method,
             "fetched_by": USER_AGENT,
         }
-        with meta_path.open("x", encoding="utf-8") as stream:
-            json.dump(metadata, stream, indent=2, ensure_ascii=False)
-            stream.write("\n")
-    metadata = json.loads(meta_path.read_text(encoding="utf-8"))
+        try:
+            with meta_path.open("x", encoding="utf-8") as stream:
+                json.dump(metadata, stream, indent=2, ensure_ascii=False)
+                stream.write("\n")
+        except FileExistsError:  # another worker wrote the sidecar first
+            pass
+    metadata = _read_meta(meta_path)
     return ArchivedPage(
         sha256=digest,
         storage_path=storage_path,

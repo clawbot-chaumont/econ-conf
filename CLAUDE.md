@@ -117,7 +117,11 @@ make verify         # final gate: check + coverage + all project checks
 make registry-check # registry YAML invariants
 make data-audit     # legacy dataset baselines (pilots + all editions)
 make schema-check   # Stage 0 migrations/triggers/audit/rebuild tests
+make stage1-check   # Stage 1 registry-sync + raw-registration tests
 make db-migrate     # apply schema/migrations to data/conferences.sqlite
+make db-sync        # sync the YAML registry into SQLite (audit events)
+make db-register    # register raw files and drive edition statuses
+make stage1-load    # rebuild schema + registry + raw archive in one step
 make db-rebuild     # wipe the DB and replay migrations
 make conftool-check # ConfTool collector/extractor tests
 make crawl-conftool # archive EFA 2026 (robots override, owner-authorized)

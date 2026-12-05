@@ -463,3 +463,71 @@ and what "rebuild" means before Stage 1 has a raw-replay pipeline.
 
 
 
+## ADR-020 — Stage 1 registry sync, raw registration and terminal status policy
+
+**Status:** accepted (2026-12-05)
+
+**Context.** Stage 1 has to load 43 hand-edited YAML editions into SQLite, turn the
+content-addressed archive into `raw_file` rows, and leave no edition `discovered`
+without either collected bytes or a source-level reason.
+
+**Decision.**
+- `collect/registry.py` inserts every series, alias and edition and records an
+  `audit_event` for each insert or changed field. Status merging is monotonic
+  (`discovered` → `collected` → `extracted`); `gone` is terminal and is never applied
+  from YAML alone because the schema requires a reason and an evidence raw file.
+- `collect/register.py` inserts one `raw_file` row per `<sha256>.meta.json` sidecar.
+  Raw-file ids are edition-scoped (`raw_<edition>_<sha256[:16]>`), and the existing
+  `UNIQUE(edition_id, sha256)` makes registration idempotent. Sidecars written before
+  this ADR default to `rendered` for the browser-captured editions and `static`
+  otherwise; new sidecars record `fetch_method` directly.
+- An edition is `collected` when at least one 2xx payload is ≥ 2000 bytes. Otherwise
+  the edition is `gone` with evidence: the largest archived payload, or (when nothing
+  was fetched) the newest fetch-run report written to
+  `data/raw/<edition>/evidence/` as a `fetch_method='api'` artifact. Reasons are
+  `program_not_published`, `removed`, `robots_disallowed` or `unreachable`.
+- Generic program link discovery no longer follows paper, poster or presentation
+  attachments (`/program/paper/`, `/program/powerpoint/`, `.pptx`, `.docx`, …).
+  Those bytes are not program structure and made the AEA capture balloon.
+
+**Consequences.**
+- A re-sync is a no-op on unchanged YAML and can never downgrade collection progress.
+- Every terminal status is traceable to an immutable archived artifact.
+- `make db-sync` and `make db-register` reproduce the Stage 1 database from the YAML
+  registry plus `data/raw/`; the raw archive is never modified or deleted.
+- Fetch-run evidence is generated only for editions that produced no payload at all;
+  it documents the failure, not program content.
+
+---
+
+## ADR-021 — Bounded concurrent fetching in the generic collector
+
+**Status:** accepted (2026-12-05)
+
+**Context.** A full re-crawl of `pdfm-2026` (Paris December) spent tens of minutes
+downloading 55+ paper PDFs. Profiling showed the bytes were fetched over the network,
+not read from local disk: `paris-december.eu` serves ~0.13 MB/s per connection, so a
+single 1–3 MB PDF takes 5–8 s. The collector fetched every URL **serially**, so wall
+time was the sum of all transfers, and the 1 s politeness delay was negligible next to
+each download.
+
+**Decision.**
+- `collect/program.py` fetches each BFS frontier with a `ThreadPoolExecutor`
+  (`--workers`, default 8) and processes outcomes in frontier order. Discovery stays
+  sequential and deterministic.
+- `PoliteFetcher` throttles per origin with a reserved-slot scheme guarded by a lock,
+  so at most one request starts per `--delay` seconds per host regardless of worker
+  count. Concurrency hides transfer latency; it does not raise the request rate.
+- `archive_page` is safe under concurrent identical writes (first writer wins, others
+  reuse the content-addressed payload and sidecar).
+- `SOURCE_OVERRIDES` gains `workers` and `skip_website`, and records the `iaae-2026`
+  (dead `iaae2026.org` → Editorial Express programme) and `mye-2026` (parked
+  `smye.org` → `eaye.info/eayeam/`) substitutions with their evidence.
+
+**Consequences.**
+- The same crawl is ~8× faster on slow origins while remaining polite per host.
+- Full re-crawl of all 42 edition sources yields 28 `collected`, 8 `extracted`, 7
+  `gone`, and 0 `discovered`; every `gone` row carries a reason and evidence.
+- Deterministic frontier ordering keeps run reports reproducible for a fixed source.
+
+---
