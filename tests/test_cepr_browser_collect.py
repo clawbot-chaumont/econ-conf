@@ -72,3 +72,51 @@ def test_collect_records_render_error(tmp_path):
     assert summary["status"] == "failed"
     assert summary["page_count"] == 0
     assert len(summary["errors"]) == 2
+
+
+def test_collect_skips_robots_disallowed_pages(tmp_path, monkeypatch):
+    monkeypatch.setattr(col, "_robots_allows", lambda url: False)
+    summary = col.collect(
+        "ceprps-2026", archive_root=tmp_path, delay=0.0, renderer=_fake_renderer
+    )
+    assert summary["status"] == "failed"
+    assert summary["page_count"] == 0
+    assert all(error["error"] == "robots disallowed" for error in summary["errors"])
+    assert list(summary["robots"].values()) == [False]
+
+
+def test_robots_allows_uses_the_parser_and_defaults_true(monkeypatch):
+    class FakeParser:
+        def set_url(self, url):
+            self.url = url
+
+        def read(self):
+            if "bad" in self.url:
+                raise OSError("unreachable")
+
+        def can_fetch(self, agent, url):
+            return "allowed" in url
+
+    monkeypatch.setattr(col, "RobotFileParser", FakeParser)
+    assert col._robots_allows("https://cepr.org/allowed/page") is True
+    assert col._robots_allows("https://cepr.org/blocked/page") is False
+    assert col._robots_allows("https://bad.test/allowed/page") is True
+
+
+def test_main_reports_success_and_failure(monkeypatch, capsys):
+    monkeypatch.setattr(
+        col,
+        "collect",
+        lambda *a, **k: {"status": "captured", "page_count": 2, "errors": [],
+                         "run_report": "report.json"},
+    )
+    assert col.main(["--edition", "ceprps-2026"]) == 0
+    assert "captured: 2 pages" in capsys.readouterr().out
+
+    monkeypatch.setattr(
+        col,
+        "collect",
+        lambda *a, **k: {"status": "failed", "page_count": 0,
+                         "errors": [{"url": "x", "error": "y"}], "run_report": "r"},
+    )
+    assert col.main(["--edition", "ceprps-2026"]) == 1

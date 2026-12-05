@@ -1,0 +1,16 @@
+# Hand-verified minimum paper counts per edition (Stage 2 quality gate).
+#
+# Seed values are the paper counts recovered from the archived raw programs by the
+# offline family extractors on 2026-12-05. A minimum may not be lowered without an ADR
+# and a new hand count (PROJECT_GOAL.md §5, Stage 2).
+minimums:
+  acmfr-2026: 7
+  cebra-2026: 152
+  ceprps-2026: 63
+  ecbarc-2026: 8
+  efa-2026: 243
+  gdre-2026: 65
+  gfa-2026: 96
+  ifabs-2026: 206
+  mprc-2026: 17
+  pdfm-2026: 78

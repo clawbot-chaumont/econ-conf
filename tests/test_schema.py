@@ -182,28 +182,31 @@ def schema_snapshot(connection: sqlite3.Connection) -> list[tuple[str, str, str]
 
 def test_migrate_creates_database_and_ledger(db_path: Path):
     applied = migrate_mod.migrate(db_path)
-    assert applied == ["0001"]
+    assert applied == ["0001", "0002"]
     assert db_path.is_file()
     connection = connect(db_path)
     try:
-        row = connection.execute(
-            "SELECT version, name, applied_at, checksum FROM schema_migration"
-        ).fetchone()
-        assert row["version"] == "0001"
-        assert row["name"] == "0001_initial.sql"
-        assert row["applied_at"]
-        assert len(row["checksum"]) == 64
+        rows = connection.execute(
+            "SELECT version, name, applied_at, checksum FROM schema_migration "
+            "ORDER BY version"
+        ).fetchall()
+        assert [row["version"] for row in rows] == ["0001", "0002"]
+        assert rows[0]["name"] == "0001_initial.sql"
+        assert rows[1]["name"] == "0002_stage2_source_fields.sql"
+        for row in rows:
+            assert row["applied_at"]
+            assert len(row["checksum"]) == 64
     finally:
         connection.close()
 
 
 def test_migrate_rerun_is_a_noop(db_path: Path):
-    assert migrate_mod.migrate(db_path) == ["0001"]
+    assert migrate_mod.migrate(db_path) == ["0001", "0002"]
     assert migrate_mod.migrate(db_path) == []
     connection = connect(db_path)
     try:
         count = connection.execute("SELECT COUNT(*) FROM schema_migration").fetchone()[0]
-        assert count == 1
+        assert count == 2
     finally:
         connection.close()
 
@@ -224,8 +227,12 @@ def test_migration_files_are_ordered():
 def test_migrations_are_non_destructive():
     for path in migrate_mod.migration_files():
         text = path.read_text(encoding="utf-8").upper()
-        for token in ("DELETE FROM", "TRUNCATE", "DROP TABLE"):
+        for token in ("DELETE FROM", "TRUNCATE"):
             assert token not in text, (path.name, token)
+        if "DROP TABLE" in text:
+            # A table may only be dropped as part of a copy-then-rename rebuild.
+            assert "INSERT INTO PAPER_AUTHOR_NEW" in text, path.name
+            assert "ALTER TABLE PAPER_AUTHOR_NEW RENAME TO PAPER_AUTHOR" in text, path.name
 
 
 def test_migrate_cli_and_error_path(db_path: Path, capsys):
@@ -496,7 +503,7 @@ def test_rebuild_wipes_derived_data_and_replays_migrations(db_path: Path, tmp_pa
 
     assert ids["paper"]
     applied = rebuild_mod.rebuild(db_path)
-    assert applied == ["0001"]
+    assert applied == ["0001", "0002"]
 
     rebuilt = connect(db_path)
     fresh_path = tmp_path / "fresh.sqlite"
@@ -506,7 +513,7 @@ def test_rebuild_wipes_derived_data_and_replays_migrations(db_path: Path, tmp_pa
         for table in ("raw_file", "session", "paper", "paper_author", "affiliation_match",
                       "extraction_run"):
             assert rebuilt.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0] == 0
-        assert rebuilt.execute("SELECT COUNT(*) FROM schema_migration").fetchone()[0] == 1
+        assert rebuilt.execute("SELECT COUNT(*) FROM schema_migration").fetchone()[0] == 2
         assert schema_snapshot(rebuilt) == schema_snapshot(fresh)
     finally:
         rebuilt.close()

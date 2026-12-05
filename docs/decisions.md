@@ -610,3 +610,31 @@ asked that every scraped program PDF be kept in a folder. csra's live program is
 - Program PDFs survive source expiry or a WAF because they are retained locally.
 
 ---
+
+## ADR-024 — V0 keeps occurrence-level authors; person, participation and Parquet are V1
+
+**Status:** accepted (2026-12-05)
+
+**Context.** Program sources do not provide reliable cross-conference person identity
+or attendance lists. Homonyms make name-only merging unsafe, and the V0 app only needs
+institution-and-year paper queries. A person/participation model would add ambiguous
+identity work before the extraction and normalization bottlenecks are solved.
+
+**Decision.**
+- `paper_author` remains the author occurrence (one row per paper-author slot);
+  `author_name_raw` is preserved verbatim and never merged across conferences.
+- Affiliations resolve through `affiliation_match`; there is no separate person table
+  and no participation/attendance modelling in V0.
+- No Parquet, DuckDB or one-file-per-conference canonical export in V0. Stage 4
+  exports query-governed **CSV tables plus `manifest.json`** using the Python standard
+  library only; the canonical store is the single `data/conferences.sqlite` file.
+- `schema/migrations/0001_initial.sql` stays byte-for-byte unchanged; later schema
+  changes ship as new migrations (starting with `0002_stage2_source_fields.sql`).
+
+**Consequences.**
+- Cross-conference author counts are not authoritative: the same person may appear as
+  several occurrence rows until V1 adds identity resolution.
+- V1 can add `person`, `person_name`, `participation` and person links without
+  rewriting existing occurrence rows.
+- The app answers institution/year paper questions, not person profiles or attendance
+  claims, unless a source explicitly states participation.

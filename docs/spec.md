@@ -163,8 +163,8 @@ Conventions:
 | `edition` | `edition_id`, `series_id`, `year`, `status`, `status_reason`, `status_evidence_raw_file_id`, `program_url`, `website_url`, `host_institution`, `city`, `country`, `start_date`, `end_date`, `last_scanned_at`, `created_at` | FK series; `status` CHECK; `status_reason` required when `status='gone'`; UNIQUE(series_id, year) |
 | `raw_file` | `raw_file_id`, `edition_id`, `source_url`, `captured_at`, `http_status`, `content_type`, `sha256`, `storage_path`, `byte_size`, `headers_json`, `fetch_method` | FK edition; UNIQUE(edition_id, sha256); `fetch_method` ∈ static/rendered/api; immutable |
 | `session` | `session_id`, `edition_id`, `raw_file_id`, `name`, `starts_at`, `room`, `ordinal`, `extractor_name`, `extractor_version`, `extracted_at` | FKs; `raw_file_id` NOT NULL; append-only |
-| `paper` | `paper_id`, `session_id`, `raw_file_id`, `title`, `abstract`, `verify_status`, `extractor_name`, `extractor_version`, `extracted_at` | FKs; `title` NOT NULL; `verify_status` ∈ verified/missing_from_raw; append-only |
-| `paper_author` | `paper_author_id`, `paper_id`, `raw_file_id`, `author_name_raw`, `affiliation_raw`, `position`, `is_presenter`, `extractor_name`, `extractor_version`, `extracted_at` | FK paper; UNIQUE(paper_id, position); raw text preserved verbatim |
+| `paper` | `paper_id`, `session_id`, `raw_file_id`, `title`, `abstract`, `paper_url`, `doi`, `external_paper_id`, `verify_status`, `extractor_name`, `extractor_version`, `extracted_at` | FKs; `title` NOT NULL; `paper_url`/`doi`/`external_paper_id` nullable (0002); `verify_status` ∈ verified/missing_from_raw; append-only |
+| `paper_author` | `paper_author_id`, `paper_id`, `raw_file_id`, `author_name_raw`, `affiliation_raw`, `position`, `is_presenter`, `role`, `extractor_name`, `extractor_version`, `extracted_at` | FK paper; UNIQUE(paper_id, position); raw text preserved verbatim; `is_presenter` NULL = source did not state it; `role` ∈ author/presenter/discussant/chair/organizer/other only when the source labels it (0002); append-only |
 | `institution` | `institution_id`, `ror_id`, `canonical_name`, `country`, `source`, `created_at` | `ror_id` UNIQUE NULL; `source` ∈ ror/local/manual |
 | `institution_alias` | `alias`, `institution_id`, `source`, `created_at` | normalized alias PK; `source` ∈ exact/alias/manual/llm |
 | `affiliation_match` | `affiliation_match_id`, `paper_author_id`, `raw_file_id`, `affiliation_raw`, `institution_id`, `method`, `confidence`, `status`, `evidence_json`, `supersedes`, `created_at` | FK paper_author; `raw_file_id` NOT NULL; `method` ∈ exact/alias/fuzzy/llm/manual; `status` ∈ auto/review/confirmed/rejected; `confidence` 0–1; append-only; `supersedes` → previous match |
@@ -222,6 +222,27 @@ paper_author → affiliation_match and verifies:
 5. rebuilding produces the same `sqlite_master` as a fresh migration.
 
 Commands: `make db-migrate`, `make db-rebuild`, `make schema-check`.
+
+### 6.7 Stage 4 views and export (migration 0003)
+
+`0002_stage2_source_fields.sql` adds the nullable paper source fields and rebuilds
+`paper_author` with a nullable `is_presenter` and a nullable `role`. Views and exports
+land later in `0003_views.sql` and expose **only** `affiliation_match.status IN
+('auto','confirmed')`, excluding rows superseded by a newer match:
+
+- `v_approved_match` — current approved matches (`auto`/`confirmed`, not superseded).
+- `v_paper_authors` — one row per paper-author with edition/series/year, session,
+  paper, raw author name, position, `is_presenter`, `role`, and aggregated approved
+  institutions.
+- `v_paper_author_institutions` — one row per approved paper-author-institution match,
+  preserving `affiliation_raw`; the normalized CSV export source.
+- `v_edition_summaries` — per-edition session/paper/author/affiliation/institution counts.
+- `v_institution_papers` — approved institution → edition → session → paper → author;
+  the app search view.
+
+Exports are CSV tables plus `manifest.json` under `data/exports/`, written with the
+Python standard library only (UTF-8, `newline=""`, stable column order, ISO-8601
+timestamps, per-file row count and sha256). No Parquet in V0 (ADR-024).
 
 ## 7. Stage contracts and acceptance criteria
 
@@ -346,5 +367,10 @@ Baseline (measured 2026-12-04 on the frozen legacy output):
 5. **Legacy data removal** — `data/conferences/` (166 MB) stays for reference; a
    future decision will archive or drop it once the new pipeline reproduces the
    pilots.
+6. **Person, participation and Parquet (V1)** — `person`, `person_name`,
+   `participation`, cross-conference person identity and Parquet exports are deferred
+   to V1 (ADR-024). V0 keeps occurrence-level `paper_author` rows and exports CSV plus
+   `manifest.json`; the deferred design must not be treated as a Stage 0/2
+   requirement.
 
 

@@ -24,6 +24,7 @@ from pathlib import Path
 
 import yaml
 
+from collect.status import has_extraction_evidence
 from schema.audit import record_event, set_edition_status
 from schema.db import DEFAULT_DB_PATH, connect, utc_now
 
@@ -175,7 +176,14 @@ def sync_registry(
             edition_id = edition["id"]
             row = _existing(connection, "edition", "edition_id", edition_id)
             registry_status = edition.get("status", "discovered")
-            initial_status = "discovered" if registry_status == "gone" else registry_status
+            if registry_status == "gone":
+                initial_status = "discovered"
+            elif registry_status == "extracted":
+                # ``extracted`` must be earned by DB evidence (succeeded run + paper
+                # rows), never asserted by the YAML alone. Start at ``collected``.
+                initial_status = "collected"
+            else:
+                initial_status = registry_status
             if row is None:
                 connection.execute(
                     "INSERT INTO edition (edition_id, series_id, year, status, "
@@ -234,6 +242,10 @@ def sync_registry(
                 stats["editions_updated"] += 1
 
             target_status = merge_status(row["status"], registry_status)
+            if target_status == "extracted" and row["status"] != "extracted":
+                supported, _detail = has_extraction_evidence(connection, edition_id)
+                if not supported:
+                    target_status = row["status"]
             if target_status != row["status"]:
                 set_edition_status(connection, edition_id, target_status)
                 stats["status_advanced"] += 1

@@ -81,7 +81,7 @@ series:
   editions:
   - id: acmfr-2026
     year: 2026
-    status: extracted
+    status: collected
     program_url: https://www.frbsf.org/news-and-media/events/conferences/2026/10/conference-on-macro-finance-research-2026/
     website_url: https://www.frbsf.org/news-and-media/events/conferences/2026/10/conference-on-macro-finance-research-2026/
     host_institution: Federal Reserve Bank of San Francisco (Center for Monetary Research)
@@ -375,7 +375,7 @@ series:
   editions:
   - id: cebra-2026
     year: 2026
-    status: extracted
+    status: collected
     program_url: https://www.cebra-events.org/full-conference-program-2026
     website_url: https://cebra.org/events/annual-meeting/
     host_institution: Danmarks Nationalbank and University of Copenhagen
@@ -408,7 +408,7 @@ series:
   editions:
   - id: ceprps-2026
     year: 2026
-    status: extracted
+    status: collected
     program_url: https://cepr.org/events/event-series/cepr-paris-symposium/cepr-paris-symposium-2026
     website_url: https://cepr.org/events/event-series/cepr-paris-symposium/cepr-paris-symposium-2026
     host_institution: CEPR / Banque de France
@@ -569,7 +569,7 @@ series:
   editions:
   - id: ecbarc-2026
     year: 2026
-    status: extracted
+    status: collected
     program_url: https://www.ecb.europa.eu/press/conferences/html/20260916_11th_ecb_annual_research_conference.en.html
     website_url: https://www.ecb.europa.eu/press/conferences/html/20260916_11th_ecb_annual_research_conference.en.html
     host_institution: European Central Bank
@@ -670,7 +670,7 @@ series:
   editions:
   - id: gdre-2026
     year: 2026
-    status: extracted
+    status: collected
     program_url: https://gdre2026.sciencesconf.org/
     website_url: https://gdre2026.sciencesconf.org/
     host_institution: Universite dOrleans - LEO
@@ -702,7 +702,7 @@ series:
   editions:
   - id: gfa-2026
     year: 2026
-    status: extracted
+    status: collected
     program_url: https://www.whu.edu/de/news-insights/events/dgf2026/
     website_url: https://www.whu.edu/de/news-insights/events/dgf2026/
     host_institution: German Finance Association (DGF)
@@ -926,7 +926,7 @@ series:
   editions:
   - id: mprc-2026
     year: 2026
-    status: extracted
+    status: collected
     program_url: https://www.ecb.europa.eu/press/conferences/html/20261202_financial_stability.en.html
     website_url: https://www.ecb.europa.eu/press/conferences/html/20261202_financial_stability.en.html
     host_institution: European Central Bank / IMF
@@ -1022,7 +1022,7 @@ series:
   editions:
   - id: pdfm-2026
     year: 2026
-    status: extracted
+    status: collected
     program_url: https://www.paris-december.eu/
     website_url: https://www.paris-december.eu/
     host_institution: EUROFIDAI / ESSEC Business School

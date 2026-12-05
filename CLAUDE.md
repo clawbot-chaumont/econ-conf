@@ -77,8 +77,24 @@ legacy/                     frozen pre-refactor code and tests — never modify
   ledger; `schema/rebuild.py` wipes and replays; append-only triggers and audit
   triggers are in place; `schema/db.py` opens `mode=ro` for read-only consumers.
   `tests/test_schema.py` covers S0-01…S0-10 at 100% schema coverage.
-- **Next**: Stage 1 (`collect/`) — registry sync, raw-file rows, status/evidence and
-  all 44 editions terminal. Then load existing extracts into the DB.
+- **Stage 1 closeout done (2026-12-05)**: `collect/conftool.py` loads the edition,
+  base URL and dates from the registry; the 8 legacy `extracted` editions were
+  demoted to `collected` because they have no `extraction_run`/paper rows; the DB is
+  the authority for `extracted` (`collect/status.py`, `make status-report`). Current
+  DB: 43 collected, 1 gone (`csra-2026`), 0 discovered. `collect/` coverage 86%.
+- **V0 storage decisions (ADR-024)**: occurrence-level `paper_author` only; no
+  `person`/`participation` tables and no Parquet in V0. `0002` adds paper source fields
+  and a nullable `role`/`is_presenter`; Stage 4 exports CSV + `manifest.json`.
+- **Stage 2 in progress (2026-12-05)**: `extract/document.py` is the shared Document
+  contract; `extract/persist.py` validates and writes one `extraction_run` plus
+  session/paper/author rows (failed validation writes a failed run and no partial
+  rows); `extract/router.py`, `extract/adapters.py` and `python -m extract --edition`
+  wire the offline family output into SQLite. DB now has 9 `extracted` editions
+  (EFA, IFABS, ACMFR, CEBRA, ECBARC, GDRE, GFA, MPRC, PDFM) with succeeded runs and
+  per-edition minimums in `tests/fixtures/extraction_minimums.yaml`. CEPRPS fails
+  validation on one no-author paper. `make stage2-check` audits DB evidence.
+- **Next**: finish Stage 2 family extraction for the remaining V0 ten and the rest of
+  the registry, then Stage 3 normalization, views/export and the app.
 - Stage 2/3/4 packages carry their contract; families beyond ConfTool/PDF/HTML are
   implemented offline against archived fixtures.
 
@@ -100,7 +116,7 @@ registry; the three pilots are the only ones that must pass the full test suite.
 - Registry is YAML (human-editable) and the sole conference list; the legacy xlsx workbook was retired (ADR-017).
 - `settings.default_year: 2025` — app default filter year, as instructed by the owner.
 - ROR will be the canonical institution source **later**; do not download it now.
-- Keep all legacy conference folders (45 on disk); do not delete legacy data. The registry tracks 44 editions (43 after ADR-018, plus EEP 2026 in ADR-022).
+- Keep all legacy conference folders (45 on disk); do not delete legacy data. The registry tracks 44 editions (SEA/MEA/EEA_AMERICA/ESSFM excluded per ADR-018; EEP 2026 added in ADR-022).
 - ConfTool collection is authorized for EFA only; `--ignore-robots` is tied to that
   permission (ADR-015) and must not be reused for another host.
 
@@ -116,8 +132,10 @@ make coverage       # final gate: ≥80% overall
 make verify         # final gate: check + coverage + all project checks
 make registry-check # registry YAML invariants
 make data-audit     # legacy dataset baselines (pilots + all editions)
-make schema-check   # Stage 0 migrations/triggers/audit/rebuild tests
-make stage1-check   # Stage 1 registry-sync + raw-registration tests
+make schema-check   # migrations/triggers/audit/rebuild tests (0001+0002)
+make stage1-check   # Stage 1 registry-sync + raw-registration + status tests
+make stage2-check   # Document contract/persistence tests + DB evidence audit
+make status-report  # reconcile extracted statuses and print per-edition status
 make db-migrate     # apply schema/migrations to data/conferences.sqlite
 make db-sync        # sync the YAML registry into SQLite (audit events)
 make db-register    # register raw files and drive edition statuses

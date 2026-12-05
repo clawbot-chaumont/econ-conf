@@ -224,12 +224,15 @@ def test_efa_program_url_is_the_actual_conftool_source(editions):
     assert efa["source_family"] == "conftool"
 
 
-def test_conftool_collector_defaults_match_the_registry(editions):
-    from collect.conftool import EFA
+def test_conftool_collector_loads_its_edition_from_the_registry(editions):
+    from collect import conftool
 
     efa = next(edition for edition in editions if edition["id"] == "efa-2026")
-    assert EFA["edition_id"] == efa["id"]
-    assert EFA["base_url"] == efa["program_url"]
+    assert not hasattr(conftool, "EFA")
+    loaded = conftool.find_registry_edition("efa-2026")
+    assert loaded["id"] == efa["id"]
+    assert conftool.conftool_base_url(loaded["program_url"]) == efa["program_url"]
+    assert conftool.edition_dates(loaded) == ["2026-08-24", "2026-08-25", "2026-08-26"]
 
 
 def test_legacy_references_and_folders(editions, repo_root):

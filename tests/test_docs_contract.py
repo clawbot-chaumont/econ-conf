@@ -108,11 +108,11 @@ def test_spec_records_ror_deferral(spec_text):
 
 
 def test_decision_log_has_all_adrs(decisions_text):
-    for number in range(1, 24):
+    for number in range(1, 25):
         heading = f"## ADR-{number:03d} "
         assert heading in decisions_text, heading
     statuses = [line for line in decisions_text.splitlines() if line.startswith("**Status:**")]
-    assert len(statuses) == 23
+    assert len(statuses) == 24
 
 
 def test_decision_log_covers_owner_decisions(decisions_text):

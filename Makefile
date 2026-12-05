@@ -2,7 +2,7 @@ BOOTSTRAP_PYTHON ?= python3
 VENV ?= .venv
 PYTHON ?= $(VENV)/bin/python
 
-.PHONY: install test lint build coverage check verify registry-check data-audit docs-check schema-check stage1-check db-migrate db-rebuild db-sync db-register stage1-load crawl-conftool crawl-all parse-conftool conftool-check crawl-cebra parse-cebra publishcheck parse-cepr crawl-paris parse-paris parse-gdre parse-acmfr parse-ecbarc parse-mprc parse-gfa parse-pdfm clean
+.PHONY: install test lint build coverage check verify registry-check data-audit docs-check schema-check stage1-check stage2-check status-report db-migrate db-rebuild db-sync db-register stage1-load crawl-conftool crawl-all parse-conftool conftool-check crawl-cebra parse-cebra publishcheck parse-cepr crawl-paris parse-paris parse-gdre parse-acmfr parse-ecbarc parse-mprc parse-gfa parse-pdfm clean
 
 install:
 	@test -x $(PYTHON) || $(BOOTSTRAP_PYTHON) -m venv $(VENV)
@@ -27,7 +27,7 @@ coverage:
 check: lint test build
 
 # Final gate: only green when the project is finished (see PROJECT_GOAL.md).
-verify: check coverage registry-check data-audit docs-check schema-check stage1-check conftool-check
+verify: check coverage registry-check data-audit docs-check schema-check stage1-check stage2-check conftool-check
 
 registry-check:
 	$(PYTHON) -m pytest -q tests/test_registry.py
@@ -43,11 +43,16 @@ conftool-check:
 
 # Stage 0 — schema, migrations, append-only/audit and rebuild tests.
 schema-check:
-	$(PYTHON) -m pytest -q tests/test_schema.py
+	$(PYTHON) -m pytest -q tests/test_schema.py tests/test_schema_stage2.py
 
 # Stage 1 — registry sync, raw-file registration and terminal statuses.
 stage1-check:
-	$(PYTHON) -m pytest -q tests/test_registry_sync.py tests/test_raw_registration.py
+	$(PYTHON) -m pytest -q tests/test_registry_sync.py tests/test_raw_registration.py tests/test_status_reconcile.py
+
+# Stage 2 — shared Document contract, persistence and DB evidence gate.
+stage2-check:
+	$(PYTHON) -m pytest -q tests/test_extract_contract.py
+	$(PYTHON) -m extract.audit
 
 db-migrate:
 	$(PYTHON) -m schema.migrate
@@ -64,6 +69,10 @@ db-register:
 
 # Rebuild the schema, then replay the registry and raw archive into it.
 stage1-load: db-rebuild db-sync db-register
+
+# Reconcile ``extracted`` statuses with DB evidence and print a per-edition report.
+status-report:
+	$(PYTHON) -m collect.status
 
 # Owner-authorized: conftool.com robots.txt currently disallows generic crawlers.
 crawl-conftool:

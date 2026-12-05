@@ -15,6 +15,8 @@ import argparse
 import re
 import threading
 import time
+from datetime import date as date_type
+from datetime import timedelta
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
@@ -32,19 +34,22 @@ from collect.archive import (
 from collect.archive import (
     now_iso as _now,
 )
+from collect.registry import DEFAULT_REGISTRY, load_registry
 
 __all__ = [
     "DEFAULT_ARCHIVE_ROOT",
-    "EFA",
     "USER_AGENT",
     "ArchivedPage",
     "FetchResult",
     "PoliteFetcher",
     "RobotsDisallowed",
     "archive_page",
+    "conftool_base_url",
     "crawl",
     "day_url",
     "discover_session_ids",
+    "edition_dates",
+    "find_registry_edition",
     "parse_robots",
     "session_url",
     "sha256_bytes",
@@ -54,11 +59,44 @@ DEFAULT_DELAY = 1.5
 DEFAULT_TIMEOUT = 30
 DEFAULT_RETRIES = 3
 
-EFA = {
-    "edition_id": "efa-2026",
-    "base_url": "https://www.conftool.com/efa2026",
-    "dates": ["2026-08-19", "2026-08-20", "2026-08-21", "2026-08-22"],
-}
+
+def find_registry_edition(
+    edition_id: str, registry_path: str | Path = DEFAULT_REGISTRY
+) -> dict:
+    """Return the registry edition with ``edition_id``.
+
+    The registry is the only source of edition URLs and dates (ADR-017); this
+    collector must not fall back to a built-in edition when the flag is missing.
+    """
+    registry = load_registry(registry_path)
+    for series in registry.get("series", []):
+        for edition in series.get("editions", []):
+            if edition.get("id") == edition_id:
+                return edition
+    raise SystemExit(f"unknown edition id: {edition_id}")
+
+
+def edition_dates(edition: dict) -> list[str]:
+    """Expand a registry edition's ``dates.start``/``dates.end`` into ISO days."""
+    dates = edition.get("dates") or {}
+    start = dates.get("start")
+    end = dates.get("end") or start
+    if not start or not end:
+        raise SystemExit(f"{edition.get('id')}: registry has no program dates")
+    first = date_type.fromisoformat(str(start))
+    last = date_type.fromisoformat(str(end))
+    if last < first:
+        raise SystemExit(f"{edition.get('id')}: end date precedes start date")
+    return [(first + timedelta(days=offset)).isoformat() for offset in range((last - first).days + 1)]
+
+
+def conftool_base_url(program_url: str) -> str:
+    """Strip a ConfTool program URL down to the conference base URL."""
+    parsed = urlparse(program_url)
+    path = parsed.path
+    for tail in ("/index.php", "/sessions.php"):
+        path = path.removesuffix(tail)
+    return f"{parsed.scheme}://{parsed.netloc}{path.rstrip('/')}"
 
 
 class RobotsDisallowed(RuntimeError):
@@ -295,8 +333,15 @@ def crawl(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Archive ConfTool program pages politely")
-    parser.add_argument("--edition", default=EFA["edition_id"])
-    parser.add_argument("--base-url", default=EFA["base_url"])
+    parser.add_argument("--edition", required=True, help="registered edition id")
+    parser.add_argument(
+        "--registry", default=str(DEFAULT_REGISTRY), help="registry YAML path"
+    )
+    parser.add_argument(
+        "--base-url",
+        default=None,
+        help="override the ConfTool base URL (default: registry program_url)",
+    )
     parser.add_argument("--date", default=None, help="single conference date, YYYY-MM-DD")
     parser.add_argument("--dates", nargs="+", default=None)
     parser.add_argument("--session", nargs="+", type=int, default=None)
@@ -314,7 +359,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.session and not (args.date or args.dates):
         parser.error("--session requires --date or --dates")
-    dates = [args.date] if args.date else (args.dates or EFA["dates"])
+    edition = find_registry_edition(args.edition, args.registry)
+    base_url = args.base_url or conftool_base_url(edition.get("program_url") or "")
+    if not base_url:
+        parser.error(f"{args.edition}: registry has no ConfTool program_url")
+    dates = [args.date] if args.date else (args.dates or edition_dates(edition))
     if args.session and len(dates) != 1:
         parser.error("--session requires exactly one date")
     fetcher = PoliteFetcher(delay=args.delay, skip_robots=args.ignore_robots)
@@ -324,7 +373,7 @@ def main(argv: list[str] | None = None) -> int:
         fetcher=fetcher,
         archive_root=args.archive_root,
         edition_id=args.edition,
-        base_url=args.base_url,
+        base_url=base_url,
         dates=dates,
         session_ids=args.session,
         max_sessions=args.max_sessions,

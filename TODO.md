@@ -1,9 +1,12 @@
 # TODO — PROJECT_GOAL execution
 
-Updated: 2026-12-04. Owner plan: `PROJECT_GOAL.md` (acceptance ids) and `README.md`.
-Status: Phase 0 + ConfTool + **Stage 0 schema** done; **Stage 1 is next**.
-`make check` and `make schema-check` are green; `make verify` is still red on overall
-coverage (schema coverage itself is 100%).
+Updated: 2026-12-05. Owner plan: `PROJECT_GOAL.md` (acceptance ids) and `README.md`.
+Status: Phase 0 + ConfTool + Stage 0 schema + **Stage 1 closeout** done; Stage 2
+contract and persistence implemented, 9 editions extracted with DB evidence.
+ADR-024 fixes the V0 storage/export scope (occurrence-level authors, CSV + manifest,
+no person/participation/Parquet). `make check`, `make schema-check`,
+`make stage1-check` and `make stage2-check` are green; `make verify` is still red on
+overall coverage and the incomplete Stage 2/3/4 work.
 
 Rules: link every item to an acceptance id; update after every step; do not ask for
 confirmation between steps; if blocked, document the assumption in
@@ -36,27 +39,33 @@ confirmation between steps; if blocked, document the assumption in
 ## Stage 1 — Collection (`collect/`)
 
 - [x] S1-01 registry sync to DB
-- [ ] S1-01b load YAML in collect/; remove hard-coded EFA defaults; test no workbook reads
+- [x] S1-01b load YAML in collect/; remove hard-coded EFA defaults; test no workbook reads
 - [x] S1-02 raw metadata contract
 - [x] S1-03 content-addressed dedupe/immutability
 - [x] S1-04 robots/delay/backoff (bounded concurrent fetches; ADR-021)
 - [x] S1-05 `gone` reasons + evidence
-- [x] S1-06 all 44 editions terminal (35 collected, 8 extracted, 1 gone, 0 discovered)
-- [ ] S1-07 V0 ten + 2 missing + 10 unpublished resolved
-- [ ] S1-08/09 import/test boundaries; S1-10 collect coverage ≥75%
+- [x] S1-06 all 44 editions terminal (43 collected, 1 gone, 0 discovered after reconciliation)
+- [x] S1-07 V0 ten + 2 missing + 10 unpublished resolved
+- [x] S1-08/09 import/test boundaries; S1-10 collect coverage ≥75% (measured 86%)
+- [x] S1-11 reconciliation: DB evidence is the authority for `extracted`; legacy
+      8 demoted to `collected` with audit events and registry YAML updates
 
-## Stage 2 — Extraction (`extract/`)
+## Stage 2 — Extraction (`extract/`) — in progress
 
-- [ ] S2-01/02 family contract + offline-only
-- [ ] S2-03/04/05 paper/author/affiliation invariants
-- [ ] S2-06 legacy defect regressions
-- [ ] S2-07 social/keynote empty sessions
-- [ ] S2-08/09 provenance + sanity checks
+- [x] S2-01/02 shared `Document` contract, router and offline-only persistence
+- [x] S2-03/04/05 paper/author/affiliation validation (per-author affiliations,
+      no paper-level copy, placeholders/dict strings rejected)
+- [ ] S2-06 full legacy defect regression set (IFABS mapping covered; NBER/CEA/IAAE/
+      JMA/MOFIR/IRMC/SCFICF/SWCFI/CSRA still need family extractors and fixtures)
+- [ ] S2-07 social/keynote empty-session policy
+- [x] S2-08/09 provenance (`raw_file_id` per item) + failed-run/no-partial-row behaviour
 - [ ] S2-10 ≥95% papers / ≥98% fields on hand-verified samples
-- [ ] S2-11 deterministic replay
-- [ ] S2-12 all collected editions extracted / terminal
-- [ ] S2-13 EFA/IFABS/NBER/CEA/IAAE/JMA/MOFIR/IRMC/SCFICF/SWCFI/CSRA regressions
-- [ ] S2-14 extract coverage ≥75% + golden files
+- [x] S2-11 deterministic replay (canonical hash; identical rerun is idempotent)
+- [ ] S2-12 all collected editions extracted (9 extracted so far: EFA, IFABS, ACMFR,
+      CEBRA, ECBARC, GDRE, GFA, MPRC, PDFM; CEPRPS fails validation on one no-author
+      paper; the remaining 33 need family extractors or verified sources)
+- [ ] S2-13 all named defect regressions
+- [ ] S2-14 extract coverage ≥75% + golden Documents per family
 
 ## Stage 3 — Normalization (`normalize/`)
 

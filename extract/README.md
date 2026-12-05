@@ -178,3 +178,27 @@ matching is token-set based so `Ma Hao` (authors) matches `Hao Ma` (presenter).
 ```bash
 make parse-pdfm
 ```
+
+## Stage 2 contract and persistence (`document.py`, `persist.py`, `router.py`)
+
+All extractors converge on `extract.document.Document`:
+
+- required: edition, session name, paper title, author name, author position;
+- optional: abstract, room, time, paper URL, DOI, external paper id, affiliation raw,
+  `is_presenter` (tri-state: `NULL` = source did not state it) and `role` (only when
+  the source labels author/presenter/discussant/chair/organizer/other);
+- every session/paper/author carries the exact `raw_file_id` it came from; the
+  document seed is only the single-file fallback;
+- ids are content-derived (`stable_id`) and replaying identical content is idempotent.
+
+`extract.persist.persist_document` validates first, then writes one `extraction_run`
+plus `session`/`paper`/`paper_author` rows in one transaction. Validation failure
+writes a failed run and no partial rows. `affiliation_match` is Stage 3's job.
+
+```bash
+python -m extract --edition efa-2026 --dry-run --json   # validate, no DB writes
+python -m extract --edition efa-2026                    # persist + mark extracted
+python -m extract.audit                                 # DB evidence gate
+```
+
+Per-edition minimum paper counts live in `tests/fixtures/extraction_minimums.yaml`.

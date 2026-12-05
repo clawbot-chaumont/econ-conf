@@ -61,3 +61,23 @@ def test_ingest_rejects_non_pdf(tmp_path: Path):
         assert "not a PDF" in str(exc)
     else:  # pragma: no cover
         raise AssertionError("expected ValueError")
+
+
+def test_ingest_cli(tmp_path: Path, capsys):
+    from collect import ingest as ingest_mod
+
+    source = tmp_path / "prog.pdf"
+    source.write_bytes(PDF)
+    code = ingest_mod.main(
+        [
+            "--edition", "mofir-2026",
+            "--pdf", str(source),
+            "--raw-root", str(tmp_path / "raw"),
+            "--programs-root", str(tmp_path / "programs"),
+        ]
+    )
+    assert code == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["edition_id"] == "mofir-2026"
+    assert payload["program_path"].endswith("prog.pdf")
+    assert payload["source_url"].startswith("file://")
