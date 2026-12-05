@@ -10,6 +10,8 @@ node_modules/
 data/outputs/
 data/raw/*
 !data/raw/.gitkeep
+data/programs/*
+!data/programs/.gitkeep
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal

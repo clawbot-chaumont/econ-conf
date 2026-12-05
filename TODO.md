@@ -11,7 +11,7 @@ confirmation between steps; if blocked, document the assumption in
 
 ## Done
 
-- [x] Freeze legacy under `legacy/`; five-package skeleton; registry YAML (43/3 pilots)
+- [x] Freeze legacy under `legacy/`; five-package skeleton; registry YAML (44/3 pilots)
 - [x] Retire workbook; YAML is the sole source (ADR-017); abandon SEA, MEA,
   EEA_AMERICA and ESSFM for now (ADR-018)
 - [x] `docs/spec.md`, `docs/decisions.md` (ADR-001…015), `CLAUDE.md`
@@ -41,7 +41,7 @@ confirmation between steps; if blocked, document the assumption in
 - [x] S1-03 content-addressed dedupe/immutability
 - [x] S1-04 robots/delay/backoff (bounded concurrent fetches; ADR-021)
 - [x] S1-05 `gone` reasons + evidence
-- [x] S1-06 all 43 editions terminal (28 collected, 8 extracted, 7 gone, 0 discovered)
+- [x] S1-06 all 44 editions terminal (35 collected, 8 extracted, 1 gone, 0 discovered)
 - [ ] S1-07 V0 ten + 2 missing + 10 unpublished resolved
 - [ ] S1-08/09 import/test boundaries; S1-10 collect coverage ≥75%
 

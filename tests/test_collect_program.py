@@ -71,7 +71,7 @@ def make_edition(**overrides) -> Edition:
 
 def test_registry_loads_every_edition():
     editions = load_editions(ROOT / "registry" / "conferences.yaml")
-    assert len(editions) == 43
+    assert len(editions) == 44
     ids = [edition.id for edition in editions]
     assert len(ids) == len(set(ids))
     assert "efa-2026" in ids
@@ -118,6 +118,19 @@ def test_program_source_and_seeds_use_overrides():
     assert SOURCE_OVERRIDES["aea-2026"]["extra_urls"][0] in seed_urls(aea)
     conftool = next(e for e in load_editions() if e.id == "ifabs-2026")
     assert seed_urls(conftool) == [conftool.program_url]
+
+    cmfr = next(e for e in load_editions() if e.id == "cmfr-2026")
+    override = SOURCE_OVERRIDES["cmfr-2026"]
+    cmfr_seeds = seed_urls(cmfr)
+    assert program_source(cmfr) == override["program_url"]
+    assert override["program_url"] in cmfr_seeds
+    assert override["extra_urls"][0] in cmfr_seeds
+    assert not any("dera/announcement" in url for url in cmfr_seeds)  # skip_website
+    assert "@" in override["user_agent"]  # sec.gov requires a declared contact
+
+    sfwfir = next(e for e in load_editions() if e.id == "sfwfir-2026")
+    assert program_source(sfwfir).endswith("financial-intermediation-and-risk")
+    assert effective_family(sfwfir) == "pdf"
 
 
 def test_discover_links_keeps_same_host_program_links_only():
@@ -204,7 +217,7 @@ def test_capture_edition_archives_http_error_body_as_evidence(tmp_path):
 def test_effective_family_honours_overrides():
     cmfr = next(e for e in load_editions() if e.id == "cmfr-2026")
     assert cmfr.family == "editorial_express"
-    assert effective_family(cmfr) == "conftool"
+    assert effective_family(cmfr) == "static_html"
     assert effective_family(make_edition()) == "static_html"
 
 

@@ -11,13 +11,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 USER_AGENT = "econ-conf/0.3 (academic conference tracker; owner-authorized)"
 DEFAULT_ARCHIVE_ROOT = Path("data/raw")
+DEFAULT_PROGRAMS_ROOT = Path("data/programs")
 DEFAULT_EDITION_ID = "efa-2026"
 
 _HTML_TYPES = ("text/html", "application/xhtml")
@@ -164,6 +167,71 @@ def archive_page(
         captured_at=metadata["captured_at"],
         created=created,
     )
+
+
+def _safe_pdf_name(source_url: str, edition_id: str) -> str:
+    """Derive a readable, filesystem-safe filename from a program URL."""
+    path = urlparse(source_url or "").path
+    name = unquote(Path(path).name) if path else ""
+    name = re.sub(r"[^A-Za-z0-9._ ()\-]+", "_", name).strip(" .")
+    if not name.lower().endswith(".pdf"):
+        name = f"{name or edition_id}.pdf"
+    return name or f"{edition_id}.pdf"
+
+
+def save_program_pdf(
+    edition_id: str,
+    body: bytes,
+    source_url: str,
+    *,
+    programs_root: str | Path = DEFAULT_PROGRAMS_ROOT,
+    name: str | None = None,
+) -> Path | None:
+    """Keep a readable copy of a scraped program PDF under ``data/programs``.
+
+    The immutable content-addressed bytes still live in ``data/raw``; this is the
+    human-friendly reference copy the owner asked to retain for every PDF program.
+    Non-PDF payloads are ignored, and repeated saves of identical bytes are a no-op.
+    """
+    if not body.startswith(b"%PDF"):
+        return None
+    directory = Path(programs_root) / edition_id
+    directory.mkdir(parents=True, exist_ok=True)
+    digest = sha256_bytes(body)
+    if name is None:
+        filename = _safe_pdf_name(source_url, edition_id)
+    else:
+        filename = re.sub(r"[^A-Za-z0-9._ ()\-]+", "_", Path(name).name).strip(" .")
+        if not filename.lower().endswith(".pdf"):
+            filename = f"{filename or edition_id}.pdf"
+    path = directory / filename
+    if path.exists():
+        if sha256_bytes(path.read_bytes()) == digest:
+            return path
+        path = directory / f"{path.stem}.{digest[:8]}{path.suffix}"
+    if not path.exists():
+        try:
+            with path.open("xb") as stream:
+                stream.write(body)
+        except FileExistsError:  # concurrent identical save
+            pass
+    meta_path = directory / f"{path.name}.meta.json"
+    if not meta_path.exists():
+        metadata = {
+            "edition_id": edition_id,
+            "file": path.name,
+            "sha256": digest,
+            "byte_size": len(body),
+            "source_url": source_url,
+            "saved_at": now_iso(),
+        }
+        try:
+            with meta_path.open("x", encoding="utf-8") as stream:
+                json.dump(metadata, stream, indent=2, ensure_ascii=False)
+                stream.write("\n")
+        except FileExistsError:
+            pass
+    return path
 
 
 def write_run_report(

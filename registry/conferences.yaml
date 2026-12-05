@@ -345,7 +345,7 @@ series:
     year: 2026
     status: discovered
     program_url: https://economics.ca/2026/
-    website_url: https://economics.ca/2026/
+    website_url: https://www.economics.ca/past-conferences
     host_institution: Universite du Quebec a Montreal / CEA
     location:
       city: Montreal
@@ -501,6 +501,7 @@ series:
   name: 11th Bank of Finland and ESRB Joint Conference on AI and Systemic Risk Analytics
   short_name: CSRA
   aliases: []
+  notes: "Live program removed (HTTP 404 on 2026-12-05); the previously scraped program is retained at data/conferences/csra2026/published/data.json as reference (do not delete)."
   editions:
   - id: csra-2026
     year: 2026
@@ -1430,3 +1431,36 @@ series:
       program_json_url: https://drive.google.com/file/d/1WTB26nBHmaD657wJalaeB76ROG9pVYRY/view
       program_scraped: false
       published_json: data/conferences/wfa2026/published/data.json
+
+- id: eep
+  name: Encuentro de Economía Pública (Public Economics Meeting)
+  short_name: EEP
+  aliases: []
+  editions:
+  - id: eep-2026
+    year: 2026
+    status: discovered
+    program_url: https://editorialexpress.com/conference/XXXIIIEEP/program/XXXIIIEEP.html
+    website_url: https://www.33encuentroeconomiapublica.es/130731/detail/public-economics-meeting.html
+    host_institution: Universidad de Valladolid
+    location:
+      city: Valladolid
+      country: Spain
+    dates:
+      start: '2026-05-21'
+      end: '2026-05-22'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: editorial_express
+    last_scanned_at: null
+    legacy:
+      folder: eep2026
+      scraper_type: editorial_express
+      scraper_script: null
+      scraper_url: https://editorialexpress.com/conference/XXXIIIEEP/
+      program_json_url: null
+      program_scraped: false
+      published_json: null

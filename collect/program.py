@@ -33,6 +33,7 @@ from collect.archive import (
     FetchResult,
     archive_page,
     now_iso,
+    save_program_pdf,
     write_run_report,
 )
 from collect.conftool import PoliteFetcher, crawl
@@ -96,12 +97,83 @@ SOURCE_OVERRIDES: dict[str, dict] = {
         ),
     },
     "cmfr-2026": {
-        "family": "conftool",
-        "conftool_base": "https://www.conftool.org/cfmr2026",
+        "program_url": (
+            "https://www.sec.gov/newsroom/meetings-events/13th-annual-conference-"
+            "financial-market-regulation/13th-annual-conference-financial-market-"
+            "regulation-day-one-agenda"
+        ),
+        "extra_urls": [
+            (
+                "https://www.sec.gov/newsroom/meetings-events/13th-annual-conference-"
+                "financial-market-regulation/13th-annual-conference-financial-market-"
+                "regulation-day-two-agenda"
+            )
+        ],
+        "family": "static_html",
+        "skip_website": True,
+        "max_pages": 2,
+        "user_agent": (
+            "econ-conf/0.3 (academic conference tracker; owner-authorized; "
+            "contact econ-conf@example.com)"
+        ),
         "reason": (
-            "registry program_url is the SEC announcement page (HTTP 403 for automated "
-            "clients); the ConfTool programme used by the legacy scraper is "
-            "https://www.conftool.org/cfmr2026 (data/conferences/cmfr2026/scrape_cfmr.py)"
+            "registry program_url is the generic SEC DERA announcement page and the "
+            "legacy Editorial Express source (conference/CFMR2026) is gone; the SEC "
+            "publishes the two-day agenda at these URLs. sec.gov requires a declared "
+            "contact in the User-Agent for automated clients."
+        ),
+    },
+    "sfwfir-2026": {
+        "program_url": (
+            "https://events.bse.eu/live/files/6394-sf2026-program-financial-"
+            "intermediation-and-risk"
+        ),
+        "family": "pdf",
+        "skip_website": True,
+        "reason": (
+            "registry program_url https://www.bse.eu/events/... returns HTTP 404; the "
+            "BSE hosts the 2026 Summer Forum programme PDF at events.bse.eu/live/files/"
+            "6394-sf2026-program-financial-intermediation-and-risk"
+        ),
+    },
+    "bfsr-2026": {
+        "program_url": (
+            "https://www.bancaditalia.it/media/agenda/convegni-2026/"
+            "5th-BdI-Bocconi-EIEF-CEPR-program.pdf?language_id=1"
+        ),
+        "family": "pdf",
+        "skip_website": True,
+        "reason": (
+            "registry program_url https://www.bancaditalia.it/pubblicazioni/altri-"
+            "convegni/2026-bocconi/index.html returns HTTP 404; the programme PDF is "
+            "still served from the Bank of Italy media/agenda path"
+        ),
+    },
+    "cea-2026": {
+        "program_url": (
+            "https://www.economics.ca/resources/Documents/pdf/CEA%20Programme%20"
+            "Archive/CEA2026.pdf"
+        ),
+        "family": "pdf",
+        "skip_website": True,
+        "reason": (
+            "registry program_url https://economics.ca/2026/ returns HTTP 404; the "
+            "Canadian Economics Association lists CEA2026.pdf on "
+            "https://www.economics.ca/past-conferences, which links the stable unsigned "
+            "PDF at www.economics.ca/resources/Documents/pdf/"
+            "CEA%20Programme%20Archive/CEA2026.pdf (the wildapricot CDN link is a "
+            "short-lived signed token and expires within minutes)"
+        ),
+    },
+    "swcfi-2026": {
+        "program_url": "https://www.swiss-fi.com/past-conferences/2026",
+        "family": "static_html",
+        "skip_website": True,
+        "max_pages": 8,
+        "reason": (
+            "registry program_url https://www.bis.org/events/swcfi2026 returns HTTP "
+            "404; the Swiss Finance Institute publishes the 2026 conference page at "
+            "swiss-fi.com/past-conferences/2026"
         ),
     },
 }
@@ -355,6 +427,9 @@ def _fetch_and_archive(fetcher, url: str, kind: str, archive_root, edition_id: s
         return {"url": url, "kind": kind, "result": None, "archived": None,
                 "http_error": None, "exc": exc}
     archived = archive_page(result, archive_root, edition_id, kind)
+    if kind == "program":
+        # New rule: retain a readable copy of every program obtained as a PDF.
+        save_program_pdf(edition_id, result.body, result.final_url or result.url)
     return {"url": url, "kind": kind, "result": result, "archived": archived,
             "http_error": None, "exc": None}
 
@@ -427,6 +502,17 @@ def capture_edition(
 ) -> dict:
     """Archive one edition's programme source(s) and return a run summary."""
     started_at = now_iso()
+    override = SOURCE_OVERRIDES.get(edition.id, {})
+    if override.get("user_agent"):
+        # Some hosts (e.g. sec.gov) require the requester to declare a contact in
+        # the User-Agent; cloning keeps the shared throttle/delay settings.
+        fetcher = PoliteFetcher(
+            delay=fetcher.delay,
+            retries=fetcher.retries,
+            timeout=fetcher.timeout,
+            user_agent=override["user_agent"],
+            skip_robots=fetcher.skip_robots,
+        )
     family = effective_family(edition)
     if family == "conftool":
         summary = _capture_conftool(fetcher, edition, archive_root, max_pages)
@@ -440,7 +526,11 @@ def capture_edition(
         write_run_report(summary, archive_root, edition.id)
         return summary
 
-    limit = max_pages if max_pages is not None else FAMILY_PAGE_LIMITS.get(family, 40)
+    limit = (
+        max_pages
+        if max_pages is not None
+        else (override.get("max_pages") or FAMILY_PAGE_LIMITS.get(family, 40))
+    )
     seeds = seed_urls(edition, include_website=include_website)
     summary: dict = {
         "edition_id": edition.id,
@@ -460,7 +550,6 @@ def capture_edition(
         "notes": [],
         "run_report": None,
     }
-    override = SOURCE_OVERRIDES.get(edition.id)
     if override:
         summary["notes"].append(f"source override: {override['reason']}")
     if not seeds:
@@ -477,7 +566,7 @@ def capture_edition(
     hints = FAMILY_HINTS.get(family, FAMILY_HINTS["unknown"])
     queue: list[tuple[str, str]] = [(url, "program") for url in seeds]
     seen: set[str] = set()
-    workers = workers or (override or {}).get("workers") or DEFAULT_WORKERS
+    workers = workers or override.get("workers") or DEFAULT_WORKERS
     workers = max(1, int(workers))
     with ThreadPoolExecutor(max_workers=workers) as pool:
         while queue and len(summary["pages"]) < limit:

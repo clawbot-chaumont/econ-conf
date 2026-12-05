@@ -163,7 +163,7 @@ def test_merge_status_rules():
     assert registry_mod.merge_status("discovered", "gone") == "discovered"
 
 
-def test_sync_real_registry_loads_all_43_editions(db_path: Path, repo_root: Path):
+def test_sync_real_registry_loads_all_registered_editions(db_path: Path, repo_root: Path):
     connection = connect(db_path)
     try:
         stats = registry_mod.sync_registry(
@@ -171,10 +171,10 @@ def test_sync_real_registry_loads_all_43_editions(db_path: Path, repo_root: Path
         )
         series_count = connection.execute("SELECT COUNT(*) FROM series").fetchone()[0]
         edition_count = connection.execute("SELECT COUNT(*) FROM edition").fetchone()[0]
-        assert series_count == 43
-        assert edition_count == 43
-        assert stats["series_inserted"] == 43
-        assert stats["editions_inserted"] == 43
+        assert series_count == 44
+        assert edition_count == 44
+        assert stats["series_inserted"] == 44
+        assert stats["editions_inserted"] == 44
         assert (
             connection.execute("PRAGMA foreign_key_check").fetchall() == []
         )

@@ -129,8 +129,22 @@ def latest_run_report(
     return None, None
 
 
+def _is_evidence(headers_json: str | None) -> bool:
+    """True when a raw_file row is a synthesized fetch-run evidence artifact."""
+    if not headers_json:
+        return False
+    try:
+        return json.loads(headers_json).get("kind") == "evidence"
+    except (TypeError, ValueError):
+        return False
+
+
 def _gone_reason(report: dict | None, files=()) -> str:
-    """Classify a failed outcome from archived statuses or recorded errors."""
+    """Classify a failed outcome from archived statuses or recorded errors.
+
+    ``files`` must contain only response payloads (no evidence artifacts): a 2xx
+    payload of insufficient size means the source exists but published no program.
+    """
     if files:
         statuses = [item["http_status"] for item in files if item["http_status"] is not None]
         if statuses and all(status >= 400 for status in statuses):
@@ -215,13 +229,14 @@ def drive_statuses(
             stats["unchanged"] += 1
             continue
         files = connection.execute(
-            "SELECT raw_file_id, byte_size, http_status FROM raw_file "
+            "SELECT raw_file_id, byte_size, http_status, headers_json FROM raw_file "
             "WHERE edition_id = ? ORDER BY byte_size DESC",
             (row["edition_id"],),
         ).fetchall()
+        payloads = [item for item in files if not _is_evidence(item["headers_json"])]
         usable = [
             item
-            for item in files
+            for item in payloads
             if (item["byte_size"] or 0) >= min_usable_bytes
             and (item["http_status"] is None or 200 <= item["http_status"] < 300)
         ]
@@ -231,8 +246,8 @@ def drive_statuses(
             continue
 
         report, _path = latest_run_report(root, row["edition_id"])
-        if files:
-            evidence = files[0]["raw_file_id"]
+        if payloads:
+            evidence = payloads[0]["raw_file_id"]
         elif report is not None and write_evidence:
             meta_path = write_evidence_artifact(
                 root,
@@ -253,7 +268,7 @@ def drive_statuses(
             stats["no_run"].append(row["edition_id"])
             continue
 
-        reason = _gone_reason(report, files)
+        reason = _gone_reason(report, payloads)
         if reason not in GONE_REASONS:  # pragma: no cover - defensive
             reason = "unreachable"
         set_edition_status(

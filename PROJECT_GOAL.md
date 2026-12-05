@@ -170,12 +170,12 @@ claiming its acceptance criteria. Every criterion below needs an automated test.
 
 | ID | Acceptance criterion | Verification |
 |---|---|---|
-| S1-01 | Registry sync: all 43 series/editions load from `registry/conferences.yaml` and are inserted/updated with audit events; no hard-coded conference records | registry+DB test |
+| S1-01 | Registry sync: all 44 series/editions load from `registry/conferences.yaml` and are inserted/updated with audit events; no hard-coded conference records | registry+DB test |
 | S1-02 | Raw artifact metadata includes `source_url`, `final_url`, `captured_at`, `http_status`, `content_type`, `sha256`, `storage_path`, `byte_size`, `fetch_method`, `edition_id` | metadata schema test |
 | S1-03 | Re-collecting identical bytes creates **no** new payload; changed bytes create a new payload and keep the old one; raw bytes are never modified/deleted | temp-archive tests; hash before/after |
 | S1-04 | Every source is fetched sequentially with an honest UA, robots.txt check, per-host delay and exponential-backoff retries; no parallel crawl | unit tests with fake transport; code review |
 | S1-05 | Unreachable/removed source → `edition.status='gone'`, `status_reason` set, evidence raw_file retained for a `robots_disallowed`, `unreachable`, `removed` or `program_not_published` outcome | status transition tests |
-| S1-06 | All 43 editions are attempted at least once; each ends `collected` or `gone` with evidence; no `discovered` at final verification | registry-coverage test |
+| S1-06 | All 44 editions are attempted at least once; each ends `collected` or `gone` with evidence; no `discovered` at final verification | registry-coverage test |
 | S1-07 | V0 ten (§2.3) are collected from their real source; every remaining registered edition without a program is retried and resolved | per-edition status report |
 | S1-08 | `collect/` imports no parsing library (`bs4`, `fitz`, `pymupdf`, `lxml`, `pypdf`) and does not import `extract/`/`normalize/`/`app/` | import-boundary test |
 | S1-09 | `collect/` tests never hit the network; all transports are fakes/fixtures | test isolation check |
@@ -232,13 +232,13 @@ not be lowered without an ADR and a new hand count.
 | S4-09 | A query for a known institution returns correct results in ≤ 2 seconds on the V0 database | timing test (generous CI margin) |
 | S4-10 | Coverage of `app/` ≥ 60%; tests do not launch a browser/network | `make coverage`; test isolation |
 
-## 6. Edition coverage (all 43 registered)
+## 6. Edition coverage (all 44 registered)
 
 `registry/conferences.yaml` is the source of truth. At final verification:
 
 | Requirement | Test |
 |---|---|
-| Exactly 43 editions, 3 pilots, unique ids/folders | `make registry-check` |
+| Exactly 44 editions, 3 pilots, unique ids/folders | `make registry-check` |
 | Every edition has a terminal state (`extracted` or `gone` + evidence) | registry↔DB query returns 0 non-terminal |
 | V0 ten (§2.3) are `extracted` | per-edition test |
 | Every `extracted` edition has ≥ its minimum paper count | `extraction_minimums.yaml` test |
@@ -282,7 +282,7 @@ affiliations), NBER_SI/CEA/IAAE/JMA/MOFIR (dict-string authors), RES (123 sessio
 This section is informational; §1–§8 are the target.
 
 **Done**
-- Phase 0: legacy frozen, five-package skeleton, YAML registry (43 editions, 3 pilots),
+- Phase 0: legacy frozen, five-package skeleton, YAML registry (44 editions, 3 pilots),
   spec/decision log/CLAUDE, baseline tests.
 - ConfTool collector + per-author extractor; EFA 2026 re-run: 93 unique sessions,
   243 papers, 641 unique authors, 337 institutions, 0 validation errors.
@@ -334,7 +334,7 @@ This section is informational; §1–§8 are the target.
 1. **Stage 0 schema** — migrations, tables, triggers, audit, db-migrate/db-rebuild,
    acceptance tests, schema coverage.
 2. **Stage 1 collection** — registry sync, HTTP/PDF/JS/ConfTool collectors, status
-   reasons/evidence, all 43 attempts, 10 unpublished resolutions,
+   reasons/evidence, all 44 attempts, 10 unpublished resolutions,
    collection coverage.
 3. **Stage 2 extraction** — contract, one extractor per family, golden fixtures,
    per-edition minimums, defect regressions, all collected editions, coverage.

@@ -496,7 +496,11 @@ without either collected bytes or a source-level reason.
 - `make db-sync` and `make db-register` reproduce the Stage 1 database from the YAML
   registry plus `data/raw/`; the raw archive is never modified or deleted.
 - Fetch-run evidence is generated only for editions that produced no payload at all;
-  it documents the failure, not program content.
+  it documents the failure, not program content. Evidence artifacts (`kind:
+  evidence`, no HTTP status) are excluded from the "usable payload" test and from
+  `_gone_reason`, so a rebuild re-derives the same status and reason instead of
+  counting a large evidence JSON as `collected` or flipping `removed` to
+  `program_not_published`.
 
 ---
 
@@ -520,14 +524,89 @@ each download.
   count. Concurrency hides transfer latency; it does not raise the request rate.
 - `archive_page` is safe under concurrent identical writes (first writer wins, others
   reuse the content-addressed payload and sidecar).
-- `SOURCE_OVERRIDES` gains `workers` and `skip_website`, and records the `iaae-2026`
-  (dead `iaae2026.org` → Editorial Express programme) and `mye-2026` (parked
-  `smye.org` → `eaye.info/eayeam/`) substitutions with their evidence.
+- `SOURCE_OVERRIDES` gains `workers`, `max_pages`, `skip_website` and per-edition
+  `user_agent`, and records the `iaae-2026` (dead `iaae2026.org` → Editorial Express
+  programme), `mye-2026` (parked `smye.org` → `eaye.info/eayeam/`), `cmfr-2026`
+  (generic SEC DERA page → the two SEC agenda pages; sec.gov requires a declared
+  contact in the User-Agent) and `sfwfir-2026` (404 event page → BSE programme PDF)
+  substitutions with their evidence.
 
 **Consequences.**
 - The same crawl is ~8× faster on slow origins while remaining polite per host.
-- Full re-crawl of all 42 edition sources yields 28 `collected`, 8 `extracted`, 7
+- Full re-crawl of all 42 edition sources yields 29 `collected`, 8 `extracted`, 6
   `gone`, and 0 `discovered`; every `gone` row carries a reason and evidence.
 - Deterministic frontier ordering keeps run reports reproducible for a fixed source.
+
+---
+
+## ADR-022 — Add Encuentro de Economía Pública and recover removed sources
+
+**Status:** accepted (2026-12-05)
+
+**Context.** The owner supplied live program URLs for editions that Stage 1 had
+classified `gone`, and asked to add the XXXIII Encuentro de Economía Pública (EEP)
+2026. Several registry assumptions assumed a fixed 43-edition set with a legacy
+output folder for every edition.
+
+**Decision.**
+- Add series `eep` / edition `eep-2026` (Valladolid, 21–22 May 2026, Universidad de
+  Valladolid; program on Editorial Express). The registry is now **44 editions**.
+- A new edition may be added without legacy output: `legacy.published_json` and
+  `legacy.program_json_url` may be null, and a folder that does not exist on disk is
+  tracked in `KNOWN_MISSING_FOLDERS` (`eep2026`) rather than created.
+- Recovered sources are recorded in `SOURCE_OVERRIDES` with their evidence:
+  `bfsr-2026` (BdI/Bocconi PDF), `cea-2026` (signed Wild Apricot PDF),
+  `swcfi-2026` (`swiss-fi.com/past-conferences/2026`), plus `cmfr-2026` and
+  `sfwfir-2026` from ADR-021.
+- `bdpcepr-2026` and `mofir-2026` remain `gone`: their `cepr.org/system/files/*.pdf`
+  links are behind a Cloudflare WAF that returns 403 to plain HTTP, browser-style
+  headers, curl metadata and a real headless Chromium session (homepage passes, but
+  event pages and `/system/files/` are blocked). The organizer mirrors
+  (`bportugal.pt`, `mofir.univ-lyon2.fr`) are 403/NXDOMAIN and there is no Wayback
+  snapshot. They require an owner-supplied PDF, like the CEPR Paris source.
+
+**Consequences.**
+- Registry/DB counts become 44 series and 44 editions; count assertions and the
+  spec/coverage headings are updated from 43 to 44.
+- After recovery the DB holds 33 `collected`, 8 `extracted` and 3 `gone` (0
+  `discovered`); the remaining `gone` editions are `bdpcepr-2026`, `mofir-2026`
+  (CEPR WAF) and `csra-2026` (still 404, no replacement source supplied).
+- `cea-2026` is archived from a time-limited signed URL; the bytes are now immutable
+  in `data/raw/cea-2026/`, so later expiry does not affect the archive.
+- `bdpcepr`/`mofir` stay terminal `gone` with evidence until a fetchable copy exists.
+
+---
+
+## ADR-023 — Retain every program PDF; owner-supplied PDFs; csra legacy reference
+
+**Status:** accepted (2026-12-05)
+
+**Context.** Some programs are only reachable as PDFs, and some sources cannot be
+fetched by automated clients (CEPR's Cloudflare WAF) or are delivered through
+short-lived signed URLs. The owner supplied the bdpcepr and mofir program PDFs and
+asked that every scraped program PDF be kept in a folder. csra's live program is gone
+(HTTP 404) but an earlier scraped program exists.
+
+**Decision.**
+- New rule: whenever a program is obtained as a PDF, keep a readable copy under
+  `data/programs/<edition_id>/<name>.pdf` with a `.meta.json` sidecar (sha256, source
+  URL, size). The immutable content-addressed bytes still live under
+  `data/raw/<edition>/<sha256>.pdf`; the readable copy is the owner-facing reference.
+- `collect.program` saves that copy automatically when a program seed payload is a
+  PDF. `collect/ingest.py` ingests owner-supplied local PDFs (used for
+  `bdpcepr-2026`/`mofir-2026`) and can backfill from existing `data/raw` PDFs.
+- `data/programs/` is local-only (gitignored like `data/raw/`); a `.gitkeep` keeps
+  the folder in the tree.
+- `csra-2026` stays `gone` (removed) because the live program no longer exists; its
+  previously scraped program remains at
+  `data/conferences/csra2026/published/data.json` as the reference, recorded in the
+  series `notes`.
+
+**Consequences.**
+- `bdpcepr-2026` and `mofir-2026` are `collected` from the owner-supplied PDFs,
+  bypassing the CEPR WAF offline.
+- After this change the DB holds 35 `collected`, 8 `extracted`, 1 `gone` (csra) and
+  0 `discovered`.
+- Program PDFs survive source expiry or a WAF because they are retained locally.
 
 ---

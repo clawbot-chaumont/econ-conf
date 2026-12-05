@@ -108,11 +108,11 @@ def test_spec_records_ror_deferral(spec_text):
 
 
 def test_decision_log_has_all_adrs(decisions_text):
-    for number in range(1, 22):
+    for number in range(1, 24):
         heading = f"## ADR-{number:03d} "
         assert heading in decisions_text, heading
     statuses = [line for line in decisions_text.splitlines() if line.startswith("**Status:**")]
-    assert len(statuses) == 21
+    assert len(statuses) == 23
 
 
 def test_decision_log_covers_owner_decisions(decisions_text):
@@ -184,7 +184,7 @@ def test_project_goal_has_required_sections(goal_text):
         "## 3. Non-negotiable invariants",
         "## 4. Global acceptance gates and exact commands",
         "## 5. Stage acceptance criteria",
-        "## 6. Edition coverage (all 43 registered)",
+        "## 6. Edition coverage (all 44 registered)",
         "## 7. Data integrity, replay and traceability",
         "## 8. Documentation and change control",
         "## 9. Current baseline",

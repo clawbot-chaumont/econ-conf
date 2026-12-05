@@ -29,7 +29,7 @@ First users: the owner's colleagues (pilot). The hard part is the pipeline
 ## Repository layout (current)
 
 ```
-registry/conferences.yaml   human-editable registry: series + editions (43 editions, 3 pilots)
+registry/conferences.yaml   human-editable registry: series + editions (44 editions, 3 pilots)
 schema/                     data model + SQL migrations            [Stage 0 — next]
 collect/                    registry loading, download, raw archive [Stage 1]
 extract/                    raw file -> structured records          [Stage 2]
@@ -78,7 +78,7 @@ legacy/                     frozen pre-refactor code and tests — never modify
   triggers are in place; `schema/db.py` opens `mode=ro` for read-only consumers.
   `tests/test_schema.py` covers S0-01…S0-10 at 100% schema coverage.
 - **Next**: Stage 1 (`collect/`) — registry sync, raw-file rows, status/evidence and
-  all 43 editions terminal. Then load existing extracts into the DB.
+  all 44 editions terminal. Then load existing extracts into the DB.
 - Stage 2/3/4 packages carry their contract; families beyond ConfTool/PDF/HTML are
   implemented offline against archived fixtures.
 
@@ -90,7 +90,7 @@ legacy/                     frozen pre-refactor code and tests — never modify
 | AEA/ASSA 2026 | `aea-2026` | `aea2026` | custom (JS-rendered) |
 | EEA 2026 | `eea-2026` | `eea2026` | drupal (static HTML) |
 
-Aliases are searchable: AEA is also known as ASSA. All 43 editions stay in the
+Aliases are searchable: AEA is also known as ASSA. All 44 editions stay in the
 registry; the three pilots are the only ones that must pass the full test suite.
 
 ## Owner decisions already made
@@ -100,7 +100,7 @@ registry; the three pilots are the only ones that must pass the full test suite.
 - Registry is YAML (human-editable) and the sole conference list; the legacy xlsx workbook was retired (ADR-017).
 - `settings.default_year: 2025` — app default filter year, as instructed by the owner.
 - ROR will be the canonical institution source **later**; do not download it now.
-- Keep all legacy conference folders (45 on disk); do not delete legacy data. The registry tracks 43 editions after ADR-018.
+- Keep all legacy conference folders (45 on disk); do not delete legacy data. The registry tracks 44 editions (43 after ADR-018, plus EEP 2026 in ADR-022).
 - ConfTool collection is authorized for EFA only; `--ignore-robots` is tied to that
   permission (ADR-015) and must not be reused for another host.
 

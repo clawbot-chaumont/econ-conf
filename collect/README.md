@@ -98,7 +98,22 @@ make crawl-all   # every edition except EFA (already collected)
   creates the payload/sidecar, the rest reuse it.
 - `SOURCE_OVERRIDES` records every source substitution with its evidence (dead
   `program_url`, parked domain, ConfTool base). Overrides may set `program_url`,
-  `extra_urls`, `family`, `conftool_base`, `workers`, and `skip_website`.
+  `extra_urls`, `family`, `conftool_base`, `workers`, `max_pages`, `skip_website`, and
+  a per-edition `user_agent` (used for `sec.gov`, which requires a declared contact).
+- Evidence artifacts (fetch-run JSON, `kind: evidence`) are never counted as usable
+  payloads, so a rebuild re-derives the same status and reason.
+
+## Program PDF retention (`data/programs/`)
+
+- Whenever a program is obtained as a PDF (scraped or owner-supplied), keep a
+  readable copy at `data/programs/<edition_id>/<name>.pdf` with a
+  `<name>.pdf.meta.json` sidecar (sha256, source URL, size). The immutable
+  content-addressed bytes still live at `data/raw/<edition>/<sha256>.pdf`.
+- `collect.program` saves this automatically when a program seed payload is a PDF.
+- Owner-supplied files: `python -m collect.ingest --edition <id> --pdf <path>
+  [--name <file>] [--source-url <url>]`. Because `gone` is terminal in the DB,
+  re-derive statuses with `make stage1-load` after ingesting a recovered program.
+- `data/programs/` is local-only (gitignored like `data/raw/`); `.gitkeep` keeps it.
 
 ## Do not
 

@@ -7,7 +7,7 @@ import pytest
 import yaml
 
 from collect.archive import FetchResult, archive_page, write_run_report
-from collect.register import drive_statuses, register_raw_files
+from collect.register import drive_statuses, register_raw_files, write_evidence_artifact
 from schema import migrate as migrate_mod
 from schema.db import connect
 
@@ -129,6 +129,18 @@ def test_drive_collected_with_usable_2xx_page(connection, tmp_path: Path):
     assert tuple(row) == ("collected", None, None)
 
 
+def test_drive_collected_for_owner_supplied_pdf(connection, tmp_path: Path):
+    sync(connection, tmp_path)
+    archive = tmp_path / "raw"
+    # Owner-supplied files have no HTTP status; a real payload is still usable.
+    add_page(archive, "test-2026", b"%PDF-1.4\n" + b"x" * 3000, status=None)
+    register_raw_files(connection, archive)
+    stats = drive_statuses(connection, archive)
+    assert stats["collected"] == 1
+    row = connection.execute("SELECT status FROM edition").fetchone()
+    assert row["status"] == "collected"
+
+
 def test_drive_gone_program_not_published_for_thin_page(connection, tmp_path: Path):
     sync(connection, tmp_path)
     archive = tmp_path / "raw"
@@ -188,6 +200,41 @@ def test_drive_unreachable_writes_evidence_artifact(connection, tmp_path: Path):
     assert evidence["content_type"] == "application/json"
     assert evidence["fetch_method"] == "api"
     assert Path(evidence["storage_path"]).is_file()
+
+
+def test_drive_ignores_evidence_artifacts_on_rebuild(connection, tmp_path: Path):
+    sync(connection, tmp_path)
+    archive = tmp_path / "raw"
+    report = {
+        "edition_id": "test-2026",
+        "program_url": "https://example.test/program",
+        "errors": [{"url": "https://example.test/program", "error": "HTTP 404 not found"}],
+        "padding": "x" * 4000,
+    }
+    write_run_report(report, archive, "test-2026")
+    # A large (>2000 B) evidence artifact with no HTTP status must never count as
+    # a collected payload, and must not change the reason on a later rebuild.
+    write_evidence_artifact(
+        archive, "test-2026", source_url="https://example.test/program", report=report
+    )
+    register_raw_files(connection, archive)
+
+    stats = drive_statuses(connection, archive)
+    assert stats["gone"] == 1
+
+    def outcome():
+        row = connection.execute("SELECT status, status_reason FROM edition").fetchone()
+        return tuple(row)
+
+    assert outcome() == ("gone", "removed")
+
+    connection.execute(
+        "UPDATE edition SET status='discovered', status_reason=NULL, "
+        "status_evidence_raw_file_id=NULL WHERE edition_id='test-2026'"
+    )
+    connection.commit()
+    drive_statuses(connection, archive)
+    assert outcome() == ("gone", "removed")
 
 
 def test_drive_leaves_extracted_and_gone_untouched(connection, tmp_path: Path):
