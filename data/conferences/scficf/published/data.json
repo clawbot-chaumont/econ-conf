@@ -1,401 +1,671 @@
 {
   "conference": {
-    "name": "8th Summer Conference on Financial Intermediation and Corporate Finance",
+    "name": "Summer Conference on Financial Intermediation and Corporate Finance",
     "short_name": "SCFICF",
     "year": 2026,
     "start_date": "2026-06-29",
     "end_date": "2026-07-01",
-    "location": "International",
-    "extras": {
-      "extras": {
-        "website": "https://summerfinconf.wixsite.com/mysite",
-        "program_url": "https://fffba7fb-132b-4a16-acf0-2f7622399059.filesusr.com/ugd/4b4d08_788e1dec7eaf4c239ad7be95b37206e4.pdf"
-      }
-    },
-    "conference_id": "conf_115ca1ae077c62545f68"
+    "location": "Vouliagmeni & Athens, Greece",
+    "conference_id": "scficf-2026"
   },
   "scrape_metadata": {
-    "scraped_at": "2026-06-12T09:00:00",
-    "source_url": "https://summerfinconf.wixsite.com/mysite",
+    "scraped_at": "2026-12-06T15:01:47.227180+00:00",
+    "source_url": "https://fffba7fb-132b-4a16-acf0-2f7622399059.filesusr.com/ugd/4b4d08_788e1dec7eaf4c239ad7be95b37206e4.pdf",
     "program_available": true,
-    "program_type": "web",
+    "program_type": "pdf_programme",
     "errors": [],
-    "pipeline": "raw->parsed->normalized->published"
+    "pipeline": {
+      "extractor": "extract.program_suite",
+      "extractor_version": "0.1.0",
+      "sessions": 6,
+      "papers": 18,
+      "participants": 27,
+      "affiliation_coverage": 1.0
+    },
+    "validation_errors": []
   },
   "sessions": [
     {
-      "session_title": "Session 1 (Monday)",
+      "session_title": "Session 1",
       "papers": [
         {
           "title": "Reaching for Beta",
-          "authors": [],
+          "authors": [
+            "Emanuel Mönch"
+          ],
+          "author_ids": [
+            "person_e8465ea5ef3b4df28afe"
+          ],
+          "author_institutions": {
+            "Emanuel Mönch": [
+              "Frankfurt School of Finance & Management"
+            ]
+          },
           "presenter": "Emanuel Mönch",
-          "paper_id": "paper_8cb1b7c36677c3ae2e81",
-          "author_ids": []
+          "discussant": "Melina Papoutsi",
+          "discussant_institutions": [
+            "European Central Bank"
+          ],
+          "paper_id": "paper_d26e8df1aac6d4e5951c",
+          "time": "13:20 - None"
         },
         {
           "title": "Stabilization vs. Growth",
-          "authors": [],
+          "authors": [
+            "Pascal Paul"
+          ],
+          "author_ids": [
+            "person_d6a373e1904916b223f5"
+          ],
+          "author_institutions": {
+            "Pascal Paul": [
+              "Federal Reserve Bank of San Francisco"
+            ]
+          },
           "presenter": "Pascal Paul",
-          "paper_id": "paper_07f8fbe2f806fb1f9685",
-          "author_ids": []
+          "discussant": "Javier Suarez",
+          "discussant_institutions": [
+            "Center For Monetary And Financial Studies (CEMFI)"
+          ],
+          "paper_id": "paper_445520ace9986583b986",
+          "time": "14:00 - None"
         },
         {
           "title": "Earnings Information Spillovers and Depositor Contagion",
-          "authors": [],
+          "authors": [
+            "Benda Yin"
+          ],
+          "author_ids": [
+            "person_94f1830dfda2f89601e9"
+          ],
+          "author_institutions": {
+            "Benda Yin": [
+              "Hong Kong University of Science and Technology"
+            ]
+          },
           "presenter": "Benda Yin",
-          "paper_id": "paper_f3a29de59cab365490b6",
-          "author_ids": []
+          "discussant": "Karolis Liaudinskas",
+          "discussant_institutions": [
+            "Norges Bank"
+          ],
+          "paper_id": "paper_c455f71be7afec95efa5",
+          "time": "14:40 - None"
         }
       ],
       "chair": "Sotirios Kokas",
+      "chair_institutions": [
+        "Essex Business School"
+      ],
       "date": "2026-06-29",
-      "time": "13:20",
-      "session_id": "session_7d4ceef374b6780dae1a"
+      "time": "13:20 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_5b2fc743efa5a961f62f"
     },
     {
-      "session_title": "Session 2 (Monday)",
+      "session_title": "Session 2",
       "papers": [
         {
           "title": "Entrepreneurship on a Safety Net: Evidence from the World's Largest Cash Transfer Program",
-          "authors": [],
+          "authors": [
+            "Spyridon Lagaras"
+          ],
+          "author_ids": [
+            "person_3d5fbfbcd21cfb199786"
+          ],
+          "author_institutions": {
+            "Spyridon Lagaras": [
+              "University Of Illinois At Urbana Champaign"
+            ]
+          },
           "presenter": "Spyridon Lagaras",
-          "paper_id": "paper_50f3748b33f5a176f6b0",
-          "author_ids": []
+          "discussant": "Joao Monteiro",
+          "discussant_institutions": [
+            "Einaudi Institute for Economics and Finance (EIEF)"
+          ],
+          "paper_id": "paper_9ba28a348839bdccb379",
+          "time": "15:40 - None"
         },
         {
           "title": "Wholesale Funding Crises since 1800",
-          "authors": [],
+          "authors": [
+            "Rustam Jamilov"
+          ],
+          "author_ids": [
+            "person_9e80b4c07159f28bb69b"
+          ],
+          "author_institutions": {
+            "Rustam Jamilov": [
+              "University of Oxford, All Souls College"
+            ]
+          },
           "presenter": "Rustam Jamilov",
-          "paper_id": "paper_7a5edf9a37ed4a59ad1b",
-          "author_ids": []
+          "discussant": "Bruno Albuquerque",
+          "discussant_institutions": [
+            "International Monetary Fund"
+          ],
+          "paper_id": "paper_0c3ffb21084fcb6474df",
+          "time": "16:20 - None"
         },
         {
           "title": "The Role of Culture in Economics and Finance",
-          "authors": [],
+          "authors": [
+            "Paola Sapienza"
+          ],
+          "author_ids": [
+            "person_97d6ed9878082ecd577d"
+          ],
+          "author_institutions": {
+            "Paola Sapienza": [
+              "Kellogg School of Management"
+            ]
+          },
           "presenter": "Paola Sapienza",
-          "paper_id": "paper_e7624bb201e566699838",
-          "author_ids": []
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_02e7fbb32dbdf0fc3854",
+          "time": "17:00 - None"
         }
       ],
       "chair": "Sotirios Kokas",
+      "chair_institutions": [
+        "Essex Business School"
+      ],
       "date": "2026-06-29",
-      "time": "15:40",
-      "session_id": "session_8ddefa9140657bbc0c89"
+      "time": "15:40 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_3e756c39ea73a74411f9"
     },
     {
-      "session_title": "Session 3 (Tuesday)",
+      "session_title": "Session 3",
       "papers": [
         {
           "title": "Supervisory-Driven Credit Reallocation",
-          "authors": [],
+          "authors": [
+            "Saverio Stentella"
+          ],
+          "author_ids": [
+            "person_c6d550290aa55471aef5"
+          ],
+          "author_institutions": {
+            "Saverio Stentella": [
+              "Univeristy of Roma Tre"
+            ]
+          },
           "presenter": "Saverio Stentella",
-          "paper_id": "paper_974bbce79524381a6481",
-          "author_ids": []
+          "discussant": "Björn Imbierowicz",
+          "discussant_institutions": [
+            "Deutsche Bundesbank"
+          ],
+          "paper_id": "paper_2111558079c7eba5bddd",
+          "time": "11:30 - None"
         },
         {
           "title": "Market-Priced Savings, Bank Deposit Market Power, and Monetary Policy Transmission",
-          "authors": [],
+          "authors": [
+            "Glenn Schepens"
+          ],
+          "author_ids": [
+            "person_02f02fdf8e132d056b12"
+          ],
+          "author_institutions": {
+            "Glenn Schepens": [
+              "European Central Bank"
+            ]
+          },
           "presenter": "Glenn Schepens",
-          "paper_id": "paper_c9e7073e1fe3178e94ab",
-          "author_ids": []
+          "discussant": "Emanuel Mönch",
+          "discussant_institutions": [
+            "Frankfurt School of Finance & Management"
+          ],
+          "paper_id": "paper_6a84edcb4b4056a3fe6d",
+          "time": "12:10 - None"
         },
         {
           "title": "Perils of Cross-Selling: How Lack of Diversification between Deposit and Loan Clients Can Engender Bank Fragility",
-          "authors": [],
+          "authors": [
+            "Karolis Liaudinskas"
+          ],
+          "author_ids": [
+            "person_3aff462319af54528885"
+          ],
+          "author_institutions": {
+            "Karolis Liaudinskas": [
+              "Norges Bank"
+            ]
+          },
           "presenter": "Karolis Liaudinskas",
-          "paper_id": "paper_c436aef393c2bd1666b4",
-          "author_ids": []
+          "discussant": "Rustam Jamilov",
+          "discussant_institutions": [
+            "University of Oxford, All Souls College"
+          ],
+          "paper_id": "paper_a142a183aa1239460644",
+          "time": "12:50 - None"
         }
       ],
       "chair": "George Hondroyannis",
+      "chair_institutions": [
+        "Bank of Greece"
+      ],
       "date": "2026-06-30",
-      "time": "11:30",
-      "session_id": "session_ae4eba5ee6d9c55ba086"
+      "time": "11:30 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_cec600d91cb2d604dfd7"
     },
     {
-      "session_title": "Session 4 (Tuesday)",
+      "session_title": "Session 4",
       "papers": [
         {
           "title": "Estimating the Impact of Loan Supply Shocks",
-          "authors": [],
+          "authors": [
+            "Alejandro Casado"
+          ],
+          "author_ids": [
+            "person_2be45bb053d85185163b"
+          ],
+          "author_institutions": {
+            "Alejandro Casado": [
+              "Banco De España"
+            ]
+          },
           "presenter": "Alejandro Casado",
-          "paper_id": "paper_0c6d30df6c4ce5b69a94",
-          "author_ids": []
+          "discussant": "Christian Kubitza",
+          "discussant_institutions": [
+            "European Central Bank"
+          ],
+          "paper_id": "paper_66720b4a564cc4d362aa",
+          "time": "14:30 - None"
         },
         {
           "title": "Banking on Nonbanks",
-          "authors": [],
+          "authors": [
+            "Bruno Albuquerque"
+          ],
+          "author_ids": [
+            "person_d1fa737d542a0203165e"
+          ],
+          "author_institutions": {
+            "Bruno Albuquerque": [
+              "International Monetary Fund"
+            ]
+          },
           "presenter": "Bruno Albuquerque",
-          "paper_id": "paper_5af742312daa159fc355",
-          "author_ids": []
+          "discussant": "Enrico Sette",
+          "discussant_institutions": [
+            "European Central Bank"
+          ],
+          "paper_id": "paper_58684c79e186af7ae951",
+          "time": "15:10 - None"
         },
         {
           "title": "Banks, Venture Capitalists and Low Innovation Traps",
-          "authors": [],
+          "authors": [
+            "Javier Suarez"
+          ],
+          "author_ids": [
+            "person_8ae657ac95827ada5e0d"
+          ],
+          "author_institutions": {
+            "Javier Suarez": [
+              "Center For Monetary And Financial Studies"
+            ]
+          },
           "presenter": "Javier Suarez",
-          "paper_id": "paper_572e36194dcb64648ece",
-          "author_ids": []
+          "discussant": "Alexandros Vardoulakis",
+          "discussant_institutions": [
+            "Federal Reserve Board"
+          ],
+          "paper_id": "paper_0f4ceaa5141ac0d3b7fa",
+          "time": "15:50 - None"
         }
       ],
       "chair": "Hiona Balfoussia",
+      "chair_institutions": [
+        "Bank of Greece"
+      ],
       "date": "2026-06-30",
-      "time": "14:30",
-      "session_id": "session_bad90dea3b618b61e088"
+      "time": "14:30 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_c66066030e556caeca8a"
     },
     {
-      "session_title": "Session 5 (Wednesday)",
+      "session_title": "Session 5",
       "papers": [
         {
           "title": "Algorithmic Pricing and Bank Lending",
-          "authors": [],
+          "authors": [
+            "Enrico Sette"
+          ],
+          "author_ids": [
+            "person_b459b1a597f8a46f96b1"
+          ],
+          "author_institutions": {
+            "Enrico Sette": [
+              "European Central Bank"
+            ]
+          },
           "presenter": "Enrico Sette",
-          "paper_id": "paper_28fed437d41e8022391c",
-          "author_ids": []
+          "discussant": "Wolf Wagner",
+          "discussant_institutions": [
+            "Erasmus University Rotterdam"
+          ],
+          "paper_id": "paper_f3ce5554408b9ad286f3",
+          "time": "9:00 - None"
         },
         {
           "title": "How do Lenders Manage Collateral Value Uncertainty?",
-          "authors": [],
+          "authors": [
+            "Gianmarco Ruzzier"
+          ],
+          "author_ids": [
+            "person_722b623279ad11490ea9"
+          ],
+          "author_institutions": {
+            "Gianmarco Ruzzier": [
+              "Banco De España"
+            ]
+          },
           "presenter": "Gianmarco Ruzzier",
-          "paper_id": "paper_75777fc6911f4df04e01",
-          "author_ids": []
+          "discussant": "Glenn Schepens",
+          "discussant_institutions": [
+            "European Central Bank"
+          ],
+          "paper_id": "paper_b9c1de2dfab8604f12ed",
+          "time": "9:40 - None"
         },
         {
           "title": "Bank to Non-Bank Lending and the Reallocation of Credit",
-          "authors": [],
+          "authors": [
+            "Caterina Mendicino"
+          ],
+          "author_ids": [
+            "person_fe7f67eefaabd3819672"
+          ],
+          "author_institutions": {
+            "Caterina Mendicino": [
+              "European Central Bank"
+            ]
+          },
           "presenter": "Caterina Mendicino",
-          "paper_id": "paper_5488a0dc8de051dab7a2",
-          "author_ids": []
+          "discussant": "Gianmarco Ruzzier",
+          "discussant_institutions": [
+            "Banco De España"
+          ],
+          "paper_id": "paper_f6653db90757b65174ca",
+          "time": "10:20 - None"
         }
       ],
       "chair": "Maria Iosifidi",
+      "chair_institutions": [
+        "Montpellier Business School"
+      ],
       "date": "2026-07-01",
-      "time": "9:00",
-      "session_id": "session_bb0f924145f0b863ad46"
+      "time": "9:00 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_1605a40ea064a8d5f4e0"
     },
     {
-      "session_title": "Session 6 (Wednesday)",
+      "session_title": "Session 6",
       "papers": [
         {
           "title": "Does Distance Still Matter? Evidence from 30 Years of Mortgage Lending",
-          "authors": [],
+          "authors": [
+            "Joao Monteiro"
+          ],
+          "author_ids": [
+            "person_80ea2d75493b1b29a8b0"
+          ],
+          "author_institutions": {
+            "Joao Monteiro": [
+              "Einaudi Institute for Economics and Finance (EIEF)"
+            ]
+          },
           "presenter": "Joao Monteiro",
-          "paper_id": "paper_04b9c375be9d09158422",
-          "author_ids": []
+          "discussant": "Caterina Mendicino",
+          "discussant_institutions": [
+            "European Central Bank"
+          ],
+          "paper_id": "paper_b0cf9990df1081b5b5f6",
+          "time": "11:20 - None"
         },
         {
           "title": "Who Benefits from Remote Work?",
-          "authors": [],
+          "authors": [
+            "Elena Simintzi"
+          ],
+          "author_ids": [
+            "person_f620ec624ae28d283c78"
+          ],
+          "author_institutions": {
+            "Elena Simintzi": [
+              "University of North Carolina at Chapel Hill"
+            ]
+          },
           "presenter": "Elena Simintzi",
-          "paper_id": "paper_478727f5cdcc4cb381e5",
-          "author_ids": []
+          "discussant": "Spyridon Lagaras",
+          "discussant_institutions": [
+            "University Of Illinois At Urbana Champaign"
+          ],
+          "paper_id": "paper_c0fa6bd603958d0a0ee7",
+          "time": "12:00 - None"
         },
         {
           "title": "Nimble banks",
-          "authors": [],
+          "authors": [
+            "Wolf Wagner"
+          ],
+          "author_ids": [
+            "person_5317edaa021f67256762"
+          ],
+          "author_institutions": {
+            "Wolf Wagner": [
+              "Erasmus University Rotterdam"
+            ]
+          },
           "presenter": "Wolf Wagner",
-          "paper_id": "paper_e3e757b73dde8216e9da",
-          "author_ids": []
+          "discussant": "Alejandro Casado",
+          "discussant_institutions": [
+            "Banco De España"
+          ],
+          "paper_id": "paper_b421e3303aa55cb1c050",
+          "time": "12:40 - None"
         }
       ],
       "chair": "Sofia Anyfantaki",
+      "chair_institutions": [
+        "European Central Bank"
+      ],
       "date": "2026-07-01",
-      "time": "11:20",
-      "session_id": "session_3633b9c5241e261f8d09"
+      "time": "11:20 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_f2f5f5a4fbe3922e288f"
     }
   ],
   "participants": [
     {
-      "name": "Sotirios Kokas",
-      "institution": "Essex Business School",
-      "is_presenter": false,
-      "papers": [],
-      "institution_raw": "Essex Business School",
-      "institutions": [
-        "Essex Business School"
-      ],
-      "institution_ids": [
-        "inst_e09b15506ee4ee83e21b"
-      ],
-      "person_id": "person_add959bd294523860ff3"
-    },
-    {
-      "name": "Emanuel Mönch",
-      "institution": [
-        "Frankfurt School of Finance",
-        "Management"
-      ],
+      "name": "Alejandro Casado",
+      "institution": "Banco De España",
       "is_presenter": true,
-      "papers": [],
-      "institution_raw": [
-        "Frankfurt School of Finance",
-        "Management"
+      "papers": [
+        "Estimating the Impact of Loan Supply Shocks",
+        "Nimble banks"
       ],
+      "institution_raw": "Banco De España",
       "institutions": [
-        "Frankfurt School of Finance",
-        "Management"
+        "Banco De España"
       ],
-      "institution_ids": [
-        "inst_3967e98a526bbcee5235",
-        "inst_288965a1f2c883c71bff"
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
       ],
-      "person_id": "person_039aeb4a1269ff100e6f"
+      "person_id": "person_2be45bb053d85185163b"
     },
     {
-      "name": "Melina Papoutsi",
-      "institution": "European Central Bank",
+      "name": "Alexandros Vardoulakis",
+      "institution": "Federal Reserve Board",
       "is_presenter": false,
-      "papers": [],
-      "institution_raw": "European Central Bank",
+      "papers": [
+        "Banks, Venture Capitalists and Low Innovation Traps"
+      ],
+      "institution_raw": "Federal Reserve Board",
       "institutions": [
-        "European Central Bank"
+        "Federal Reserve Board"
       ],
-      "institution_ids": [
-        "inst_f7157a064063d81988d7"
+      "institution_ids": [],
+      "roles": [
+        "discussant"
       ],
-      "person_id": "person_6d4392d8b2758a071805"
-    },
-    {
-      "name": "Pascal Paul",
-      "institution": "Federal Reserve Bank of San Francisco",
-      "is_presenter": true,
-      "papers": [],
-      "institution_raw": "Federal Reserve Bank of San Francisco",
-      "institutions": [
-        "Federal Reserve Bank of San Francisco"
-      ],
-      "institution_ids": [
-        "inst_7debf52c2684f980e850"
-      ],
-      "person_id": "person_f070445c7b5789ed321f"
-    },
-    {
-      "name": "Javier Suarez",
-      "institution": "CEMFI",
-      "is_presenter": false,
-      "papers": [],
-      "institution_raw": "CEMFI",
-      "institutions": [
-        "CEMFI"
-      ],
-      "institution_ids": [
-        "inst_56e60abfda70d4932081"
-      ],
-      "person_id": "person_b2ef1d3d66468ea19f1a"
+      "person_id": "person_f162141c569d85ef6321"
     },
     {
       "name": "Benda Yin",
       "institution": "Hong Kong University of Science and Technology",
       "is_presenter": true,
-      "papers": [],
+      "papers": [
+        "Earnings Information Spillovers and Depositor Contagion"
+      ],
       "institution_raw": "Hong Kong University of Science and Technology",
       "institutions": [
         "Hong Kong University of Science and Technology"
       ],
-      "institution_ids": [
-        "inst_1f9be0c6a5d4aa0bac4a"
+      "institution_ids": [],
+      "roles": [
+        "presenter"
       ],
-      "person_id": "person_0436cf7631cf44dd8013"
+      "person_id": "person_94f1830dfda2f89601e9"
     },
     {
-      "name": "Karolis Liaudinskas",
-      "institution": "Norges Bank",
+      "name": "Björn Imbierowicz",
+      "institution": "Deutsche Bundesbank",
       "is_presenter": false,
-      "papers": [],
-      "institution_raw": "Norges Bank",
+      "papers": [
+        "Supervisory-Driven Credit Reallocation"
+      ],
+      "institution_raw": "Deutsche Bundesbank",
       "institutions": [
-        "Norges Bank"
+        "Deutsche Bundesbank"
       ],
-      "institution_ids": [
-        "inst_6f1de6ba2ddadd218142"
+      "institution_ids": [],
+      "roles": [
+        "discussant"
       ],
-      "person_id": "person_ee5c513a3796243899f0"
-    },
-    {
-      "name": "Spyridon Lagaras",
-      "institution": "University Of Illinois At Urbana Champaign",
-      "is_presenter": true,
-      "papers": [],
-      "institution_raw": "University Of Illinois At Urbana Champaign",
-      "institutions": [
-        "University Of Illinois At Urbana Champaign"
-      ],
-      "institution_ids": [
-        "inst_a6721b705ad589cf329e"
-      ],
-      "person_id": "person_6fc25649189d6fc2c111"
-    },
-    {
-      "name": "Joao Monteiro",
-      "institution": [
-        "Einaudi Institute for Economics",
-        "Finance (Einaudi Institute for Economics and Finance)"
-      ],
-      "is_presenter": false,
-      "papers": [],
-      "institution_raw": [
-        "Einaudi Institute for Economics",
-        "Finance (Einaudi Institute for Economics and Finance)"
-      ],
-      "institutions": [
-        "Einaudi Institute for Economics",
-        "Finance (Einaudi Institute for Economics and Finance)"
-      ],
-      "institution_ids": [
-        "inst_5866b61a6ace4bd2c751",
-        "inst_2cc6a979ded97e0d8036"
-      ],
-      "person_id": "person_026a5f03b58b9772b2ba"
-    },
-    {
-      "name": "Rustam Jamilov",
-      "institution": [
-        "University of Oxford",
-        "All Souls College"
-      ],
-      "is_presenter": true,
-      "papers": [],
-      "institution_raw": [
-        "University of Oxford",
-        "All Souls College"
-      ],
-      "institutions": [
-        "University of Oxford",
-        "All Souls College"
-      ],
-      "institution_ids": [
-        "inst_87d9a45b3389372f7ffd",
-        "inst_6ea6966f8237f0a22e4a"
-      ],
-      "person_id": "person_2e5b4f6bbd2d487e0cb2"
+      "person_id": "person_9bfca3f13a469ec0a14e"
     },
     {
       "name": "Bruno Albuquerque",
       "institution": "International Monetary Fund",
-      "is_presenter": false,
-      "papers": [],
+      "is_presenter": true,
+      "papers": [
+        "Wholesale Funding Crises since 1800",
+        "Banking on Nonbanks"
+      ],
       "institution_raw": "International Monetary Fund",
       "institutions": [
         "International Monetary Fund"
       ],
-      "institution_ids": [
-        "inst_292cb926b7b05748774f"
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
       ],
-      "person_id": "person_c52db3c522ccb86e5812"
+      "person_id": "person_d1fa737d542a0203165e"
     },
     {
-      "name": "Paola Sapienza",
-      "institution": "Kellogg School of Management",
+      "name": "Caterina Mendicino",
+      "institution": "European Central Bank",
       "is_presenter": true,
-      "papers": [],
-      "institution_raw": "Kellogg School of Management",
+      "papers": [
+        "Bank to Non-Bank Lending and the Reallocation of Credit",
+        "Does Distance Still Matter? Evidence from 30 Years of Mortgage Lending"
+      ],
+      "institution_raw": "European Central Bank",
       "institutions": [
-        "Kellogg School of Management"
+        "European Central Bank"
       ],
-      "institution_ids": [
-        "inst_503a9b5d5a16ff715800"
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
       ],
-      "person_id": "person_519d74c5cf9b105af7c4"
+      "person_id": "person_fe7f67eefaabd3819672"
+    },
+    {
+      "name": "Christian Kubitza",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "Estimating the Impact of Loan Supply Shocks"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_e2febda0e254f63e3aa0"
+    },
+    {
+      "name": "Elena Simintzi",
+      "institution": "University of North Carolina at Chapel Hill",
+      "is_presenter": true,
+      "papers": [
+        "Who Benefits from Remote Work?"
+      ],
+      "institution_raw": "University of North Carolina at Chapel Hill",
+      "institutions": [
+        "University of North Carolina at Chapel Hill"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f620ec624ae28d283c78"
+    },
+    {
+      "name": "Emanuel Mönch",
+      "institution": "Frankfurt School of Finance & Management",
+      "is_presenter": true,
+      "papers": [
+        "Reaching for Beta",
+        "Market-Priced Savings, Bank Deposit Market Power, and Monetary Policy Transmission"
+      ],
+      "institution_raw": "Frankfurt School of Finance & Management",
+      "institutions": [
+        "Frankfurt School of Finance & Management"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_e8465ea5ef3b4df28afe"
+    },
+    {
+      "name": "Enrico Sette",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Banking on Nonbanks",
+        "Algorithmic Pricing and Bank Lending"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_b459b1a597f8a46f96b1"
     },
     {
       "name": "George Hondroyannis",
@@ -406,52 +676,49 @@
       "institutions": [
         "Bank of Greece"
       ],
-      "institution_ids": [
-        "inst_fab8c01b457a0335d322"
+      "institution_ids": [],
+      "roles": [
+        "chair"
       ],
-      "person_id": "person_fe00cfd62dd395dbee84"
+      "person_id": "person_385e67721a0be3905384"
     },
     {
-      "name": "Saverio Stentella",
-      "institution": "Univeristy of Roma Tre",
+      "name": "Gianmarco Ruzzier",
+      "institution": "Banco De España",
       "is_presenter": true,
-      "papers": [],
-      "institution_raw": "Univeristy of Roma Tre",
+      "papers": [
+        "How do Lenders Manage Collateral Value Uncertainty?",
+        "Bank to Non-Bank Lending and the Reallocation of Credit"
+      ],
+      "institution_raw": "Banco De España",
       "institutions": [
-        "Univeristy of Roma Tre"
+        "Banco De España"
       ],
-      "institution_ids": [
-        "inst_9f68d2339180ec6d7fd1"
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
       ],
-      "person_id": "person_db4daaafe9ac465e4364"
-    },
-    {
-      "name": "Björn Imbierowicz",
-      "institution": "Deutsche Bundesbank",
-      "is_presenter": false,
-      "papers": [],
-      "institution_raw": "Deutsche Bundesbank",
-      "institutions": [
-        "Deutsche Bundesbank"
-      ],
-      "institution_ids": [
-        "inst_fa042772219a0a0eca44"
-      ],
-      "person_id": "person_166a52b78e1c4b379b1c"
+      "person_id": "person_722b623279ad11490ea9"
     },
     {
       "name": "Glenn Schepens",
       "institution": "European Central Bank",
       "is_presenter": true,
-      "papers": [],
+      "papers": [
+        "Market-Priced Savings, Bank Deposit Market Power, and Monetary Policy Transmission",
+        "How do Lenders Manage Collateral Value Uncertainty?"
+      ],
       "institution_raw": "European Central Bank",
       "institutions": [
         "European Central Bank"
       ],
-      "institution_ids": [
-        "inst_f7157a064063d81988d7"
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
       ],
-      "person_id": "person_fa5b9a5c312e36555196"
+      "person_id": "person_02f02fdf8e132d056b12"
     },
     {
       "name": "Hiona Balfoussia",
@@ -462,66 +729,75 @@
       "institutions": [
         "Bank of Greece"
       ],
-      "institution_ids": [
-        "inst_fab8c01b457a0335d322"
+      "institution_ids": [],
+      "roles": [
+        "chair"
       ],
-      "person_id": "person_ef6103485b6b66697a55"
+      "person_id": "person_3653fa8b6bd2484c2b1e"
     },
     {
-      "name": "Alejandro Casado",
-      "institution": "Banco De Espana",
+      "name": "Javier Suarez",
+      "institution": [
+        "Center For Monetary And Financial Studies (CEMFI)",
+        "Center For Monetary And Financial Studies"
+      ],
       "is_presenter": true,
-      "papers": [],
-      "institution_raw": "Banco De Espana",
+      "papers": [
+        "Stabilization vs. Growth",
+        "Banks, Venture Capitalists and Low Innovation Traps"
+      ],
+      "institution_raw": [
+        "Center For Monetary And Financial Studies (CEMFI)",
+        "Center For Monetary And Financial Studies"
+      ],
       "institutions": [
-        "Banco De Espana"
+        "Center For Monetary And Financial Studies (CEMFI)",
+        "Center For Monetary And Financial Studies"
       ],
-      "institution_ids": [
-        "inst_7b52fdba340d84653ffd"
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
       ],
-      "person_id": "person_f31c20eeb001ab17b9c7"
+      "person_id": "person_8ae657ac95827ada5e0d"
     },
     {
-      "name": "Christian Kubitza",
-      "institution": "European Central Bank",
-      "is_presenter": false,
-      "papers": [],
-      "institution_raw": "European Central Bank",
+      "name": "Joao Monteiro",
+      "institution": "Einaudi Institute for Economics and Finance (EIEF)",
+      "is_presenter": true,
+      "papers": [
+        "Entrepreneurship on a Safety Net: Evidence from the World's Largest Cash Transfer Program",
+        "Does Distance Still Matter? Evidence from 30 Years of Mortgage Lending"
+      ],
+      "institution_raw": "Einaudi Institute for Economics and Finance (EIEF)",
       "institutions": [
-        "European Central Bank"
+        "Einaudi Institute for Economics and Finance (EIEF)"
       ],
-      "institution_ids": [
-        "inst_f7157a064063d81988d7"
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
       ],
-      "person_id": "person_425a65e0e9fa554a9e5d"
+      "person_id": "person_80ea2d75493b1b29a8b0"
     },
     {
-      "name": "Enrico Sette",
-      "institution": "European Central Bank",
-      "is_presenter": false,
-      "papers": [],
-      "institution_raw": "European Central Bank",
+      "name": "Karolis Liaudinskas",
+      "institution": "Norges Bank",
+      "is_presenter": true,
+      "papers": [
+        "Earnings Information Spillovers and Depositor Contagion",
+        "Perils of Cross-Selling: How Lack of Diversification between Deposit and Loan Clients Can Engender Bank Fragility"
+      ],
+      "institution_raw": "Norges Bank",
       "institutions": [
-        "European Central Bank"
+        "Norges Bank"
       ],
-      "institution_ids": [
-        "inst_f7157a064063d81988d7"
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
       ],
-      "person_id": "person_d1c82a5d063eadb18928"
-    },
-    {
-      "name": "Alexandros Vardoulakis",
-      "institution": "Federal Reserve Bank",
-      "is_presenter": false,
-      "papers": [],
-      "institution_raw": "Federal Reserve Bank",
-      "institutions": [
-        "Federal Reserve Bank"
-      ],
-      "institution_ids": [
-        "inst_81d03f2c6b8e10ea4ce6"
-      ],
-      "person_id": "person_f1fa386d351ca50c4d4d"
+      "person_id": "person_3aff462319af54528885"
     },
     {
       "name": "Maria Iosifidi",
@@ -532,52 +808,98 @@
       "institutions": [
         "Montpellier Business School"
       ],
-      "institution_ids": [
-        "inst_be8f10f649b6b2ae9442"
+      "institution_ids": [],
+      "roles": [
+        "chair"
       ],
-      "person_id": "person_ff81791f86a1aa315f10"
+      "person_id": "person_3c2261ec204c80b15c8e"
     },
     {
-      "name": "Wolf Wagner",
-      "institution": "Erasmus University Rotterdam",
-      "is_presenter": false,
-      "papers": [],
-      "institution_raw": "Erasmus University Rotterdam",
-      "institutions": [
-        "Erasmus University Rotterdam"
-      ],
-      "institution_ids": [
-        "inst_46b33b9fc514967ef338"
-      ],
-      "person_id": "person_5a3d9e77e5934b309f27"
-    },
-    {
-      "name": "Gianmarco Ruzzier",
-      "institution": "Banco De Espana",
-      "is_presenter": true,
-      "papers": [],
-      "institution_raw": "Banco De Espana",
-      "institutions": [
-        "Banco De Espana"
-      ],
-      "institution_ids": [
-        "inst_7b52fdba340d84653ffd"
-      ],
-      "person_id": "person_8dcfdf0a9c95ba5304fa"
-    },
-    {
-      "name": "Caterina Mendicino",
+      "name": "Melina Papoutsi",
       "institution": "European Central Bank",
-      "is_presenter": true,
-      "papers": [],
+      "is_presenter": false,
+      "papers": [
+        "Reaching for Beta"
+      ],
       "institution_raw": "European Central Bank",
       "institutions": [
         "European Central Bank"
       ],
-      "institution_ids": [
-        "inst_f7157a064063d81988d7"
+      "institution_ids": [],
+      "roles": [
+        "discussant"
       ],
-      "person_id": "person_b540dcbae495c7023b6a"
+      "person_id": "person_4e15878283762827e012"
+    },
+    {
+      "name": "Paola Sapienza",
+      "institution": "Kellogg School of Management",
+      "is_presenter": true,
+      "papers": [
+        "The Role of Culture in Economics and Finance"
+      ],
+      "institution_raw": "Kellogg School of Management",
+      "institutions": [
+        "Kellogg School of Management"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_97d6ed9878082ecd577d"
+    },
+    {
+      "name": "Pascal Paul",
+      "institution": "Federal Reserve Bank of San Francisco",
+      "is_presenter": true,
+      "papers": [
+        "Stabilization vs. Growth"
+      ],
+      "institution_raw": "Federal Reserve Bank of San Francisco",
+      "institutions": [
+        "Federal Reserve Bank of San Francisco"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d6a373e1904916b223f5"
+    },
+    {
+      "name": "Rustam Jamilov",
+      "institution": "University of Oxford, All Souls College",
+      "is_presenter": true,
+      "papers": [
+        "Wholesale Funding Crises since 1800",
+        "Perils of Cross-Selling: How Lack of Diversification between Deposit and Loan Clients Can Engender Bank Fragility"
+      ],
+      "institution_raw": "University of Oxford, All Souls College",
+      "institutions": [
+        "University of Oxford, All Souls College"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_9e80b4c07159f28bb69b"
+    },
+    {
+      "name": "Saverio Stentella",
+      "institution": "Univeristy of Roma Tre",
+      "is_presenter": true,
+      "papers": [
+        "Supervisory-Driven Credit Reallocation"
+      ],
+      "institution_raw": "Univeristy of Roma Tre",
+      "institutions": [
+        "Univeristy of Roma Tre"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_c6d550290aa55471aef5"
     },
     {
       "name": "Sofia Anyfantaki",
@@ -588,74 +910,64 @@
       "institutions": [
         "European Central Bank"
       ],
-      "institution_ids": [
-        "inst_f7157a064063d81988d7"
+      "institution_ids": [],
+      "roles": [
+        "chair"
       ],
-      "person_id": "person_bed6fb037f6755a59b88"
+      "person_id": "person_94f4e50f676f83a67da2"
     },
     {
-      "name": "Elena Simintzi",
-      "institution": "University of North Carolina at Chapel Hill",
+      "name": "Sotirios Kokas",
+      "institution": "Essex Business School",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Essex Business School",
+      "institutions": [
+        "Essex Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_dd4a4784ceb12a6d8f7c"
+    },
+    {
+      "name": "Spyridon Lagaras",
+      "institution": "University Of Illinois At Urbana Champaign",
       "is_presenter": true,
-      "papers": [],
-      "institution_raw": "University of North Carolina at Chapel Hill",
+      "papers": [
+        "Entrepreneurship on a Safety Net: Evidence from the World's Largest Cash Transfer Program",
+        "Who Benefits from Remote Work?"
+      ],
+      "institution_raw": "University Of Illinois At Urbana Champaign",
       "institutions": [
-        "University of North Carolina at Chapel Hill"
+        "University Of Illinois At Urbana Champaign"
       ],
-      "institution_ids": [
-        "inst_ed6f1120aeb12d5ce2e6"
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
       ],
-      "person_id": "person_57d1216db7293e5cce40"
+      "person_id": "person_3d5fbfbcd21cfb199786"
     },
     {
-      "name": "Manthos Delis",
-      "institution": "Audencia Business School",
-      "is_presenter": false,
-      "papers": [],
-      "institution_raw": "Audencia Business School",
+      "name": "Wolf Wagner",
+      "institution": "Erasmus University Rotterdam",
+      "is_presenter": true,
+      "papers": [
+        "Algorithmic Pricing and Bank Lending",
+        "Nimble banks"
+      ],
+      "institution_raw": "Erasmus University Rotterdam",
       "institutions": [
-        "Audencia Business School"
+        "Erasmus University Rotterdam"
       ],
-      "institution_ids": [
-        "inst_b475a0d633aaa7a2a252"
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
       ],
-      "person_id": "person_d1aebc6f41e7342c24ea"
-    },
-    {
-      "name": "Iftekhar Hasan",
-      "institution": [
-        "Fordham University",
-        "Bank of Finland"
-      ],
-      "is_presenter": false,
-      "papers": [],
-      "institution_raw": [
-        "Fordham University",
-        "Bank of Finland"
-      ],
-      "institutions": [
-        "Fordham University",
-        "Bank of Finland"
-      ],
-      "institution_ids": [
-        "inst_1f9974301d2b6efb1aa8",
-        "inst_35a7e283fe99e2bc49dc"
-      ],
-      "person_id": "person_f58b7ec35dc93b21a571"
-    },
-    {
-      "name": "Dennis Philip",
-      "institution": "Durham University Business School",
-      "is_presenter": false,
-      "papers": [],
-      "institution_raw": "Durham University Business School",
-      "institutions": [
-        "Durham University Business School"
-      ],
-      "institution_ids": [
-        "inst_1414c42fa3cacc6af1be"
-      ],
-      "person_id": "person_e6ec876edda813b4225c"
+      "person_id": "person_5317edaa021f67256762"
     }
   ]
 }

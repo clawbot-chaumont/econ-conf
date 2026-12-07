@@ -199,6 +199,15 @@ def stable_id(prefix: str, *parts: str) -> str:
     return f"{prefix}_{digest}"
 
 
+def paper_identity(session_id: str, title: str) -> str:
+    """Return a stable paper id from its session and normalized title.
+
+    The paper's position inside the session is deliberately excluded: inserting or
+    removing a paper must not change the ids of the other papers in that session.
+    """
+    return stable_id("paper", session_id, _clean(title).casefold())
+
+
 def _clean(value: str | None) -> str:
     return re.sub(r"\s+", " ", (value or "").replace("\xa0", " ")).strip()
 

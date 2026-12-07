@@ -9,7 +9,15 @@ import yaml
 
 from extract import cli as cli_mod
 from extract.adapters import document_from_conftool, document_from_published
-from extract.document import Author, Document, DocumentError, Paper, Session, stable_id
+from extract.document import (
+    Author,
+    Document,
+    DocumentError,
+    Paper,
+    Session,
+    paper_identity,
+    stable_id,
+)
 from extract.persist import persist_document
 from extract.router import build_document
 from schema.db import connect
@@ -110,6 +118,18 @@ def test_stable_id_is_content_derived():
     assert stable_id("paper", "a", "b") == stable_id("paper", "a", "b")
     assert stable_id("paper", "a", "b") != stable_id("paper", "a", "c")
     assert len(stable_id("paper", "a")) == len("paper_") + 20
+
+
+def test_paper_identity_ignores_position_and_whitespace():
+    assert paper_identity("session-1", "A Paper") == paper_identity(
+        "session-1", "  A   Paper "
+    )
+    assert paper_identity("session-1", "A Paper") != paper_identity(
+        "session-2", "A Paper"
+    )
+    assert paper_identity("session-1", "A Paper") != paper_identity(
+        "session-1", "Another Paper"
+    )
 
 
 def test_document_validation_reports_defects():
@@ -226,6 +246,48 @@ def test_persist_document_inserts_rows_and_is_idempotent(db_conn):
     assert db_conn.execute("SELECT COUNT(*) FROM extraction_run").fetchone()[0] == 1
 
 
+def test_persist_deduplicates_repeated_paper_title_in_session(db_conn):
+    source = document()
+    source.sessions[0].papers.append(
+        Paper(
+            title="  a   PAPER ",
+            authors=[
+                Author("Ada Lovelace", 1, "Analytical Engine Lab", is_presenter=True),
+                Author("Grace Hopper", 2, None, is_presenter=False),
+            ],
+        )
+    )
+    assert persist_document(db_conn, source)["status"] == "succeeded"
+    assert db_conn.execute("SELECT COUNT(*) FROM paper").fetchone()[0] == 1
+    assert db_conn.execute("SELECT COUNT(*) FROM paper_author").fetchone()[0] == 2
+    session_id = db_conn.execute("SELECT session_id FROM session").fetchone()[0]
+    paper_id = db_conn.execute("SELECT paper_id FROM paper").fetchone()[0]
+    assert paper_id == paper_identity(session_id, "A Paper")
+
+
+def test_persist_paper_ids_do_not_shift_when_an_earlier_paper_is_added(db_conn):
+    first = document()
+    assert persist_document(db_conn, first)["status"] == "succeeded"
+    original_id = db_conn.execute("SELECT paper_id FROM paper").fetchone()[0]
+
+    expanded = document()
+    expanded.sessions[0].papers.insert(
+        0,
+        Paper(
+            title="Earlier Paper",
+            authors=[Author("Alan Turing", 1, "Bletchley Park")],
+        ),
+    )
+    assert persist_document(db_conn, expanded)["status"] == "succeeded"
+    ids = {
+        row["title"]: row["paper_id"]
+        for row in db_conn.execute("SELECT title, paper_id FROM paper")
+    }
+    assert ids["A Paper"] == original_id
+    assert ids["Earlier Paper"] != original_id
+    assert len(ids) == 2
+
+
 def test_persist_validation_failure_writes_failed_run_only(db_conn):
     bad = document()
     bad.sessions[0].papers[0].title = ""
@@ -321,3 +383,82 @@ def test_cli_reports_unknown_edition(tmp_path: Path):
             "--db", str(tmp_path / "x.sqlite"),
         ])
 
+
+
+def test_published_adapter_parses_legacy_dict_authors():
+    data = published_document()
+    data["sessions"][0]["papers"] = [
+        {
+            "title": "Legacy Paper",
+            "authors": [
+                "{'name': 'Ada Lovelace', 'institution': 'Analytical Engine Lab'}",
+                {"name": "Grace Hopper", "institution": "Navy"},
+            ],
+        }
+    ]
+    lookup = {"by_url": {"https://example.test/program": "raw-1"}, "seed": "raw-1"}
+    doc = document_from_published(
+        data,
+        edition_id="test-2026",
+        extractor_name="extract.test",
+        extractor_version="0.2.0",
+        raw_lookup=lookup,
+    )
+    authors = doc.sessions[0].papers[0].authors
+    assert [(a.name, a.affiliation_raw) for a in authors] == [
+        ("Ada Lovelace", "Analytical Engine Lab"),
+        ("Grace Hopper", "Navy"),
+    ]
+    assert doc.validate() == []
+
+
+def test_published_adapter_skips_authorless_legacy_rows():
+    data = published_document()
+    data["sessions"][0]["papers"].append({"title": "9:00-11:00 (Lecture Room E)"})
+    lookup = {"by_url": {"https://example.test/program": "raw-1"}, "seed": "raw-1"}
+    doc = document_from_published(
+        data,
+        edition_id="test-2026",
+        extractor_name="extract.test",
+        extractor_version="0.2.0",
+        raw_lookup=lookup,
+    )
+    assert [paper.title for paper in doc.sessions[0].papers] == ["A Paper"]
+    assert doc.validate() == []
+
+
+def test_conftool_router_falls_back_to_published(db_conn, tmp_path):
+    from extract.router import build_document
+
+    published = tmp_path / "data.json"
+    published.write_text(json.dumps(published_document()), encoding="utf-8")
+    doc = build_document(
+        db_conn,
+        edition_id="test-2026",
+        family="conftool",
+        published_path=published,
+        conftool_dir=tmp_path / "empty",
+    )
+    assert doc.counts()["papers"] == 1
+    assert doc.validate() == []
+
+
+def test_published_adapter_skips_placeholder_titles_and_authors():
+    data = published_document()
+    data["sessions"][0]["papers"] = [
+        {"title": "TBA", "authors": ["Ada Lovelace"]},
+        {"title": "A Paper", "authors": ["Author 3", "Ada Lovelace"]},
+    ]
+    lookup = {"by_url": {"https://example.test/program": "raw-1"}, "seed": "raw-1"}
+    doc = document_from_published(
+        data,
+        edition_id="test-2026",
+        extractor_name="extract.test",
+        extractor_version="0.2.0",
+        raw_lookup=lookup,
+    )
+    assert [paper.title for paper in doc.sessions[0].papers] == ["A Paper"]
+    assert [author.name for author in doc.sessions[0].papers[0].authors] == [
+        "Ada Lovelace"
+    ]
+    assert doc.validate() == []

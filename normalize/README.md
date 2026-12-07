@@ -1,16 +1,16 @@
 # `normalize/` — institution consolidation (Stage 3)
 
-**Status:** skeleton.
+**Status:** implemented (Stage 3). Residual unmatched-sample auditing is tracked in
+`TODO.md`.
 
 ## Layers, in order
 
-1. **Reference registry** — ROR (deferred by owner, ADR-010) plus local additions for
-   central banks, think tanks and other non-academic institutions ROR lacks.
+1. **Reference registry** — local ROR v2.16 snapshot (ADR-025) plus curated local
+   additions for central banks, think tanks and other institutions ROR lacks.
 2. **Deterministic** — exact match, alias table, then similarity that handles
    accents, case, punctuation, abbreviations and language variants
    ("BCE" / "ECB" / "Banque Centrale Européenne").
-3. **LLM for ambiguity only** — candidates presented to the model, abstention
-   ("unknown") allowed, structured output, cached by `sha256(prompt_version+input)`.
+3. **LLM** — not used in V0 (ADR-024); deterministic and curated resolution only.
 
 ## Rules
 
@@ -22,7 +22,8 @@
   append-only (a review inserts a new row with `supersedes`).
 - Watch homonyms (campuses), department-level strings, multi-affiliation strings and
   renamed/merged institutions.
-- No network access. ROR data will be a local file when introduced.
+- No network access. ROR is read from the local snapshot; unmatched institutions stay
+  `source='local'`, `ror_status='unmatched'`.
 
 ## Acceptance (README §4 Stage 3)
 
@@ -34,4 +35,4 @@
 
 - Do not auto-merge fuzzy matches silently (the legacy threshold-92 behaviour is
   explicitly rejected).
-- Do not download ROR in this phase.
+- Do not download ROR at runtime.

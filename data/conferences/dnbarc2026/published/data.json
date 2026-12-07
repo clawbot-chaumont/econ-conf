@@ -1,0 +1,1129 @@
+{
+  "conference": {
+    "name": "DNB Annual Research Conference",
+    "short_name": "DNBARC",
+    "year": 2026,
+    "start_date": "2026-11-10",
+    "end_date": "2026-11-11",
+    "location": "Amsterdam, Netherlands",
+    "conference_id": "dnbarc-2026"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-06T01:30:17.968121+00:00",
+    "source_url": "https://www.dnb.nl/media/44dln1hn/arc-2026-program.pdf",
+    "program_available": true,
+    "program_type": "pdf_programme",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.program_suite",
+      "extractor_version": "0.1.0",
+      "sessions": 9,
+      "papers": 14,
+      "participants": 34,
+      "affiliation_coverage": 1.0
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "Opening address",
+      "papers": [
+        {
+          "title": "Opening address",
+          "authors": [
+            "Olaf Sleijpen"
+          ],
+          "author_ids": [
+            "person_589c4b9f0b1434ddc191"
+          ],
+          "author_institutions": {
+            "Olaf Sleijpen": [
+              "President, De Nederlandsche Bank"
+            ]
+          },
+          "presenter": "Olaf Sleijpen",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_8eb8c413fe1c77c246f3",
+          "time": "09:15 - 09:30"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-11-10",
+      "time": "09:15 - 09:30",
+      "room": null,
+      "venue": null,
+      "session_id": "session_0a75f7be667c239c1f2c"
+    },
+    {
+      "session_title": "Fiscal stabilisation",
+      "papers": [
+        {
+          "title": "Countercyclical consumption taxes",
+          "authors": [
+            "Axelle Ferriere"
+          ],
+          "author_ids": [
+            "person_64d4606d6bf5d27879c8"
+          ],
+          "author_institutions": {
+            "Axelle Ferriere": [
+              "Sciences Po"
+            ]
+          },
+          "presenter": "Axelle Ferriere",
+          "discussant": "Georgi Kocharkov",
+          "discussant_institutions": [
+            "European Central Bank"
+          ],
+          "paper_id": "paper_840cd075d6fae4600cc9",
+          "time": "09:30 - 10:15"
+        },
+        {
+          "title": "Targeted fiscal transfers under heterogeneous unemployment risk",
+          "authors": [
+            "Edouard Challe"
+          ],
+          "author_ids": [
+            "person_dc950ed3f1d37a07d03c"
+          ],
+          "author_institutions": {
+            "Edouard Challe": [
+              "Paris School of Economics"
+            ]
+          },
+          "presenter": "Edouard Challe",
+          "discussant": "Tobias Kawalec",
+          "discussant_institutions": [
+            "University of Vienna"
+          ],
+          "paper_id": "paper_e9e2f32eb38ea0506cc1",
+          "time": "10:15 - 11:00"
+        }
+      ],
+      "chair": "Niels Gilbert",
+      "chair_institutions": [
+        "Head of the Monetary Policy Department",
+        "DNB"
+      ],
+      "date": "2026-11-10",
+      "time": "09:30 - 11:00",
+      "room": null,
+      "venue": null,
+      "session_id": "session_d6b2691363fd74f1a3e5"
+    },
+    {
+      "session_title": "Keynote speech",
+      "papers": [
+        {
+          "title": "Time-consistent public policy and inequality",
+          "authors": [
+            "Gianluca Violante"
+          ],
+          "author_ids": [
+            "person_46aca302f89ff3d44878"
+          ],
+          "author_institutions": {
+            "Gianluca Violante": [
+              "Princeton University"
+            ]
+          },
+          "presenter": "Gianluca Violante",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_8822dd3820aebf46fe56",
+          "time": "11:30 - 12:30"
+        }
+      ],
+      "chair": "Guido Ascari",
+      "chair_institutions": [
+        "Head of Monetary Research",
+        "DNB",
+        "and Professor of Economics",
+        "University of Pavia"
+      ],
+      "date": "2026-11-10",
+      "time": "11:30 - 12:30",
+      "room": null,
+      "venue": null,
+      "session_id": "session_af1bb01b5ab6633cbf32"
+    },
+    {
+      "session_title": "Intergenerational redistribution",
+      "papers": [
+        {
+          "title": "The redistributive power of business cycle fluctuations",
+          "authors": [
+            "Michał Brzoza-Brzezina"
+          ],
+          "author_ids": [
+            "person_8e182d2a0b3822df4382"
+          ],
+          "author_institutions": {
+            "Michał Brzoza-Brzezina": [
+              "SGH Warsaw School of Economics",
+              "Narodowy Bank Polski"
+            ]
+          },
+          "presenter": "Michał Brzoza-Brzezina",
+          "discussant": "Oliver de Groot",
+          "discussant_institutions": [
+            "University of Southampton"
+          ],
+          "paper_id": "paper_35fad3ddbab5a33e4526",
+          "time": "13:30 - 14:15"
+        },
+        {
+          "title": "Battle of the ages: distributional and aggregate effects of monetary policy in a model with age demographics",
+          "authors": [
+            "Annukka Ristiniemi"
+          ],
+          "author_ids": [
+            "person_045982c2c32a121bfe12"
+          ],
+          "author_institutions": {
+            "Annukka Ristiniemi": [
+              "European Central Bank"
+            ]
+          },
+          "presenter": "Annukka Ristiniemi",
+          "discussant": "Ettore Savoia",
+          "discussant_institutions": [
+            "Sveriges Riksbank"
+          ],
+          "paper_id": "paper_d91b06dcf494b6249569",
+          "time": "14:15 - 15:00"
+        }
+      ],
+      "chair": "Roel Beetsma",
+      "chair_institutions": [
+        "Dean Economics",
+        "Business",
+        "University of Amsterdam"
+      ],
+      "date": "2026-11-10",
+      "time": "13:30 - 15:00",
+      "room": null,
+      "venue": null,
+      "session_id": "session_3b6c339c26216ab88cfd"
+    },
+    {
+      "session_title": "Panel discussion",
+      "papers": [
+        {
+          "title": "Monetary policy in a heterogeneous world",
+          "authors": [
+            "Agnès Bénassy-Quéré",
+            "David López Salido",
+            "Frank Smets"
+          ],
+          "author_ids": [
+            "person_cf9644b63699db22fec1",
+            "person_792efdadbd87a7e8dfaa",
+            "person_05c268950da862f2b04b"
+          ],
+          "author_institutions": {
+            "Agnès Bénassy-Quéré": [
+              "Second Deputy Governor of the Banque de France"
+            ],
+            "David López Salido": [
+              "Director General Economics at Banco de España"
+            ],
+            "Frank Smets": [
+              "Deputy Head of Monetary",
+              "Economic Department at the Bank of International Settlements"
+            ]
+          },
+          "presenter": "Agnès Bénassy-Quéré",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_d81def192985b18e259e",
+          "time": "15:30 - 17:00"
+        }
+      ],
+      "chair": "Bas ter Weel",
+      "chair_institutions": [
+        "Executive Board Member of Monetary Affairs",
+        "DNB"
+      ],
+      "date": "2026-11-10",
+      "time": "15:30 - 17:00",
+      "room": null,
+      "venue": null,
+      "session_id": "session_a818810293d65679130d"
+    },
+    {
+      "session_title": "Firm heterogeneity",
+      "papers": [
+        {
+          "title": "Monetary transmission to firm-level R&D",
+          "authors": [
+            "Martin Holm"
+          ],
+          "author_ids": [
+            "person_70cb95daa23a88d05eb4"
+          ],
+          "author_institutions": {
+            "Martin Holm": [
+              "University of Oslo"
+            ]
+          },
+          "presenter": "Martin Holm",
+          "discussant": "Agustina Sampaolesi",
+          "discussant_institutions": [
+            "Bank of England"
+          ],
+          "paper_id": "paper_619e4c60db88e8becb3f",
+          "time": "09:30 - 10:15"
+        },
+        {
+          "title": "Optimal trend inflation, misallocation and the pass-through of labour costs to prices",
+          "authors": [
+            "Sergio Santoro"
+          ],
+          "author_ids": [
+            "person_85c1abce65369107ea41"
+          ],
+          "author_institutions": {
+            "Sergio Santoro": [
+              "Banca d'Italia"
+            ]
+          },
+          "presenter": "Sergio Santoro",
+          "discussant": "Mathias Klein",
+          "discussant_institutions": [
+            "Sveriges Riksbank"
+          ],
+          "paper_id": "paper_2e3f3312f8e13ed3808b",
+          "time": "10:15 - 11:00"
+        }
+      ],
+      "chair": "Mark Mink",
+      "chair_institutions": [
+        "Head of the Business Cycle",
+        "Macro-Analysis Department",
+        "DNB"
+      ],
+      "date": "2026-11-11",
+      "time": "09:30 - 11:00",
+      "room": null,
+      "venue": null,
+      "session_id": "session_3d737cc9b1e8809f868e"
+    },
+    {
+      "session_title": "Keynote speech",
+      "papers": [
+        {
+          "title": "Designing Fiscal Stimulus",
+          "authors": [
+            "Corina Boar"
+          ],
+          "author_ids": [
+            "person_80e79f27678cbe8108d4"
+          ],
+          "author_institutions": {
+            "Corina Boar": [
+              "New York University"
+            ]
+          },
+          "presenter": "Corina Boar",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_4120525c5b609f6f69e7",
+          "time": "11:30 - 12:30"
+        }
+      ],
+      "chair": "Sophie Steins Bisschop",
+      "chair_institutions": [
+        "Division Director",
+        "Economic Policy",
+        "Research Division",
+        "DNB"
+      ],
+      "date": "2026-11-11",
+      "time": "11:30 - 12:30",
+      "room": null,
+      "venue": null,
+      "session_id": "session_7e470f11580511cdde22"
+    },
+    {
+      "session_title": "Global transmission of shocks",
+      "papers": [
+        {
+          "title": "Beyond borders, within societies: inequality and the global transmission of US monetary policy",
+          "authors": [
+            "Simone Arrigoni"
+          ],
+          "author_ids": [
+            "person_357a932db0375b4534c2"
+          ],
+          "author_institutions": {
+            "Simone Arrigoni": [
+              "Banque de France"
+            ]
+          },
+          "presenter": "Simone Arrigoni",
+          "discussant": "Brigitte Hochmuth",
+          "discussant_institutions": [
+            "University of Copenhagen"
+          ],
+          "paper_id": "paper_7c5430d49a3640bf7986",
+          "time": "13:30 - 14:15"
+        },
+        {
+          "title": "The transmission of foreign demand shocks",
+          "authors": [
+            "Jacob Sundram"
+          ],
+          "author_ids": [
+            "person_c53131e35200822e2862"
+          ],
+          "author_institutions": {
+            "Jacob Sundram": [
+              "Copenhagen Business School"
+            ]
+          },
+          "presenter": "Jacob Sundram",
+          "discussant": "Fabian Seyrich",
+          "discussant_institutions": [
+            "Frankfurt School of Finance & Management"
+          ],
+          "paper_id": "paper_6ba709940f8e1d884f31",
+          "time": "14:15 - 15:00"
+        }
+      ],
+      "chair": "Yvonne Adema",
+      "chair_institutions": [
+        "Head of the Econometrics",
+        "Modelling Department",
+        "DNB"
+      ],
+      "date": "2026-11-11",
+      "time": "13:30 - 15:00",
+      "room": null,
+      "venue": null,
+      "session_id": "session_8ed7264fb0f2d6c22c26"
+    },
+    {
+      "session_title": "Consumption behaviour",
+      "papers": [
+        {
+          "title": "Consumption inequality, household risks, and the business cycle",
+          "authors": [
+            "Lorenzo Mori"
+          ],
+          "author_ids": [
+            "person_048a45d895eae4bf7139"
+          ],
+          "author_institutions": {
+            "Lorenzo Mori": [
+              "Banca d'Italia"
+            ]
+          },
+          "presenter": "Lorenzo Mori",
+          "discussant": "Helene Onshuus",
+          "discussant_institutions": [
+            "Oslo Metropolitan University"
+          ],
+          "paper_id": "paper_dfe864e752887ccf939d",
+          "time": "15:30 - 16:15"
+        },
+        {
+          "title": "Identifying the MPC-liquidity gradient in high-quality data",
+          "authors": [
+            "Karl Walentin"
+          ],
+          "author_ids": [
+            "person_ef9c491eaae776d73087"
+          ],
+          "author_institutions": {
+            "Karl Walentin": [
+              "Uppsala University"
+            ]
+          },
+          "presenter": "Karl Walentin",
+          "discussant": "Mauro Mastrogiacomo",
+          "discussant_institutions": [
+            "DNB"
+          ],
+          "paper_id": "paper_f37bf601d4f8fc7ab3ad",
+          "time": "16:15 - 17:00"
+        }
+      ],
+      "chair": "Maurice Bun",
+      "chair_institutions": [
+        "Research Coordinator",
+        "Econometrics",
+        "Modelling Department",
+        "DNB"
+      ],
+      "date": "2026-11-11",
+      "time": "15:30 - 17:00",
+      "room": null,
+      "venue": null,
+      "session_id": "session_d10d68e94085176e10f9"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Agnès Bénassy-Quéré",
+      "institution": "Second Deputy Governor of the Banque de France",
+      "is_presenter": true,
+      "papers": [
+        "Monetary policy in a heterogeneous world"
+      ],
+      "institution_raw": "Second Deputy Governor of the Banque de France",
+      "institutions": [
+        "Second Deputy Governor of the Banque de France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_cf9644b63699db22fec1"
+    },
+    {
+      "name": "Agustina Sampaolesi",
+      "institution": "Bank of England",
+      "is_presenter": true,
+      "papers": [
+        "Monetary transmission to firm-level R&D"
+      ],
+      "institution_raw": "Bank of England",
+      "institutions": [
+        "Bank of England"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_4bc75b8d337a799fc0a9"
+    },
+    {
+      "name": "Annukka Ristiniemi",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Battle of the ages: distributional and aggregate effects of monetary policy in a model with age demographics"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_045982c2c32a121bfe12"
+    },
+    {
+      "name": "Axelle Ferriere",
+      "institution": "Sciences Po",
+      "is_presenter": true,
+      "papers": [
+        "Countercyclical consumption taxes"
+      ],
+      "institution_raw": "Sciences Po",
+      "institutions": [
+        "Sciences Po"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_64d4606d6bf5d27879c8"
+    },
+    {
+      "name": "Bas ter Weel",
+      "institution": [
+        "Executive Board Member of Monetary Affairs",
+        "DNB"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Executive Board Member of Monetary Affairs",
+        "DNB"
+      ],
+      "institutions": [
+        "Executive Board Member of Monetary Affairs",
+        "DNB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_de6bbf0978f470b898d8"
+    },
+    {
+      "name": "Brigitte Hochmuth",
+      "institution": "University of Copenhagen",
+      "is_presenter": true,
+      "papers": [
+        "Beyond borders, within societies: inequality and the global transmission of US monetary policy"
+      ],
+      "institution_raw": "University of Copenhagen",
+      "institutions": [
+        "University of Copenhagen"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_05b67e483e6cca132b6b"
+    },
+    {
+      "name": "Corina Boar",
+      "institution": "New York University",
+      "is_presenter": true,
+      "papers": [
+        "Designing Fiscal Stimulus"
+      ],
+      "institution_raw": "New York University",
+      "institutions": [
+        "New York University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_80e79f27678cbe8108d4"
+    },
+    {
+      "name": "David López Salido",
+      "institution": "Director General Economics at Banco de España",
+      "is_presenter": true,
+      "papers": [
+        "Monetary policy in a heterogeneous world"
+      ],
+      "institution_raw": "Director General Economics at Banco de España",
+      "institutions": [
+        "Director General Economics at Banco de España"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_792efdadbd87a7e8dfaa"
+    },
+    {
+      "name": "Edouard Challe",
+      "institution": "Paris School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Targeted fiscal transfers under heterogeneous unemployment risk"
+      ],
+      "institution_raw": "Paris School of Economics",
+      "institutions": [
+        "Paris School of Economics"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_dc950ed3f1d37a07d03c"
+    },
+    {
+      "name": "Ettore Savoia",
+      "institution": "Sveriges Riksbank",
+      "is_presenter": true,
+      "papers": [
+        "Battle of the ages: distributional and aggregate effects of monetary policy in a model with age demographics"
+      ],
+      "institution_raw": "Sveriges Riksbank",
+      "institutions": [
+        "Sveriges Riksbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_3fc9313f5531ad2f383e"
+    },
+    {
+      "name": "Fabian Seyrich",
+      "institution": "Frankfurt School of Finance & Management",
+      "is_presenter": true,
+      "papers": [
+        "The transmission of foreign demand shocks"
+      ],
+      "institution_raw": "Frankfurt School of Finance & Management",
+      "institutions": [
+        "Frankfurt School of Finance & Management"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_e8f990be71a8bfaf03d6"
+    },
+    {
+      "name": "Frank Smets",
+      "institution": [
+        "Deputy Head of Monetary",
+        "Economic Department at the Bank of International Settlements"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Monetary policy in a heterogeneous world"
+      ],
+      "institution_raw": [
+        "Deputy Head of Monetary",
+        "Economic Department at the Bank of International Settlements"
+      ],
+      "institutions": [
+        "Deputy Head of Monetary",
+        "Economic Department at the Bank of International Settlements"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_05c268950da862f2b04b"
+    },
+    {
+      "name": "Georgi Kocharkov",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Countercyclical consumption taxes"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_d0c0f3e34b1f5028a7a3"
+    },
+    {
+      "name": "Gianluca Violante",
+      "institution": "Princeton University",
+      "is_presenter": true,
+      "papers": [
+        "Time-consistent public policy and inequality"
+      ],
+      "institution_raw": "Princeton University",
+      "institutions": [
+        "Princeton University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_46aca302f89ff3d44878"
+    },
+    {
+      "name": "Guido Ascari",
+      "institution": [
+        "Head of Monetary Research",
+        "DNB",
+        "and Professor of Economics",
+        "University of Pavia"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Head of Monetary Research",
+        "DNB",
+        "and Professor of Economics",
+        "University of Pavia"
+      ],
+      "institutions": [
+        "Head of Monetary Research",
+        "DNB",
+        "and Professor of Economics",
+        "University of Pavia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_2889ff8560d827268669"
+    },
+    {
+      "name": "Helene Onshuus",
+      "institution": "Oslo Metropolitan University",
+      "is_presenter": true,
+      "papers": [
+        "Consumption inequality, household risks, and the business cycle"
+      ],
+      "institution_raw": "Oslo Metropolitan University",
+      "institutions": [
+        "Oslo Metropolitan University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_2b8e3877095c10d4774f"
+    },
+    {
+      "name": "Jacob Sundram",
+      "institution": "Copenhagen Business School",
+      "is_presenter": true,
+      "papers": [
+        "The transmission of foreign demand shocks"
+      ],
+      "institution_raw": "Copenhagen Business School",
+      "institutions": [
+        "Copenhagen Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_c53131e35200822e2862"
+    },
+    {
+      "name": "Karl Walentin",
+      "institution": "Uppsala University",
+      "is_presenter": true,
+      "papers": [
+        "Identifying the MPC-liquidity gradient in high-quality data"
+      ],
+      "institution_raw": "Uppsala University",
+      "institutions": [
+        "Uppsala University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ef9c491eaae776d73087"
+    },
+    {
+      "name": "Lorenzo Mori",
+      "institution": "Banca d'Italia",
+      "is_presenter": true,
+      "papers": [
+        "Consumption inequality, household risks, and the business cycle"
+      ],
+      "institution_raw": "Banca d'Italia",
+      "institutions": [
+        "Banca d'Italia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_048a45d895eae4bf7139"
+    },
+    {
+      "name": "Mark Mink",
+      "institution": [
+        "Head of the Business Cycle",
+        "Macro-Analysis Department",
+        "DNB"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Head of the Business Cycle",
+        "Macro-Analysis Department",
+        "DNB"
+      ],
+      "institutions": [
+        "Head of the Business Cycle",
+        "Macro-Analysis Department",
+        "DNB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_fd801495ead86304b340"
+    },
+    {
+      "name": "Martin Holm",
+      "institution": "University of Oslo",
+      "is_presenter": true,
+      "papers": [
+        "Monetary transmission to firm-level R&D"
+      ],
+      "institution_raw": "University of Oslo",
+      "institutions": [
+        "University of Oslo"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_70cb95daa23a88d05eb4"
+    },
+    {
+      "name": "Mathias Klein",
+      "institution": "Sveriges Riksbank",
+      "is_presenter": true,
+      "papers": [
+        "Optimal trend inflation, misallocation and the pass-through of labour costs to prices"
+      ],
+      "institution_raw": "Sveriges Riksbank",
+      "institutions": [
+        "Sveriges Riksbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_2590d314df0e49693594"
+    },
+    {
+      "name": "Maurice Bun",
+      "institution": [
+        "Research Coordinator",
+        "Econometrics",
+        "Modelling Department",
+        "DNB"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Research Coordinator",
+        "Econometrics",
+        "Modelling Department",
+        "DNB"
+      ],
+      "institutions": [
+        "Research Coordinator",
+        "Econometrics",
+        "Modelling Department",
+        "DNB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_1b719a79cbba4a9e222d"
+    },
+    {
+      "name": "Mauro Mastrogiacomo",
+      "institution": "DNB",
+      "is_presenter": true,
+      "papers": [
+        "Identifying the MPC-liquidity gradient in high-quality data"
+      ],
+      "institution_raw": "DNB",
+      "institutions": [
+        "DNB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_66858aeb37b885125924"
+    },
+    {
+      "name": "Michał Brzoza-Brzezina",
+      "institution": [
+        "SGH Warsaw School of Economics",
+        "Narodowy Bank Polski"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "The redistributive power of business cycle fluctuations"
+      ],
+      "institution_raw": [
+        "SGH Warsaw School of Economics",
+        "Narodowy Bank Polski"
+      ],
+      "institutions": [
+        "SGH Warsaw School of Economics",
+        "Narodowy Bank Polski"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_8e182d2a0b3822df4382"
+    },
+    {
+      "name": "Niels Gilbert",
+      "institution": [
+        "Head of the Monetary Policy Department",
+        "DNB"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Head of the Monetary Policy Department",
+        "DNB"
+      ],
+      "institutions": [
+        "Head of the Monetary Policy Department",
+        "DNB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_0d2a8c2bbe0f2ee7eb35"
+    },
+    {
+      "name": "Olaf Sleijpen",
+      "institution": "President, De Nederlandsche Bank",
+      "is_presenter": true,
+      "papers": [
+        "Opening address"
+      ],
+      "institution_raw": "President, De Nederlandsche Bank",
+      "institutions": [
+        "President, De Nederlandsche Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_589c4b9f0b1434ddc191"
+    },
+    {
+      "name": "Oliver de Groot",
+      "institution": "University of Southampton",
+      "is_presenter": true,
+      "papers": [
+        "The redistributive power of business cycle fluctuations"
+      ],
+      "institution_raw": "University of Southampton",
+      "institutions": [
+        "University of Southampton"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_32389e68bc336fc5b74a"
+    },
+    {
+      "name": "Roel Beetsma",
+      "institution": [
+        "Dean Economics",
+        "Business",
+        "University of Amsterdam"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Dean Economics",
+        "Business",
+        "University of Amsterdam"
+      ],
+      "institutions": [
+        "Dean Economics",
+        "Business",
+        "University of Amsterdam"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_40ff69d385b6dcb9424b"
+    },
+    {
+      "name": "Sergio Santoro",
+      "institution": "Banca d'Italia",
+      "is_presenter": true,
+      "papers": [
+        "Optimal trend inflation, misallocation and the pass-through of labour costs to prices"
+      ],
+      "institution_raw": "Banca d'Italia",
+      "institutions": [
+        "Banca d'Italia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_85c1abce65369107ea41"
+    },
+    {
+      "name": "Simone Arrigoni",
+      "institution": "Banque de France",
+      "is_presenter": true,
+      "papers": [
+        "Beyond borders, within societies: inequality and the global transmission of US monetary policy"
+      ],
+      "institution_raw": "Banque de France",
+      "institutions": [
+        "Banque de France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_357a932db0375b4534c2"
+    },
+    {
+      "name": "Sophie Steins Bisschop",
+      "institution": [
+        "Division Director",
+        "Economic Policy",
+        "Research Division",
+        "DNB"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Division Director",
+        "Economic Policy",
+        "Research Division",
+        "DNB"
+      ],
+      "institutions": [
+        "Division Director",
+        "Economic Policy",
+        "Research Division",
+        "DNB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_63b73624bc23286df0fd"
+    },
+    {
+      "name": "Tobias Kawalec",
+      "institution": "University of Vienna",
+      "is_presenter": true,
+      "papers": [
+        "Targeted fiscal transfers under heterogeneous unemployment risk"
+      ],
+      "institution_raw": "University of Vienna",
+      "institutions": [
+        "University of Vienna"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_8f793b59d92b4bc39077"
+    },
+    {
+      "name": "Yvonne Adema",
+      "institution": [
+        "Head of the Econometrics",
+        "Modelling Department",
+        "DNB"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Head of the Econometrics",
+        "Modelling Department",
+        "DNB"
+      ],
+      "institutions": [
+        "Head of the Econometrics",
+        "Modelling Department",
+        "DNB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_58a8098ff25a141fad91"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+-- Load order respects foreign keys: parents first.
+\copy series (series_id, name, short_name, notes, created_at) FROM 'data/series.csv' WITH (FORMAT csv, HEADER true, NULL '\N')
+\copy series_alias (series_id, alias) FROM 'data/series_alias.csv' WITH (FORMAT csv, HEADER true, NULL '\N')
+\copy edition (edition_id, series_id, year, status, status_reason, status_evidence_raw_file_id, program_url, website_url, host_institution, city, country, start_date, end_date, last_scanned_at, created_at) FROM 'data/edition.csv' WITH (FORMAT csv, HEADER true, NULL '\N')
+\copy raw_file (raw_file_id, edition_id, source_url, final_url, captured_at, http_status, content_type, sha256, storage_path, byte_size, headers_json, fetch_method) FROM 'data/raw_file.csv' WITH (FORMAT csv, HEADER true, NULL '\N')
+\copy session (session_id, edition_id, raw_file_id, name, starts_at, room, ordinal, extractor_name, extractor_version, extracted_at) FROM 'data/session.csv' WITH (FORMAT csv, HEADER true, NULL '\N')
+\copy paper (paper_id, session_id, raw_file_id, title, abstract, verify_status, extractor_name, extractor_version, extracted_at, paper_url, doi, external_paper_id) FROM 'data/paper.csv' WITH (FORMAT csv, HEADER true, NULL '\N')
+\copy paper_author (paper_author_id, paper_id, raw_file_id, author_name_raw, affiliation_raw, position, is_presenter, role, extractor_name, extractor_version, extracted_at) FROM 'data/paper_author.csv' WITH (FORMAT csv, HEADER true, NULL '\N')
+\copy institution (institution_id, ror_id, canonical_name, country, source, created_at, ror_status) FROM 'data/institution.csv' WITH (FORMAT csv, HEADER true, NULL '\N')
+\copy institution_alias (alias, institution_id, source, created_at) FROM 'data/institution_alias.csv' WITH (FORMAT csv, HEADER true, NULL '\N') ON CONFLICT DO NOTHING
+\copy affiliation_match (affiliation_match_id, paper_author_id, raw_file_id, affiliation_raw, institution_id, method, confidence, status, evidence_json, supersedes, created_at) FROM 'data/affiliation_match.csv' WITH (FORMAT csv, HEADER true, NULL '\N')
+\copy extraction_run (run_id, edition_id, raw_file_id, extractor_name, extractor_version, status, metrics_json, started_at, finished_at, error) FROM 'data/extraction_run.csv' WITH (FORMAT csv, HEADER true, NULL '\N')
+\copy audit_event (entity, entity_id, field, old_value, new_value, actor, created_at) FROM 'data/audit_event.csv' WITH (FORMAT csv, HEADER true, NULL '\N')
+\copy paper_jel (paper_jel_id, paper_id, letter, code, code_description, confidence, letter_confidence, program_jel, program_jel_source, model, classified_at, supersedes) FROM 'data/paper_jel.csv' WITH (FORMAT csv, HEADER true, NULL '\N')
+\copy schema_migration (version, name, applied_at, checksum) FROM 'data/schema_migration.csv' WITH (FORMAT csv, HEADER true, NULL '\N')

@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import sqlite3
 
-from extract.document import Document, DocumentError, stable_id
+from extract.document import Document, DocumentError, paper_identity, stable_id
 from schema.db import utc_now
 
 EXTRACTOR_FALLBACK_VERSION = "0.1.0"
@@ -120,7 +120,6 @@ def persist_document(
                 "replayed": False, "errors": [error]}
 
     try:
-        sequence = 0
         for session_index, session in enumerate(document.sessions, start=1):
             session_raw = session.raw_file_id or document.raw_file_id
             if not _raw_file_exists(connection, session_raw):
@@ -150,14 +149,11 @@ def persist_document(
                     started_at,
                 ),
             )
-            for paper_index, paper in enumerate(session.papers, start=1):
-                sequence += 1
+            for paper in session.papers:
                 paper_raw = paper.raw_file_id or session_raw
                 if not _raw_file_exists(connection, paper_raw):
                     raise DocumentError([f"unknown raw_file_id on paper: {paper_raw}"])
-                paper_id = stable_id(
-                    "paper", session_id, paper.title, str(paper_index)
-                )
+                paper_id = paper_identity(session_id, paper.title)
                 connection.execute(
                     "INSERT OR IGNORE INTO paper (paper_id, session_id, raw_file_id, title, "
                     "abstract, paper_url, doi, external_paper_id, verify_status, "

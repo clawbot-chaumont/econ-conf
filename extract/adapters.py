@@ -12,11 +12,17 @@ legacy IFABS defect did.
 """
 from __future__ import annotations
 
+import ast
 import json
+import re
 import sqlite3
 from pathlib import Path
 
 from extract.document import Author, Document, Paper, Session
+
+_PLACEHOLDER = re.compile(
+    r"^(author\s*\d+|tba|tbd|n/?a|unknown|none|todo|paper\s*\d+)$", re.IGNORECASE
+)
 
 
 def raw_file_lookup(connection: sqlite3.Connection, edition_id: str) -> dict:
@@ -47,6 +53,34 @@ def _participant_affiliations(data: dict) -> dict[str, str | None]:
         cleaned = [item for item in (institutions or []) if item]
         mapping[name] = "; ".join(cleaned) if cleaned else None
     return mapping
+
+
+def _parse_author_item(item) -> tuple[str | None, str | None]:
+    """Return ``(name, affiliation)`` for a string or legacy dict-like author."""
+    if isinstance(item, dict):
+        name = item.get("name") or item.get("author")
+        institutions = item.get("institutions") or item.get("institution")
+    else:
+        text = str(item).strip()
+        name = text
+        institutions = None
+        if text.startswith("{") and ("'name'" in text or '"name"' in text):
+            try:
+                parsed = ast.literal_eval(text)
+            except (SyntaxError, ValueError):
+                parsed = None
+            if isinstance(parsed, dict):
+                name = parsed.get("name") or parsed.get("author")
+                institutions = (
+                    parsed.get("institutions") or parsed.get("institution")
+                )
+    if isinstance(institutions, str):
+        institutions = [institutions]
+    cleaned = [value for value in (institutions or []) if value]
+    cleaned_name = str(name).strip() if name else None
+    if cleaned_name and _PLACEHOLDER.fullmatch(cleaned_name):
+        cleaned_name = None
+    return (cleaned_name, "; ".join(cleaned) or None)
 
 
 def _presenter_names(paper: dict) -> set[str]:
@@ -81,15 +115,27 @@ def document_from_published(
         papers: list[Paper] = []
         for raw_paper in raw_session.get("papers") or []:
             raw_name = raw_paper.get("title")
-            if not raw_name:
+            if not raw_name or _PLACEHOLDER.fullmatch(str(raw_name).strip()):
                 continue
-            author_names = list(raw_paper.get("authors") or [])
+            parsed_authors = [
+                _parse_author_item(item)
+                for item in (raw_paper.get("authors") or [])
+            ]
+            parsed_authors = [
+                (name, affiliation)
+                for name, affiliation in parsed_authors
+                if name
+            ]
+            if not parsed_authors:
+                # Malformed rows with a title but no author (e.g. a time/room
+                # line parsed as a paper) cannot satisfy the contract; skip them.
+                continue
             presenters = _presenter_names(raw_paper)
             paper_institutions = raw_paper.get("institutions") or []
             authors: list[Author] = []
-            for position, name in enumerate(author_names, start=1):
-                affiliation = affiliations.get(name)
-                if affiliation is None and len(author_names) == 1 and paper_institutions:
+            for position, (name, own_affiliation) in enumerate(parsed_authors, start=1):
+                affiliation = affiliations.get(name) or own_affiliation
+                if affiliation is None and len(parsed_authors) == 1 and paper_institutions:
                     affiliation = "; ".join(
                         item for item in paper_institutions if item
                     ) or None

@@ -127,7 +127,7 @@ def test_migrate_applies_0002_to_an_existing_0001_database(db_path: Path, tmp_pa
     finally:
         connection.close()
 
-    assert migrate_mod.migrate(db_path) == ["0002"]
+    assert migrate_mod.migrate(db_path) == ["0002", "0003", "0004", "0005", "0006"]
 
     connection = connect(db_path)
     try:
@@ -145,7 +145,7 @@ def test_migrate_applies_0002_to_an_existing_0001_database(db_path: Path, tmp_pa
         ledger = connection.execute(
             "SELECT version, checksum FROM schema_migration ORDER BY version"
         ).fetchall()
-        assert [row["version"] for row in ledger] == ["0001", "0002"]
+        assert [row["version"] for row in ledger] == ["0001", "0002", "0003", "0004", "0005", "0006"]
         assert all(len(row["checksum"]) == 64 for row in ledger)
         assert connection.execute("PRAGMA foreign_key_check").fetchall() == []
     finally:

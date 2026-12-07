@@ -101,18 +101,19 @@ def test_spec_records_the_year_decision(spec_text):
     assert "contains only **2026** editions" in spec_text
 
 
-def test_spec_records_ror_deferral(spec_text):
+def test_spec_records_the_ror_policy(spec_text):
     assert "ROR" in spec_text
-    assert "later" in spec_text.lower()
-    assert "do not download" in spec_text.lower()
+    assert "ADR-025" in spec_text
+    assert "offline" in spec_text.lower()
+    assert "do not download" not in spec_text.lower()
 
 
 def test_decision_log_has_all_adrs(decisions_text):
-    for number in range(1, 25):
+    for number in range(1, 31):
         heading = f"## ADR-{number:03d} "
         assert heading in decisions_text, heading
     statuses = [line for line in decisions_text.splitlines() if line.startswith("**Status:**")]
-    assert len(statuses) == 24
+    assert len(statuses) == 30
 
 
 def test_decision_log_covers_owner_decisions(decisions_text):
@@ -136,7 +137,7 @@ def test_decision_log_covers_owner_decisions(decisions_text):
 
 def test_claude_card_matches_the_plan(claude_text):
     assert "Non-negotiable rules" in claude_text
-    for folder in ("schema/", "collect/", "extract/", "normalize/", "app/", "legacy/"):
+    for folder in ("schema/", "collect/", "extract/", "normalize/", "app/", "serve/", "legacy/"):
         assert folder in claude_text, folder
     for pilot in ("afse-2026", "aea-2026", "eea-2026"):
         assert pilot in claude_text, pilot
@@ -144,23 +145,61 @@ def test_claude_card_matches_the_plan(claude_text):
         assert command in claude_text, command
     assert "Local only" in claude_text
     assert "SQLite" in claude_text
-    assert "do not download" in claude_text.lower()
+    assert "ADR-025" in claude_text
+    assert "do not download" not in claude_text.lower()
 
 
-def test_readme_plan_is_preserved():
+def test_readme_is_the_overview_and_document_map():
     text = README.read_text(encoding="utf-8")
     for marker in (
-        "## 2. Non-negotiable rules",
-        "## 4. Stages",
+        "**Role of this file:**",
+        "## Documentation map",
+        "## Why are there several `README.md` files?",
+        "PROJECT_GOAL.md",
+        "TODO.md",
+        "CLAUDE.md",
+        "docs/spec.md",
+        "docs/decisions.md",
         "schema/",
         "collect/",
         "extract/",
         "normalize/",
         "app/",
         "legacy/",
-        "CLAUDE.md",
     ):
         assert marker in text, marker
+    assert "## 4. Stages" not in text
+    assert "## Non-negotiable rules" not in text
+
+
+def test_todo_owns_live_status():
+    text = (ROOT / "TODO.md").read_text(encoding="utf-8")
+    for marker in (
+        "**Role of this file:**",
+        "## Current snapshot",
+        "## Active work",
+        "## Remaining work",
+        "## Recently completed",
+        "## Blocked / needs owner input",
+        "extracted",
+        "collected",
+        "gone",
+        "make verify",
+    ):
+        assert marker in text, marker
+    assert "## Stage 0" not in text
+
+
+def test_root_docs_stay_concise():
+    limits = {
+        "README.md": 160,
+        "PROJECT_GOAL.md": 240,
+        "CLAUDE.md": 190,
+        "TODO.md": 220,
+    }
+    for name, limit in limits.items():
+        lines = (ROOT / name).read_text(encoding="utf-8").splitlines()
+        assert len(lines) <= limit, f"{name}: {len(lines)} lines > {limit}"
 
 
 def test_registry_readme_documents_editing_rules():
@@ -178,21 +217,19 @@ def test_registry_readme_documents_editing_rules():
 
 def test_project_goal_has_required_sections(goal_text):
     for heading in (
-        "## 0. Autonomous execution protocol",
-        "## 1. Mission",
-        "## 2. Scope and terminal states",
-        "## 3. Non-negotiable invariants",
-        "## 4. Global acceptance gates and exact commands",
-        "## 5. Stage acceptance criteria",
-        "## 6. Edition coverage (all 44 registered)",
-        "## 7. Data integrity, replay and traceability",
-        "## 8. Documentation and change control",
-        "## 9. Current baseline",
-        "## 10. Final checklist",
-        "## 11. Initial TODO.md breakdown",
-        "## 12. Assumptions and owner decisions",
+        "## Vision",
+        "## Product definition",
+        '## What "done" means',
+        "## Architecture",
+        "## Delivery phases",
+        "## Acceptance model",
+        "## Quality gates",
+        "## Constraints and owner decisions",
+        "## Non-goals for V0",
+        "## References",
     ):
         assert heading in goal_text, heading
+    assert "54" in goal_text
 
 
 def test_project_goal_has_exact_gates_and_no_npm(goal_text):

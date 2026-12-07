@@ -25,9 +25,9 @@ PILOTS = {
     "aea-2026": {"folder": "aea2026", "family": "custom"},
     "eea-2026": {"folder": "eea2026", "family": "static_html"},
 }
-KNOWN_MISSING_FOLDERS: set[str] = {"eep2026"}
-EXPECTED_EDITIONS = 44
-EXPECTED_FOLDERS_ON_DISK = 43
+KNOWN_MISSING_FOLDERS: set[str] = set()
+EXPECTED_EDITIONS = 54
+EXPECTED_FOLDERS_ON_DISK = 54
 
 EDITION_REQUIRED = {
     "id",

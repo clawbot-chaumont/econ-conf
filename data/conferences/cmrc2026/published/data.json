@@ -5,121 +5,471 @@
     "year": 2026,
     "start_date": "2026-10-06",
     "end_date": "2026-10-07",
-    "location": "St. Louis, MO, USA",
-    "extras": {
-      "extras": {
-        "edition": "14th Annual",
-        "venue": "Gateway Auditorium, Federal Reserve Bank of St. Louis",
-        "city": "St. Louis",
-        "country": "USA",
-        "website": "https://www.communitybanking.org/conferences/2026",
-        "organizer": "Federal Reserve System, CSBS, FDIC",
-        "description": "The fourteenth annual Community Banking Research Conference brings together community bankers, academics, policymakers and bank regulators to discuss the latest research on community banking. The conference presents an innovative approach to the study of community banks, where academics explore issues raised by the industry in a neutral, empirical manner and present their findings. Community bankers contribute to an annual survey prior to the conference and participate directly by serving as keynote speakers and panelists, and by providing feedback to the research presented.",
-        "extras": {
-          "organizers": [
-            {
-              "name": "Federal Reserve System",
-              "url": "https://www.federalreserve.gov/"
-            },
-            {
-              "name": "Conference of State Bank Supervisors (CSBS)",
-              "url": "https://www.csbs.org/"
-            },
-            {
-              "name": "Federal Deposit Insurance Corp. (FDIC)",
-              "url": "https://www.fdic.gov/"
-            }
-          ],
-          "keynotes": [
-            {
-              "speaker": "Jill Castilla",
-              "type": "Community Banker Keynote",
-              "organization": "Citizens Bank of Edmond"
-            }
-          ],
-          "emerging_scholars": [
-            "Aidan Hathaway",
-            "Jeffrey Jou",
-            "Asli Uyanik"
-          ],
-          "case_study_competition": "CSBS Community Bank Case Study Competition with 35 student teams",
-          "cfp_deadline": "2026-05-01",
-          "author_notification": "2026-06-22"
-        }
-      }
-    },
-    "conference_id": "conf_5f28f92f81108c08a5cc"
+    "location": "St. Louis, USA",
+    "conference_id": "cmrc-2026"
   },
   "scrape_metadata": {
-    "scraped_at": "2026-06-13T07:49:43.688920",
-    "source_url": "https://www.communitybanking.org/conferences/2026",
-    "program_url": "https://www.communitybanking.org/conferences/2026",
-    "script_name": "create_v2_data.py",
-    "program_available": false,
-    "program_type": "web",
-    "notes": "Conference website is an AngularJS SPA. Detailed program (sessions, paper presentations) not yet published as of June 2026. Call for papers closed May 1, 2026; author notifications by June 22, 2026.",
-    "errors": [
-      "Detailed program/sessions not published yet"
-    ],
-    "pipeline": "raw->parsed->normalized->published"
+    "scraped_at": "2026-12-06T15:06:37.287630+00:00",
+    "source_url": "https://www.communitybanking.org/conferences/2026/agenda",
+    "program_available": true,
+    "program_type": "html_dom",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.program_suite",
+      "extractor_version": "0.1.0",
+      "sessions": 4,
+      "papers": 11,
+      "participants": 11,
+      "affiliation_coverage": 1.0
+    },
+    "validation_errors": []
   },
-  "sessions": [],
+  "sessions": [
+    {
+      "session_title": "Research Paper Session 1: Credit Unions and the Value of the Tax Subsidy",
+      "papers": [
+        {
+          "title": "The Transmission of Corporate Tax Cuts to Consumer Loans: Evidence from the TCJA",
+          "authors": [
+            "João Granja"
+          ],
+          "author_ids": [
+            "person_bf8e436163decce81548"
+          ],
+          "author_institutions": {
+            "João Granja": [
+              "The University of Chicago"
+            ]
+          },
+          "presenter": "João Granja",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_5b49ebf17eef8e2ff3f1",
+          "time": null
+        },
+        {
+          "title": "Cross-Charter Consolidation: Evidence from Credit Union Acquisitions of Community Banks",
+          "authors": [
+            "David Huberdeau Reid"
+          ],
+          "author_ids": [
+            "person_fe66c98184655953a45e"
+          ],
+          "author_institutions": {
+            "David Huberdeau Reid": [
+              "The University of Memphis"
+            ]
+          },
+          "presenter": "David Huberdeau Reid",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_229ac1d025841f0719c0",
+          "time": null
+        },
+        {
+          "title": "Does the Credit Union Tax Exemption Affect Competition in Local Lending Markets? Evidence from the TCJA",
+          "authors": [
+            "Tanya Paul"
+          ],
+          "author_ids": [
+            "person_eb53b4b3191a4270c094"
+          ],
+          "author_institutions": {
+            "Tanya Paul": [
+              "University of California, Berkeley"
+            ]
+          },
+          "presenter": "Tanya Paul",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_825dcfa1f259dd51f98a",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-10-06",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_5d4868f2699f5894e8a3"
+    },
+    {
+      "session_title": "Research Paper Session 2: The Geography of Banking",
+      "papers": [
+        {
+          "title": "Credit Without Proximity: Informational Frictions and Unequal Gains from Technology",
+          "authors": [
+            "Quinn Maingi"
+          ],
+          "author_ids": [
+            "person_3f411947f00f6ba799b3"
+          ],
+          "author_institutions": {
+            "Quinn Maingi": [
+              "University of Southern California"
+            ]
+          },
+          "presenter": "Quinn Maingi",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_773d70cab141325a9582",
+          "time": null
+        },
+        {
+          "title": "Going the Distance? Bank-customer proximity, applicant demographics, and credit access",
+          "authors": [
+            "Leo Pugachev"
+          ],
+          "author_ids": [
+            "person_9a9824f4dca80b34a557"
+          ],
+          "author_institutions": {
+            "Leo Pugachev": [
+              "University of Missouri"
+            ]
+          },
+          "presenter": "Leo Pugachev",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_943634692645dd03edd8",
+          "time": null
+        },
+        {
+          "title": "Geographically Concentrated Banks and the Amplification of Regional Economic Shocks",
+          "authors": [
+            "SungJe Byun"
+          ],
+          "author_ids": [
+            "person_053214dd7677e9a11289"
+          ],
+          "author_institutions": {
+            "SungJe Byun": [
+              "Federal Reserve Bank of Dallas"
+            ]
+          },
+          "presenter": "SungJe Byun",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_0cf04fc87a80ff15d657",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-10-06",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_80753cba67f367b4116c"
+    },
+    {
+      "session_title": "Research Paper Session 3: The Competitive Edge of Community Banks",
+      "papers": [
+        {
+          "title": "The Economic Payoff of Civic Engagement: Evidence from Community Banks",
+          "authors": [
+            "Alvaro Taboada"
+          ],
+          "author_ids": [
+            "person_74905eaf44cbe945dc5b"
+          ],
+          "author_institutions": {
+            "Alvaro Taboada": [
+              "Mississippi State University"
+            ]
+          },
+          "presenter": "Alvaro Taboada",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_d3e835567ad216b82296",
+          "time": null
+        },
+        {
+          "title": "Banking Local: Media Slant, Erosion of Trust and Financial Decisions",
+          "authors": [
+            "Elizabeth Berger"
+          ],
+          "author_ids": [
+            "person_7888d34056917a4a0656"
+          ],
+          "author_institutions": {
+            "Elizabeth Berger": [
+              "University of Houston"
+            ]
+          },
+          "presenter": "Elizabeth Berger",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_683c3980f62d2f437cae",
+          "time": null
+        },
+        {
+          "title": "Smaller Banks, Smarter Lending? Evidence from the Commercial Real Estate Market",
+          "authors": [
+            "Alexei Tchistyi"
+          ],
+          "author_ids": [
+            "person_034563d4145135bd678c"
+          ],
+          "author_institutions": {
+            "Alexei Tchistyi": [
+              "Cornell University"
+            ]
+          },
+          "presenter": "Alexei Tchistyi",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_a446c8f5a6eb28e93023",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-10-07",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_89cd0083174fd0842c05"
+    },
+    {
+      "session_title": "Poster Papers",
+      "papers": [
+        {
+          "title": "Rate Channeling Through Deposit Menus",
+          "authors": [
+            "Prithu Vatsa"
+          ],
+          "author_ids": [
+            "person_30e74c078a11ec17bff8"
+          ],
+          "author_institutions": {
+            "Prithu Vatsa": [
+              "University of Texas at El Paso"
+            ]
+          },
+          "presenter": "Prithu Vatsa",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_1d2dc61aec8f2bbc0851",
+          "time": null
+        },
+        {
+          "title": "Bank Supervision as Information Production: Evidence from U.S. Bank Holding Companies",
+          "authors": [
+            "Filippo Curti"
+          ],
+          "author_ids": [
+            "person_530f0f7d824fed38077e"
+          ],
+          "author_institutions": {
+            "Filippo Curti": [
+              "Federal Reserve Bank of Richmond"
+            ]
+          },
+          "presenter": "Filippo Curti",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_92a4bb60ea8c2b699dba",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-10-07",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_d05a771417c1d88cf51b"
+    }
+  ],
   "participants": [
     {
-      "name": "Jill Castilla",
-      "institution": "Citizens Bank of Edmond",
+      "name": "Alexei Tchistyi",
+      "institution": "Cornell University",
       "is_presenter": true,
-      "papers": [],
-      "institution_raw": "Citizens Bank of Edmond",
+      "papers": [
+        "Smaller Banks, Smarter Lending? Evidence from the Commercial Real Estate Market"
+      ],
+      "institution_raw": "Cornell University",
       "institutions": [
-        "Citizens Bank of Edmond"
+        "Cornell University"
       ],
-      "institution_ids": [
-        "inst_33595a2c139c40e05f58"
+      "institution_ids": [],
+      "roles": [
+        "presenter"
       ],
-      "person_id": "person_c11d7fac173b22bad512"
+      "person_id": "person_034563d4145135bd678c"
     },
     {
-      "name": "Aidan Hathaway",
-      "institution": "University of Alabama",
+      "name": "Alvaro Taboada",
+      "institution": "Mississippi State University",
       "is_presenter": true,
-      "papers": [],
-      "institution_raw": "University of Alabama",
+      "papers": [
+        "The Economic Payoff of Civic Engagement: Evidence from Community Banks"
+      ],
+      "institution_raw": "Mississippi State University",
       "institutions": [
-        "University of Alabama"
+        "Mississippi State University"
       ],
-      "institution_ids": [
-        "inst_77a3e1e4dbc1acc80f4d"
+      "institution_ids": [],
+      "roles": [
+        "presenter"
       ],
-      "person_id": "person_553e4701a0b3065ded7c"
+      "person_id": "person_74905eaf44cbe945dc5b"
     },
     {
-      "name": "Jeffrey Jou",
-      "institution": "University of Pennsylvania",
+      "name": "David Huberdeau Reid",
+      "institution": "The University of Memphis",
       "is_presenter": true,
-      "papers": [],
-      "institution_raw": "University of Pennsylvania",
+      "papers": [
+        "Cross-Charter Consolidation: Evidence from Credit Union Acquisitions of Community Banks"
+      ],
+      "institution_raw": "The University of Memphis",
       "institutions": [
-        "University of Pennsylvania"
+        "The University of Memphis"
       ],
-      "institution_ids": [
-        "inst_9b1dca853f0d341bd883"
+      "institution_ids": [],
+      "roles": [
+        "presenter"
       ],
-      "person_id": "person_da6395b6c87ae3cce71b"
+      "person_id": "person_fe66c98184655953a45e"
     },
     {
-      "name": "Asli Uyanik",
-      "institution": "Rice University",
+      "name": "Elizabeth Berger",
+      "institution": "University of Houston",
       "is_presenter": true,
-      "papers": [],
-      "institution_raw": "Rice University",
+      "papers": [
+        "Banking Local: Media Slant, Erosion of Trust and Financial Decisions"
+      ],
+      "institution_raw": "University of Houston",
       "institutions": [
-        "Rice University"
+        "University of Houston"
       ],
-      "institution_ids": [
-        "inst_072bb9d713f7530c9a32"
+      "institution_ids": [],
+      "roles": [
+        "presenter"
       ],
-      "person_id": "person_5042b19fadbc3b02a633"
+      "person_id": "person_7888d34056917a4a0656"
+    },
+    {
+      "name": "Filippo Curti",
+      "institution": "Federal Reserve Bank of Richmond",
+      "is_presenter": true,
+      "papers": [
+        "Bank Supervision as Information Production: Evidence from U.S. Bank Holding Companies"
+      ],
+      "institution_raw": "Federal Reserve Bank of Richmond",
+      "institutions": [
+        "Federal Reserve Bank of Richmond"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_530f0f7d824fed38077e"
+    },
+    {
+      "name": "João Granja",
+      "institution": "The University of Chicago",
+      "is_presenter": true,
+      "papers": [
+        "The Transmission of Corporate Tax Cuts to Consumer Loans: Evidence from the TCJA"
+      ],
+      "institution_raw": "The University of Chicago",
+      "institutions": [
+        "The University of Chicago"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_bf8e436163decce81548"
+    },
+    {
+      "name": "Leo Pugachev",
+      "institution": "University of Missouri",
+      "is_presenter": true,
+      "papers": [
+        "Going the Distance? Bank-customer proximity, applicant demographics, and credit access"
+      ],
+      "institution_raw": "University of Missouri",
+      "institutions": [
+        "University of Missouri"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_9a9824f4dca80b34a557"
+    },
+    {
+      "name": "Prithu Vatsa",
+      "institution": "University of Texas at El Paso",
+      "is_presenter": true,
+      "papers": [
+        "Rate Channeling Through Deposit Menus"
+      ],
+      "institution_raw": "University of Texas at El Paso",
+      "institutions": [
+        "University of Texas at El Paso"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_30e74c078a11ec17bff8"
+    },
+    {
+      "name": "Quinn Maingi",
+      "institution": "University of Southern California",
+      "is_presenter": true,
+      "papers": [
+        "Credit Without Proximity: Informational Frictions and Unequal Gains from Technology"
+      ],
+      "institution_raw": "University of Southern California",
+      "institutions": [
+        "University of Southern California"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_3f411947f00f6ba799b3"
+    },
+    {
+      "name": "SungJe Byun",
+      "institution": "Federal Reserve Bank of Dallas",
+      "is_presenter": true,
+      "papers": [
+        "Geographically Concentrated Banks and the Amplification of Regional Economic Shocks"
+      ],
+      "institution_raw": "Federal Reserve Bank of Dallas",
+      "institutions": [
+        "Federal Reserve Bank of Dallas"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_053214dd7677e9a11289"
+    },
+    {
+      "name": "Tanya Paul",
+      "institution": "University of California, Berkeley",
+      "is_presenter": true,
+      "papers": [
+        "Does the Credit Union Tax Exemption Affect Competition in Local Lending Markets? Evidence from the TCJA"
+      ],
+      "institution_raw": "University of California, Berkeley",
+      "institutions": [
+        "University of California, Berkeley"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_eb53b4b3191a4270c094"
     }
   ]
 }

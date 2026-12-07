@@ -20,6 +20,10 @@ extract = ["beautifulsoup4>=4.12", "pymupdf>=1.23", "playwright>=1.40"]
 normalize = ["rapidfuzz>=3.0"]
 # Stage 4 — read-only app
 app = ["streamlit>=1.35"]
+# Read-only data analysis and figures
+analysis = ["matplotlib>=3.8"]
+# JEL classification via the Vercel AI Gateway Decisions API
+classify = ["httpx>=0.27"]
 # Tests and tooling
 dev = [
     "pytest>=8.0",
@@ -29,7 +33,10 @@ dev = [
 ]
 
 [tool.setuptools]
-packages = ["schema", "collect", "extract", "normalize", "app"]
+packages = ["schema", "collect", "extract", "normalize", "app", "classify", "serve"]
+
+[tool.setuptools.package-data]
+classify = ["data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -37,7 +44,7 @@ norecursedirs = ["legacy", "data", ".venv"]
 addopts = "-ra"
 
 [tool.coverage.run]
-source = ["schema", "collect", "extract", "normalize", "app"]
+source = ["schema", "collect", "extract", "normalize", "app", "serve"]
 omit = ["legacy/*", "tests/*"]
 
 [tool.coverage.report]

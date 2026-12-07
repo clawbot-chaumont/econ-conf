@@ -11,6 +11,8 @@ data/outputs/
 data/raw/*
 !data/raw/.gitkeep
 data/programs/*
+data/exports/
+data/analysis/
 !data/programs/.gitkeep
 *.sqlite
 *.sqlite-shm

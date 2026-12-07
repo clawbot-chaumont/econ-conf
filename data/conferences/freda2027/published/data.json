@@ -1,0 +1,565 @@
+{
+  "conference": {
+    "name": "Federal Reserve Day-After Conference on Financial Markets and Institutions",
+    "short_name": "FREDA",
+    "year": 2027,
+    "start_date": "2027-01-06",
+    "end_date": "2027-01-06",
+    "location": "Washington, D.C., USA",
+    "conference_id": "freda-2027"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-06T01:30:18.158097+00:00",
+    "source_url": "https://www.federalreserve.gov/conferences/federal-reserve-day-after-conference-on-financial-markets-and-institutions.htm",
+    "program_available": true,
+    "program_type": "html_agenda",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.program_suite",
+      "extractor_version": "0.1.0",
+      "sessions": 5,
+      "papers": 10,
+      "participants": 16,
+      "affiliation_coverage": 1.0
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "Bank Deposits",
+      "papers": [
+        {
+          "title": "How Do Government Guarantees Affect Deposit Supply?",
+          "authors": [
+            "Thomas Flanagan"
+          ],
+          "author_ids": [
+            "person_62a6986b40e8641551ca"
+          ],
+          "author_institutions": {
+            "Thomas Flanagan": [
+              "Ohio State University"
+            ]
+          },
+          "presenter": "Thomas Flanagan",
+          "discussant": "Glenn Schepens",
+          "discussant_institutions": [
+            "European Central Bank"
+          ],
+          "paper_id": "paper_1deaca625ca47ab68ac1",
+          "time": "09:30 - None"
+        },
+        {
+          "title": "Deposit Specialization and Lending Behavior",
+          "authors": [
+            "Kristian Blickle"
+          ],
+          "author_ids": [
+            "person_b22f75db65f32006b71a"
+          ],
+          "author_institutions": {
+            "Kristian Blickle": [
+              "Federal Reserve Bank of New York"
+            ]
+          },
+          "presenter": "Kristian Blickle",
+          "discussant": "Yao Zheng",
+          "discussant_institutions": [
+            "The Wharton School of University of Pennsylvania"
+          ],
+          "paper_id": "paper_e453a4b7f9535f2c8aee",
+          "time": "09:30 - None"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2027-01-06",
+      "time": "09:30 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_eef5ca6617b670f141d2"
+    },
+    {
+      "session_title": "Private Credit",
+      "papers": [
+        {
+          "title": "Competitors or Partners? Private Credit and the Reorganization of Banking Intermediation",
+          "authors": [
+            "Ly Nguyen"
+          ],
+          "author_ids": [
+            "person_2272c96accc3b3f57ab0"
+          ],
+          "author_institutions": {
+            "Ly Nguyen": [
+              "Rice University"
+            ]
+          },
+          "presenter": "Ly Nguyen",
+          "discussant": "Young Soo Jiang",
+          "discussant_institutions": [
+            "Penn State University"
+          ],
+          "paper_id": "paper_35547937479d7e1c303d",
+          "time": "11:10 - None"
+        },
+        {
+          "title": "The Fragility of Semi-Liquid Private Credit Funds",
+          "authors": [
+            "Chuck Fang"
+          ],
+          "author_ids": [
+            "person_0539b5a46a349639e973"
+          ],
+          "author_institutions": {
+            "Chuck Fang": [
+              "Drexel University"
+            ]
+          },
+          "presenter": "Chuck Fang",
+          "discussant": "Christine Dobridge",
+          "discussant_institutions": [
+            "Federal Reserve Board of Governors"
+          ],
+          "paper_id": "paper_03201c019ac8b0a90972",
+          "time": "11:10 - None"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2027-01-06",
+      "time": "11:10 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_1a6730ace17263a3822d"
+    },
+    {
+      "session_title": "Lunch Talk",
+      "papers": [
+        {
+          "title": "Options for Modernizing the FOMC’s Operating Target Interest Rate",
+          "authors": [
+            "Sam Schulhofer-Wohl"
+          ],
+          "author_ids": [
+            "person_f138e94684ba0498dc90"
+          ],
+          "author_institutions": {
+            "Sam Schulhofer-Wohl": [
+              "Federal Reserve Bank of Dallas"
+            ]
+          },
+          "presenter": "Sam Schulhofer-Wohl",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_a72f41dcd9aca37ca58e",
+          "time": "12:30 - None"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2027-01-06",
+      "time": "12:30 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_9923a6ba52e2753bd70a"
+    },
+    {
+      "session_title": "Short Presentations",
+      "papers": [
+        {
+          "title": "DeFi-ying the Fed? Monetary Policy Transmission to Stablecoin Rates",
+          "authors": [
+            "Benoit Nguyen"
+          ],
+          "author_ids": [
+            "person_c62dbcfb7fd4cca39424"
+          ],
+          "author_institutions": {
+            "Benoit Nguyen": [
+              "Banque de France"
+            ]
+          },
+          "presenter": "Benoit Nguyen",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_3f403ddbb752b90fe73b",
+          "time": "14:00 - None"
+        },
+        {
+          "title": "The Impact of Financial Education: Evidence from a Randomized Trial Linked to Administrative Data",
+          "authors": [
+            "Andre F. Silva"
+          ],
+          "author_ids": [
+            "person_874e9202364076a18a42"
+          ],
+          "author_institutions": {
+            "Andre F. Silva": [
+              "Federal Reserve Board of Governors"
+            ]
+          },
+          "presenter": "Andre F. Silva",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_e33b8d74ac9a5006d461",
+          "time": "14:00 - None"
+        },
+        {
+          "title": "Banking on Nonbanks",
+          "authors": [
+            "Bruno Albuquerque"
+          ],
+          "author_ids": [
+            "person_d1fa737d542a0203165e"
+          ],
+          "author_institutions": {
+            "Bruno Albuquerque": [
+              "International Monetary Fund"
+            ]
+          },
+          "presenter": "Bruno Albuquerque",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_e1af7f757735749c795b",
+          "time": "14:00 - None"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2027-01-06",
+      "time": "14:00 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_171e2b2094ce7a870e28"
+    },
+    {
+      "session_title": "Regulation",
+      "papers": [
+        {
+          "title": "Screening Precision, Collateral, and Credit Reallocation",
+          "authors": [
+            "Angela Maddaloni"
+          ],
+          "author_ids": [
+            "person_ee9ef0e9367febcfc9bb"
+          ],
+          "author_institutions": {
+            "Angela Maddaloni": [
+              "European Central Bank"
+            ]
+          },
+          "presenter": "Angela Maddaloni",
+          "discussant": "Cooper Howes",
+          "discussant_institutions": [
+            "Federal Reserve Board of Governors"
+          ],
+          "paper_id": "paper_aff0e3eea285544f587e",
+          "time": "15:30 - None"
+        },
+        {
+          "title": "Financial Liberalizations, Booms, and Crashes",
+          "authors": [
+            "Max Grimm"
+          ],
+          "author_ids": [
+            "person_fd3b7c27d80aa6df3dc4"
+          ],
+          "author_institutions": {
+            "Max Grimm": [
+              "Federal Reserve Board of Governors"
+            ]
+          },
+          "presenter": "Max Grimm",
+          "discussant": "Giovanni Dell’Ariccia",
+          "discussant_institutions": [
+            "International Monetary Fund"
+          ],
+          "paper_id": "paper_2a2a6067ede3940df324",
+          "time": "15:30 - None"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2027-01-06",
+      "time": "15:30 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_e2fd65ab37689e743704"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Andre F. Silva",
+      "institution": "Federal Reserve Board of Governors",
+      "is_presenter": true,
+      "papers": [
+        "The Impact of Financial Education: Evidence from a Randomized Trial Linked to Administrative Data"
+      ],
+      "institution_raw": "Federal Reserve Board of Governors",
+      "institutions": [
+        "Federal Reserve Board of Governors"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_874e9202364076a18a42"
+    },
+    {
+      "name": "Angela Maddaloni",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Screening Precision, Collateral, and Credit Reallocation"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ee9ef0e9367febcfc9bb"
+    },
+    {
+      "name": "Benoit Nguyen",
+      "institution": "Banque de France",
+      "is_presenter": true,
+      "papers": [
+        "DeFi-ying the Fed? Monetary Policy Transmission to Stablecoin Rates"
+      ],
+      "institution_raw": "Banque de France",
+      "institutions": [
+        "Banque de France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_c62dbcfb7fd4cca39424"
+    },
+    {
+      "name": "Bruno Albuquerque",
+      "institution": "International Monetary Fund",
+      "is_presenter": true,
+      "papers": [
+        "Banking on Nonbanks"
+      ],
+      "institution_raw": "International Monetary Fund",
+      "institutions": [
+        "International Monetary Fund"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d1fa737d542a0203165e"
+    },
+    {
+      "name": "Christine Dobridge",
+      "institution": "Federal Reserve Board of Governors",
+      "is_presenter": true,
+      "papers": [
+        "The Fragility of Semi-Liquid Private Credit Funds"
+      ],
+      "institution_raw": "Federal Reserve Board of Governors",
+      "institutions": [
+        "Federal Reserve Board of Governors"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_4dbf09c2cb3bf62b64c0"
+    },
+    {
+      "name": "Chuck Fang",
+      "institution": "Drexel University",
+      "is_presenter": true,
+      "papers": [
+        "The Fragility of Semi-Liquid Private Credit Funds"
+      ],
+      "institution_raw": "Drexel University",
+      "institutions": [
+        "Drexel University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_0539b5a46a349639e973"
+    },
+    {
+      "name": "Cooper Howes",
+      "institution": "Federal Reserve Board of Governors",
+      "is_presenter": true,
+      "papers": [
+        "Screening Precision, Collateral, and Credit Reallocation"
+      ],
+      "institution_raw": "Federal Reserve Board of Governors",
+      "institutions": [
+        "Federal Reserve Board of Governors"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_95ae969bcab08b65b258"
+    },
+    {
+      "name": "Giovanni Dell’Ariccia",
+      "institution": "International Monetary Fund",
+      "is_presenter": true,
+      "papers": [
+        "Financial Liberalizations, Booms, and Crashes"
+      ],
+      "institution_raw": "International Monetary Fund",
+      "institutions": [
+        "International Monetary Fund"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_2da5216d0e135053aa04"
+    },
+    {
+      "name": "Glenn Schepens",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "How Do Government Guarantees Affect Deposit Supply?"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_02f02fdf8e132d056b12"
+    },
+    {
+      "name": "Kristian Blickle",
+      "institution": "Federal Reserve Bank of New York",
+      "is_presenter": true,
+      "papers": [
+        "Deposit Specialization and Lending Behavior"
+      ],
+      "institution_raw": "Federal Reserve Bank of New York",
+      "institutions": [
+        "Federal Reserve Bank of New York"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_b22f75db65f32006b71a"
+    },
+    {
+      "name": "Ly Nguyen",
+      "institution": "Rice University",
+      "is_presenter": true,
+      "papers": [
+        "Competitors or Partners? Private Credit and the Reorganization of Banking Intermediation"
+      ],
+      "institution_raw": "Rice University",
+      "institutions": [
+        "Rice University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2272c96accc3b3f57ab0"
+    },
+    {
+      "name": "Max Grimm",
+      "institution": "Federal Reserve Board of Governors",
+      "is_presenter": true,
+      "papers": [
+        "Financial Liberalizations, Booms, and Crashes"
+      ],
+      "institution_raw": "Federal Reserve Board of Governors",
+      "institutions": [
+        "Federal Reserve Board of Governors"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_fd3b7c27d80aa6df3dc4"
+    },
+    {
+      "name": "Sam Schulhofer-Wohl",
+      "institution": "Federal Reserve Bank of Dallas",
+      "is_presenter": true,
+      "papers": [
+        "Options for Modernizing the FOMC’s Operating Target Interest Rate"
+      ],
+      "institution_raw": "Federal Reserve Bank of Dallas",
+      "institutions": [
+        "Federal Reserve Bank of Dallas"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f138e94684ba0498dc90"
+    },
+    {
+      "name": "Thomas Flanagan",
+      "institution": "Ohio State University",
+      "is_presenter": true,
+      "papers": [
+        "How Do Government Guarantees Affect Deposit Supply?"
+      ],
+      "institution_raw": "Ohio State University",
+      "institutions": [
+        "Ohio State University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_62a6986b40e8641551ca"
+    },
+    {
+      "name": "Yao Zheng",
+      "institution": "The Wharton School of University of Pennsylvania",
+      "is_presenter": true,
+      "papers": [
+        "Deposit Specialization and Lending Behavior"
+      ],
+      "institution_raw": "The Wharton School of University of Pennsylvania",
+      "institutions": [
+        "The Wharton School of University of Pennsylvania"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_926c3080c7e7bbdb8f6f"
+    },
+    {
+      "name": "Young Soo Jiang",
+      "institution": "Penn State University",
+      "is_presenter": true,
+      "papers": [
+        "Competitors or Partners? Private Credit and the Reorganization of Banking Intermediation"
+      ],
+      "institution_raw": "Penn State University",
+      "institutions": [
+        "Penn State University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_66fe8d6bc17e68968c65"
+    }
+  ]
+}

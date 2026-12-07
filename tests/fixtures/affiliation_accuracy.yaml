@@ -1,0 +1,579 @@
+expected:
+  ACPR:
+  - Banque de France
+  Aarhus University:
+  - Aarhus University
+  Arizona State University:
+  - Arizona State University
+  BI Norwegian Business School:
+  - BI Norwegian Business School
+  BIS:
+  - Bank for International Settlements
+  Banca d'Italia:
+  - Bank of Italy
+  Banca d'Italia; Università Cattolica del Sacro Cuore:
+  - Bank of Italy
+  - Università Cattolica del Sacro Cuore
+  Banco de España:
+  - Bank of Spain
+  Banco de la República - Colombia:
+  - Banco de la República Colombia
+  Bangko Sentral ng Pilipinas:
+  - Bangko Sentral ng Pilipinas
+  Bank for International Settlements:
+  - Bank for International Settlements
+  Bank of Canada:
+  - Bank of Canada
+  Bank of England:
+  - Bank of England
+  Bank of England; London School of Economics; University of Bristol:
+  - Bank of England
+  - London School of Economics and Political Science
+  - University of Bristol
+  Bank of Italy:
+  - Bank of Italy
+  Banque de France:
+  - Banque de France
+  Bayes Business School:
+  - City St George's, University of London
+  Bentley University:
+  - Bentley University
+  Bocconi University:
+  - Bocconi University
+  Bocconi University and CEPR:
+  - Bocconi University
+  - Centre for Economic Policy Research
+  Boston College:
+  - Boston College
+  Boston University:
+  - Boston University
+  Bundesbank:
+  - Deutsche Bundesbank
+  CREI:
+  - Centre de Recerca en Economia Internacional
+  Central Bank of Ireland:
+  - Central Bank of Ireland
+  Central Bank of Ireland; KU Leuven:
+  - Central Bank of Ireland
+  - KU Leuven
+  Central Bank of the Republic of Türkiye, Turkey (Türkiye):
+  - Central Bank of the Republic of Türkiye, Turkey (Türkiye)
+  Chinese University of Hong Kong:
+  - Chinese University of Hong Kong
+  City University of Hong Kong:
+  - City University of Hong Kong
+  Collegio Carlo Alberto and University of Torino:
+  - Collegio Carlo Alberto
+  - University of Turin
+  Columbia Business School:
+  - Columbia University
+  Columbia University:
+  - Columbia University
+  Copenhagen Business School:
+  - Copenhagen Business School
+  Cornell University:
+  - Cornell University
+  Cornell University; NBER:
+  - Cornell University
+  - National Bureau of Economic Research
+  Cornerstone: review
+  DFA: review
+  Danmarks Nationalbank:
+  - Danmarks Nationalbank
+  David Eccles School of Business; University of Utah:
+  - University of Utah
+  Deutsche Bundesbank:
+  - Deutsche Bundesbank
+  Drexel University:
+  - Drexel University
+  Duke University:
+  - Duke University
+  ECB:
+  - European Central Bank
+  ESCP Business School: review
+  ESSEC Business School: review
+  Emory University:
+  - Emory University
+  Erasmus University Rotterdam:
+  - Erasmus University Rotterdam
+  European Central Bank:
+  - European Central Bank
+  Faculty of Business, Economics, University of Basel:
+  - University of Basel
+  Federal Reserve Bank:
+  - Federal Reserve
+  Federal Reserve Bank of Boston:
+  - Federal Reserve Bank of Boston
+  Federal Reserve Bank of Chicago:
+  - Federal Reserve Bank of Chicago
+  Federal Reserve Bank of New York:
+  - Federal Reserve Bank of New York
+  Federal Reserve Bank of Philadelphia:
+  - Federal Reserve Bank of Philadelphia
+  Federal Reserve Bank of Richmond:
+  - Federal Reserve Bank of Richmond
+  Federal Reserve Bank of San Francisco:
+  - Federal Reserve Bank of San Francisco
+  Federal Reserve Board:
+  - Federal Reserve Board of Governors
+  Federal Reserve Board of Governors:
+  - Federal Reserve Board of Governors
+  Frankfurt School:
+  - Frankfurt School of Finance & Management
+  Frankfurt School of Finance & Management:
+  - Frankfurt School of Finance & Management
+  Frankfurt School of Finance and Management:
+  - Frankfurt School of Finance & Management
+  Georgetown University:
+  - Georgetown University
+  Goethe University Frankfurt:
+  - Goethe University Frankfurt
+  HEC Montréal:
+  - HEC Montréal
+  HEC Paris:
+  - HEC Paris
+  Harvard Business School:
+  - Harvard University
+  Harvard Business School; CEPR; NBER:
+  - Centre for Economic Policy Research
+  - Harvard University
+  - National Bureau of Economic Research
+  Harvard University:
+  - Harvard University
+  Hong Kong University of Science and Technology:
+  - Hong Kong University of Science and Technology
+  IESE Business School:
+  - IESE Business School
+  IMF:
+  - International Monetary Fund
+  INSEAD:
+  - INSEAD
+  IWH and Otto‑von‑Guericke University Magdeburg:
+  - Halle Institute for Economic Research
+  - Otto-von-Guericke-Universität Magdeburg
+  Imperial College London:
+  - Imperial College London
+  Indiana University:
+  - Indiana University
+  International Monetary Fund:
+  - International Monetary Fund
+  KU Leuven:
+  - KU Leuven
+  Kiel University:
+  - Christian-Albrechts-Universität zu Kiel
+  King's College:
+  - King's College London
+  King's College; Michigan State University:
+  - King's College London
+  - Michigan State University
+  LIUC University:
+  - University Carlo Cattaneo
+  LUISS:
+  - Libera Università Internazionale degli Studi Sociali Guido Carli
+  Lehigh University:
+  - Lehigh University
+  Leibniz Institute for Financial Research SAFE & Goethe University:
+  - Goethe University Frankfurt
+  - Leibniz Institute for Financial Research SAFE
+  Leibniz Institute for Financial Research SAFE; Goethe University Frankfurt:
+  - Goethe University Frankfurt
+  - Leibniz Institute for Financial Research SAFE
+  London Business School:
+  - London Business School
+  London School of Economics:
+  - London School of Economics and Political Science
+  London School of Economics and Political Science:
+  - London School of Economics and Political Science
+  "London School of Economics and Political Science (LSE); Political Science (London School of Economics and Political Science (LSE))":
+  - London School of Economics and Political Science
+  MIT:
+  - Massachusetts Institute of Technology
+  MIT and NBER:
+  - Massachusetts Institute of Technology
+  - National Bureau of Economic Research
+  Maastricht University:
+  - Maastricht University
+  Massachusetts Institute of Technology:
+  - Massachusetts Institute of Technology
+  McGill University:
+  - McGill University
+  Miami University:
+  - Miami University
+  Michigan State University:
+  - Michigan State University
+  NYU Stern School of Business:
+  - New York University
+  NYU Stern; BI Norwegian Business School:
+  - New York University
+  - BI Norwegian Business School
+  Nanyang Technological University:
+  - Nanyang Technological University
+  National University of Singapore:
+  - National University of Singapore
+  New York University:
+  - New York University
+  Newcastle University:
+  - Newcastle University
+  Norges Bank:
+  - Norges Bank
+  Norges Bank; University of Oslo; CEPR:
+  - Centre for Economic Policy Research
+  - Norges Bank
+  - University of Oslo
+  Northeastern University:
+  - Northeastern University
+  Nova SBE:
+  - Universidade Nova de Lisboa
+  Nova School of Business and Economics:
+  - NOVA School of Business and Economics
+  Peking University:
+  - Peking University
+  Pennsylvania State University:
+  - Pennsylvania State University
+  Princeton University:
+  - Princeton University
+  Purdue University:
+  - Purdue University West Lafayette
+  Queen Mary University of London:
+  - Queen Mary University of London
+  RWTH Aachen, Deutschland:
+  - RWTH Aachen University
+  Rice University:
+  - Rice University
+  Sapienza University of Rome:
+  - Sapienza University of Rome
+  Sapienza, University of Rome:
+  - Sapienza University of Rome
+  Scheller College of Business, Georgia Institute of Technology:
+  - Georgia Institute of Technology
+  Scientific Beta - SGX: unmatched
+  Shanghai Advanced Institute of Finance, Shanghai Jiao Tong University:
+  - Shanghai Jiao Tong University
+  Singapore Management University:
+  - Singapore Management University
+  Stanford University:
+  - Stanford University
+  Stockholm School of Economics:
+  - Stockholm School of Economics
+  Stockholm School of Economics, VU Amsterdam:
+  - Stockholm School of Economics
+  - Vrije Universiteit Amsterdam
+  Stockholm School of Economics; CEPR:
+  - Stockholm School of Economics
+  - Centre for Economic Policy Research
+  Stockholm School of Economics; Swedish House of Finance; CEPR:
+  - Centre for Economic Policy Research
+  - Stockholm School of Economics
+  - Swedish House of Finance
+  Sveriges Riksbank: unmatched
+  Swansea University:
+  - Swansea University
+  Swiss Finance Institute; University of St. Gallen; University of Basel:
+  - Swiss Finance Institute
+  - University of Basel
+  - University of St.Gallen
+  Swiss National Bank:
+  - Swiss National Bank
+  Texas A&M University:
+  - Texas A&M University
+  The Ohio State University:
+  - The Ohio State University
+  The University of Edinburgh:
+  - University of Edinburgh
+  The University of Edinburgh; CUNEF Universidad:
+  - CUNEF Universidad
+  - University of Edinburgh
+  The University of Hong Kong:
+  - University of Hong Kong
+  The Wharton School, University of Pennsylvania:
+  - University of Pennsylvania
+  Tilburg University:
+  - Tilburg University
+  Tsinghua University:
+  - Tsinghua University
+  UBC:
+  - University of British Columbia
+  UC Berkeley:
+  - University of California, Berkeley
+  UC Berkeley Haas:
+  - University of California, Berkeley
+  UCLA Anderson:
+  - University of California, Los Angeles
+  UCLouvain:
+  - UCLouvain
+  UCSD:
+  - University of California San Diego
+  UNC Kenan-Flagler Business School:
+  - University of North Carolina at Chapel Hill
+  US Department of the Treasury:
+  - United States Department of the Treasury
+  US Department of the Treasury; University of Texas at Austin:
+  - United States Department of the Treasury
+  - The University of Texas at Austin
+  USC Marshall School of Business:
+  - University of Southern California
+  Universidade Nova de Lisboa Nova SBE:
+  - Universidade Nova de Lisboa
+  Universita degli studi di Torino; Collegio Carlo Alberto:
+  - University of Turin
+  - Collegio Carlo Alberto
+  University College Dublin:
+  - University College Dublin
+  University College London:
+  - University College London
+  University of Amsterdam:
+  - University of Amsterdam
+  University of Augsburg:
+  - University of Augsburg
+  University of Bologna:
+  - University of Bologna
+  University of Bristol:
+  - University of Bristol
+  University of British Columbia:
+  - University of British Columbia
+  University of Calgary:
+  - University of Calgary
+  University of Cambridge:
+  - University of Cambridge
+  University of Chicago:
+  - University of Chicago
+  University of Colorado Boulder:
+  - University of Colorado Boulder
+  University of Essex:
+  - University of Essex
+  University of Florence:
+  - University of Florence
+  University of Florida:
+  - University of Florida
+  University of Florida; NBER:
+  - National Bureau of Economic Research
+  - University of Florida
+  University of Georgia:
+  - University of Georgia
+  University of Groningen:
+  - University of Groningen
+  University of Hong Kong:
+  - University of Hong Kong
+  University of Houston:
+  - University of Houston
+  University of Lausanne:
+  - University of Lausanne
+  University of Lausanne and Swiss Finance Institute:
+  - Swiss Finance Institute
+  - University of Lausanne
+  University of Lausanne; Swiss Finance Institute; CEPR:
+  - Centre for Economic Policy Research
+  - Swiss Finance Institute
+  - University of Lausanne
+  University of Leeds:
+  - University of Leeds
+  University of Limoges:
+  - Université de Limoges
+  University of Luxembourg:
+  - University of Luxembourg
+  University of Mannheim:
+  - University of Mannheim
+  University of Maryland:
+  - University of Maryland, College Park
+  University of Melbourne:
+  - The University of Melbourne
+  University of Miami:
+  - University of Miami
+  University of Michigan:
+  - University of Michigan
+  University of Minnesota:
+  - University of Minnesota
+  University of Minnesota; CEPR; NBER:
+  - Centre for Economic Policy Research
+  - National Bureau of Economic Research
+  - University of Minnesota
+  University of Minnesota; NBER & CEPR:
+  - Centre for Economic Policy Research
+  - National Bureau of Economic Research
+  - University of Minnesota
+  University of Münster:
+  - University of Münster
+  University of North Carolina Chapel Hill:
+  - University of North Carolina at Chapel Hill
+  University of Notre Dame:
+  - University of Notre Dame
+  University of Nottingham:
+  - University of Nottingham
+  University of Nottingham Ningbo China, China, People's Republic of:
+  - University of Nottingham Ningbo China
+  University of Oxford:
+  - University of Oxford
+  University of Pennsylvania:
+  - University of Pennsylvania
+  University of Reading:
+  - University of Reading
+  University of Rochester:
+  - University of Rochester
+  University of Southern California:
+  - University of Southern California
+  University of St Gallen:
+  - University of St.Gallen
+  University of St. Gallen:
+  - University of St.Gallen
+  University of St. Gallen; Swiss Finance Institute:
+  - Swiss Finance Institute
+  - University of St.Gallen
+  University of St.Gallen:
+  - University of St.Gallen
+  University of St.Gallen; Swiss Finance Institute:
+  - Swiss Finance Institute
+  - University of St.Gallen
+  University of St.Gallen; University of St. Gallen and Swiss Finance Institute:
+  - Swiss Finance Institute
+  - University of St.Gallen
+  University of Strathclyde:
+  - University of Strathclyde
+  University of Texas at Austin:
+  - The University of Texas at Austin
+  University of Texas at Dallas:
+  - The University of Texas at Dallas
+  University of Torino and Collegio Carlo Alberto:
+  - Collegio Carlo Alberto
+  - University of Turin
+  University of Toronto:
+  - University of Toronto
+  University of Utah:
+  - University of Utah
+  University of Vienna:
+  - University of Vienna
+  University of Warwick:
+  - University of Warwick
+  University of Washington:
+  - University of Washington
+  University of Zurich:
+  - University of Zurich
+  University of Zurich; Swiss Finance Institute; CEPR:
+  - Centre for Economic Policy Research
+  - Swiss Finance Institute
+  - University of Zurich
+  Universität Augsburg, Deutschland; University of Augsburg, Deutschland; University of Augsburg:
+  - University of Augsburg
+  ? Universität Frankfurt, Deutschland; Goethe University Frankfurt, Germany; Goethe University Frankfurt; Goethe University Frankfurt, Deutschland
+  : - Goethe University Frankfurt
+  Universität Münster, Deutschland:
+  - University of Münster
+  Universität Osnabrück, Deutschland:
+  - Osnabrück University
+  Miami University, Ohio:
+  - Miami University
+  Queen's University, Kingston:
+  - Queen's University
+  University of Massachussets:
+  - University of Massachusetts Amherst
+  Universita di Bologna:
+  - University of Bologna
+  University of Texas-Austin:
+  - The University of Texas at Austin
+  Česká Národní Banka:
+  - Czech National Bank
+  University of Galway:
+  - Ollscoil na Gaillimhe – University of Galway
+  Swiss Finance Institute, EPFL, and CEPR:
+  - Centre for Economic Policy Research
+  - Swiss Finance Institute
+  - École Polytechnique Fédérale de Lausanne
+  Unknown Policy Centre: unmatched
+  VU Amsterdam:
+  - Vrije Universiteit Amsterdam
+  Vasile Lucaciu National College: review
+  Vrije Universiteit Amsterdam:
+  - Vrije Universiteit Amsterdam
+  Warwick Business School:
+  - University of Warwick
+  Washington University in St. Louis:
+  - Washington University in St. Louis
+  # ROR-index regressions (2026-12-06): structured aliases, German transliteration,
+  # and a unit-with-parent compound.
+  Oesterreichische Nationalbank:
+  - National Bank of Austria
+  FAU Erlangen -Nurnberg:
+  - Friedrich-Alexander-Universität Erlangen-Nürnberg
+  Central Bank of Hungary:
+  - Hungarian National Bank
+  Institute for International Economic Studies; Stockholm University:
+  - Stockholm University
+  # Semicolon decomposition and role-phrase regressions (2026-12-06).
+  "Member of the European Central Bank's Executive Board":
+  - European Central Bank
+  "and Management Board Member at the European Stability Mechanism":
+  - European Stability Mechanism
+  "Austrian Institute of Economic Research (WIFO); WU Wien":
+  - Austrian Institute of Economic Research
+  - Vienna University of Economics and Business
+  "CREST; IP Paris":
+  - Centre de Recherche en Économie et Statistique
+  - Institut Polytechnique de Paris
+  "CREST; Institut Polytechnique de Paris":
+  - Centre de Recherche en Économie et Statistique
+  - Institut Polytechnique de Paris
+  "European Commission; JRC":
+  - European Commission
+  - Joint Research Center
+  "Faculty of Business; Economics; University of Basel":
+  - University of Basel
+  "Maastricht University School of Business; Economics":
+  - Maastricht University
+  "Erasmus School of Economics; Tinbergen Institute":
+  - Erasmus University Rotterdam
+  - Tinbergen Institute
+  "Leibniz Centre for European Economic Research; Technical University of Munich":
+  - Centre for European Economic Research
+  - Technical University of Munich
+  # Multi-entity decomposition audit (2026-12-06): semicolons, slash,
+  # ``and``/``&`` and mixed separators. Non-ROR fragments remain local and are
+  # intentionally not listed here.
+  "USI Lugano/Swiss Finance Institute":
+  - Swiss Finance Institute
+  - Università della Svizzera italiana
+  "AQR Capital Management; Yale School of Management; and NBER":
+  - National Bureau of Economic Research
+  - Yale University
+  "ECB and Católica Lisbon":
+  - European Central Bank
+  - Unidade de Investigação em Gestão e Economia
+  "Imperial College London; CEPR; ABFER":
+  - Centre for Economic Policy Research
+  - Imperial College London
+  "Nova School of Business and Economics, ECGI and CEPR":
+  - Centre for Economic Policy Research
+  - European Corporate Governance Institute
+  - NOVA School of Business and Economics
+  "University of North Carolina Chapel Hill, United States of America, CEPR, ECGI":
+  - Centre for Economic Policy Research
+  - European Corporate Governance Institute
+  - University of North Carolina at Chapel Hill
+  "NBB and ECB":
+  - European Central Bank
+  - National Bank of Belgium
+  "Kellogg School of Management and NBER":
+  - National Bureau of Economic Research
+  - Northwestern University
+  "Halle Institute for Economic Research and ESMT-Berlin":
+  - European School of Management and Technology
+  - Halle Institute for Economic Research
+  "Leibniz Institute SAFE, WU Vienna":
+  - Leibniz Institute for Financial Research SAFE
+  - Vienna University of Economics and Business
+  "Stanford GSB and Hoover Institution":
+  - Hoover Institution
+  - Stanford University
+  "Tel Aviv University; CEPR; University of Manchester; IZA":
+  - Centre for Economic Policy Research
+  - IZA - Institute of Labor Economics
+  - Tel Aviv University
+  - University of Manchester
+  "University of Bern; CEPR Affiliate":
+  - Centre for Economic Policy Research
+  - University of Bern
+  "Fuqua School of Business at Duke, CEPR, and NBER":
+  - Centre for Economic Policy Research
+  - Duke University
+  - National Bureau of Economic Research
+
+source: top 200 affiliations in data/conferences.sqlite after the ROR run; top 50 hand-spot-checked plus edge cases
+version: 1

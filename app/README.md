@@ -1,6 +1,11 @@
 # `app/` — read-only interface (Stage 4)
 
-**Status:** skeleton.
+**Status:** implemented. Run `make app` (or `pip install -e '.[app]'` first) and open
+the Streamlit URL. Set `APP_PASSWORD` to require the pilot shared password.
+
+Implemented in `app/query.py` (testable read-only query layer) and
+`app/streamlit_app.py` (thin page). `make app-check` covers the query layer; overall
+app coverage is 70%.
 
 ## Features (README §4 Stage 4)
 

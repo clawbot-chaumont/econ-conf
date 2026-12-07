@@ -17,7 +17,9 @@ from extract.adapters import (
     load_published,
     raw_file_lookup,
 )
+from extract.afse_pdf import build_document as build_afse_document
 from extract.document import Document
+from extract.nber import build_document as build_nber_document
 
 SOURCE_FAMILIES = (
     "pdf",
@@ -29,7 +31,10 @@ SOURCE_FAMILIES = (
     "custom",
 )
 
-EDITION_ADAPTERS: dict[str, Callable[..., Document]] = {}
+EDITION_ADAPTERS: dict[str, Callable[..., Document]] = {
+    "afse-2026": build_afse_document,
+    "sic-2026": build_nber_document,
+}
 
 
 def family_for(edition: dict) -> str:
@@ -64,19 +69,26 @@ def build_document(
 
     if family == "conftool" and conftool_dir is not None:
         records = load_conftool_outputs(conftool_dir)
-        return document_from_conftool(
-            records,
-            edition_id=edition_id,
-            raw_lookup=lookup,
-            extractor_name=extractor_name or "extract.conftool",
-            extractor_version=extractor_version,
-            source_family=family,
-        )
+        if records:
+            return document_from_conftool(
+                records,
+                edition_id=edition_id,
+                raw_lookup=lookup,
+                extractor_name=extractor_name or "extract.conftool",
+                extractor_version=extractor_version,
+                source_family=family,
+            )
+        if published_path is None:
+            raise ValueError(
+                f"{edition_id}: no per-session Conftool JSON and no published output"
+            )
 
     if published_path is None:
         raise ValueError(f"{edition_id}: no published output path supplied")
     data = load_published(published_path)
     pipeline = (data.get("scrape_metadata") or {}).get("pipeline") or {}
+    if not isinstance(pipeline, dict):
+        pipeline = {}
     return document_from_published(
         data,
         edition_id=edition_id,

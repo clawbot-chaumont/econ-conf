@@ -638,3 +638,236 @@ identity work before the extraction and normalization bottlenecks are solved.
   rewriting existing occurrence rows.
 - The app answers institution/year paper questions, not person profiles or attendance
   claims, unless a source explicitly states participation.
+
+## ADR-025 — V0 uses the local ROR snapshot; unmatched institutions are kept and flagged
+
+**Status:** accepted (2026-12-05), supersedes the "no ROR download in V0" decision for
+affiliation reference data only.
+
+**Context.** The owner wants affiliations resolved against ROR rather than a
+hand-built reference alone. A local ROR v2.16 snapshot already exists at
+`data/raw/ror/v2.16/` (57 MB CSV, 326 MB JSON); the raw archive is gitignored. Many
+real conference affiliations are not in ROR (central-bank departments, programmes,
+temporary institutes, misspellings), so dropping them would lose evidence.
+
+**Decision.**
+- `normalize/ror.py` reads the local ROR CSV offline. No network and no ROR API call.
+- Matched institutions are inserted with `source='ror'`, their ROR id and
+  `ror_status='matched'`.
+- Every unmatched non-null `affiliation_raw` is still kept: a local institution row
+  is created with `source='local'` and `ror_status='unmatched'` (migration 0003), plus
+  an `affiliation_match` row preserving the raw string.
+- Ambiguous ROR candidates stay `review` with evidence; unknown strings become a
+  local flagged institution so the app can display them with an "unmatched" marker.
+- No silent fuzzy auto-merge; thresholds are calibrated on the accuracy fixture.
+- Person/participation modelling and Parquet remain V1 (ADR-024).
+
+**Consequences.**
+- Institution rows and exports carry provenance: ROR id when matched, explicit
+  `ror_status='unmatched'` otherwise.
+- The ROR snapshot is versioned by path/filename and must be re-copied on a fresh
+  clone; `make stage3-check` fails with a clear message when it is absent.
+- ROR aliases are imported only for institutions that actually occur, not the whole
+  snapshot, keeping the DB small.
+
+---
+
+## ADR-026 — Paper ids use session + normalized title, never paper position
+
+**Status:** accepted (2026-12-06)
+
+**Context.** The Stage 2 persistence code built `paper_id` from the paper's position
+inside its session. That made ids positional, contrary to the contract: inserting a
+paper earlier in a session shifted every later paper to a new id. Two symptoms appeared
+in the database. Re-persisting CEPR Paris after fixing a skipped author produced a
+second row for the same paper, and CEBRA's legacy published output contains the same
+poster twice with identical title, authors and legacy `paper_id`, which the old scheme
+stored as two distinct papers.
+
+**Decision.**
+- A paper's identity is `(session_id, normalized title)`, where the title is trimmed,
+  whitespace-collapsed and case-folded. `paper_identity()` owns this convention.
+- `paper_id` no longer contains the paper index. Author ids remain derived from the
+  resulting paper id, author position and raw name.
+- Exact duplicate titles in the same session collapse to one paper. The two observed
+  CEBRA rows are byte-identical apart from the legacy ordinal, so this is a correction,
+  not data loss.
+- The CEBRA extraction minimum is corrected from 152 source rows to **151 unique
+  papers**; the legacy published JSON keeps its duplicate as historical evidence.
+- Existing databases are repaired by a validated full replay from the raw archive, not
+  by deleting append-only rows. This preserves the append-only guarantee.
+
+**Consequences.**
+- Adding or removing a paper no longer renames its siblings, and replay is idempotent
+  across source-order changes.
+- The canonical database drops the two duplicate paper rows and their three duplicate
+  author rows: 8,966 papers and 18,323 author rows after replay.
+- If a future source legitimately publishes two different papers with the same title in
+  the same session, the identity rule must be extended with a source-provided id rather
+  than reintroducing positional ids.
+
+---
+
+## ADR-027 — Recover EEP, SCFICF, SWCFI and CMRC; retire IRMC 2026
+
+**Status:** accepted (2026-12-06)
+
+**Context.** Four Stage 2 holdouts still had archived programs but no usable published
+envelope: EEP's Editorial Express detailed-session page, SCFICF's PDF agenda, SWCFI's
+Google Sites page and CMRC's conference timeline. IRMC's live site now advertises the
+2027 edition and no longer exposes the 2026 paper program. RES's archived page links
+its paper program only through the dynamic Oxford Abstracts portal, which is not in the
+raw archive.
+
+**Decision.**
+- Extend `extract.program_suite` with offline parsers for EEP (Editorial Express HTML),
+  SCFICF (PDF), SWCFI (Google Sites DOM) and CMRC (timeline DOM).
+- Preserve source text rather than parse span-level word fragments: SWCFI and CMRC use
+  BeautifulSoup block text; EEP skips the generic wrapped-line merger because its
+  summary contains unbalanced parentheses.
+- Set hand minima from the parsed programs: EEP 86 papers, SCFICF 18, SWCFI 25, CMRC 11.
+- Mark `irmc-2026` terminal `gone` with reason `removed`, using the archived 2027
+  call-for-papers page as evidence. The legacy 2026 titles had no authors and cannot be
+  replayed into the contract.
+- Keep `res-2026` `collected` until the Oxford Abstracts program can be captured or the
+  owner confirms it is unavailable; do not call it gone on current evidence.
+- Update the frozen dataset/affiliation baselines for the four new published outputs and
+  clear `eep2026` from the known-missing-folder set.
+
+**Consequences.**
+- The DB now has 52 `extracted`, 1 `collected` and 2 `gone` editions; EEP, SCFICF,
+  SWCFI and CMRC each pass their minimum.
+- The published dataset is 57 folders with 9,357 papers; CMRC is no longer an empty
+  edition.
+- `res-2026` is the only remaining Stage 2 holdout and is explicitly blocked on a
+  replayable capture of its paper program.
+
+---
+
+## ADR-028 — Capture RES 2026 from Oxford Abstracts GraphQL
+
+**Status:** accepted (2026-12-06)
+
+**Context.** ADR-027 left `res-2026` collected because its paper program lived only in
+the dynamic Oxford Abstracts virtual-conference app. The app is publicly readable: it
+obtains a short-lived public-event bearer token from
+`https://app.oxfordabstracts.com/api/virtual/events/<event_id>/hasura-authenticate-event-tokens`,
+then queries `https://graphql.oxfordabstracts.com/v1/graphql`. Its `fetch_sessions` and
+`titles_page_search` operations expose the full session list and every accepted title
+with all authors, institutions and session links.
+
+**Decision.**
+- Archive the GraphQL responses as content-addressed raw files under
+  `data/raw/res-2026/`, with source URLs identifying the operation
+  (`#fetch_sessions`, `#titles_page_search`), plus the rendered program PDF.
+- Add `extract.oxford_abstracts`, an offline parser that reads those JSON payloads and
+  publishes the standard envelope. It keeps all 137 sessions, maps the 363 unique
+  titles to 364 session-paper links (one paper is cross-listed in two sessions), and
+  preserves the 755 author-affiliation rows.
+- Set the RES minimum to 363 unique titles; the cross-listed duplicate is retained in
+  both sessions because paper identity is session-scoped.
+- Update the registry to the actual Newcastle, 6–8 July 2026 event metadata and mark
+  the edition `extracted`.
+
+**Consequences.**
+- Stage 2 is complete: 53 editions are `extracted`, none are `collected`, and 2 are
+  `gone` (`csra-2026`, `irmc-2026`).
+- The DB has 9,470 papers, 2,710 sessions and 19,263 author rows; RES contributes 364
+  papers, 137 sessions and 758 author rows.
+- The frozen published-dataset snapshot grows to 9,721 papers, 2,653 sessions and
+  18,747 participants across the same 57 folders.
+- RES adds three review strings; `KCL` was resolved to King's College London, while
+  `Kingston University` and `Middlesex University` remain documented review cases.
+
+---
+
+## ADR-029 — One canonical NBER Summer Institute edition; scrape every sub-conference
+
+**Status:** accepted (2026-12-06)
+
+**Context.** The registry carried two series for the same NBER Summer Institute:
+`sic` (legacy full programme) and `nber-si` (a newer partial capture). `sic-2026`
+had 51 sessions / 640 papers; `nber-si-2026` had 49 sessions / 380 papers. The two
+covered the same Summer Institute, but the NBER copy included schedule rows and bare
+speaker names parsed as papers, and it dropped authors on many shared titles. The
+Summer Institute is not one programme: it is roughly 50 sub-conferences, each with
+its own printable agenda at `conference.nber.org/agenda/simple_printable?conf_id=...`.
+
+**Decision.**
+- Remove the duplicate `nber-si` series from `registry/conferences.yaml`; keep
+  `sic-2026` as the sole registered Summer Institute edition. The immutable raw
+  archive for `nber-si-2026` is retained as historical evidence but is no longer
+  registered or extracted.
+- Add `collect.nber`: it archives the Summer Institute index, every linked
+  sub-conference page (including the two research boot camps) and every printable
+  agenda. `sic-2026` now has 107 raw artifacts instead of 2 aggregate pages.
+- Add `extract.nber`: one archived agenda becomes one session, named exactly as NBER
+  prints it (for example `SI 2026 Development of the American Economy`). Paper
+  authors and discussants carry their own affiliations and roles.
+- Set the SIC minimum to 639 papers. The new extraction finds 52 sessions (48
+  programme meetings, 2 lectures and 2 boot camps) with 639 papers and 2,167 author
+  rows.
+- Lower the CEPRPS minimum from 63 to 62: one source row has no authors and cannot
+  satisfy the shared Document contract.
+- Repair the canonical database by a full replay from the raw archive, not by
+  deleting append-only rows. Re-import JEL classifications only where the edition
+  and normalized title still match (9,065 of 9,507 old rows; the rest were the removed
+  NBER duplicate and retitled SIC papers).
+- Regenerate normalization and the CSV export from the replayed database.
+
+**Consequences.**
+- The registry has 54 editions: 52 `extracted` and 2 `gone` (`csra-2026`,
+  `irmc-2026`). The database has 9,125 papers, 2,673 sessions and 18,624 author rows.
+- The export manifest has 63,214 rows across the same seven tables.
+- SIC now has per-sub-conference raw provenance and current titles. Its 104 retitled
+  papers were classified by a targeted run that reused the classifier's resume logic;
+  all 639 SIC papers now have a current JEL code. The other 17 unclassified rows are
+  legacy extraction artefacts (bare keynote-speaker names), not research papers.
+
+---
+
+## ADR-030 — Production serving: Supabase PostgreSQL + CDN JSON/HTML
+
+**Status:** accepted (2026-12-07) **[owner]**
+
+**Context.** The project moves from a local Streamlit pilot to an online website on a
+server. The owner chose Supabase (hosted PostgreSQL) as the serving database, and wants
+every visitor-invariant aggregate pre-computed and served from a CDN rather than
+recomputed per request. This supersedes the "no cloud" part of ADR-013 for *serving*
+only; the canonical build store remains the local SQLite file that the offline pipeline
+replays from `data/raw/`.
+
+**Decision.**
+- The canonical store stays SQLite; `make serve-build` (`python -m serve.build`) reads it
+  read-only and writes `data/serve/`:
+  - `postgres/` — `schema.sql` (tables, `citext`, `pg_trgm`, append-only + audit
+    triggers, all `v_*` views, the `mv_*` materialised views, a read-only role),
+    `load.sql` (`\copy` from `data/*.csv`), `verify.sql`.
+  - `json/` — pre-computed aggregates: `global_jel_baseline`, `institutions`,
+    `conferences`, `similar_conferences`, `jel`, `jel_by_conference`,
+    `home_deadlines`, gzipped `search_index`.
+  - `html/` — static home, institution, conference and JEL pages.
+  - `manifest.json` — sha256 + byte size for every artefact.
+- Convert SQLite idioms to PostgreSQL: `TEXT` timestamps → `timestamptz`, `INTEGER 0/1`
+  → `boolean`, `group_concat` → `string_agg`, `strftime` → `now()`, `AUTOINCREMENT` →
+  identity, alias keys → `citext` (so the case-variant duplicates SQLite allowed cannot
+  recur), `PRAGMA` statements dropped, triggers rewritten as PL/pgSQL.
+- Materialise only what is identical for every visitor (the `mv_*` list in the review):
+  global JEL baseline, per-institution and per-conference summaries/top-N/JEL profiles,
+  similar conferences (cosine on JEL level-2 shares), JEL pages, home deadlines and a
+  unified search index. Row-level drill-downs (multi-filter search, author history,
+  multi-JEL intersections, free-text, co-author overlap, live A-vs-B) stay as live
+  indexed SQL — combinatorial filters are not materialised.
+- Every output obeys the approved-only rule (`v_approved_match`) and is deterministic:
+  no wall-clock values inside content, all ordered collections sorted.
+
+**Consequences.**
+- The site can serve static JSON/HTML from a CDN with ~0 DB round-trips for the common
+  pages, and Supabase only for live drill-downs and autocomplete (`pg_trgm`).
+- Two schemas now exist (SQLite build, PostgreSQL serve); both are generated from the
+  same migrations and views, and a `serve-check` gate asserts the PostgreSQL DDL is
+  free of SQLite-only constructs.
+- All `paper_jel` gaps are closed by the model: the 17 remaining artefacts (bare
+  speaker names, short posters) are classified by `pplx-decider-v1.3`. The
+  `classify.inferred` rules remain only as an offline fallback that fires when no API
+  key is present (`--only-if-no-key`), never to replace a model decision.

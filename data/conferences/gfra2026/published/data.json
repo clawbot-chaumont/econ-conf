@@ -1,0 +1,1871 @@
+{
+  "conference": {
+    "name": "Green Finance Research Advances",
+    "short_name": "GFRA",
+    "year": 2026,
+    "start_date": "2026-12-08",
+    "end_date": "2026-12-09",
+    "location": "Paris, France",
+    "conference_id": "gfra-2026"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-06T01:30:18.189394+00:00",
+    "source_url": "https://green-finance-research-advances-2026.org/",
+    "program_available": true,
+    "program_type": "html_agenda",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.program_suite",
+      "extractor_version": "0.1.0",
+      "sessions": 15,
+      "papers": 34,
+      "participants": 54,
+      "affiliation_coverage": 0.7593
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "Keynote",
+      "papers": [
+        {
+          "title": "Valuing Nature in a Changing Climate: Biodiversity, Resilience and Long-Term Finance",
+          "authors": [
+            "Ben Groom"
+          ],
+          "author_ids": [
+            "person_0ef667f6bae2ba5b49dc"
+          ],
+          "author_institutions": {
+            "Ben Groom": [
+              "University of Exeter"
+            ]
+          },
+          "presenter": "Ben Groom",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_1e927f411f6da455445e",
+          "time": null
+        }
+      ],
+      "chair": "Cristina Penasco",
+      "chair_institutions": [],
+      "date": "2026-12-09",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_87c164a08a665453a126"
+    },
+    {
+      "session_title": "Roundtable 1",
+      "papers": [
+        {
+          "title": "Modelling Nature-Related Risks: From Ecosystem Dependencies to Financial Impacts",
+          "authors": [
+            "Enrique Serrano Rodriguez",
+            "Gauthier Vermandel",
+            "Imène Ben Rejeb Mzah",
+            "Guillaume Wahl"
+          ],
+          "author_ids": [
+            "person_d0c9f72dc60eb89b8383",
+            "person_86b52eb862170382e806",
+            "person_9921f9fa654e92f790e3",
+            "person_c77c1cfbd0212db666d3"
+          ],
+          "author_institutions": {
+            "Enrique Serrano Rodriguez": [
+              "Centre for Economic Transition Expertise (CETEx)",
+              "London School of Economics (LSE)"
+            ],
+            "Gauthier Vermandel": [
+              "École Polytechnique"
+            ],
+            "Imène Ben Rejeb Mzah": [
+              "BNP Paribas Group"
+            ],
+            "Guillaume Wahl": [
+              "WWF France"
+            ]
+          },
+          "presenter": "Enrique Serrano Rodriguez",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_38cc66f954db5528c520",
+          "time": null
+        }
+      ],
+      "chair": "Elise Kremer",
+      "chair_institutions": [],
+      "date": "2026-12-09",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_edd82eb2081affffe404"
+    },
+    {
+      "session_title": "Corporate Environmental Disclosure and Reporting",
+      "papers": [
+        {
+          "title": "Where Disclosure Binds: Entity-Level Obligations and Product-Level Reporting",
+          "authors": [
+            "Carmelo Latino",
+            "Loriana Pelizzon"
+          ],
+          "author_ids": [
+            "person_ab3028e2b4b4232e5785",
+            "person_0e811735ed05e9589ef7"
+          ],
+          "author_institutions": {
+            "Carmelo Latino": [
+              "University of Hamburg"
+            ],
+            "Loriana Pelizzon": [
+              "SAFE"
+            ]
+          },
+          "presenter": "Carmelo Latino",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_0c8edbe16f639d6ec698",
+          "time": null
+        },
+        {
+          "title": "Real effects of suppliers’ environmental and social impact disclosure",
+          "authors": [
+            "Lucas Mahieux"
+          ],
+          "author_ids": [
+            "person_29d1b072f2cf79fac65e"
+          ],
+          "author_institutions": {
+            "Lucas Mahieux": [
+              "Tilburg University"
+            ]
+          },
+          "presenter": "Lucas Mahieux",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_cf0bf074b5b1ab4db8c8",
+          "time": null
+        },
+        {
+          "title": "Green to be Seen and Strategic Environmental Disclosure",
+          "authors": [
+            "Silvia Rossetto"
+          ],
+          "author_ids": [
+            "person_47f32f45e732b25a8958"
+          ],
+          "author_institutions": {
+            "Silvia Rossetto": [
+              "Toulouse School of Economics"
+            ]
+          },
+          "presenter": "Silvia Rossetto",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_792b8671766b5e78fd28",
+          "time": null
+        }
+      ],
+      "chair": "Paul Vertier",
+      "chair_institutions": [],
+      "date": "2026-12-09",
+      "time": "None - None",
+      "room": "Auditorium",
+      "venue": null,
+      "session_id": "session_57d5cb6661c26d6006b7"
+    },
+    {
+      "session_title": "Nature, Biodiversity and Finance",
+      "papers": [
+        {
+          "title": "Speaking of Nature: Central Bank Communication Beyond Climate",
+          "authors": [
+            "Elise Kremer"
+          ],
+          "author_ids": [
+            "person_ee3e285ee910a0c29af2"
+          ],
+          "author_institutions": {
+            "Elise Kremer": [
+              "Banque de France"
+            ]
+          },
+          "presenter": "Elise Kremer",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_c771634062c481b0f28c",
+          "time": null
+        },
+        {
+          "title": "Simplifying Nature Away? Ex-Ante Evidence on the EFRAG ESRS Cuts from Three Years of European Nature Disclosures",
+          "authors": [
+            "Jochen Krimphoff"
+          ],
+          "author_ids": [
+            "person_0e91cc571e3fd96830b1"
+          ],
+          "author_institutions": {
+            "Jochen Krimphoff": [
+              "WWF – World Wide Fund for Nature",
+              "Greening Financial Regulation Initiative – GFRI"
+            ]
+          },
+          "presenter": "Jochen Krimphoff",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_fb9c0901b2a21c6fad8f",
+          "time": null
+        },
+        {
+          "title": "Blended Finance for Biodiversity Conservation",
+          "authors": [
+            "Davide Stocco"
+          ],
+          "author_ids": [
+            "person_a0aa94005076f849c804"
+          ],
+          "author_institutions": {
+            "Davide Stocco": [
+              "JRC- European Commission"
+            ]
+          },
+          "presenter": "Davide Stocco",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_2095408c7fde73a2bd1b",
+          "time": null
+        }
+      ],
+      "chair": "Romain Svartzman",
+      "chair_institutions": [],
+      "date": "2026-12-09",
+      "time": "None - None",
+      "room": "Room 4",
+      "venue": null,
+      "session_id": "session_76c0a22ddcf3ab171443"
+    },
+    {
+      "session_title": "Sustainable Debt Markets and Asset Pricing",
+      "papers": [
+        {
+          "title": "Do Sustainability Penalties Matter for Success? Evidence from Sustainability-Linked Bonds",
+          "authors": [
+            "Aleksandra Filippova"
+          ],
+          "author_ids": [
+            "person_58e8eb0cc42f847369be"
+          ],
+          "author_institutions": {
+            "Aleksandra Filippova": [
+              "University of Geneva",
+              "Geneva Finance Research Institute – GFRI",
+              "Swiss Finance Institute – SFI"
+            ]
+          },
+          "presenter": "Aleksandra Filippova",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_77cad3b101d86d550afe",
+          "time": null
+        },
+        {
+          "title": "The Reversal of the Green Bond Premium",
+          "authors": [
+            "Laura Wollny"
+          ],
+          "author_ids": [
+            "person_79e81404215f8423e0d4"
+          ],
+          "author_institutions": {
+            "Laura Wollny": [
+              "Utrech University"
+            ]
+          },
+          "presenter": "Laura Wollny",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_a653e5f9ae13516fec1c",
+          "time": null
+        },
+        {
+          "title": "Mutual Funds’ Appetite for Sustainability in European Auto ABS",
+          "authors": [
+            "Carmelo Latino",
+            "Loriana Pelizzon"
+          ],
+          "author_ids": [
+            "person_ab3028e2b4b4232e5785",
+            "person_0e811735ed05e9589ef7"
+          ],
+          "author_institutions": {
+            "Carmelo Latino": [
+              "University of Hamburg"
+            ],
+            "Loriana Pelizzon": [
+              "SAFE"
+            ]
+          },
+          "presenter": "Carmelo Latino",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_aae003628b26874ea04d",
+          "time": null
+        }
+      ],
+      "chair": "David Zerbib",
+      "chair_institutions": [],
+      "date": "2026-12-09",
+      "time": "None - None",
+      "room": "Auditorium",
+      "venue": null,
+      "session_id": "session_8705b7180da5fe0e050d"
+    },
+    {
+      "session_title": "Energy Transition, Critical Materials and Technology",
+      "papers": [
+        {
+          "title": "Measuring Critical Raw Material Dependence",
+          "authors": [
+            "Lishu Zhang"
+          ],
+          "author_ids": [
+            "person_c404abf54ee9755acc02"
+          ],
+          "author_institutions": {
+            "Lishu Zhang": [
+              "CREST & ENSAE",
+              "Tilburg University"
+            ]
+          },
+          "presenter": "Lishu Zhang",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_68045a5c67babc2ccc2b",
+          "time": null
+        },
+        {
+          "title": "The Carbon Cost of Computing: AI, Data Externalities, and Climate Policy",
+          "authors": [
+            "Julia M. Schmidt"
+          ],
+          "author_ids": [
+            "person_85dd45b0b4d4c3b0cfce"
+          ],
+          "author_institutions": {
+            "Julia M. Schmidt": [
+              "Université Paris Dauphine – PSL"
+            ]
+          },
+          "presenter": "Julia M. Schmidt",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_2bc2988262c5c52742f5",
+          "time": null
+        },
+        {
+          "title": "Green Silence: Double machine learning \\\\ carbon emissions under sample selection bias",
+          "authors": [
+            "Abraham Lioui"
+          ],
+          "author_ids": [
+            "person_eb62582238b6001a20f6"
+          ],
+          "author_institutions": {
+            "Abraham Lioui": [
+              "EDHEC Business School"
+            ]
+          },
+          "presenter": "Abraham Lioui",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_a7809071cfe634fb8573",
+          "time": null
+        }
+      ],
+      "chair": "Cristina Peñasco",
+      "chair_institutions": [],
+      "date": "2026-12-09",
+      "time": "None - None",
+      "room": "Room 4",
+      "venue": null,
+      "session_id": "session_57267c2ace7b954e4ff0"
+    },
+    {
+      "session_title": "Roundtable 2",
+      "papers": [
+        {
+          "title": "Physical Climate Risk and Financial Resilience: From Measurement to Action",
+          "authors": [
+            "Paul Vigneron",
+            "Arjun Mahalingam",
+            "Anastasia Paris",
+            "Elena Maksimovich",
+            "Jean Boissinot"
+          ],
+          "author_ids": [
+            "person_e4b001b8914062d1ec90",
+            "person_02d3eb33c486dd9a4c69",
+            "person_2b72f4deaaf723f35937",
+            "person_d9269ce60382e6f68b07",
+            "person_07609d320c7f0e1d967f"
+          ],
+          "author_institutions": {
+            "Paul Vigneron": [
+              "PHD",
+              "Fondation PARC"
+            ],
+            "Arjun Mahalingam": [
+              "Head of Risk Centre",
+              "United Nations Environment Programme Finance Initiative (UNEP FI)"
+            ],
+            "Anastasia Paris": [
+              "Head of ESG performance",
+              "Crédit Agricole Group"
+            ],
+            "Elena Maksimovich": [
+              "CTO Everloop"
+            ],
+            "Jean Boissinot": [
+              "ACPR"
+            ]
+          },
+          "presenter": "Paul Vigneron",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_3f0fba286f21867ae1b0",
+          "time": null
+        }
+      ],
+      "chair": "Stephane Voisin",
+      "chair_institutions": [],
+      "date": "2026-12-09",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_21c90f44605c44d05e45"
+    },
+    {
+      "session_title": "Climate Policy, Sovereign Finance and Expectations",
+      "papers": [
+        {
+          "title": "The Propagation of Environmental Risk Through Production Networks: Borrowing Cost Effects",
+          "authors": [
+            "Elisa Luciano"
+          ],
+          "author_ids": [
+            "person_e26c3e2dabd8322c008c"
+          ],
+          "author_institutions": {
+            "Elisa Luciano": [
+              "University of Turin",
+              "CCA & Bachelier Institute"
+            ]
+          },
+          "presenter": "Elisa Luciano",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_95ce7709dddbc16fc4a7",
+          "time": null
+        },
+        {
+          "title": "Uncertain Climate Policy as a Source of Macro-Financial Shocks: Evidence from Carbon Futures Volatility",
+          "authors": [
+            "Serena Ionta"
+          ],
+          "author_ids": [
+            "person_1b4c8eff705d5e059c37"
+          ],
+          "author_institutions": {
+            "Serena Ionta": [
+              "Bocconi University",
+              "Baffi Centre"
+            ]
+          },
+          "presenter": "Serena Ionta",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_7a959320c3d5cda66c51",
+          "time": null
+        },
+        {
+          "title": "Climate Change, Carbon Pricing and Household Inflation Expectations",
+          "authors": [
+            "Marie Jézéquel-Royer"
+          ],
+          "author_ids": [
+            "person_e5e29a53188fda2ffe84"
+          ],
+          "author_institutions": {
+            "Marie Jézéquel-Royer": [
+              "Université d’Orléans"
+            ]
+          },
+          "presenter": "Marie Jézéquel-Royer",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_07e62671e5d069ddad9d",
+          "time": null
+        }
+      ],
+      "chair": "Sofia Semik",
+      "chair_institutions": [],
+      "date": "2026-12-09",
+      "time": "None - None",
+      "room": "Auditorium",
+      "venue": null,
+      "session_id": "session_d0cd45cb515e7da0f538"
+    },
+    {
+      "session_title": "Sustainable Investment, Investor Beliefs and Stewardship",
+      "papers": [
+        {
+          "title": "From Proposal to Commitment: The Life Cycle of Climate Shareholder Activism",
+          "authors": [
+            "Victor Saint-Jean"
+          ],
+          "author_ids": [
+            "person_660de53189c5b0ec8926"
+          ],
+          "author_institutions": {
+            "Victor Saint-Jean": [
+              "ESSEC Business School"
+            ]
+          },
+          "presenter": "Victor Saint-Jean",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_2c5ec2670c1ddb310f1a",
+          "time": null
+        },
+        {
+          "title": "Belief Dispersion, Climate Risks, and Returns on Sustainable Investing",
+          "authors": [
+            "Yrjo Koskinen"
+          ],
+          "author_ids": [
+            "person_5af7093542b7c91d9cb1"
+          ],
+          "author_institutions": {
+            "Yrjo Koskinen": [
+              "University of Calgary"
+            ]
+          },
+          "presenter": "Yrjo Koskinen",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_f679a2ec25893f965541",
+          "time": null
+        },
+        {
+          "title": "Making SRI Visible: Label Salience, Fund Supply, and ESG Quality.",
+          "authors": [
+            "Jean-Stephane Mesonnier"
+          ],
+          "author_ids": [
+            "person_0a31d017210e95f139f9"
+          ],
+          "author_institutions": {
+            "Jean-Stephane Mesonnier": [
+              "Banque de France",
+              "Sciences Po"
+            ]
+          },
+          "presenter": "Jean-Stephane Mesonnier",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_f7b248c3ae797a4d649a",
+          "time": null
+        }
+      ],
+      "chair": "Elise Gourier",
+      "chair_institutions": [],
+      "date": "2026-12-09",
+      "time": "None - None",
+      "room": "Room 4",
+      "venue": null,
+      "session_id": "session_2321788700823ae5968b"
+    },
+    {
+      "session_title": "Physical Climate Risks: Firm Outcomes and Spatial Effects",
+      "papers": [
+        {
+          "title": "The Impact of Floods on Firm Performance and Relocation",
+          "authors": [
+            "Chloé Zapha"
+          ],
+          "author_ids": [
+            "person_245366f489ee2cefed65"
+          ],
+          "author_institutions": {
+            "Chloé Zapha": [
+              "Banque de France"
+            ]
+          },
+          "presenter": "Chloé Zapha",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_a54898336258e2b7025d",
+          "time": null
+        },
+        {
+          "title": "The Macroeconomic Effects and Spatial Propagation of Extreme Weather Events",
+          "authors": [
+            "Hélia Costa"
+          ],
+          "author_ids": [
+            "person_f9fcca556a5879003246"
+          ],
+          "author_institutions": {
+            "Hélia Costa": [
+              "OECD"
+            ]
+          },
+          "presenter": "Hélia Costa",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_050c8be5bce8a256a81f",
+          "time": null
+        },
+        {
+          "title": "Shake it till you strand it? Economic assessment of clay shrinkage-swelling risk in a warming France.",
+          "authors": [
+            "Edouard Civel"
+          ],
+          "author_ids": [
+            "person_e4019c16e1efd2719f2d"
+          ],
+          "author_institutions": {
+            "Edouard Civel": [
+              "Edhec Business School"
+            ]
+          },
+          "presenter": "Edouard Civel",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_3db34a7fdf6885ba424c",
+          "time": null
+        }
+      ],
+      "chair": "Lionel Melin",
+      "chair_institutions": [],
+      "date": "2026-12-09",
+      "time": "None - None",
+      "room": "Auditorium",
+      "venue": null,
+      "session_id": "session_c8d243891d579d189abe"
+    },
+    {
+      "session_title": "Climate Policies and Credit Pricing",
+      "papers": [
+        {
+          "title": "Prudential Regulation and Transition Risk: Evidence from Bank Lending and Firm Emissions",
+          "authors": [
+            "Fulvia Marotta"
+          ],
+          "author_ids": [
+            "person_322417c119f92bc70861"
+          ],
+          "author_institutions": {
+            "Fulvia Marotta": [
+              "DNB"
+            ]
+          },
+          "presenter": "Fulvia Marotta",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_9c1e9752a84b4df591cf",
+          "time": null
+        },
+        {
+          "title": "Climate Risk Spillovers and Sovereign Financing",
+          "authors": [
+            "Lukas Rischen"
+          ],
+          "author_ids": [
+            "person_9ade7ff06c113305d1a0"
+          ],
+          "author_institutions": {
+            "Lukas Rischen": [
+              "Humboldt University Berlin"
+            ]
+          },
+          "presenter": "Lukas Rischen",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_9410bfc0ebb3d784bb8c",
+          "time": null
+        },
+        {
+          "title": "Financing the Energy Transition: Credit Allocation and Lender Expertise after the Inflation Reduction Act",
+          "authors": [
+            "Yuni Xiong"
+          ],
+          "author_ids": [
+            "person_c83515be04f814cdf265"
+          ],
+          "author_institutions": {
+            "Yuni Xiong": [
+              "Frankfurt School of Finance & Management"
+            ]
+          },
+          "presenter": "Yuni Xiong",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_80d95c9157a485a452e4",
+          "time": null
+        }
+      ],
+      "chair": "Antoine Mandel",
+      "chair_institutions": [],
+      "date": "2026-12-09",
+      "time": "None - None",
+      "room": "Room 4",
+      "venue": null,
+      "session_id": "session_684a606c1a9478d8aec4"
+    },
+    {
+      "session_title": "Keynote",
+      "papers": [
+        {
+          "title": "Physical Climate Risks in the Power Sector",
+          "authors": [
+            "Natalia Fabra"
+          ],
+          "author_ids": [
+            "person_fb580d8c6961cd01e92e"
+          ],
+          "author_institutions": {
+            "Natalia Fabra": [
+              "CEMFI"
+            ]
+          },
+          "presenter": "Natalia Fabra",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_d0149b624eb43432668c",
+          "time": null
+        }
+      ],
+      "chair": "Peter Tankov",
+      "chair_institutions": [],
+      "date": "2026-12-09",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_d6180c7d5a9538e14fa3"
+    },
+    {
+      "session_title": "Energy shocks",
+      "papers": [
+        {
+          "title": "Energy Shocks, Employment Response, and Heterogeneous Credit Access",
+          "authors": [
+            "Costanza Tomaselli"
+          ],
+          "author_ids": [
+            "person_1566ca60152c70803d50"
+          ],
+          "author_institutions": {
+            "Costanza Tomaselli": [
+              "Imperial College London"
+            ]
+          },
+          "presenter": "Costanza Tomaselli",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_dee62db2ec92c047e620",
+          "time": null
+        },
+        {
+          "title": "Do Energy Shocks Create Incentives for the Low-Carbon Transition?",
+          "authors": [
+            "Frédéric Vinas"
+          ],
+          "author_ids": [
+            "person_fe877bdeda913f3286af"
+          ],
+          "author_institutions": {
+            "Frédéric Vinas": [
+              "Banque de France"
+            ]
+          },
+          "presenter": "Frédéric Vinas",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_f4059fcd3f0d7b76c2c0",
+          "time": null
+        }
+      ],
+      "chair": "Guillaume Gaulier",
+      "chair_institutions": [],
+      "date": "2026-12-09",
+      "time": "None - None",
+      "room": "Auditorium",
+      "venue": null,
+      "session_id": "session_f6c5e05b5680d86a79f3"
+    },
+    {
+      "session_title": "Portfolio Decarbonisation and Sustainability Information",
+      "papers": [
+        {
+          "title": "Optimal portfolio choice under green transition timing risk",
+          "authors": [
+            "Emma Kroell"
+          ],
+          "author_ids": [
+            "person_cb8dd6e0bb9a0ef09d34"
+          ],
+          "author_institutions": {
+            "Emma Kroell": [
+              "University of Copenhagen"
+            ]
+          },
+          "presenter": "Emma Kroell",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_896b07919dc1f024c1d9",
+          "time": null
+        },
+        {
+          "title": "Portfolio Decarbonization under Incomplete Carbon and Transition Information",
+          "authors": [
+            "Ruben Haalebos"
+          ],
+          "author_ids": [
+            "person_2984f25c107aa946fe05"
+          ],
+          "author_institutions": {
+            "Ruben Haalebos": [
+              "CREST",
+              "ENSAE",
+              "IP Paris",
+              "EDF"
+            ]
+          },
+          "presenter": "Ruben Haalebos",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_7ad6b20d78446847da74",
+          "time": null
+        }
+      ],
+      "chair": "Peter Tankov",
+      "chair_institutions": [],
+      "date": "2026-12-09",
+      "time": "None - None",
+      "room": "Room 5",
+      "venue": null,
+      "session_id": "session_81be225bc14f7065089f"
+    },
+    {
+      "session_title": "Extreme Weather: Industrial and Macroeconomic Spillovers",
+      "papers": [
+        {
+          "title": "Impacts of droughts on industrial production",
+          "authors": [
+            "Thibaut Tarabbia"
+          ],
+          "author_ids": [
+            "person_b0a9d33be4b0193e85d5"
+          ],
+          "author_institutions": {
+            "Thibaut Tarabbia": [
+              "Paris School of Economics"
+            ]
+          },
+          "presenter": "Thibaut Tarabbia",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_e74b1410865fdf6b18dc",
+          "time": null
+        },
+        {
+          "title": "Growth-at-Risk under Climate Change Stress: Empirical Insights from Albania",
+          "authors": [
+            "Gerti Shijaku"
+          ],
+          "author_ids": [
+            "person_e150173a2ecc2168031a"
+          ],
+          "author_institutions": {
+            "Gerti Shijaku": [
+              "Bank of Albania"
+            ]
+          },
+          "presenter": "Gerti Shijaku",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_ecd294787dfe58137be9",
+          "time": null
+        }
+      ],
+      "chair": "Stéphane Dees",
+      "chair_institutions": [],
+      "date": "2026-12-09",
+      "time": "None - None",
+      "room": "Room 4",
+      "venue": null,
+      "session_id": "session_5d36c05444411e96e5ea"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Abraham Lioui",
+      "institution": "EDHEC Business School",
+      "is_presenter": true,
+      "papers": [
+        "Green Silence: Double machine learning \\\\ carbon emissions under sample selection bias"
+      ],
+      "institution_raw": "EDHEC Business School",
+      "institutions": [
+        "EDHEC Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_eb62582238b6001a20f6"
+    },
+    {
+      "name": "Aleksandra Filippova",
+      "institution": [
+        "University of Geneva",
+        "Geneva Finance Research Institute – GFRI",
+        "Swiss Finance Institute – SFI"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Do Sustainability Penalties Matter for Success? Evidence from Sustainability-Linked Bonds"
+      ],
+      "institution_raw": [
+        "University of Geneva",
+        "Geneva Finance Research Institute – GFRI",
+        "Swiss Finance Institute – SFI"
+      ],
+      "institutions": [
+        "University of Geneva",
+        "Geneva Finance Research Institute – GFRI",
+        "Swiss Finance Institute – SFI"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_58e8eb0cc42f847369be"
+    },
+    {
+      "name": "Anastasia Paris",
+      "institution": [
+        "Head of ESG performance",
+        "Crédit Agricole Group"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Physical Climate Risk and Financial Resilience: From Measurement to Action"
+      ],
+      "institution_raw": [
+        "Head of ESG performance",
+        "Crédit Agricole Group"
+      ],
+      "institutions": [
+        "Head of ESG performance",
+        "Crédit Agricole Group"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_2b72f4deaaf723f35937"
+    },
+    {
+      "name": "Antoine Mandel",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_84d9697f0bdde140586e"
+    },
+    {
+      "name": "Arjun Mahalingam",
+      "institution": [
+        "Head of Risk Centre",
+        "United Nations Environment Programme Finance Initiative (UNEP FI)"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Physical Climate Risk and Financial Resilience: From Measurement to Action"
+      ],
+      "institution_raw": [
+        "Head of Risk Centre",
+        "United Nations Environment Programme Finance Initiative (UNEP FI)"
+      ],
+      "institutions": [
+        "Head of Risk Centre",
+        "United Nations Environment Programme Finance Initiative (UNEP FI)"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_02d3eb33c486dd9a4c69"
+    },
+    {
+      "name": "Ben Groom",
+      "institution": "University of Exeter",
+      "is_presenter": true,
+      "papers": [
+        "Valuing Nature in a Changing Climate: Biodiversity, Resilience and Long-Term Finance"
+      ],
+      "institution_raw": "University of Exeter",
+      "institutions": [
+        "University of Exeter"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_0ef667f6bae2ba5b49dc"
+    },
+    {
+      "name": "Carmelo Latino",
+      "institution": "University of Hamburg",
+      "is_presenter": true,
+      "papers": [
+        "Where Disclosure Binds: Entity-Level Obligations and Product-Level Reporting",
+        "Mutual Funds’ Appetite for Sustainability in European Auto ABS"
+      ],
+      "institution_raw": "University of Hamburg",
+      "institutions": [
+        "University of Hamburg"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ab3028e2b4b4232e5785"
+    },
+    {
+      "name": "Chloé Zapha",
+      "institution": "Banque de France",
+      "is_presenter": true,
+      "papers": [
+        "The Impact of Floods on Firm Performance and Relocation"
+      ],
+      "institution_raw": "Banque de France",
+      "institutions": [
+        "Banque de France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_245366f489ee2cefed65"
+    },
+    {
+      "name": "Costanza Tomaselli",
+      "institution": "Imperial College London",
+      "is_presenter": true,
+      "papers": [
+        "Energy Shocks, Employment Response, and Heterogeneous Credit Access"
+      ],
+      "institution_raw": "Imperial College London",
+      "institutions": [
+        "Imperial College London"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_1566ca60152c70803d50"
+    },
+    {
+      "name": "Cristina Penasco",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_454cb3d0626a43115fc5"
+    },
+    {
+      "name": "Cristina Peñasco",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_621e3b6e35bc7c4d06e5"
+    },
+    {
+      "name": "David Zerbib",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_adc33a2d858bde022a1e"
+    },
+    {
+      "name": "Davide Stocco",
+      "institution": "JRC- European Commission",
+      "is_presenter": true,
+      "papers": [
+        "Blended Finance for Biodiversity Conservation"
+      ],
+      "institution_raw": "JRC- European Commission",
+      "institutions": [
+        "JRC- European Commission"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_a0aa94005076f849c804"
+    },
+    {
+      "name": "Edouard Civel",
+      "institution": "Edhec Business School",
+      "is_presenter": true,
+      "papers": [
+        "Shake it till you strand it? Economic assessment of clay shrinkage-swelling risk in a warming France."
+      ],
+      "institution_raw": "Edhec Business School",
+      "institutions": [
+        "Edhec Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e4019c16e1efd2719f2d"
+    },
+    {
+      "name": "Elena Maksimovich",
+      "institution": "CTO Everloop",
+      "is_presenter": false,
+      "papers": [
+        "Physical Climate Risk and Financial Resilience: From Measurement to Action"
+      ],
+      "institution_raw": "CTO Everloop",
+      "institutions": [
+        "CTO Everloop"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_d9269ce60382e6f68b07"
+    },
+    {
+      "name": "Elisa Luciano",
+      "institution": [
+        "University of Turin",
+        "CCA & Bachelier Institute"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "The Propagation of Environmental Risk Through Production Networks: Borrowing Cost Effects"
+      ],
+      "institution_raw": [
+        "University of Turin",
+        "CCA & Bachelier Institute"
+      ],
+      "institutions": [
+        "University of Turin",
+        "CCA & Bachelier Institute"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e26c3e2dabd8322c008c"
+    },
+    {
+      "name": "Elise Gourier",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_3397be2f8c450d0bffed"
+    },
+    {
+      "name": "Elise Kremer",
+      "institution": "Banque de France",
+      "is_presenter": true,
+      "papers": [
+        "Speaking of Nature: Central Bank Communication Beyond Climate"
+      ],
+      "institution_raw": "Banque de France",
+      "institutions": [
+        "Banque de France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_ee3e285ee910a0c29af2"
+    },
+    {
+      "name": "Emma Kroell",
+      "institution": "University of Copenhagen",
+      "is_presenter": true,
+      "papers": [
+        "Optimal portfolio choice under green transition timing risk"
+      ],
+      "institution_raw": "University of Copenhagen",
+      "institutions": [
+        "University of Copenhagen"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_cb8dd6e0bb9a0ef09d34"
+    },
+    {
+      "name": "Enrique Serrano Rodriguez",
+      "institution": [
+        "Centre for Economic Transition Expertise (CETEx)",
+        "London School of Economics (LSE)"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Modelling Nature-Related Risks: From Ecosystem Dependencies to Financial Impacts"
+      ],
+      "institution_raw": [
+        "Centre for Economic Transition Expertise (CETEx)",
+        "London School of Economics (LSE)"
+      ],
+      "institutions": [
+        "Centre for Economic Transition Expertise (CETEx)",
+        "London School of Economics (LSE)"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d0c9f72dc60eb89b8383"
+    },
+    {
+      "name": "Frédéric Vinas",
+      "institution": "Banque de France",
+      "is_presenter": true,
+      "papers": [
+        "Do Energy Shocks Create Incentives for the Low-Carbon Transition?"
+      ],
+      "institution_raw": "Banque de France",
+      "institutions": [
+        "Banque de France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_fe877bdeda913f3286af"
+    },
+    {
+      "name": "Fulvia Marotta",
+      "institution": "DNB",
+      "is_presenter": true,
+      "papers": [
+        "Prudential Regulation and Transition Risk: Evidence from Bank Lending and Firm Emissions"
+      ],
+      "institution_raw": "DNB",
+      "institutions": [
+        "DNB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_322417c119f92bc70861"
+    },
+    {
+      "name": "Gauthier Vermandel",
+      "institution": "École Polytechnique",
+      "is_presenter": false,
+      "papers": [
+        "Modelling Nature-Related Risks: From Ecosystem Dependencies to Financial Impacts"
+      ],
+      "institution_raw": "École Polytechnique",
+      "institutions": [
+        "École Polytechnique"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_86b52eb862170382e806"
+    },
+    {
+      "name": "Gerti Shijaku",
+      "institution": "Bank of Albania",
+      "is_presenter": true,
+      "papers": [
+        "Growth-at-Risk under Climate Change Stress: Empirical Insights from Albania"
+      ],
+      "institution_raw": "Bank of Albania",
+      "institutions": [
+        "Bank of Albania"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e150173a2ecc2168031a"
+    },
+    {
+      "name": "Guillaume Gaulier",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_5306ea56b41256ca4714"
+    },
+    {
+      "name": "Guillaume Wahl",
+      "institution": "WWF France",
+      "is_presenter": false,
+      "papers": [
+        "Modelling Nature-Related Risks: From Ecosystem Dependencies to Financial Impacts"
+      ],
+      "institution_raw": "WWF France",
+      "institutions": [
+        "WWF France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_c77c1cfbd0212db666d3"
+    },
+    {
+      "name": "Hélia Costa",
+      "institution": "OECD",
+      "is_presenter": true,
+      "papers": [
+        "The Macroeconomic Effects and Spatial Propagation of Extreme Weather Events"
+      ],
+      "institution_raw": "OECD",
+      "institutions": [
+        "OECD"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f9fcca556a5879003246"
+    },
+    {
+      "name": "Imène Ben Rejeb Mzah",
+      "institution": "BNP Paribas Group",
+      "is_presenter": false,
+      "papers": [
+        "Modelling Nature-Related Risks: From Ecosystem Dependencies to Financial Impacts"
+      ],
+      "institution_raw": "BNP Paribas Group",
+      "institutions": [
+        "BNP Paribas Group"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_9921f9fa654e92f790e3"
+    },
+    {
+      "name": "Jean Boissinot",
+      "institution": "ACPR",
+      "is_presenter": false,
+      "papers": [
+        "Physical Climate Risk and Financial Resilience: From Measurement to Action"
+      ],
+      "institution_raw": "ACPR",
+      "institutions": [
+        "ACPR"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_07609d320c7f0e1d967f"
+    },
+    {
+      "name": "Jean-Stephane Mesonnier",
+      "institution": [
+        "Banque de France",
+        "Sciences Po"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Making SRI Visible: Label Salience, Fund Supply, and ESG Quality."
+      ],
+      "institution_raw": [
+        "Banque de France",
+        "Sciences Po"
+      ],
+      "institutions": [
+        "Banque de France",
+        "Sciences Po"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_0a31d017210e95f139f9"
+    },
+    {
+      "name": "Jochen Krimphoff",
+      "institution": [
+        "WWF – World Wide Fund for Nature",
+        "Greening Financial Regulation Initiative – GFRI"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Simplifying Nature Away? Ex-Ante Evidence on the EFRAG ESRS Cuts from Three Years of European Nature Disclosures"
+      ],
+      "institution_raw": [
+        "WWF – World Wide Fund for Nature",
+        "Greening Financial Regulation Initiative – GFRI"
+      ],
+      "institutions": [
+        "WWF – World Wide Fund for Nature",
+        "Greening Financial Regulation Initiative – GFRI"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_0e91cc571e3fd96830b1"
+    },
+    {
+      "name": "Julia M. Schmidt",
+      "institution": "Université Paris Dauphine – PSL",
+      "is_presenter": true,
+      "papers": [
+        "The Carbon Cost of Computing: AI, Data Externalities, and Climate Policy"
+      ],
+      "institution_raw": "Université Paris Dauphine – PSL",
+      "institutions": [
+        "Université Paris Dauphine – PSL"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_85dd45b0b4d4c3b0cfce"
+    },
+    {
+      "name": "Laura Wollny",
+      "institution": "Utrech University",
+      "is_presenter": true,
+      "papers": [
+        "The Reversal of the Green Bond Premium"
+      ],
+      "institution_raw": "Utrech University",
+      "institutions": [
+        "Utrech University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_79e81404215f8423e0d4"
+    },
+    {
+      "name": "Lionel Melin",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_12e526889fc20b069a74"
+    },
+    {
+      "name": "Lishu Zhang",
+      "institution": [
+        "CREST & ENSAE",
+        "Tilburg University"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Measuring Critical Raw Material Dependence"
+      ],
+      "institution_raw": [
+        "CREST & ENSAE",
+        "Tilburg University"
+      ],
+      "institutions": [
+        "CREST & ENSAE",
+        "Tilburg University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_c404abf54ee9755acc02"
+    },
+    {
+      "name": "Loriana Pelizzon",
+      "institution": "SAFE",
+      "is_presenter": true,
+      "papers": [
+        "Where Disclosure Binds: Entity-Level Obligations and Product-Level Reporting",
+        "Mutual Funds’ Appetite for Sustainability in European Auto ABS"
+      ],
+      "institution_raw": "SAFE",
+      "institutions": [
+        "SAFE"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_0e811735ed05e9589ef7"
+    },
+    {
+      "name": "Lucas Mahieux",
+      "institution": "Tilburg University",
+      "is_presenter": true,
+      "papers": [
+        "Real effects of suppliers’ environmental and social impact disclosure"
+      ],
+      "institution_raw": "Tilburg University",
+      "institutions": [
+        "Tilburg University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_29d1b072f2cf79fac65e"
+    },
+    {
+      "name": "Lukas Rischen",
+      "institution": "Humboldt University Berlin",
+      "is_presenter": true,
+      "papers": [
+        "Climate Risk Spillovers and Sovereign Financing"
+      ],
+      "institution_raw": "Humboldt University Berlin",
+      "institutions": [
+        "Humboldt University Berlin"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_9ade7ff06c113305d1a0"
+    },
+    {
+      "name": "Marie Jézéquel-Royer",
+      "institution": "Université d’Orléans",
+      "is_presenter": true,
+      "papers": [
+        "Climate Change, Carbon Pricing and Household Inflation Expectations"
+      ],
+      "institution_raw": "Université d’Orléans",
+      "institutions": [
+        "Université d’Orléans"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e5e29a53188fda2ffe84"
+    },
+    {
+      "name": "Natalia Fabra",
+      "institution": "CEMFI",
+      "is_presenter": true,
+      "papers": [
+        "Physical Climate Risks in the Power Sector"
+      ],
+      "institution_raw": "CEMFI",
+      "institutions": [
+        "CEMFI"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_fb580d8c6961cd01e92e"
+    },
+    {
+      "name": "Paul Vertier",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_c8eca48562ea8dd8d132"
+    },
+    {
+      "name": "Paul Vigneron",
+      "institution": [
+        "PHD",
+        "Fondation PARC"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Physical Climate Risk and Financial Resilience: From Measurement to Action"
+      ],
+      "institution_raw": [
+        "PHD",
+        "Fondation PARC"
+      ],
+      "institutions": [
+        "PHD",
+        "Fondation PARC"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e4b001b8914062d1ec90"
+    },
+    {
+      "name": "Peter Tankov",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_6c6cc2ffc78dddafff38"
+    },
+    {
+      "name": "Romain Svartzman",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_c726cb734f7ef15da6e9"
+    },
+    {
+      "name": "Ruben Haalebos",
+      "institution": [
+        "CREST",
+        "ENSAE",
+        "IP Paris",
+        "EDF"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Portfolio Decarbonization under Incomplete Carbon and Transition Information"
+      ],
+      "institution_raw": [
+        "CREST",
+        "ENSAE",
+        "IP Paris",
+        "EDF"
+      ],
+      "institutions": [
+        "CREST",
+        "ENSAE",
+        "IP Paris",
+        "EDF"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2984f25c107aa946fe05"
+    },
+    {
+      "name": "Serena Ionta",
+      "institution": [
+        "Bocconi University",
+        "Baffi Centre"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Uncertain Climate Policy as a Source of Macro-Financial Shocks: Evidence from Carbon Futures Volatility"
+      ],
+      "institution_raw": [
+        "Bocconi University",
+        "Baffi Centre"
+      ],
+      "institutions": [
+        "Bocconi University",
+        "Baffi Centre"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_1b4c8eff705d5e059c37"
+    },
+    {
+      "name": "Silvia Rossetto",
+      "institution": "Toulouse School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Green to be Seen and Strategic Environmental Disclosure"
+      ],
+      "institution_raw": "Toulouse School of Economics",
+      "institutions": [
+        "Toulouse School of Economics"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_47f32f45e732b25a8958"
+    },
+    {
+      "name": "Sofia Semik",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_a30c324b13dcef395adc"
+    },
+    {
+      "name": "Stephane Voisin",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_85833868b93a8598e9a0"
+    },
+    {
+      "name": "Stéphane Dees",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_9b13b0292387f29cc48e"
+    },
+    {
+      "name": "Thibaut Tarabbia",
+      "institution": "Paris School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Impacts of droughts on industrial production"
+      ],
+      "institution_raw": "Paris School of Economics",
+      "institutions": [
+        "Paris School of Economics"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_b0a9d33be4b0193e85d5"
+    },
+    {
+      "name": "Victor Saint-Jean",
+      "institution": "ESSEC Business School",
+      "is_presenter": true,
+      "papers": [
+        "From Proposal to Commitment: The Life Cycle of Climate Shareholder Activism"
+      ],
+      "institution_raw": "ESSEC Business School",
+      "institutions": [
+        "ESSEC Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_660de53189c5b0ec8926"
+    },
+    {
+      "name": "Yrjo Koskinen",
+      "institution": "University of Calgary",
+      "is_presenter": true,
+      "papers": [
+        "Belief Dispersion, Climate Risks, and Returns on Sustainable Investing"
+      ],
+      "institution_raw": "University of Calgary",
+      "institutions": [
+        "University of Calgary"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_5af7093542b7c91d9cb1"
+    },
+    {
+      "name": "Yuni Xiong",
+      "institution": "Frankfurt School of Finance & Management",
+      "is_presenter": true,
+      "papers": [
+        "Financing the Energy Transition: Credit Allocation and Lender Expertise after the Inflation Reduction Act"
+      ],
+      "institution_raw": "Frankfurt School of Finance & Management",
+      "institutions": [
+        "Frankfurt School of Finance & Management"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_c83515be04f814cdf265"
+    }
+  ]
+}

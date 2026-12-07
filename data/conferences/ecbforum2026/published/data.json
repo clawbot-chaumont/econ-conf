@@ -1,0 +1,1165 @@
+{
+  "conference": {
+    "name": "ECB Forum on Central Banking",
+    "short_name": "ECBFORUM",
+    "year": 2026,
+    "start_date": "2026-06-29",
+    "end_date": "2026-07-01",
+    "location": "Sintra, Portugal",
+    "conference_id": "ecbforum-2026"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-06T01:30:18.109158+00:00",
+    "source_url": "https://www.ecb.europa.eu/press/conferences/html/20260629_ecb_forum_on_central_banking.en.html",
+    "program_available": true,
+    "program_type": "html_agenda",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.program_suite",
+      "extractor_version": "0.1.0",
+      "sessions": 8,
+      "papers": 11,
+      "participants": 31,
+      "affiliation_coverage": 0.9355
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "Accelerating growth in Europe: innovation versus diffusion",
+      "papers": [
+        {
+          "title": "Rewiring Europe’s productivity framework: aligning investment, innovation, and diffusion",
+          "authors": [
+            "Bart Van Ark"
+          ],
+          "author_ids": [
+            "person_e793c4c2d40d09924709"
+          ],
+          "author_institutions": {
+            "Bart Van Ark": [
+              "Professor",
+              "University of Manchester"
+            ]
+          },
+          "presenter": "Bart Van Ark",
+          "discussant": "Monika Schnitzer",
+          "discussant_institutions": [
+            "Professor",
+            "University of Munich"
+          ],
+          "paper_id": "paper_f5e0c8485b884d04a700",
+          "time": null
+        }
+      ],
+      "chair": "Boris Vujčić",
+      "chair_institutions": [
+        "Vice-President",
+        "European Central Bank"
+      ],
+      "date": "2026-06-30",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_226ecd869fa22b3cc29e"
+    },
+    {
+      "session_title": "Regulatory cycles, stability risks and growth opportunities",
+      "papers": [
+        {
+          "title": "The stringency and complexity of post crisis bank regulation",
+          "authors": [
+            "Mariassunta Giannetti",
+            "Cameron Ellis",
+            "Chotibhak Jotikasthira"
+          ],
+          "author_ids": [
+            "person_283f408db95094c577ee",
+            "person_ed4eafe2c94921595081",
+            "person_550592a1c9424b081939"
+          ],
+          "author_institutions": {
+            "Mariassunta Giannetti": [
+              "Professor",
+              "Stockholm School of Economics"
+            ],
+            "Cameron Ellis": [
+              "Associate Professor",
+              "University of Iowa"
+            ],
+            "Chotibhak Jotikasthira": [
+              "Professor",
+              "Southern Methodist University"
+            ]
+          },
+          "presenter": "Mariassunta Giannetti",
+          "discussant": "Enrico Perotti",
+          "discussant_institutions": [
+            "Professor",
+            "University of Amsterdam"
+          ],
+          "paper_id": "paper_78cbb5c66e7a335de91d",
+          "time": null
+        }
+      ],
+      "chair": "Frank Elderson",
+      "chair_institutions": [
+        "Member of the Executive Board",
+        "Vice-Chair of the Supervisory Board",
+        "European Central Bank"
+      ],
+      "date": "2026-06-30",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_73cef132cd60fe15b97c"
+    },
+    {
+      "session_title": "Artificial intelligence and financial stability",
+      "papers": [
+        {
+          "title": "AI Trading in Financial Markets",
+          "authors": [
+            "Itay Goldstein"
+          ],
+          "author_ids": [
+            "person_96bfee35649ee1228d5f"
+          ],
+          "author_institutions": {
+            "Itay Goldstein": [
+              "Professor",
+              "University of Pennsylvania"
+            ]
+          },
+          "presenter": "Itay Goldstein",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_3c58bd6591738cc930f6",
+          "time": null
+        },
+        {
+          "title": "AI and Financial Stability: An Overview of Current Developments",
+          "authors": [
+            "Torsten Slok"
+          ],
+          "author_ids": [
+            "person_a8e297ad7886fa4db671"
+          ],
+          "author_institutions": {
+            "Torsten Slok": [
+              "Chief Economist",
+              "Apollo Global Management"
+            ]
+          },
+          "presenter": "Torsten Slok",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_4622945e0a44f97fa22c",
+          "time": null
+        }
+      ],
+      "chair": "Isabel Schnabel",
+      "chair_institutions": [
+        "Member of the Executive Board",
+        "European Central Bank"
+      ],
+      "date": "2026-06-30",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_e8888a7849fd0bf53cfd"
+    },
+    {
+      "session_title": "A conversation about artificial intelligence",
+      "papers": [
+        {
+          "title": "A conversation about artificial intelligence",
+          "authors": [
+            "Aaron Chatterji",
+            "Philip R. Lane"
+          ],
+          "author_ids": [
+            "person_42cd35a4fc1bac252015",
+            "person_284b955b1b4849eb437a"
+          ],
+          "author_institutions": {
+            "Aaron Chatterji": [
+              "Chief Economist",
+              "OpenAI",
+              "and Professor",
+              "Duke University"
+            ],
+            "Philip R. Lane": [
+              "Member of the Executive Board",
+              "European Central Bank"
+            ]
+          },
+          "presenter": "Aaron Chatterji",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_840c90c74ce61d493087",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-06-30",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_b50a2179010d15ec3419"
+    },
+    {
+      "session_title": "Migration: implications for productivity and growth in Europe",
+      "papers": [
+        {
+          "title": "The immigration impact on population, labor productivity, investments and TFP in OECD countries",
+          "authors": [
+            "Giovanni Peri",
+            "Gaetano Basso",
+            "Mitali R. Mathur"
+          ],
+          "author_ids": [
+            "person_4c33f7440fbfa5976fb2",
+            "person_9f1a4c04dc2c47826c8c",
+            "person_c2a2dc1ad6a3697676c0"
+          ],
+          "author_institutions": {
+            "Giovanni Peri": [
+              "Professor",
+              "University of California",
+              "Davis"
+            ],
+            "Gaetano Basso": [
+              "Economist",
+              "Banca d'Italia"
+            ],
+            "Mitali R. Mathur": [
+              "University of California",
+              "Davis"
+            ]
+          },
+          "presenter": "Giovanni Peri",
+          "discussant": "Hillel Rapoport",
+          "discussant_institutions": [
+            "Professor",
+            "Paris School of Economics"
+          ],
+          "paper_id": "paper_a2d1baec39c593e6dce0",
+          "time": null
+        }
+      ],
+      "chair": "Boris Vujčić",
+      "chair_institutions": [
+        "Vice-President",
+        "European Central Bank"
+      ],
+      "date": "2026-07-01",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_0f8e9afa1876fa788d05"
+    },
+    {
+      "session_title": "Tokenisation: challenges and opportunities when money, payments and financial transactions become digital",
+      "papers": [
+        {
+          "title": "A unified ledger in practice: lessons from Project Hangang",
+          "authors": [
+            "Hyun Song Shin",
+            "Jaemin Ryu",
+            "Joonyi Sung",
+            "Sung Guan Yun"
+          ],
+          "author_ids": [
+            "person_ffea4be856df3b21f5fa",
+            "person_aacf84938b26d02dd803",
+            "person_28b676313b10cfc3002b",
+            "person_bcd51621577d82822507"
+          ],
+          "author_institutions": {
+            "Hyun Song Shin": [
+              "Governor",
+              "Bank of Korea"
+            ],
+            "Jaemin Ryu": [],
+            "Joonyi Sung": [],
+            "Sung Guan Yun": [
+              "Bank of Korea"
+            ]
+          },
+          "presenter": "Hyun Song Shin",
+          "discussant": "Catherine Casamatta",
+          "discussant_institutions": [
+            "Toulouse School of Economics"
+          ],
+          "paper_id": "paper_ee8f55d19b2b3c00d9c6",
+          "time": null
+        }
+      ],
+      "chair": "Piero Cipollone",
+      "chair_institutions": [
+        "Member of the Executive Board",
+        "European Central Bank"
+      ],
+      "date": "2026-07-01",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_6ea8d04a2d8107494bb8"
+    },
+    {
+      "session_title": "Europe’s role in the new global trade landscape",
+      "papers": [
+        {
+          "title": "From Resilience to Growth: Opportunities for Latin America and the Caribbean",
+          "authors": [
+            "Laura Alfaro Maykall"
+          ],
+          "author_ids": [
+            "person_fe2359c7d84dd1571cf4"
+          ],
+          "author_institutions": {
+            "Laura Alfaro Maykall": [
+              "Chief Economist",
+              "Economic Counselor",
+              "Inter-American Development Bank"
+            ]
+          },
+          "presenter": "Laura Alfaro Maykall",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_465fdb48960ce8b37746",
+          "time": null
+        },
+        {
+          "title": "Supply Chain Resilience, Diversification and the Future of Trade Governance",
+          "authors": [
+            "Marion Jansen"
+          ],
+          "author_ids": [
+            "person_fef74b1898ac9635b8ac"
+          ],
+          "author_institutions": {
+            "Marion Jansen": [
+              "Director of the Trade",
+              "Agriculture Directorate",
+              "OECD"
+            ]
+          },
+          "presenter": "Marion Jansen",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_8dbe95dc841df5f71fec",
+          "time": null
+        },
+        {
+          "title": "Europe’s role in the new global trade landscape",
+          "authors": [
+            "Ralph Ossa"
+          ],
+          "author_ids": [
+            "person_02c3d1a4802b80d6597d"
+          ],
+          "author_institutions": {
+            "Ralph Ossa": [
+              "Professor",
+              "University of Zurich"
+            ]
+          },
+          "presenter": "Ralph Ossa",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_1efb179f1cead831fb90",
+          "time": null
+        }
+      ],
+      "chair": "Philip R. Lane",
+      "chair_institutions": [
+        "Member of the Executive Board",
+        "European Central Bank"
+      ],
+      "date": "2026-07-01",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_6e9c4a08c8537f0f07de"
+    },
+    {
+      "session_title": "Policy panel",
+      "papers": [
+        {
+          "title": "Policy panel",
+          "authors": [
+            "Andrew Bailey",
+            "Christine Lagarde",
+            "Tiff Macklem",
+            "Kevin Warsh"
+          ],
+          "author_ids": [
+            "person_0deb540e390c35d3f00a",
+            "person_facd1094deb36222c30f",
+            "person_c6cd92b4f80de809e69e",
+            "person_6603007b78644e789d79"
+          ],
+          "author_institutions": {
+            "Andrew Bailey": [
+              "Governor",
+              "Bank of England"
+            ],
+            "Christine Lagarde": [
+              "President",
+              "European Central Bank"
+            ],
+            "Tiff Macklem": [
+              "Governor",
+              "Bank of Canada"
+            ],
+            "Kevin Warsh": [
+              "Chairman",
+              "Board of Governors of the Federal Reserve System"
+            ]
+          },
+          "presenter": "Andrew Bailey",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_1f5c6f31d20cef8b3ee8",
+          "time": null
+        }
+      ],
+      "chair": "Sara Eisen",
+      "chair_institutions": [
+        "Anchor",
+        "CNBC"
+      ],
+      "date": "2026-07-01",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_e4c3bcb9a1220e799f0b"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Aaron Chatterji",
+      "institution": [
+        "Chief Economist",
+        "OpenAI",
+        "and Professor",
+        "Duke University"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "A conversation about artificial intelligence"
+      ],
+      "institution_raw": [
+        "Chief Economist",
+        "OpenAI",
+        "and Professor",
+        "Duke University"
+      ],
+      "institutions": [
+        "Chief Economist",
+        "OpenAI",
+        "and Professor",
+        "Duke University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_42cd35a4fc1bac252015"
+    },
+    {
+      "name": "Andrew Bailey",
+      "institution": [
+        "Governor",
+        "Bank of England"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Policy panel"
+      ],
+      "institution_raw": [
+        "Governor",
+        "Bank of England"
+      ],
+      "institutions": [
+        "Governor",
+        "Bank of England"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_0deb540e390c35d3f00a"
+    },
+    {
+      "name": "Bart Van Ark",
+      "institution": [
+        "Professor",
+        "University of Manchester"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Rewiring Europe’s productivity framework: aligning investment, innovation, and diffusion"
+      ],
+      "institution_raw": [
+        "Professor",
+        "University of Manchester"
+      ],
+      "institutions": [
+        "Professor",
+        "University of Manchester"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e793c4c2d40d09924709"
+    },
+    {
+      "name": "Boris Vujčić",
+      "institution": [
+        "Vice-President",
+        "European Central Bank"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Vice-President",
+        "European Central Bank"
+      ],
+      "institutions": [
+        "Vice-President",
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_0155cb1ef7036e30bb4a"
+    },
+    {
+      "name": "Cameron Ellis",
+      "institution": [
+        "Associate Professor",
+        "University of Iowa"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "The stringency and complexity of post crisis bank regulation"
+      ],
+      "institution_raw": [
+        "Associate Professor",
+        "University of Iowa"
+      ],
+      "institutions": [
+        "Associate Professor",
+        "University of Iowa"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_ed4eafe2c94921595081"
+    },
+    {
+      "name": "Catherine Casamatta",
+      "institution": "Toulouse School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "A unified ledger in practice: lessons from Project Hangang"
+      ],
+      "institution_raw": "Toulouse School of Economics",
+      "institutions": [
+        "Toulouse School of Economics"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_4bcc5f70e461859c8be1"
+    },
+    {
+      "name": "Chotibhak Jotikasthira",
+      "institution": [
+        "Professor",
+        "Southern Methodist University"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "The stringency and complexity of post crisis bank regulation"
+      ],
+      "institution_raw": [
+        "Professor",
+        "Southern Methodist University"
+      ],
+      "institutions": [
+        "Professor",
+        "Southern Methodist University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_550592a1c9424b081939"
+    },
+    {
+      "name": "Christine Lagarde",
+      "institution": [
+        "President",
+        "European Central Bank"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Policy panel"
+      ],
+      "institution_raw": [
+        "President",
+        "European Central Bank"
+      ],
+      "institutions": [
+        "President",
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_facd1094deb36222c30f"
+    },
+    {
+      "name": "Enrico Perotti",
+      "institution": [
+        "Professor",
+        "University of Amsterdam"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "The stringency and complexity of post crisis bank regulation"
+      ],
+      "institution_raw": [
+        "Professor",
+        "University of Amsterdam"
+      ],
+      "institutions": [
+        "Professor",
+        "University of Amsterdam"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_0d1d2c5c5174fe67a13c"
+    },
+    {
+      "name": "Frank Elderson",
+      "institution": [
+        "Member of the Executive Board",
+        "Vice-Chair of the Supervisory Board",
+        "European Central Bank"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Member of the Executive Board",
+        "Vice-Chair of the Supervisory Board",
+        "European Central Bank"
+      ],
+      "institutions": [
+        "Member of the Executive Board",
+        "Vice-Chair of the Supervisory Board",
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_438b71f5a08d8daf4573"
+    },
+    {
+      "name": "Gaetano Basso",
+      "institution": [
+        "Economist",
+        "Banca d'Italia"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "The immigration impact on population, labor productivity, investments and TFP in OECD countries"
+      ],
+      "institution_raw": [
+        "Economist",
+        "Banca d'Italia"
+      ],
+      "institutions": [
+        "Economist",
+        "Banca d'Italia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_9f1a4c04dc2c47826c8c"
+    },
+    {
+      "name": "Giovanni Peri",
+      "institution": [
+        "Professor",
+        "University of California",
+        "Davis"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "The immigration impact on population, labor productivity, investments and TFP in OECD countries"
+      ],
+      "institution_raw": [
+        "Professor",
+        "University of California",
+        "Davis"
+      ],
+      "institutions": [
+        "Professor",
+        "University of California",
+        "Davis"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_4c33f7440fbfa5976fb2"
+    },
+    {
+      "name": "Hillel Rapoport",
+      "institution": [
+        "Professor",
+        "Paris School of Economics"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "The immigration impact on population, labor productivity, investments and TFP in OECD countries"
+      ],
+      "institution_raw": [
+        "Professor",
+        "Paris School of Economics"
+      ],
+      "institutions": [
+        "Professor",
+        "Paris School of Economics"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_4e1b6d03a844bb0ca429"
+    },
+    {
+      "name": "Hyun Song Shin",
+      "institution": [
+        "Governor",
+        "Bank of Korea"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "A unified ledger in practice: lessons from Project Hangang"
+      ],
+      "institution_raw": [
+        "Governor",
+        "Bank of Korea"
+      ],
+      "institutions": [
+        "Governor",
+        "Bank of Korea"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ffea4be856df3b21f5fa"
+    },
+    {
+      "name": "Isabel Schnabel",
+      "institution": [
+        "Member of the Executive Board",
+        "European Central Bank"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Member of the Executive Board",
+        "European Central Bank"
+      ],
+      "institutions": [
+        "Member of the Executive Board",
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_1f3002c3fe628f0e6324"
+    },
+    {
+      "name": "Itay Goldstein",
+      "institution": [
+        "Professor",
+        "University of Pennsylvania"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "AI Trading in Financial Markets"
+      ],
+      "institution_raw": [
+        "Professor",
+        "University of Pennsylvania"
+      ],
+      "institutions": [
+        "Professor",
+        "University of Pennsylvania"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_96bfee35649ee1228d5f"
+    },
+    {
+      "name": "Jaemin Ryu",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "A unified ledger in practice: lessons from Project Hangang"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_aacf84938b26d02dd803"
+    },
+    {
+      "name": "Joonyi Sung",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "A unified ledger in practice: lessons from Project Hangang"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_28b676313b10cfc3002b"
+    },
+    {
+      "name": "Kevin Warsh",
+      "institution": [
+        "Chairman",
+        "Board of Governors of the Federal Reserve System"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Policy panel"
+      ],
+      "institution_raw": [
+        "Chairman",
+        "Board of Governors of the Federal Reserve System"
+      ],
+      "institutions": [
+        "Chairman",
+        "Board of Governors of the Federal Reserve System"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_6603007b78644e789d79"
+    },
+    {
+      "name": "Laura Alfaro Maykall",
+      "institution": [
+        "Chief Economist",
+        "Economic Counselor",
+        "Inter-American Development Bank"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "From Resilience to Growth: Opportunities for Latin America and the Caribbean"
+      ],
+      "institution_raw": [
+        "Chief Economist",
+        "Economic Counselor",
+        "Inter-American Development Bank"
+      ],
+      "institutions": [
+        "Chief Economist",
+        "Economic Counselor",
+        "Inter-American Development Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_fe2359c7d84dd1571cf4"
+    },
+    {
+      "name": "Mariassunta Giannetti",
+      "institution": [
+        "Professor",
+        "Stockholm School of Economics"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "The stringency and complexity of post crisis bank regulation"
+      ],
+      "institution_raw": [
+        "Professor",
+        "Stockholm School of Economics"
+      ],
+      "institutions": [
+        "Professor",
+        "Stockholm School of Economics"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_283f408db95094c577ee"
+    },
+    {
+      "name": "Marion Jansen",
+      "institution": [
+        "Director of the Trade",
+        "Agriculture Directorate",
+        "OECD"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Supply Chain Resilience, Diversification and the Future of Trade Governance"
+      ],
+      "institution_raw": [
+        "Director of the Trade",
+        "Agriculture Directorate",
+        "OECD"
+      ],
+      "institutions": [
+        "Director of the Trade",
+        "Agriculture Directorate",
+        "OECD"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_fef74b1898ac9635b8ac"
+    },
+    {
+      "name": "Mitali R. Mathur",
+      "institution": [
+        "University of California",
+        "Davis"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "The immigration impact on population, labor productivity, investments and TFP in OECD countries"
+      ],
+      "institution_raw": [
+        "University of California",
+        "Davis"
+      ],
+      "institutions": [
+        "University of California",
+        "Davis"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_c2a2dc1ad6a3697676c0"
+    },
+    {
+      "name": "Monika Schnitzer",
+      "institution": [
+        "Professor",
+        "University of Munich"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Rewiring Europe’s productivity framework: aligning investment, innovation, and diffusion"
+      ],
+      "institution_raw": [
+        "Professor",
+        "University of Munich"
+      ],
+      "institutions": [
+        "Professor",
+        "University of Munich"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_89f91c3da25d2ddcaca4"
+    },
+    {
+      "name": "Philip R. Lane",
+      "institution": [
+        "Member of the Executive Board",
+        "European Central Bank"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "A conversation about artificial intelligence"
+      ],
+      "institution_raw": [
+        "Member of the Executive Board",
+        "European Central Bank"
+      ],
+      "institutions": [
+        "Member of the Executive Board",
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author",
+        "chair"
+      ],
+      "person_id": "person_284b955b1b4849eb437a"
+    },
+    {
+      "name": "Piero Cipollone",
+      "institution": [
+        "Member of the Executive Board",
+        "European Central Bank"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Member of the Executive Board",
+        "European Central Bank"
+      ],
+      "institutions": [
+        "Member of the Executive Board",
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_fb9a2ee3f3507bff8aef"
+    },
+    {
+      "name": "Ralph Ossa",
+      "institution": [
+        "Professor",
+        "University of Zurich"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Europe’s role in the new global trade landscape"
+      ],
+      "institution_raw": [
+        "Professor",
+        "University of Zurich"
+      ],
+      "institutions": [
+        "Professor",
+        "University of Zurich"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_02c3d1a4802b80d6597d"
+    },
+    {
+      "name": "Sara Eisen",
+      "institution": [
+        "Anchor",
+        "CNBC"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Anchor",
+        "CNBC"
+      ],
+      "institutions": [
+        "Anchor",
+        "CNBC"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_6099f647a5332588484b"
+    },
+    {
+      "name": "Sung Guan Yun",
+      "institution": "Bank of Korea",
+      "is_presenter": false,
+      "papers": [
+        "A unified ledger in practice: lessons from Project Hangang"
+      ],
+      "institution_raw": "Bank of Korea",
+      "institutions": [
+        "Bank of Korea"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_bcd51621577d82822507"
+    },
+    {
+      "name": "Tiff Macklem",
+      "institution": [
+        "Governor",
+        "Bank of Canada"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Policy panel"
+      ],
+      "institution_raw": [
+        "Governor",
+        "Bank of Canada"
+      ],
+      "institutions": [
+        "Governor",
+        "Bank of Canada"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_c6cd92b4f80de809e69e"
+    },
+    {
+      "name": "Torsten Slok",
+      "institution": [
+        "Chief Economist",
+        "Apollo Global Management"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "AI and Financial Stability: An Overview of Current Developments"
+      ],
+      "institution_raw": [
+        "Chief Economist",
+        "Apollo Global Management"
+      ],
+      "institutions": [
+        "Chief Economist",
+        "Apollo Global Management"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_a8e297ad7886fa4db671"
+    }
+  ]
+}

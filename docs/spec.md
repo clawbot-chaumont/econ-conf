@@ -65,7 +65,7 @@ registry/   conferences.yaml (versioned, human-edited)
 schema/     models + SQL migrations (built first; everything depends on it)
 collect/    registry loading, edition discovery, download, raw archiving
 extract/    raw file -> structured records; one extractor per source family
-normalize/  institution consolidation (ROR later; deterministic first)
+normalize/  ROR/local institution matching (deterministic, offline)
 app/        minimal read-only Streamlit interface
 data/       raw archive + SQLite DB (not versioned) + frozen legacy output
 tests/      unit/integration tests + frozen baseline fixtures
@@ -147,7 +147,7 @@ Conventions:
 - SQLite 3, `TEXT` ids, UTC ISO-8601 timestamps, `NULL` means "not in the source".
 - Content-derived ids (deterministic hashes), never list positions or scrape times.
 - **Append-only tables**: `raw_file`, `session`, `paper`, `paper_author`,
-  `extraction_run`, `affiliation_match`. No `UPDATE`, no `DELETE`.
+  `paper_jel`, `extraction_run`, `affiliation_match`. No `UPDATE`, no `DELETE`.
 - **Current-state tables**: `series`, `edition`, `institution`,
   `institution_alias`. Every mutation is written to `audit_event`.
 - Workflow corrections never rewrite history: a review inserts a new
@@ -165,7 +165,7 @@ Conventions:
 | `session` | `session_id`, `edition_id`, `raw_file_id`, `name`, `starts_at`, `room`, `ordinal`, `extractor_name`, `extractor_version`, `extracted_at` | FKs; `raw_file_id` NOT NULL; append-only |
 | `paper` | `paper_id`, `session_id`, `raw_file_id`, `title`, `abstract`, `paper_url`, `doi`, `external_paper_id`, `verify_status`, `extractor_name`, `extractor_version`, `extracted_at` | FKs; `title` NOT NULL; `paper_url`/`doi`/`external_paper_id` nullable (0002); `verify_status` ∈ verified/missing_from_raw; append-only |
 | `paper_author` | `paper_author_id`, `paper_id`, `raw_file_id`, `author_name_raw`, `affiliation_raw`, `position`, `is_presenter`, `role`, `extractor_name`, `extractor_version`, `extracted_at` | FK paper; UNIQUE(paper_id, position); raw text preserved verbatim; `is_presenter` NULL = source did not state it; `role` ∈ author/presenter/discussant/chair/organizer/other only when the source labels it (0002); append-only |
-| `institution` | `institution_id`, `ror_id`, `canonical_name`, `country`, `source`, `created_at` | `ror_id` UNIQUE NULL; `source` ∈ ror/local/manual |
+| `institution` | `institution_id`, `ror_id`, `canonical_name`, `country`, `source`, `ror_status`, `created_at` | `ror_id` UNIQUE NULL; `source` ∈ ror/local/manual; `ror_status` ∈ matched/unmatched (0003) |
 | `institution_alias` | `alias`, `institution_id`, `source`, `created_at` | normalized alias PK; `source` ∈ exact/alias/manual/llm |
 | `affiliation_match` | `affiliation_match_id`, `paper_author_id`, `raw_file_id`, `affiliation_raw`, `institution_id`, `method`, `confidence`, `status`, `evidence_json`, `supersedes`, `created_at` | FK paper_author; `raw_file_id` NOT NULL; `method` ∈ exact/alias/fuzzy/llm/manual; `status` ∈ auto/review/confirmed/rejected; `confidence` 0–1; append-only; `supersedes` → previous match |
 
@@ -174,6 +174,7 @@ Conventions:
 | Table | Purpose |
 |---|---|
 | `extraction_run` | one row per extractor execution: `run_id`, `edition_id`, `raw_file_id`, `extractor_name`, `extractor_version`, `status`, `metrics_json`, `started_at`, `finished_at`, `error` |
+| `paper_jel` | append-only JEL classification: `paper_jel_id`, `paper_id`, `letter`, `code`, `code_description`, `confidence`, `letter_confidence`, `program_jel`, `program_jel_source`, `model`, `classified_at`, `supersedes` (0006). `v_current_paper_jel` exposes the chain head; `v_paper_jel` adds title, authors and score. Written only by the explicit `classify/` stage, never by collect/extract/normalize/app |
 | `schema_migration` | `version`, `name`, `applied_at`, `checksum` — applied migration ledger |
 | `audit_event` | `event_id`, `entity`, `entity_id`, `field`, `old_value`, `new_value`, `actor`, `created_at` — records every mutation of a current-state table |
 
@@ -195,7 +196,8 @@ series ← edition ← raw_file ← session ← paper ← paper_author ← affil
 `paper(session_id)`, `paper_author(paper_id)`, `affiliation_match(paper_author_id)`,
 `affiliation_match(status)`, `raw_file(edition_id)`, `raw_file(sha256)`,
 `institution(canonical_name)`, `institution_alias(institution_id)`,
-`session(edition_id)`.
+`session(edition_id)`, `paper_jel(paper_id)`, `paper_jel(code)`,
+`paper_jel(supersedes)`.
 
 ### 6.5 Append-only enforcement
 
@@ -223,12 +225,14 @@ paper_author → affiliation_match and verifies:
 
 Commands: `make db-migrate`, `make db-rebuild`, `make schema-check`.
 
-### 6.7 Stage 4 views and export (migration 0003)
+### 6.7 Stage 4 views and export (migrations 0003–0004)
 
 `0002_stage2_source_fields.sql` adds the nullable paper source fields and rebuilds
-`paper_author` with a nullable `is_presenter` and a nullable `role`. Views and exports
-land later in `0003_views.sql` and expose **only** `affiliation_match.status IN
-('auto','confirmed')`, excluding rows superseded by a newer match:
+`paper_author` with a nullable `is_presenter` and a nullable `role`.
+`0003_institution_ror_status.sql` adds the `institution.ror_status` flag (ADR-025).
+`0004_views.sql` adds the views; they and every export expose **only**
+`affiliation_match.status IN ('auto','confirmed')`, excluding rows superseded by a
+newer match:
 
 - `v_approved_match` — current approved matches (`auto`/`confirmed`, not superseded).
 - `v_paper_authors` — one row per paper-author with edition/series/year, session,
@@ -242,7 +246,22 @@ land later in `0003_views.sql` and expose **only** `affiliation_match.status IN
 
 Exports are CSV tables plus `manifest.json` under `data/exports/`, written with the
 Python standard library only (UTF-8, `newline=""`, stable column order, ISO-8601
-timestamps, per-file row count and sha256). No Parquet in V0 (ADR-024).
+timestamps, per-file row count and sha256). No Parquet in V0 (ADR-024). The eight
+exported tables include `paper_jel.csv` (current JEL head per paper).
+
+### 6b. Production serving layer (ADR-030)
+
+`serve/` turns the canonical SQLite database into the artefacts the online site
+serves; it is an output stage, never part of collect/extract/normalize/app.
+
+- `serve/postgres` emits a Supabase schema: the same tables with `timestamptz`,
+  `boolean`, `citext` aliases, the append-only + audit triggers, all `v_*` views and
+  the `mv_*` materialised views, plus `load.sql` (`\copy` from `data/*.csv`).
+- `serve/aggregates` computes every pre-computable aggregate once: global JEL
+  baseline, institution and conference summaries, JEL pages, similar conferences and
+  a search index. Row-level, multi-filter searches stay as live indexed SQL.
+- Content-hashed JSON (CDN) and static HTML are deterministic: two runs on the same
+  database are byte-identical.
 
 ## 7. Stage contracts and acceptance criteria
 
@@ -275,8 +294,14 @@ numbers. One stage or one source family at a time.
 
 - Contract: `extract(raw_file) -> Document` where Document = sessions, papers,
   authors (`author_name_raw`, `affiliation_raw`), validated against the schema.
+- Paper identity is `(session_id, normalized title)`; ids never depend on the paper's
+  position in the source, and exact duplicate titles in one session collapse to one
+  paper (ADR-026).
 - One extractor per source family: `pdf`, `static_html`, `conftool`, `sciencesconf`,
-  `custom` (JS-rendered, Playwright offline replay). No network calls.
+  `custom` (JS-rendered or API-backed, replayed from archived bytes). No network calls.
+- **Oxford Abstracts family:** the public virtual-conference app is a Hasura GraphQL
+  client. Archive its `fetch_sessions` and `titles_page_search` responses, then parse
+  them offline with `extract.oxford_abstracts`; RES 2026 uses this path (ADR-028).
 - **ConfTool family (implemented in `extract/conftool.py`):** each paper has a
   numbered affiliation list and each author carries `<sup>N</sup>` markers. Map each
   author to only their numbered institution(s); never assign the whole paper list to
@@ -295,8 +320,9 @@ numbers. One stage or one source family at a time.
 
 ### Stage 3 — `normalize/`
 
-1. Reference registry: ROR (later, not downloaded in V0 kickoff) + local additions
-   for central banks/think tanks.
+1. Reference registry: the local ROR v2.16 CSV (offline, no API; ADR-025) plus
+   curated aliases and local additions for central banks/think tanks. Matched rows
+   carry the ROR id; unmatched raw affiliations are kept and flagged.
 2. Deterministic: exact → alias → fuzzy (accents, case, punctuation, abbreviations,
    language variants). Every match stores method and confidence.
 3. LLM only for ambiguous candidates: structured output, may answer "unknown",
@@ -355,8 +381,9 @@ Baseline (measured 2026-12-04 on the frozen legacy output):
 
 ## 9. Open questions / deferred decisions
 
-1. **ROR import** — deferred by owner. Do not download ROR in this phase; it needs a
-   licence and refresh-policy decision later.
+1. **ROR import** — resolved by ADR-025: V0 reads a local ROR v2.16 snapshot offline
+   and keeps unmatched institutions as flagged local rows. Refresh policy and licence
+   review remain for a later snapshot update.
 2. **LLM provider and budget** — no LLM calls are implemented or authorised yet; the
    design reserves a schema-constrained, hash-cached adapter.
 3. **2025 editions** — the registry currently contains only 2026; adding 2025 editions is a

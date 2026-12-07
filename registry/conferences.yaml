@@ -473,7 +473,7 @@ series:
   - id: cmrc-2026
     year: 2026
     status: discovered
-    program_url: https://www.communitybanking.org/conferences/2026
+    program_url: https://www.communitybanking.org/-/media/files/communitybanking/agendas/2026/2026-conference-agenda.pdf
     website_url: https://www.communitybanking.org/conferences/2026
     host_institution: Federal Reserve System / CSBS / FDIC
     location:
@@ -983,38 +983,6 @@ series:
       program_json_url: https://drive.google.com/file/d/10pkCHkCrBTJ5YmTKeGCUlwonW-kLj1n-/view
       program_scraped: true
       published_json: data/conferences/mye2026/published/data.json
-- id: nber-si
-  name: NBER Summer Institute 2026
-  short_name: NBER_SI
-  aliases: []
-  editions:
-  - id: nber-si-2026
-    year: 2026
-    status: discovered
-    program_url: https://www.nber.org/conferences/summer-institute-2026
-    website_url: https://www.nber.org/conferences/summer-institute-2026
-    host_institution: NBER
-    location:
-      city: Cambridge
-      country: USA
-    dates:
-      start: '2026-07-06'
-      end: '2026-07-24'
-    administrative:
-      submission_deadline: null
-      acceptance_date: null
-      registration_deadline: null
-      program_publication: null
-    source_family: static_html
-    last_scanned_at: null
-    legacy:
-      folder: nber2026
-      scraper_type: web
-      scraper_script: null
-      scraper_url: https://www.nber.org/conferences/si2026
-      program_json_url: null
-      program_scraped: true
-      published_json: data/conferences/nber2026/published/data.json
 - id: pdfm
   name: Paris December Finance Meeting (EUROFIDAI-ESSEC)
   short_name: PDFM
@@ -1087,25 +1055,25 @@ series:
   - id: res-2026
     year: 2026
     status: discovered
-    program_url: https://res.org.uk/event-listing/res-2026-annual-conference/
+    program_url: https://virtual.oxfordabstracts.com/event/76093/program
     website_url: https://res.org.uk/event-listing/res-2026-annual-conference/
-    host_institution: University of Glasgow / Royal Economic Society
+    host_institution: University of Newcastle / Royal Economic Society
     location:
-      city: Glasgow
+      city: Newcastle
       country: United Kingdom
     dates:
-      start: '2026-04-21'
-      end: '2026-04-23'
+      start: '2026-07-06'
+      end: '2026-07-08'
     administrative:
       submission_deadline: '2025-11-30'
       acceptance_date: '2026-02-01'
       registration_deadline: '2026-03-01'
       program_publication: '2026-03-01'
-    source_family: static_html
+    source_family: custom
     last_scanned_at: null
     legacy:
       folder: res2026
-      scraper_type: web
+      scraper_type: api
       scraper_script: res2026/scrape_program.py
       scraper_url: https://www.res.org.uk/
       program_json_url: https://drive.google.com/file/d/1X596nUcqigXETd0ZzeGbWtZp6WdR-52N/view
@@ -1240,15 +1208,16 @@ series:
       program_scraped: true
       published_json: data/conferences/sfwfir2026/published/data.json
 - id: sic
-  name: NBER Summer Institute
+  name: NBER Summer Institute 2026
   short_name: SIC
-  aliases: []
+  aliases: [NBER SI, Summer Institute 2026]
+  notes: One edition for the whole Summer Institute; each sub-conference is a session.
   editions:
   - id: sic-2026
     year: 2026
     status: discovered
-    program_url: https://www.nber.org/conferences/summer-institute
-    website_url: https://www.nber.org/conferences/summer-institute
+    program_url: https://www.nber.org/conferences/summer-institute-2026
+    website_url: https://www.nber.org/conferences/summer-institute-2026
     host_institution: National Bureau of Economic Research
     location:
       city: Cambridge, MA
@@ -1439,7 +1408,7 @@ series:
   editions:
   - id: eep-2026
     year: 2026
-    status: discovered
+    status: collected
     program_url: https://editorialexpress.com/conference/XXXIIIEEP/program/XXXIIIEEP.html
     website_url: https://www.33encuentroeconomiapublica.es/130731/detail/public-economics-meeting.html
     host_institution: Universidad de Valladolid
@@ -1462,5 +1431,379 @@ series:
       scraper_script: null
       scraper_url: https://editorialexpress.com/conference/XXXIIIEEP/
       program_json_url: null
-      program_scraped: false
-      published_json: null
+      program_scraped: true
+      published_json: data/conferences/eep2026/published/data.json
+
+- id: bde
+  name: Banco de España Annual Research Conference
+  short_name: BDE
+  aliases: []
+  notes: "9th Annual Research Conference: 'Structural change in the international monetary system: Challenges for central banks'."
+  editions:
+  - id: bde-2026
+    year: 2026
+    status: collected
+    program_url: https://www.bde.es/f/webbe/INF/MenuHorizontal/noticias-eventos/conferencias/2026/DraftProgramme_9thARC.pdf
+    website_url: https://www.bde.es/wbe/en/noticias-eventos/eventos/conferencias/9th-annual-research-conference-structural-change-in-the-international-monetary-system-challenges-for-central-banks.html
+    host_institution: Banco de España
+    location:
+      city: Madrid
+      country: Spain
+    dates:
+      start: '2026-11-30'
+      end: '2026-12-01'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: '2026-12-06'
+    legacy:
+      folder: bde2026
+      scraper_type: pdf
+      scraper_script: null
+      scraper_url: https://www.bde.es/wbe/en/noticias-eventos/eventos/conferencias/9th-annual-research-conference-structural-change-in-the-international-monetary-system-challenges-for-central-banks.html
+      program_json_url: null
+      program_scraped: true
+      published_json: data/conferences/bde2026/published/data.json
+
+- id: cesee
+  name: CESEE.net Workshop
+  short_name: CESEE
+  aliases: []
+  notes: "2026 edition: 'The micro and macro aspects of changing demographics'. Co-organised with the Czech National Bank, Latvijas Banka and Oesterreichische Nationalbank."
+  editions:
+  - id: cesee-2026
+    year: 2026
+    status: collected
+    program_url: https://nbs.sk/dokument/d02a211d-f989-44c6-9956-a7ce61b1873f/stiahnut/?force=false
+    website_url: https://nbs.sk/en/research-at-nbs/seminars-and-conferences
+    host_institution: Národná banka Slovenska
+    location:
+      city: Bratislava
+      country: Slovakia
+    dates:
+      start: '2026-02-12'
+      end: '2026-02-13'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: '2026-12-06'
+    legacy:
+      folder: cesee2026
+      scraper_type: pdf
+      scraper_script: null
+      scraper_url: https://nbs.sk/dokument/d02a211d-f989-44c6-9956-a7ce61b1873f/stiahnut/?force=false
+      program_json_url: null
+      program_scraped: true
+      published_json: data/conferences/cesee2026/published/data.json
+
+- id: cnbw
+  name: Czech National Bank Workshop on Financial Stability and Macroprudential Policy
+  short_name: CNBW
+  aliases: []
+  notes: "Third edition, held in person at the Czech National Bank Congress Centre in Prague."
+  editions:
+  - id: cnbw-2026
+    year: 2026
+    status: collected
+    program_url: https://www.cnb.cz/en/economic-research/conferences-seminars-and-workshops/third-czech-national-bank-workshop-on-financial-stability-and-macroprudential-policy/index.html
+    website_url: https://www.cnb.cz/en/economic-research/conferences-seminars-and-workshops/third-czech-national-bank-workshop-on-financial-stability-and-macroprudential-policy/index.html
+    host_institution: Czech National Bank
+    location:
+      city: Prague
+      country: Czechia
+    dates:
+      start: '2026-12-07'
+      end: '2026-12-08'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: '2026-12-06'
+    legacy:
+      folder: cnbw2026
+      scraper_type: web
+      scraper_script: null
+      scraper_url: https://www.cnb.cz/en/economic-research/conferences-seminars-and-workshops/third-czech-national-bank-workshop-on-financial-stability-and-macroprudential-policy/index.html
+      program_json_url: null
+      program_scraped: true
+      published_json: data/conferences/cnbw2026/published/data.json
+
+- id: dnbarc
+  name: DNB Annual Research Conference
+  short_name: DNBARC
+  aliases: []
+  notes: "29th Annual Research Conference: 'Shocks, Inequality, and Trade-offs: Monetary Policy in a Heterogeneous Economy'."
+  editions:
+  - id: dnbarc-2026
+    year: 2026
+    status: collected
+    program_url: https://www.dnb.nl/media/44dln1hn/arc-2026-program.pdf
+    website_url: https://www.dnb.nl/en/research/dnb-research-conferences/annual-research-conferences/2026-shocks-inequality-and-trade-offs-monetary-policy-in-a-heterogeneous-economy/
+    host_institution: De Nederlandsche Bank
+    location:
+      city: Amsterdam
+      country: Netherlands
+    dates:
+      start: '2026-11-10'
+      end: '2026-11-11'
+    administrative:
+      submission_deadline: '2026-08-30'
+      acceptance_date: '2026-09-13'
+      registration_deadline: null
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: '2026-12-06'
+    legacy:
+      folder: dnbarc2026
+      scraper_type: pdf
+      scraper_script: null
+      scraper_url: https://www.dnb.nl/media/44dln1hn/arc-2026-program.pdf
+      program_json_url: null
+      program_scraped: true
+      published_json: data/conferences/dnbarc2026/published/data.json
+
+- id: ecbforum
+  name: ECB Forum on Central Banking
+  short_name: ECBFORUM
+  aliases: []
+  editions:
+  - id: ecbforum-2026
+    year: 2026
+    status: collected
+    program_url: https://www.ecb.europa.eu/press/conferences/html/20260629_ecb_forum_on_central_banking.en.html
+    website_url: https://www.ecb.europa.eu/press/conferences/html/20260629_ecb_forum_on_central_banking.en.html
+    host_institution: European Central Bank
+    location:
+      city: Sintra
+      country: Portugal
+    dates:
+      start: '2026-06-29'
+      end: '2026-07-01'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: '2026-12-06'
+    legacy:
+      folder: ecbforum2026
+      scraper_type: web
+      scraper_script: null
+      scraper_url: https://www.ecb.europa.eu/press/conferences/html/20260629_ecb_forum_on_central_banking.en.html
+      program_json_url: null
+      program_scraped: true
+      published_json: data/conferences/ecbforum2026/published/data.json
+
+- id: freda
+  name: Federal Reserve Day-After Conference on Financial Markets and Institutions
+  short_name: FREDA
+  aliases: []
+  notes: "The source currently advertises the 20th Annual conference on 6 January 2027, the day after the 2027 ASSA meeting; registered as the 2027 edition."
+  editions:
+  - id: freda-2027
+    year: 2027
+    status: collected
+    program_url: https://www.federalreserve.gov/conferences/federal-reserve-day-after-conference-on-financial-markets-and-institutions.htm
+    website_url: https://www.federalreserve.gov/conferences/federal-reserve-day-after-conference-on-financial-markets-and-institutions.htm
+    host_institution: Federal Reserve Board of Governors
+    location:
+      city: Washington, D.C.
+      country: USA
+    dates:
+      start: '2027-01-06'
+      end: '2027-01-06'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: '2026-12-06'
+    legacy:
+      folder: freda2027
+      scraper_type: web
+      scraper_script: null
+      scraper_url: https://www.federalreserve.gov/conferences/federal-reserve-day-after-conference-on-financial-markets-and-institutions.htm
+      program_json_url: null
+      program_scraped: true
+      published_json: data/conferences/freda2027/published/data.json
+
+- id: sbm
+  name: International Conference on Sovereign Bond Markets
+  short_name: SBM
+  aliases: []
+  notes: "12th edition: 'Sovereign Bond Markets in Geopolitical Storms'; hosted by Banque Centrale du Luxembourg at the European Stability Mechanism premises."
+  editions:
+  - id: sbm-2026
+    year: 2026
+    status: collected
+    program_url: https://www.greta.it/index.php/en/general-information-26/programme-2026
+    website_url: https://www.greta.it/index.php/en/sbm-2026
+    host_institution: 'Banque Centrale du Luxembourg / European Stability Mechanism'
+    location:
+      city: Luxembourg
+      country: Luxembourg
+    dates:
+      start: '2026-06-02'
+      end: '2026-06-03'
+    administrative:
+      submission_deadline: '2025-12-15'
+      acceptance_date: '2026-02-01'
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: '2026-12-06'
+    legacy:
+      folder: sbm2026
+      scraper_type: web
+      scraper_script: null
+      scraper_url: https://www.greta.it/index.php/en/sbm-2026
+      program_json_url: null
+      program_scraped: true
+      published_json: data/conferences/sbm2026/published/data.json
+
+- id: gfra
+  name: Green Finance Research Advances
+  short_name: GFRA
+  aliases: []
+  notes: "11th edition: 'Financing resilience in a changing world'; held at the Banque de France Auditorium in Paris and online."
+  editions:
+  - id: gfra-2026
+    year: 2026
+    status: collected
+    program_url: https://green-finance-research-advances-2026.org/
+    website_url: https://green-finance-research-advances-2026.org/
+    host_institution: Institut Louis Bachelier / Banque de France
+    location:
+      city: Paris
+      country: France
+    dates:
+      start: '2026-12-08'
+      end: '2026-12-09'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: '2026-12-06'
+    legacy:
+      folder: gfra2026
+      scraper_type: web
+      scraper_script: null
+      scraper_url: https://green-finance-research-advances-2026.org/
+      program_json_url: null
+      program_scraped: true
+      published_json: data/conferences/gfra2026/published/data.json
+
+- id: nbb
+  name: National Bank of Belgium Biennial International Research Conference
+  short_name: NBB
+  aliases: []
+  notes: "14th Biennial International Research Conference: 'Fiscal-monetary policy interactions in the 21st century'."
+  editions:
+  - id: nbb-2026
+    year: 2026
+    status: collected
+    program_url: https://www.nbb.be/doc/ts/enterprise/conferences/colloquium-2026/conference_2026_programme.pdf
+    website_url: https://www.nbb.be/en/news-events/events/fiscal-monetary-policy-interactions-21st-century
+    host_institution: National Bank of Belgium
+    location:
+      city: Brussels
+      country: Belgium
+    dates:
+      start: '2026-10-08'
+      end: '2026-10-09'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: '2026-12-06'
+    legacy:
+      folder: nbb2026
+      scraper_type: pdf
+      scraper_script: null
+      scraper_url: https://www.nbb.be/doc/ts/enterprise/conferences/colloquium-2026/conference_2026_programme.pdf
+      program_json_url: null
+      program_scraped: true
+      published_json: data/conferences/nbb2026/published/data.json
+
+- id: suerf
+  name: SUERF Colloquium
+  short_name: SUERF
+  aliases: []
+  notes: "2026 edition: Banca d'Italia-SUERF conference 'Inflation, inflation expectations, and monetary policy'."
+  editions:
+  - id: suerf-2026
+    year: 2026
+    status: collected
+    program_url: https://www.bancaditalia.it/media/agenda/convegni-2026/Conference_programme_Inflation.pdf?language_id=1
+    website_url: https://www.bancaditalia.it/media/agenda/2026-11-19_inflation-inflation-expectations-and-monetary-policy-conference/?com.dotmarketing.htmlpage.language=1
+    host_institution: Banca d'Italia / SUERF - The European Money and Finance Forum
+    location:
+      city: Rome
+      country: Italy
+    dates:
+      start: '2026-11-19'
+      end: '2026-11-20'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: '2026-12-06'
+    legacy:
+      folder: suerf2026
+      scraper_type: pdf
+      scraper_script: null
+      scraper_url: https://www.bancaditalia.it/media/agenda/convegni-2026/Conference_programme_Inflation.pdf?language_id=1
+      program_json_url: null
+      program_scraped: true
+      published_json: data/conferences/suerf2026/published/data.json
+
+- id: ec2
+  name: '(EC)^2 Conference'
+  short_name: EC2
+  aliases:
+  - European Conferences of the Econometrics Community
+  notes: "European Conferences of the Econometrics Community, a conference series in quantitative economics and econometrics held annually since 1990."
+  editions:
+  - id: ec2-2025
+    year: 2025
+    status: collected
+    program_url: https://www.unige.ch/gfri/application/files/7017/6477/4217/EC2_2025_Lugano_program_final_02.12.pdf
+    website_url: https://www.unige.ch/gfri/application/files/7017/6477/4217/EC2_2025_Lugano_program_final_02.12.pdf
+    host_institution: Università della Svizzera italiana
+    location:
+      city: Lugano
+      country: Switzerland
+    dates:
+      start: '2025-12-05'
+      end: '2025-12-06'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: '2025-12-02'
+    source_family: pdf
+    last_scanned_at: '2026-12-06'
+    legacy:
+      folder: ec22025
+      scraper_type: pdf
+      scraper_script: extract.program_suite
+      scraper_url: https://www.unige.ch/gfri/application/files/7017/6477/4217/EC2_2025_Lugano_program_final_02.12.pdf
+      program_json_url: null
+      program_scraped: true
+      published_json: data/conferences/ec22025/published/data.json

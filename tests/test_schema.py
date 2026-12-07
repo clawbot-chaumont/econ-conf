@@ -28,6 +28,7 @@ EXPECTED_TABLES = {
     "session",
     "paper",
     "paper_author",
+    "paper_jel",
     "institution",
     "institution_alias",
     "affiliation_match",
@@ -182,7 +183,7 @@ def schema_snapshot(connection: sqlite3.Connection) -> list[tuple[str, str, str]
 
 def test_migrate_creates_database_and_ledger(db_path: Path):
     applied = migrate_mod.migrate(db_path)
-    assert applied == ["0001", "0002"]
+    assert applied == ["0001", "0002", "0003", "0004", "0005", "0006"]
     assert db_path.is_file()
     connection = connect(db_path)
     try:
@@ -190,9 +191,11 @@ def test_migrate_creates_database_and_ledger(db_path: Path):
             "SELECT version, name, applied_at, checksum FROM schema_migration "
             "ORDER BY version"
         ).fetchall()
-        assert [row["version"] for row in rows] == ["0001", "0002"]
+        assert [row["version"] for row in rows] == ["0001", "0002", "0003", "0004", "0005", "0006"]
         assert rows[0]["name"] == "0001_initial.sql"
         assert rows[1]["name"] == "0002_stage2_source_fields.sql"
+        assert rows[2]["name"] == "0003_institution_ror_status.sql"
+        assert rows[3]["name"] == "0004_views.sql"
         for row in rows:
             assert row["applied_at"]
             assert len(row["checksum"]) == 64
@@ -201,12 +204,12 @@ def test_migrate_creates_database_and_ledger(db_path: Path):
 
 
 def test_migrate_rerun_is_a_noop(db_path: Path):
-    assert migrate_mod.migrate(db_path) == ["0001", "0002"]
+    assert migrate_mod.migrate(db_path) == ["0001", "0002", "0003", "0004", "0005", "0006"]
     assert migrate_mod.migrate(db_path) == []
     connection = connect(db_path)
     try:
         count = connection.execute("SELECT COUNT(*) FROM schema_migration").fetchone()[0]
-        assert count == 2
+        assert count == 6
     finally:
         connection.close()
 
@@ -503,7 +506,7 @@ def test_rebuild_wipes_derived_data_and_replays_migrations(db_path: Path, tmp_pa
 
     assert ids["paper"]
     applied = rebuild_mod.rebuild(db_path)
-    assert applied == ["0001", "0002"]
+    assert applied == ["0001", "0002", "0003", "0004", "0005", "0006"]
 
     rebuilt = connect(db_path)
     fresh_path = tmp_path / "fresh.sqlite"
@@ -513,7 +516,7 @@ def test_rebuild_wipes_derived_data_and_replays_migrations(db_path: Path, tmp_pa
         for table in ("raw_file", "session", "paper", "paper_author", "affiliation_match",
                       "extraction_run"):
             assert rebuilt.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0] == 0
-        assert rebuilt.execute("SELECT COUNT(*) FROM schema_migration").fetchone()[0] == 2
+        assert rebuilt.execute("SELECT COUNT(*) FROM schema_migration").fetchone()[0] == 6
         assert schema_snapshot(rebuilt) == schema_snapshot(fresh)
     finally:
         rebuilt.close()

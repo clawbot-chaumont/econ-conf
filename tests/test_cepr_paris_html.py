@@ -55,6 +55,22 @@ def test_rpn_keeps_compound_institution_on_one_author():
     assert tiburcio.authors[0].institutions == ["University of California, Berkeley"]
 
 
+def test_rpn_paper_keeps_authors_without_institutions():
+    sessions = rpn_sessions()
+    ai = next(
+        p
+        for s in sessions
+        for p in s.papers
+        if p.title.startswith("AI and Jobs")
+    )
+    assert [a.name for a in ai.authors] == [
+        "Maria del Rio-Chanona",
+        "Johanna Einsiedler",
+        "Ole Teutloff",
+    ]
+    assert ai.authors[0].is_presenter
+
+
 def test_rpn_crep_dropped_from_institutions():
     sessions = rpn_sessions()
     for session in sessions:

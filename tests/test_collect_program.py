@@ -71,7 +71,7 @@ def make_edition(**overrides) -> Edition:
 
 def test_registry_loads_every_edition():
     editions = load_editions(ROOT / "registry" / "conferences.yaml")
-    assert len(editions) == 44
+    assert len(editions) == 54
     ids = [edition.id for edition in editions]
     assert len(ids) == len(set(ids))
     assert "efa-2026" in ids

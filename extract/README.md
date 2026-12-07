@@ -1,6 +1,6 @@
 # `extract/` — extraction (Stage 2)
 
-**Status:** ConfTool, CEBRA, CEPR (PDF + Paris HTML) and Sciencesconf extractors implemented; other source families pending.
+**Status:** ConfTool, CEBRA, CEPR (PDF + Paris HTML), Sciencesconf and the 2026 programme-suite extractors implemented.
 
 ## Contract
 
@@ -179,6 +179,51 @@ matching is token-set based so `Ma Hao` (authors) matches `Hao Ma` (presenter).
 make parse-pdfm
 ```
 
+## Implementation — 2026/2027 programme suite (`extract/program_suite.py`)
+
+Fifteen editions added in the registry batches publish heterogeneous agendas. The
+suite reads only the archived programme (PyMuPDF text for PDFs, BeautifulSoup text or
+DOM for HTML), then dispatches to a per-edition parser. All parsers reuse the shared
+CEPR `Author`/`Paper`/`Session` model and `build` envelope, so their published JSON
+matches the rest of the corpus.
+
+```bash
+python -m extract.program_suite --all
+python -m extract.program_suite --edition bde-2026
+python -m extract.program_suite --edition ec2-2025
+```
+
+`tests/test_program_suite.py` replays every archived programme through its parser, so
+the suite is covered end-to-end rather than only through helper units.
+
+Covered editions: `bde-2026`, `cesee-2026`, `cnbw-2026`, `cmrc-2026`,
+`dnbarc-2026`, `ecbforum-2026`, `eep-2026`, `freda-2027`, `sbm-2026`,
+`scficf-2026`, `swcfi-2026`, `gfra-2026`, `nbb-2026`, `suerf-2026`, `ec2-2025`.
+EC2 was empty in 2026; the 2025 Lugano PDF supplies 14 sessions and 47 papers. The
+EEP HTML, SCFICF PDF, SWCFI Google Sites DOM and CMRC timeline are parsed offline; the
+SWCFI/CMRC DOM path preserves words split across Google Sites spans. The command writes
+`data/conferences/<folder>/published/data.json` and
+`data/outputs/<edition>/data.json`; persistence and normalization then use the normal
+`python -m extract --edition ...` / `python -m normalize.run` flow.
+
+## Implementation — Oxford Abstracts GraphQL (`extract/oxford_abstracts.py`)
+
+RES 2026 publishes its paper program through the Oxford Abstracts virtual-conference
+app. The archived program consists of the `fetch_sessions` and
+`titles_page_search` GraphQL responses plus the rendered program PDF. The parser reads
+only those JSON payloads and emits the standard envelope, preserving each author's
+institutions and presenter flag.
+
+```bash
+python -m extract.oxford_abstracts --edition res-2026
+python -m extract --edition res-2026
+```
+
+The RES response has 137 sessions, 363 unique titles mapped to 364 session-paper links
+(one title is cross-listed in two sessions) and 755 affiliated author rows. Empty
+sessions are retained; paper identity remains session-scoped. ADR-028 records the
+capture endpoints and raw-file provenance.
+
 ## Stage 2 contract and persistence (`document.py`, `persist.py`, `router.py`)
 
 All extractors converge on `extract.document.Document`:
@@ -189,7 +234,10 @@ All extractors converge on `extract.document.Document`:
   the source labels author/presenter/discussant/chair/organizer/other);
 - every session/paper/author carries the exact `raw_file_id` it came from; the
   document seed is only the single-file fallback;
-- ids are content-derived (`stable_id`) and replaying identical content is idempotent.
+- ids are content-derived (`stable_id`); paper ids use session + normalized title,
+  never paper position, so source-order changes do not rename siblings (ADR-026);
+- replaying identical content is idempotent, and exact duplicate titles in one session
+  collapse to one paper.
 
 `extract.persist.persist_document` validates first, then writes one `extraction_run`
 plus `session`/`paper`/`paper_author` rows in one transaction. Validation failure

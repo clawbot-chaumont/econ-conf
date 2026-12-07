@@ -1,0 +1,1004 @@
+{
+  "conference": {
+    "name": "Banco de España Annual Research Conference",
+    "short_name": "BDE",
+    "year": 2026,
+    "start_date": "2026-11-30",
+    "end_date": "2026-12-01",
+    "location": "Madrid, Spain",
+    "conference_id": "bde-2026"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-06T01:30:17.857205+00:00",
+    "source_url": "https://www.bde.es/f/webbe/INF/MenuHorizontal/noticias-eventos/conferencias/2026/DraftProgramme_9thARC.pdf",
+    "program_available": true,
+    "program_type": "pdf_agenda",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.program_suite",
+      "extractor_version": "0.1.0",
+      "sessions": 5,
+      "papers": 9,
+      "participants": 38,
+      "affiliation_coverage": 1.0
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "DETERMINING THE DOMINANT INTERNATIONAL CURRENCY",
+      "papers": [
+        {
+          "title": "Global co-movement and the dollar",
+          "authors": [
+            "Georgios Georgiadis",
+            "Gernot Müller",
+            "Ben Schumann"
+          ],
+          "author_ids": [
+            "person_cb408e3759119e7d8ee6",
+            "person_1c10e044a720216f6794",
+            "person_e4f18c33fdfc483a0ab7"
+          ],
+          "author_institutions": {
+            "Georgios Georgiadis": [
+              "ECB"
+            ],
+            "Gernot Müller": [
+              "Tübingen"
+            ],
+            "Ben Schumann": [
+              "Humboldt"
+            ]
+          },
+          "presenter": "Georgios Georgiadis",
+          "discussant": "Ambrogio Cesa-Bianchi",
+          "discussant_institutions": [
+            "Bank of England"
+          ],
+          "paper_id": "paper_3233c451807c61de90d1",
+          "time": "15:00 - 16:00"
+        },
+        {
+          "title": "The fragility of government funding advantage",
+          "authors": [
+            "Jonathan Payne",
+            "Balint Szoke"
+          ],
+          "author_ids": [
+            "person_2540f812dc3304e58f8d",
+            "person_5930eaa99fbc1f773052"
+          ],
+          "author_institutions": {
+            "Jonathan Payne": [
+              "Princeton"
+            ],
+            "Balint Szoke": [
+              "Federal Reserve Board"
+            ]
+          },
+          "presenter": "Jonathan Payne",
+          "discussant": "Sebastian Schmidt",
+          "discussant_institutions": [
+            "ECB"
+          ],
+          "paper_id": "paper_846c3d395558a47fa216",
+          "time": "15:00 - 16:00"
+        }
+      ],
+      "chair": "Javier J. Pérez",
+      "chair_institutions": [
+        "Banco de España"
+      ],
+      "date": "2026-11-30",
+      "time": "15:00 - 16:00",
+      "room": null,
+      "venue": null,
+      "session_id": "session_603d02e42daa22f86955"
+    },
+    {
+      "session_title": "THE GROWING ROLE OF DIGITAL ASSETS",
+      "papers": [
+        {
+          "title": "Stablecoin flows and spillovers to FX markets",
+          "authors": [
+            "Iñaki Aldasoro",
+            "Paola Beltrán",
+            "Federico Grinberg"
+          ],
+          "author_ids": [
+            "person_33f195b8e606f6602bc4",
+            "person_4a494c24c4af7f2f7f50",
+            "person_8d9fcf595842b95999a4"
+          ],
+          "author_institutions": {
+            "Iñaki Aldasoro": [
+              "BIS"
+            ],
+            "Paola Beltrán": [
+              "BIS"
+            ],
+            "Federico Grinberg": [
+              "BIS"
+            ]
+          },
+          "presenter": "Iñaki Aldasoro",
+          "discussant": "Benoît Nguyen",
+          "discussant_institutions": [
+            "Banque de France"
+          ],
+          "paper_id": "paper_8d49d52f814f26ef9a19",
+          "time": "17:20 - 18:20"
+        },
+        {
+          "title": "Stablecoins and CBDCs: who supplies liquidity?",
+          "authors": [
+            "Pierpaolo Benigno"
+          ],
+          "author_ids": [
+            "person_61f0eea425a7ca28ccfa"
+          ],
+          "author_institutions": {
+            "Pierpaolo Benigno": [
+              "Bern"
+            ]
+          },
+          "presenter": "Pierpaolo Benigno",
+          "discussant": "Jorge Abad",
+          "discussant_institutions": [
+            "ECB"
+          ],
+          "paper_id": "paper_d09e5e2e36a0309fb301",
+          "time": "17:20 - 18:20"
+        }
+      ],
+      "chair": "James Costain",
+      "chair_institutions": [
+        "Banco de España"
+      ],
+      "date": "2026-11-30",
+      "time": "17:20 - 18:20",
+      "room": null,
+      "venue": null,
+      "session_id": "session_dc1d779fdfe4161d31e3"
+    },
+    {
+      "session_title": "Keynote Address",
+      "papers": [
+        {
+          "title": "US risk and Treasury convenience",
+          "authors": [
+            "Giancarlo Corsetti",
+            "Simon Lloyd",
+            "Emile Marin",
+            "Jon Ostry"
+          ],
+          "author_ids": [
+            "person_b44e8361072ef6ca9d0e",
+            "person_4281f55679c4cadcbee5",
+            "person_f479264de6201fcb5f21",
+            "person_63467cede8b3d9b54977"
+          ],
+          "author_institutions": {
+            "Giancarlo Corsetti": [
+              "European University Institute"
+            ],
+            "Simon Lloyd": [
+              "BoE"
+            ],
+            "Emile Marin": [
+              "UC Davis"
+            ],
+            "Jon Ostry": [
+              "BoE"
+            ]
+          },
+          "presenter": "Giancarlo Corsetti",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_9aa8ed174a725622f6b9",
+          "time": null
+        }
+      ],
+      "chair": "David López Salido",
+      "chair_institutions": [
+        "Banco de España"
+      ],
+      "date": "2026-11-30",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_57fcf831a1876af88c41"
+    },
+    {
+      "session_title": "MONETARY TRANSMISSION AND MONETARY SOVEREIGNTY",
+      "papers": [
+        {
+          "title": "Stablecoins and monetary transmission",
+          "authors": [
+            "Carlo Altavilla",
+            "Lorenzo Burlon",
+            "Miguel Boucinha",
+            "Ramón Adalid",
+            "Roberta Fortes",
+            "Franziska Maruhn"
+          ],
+          "author_ids": [
+            "person_4b9998fa4d5eb4fadb80",
+            "person_3f2f2cdd74fc655ca3c1",
+            "person_06a66872fe7cb205e765",
+            "person_2ad60445c4e76e1a467f",
+            "person_e33e6425a39727c0e2e4",
+            "person_bc64623323dd5c4cccb3"
+          ],
+          "author_institutions": {
+            "Carlo Altavilla": [
+              "ECB"
+            ],
+            "Lorenzo Burlon": [
+              "ECB"
+            ],
+            "Miguel Boucinha": [
+              "ECB"
+            ],
+            "Ramón Adalid": [
+              "ECB"
+            ],
+            "Roberta Fortes": [
+              "ECB"
+            ],
+            "Franziska Maruhn": [
+              "ECB"
+            ]
+          },
+          "presenter": "Carlo Altavilla",
+          "discussant": "Jean Barthélemy",
+          "discussant_institutions": [
+            "Banque de France"
+          ],
+          "paper_id": "paper_20b7d3e9ec32c06bbec9",
+          "time": "10:00 - 11:00"
+        },
+        {
+          "title": "International monetary system and safe assets",
+          "authors": [
+            "Markus Brunnermeier",
+            "Sebastian Merkel"
+          ],
+          "author_ids": [
+            "person_bacb8230825c854463d1",
+            "person_c73159a5e379517bca9b"
+          ],
+          "author_institutions": {
+            "Markus Brunnermeier": [
+              "Princeton"
+            ],
+            "Sebastian Merkel": [
+              "Bristol"
+            ]
+          },
+          "presenter": "Markus Brunnermeier",
+          "discussant": "Saleem Bahaj",
+          "discussant_institutions": [
+            "University College London"
+          ],
+          "paper_id": "paper_7aea5dc4320229af28e9",
+          "time": "10:00 - 11:00"
+        }
+      ],
+      "chair": "Jaime Martínez Martín",
+      "chair_institutions": [
+        "Banco de España"
+      ],
+      "date": "2026-12-01",
+      "time": "10:00 - 11:00",
+      "room": null,
+      "venue": null,
+      "session_id": "session_6533a8304410da9eb344"
+    },
+    {
+      "session_title": "UNIFYING CAPITAL MARKETS",
+      "papers": [
+        {
+          "title": "Branching out: capital mobility and long run growth",
+          "authors": [
+            "Chenzi Xu",
+            "Sarah Quincy"
+          ],
+          "author_ids": [
+            "person_fee9c3f17b1735f935f0",
+            "person_fbc32214061b9ebc7b5f"
+          ],
+          "author_institutions": {
+            "Chenzi Xu": [
+              "UC Berkeley"
+            ],
+            "Sarah Quincy": [
+              "Vanderbilt"
+            ]
+          },
+          "presenter": "Chenzi Xu",
+          "discussant": "Thorsten Beck",
+          "discussant_institutions": [
+            "European University Institute"
+          ],
+          "paper_id": "paper_0ffe23baa16040cc7793",
+          "time": "11:20 - 12:20"
+        },
+        {
+          "title": "A European safe asset? Not without the investors",
+          "authors": [
+            "Giovanni Bonfanti",
+            "Juri Marcucci"
+          ],
+          "author_ids": [
+            "person_88e303d6dcfd4c45bd22",
+            "person_123ec6b92848b8ce1b8f"
+          ],
+          "author_institutions": {
+            "Giovanni Bonfanti": [
+              "Goethe"
+            ],
+            "Juri Marcucci": [
+              "BdI"
+            ]
+          },
+          "presenter": "Giovanni Bonfanti",
+          "discussant": "Tsvetelina Nenova",
+          "discussant_institutions": [
+            "BIS"
+          ],
+          "paper_id": "paper_c7b70432d5cb5416b0de",
+          "time": "12:20 - 13:20"
+        }
+      ],
+      "chair": "Irina Balteanu",
+      "chair_institutions": [
+        "Banco de España"
+      ],
+      "date": "2026-12-01",
+      "time": "11:20 - 13:20",
+      "room": null,
+      "venue": null,
+      "session_id": "session_8762054f19d5ad28c531"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Ambrogio Cesa-Bianchi",
+      "institution": "Bank of England",
+      "is_presenter": true,
+      "papers": [
+        "Global co-movement and the dollar"
+      ],
+      "institution_raw": "Bank of England",
+      "institutions": [
+        "Bank of England"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_7c9c0a17262b8aa8a018"
+    },
+    {
+      "name": "Balint Szoke",
+      "institution": "Federal Reserve Board",
+      "is_presenter": false,
+      "papers": [
+        "The fragility of government funding advantage"
+      ],
+      "institution_raw": "Federal Reserve Board",
+      "institutions": [
+        "Federal Reserve Board"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_5930eaa99fbc1f773052"
+    },
+    {
+      "name": "Ben Schumann",
+      "institution": "Humboldt",
+      "is_presenter": false,
+      "papers": [
+        "Global co-movement and the dollar"
+      ],
+      "institution_raw": "Humboldt",
+      "institutions": [
+        "Humboldt"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_e4f18c33fdfc483a0ab7"
+    },
+    {
+      "name": "Benoît Nguyen",
+      "institution": "Banque de France",
+      "is_presenter": true,
+      "papers": [
+        "Stablecoin flows and spillovers to FX markets"
+      ],
+      "institution_raw": "Banque de France",
+      "institutions": [
+        "Banque de France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_08590a4b168e6abb15d0"
+    },
+    {
+      "name": "Carlo Altavilla",
+      "institution": "ECB",
+      "is_presenter": true,
+      "papers": [
+        "Stablecoins and monetary transmission"
+      ],
+      "institution_raw": "ECB",
+      "institutions": [
+        "ECB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_4b9998fa4d5eb4fadb80"
+    },
+    {
+      "name": "Chenzi Xu",
+      "institution": "UC Berkeley",
+      "is_presenter": true,
+      "papers": [
+        "Branching out: capital mobility and long run growth"
+      ],
+      "institution_raw": "UC Berkeley",
+      "institutions": [
+        "UC Berkeley"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_fee9c3f17b1735f935f0"
+    },
+    {
+      "name": "David López Salido",
+      "institution": "Banco de España",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Banco de España",
+      "institutions": [
+        "Banco de España"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_792efdadbd87a7e8dfaa"
+    },
+    {
+      "name": "Emile Marin",
+      "institution": "UC Davis",
+      "is_presenter": false,
+      "papers": [
+        "US risk and Treasury convenience"
+      ],
+      "institution_raw": "UC Davis",
+      "institutions": [
+        "UC Davis"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_f479264de6201fcb5f21"
+    },
+    {
+      "name": "Federico Grinberg",
+      "institution": "BIS",
+      "is_presenter": false,
+      "papers": [
+        "Stablecoin flows and spillovers to FX markets"
+      ],
+      "institution_raw": "BIS",
+      "institutions": [
+        "BIS"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_8d9fcf595842b95999a4"
+    },
+    {
+      "name": "Franziska Maruhn",
+      "institution": "ECB",
+      "is_presenter": false,
+      "papers": [
+        "Stablecoins and monetary transmission"
+      ],
+      "institution_raw": "ECB",
+      "institutions": [
+        "ECB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_bc64623323dd5c4cccb3"
+    },
+    {
+      "name": "Georgios Georgiadis",
+      "institution": "ECB",
+      "is_presenter": true,
+      "papers": [
+        "Global co-movement and the dollar"
+      ],
+      "institution_raw": "ECB",
+      "institutions": [
+        "ECB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_cb408e3759119e7d8ee6"
+    },
+    {
+      "name": "Gernot Müller",
+      "institution": "Tübingen",
+      "is_presenter": false,
+      "papers": [
+        "Global co-movement and the dollar"
+      ],
+      "institution_raw": "Tübingen",
+      "institutions": [
+        "Tübingen"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_1c10e044a720216f6794"
+    },
+    {
+      "name": "Giancarlo Corsetti",
+      "institution": "European University Institute",
+      "is_presenter": true,
+      "papers": [
+        "US risk and Treasury convenience"
+      ],
+      "institution_raw": "European University Institute",
+      "institutions": [
+        "European University Institute"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_b44e8361072ef6ca9d0e"
+    },
+    {
+      "name": "Giovanni Bonfanti",
+      "institution": "Goethe",
+      "is_presenter": true,
+      "papers": [
+        "A European safe asset? Not without the investors"
+      ],
+      "institution_raw": "Goethe",
+      "institutions": [
+        "Goethe"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_88e303d6dcfd4c45bd22"
+    },
+    {
+      "name": "Irina Balteanu",
+      "institution": "Banco de España",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Banco de España",
+      "institutions": [
+        "Banco de España"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_ed3ffaa269c0c6ad2b23"
+    },
+    {
+      "name": "Iñaki Aldasoro",
+      "institution": "BIS",
+      "is_presenter": true,
+      "papers": [
+        "Stablecoin flows and spillovers to FX markets"
+      ],
+      "institution_raw": "BIS",
+      "institutions": [
+        "BIS"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_33f195b8e606f6602bc4"
+    },
+    {
+      "name": "Jaime Martínez Martín",
+      "institution": "Banco de España",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Banco de España",
+      "institutions": [
+        "Banco de España"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_ee9dcba8421bc3974e93"
+    },
+    {
+      "name": "James Costain",
+      "institution": "Banco de España",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Banco de España",
+      "institutions": [
+        "Banco de España"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_424c2bc0664f0fac144e"
+    },
+    {
+      "name": "Javier J. Pérez",
+      "institution": "Banco de España",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Banco de España",
+      "institutions": [
+        "Banco de España"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_fb999bef16ed5a813ecb"
+    },
+    {
+      "name": "Jean Barthélemy",
+      "institution": "Banque de France",
+      "is_presenter": true,
+      "papers": [
+        "Stablecoins and monetary transmission"
+      ],
+      "institution_raw": "Banque de France",
+      "institutions": [
+        "Banque de France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_fe6c68285f770a6bb80c"
+    },
+    {
+      "name": "Jon Ostry",
+      "institution": "BoE",
+      "is_presenter": false,
+      "papers": [
+        "US risk and Treasury convenience"
+      ],
+      "institution_raw": "BoE",
+      "institutions": [
+        "BoE"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_63467cede8b3d9b54977"
+    },
+    {
+      "name": "Jonathan Payne",
+      "institution": "Princeton",
+      "is_presenter": true,
+      "papers": [
+        "The fragility of government funding advantage"
+      ],
+      "institution_raw": "Princeton",
+      "institutions": [
+        "Princeton"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2540f812dc3304e58f8d"
+    },
+    {
+      "name": "Jorge Abad",
+      "institution": "ECB",
+      "is_presenter": true,
+      "papers": [
+        "Stablecoins and CBDCs: who supplies liquidity?"
+      ],
+      "institution_raw": "ECB",
+      "institutions": [
+        "ECB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_d70196f7539fb966c23c"
+    },
+    {
+      "name": "Juri Marcucci",
+      "institution": "BdI",
+      "is_presenter": false,
+      "papers": [
+        "A European safe asset? Not without the investors"
+      ],
+      "institution_raw": "BdI",
+      "institutions": [
+        "BdI"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_123ec6b92848b8ce1b8f"
+    },
+    {
+      "name": "Lorenzo Burlon",
+      "institution": "ECB",
+      "is_presenter": false,
+      "papers": [
+        "Stablecoins and monetary transmission"
+      ],
+      "institution_raw": "ECB",
+      "institutions": [
+        "ECB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_3f2f2cdd74fc655ca3c1"
+    },
+    {
+      "name": "Markus Brunnermeier",
+      "institution": "Princeton",
+      "is_presenter": true,
+      "papers": [
+        "International monetary system and safe assets"
+      ],
+      "institution_raw": "Princeton",
+      "institutions": [
+        "Princeton"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_bacb8230825c854463d1"
+    },
+    {
+      "name": "Miguel Boucinha",
+      "institution": "ECB",
+      "is_presenter": false,
+      "papers": [
+        "Stablecoins and monetary transmission"
+      ],
+      "institution_raw": "ECB",
+      "institutions": [
+        "ECB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_06a66872fe7cb205e765"
+    },
+    {
+      "name": "Paola Beltrán",
+      "institution": "BIS",
+      "is_presenter": false,
+      "papers": [
+        "Stablecoin flows and spillovers to FX markets"
+      ],
+      "institution_raw": "BIS",
+      "institutions": [
+        "BIS"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_4a494c24c4af7f2f7f50"
+    },
+    {
+      "name": "Pierpaolo Benigno",
+      "institution": "Bern",
+      "is_presenter": true,
+      "papers": [
+        "Stablecoins and CBDCs: who supplies liquidity?"
+      ],
+      "institution_raw": "Bern",
+      "institutions": [
+        "Bern"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_61f0eea425a7ca28ccfa"
+    },
+    {
+      "name": "Ramón Adalid",
+      "institution": "ECB",
+      "is_presenter": true,
+      "papers": [
+        "Stablecoins and monetary transmission"
+      ],
+      "institution_raw": "ECB",
+      "institutions": [
+        "ECB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2ad60445c4e76e1a467f"
+    },
+    {
+      "name": "Roberta Fortes",
+      "institution": "ECB",
+      "is_presenter": false,
+      "papers": [
+        "Stablecoins and monetary transmission"
+      ],
+      "institution_raw": "ECB",
+      "institutions": [
+        "ECB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_e33e6425a39727c0e2e4"
+    },
+    {
+      "name": "Saleem Bahaj",
+      "institution": "University College London",
+      "is_presenter": true,
+      "papers": [
+        "International monetary system and safe assets"
+      ],
+      "institution_raw": "University College London",
+      "institutions": [
+        "University College London"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_f7becc10eb26c614dcbc"
+    },
+    {
+      "name": "Sarah Quincy",
+      "institution": "Vanderbilt",
+      "is_presenter": false,
+      "papers": [
+        "Branching out: capital mobility and long run growth"
+      ],
+      "institution_raw": "Vanderbilt",
+      "institutions": [
+        "Vanderbilt"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_fbc32214061b9ebc7b5f"
+    },
+    {
+      "name": "Sebastian Merkel",
+      "institution": "Bristol",
+      "is_presenter": false,
+      "papers": [
+        "International monetary system and safe assets"
+      ],
+      "institution_raw": "Bristol",
+      "institutions": [
+        "Bristol"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_c73159a5e379517bca9b"
+    },
+    {
+      "name": "Sebastian Schmidt",
+      "institution": "ECB",
+      "is_presenter": true,
+      "papers": [
+        "The fragility of government funding advantage"
+      ],
+      "institution_raw": "ECB",
+      "institutions": [
+        "ECB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_14f3e4a80e0e8d90e583"
+    },
+    {
+      "name": "Simon Lloyd",
+      "institution": "BoE",
+      "is_presenter": false,
+      "papers": [
+        "US risk and Treasury convenience"
+      ],
+      "institution_raw": "BoE",
+      "institutions": [
+        "BoE"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_4281f55679c4cadcbee5"
+    },
+    {
+      "name": "Thorsten Beck",
+      "institution": "European University Institute",
+      "is_presenter": true,
+      "papers": [
+        "Branching out: capital mobility and long run growth"
+      ],
+      "institution_raw": "European University Institute",
+      "institutions": [
+        "European University Institute"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_249ed38fb2d1081138da"
+    },
+    {
+      "name": "Tsvetelina Nenova",
+      "institution": "BIS",
+      "is_presenter": true,
+      "papers": [
+        "A European safe asset? Not without the investors"
+      ],
+      "institution_raw": "BIS",
+      "institutions": [
+        "BIS"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_04449bbff0e5c5f32356"
+    }
+  ]
+}

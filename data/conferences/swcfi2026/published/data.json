@@ -1,272 +1,2279 @@
 {
   "conference": {
-    "name": "BIS-CEPR-SFI Conference on Financial Intermediation",
+    "name": "BIS-CEPR-Gerzensee-SFI Conference on Financial Intermediation",
     "short_name": "SWCFI",
     "year": 2026,
     "start_date": "2026-05-10",
     "end_date": "2026-05-13",
     "location": "Gerzensee, Switzerland",
-    "extras": {
-      "extras": {
-        "organizers": [
-          "BIS",
-          "CEPR",
-          "Swiss Finance Institute"
-        ],
-        "venue": "Study Center Gerzensee"
-      }
-    },
-    "conference_id": "conf_bf0264fbdcc62d36ac97"
+    "conference_id": "swcfi-2026"
   },
   "scrape_metadata": {
-    "scraped_at": "2026-06-13T00:00:00Z",
-    "source_url": "https://www.swiss-fi.com/conference-programme",
+    "scraped_at": "2026-12-06T15:03:53.888349+00:00",
+    "source_url": "https://www.swiss-fi.com/past-conferences/2026",
     "program_available": true,
-    "program_type": "web",
+    "program_type": "html_dom",
     "errors": [],
-    "pipeline": "raw->parsed->normalized->published"
+    "pipeline": {
+      "extractor": "extract.program_suite",
+      "extractor_version": "0.1.0",
+      "sessions": 9,
+      "papers": 25,
+      "participants": 83,
+      "affiliation_coverage": 1.0
+    },
+    "validation_errors": []
   },
   "sessions": [
     {
-      "session_title": "Session 1: Monetary Policy",
+      "session_title": "Session 1: Monetary policy(BIS Session)",
       "papers": [
         {
-          "title": "Quantitative Easing and the Resilience of the Corporate Bond Market",
+          "title": "Ample Reserves for Whom? The Role of Foreign Banks in U.S. Monetary Policy Implementation",
           "authors": [
-            "Author 1"
+            "Junko Oguri",
+            "Cristoforo Pizzimenti"
           ],
-          "paper_id": "paper_396a1b6f4a8a085a34a3",
           "author_ids": [
-            "person_3ba1dba25458374c458e"
-          ]
+            "person_4db0790389fc70113b9a",
+            "person_e062d677186606a0b883"
+          ],
+          "author_institutions": {
+            "Junko Oguri": [
+              "Northwestern University, Kellogg School of Management"
+            ],
+            "Cristoforo Pizzimenti": [
+              "Northwestern University"
+            ]
+          },
+          "presenter": "Junko Oguri",
+          "discussant": "Francesca Barbiero",
+          "discussant_institutions": [
+            "European Central Bank"
+          ],
+          "paper_id": "paper_2701c5cd78ed0cf1a965",
+          "time": null
         },
         {
-          "title": "Reserve Implementation and the Money Market",
+          "title": "TheLiquidity Promises of QE",
           "authors": [
-            "Author 2"
+            "Felix Corell",
+            "Fédéric Holm-Hadulla",
+            "Matteo Leombroni",
+            "Lira Mota",
+            "Melina Papoutsi"
           ],
-          "paper_id": "paper_b6ce504f13db03316b47",
           "author_ids": [
-            "person_6820fc7af4afed93ad58"
-          ]
+            "person_3ae0f1bb28b4986b2755",
+            "person_1eb1bfe09dbd2f35a344",
+            "person_c0c46b334aa789f72be2",
+            "person_b97b77f89ebba950c9e5",
+            "person_4e15878283762827e012"
+          ],
+          "author_institutions": {
+            "Felix Corell": [
+              "VU Amsterdam"
+            ],
+            "Fédéric Holm-Hadulla": [
+              "European Central Bank"
+            ],
+            "Matteo Leombroni": [
+              "Boston College"
+            ],
+            "Lira Mota": [
+              "MIT"
+            ],
+            "Melina Papoutsi": [
+              "European Central Bank"
+            ]
+          },
+          "presenter": "Felix Corell",
+          "discussant": "Lorenzo Bretscher",
+          "discussant_institutions": [
+            "HEC Lausanne"
+          ],
+          "paper_id": "paper_c2cfd851c3d6ccdb2f54",
+          "time": null
         },
         {
-          "title": "The Pass-Through of Adjustable-Rate Mortgages",
+          "title": "Interest Rate Pass-Through With Adjustable Rate Mortgages",
           "authors": [
-            "Author 3"
+            "Manuel Adelino",
+            "Miguel Ferreira",
+            "Sujiao Emma Zhao"
           ],
-          "paper_id": "paper_089caf5ae62bae2b0359",
           "author_ids": [
-            "person_46c548ae3b5c3588649f"
-          ]
+            "person_b27bb800de3efa07deb5",
+            "person_b86efccbe10e60c43696",
+            "person_de3749c4d7b73fff0d59"
+          ],
+          "author_institutions": {
+            "Manuel Adelino": [
+              "Duke, CEPR, NBER"
+            ],
+            "Miguel Ferreira": [
+              "Nova School of Business",
+              "Economics, ECGI, CEPR"
+            ],
+            "Sujiao Emma Zhao": [
+              "The University of Hong Kong, Banco de Portugal, cefUP"
+            ]
+          },
+          "presenter": "Manuel Adelino",
+          "discussant": "Belinda Tracey",
+          "discussant_institutions": [
+            "Bank of England"
+          ],
+          "paper_id": "paper_39088e82f2eb40e086fa",
+          "time": null
         }
       ],
-      "chair": "Chair (BIS Session)",
+      "chair": "Ryan Banerjee",
+      "chair_institutions": [
+        "Bank for International Settlements"
+      ],
       "date": "2026-05-11",
-      "time": "09:00",
-      "session_id": "session_0c60cf3a0e6d2a0a1316"
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_d4af818d8013cf10001e"
     },
     {
       "session_title": "Poster Session 1",
       "papers": [
         {
-          "title": "Poster 1: Mortgage Refinancing and Monetary Policy",
-          "authors": [],
-          "paper_id": "paper_52fca6c63743053bfa70",
-          "author_ids": []
+          "title": "Global Banks' Macroeconomic Expectations and Credit Supply",
+          "authors": [
+            "Xiang Li",
+            "Steven Ongena"
+          ],
+          "author_ids": [
+            "person_dc72bc35a0dff830d16e",
+            "person_e3a84f45cba56ce58027"
+          ],
+          "author_institutions": {
+            "Xiang Li": [
+              "Halle Institute for Economic Research"
+            ],
+            "Steven Ongena": [
+              "University of Zurich"
+            ]
+          },
+          "presenter": "Xiang Li",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_7eda349403e875c98c38",
+          "time": null
         },
         {
-          "title": "Poster 2: Bank Lending Channels",
-          "authors": [],
-          "paper_id": "paper_2b28bcb044031b3d5fc5",
-          "author_ids": []
+          "title": "Mitigating the risks of deregulation: The role of supervisory attention",
+          "authors": [
+            "Elena Carletti",
+            "Filippo De Marco",
+            "Alberto Manconi",
+            "Isabella Wolfskeil"
+          ],
+          "author_ids": [
+            "person_cd56fe7c1d18a95e6259",
+            "person_ab3056d494d7def35687",
+            "person_d5709d2220d2605b4ef5",
+            "person_9da6c8f8a35e94684922"
+          ],
+          "author_institutions": {
+            "Elena Carletti": [
+              "Bocconi University, CEPR"
+            ],
+            "Filippo De Marco": [
+              "Bocconi University, CEPR"
+            ],
+            "Alberto Manconi": [
+              "Bocconi University, CEPR"
+            ],
+            "Isabella Wolfskeil": [
+              "Federal Reserve Board of Governors"
+            ]
+          },
+          "presenter": "Elena Carletti",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_5c905da2f7df68b77e6a",
+          "time": null
         },
         {
-          "title": "Poster 3: Financial Data Interoperability",
-          "authors": [],
-          "paper_id": "paper_762aa1f7846d7dbbbcfe",
-          "author_ids": []
+          "title": "The Boundaries of the Farm and the Death of Small Banks",
+          "authors": [
+            "Asli Uyanik"
+          ],
+          "author_ids": [
+            "person_7a7758d6ab0188bc39ca"
+          ],
+          "author_institutions": {
+            "Asli Uyanik": [
+              "Rice University"
+            ]
+          },
+          "presenter": "Asli Uyanik",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_feb96efc765c4d080361",
+          "time": null
         },
         {
-          "title": "Poster 4: Credit Risk and Climate Stress",
-          "authors": [],
-          "paper_id": "paper_ce0e81b73178b7d60057",
-          "author_ids": []
+          "title": "Capital Commitments and Private Debt Lending in Crises",
+          "authors": [
+            "Sophie-Dorothee Rotermund"
+          ],
+          "author_ids": [
+            "person_3b028b88f8f8348debb9"
+          ],
+          "author_institutions": {
+            "Sophie-Dorothee Rotermund": [
+              "Frankfurt School of Finance & Management"
+            ]
+          },
+          "presenter": "Sophie-Dorothee Rotermund",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_e1865aa0785740c2c0f4",
+          "time": null
         },
         {
-          "title": "Poster 5: DeFi and Financial Stability",
-          "authors": [],
-          "paper_id": "paper_c59ab52d092d208df090",
-          "author_ids": []
+          "title": "Disciplining Banks through Disclosure: Evidence from CFPB Consumer Complaints",
+          "authors": [
+            "Jeffrey Jou",
+            "Anya Kleymenova",
+            "Andrea Passalacqua",
+            "Laszlo Sandor",
+            "Rajesh Vijayaraghavan"
+          ],
+          "author_ids": [
+            "person_4bc2f5158f831bb90f09",
+            "person_b70533114ac58647dac4",
+            "person_1774735dc44be156e81b",
+            "person_96da8949ee83ab44d650",
+            "person_97ea87c2e4529d659304"
+          ],
+          "author_institutions": {
+            "Jeffrey Jou": [
+              "Wharton"
+            ],
+            "Anya Kleymenova": [
+              "Federal Reserve Board"
+            ],
+            "Andrea Passalacqua": [
+              "Georgetown University"
+            ],
+            "Laszlo Sandor": [
+              "CFPB"
+            ],
+            "Rajesh Vijayaraghavan": [
+              "UBC"
+            ]
+          },
+          "presenter": "Jeffrey Jou",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_973aac977ce71f0f2f37",
+          "time": null
         },
         {
-          "title": "Poster 6: CBDC Design and Implications",
-          "authors": [],
-          "paper_id": "paper_e0348fddea55c276f3bf",
-          "author_ids": []
+          "title": "From Long to Short: How Interest Rates Shape Life Insurance Markets",
+          "authors": [
+            "Ziang Li",
+            "Derek Wenning"
+          ],
+          "author_ids": [
+            "person_a7e882936316223a880e",
+            "person_419229631853b1a3456e"
+          ],
+          "author_institutions": {
+            "Ziang Li": [
+              "Imperial College London"
+            ],
+            "Derek Wenning": [
+              "Kelley School of Business, Indiana University"
+            ]
+          },
+          "presenter": "Ziang Li",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_5b37e256d8fd9f2474d5",
+          "time": null
         }
       ],
+      "chair": null,
+      "chair_institutions": [],
       "date": "2026-05-11",
-      "time": "11:00",
-      "session_id": "session_87ccaf5d7d1c43d937dc"
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_6fe6e9fbec62777f51c3"
     },
     {
-      "session_title": "Session 2: Transition Finance",
+      "session_title": "Session 2: Transition finance",
       "papers": [
         {
-          "title": "Carbon Underwriting and the Role of Banks",
-          "authors": [],
-          "paper_id": "paper_ad28479cf598fe3398f5",
-          "author_ids": []
+          "title": "Insurers’ Carbon Underwriting Policies",
+          "authors": [
+            "Olimpia Carradori",
+            "Felix von Meyerinck",
+            "Zacharias Sautner"
+          ],
+          "author_ids": [
+            "person_59ea8842996f70c552c6",
+            "person_8f3c202b31aada85cafe",
+            "person_10012f808c1f2e508683"
+          ],
+          "author_institutions": {
+            "Olimpia Carradori": [
+              "University of Zurich, Swiss Finance Institute"
+            ],
+            "Felix von Meyerinck": [
+              "Lake Lucerne Institute, University of Zurich"
+            ],
+            "Zacharias Sautner": [
+              "University of Zurich, Swiss Finance Institute"
+            ]
+          },
+          "presenter": "Olimpia Carradori",
+          "discussant": "Ralf Meisenzahl",
+          "discussant_institutions": [
+            "Federal Reserve Bank of Chicago"
+          ],
+          "paper_id": "paper_c8f7718adcebad5c0b31",
+          "time": null
         },
         {
-          "title": "Bank Stewardship and Net Zero Commitments",
-          "authors": [],
-          "paper_id": "paper_9799fef68ef68a318f35",
-          "author_ids": []
+          "title": "Banks as Stewards",
+          "authors": [
+            "Kristian Blickle",
+            "Adair Morse",
+            "Parinitha Sastry"
+          ],
+          "author_ids": [
+            "person_b22f75db65f32006b71a",
+            "person_a6954d0f2cce74463c9c",
+            "person_04eb6766b7a02ec6f888"
+          ],
+          "author_institutions": {
+            "Kristian Blickle": [
+              "Federal Reserve Bank of New York"
+            ],
+            "Adair Morse": [
+              "University of California, Berkeley, NBER"
+            ],
+            "Parinitha Sastry": [
+              "Wharton, University of Pennsylvania"
+            ]
+          },
+          "presenter": "Kristian Blickle",
+          "discussant": "Natalya Martynova",
+          "discussant_institutions": [
+            "Deutsche Bundesbank"
+          ],
+          "paper_id": "paper_d6b45aeeb45693559474",
+          "time": null
         }
       ],
+      "chair": "Olivier de Jonghe",
+      "chair_institutions": [
+        "National Bank of Belgium"
+      ],
       "date": "2026-05-11",
-      "time": "14:00",
-      "session_id": "session_94a567f885c4c2f60cb2"
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_5ba83ea3a9efab7ac24a"
     },
     {
-      "session_title": "Session 3: Bank Capital Allocation",
+      "session_title": "Session 3: Bank capital allocation",
       "papers": [
         {
-          "title": "Bank Capital Allocation and Risk-Taking",
-          "authors": [],
-          "paper_id": "paper_5c0b2d07390ad60a8ef1",
-          "author_ids": []
+          "title": "Uniform Pricing and Capital Allocation",
+          "authors": [
+            "Deniz Aydın",
+            "Ernest Liu",
+            "Janis Skrastins"
+          ],
+          "author_ids": [
+            "person_46c90fe45763037d93e3",
+            "person_0f163fbe2ea5a24729d1",
+            "person_6dc9f76d261187f000e0"
+          ],
+          "author_institutions": {
+            "Deniz Aydın": [
+              "MIT"
+            ],
+            "Ernest Liu": [
+              "Princeton University"
+            ],
+            "Janis Skrastins": [
+              "University of Utah"
+            ]
+          },
+          "presenter": "Deniz Aydın",
+          "discussant": "Rustom Irani",
+          "discussant_institutions": [
+            "University of Illinois"
+          ],
+          "paper_id": "paper_49e5df08feb18563e7ad",
+          "time": null
         },
         {
-          "title": "Bank Nimbleness and Capital Management",
-          "authors": [],
-          "paper_id": "paper_451e50874cd12b536342",
-          "author_ids": []
+          "title": "Nimble banks",
+          "authors": [
+            "Wouter Dessein",
+            "Bálint Horváth",
+            "Wolf Wagner",
+            "Wei Zhai"
+          ],
+          "author_ids": [
+            "person_fd5cee3a6238bb83fb6d",
+            "person_096376f49302f6759d6f",
+            "person_5317edaa021f67256762",
+            "person_b8db61908718789d3563"
+          ],
+          "author_institutions": {
+            "Wouter Dessein": [
+              "Columbia University"
+            ],
+            "Bálint Horváth": [
+              "University of Arizona"
+            ],
+            "Wolf Wagner": [
+              "Erasmus University Rotterdam"
+            ],
+            "Wei Zhai": [
+              "Central University of Finance andEconomics"
+            ]
+          },
+          "presenter": "Wouter Dessein",
+          "discussant": "Evren Ors",
+          "discussant_institutions": [
+            "HEC Paris"
+          ],
+          "paper_id": "paper_47ef1397fb9c50e0cfa4",
+          "time": null
         }
+      ],
+      "chair": "Thomas Nellen",
+      "chair_institutions": [
+        "Swiss National Bank"
       ],
       "date": "2026-05-12",
-      "time": "09:00",
-      "session_id": "session_45385e1a0348fa3f2b6d"
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_d896a0b454e3c60191ad"
     },
     {
-      "session_title": "Keynote: Itay Goldstein (Wharton)",
+      "session_title": "Keynote Speech",
       "papers": [
         {
-          "title": "Keynote Address: Financial Intermediation in Times of Change",
+          "title": "Tracing the Sources of Fragility in the Financial System",
           "authors": [
             "Itay Goldstein"
           ],
-          "presenter": "Itay Goldstein",
-          "paper_id": "paper_07f68b6d585d4aa8b565",
           "author_ids": [
-            "person_6b2da3117aa7d6e105fd"
-          ]
+            "person_96bfee35649ee1228d5f"
+          ],
+          "author_institutions": {
+            "Itay Goldstein": [
+              "Wharton School, University of Pennsylvania"
+            ]
+          },
+          "presenter": "Itay Goldstein",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_0c80a17f0bcf8558ebb1",
+          "time": null
         }
       ],
+      "chair": null,
+      "chair_institutions": [],
       "date": "2026-05-12",
-      "time": "11:00",
-      "session_id": "session_c5fb55a6e09540652f4b"
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_447a057c8a73afbae6e8"
     },
     {
       "session_title": "Poster Session 2",
       "papers": [
         {
-          "title": "Poster 7: FinTech Lending and Financial Inclusion",
-          "authors": [],
-          "paper_id": "paper_e9e5da32312a6cf0b94b",
-          "author_ids": []
+          "title": "Valuation Uncertainty and Lender Frictions in Mortgage Refinancing",
+          "authors": [
+            "Francisco Amaral",
+            "Gianmarco Ruzzier"
+          ],
+          "author_ids": [
+            "person_32a8fc90fb2f6fb50d88",
+            "person_722b623279ad11490ea9"
+          ],
+          "author_institutions": {
+            "Francisco Amaral": [
+              "University of Zurich, Swiss Finance Institute"
+            ],
+            "Gianmarco Ruzzier": [
+              "Banco de España"
+            ]
+          },
+          "presenter": "Francisco Amaral",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_9696154b3250527c502c",
+          "time": null
         },
         {
-          "title": "Poster 8: Climate Risk and Bank Portfolios",
-          "authors": [],
-          "paper_id": "paper_6d699a60b1219b407059",
-          "author_ids": []
+          "title": "Bank Opacity and Deposit Rates",
+          "authors": [
+            "Ana Babus",
+            "Maryam Farboodi",
+            "Gabriela Stockler"
+          ],
+          "author_ids": [
+            "person_f108b6272698adc440ae",
+            "person_4b01cbdc58faf023d3be",
+            "person_d19788b5359c9e8d56f0"
+          ],
+          "author_institutions": {
+            "Ana Babus": [
+              "Washington University in St. Louis, CEPR"
+            ],
+            "Maryam Farboodi": [
+              "MIT Sloan, NBER & CEPR"
+            ],
+            "Gabriela Stockler": [
+              "Universitat Pompeu Fabra & BSE"
+            ]
+          },
+          "presenter": "Ana Babus",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_005921154bf712b7b735",
+          "time": null
         },
         {
-          "title": "Poster 9: AI in Credit Scoring",
-          "authors": [],
-          "paper_id": "paper_e23c217705d9f0687d07",
-          "author_ids": []
+          "title": "The Interoperability of Financial Data",
+          "authors": [
+            "Elif Cansu Akoguz",
+            "Tarik Roukny",
+            "Tamas Vadasz"
+          ],
+          "author_ids": [
+            "person_2da6f4ae8ce56151dc8f",
+            "person_eb0630a6baeea63260ba",
+            "person_5663807e5bd4b72fdd58"
+          ],
+          "author_institutions": {
+            "Elif Cansu Akoguz": [
+              "KU Leuven"
+            ],
+            "Tarik Roukny": [
+              "KU Leuven"
+            ],
+            "Tamas Vadasz": [
+              "KU Leuven"
+            ]
+          },
+          "presenter": "Elif Cansu Akoguz",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_72061f1f9aab367a9b41",
+          "time": null
         },
         {
-          "title": "Poster 10: Stablecoins and Payment Systems",
-          "authors": [],
-          "paper_id": "paper_7d81588eca19ec8084d9",
-          "author_ids": []
+          "title": "Beyond Hot Money: Brokered Deposits and Bank Funding Stability",
+          "authors": [
+            "Jihad Dagher",
+            "Andreas Fuster"
+          ],
+          "author_ids": [
+            "person_81e54ae70aa320237c84",
+            "person_0d7fd5afe4d3265a63d7"
+          ],
+          "author_institutions": {
+            "Jihad Dagher": [
+              "American University Beirut"
+            ],
+            "Andreas Fuster": [
+              "EPFL, Swiss Finance Institute"
+            ]
+          },
+          "presenter": "Jihad Dagher",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_b8a1f0073609f21716ad",
+          "time": null
         },
         {
-          "title": "Poster 11: ESG Ratings and Market Discipline",
-          "authors": [],
-          "paper_id": "paper_986af5463ebc8a56ed13",
-          "author_ids": []
+          "title": "Liquidity regulation and bank funding costs",
+          "authors": [
+            "Iñaki Aldasoro",
+            "Sebastian Doerr",
+            "Haonan Zhou"
+          ],
+          "author_ids": [
+            "person_33f195b8e606f6602bc4",
+            "person_80f06f01420239acaa0b",
+            "person_d7e36dc79ebbe7e2cab6"
+          ],
+          "author_institutions": {
+            "Iñaki Aldasoro": [
+              "Bank of International Settlements"
+            ],
+            "Sebastian Doerr": [
+              "Bank of International Settlements"
+            ],
+            "Haonan Zhou": [
+              "HKU Business School"
+            ]
+          },
+          "presenter": "Iñaki Aldasoro",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_aeaf20943a7925aec680",
+          "time": null
         },
         {
-          "title": "Poster 12: Systemic Risk in Crypto Markets",
-          "authors": [],
-          "paper_id": "paper_736aa392ed4738ecf2c6",
-          "author_ids": []
+          "title": "Market-Priced Savings, Bank Deposit Market Power, and Monetary Policy Transmission",
+          "authors": [
+            "Christoph Basten",
+            "Dominic Cucic",
+            "Glenn Schepens"
+          ],
+          "author_ids": [
+            "person_cc00df9bd367c7255ddd",
+            "person_52e748d69412dc0843de",
+            "person_02f02fdf8e132d056b12"
+          ],
+          "author_institutions": {
+            "Christoph Basten": [
+              "University of Zurich"
+            ],
+            "Dominic Cucic": [
+              "Danmarks Nationalbank"
+            ],
+            "Glenn Schepens": [
+              "European Central Bank"
+            ]
+          },
+          "presenter": "Christoph Basten",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_5de638e9b4c0f22abe42",
+          "time": null
         }
       ],
+      "chair": null,
+      "chair_institutions": [],
       "date": "2026-05-12",
-      "time": "12:00",
-      "session_id": "session_63352b5d9d18fec854a7"
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_fa7df5fe0fa8fff49710"
     },
     {
-      "session_title": "Session 4: Bank Funding",
+      "session_title": "Session 4: Bank funding",
       "papers": [
         {
-          "title": "Bank Deposit Franchise and Funding Costs",
-          "authors": [],
-          "paper_id": "paper_19e9df5ce10a0a66af62",
-          "author_ids": []
+          "title": "Household Portfolio and Deposit Insurance: Implications for the Supply of Safe Assets",
+          "authors": [
+            "Pulak Ghosh",
+            "Nicola Limodio",
+            "Nishant Vats"
+          ],
+          "author_ids": [
+            "person_b05ddc8689d0e1cf0d97",
+            "person_a05ccaf252ac4a651c76",
+            "person_8694691b93b829cc8167"
+          ],
+          "author_institutions": {
+            "Pulak Ghosh": [
+              "Indian Institute of Management"
+            ],
+            "Nicola Limodio": [
+              "Bocconi University, BAFFI, IGIER, CEPR"
+            ],
+            "Nishant Vats": [
+              "Washington Universityin St. Louis"
+            ]
+          },
+          "presenter": "Pulak Ghosh",
+          "discussant": "Jan Toczynski",
+          "discussant_institutions": [
+            "Queen Mary University of London"
+          ],
+          "paper_id": "paper_c8e636069de0bacbe7d6",
+          "time": null
         },
         {
-          "title": "Investor Inattention and Bank Funding",
-          "authors": [],
-          "paper_id": "paper_6a28c507b344d0f9c362",
-          "author_ids": []
+          "title": "Banking on Inattention",
+          "authors": [
+            "Xu Lu",
+            "Lingxuan Wu"
+          ],
+          "author_ids": [
+            "person_63eb7e093731fe175c04",
+            "person_30f5af58486c66a3d9fd"
+          ],
+          "author_institutions": {
+            "Xu Lu": [
+              "University of Washington"
+            ],
+            "Lingxuan Wu": [
+              "New York University"
+            ]
+          },
+          "presenter": "Xu Lu",
+          "discussant": "Naz Koont",
+          "discussant_institutions": [
+            "Stanford University"
+          ],
+          "paper_id": "paper_87255bf551095b201a19",
+          "time": null
         }
       ],
-      "date": "2026-05-12",
-      "time": "14:00",
-      "session_id": "session_03634c75586e4cb5d7b6"
-    },
-    {
-      "session_title": "Session 5 Part I: Bank/Nonbank Interactions",
-      "papers": [
-        {
-          "title": "Contingent Liquidity and Nonbank Market Making",
-          "authors": [],
-          "paper_id": "paper_077c7aeaaed34f1b62c0",
-          "author_ids": []
-        }
+      "chair": "Kasper Roszbach",
+      "chair_institutions": [
+        "Norges Bank"
       ],
       "date": "2026-05-12",
-      "time": "15:30",
-      "session_id": "session_cae42dd35065a3aa5b67"
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_349e8811ace3dc4789bb"
     },
     {
-      "session_title": "Session 5 Part II: Bank/Nonbank Interactions",
+      "session_title": "Session 5: Bank/nonbank interactions",
       "papers": [
         {
-          "title": "Synthetic Risk Transfer and Bank Regulation",
-          "authors": [],
-          "paper_id": "paper_edf0532fb051f221e638",
-          "author_ids": []
+          "title": "The Value of Contingent Liquidity from Banks to Nonbank Lenders",
+          "authors": [
+            "Chi Clara Xu"
+          ],
+          "author_ids": [
+            "person_1896acbf3e709cdb4f24"
+          ],
+          "author_institutions": {
+            "Chi Clara Xu": [
+              "University of Pennsylvania"
+            ]
+          },
+          "presenter": "Chi Clara Xu",
+          "discussant": "Kairong Xiao",
+          "discussant_institutions": [
+            "Columbia Business School"
+          ],
+          "paper_id": "paper_44625287942347b5f42a",
+          "time": null
+        }
+      ],
+      "chair": "Geraldo Cerqueiro",
+      "chair_institutions": [
+        "Católica Lisbon School of Business",
+        "Economics"
+      ],
+      "date": "2026-05-12",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_2e28b7911f7e6905a6ae"
+    },
+    {
+      "session_title": "Session 5: Bank/nonbank interactions",
+      "papers": [
+        {
+          "title": "Synthetic, but How Much Risk Transfer?",
+          "authors": [
+            "Alex Osberghaus",
+            "Glenn Schepens"
+          ],
+          "author_ids": [
+            "person_2751693c676b82c8740d",
+            "person_02f02fdf8e132d056b12"
+          ],
+          "author_institutions": {
+            "Alex Osberghaus": [
+              "University of Zurich, Swiss Finance Institute"
+            ],
+            "Glenn Schepens": [
+              "European Central Bank"
+            ]
+          },
+          "presenter": "Alex Osberghaus",
+          "discussant": "Gregory Weitzner",
+          "discussant_institutions": [
+            "McGill University"
+          ],
+          "paper_id": "paper_5a3225cb5efe976fe267",
+          "time": null
         },
         {
-          "title": "Reallocation of Credit Risk in the Financial System",
-          "authors": [],
-          "paper_id": "paper_c104b1609fa44c29a6d6",
-          "author_ids": []
+          "title": "Bank to Non-Bank Lending and the Reallocation of Credit",
+          "authors": [
+            "Jian Li",
+            "Yiming Ma",
+            "Caterina Mendicino",
+            "Dominik Supera"
+          ],
+          "author_ids": [
+            "person_1945cff586a377ebc1f4",
+            "person_4614a219822468ad7465",
+            "person_fe7f67eefaabd3819672",
+            "person_b0551e28721903017971"
+          ],
+          "author_institutions": {
+            "Jian Li": [
+              "Columbia Business School"
+            ],
+            "Yiming Ma": [
+              "Columbia Business School"
+            ],
+            "Caterina Mendicino": [
+              "European Central Bank"
+            ],
+            "Dominik Supera": [
+              "Columbia Business School"
+            ]
+          },
+          "presenter": "Jian Li",
+          "discussant": "Daniel Streitz",
+          "discussant_institutions": [
+            "IWH Halle,University of Jena"
+          ],
+          "paper_id": "paper_4785b010bff82d8a2c12",
+          "time": null
         }
+      ],
+      "chair": "Geraldo Cerqueiro",
+      "chair_institutions": [
+        "Católica Lisbon School of Business",
+        "Economics"
       ],
       "date": "2026-05-13",
-      "time": "09:00",
-      "session_id": "session_21d376192b9b63dc8a11"
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_00fded39816589bb3568"
     }
   ],
-  "participants": []
+  "participants": [
+    {
+      "name": "Adair Morse",
+      "institution": "University of California, Berkeley, NBER",
+      "is_presenter": false,
+      "papers": [
+        "Banks as Stewards"
+      ],
+      "institution_raw": "University of California, Berkeley, NBER",
+      "institutions": [
+        "University of California, Berkeley, NBER"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_a6954d0f2cce74463c9c"
+    },
+    {
+      "name": "Alberto Manconi",
+      "institution": "Bocconi University, CEPR",
+      "is_presenter": false,
+      "papers": [
+        "Mitigating the risks of deregulation: The role of supervisory attention"
+      ],
+      "institution_raw": "Bocconi University, CEPR",
+      "institutions": [
+        "Bocconi University, CEPR"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_d5709d2220d2605b4ef5"
+    },
+    {
+      "name": "Alex Osberghaus",
+      "institution": "University of Zurich, Swiss Finance Institute",
+      "is_presenter": true,
+      "papers": [
+        "Synthetic, but How Much Risk Transfer?"
+      ],
+      "institution_raw": "University of Zurich, Swiss Finance Institute",
+      "institutions": [
+        "University of Zurich, Swiss Finance Institute"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2751693c676b82c8740d"
+    },
+    {
+      "name": "Ana Babus",
+      "institution": "Washington University in St. Louis, CEPR",
+      "is_presenter": true,
+      "papers": [
+        "Bank Opacity and Deposit Rates"
+      ],
+      "institution_raw": "Washington University in St. Louis, CEPR",
+      "institutions": [
+        "Washington University in St. Louis, CEPR"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f108b6272698adc440ae"
+    },
+    {
+      "name": "Andrea Passalacqua",
+      "institution": "Georgetown University",
+      "is_presenter": false,
+      "papers": [
+        "Disciplining Banks through Disclosure: Evidence from CFPB Consumer Complaints"
+      ],
+      "institution_raw": "Georgetown University",
+      "institutions": [
+        "Georgetown University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_1774735dc44be156e81b"
+    },
+    {
+      "name": "Andreas Fuster",
+      "institution": "EPFL, Swiss Finance Institute",
+      "is_presenter": false,
+      "papers": [
+        "Beyond Hot Money: Brokered Deposits and Bank Funding Stability"
+      ],
+      "institution_raw": "EPFL, Swiss Finance Institute",
+      "institutions": [
+        "EPFL, Swiss Finance Institute"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_0d7fd5afe4d3265a63d7"
+    },
+    {
+      "name": "Anya Kleymenova",
+      "institution": "Federal Reserve Board",
+      "is_presenter": false,
+      "papers": [
+        "Disciplining Banks through Disclosure: Evidence from CFPB Consumer Complaints"
+      ],
+      "institution_raw": "Federal Reserve Board",
+      "institutions": [
+        "Federal Reserve Board"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_b70533114ac58647dac4"
+    },
+    {
+      "name": "Asli Uyanik",
+      "institution": "Rice University",
+      "is_presenter": true,
+      "papers": [
+        "The Boundaries of the Farm and the Death of Small Banks"
+      ],
+      "institution_raw": "Rice University",
+      "institutions": [
+        "Rice University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_7a7758d6ab0188bc39ca"
+    },
+    {
+      "name": "Belinda Tracey",
+      "institution": "Bank of England",
+      "is_presenter": false,
+      "papers": [
+        "Interest Rate Pass-Through With Adjustable Rate Mortgages"
+      ],
+      "institution_raw": "Bank of England",
+      "institutions": [
+        "Bank of England"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_c0452d0d20ff10b2a95e"
+    },
+    {
+      "name": "Bálint Horváth",
+      "institution": "University of Arizona",
+      "is_presenter": false,
+      "papers": [
+        "Nimble banks"
+      ],
+      "institution_raw": "University of Arizona",
+      "institutions": [
+        "University of Arizona"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_096376f49302f6759d6f"
+    },
+    {
+      "name": "Caterina Mendicino",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "Bank to Non-Bank Lending and the Reallocation of Credit"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_fe7f67eefaabd3819672"
+    },
+    {
+      "name": "Chi Clara Xu",
+      "institution": "University of Pennsylvania",
+      "is_presenter": true,
+      "papers": [
+        "The Value of Contingent Liquidity from Banks to Nonbank Lenders"
+      ],
+      "institution_raw": "University of Pennsylvania",
+      "institutions": [
+        "University of Pennsylvania"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_1896acbf3e709cdb4f24"
+    },
+    {
+      "name": "Christoph Basten",
+      "institution": "University of Zurich",
+      "is_presenter": true,
+      "papers": [
+        "Market-Priced Savings, Bank Deposit Market Power, and Monetary Policy Transmission"
+      ],
+      "institution_raw": "University of Zurich",
+      "institutions": [
+        "University of Zurich"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_cc00df9bd367c7255ddd"
+    },
+    {
+      "name": "Cristoforo Pizzimenti",
+      "institution": "Northwestern University",
+      "is_presenter": false,
+      "papers": [
+        "Ample Reserves for Whom? The Role of Foreign Banks in U.S. Monetary Policy Implementation"
+      ],
+      "institution_raw": "Northwestern University",
+      "institutions": [
+        "Northwestern University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_e062d677186606a0b883"
+    },
+    {
+      "name": "Daniel Streitz",
+      "institution": "IWH Halle,University of Jena",
+      "is_presenter": false,
+      "papers": [
+        "Bank to Non-Bank Lending and the Reallocation of Credit"
+      ],
+      "institution_raw": "IWH Halle,University of Jena",
+      "institutions": [
+        "IWH Halle,University of Jena"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_861580ac716c5b91d7d8"
+    },
+    {
+      "name": "Deniz Aydın",
+      "institution": "MIT",
+      "is_presenter": true,
+      "papers": [
+        "Uniform Pricing and Capital Allocation"
+      ],
+      "institution_raw": "MIT",
+      "institutions": [
+        "MIT"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_46c90fe45763037d93e3"
+    },
+    {
+      "name": "Derek Wenning",
+      "institution": "Kelley School of Business, Indiana University",
+      "is_presenter": false,
+      "papers": [
+        "From Long to Short: How Interest Rates Shape Life Insurance Markets"
+      ],
+      "institution_raw": "Kelley School of Business, Indiana University",
+      "institutions": [
+        "Kelley School of Business, Indiana University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_419229631853b1a3456e"
+    },
+    {
+      "name": "Dominic Cucic",
+      "institution": "Danmarks Nationalbank",
+      "is_presenter": false,
+      "papers": [
+        "Market-Priced Savings, Bank Deposit Market Power, and Monetary Policy Transmission"
+      ],
+      "institution_raw": "Danmarks Nationalbank",
+      "institutions": [
+        "Danmarks Nationalbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_52e748d69412dc0843de"
+    },
+    {
+      "name": "Dominik Supera",
+      "institution": "Columbia Business School",
+      "is_presenter": false,
+      "papers": [
+        "Bank to Non-Bank Lending and the Reallocation of Credit"
+      ],
+      "institution_raw": "Columbia Business School",
+      "institutions": [
+        "Columbia Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_b0551e28721903017971"
+    },
+    {
+      "name": "Elena Carletti",
+      "institution": "Bocconi University, CEPR",
+      "is_presenter": true,
+      "papers": [
+        "Mitigating the risks of deregulation: The role of supervisory attention"
+      ],
+      "institution_raw": "Bocconi University, CEPR",
+      "institutions": [
+        "Bocconi University, CEPR"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_cd56fe7c1d18a95e6259"
+    },
+    {
+      "name": "Elif Cansu Akoguz",
+      "institution": "KU Leuven",
+      "is_presenter": true,
+      "papers": [
+        "The Interoperability of Financial Data"
+      ],
+      "institution_raw": "KU Leuven",
+      "institutions": [
+        "KU Leuven"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2da6f4ae8ce56151dc8f"
+    },
+    {
+      "name": "Ernest Liu",
+      "institution": "Princeton University",
+      "is_presenter": false,
+      "papers": [
+        "Uniform Pricing and Capital Allocation"
+      ],
+      "institution_raw": "Princeton University",
+      "institutions": [
+        "Princeton University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_0f163fbe2ea5a24729d1"
+    },
+    {
+      "name": "Evren Ors",
+      "institution": "HEC Paris",
+      "is_presenter": false,
+      "papers": [
+        "Nimble banks"
+      ],
+      "institution_raw": "HEC Paris",
+      "institutions": [
+        "HEC Paris"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_35a2d30fb6b605890bc6"
+    },
+    {
+      "name": "Felix Corell",
+      "institution": "VU Amsterdam",
+      "is_presenter": true,
+      "papers": [
+        "TheLiquidity Promises of QE"
+      ],
+      "institution_raw": "VU Amsterdam",
+      "institutions": [
+        "VU Amsterdam"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_3ae0f1bb28b4986b2755"
+    },
+    {
+      "name": "Felix von Meyerinck",
+      "institution": "Lake Lucerne Institute, University of Zurich",
+      "is_presenter": false,
+      "papers": [
+        "Insurers’ Carbon Underwriting Policies"
+      ],
+      "institution_raw": "Lake Lucerne Institute, University of Zurich",
+      "institutions": [
+        "Lake Lucerne Institute, University of Zurich"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_8f3c202b31aada85cafe"
+    },
+    {
+      "name": "Filippo De Marco",
+      "institution": "Bocconi University, CEPR",
+      "is_presenter": false,
+      "papers": [
+        "Mitigating the risks of deregulation: The role of supervisory attention"
+      ],
+      "institution_raw": "Bocconi University, CEPR",
+      "institutions": [
+        "Bocconi University, CEPR"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_ab3056d494d7def35687"
+    },
+    {
+      "name": "Francesca Barbiero",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "Ample Reserves for Whom? The Role of Foreign Banks in U.S. Monetary Policy Implementation"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_767f0a9bf2bf8baac745"
+    },
+    {
+      "name": "Francisco Amaral",
+      "institution": "University of Zurich, Swiss Finance Institute",
+      "is_presenter": true,
+      "papers": [
+        "Valuation Uncertainty and Lender Frictions in Mortgage Refinancing"
+      ],
+      "institution_raw": "University of Zurich, Swiss Finance Institute",
+      "institutions": [
+        "University of Zurich, Swiss Finance Institute"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_32a8fc90fb2f6fb50d88"
+    },
+    {
+      "name": "Fédéric Holm-Hadulla",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "TheLiquidity Promises of QE"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_1eb1bfe09dbd2f35a344"
+    },
+    {
+      "name": "Gabriela Stockler",
+      "institution": "Universitat Pompeu Fabra & BSE",
+      "is_presenter": false,
+      "papers": [
+        "Bank Opacity and Deposit Rates"
+      ],
+      "institution_raw": "Universitat Pompeu Fabra & BSE",
+      "institutions": [
+        "Universitat Pompeu Fabra & BSE"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_d19788b5359c9e8d56f0"
+    },
+    {
+      "name": "Geraldo Cerqueiro",
+      "institution": [
+        "Católica Lisbon School of Business",
+        "Economics"
+      ],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [
+        "Católica Lisbon School of Business",
+        "Economics"
+      ],
+      "institutions": [
+        "Católica Lisbon School of Business",
+        "Economics"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_9bec4127fceea1f6f1a3"
+    },
+    {
+      "name": "Gianmarco Ruzzier",
+      "institution": "Banco de España",
+      "is_presenter": false,
+      "papers": [
+        "Valuation Uncertainty and Lender Frictions in Mortgage Refinancing"
+      ],
+      "institution_raw": "Banco de España",
+      "institutions": [
+        "Banco de España"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_722b623279ad11490ea9"
+    },
+    {
+      "name": "Glenn Schepens",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "Market-Priced Savings, Bank Deposit Market Power, and Monetary Policy Transmission",
+        "Synthetic, but How Much Risk Transfer?"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_02f02fdf8e132d056b12"
+    },
+    {
+      "name": "Gregory Weitzner",
+      "institution": "McGill University",
+      "is_presenter": false,
+      "papers": [
+        "Synthetic, but How Much Risk Transfer?"
+      ],
+      "institution_raw": "McGill University",
+      "institutions": [
+        "McGill University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_bf1a90325862466cebcb"
+    },
+    {
+      "name": "Haonan Zhou",
+      "institution": "HKU Business School",
+      "is_presenter": false,
+      "papers": [
+        "Liquidity regulation and bank funding costs"
+      ],
+      "institution_raw": "HKU Business School",
+      "institutions": [
+        "HKU Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_d7e36dc79ebbe7e2cab6"
+    },
+    {
+      "name": "Isabella Wolfskeil",
+      "institution": "Federal Reserve Board of Governors",
+      "is_presenter": false,
+      "papers": [
+        "Mitigating the risks of deregulation: The role of supervisory attention"
+      ],
+      "institution_raw": "Federal Reserve Board of Governors",
+      "institutions": [
+        "Federal Reserve Board of Governors"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_9da6c8f8a35e94684922"
+    },
+    {
+      "name": "Itay Goldstein",
+      "institution": "Wharton School, University of Pennsylvania",
+      "is_presenter": true,
+      "papers": [
+        "Tracing the Sources of Fragility in the Financial System"
+      ],
+      "institution_raw": "Wharton School, University of Pennsylvania",
+      "institutions": [
+        "Wharton School, University of Pennsylvania"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_96bfee35649ee1228d5f"
+    },
+    {
+      "name": "Iñaki Aldasoro",
+      "institution": "Bank of International Settlements",
+      "is_presenter": true,
+      "papers": [
+        "Liquidity regulation and bank funding costs"
+      ],
+      "institution_raw": "Bank of International Settlements",
+      "institutions": [
+        "Bank of International Settlements"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_33f195b8e606f6602bc4"
+    },
+    {
+      "name": "Jan Toczynski",
+      "institution": "Queen Mary University of London",
+      "is_presenter": false,
+      "papers": [
+        "Household Portfolio and Deposit Insurance: Implications for the Supply of Safe Assets"
+      ],
+      "institution_raw": "Queen Mary University of London",
+      "institutions": [
+        "Queen Mary University of London"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_dda76a8107a2a25c37b6"
+    },
+    {
+      "name": "Janis Skrastins",
+      "institution": "University of Utah",
+      "is_presenter": false,
+      "papers": [
+        "Uniform Pricing and Capital Allocation"
+      ],
+      "institution_raw": "University of Utah",
+      "institutions": [
+        "University of Utah"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_6dc9f76d261187f000e0"
+    },
+    {
+      "name": "Jeffrey Jou",
+      "institution": "Wharton",
+      "is_presenter": true,
+      "papers": [
+        "Disciplining Banks through Disclosure: Evidence from CFPB Consumer Complaints"
+      ],
+      "institution_raw": "Wharton",
+      "institutions": [
+        "Wharton"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_4bc2f5158f831bb90f09"
+    },
+    {
+      "name": "Jian Li",
+      "institution": "Columbia Business School",
+      "is_presenter": true,
+      "papers": [
+        "Bank to Non-Bank Lending and the Reallocation of Credit"
+      ],
+      "institution_raw": "Columbia Business School",
+      "institutions": [
+        "Columbia Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_1945cff586a377ebc1f4"
+    },
+    {
+      "name": "Jihad Dagher",
+      "institution": "American University Beirut",
+      "is_presenter": true,
+      "papers": [
+        "Beyond Hot Money: Brokered Deposits and Bank Funding Stability"
+      ],
+      "institution_raw": "American University Beirut",
+      "institutions": [
+        "American University Beirut"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_81e54ae70aa320237c84"
+    },
+    {
+      "name": "Junko Oguri",
+      "institution": "Northwestern University, Kellogg School of Management",
+      "is_presenter": true,
+      "papers": [
+        "Ample Reserves for Whom? The Role of Foreign Banks in U.S. Monetary Policy Implementation"
+      ],
+      "institution_raw": "Northwestern University, Kellogg School of Management",
+      "institutions": [
+        "Northwestern University, Kellogg School of Management"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_4db0790389fc70113b9a"
+    },
+    {
+      "name": "Kairong Xiao",
+      "institution": "Columbia Business School",
+      "is_presenter": false,
+      "papers": [
+        "The Value of Contingent Liquidity from Banks to Nonbank Lenders"
+      ],
+      "institution_raw": "Columbia Business School",
+      "institutions": [
+        "Columbia Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_5028ba5a79d736362c03"
+    },
+    {
+      "name": "Kasper Roszbach",
+      "institution": "Norges Bank",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Norges Bank",
+      "institutions": [
+        "Norges Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_6efa76a013b9447db631"
+    },
+    {
+      "name": "Kristian Blickle",
+      "institution": "Federal Reserve Bank of New York",
+      "is_presenter": true,
+      "papers": [
+        "Banks as Stewards"
+      ],
+      "institution_raw": "Federal Reserve Bank of New York",
+      "institutions": [
+        "Federal Reserve Bank of New York"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_b22f75db65f32006b71a"
+    },
+    {
+      "name": "Laszlo Sandor",
+      "institution": "CFPB",
+      "is_presenter": false,
+      "papers": [
+        "Disciplining Banks through Disclosure: Evidence from CFPB Consumer Complaints"
+      ],
+      "institution_raw": "CFPB",
+      "institutions": [
+        "CFPB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_96da8949ee83ab44d650"
+    },
+    {
+      "name": "Lingxuan Wu",
+      "institution": "New York University",
+      "is_presenter": false,
+      "papers": [
+        "Banking on Inattention"
+      ],
+      "institution_raw": "New York University",
+      "institutions": [
+        "New York University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_30f5af58486c66a3d9fd"
+    },
+    {
+      "name": "Lira Mota",
+      "institution": "MIT",
+      "is_presenter": false,
+      "papers": [
+        "TheLiquidity Promises of QE"
+      ],
+      "institution_raw": "MIT",
+      "institutions": [
+        "MIT"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_b97b77f89ebba950c9e5"
+    },
+    {
+      "name": "Lorenzo Bretscher",
+      "institution": "HEC Lausanne",
+      "is_presenter": false,
+      "papers": [
+        "TheLiquidity Promises of QE"
+      ],
+      "institution_raw": "HEC Lausanne",
+      "institutions": [
+        "HEC Lausanne"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_455807f8f2c890ff3903"
+    },
+    {
+      "name": "Manuel Adelino",
+      "institution": "Duke, CEPR, NBER",
+      "is_presenter": true,
+      "papers": [
+        "Interest Rate Pass-Through With Adjustable Rate Mortgages"
+      ],
+      "institution_raw": "Duke, CEPR, NBER",
+      "institutions": [
+        "Duke, CEPR, NBER"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_b27bb800de3efa07deb5"
+    },
+    {
+      "name": "Maryam Farboodi",
+      "institution": "MIT Sloan, NBER & CEPR",
+      "is_presenter": false,
+      "papers": [
+        "Bank Opacity and Deposit Rates"
+      ],
+      "institution_raw": "MIT Sloan, NBER & CEPR",
+      "institutions": [
+        "MIT Sloan, NBER & CEPR"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_4b01cbdc58faf023d3be"
+    },
+    {
+      "name": "Matteo Leombroni",
+      "institution": "Boston College",
+      "is_presenter": false,
+      "papers": [
+        "TheLiquidity Promises of QE"
+      ],
+      "institution_raw": "Boston College",
+      "institutions": [
+        "Boston College"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_c0c46b334aa789f72be2"
+    },
+    {
+      "name": "Melina Papoutsi",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "TheLiquidity Promises of QE"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_4e15878283762827e012"
+    },
+    {
+      "name": "Miguel Ferreira",
+      "institution": [
+        "Nova School of Business",
+        "Economics, ECGI, CEPR"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Interest Rate Pass-Through With Adjustable Rate Mortgages"
+      ],
+      "institution_raw": [
+        "Nova School of Business",
+        "Economics, ECGI, CEPR"
+      ],
+      "institutions": [
+        "Nova School of Business",
+        "Economics, ECGI, CEPR"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_b86efccbe10e60c43696"
+    },
+    {
+      "name": "Natalya Martynova",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": false,
+      "papers": [
+        "Banks as Stewards"
+      ],
+      "institution_raw": "Deutsche Bundesbank",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_cf5ebbfcc0015f86eed5"
+    },
+    {
+      "name": "Naz Koont",
+      "institution": "Stanford University",
+      "is_presenter": false,
+      "papers": [
+        "Banking on Inattention"
+      ],
+      "institution_raw": "Stanford University",
+      "institutions": [
+        "Stanford University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_d3d78936b72d19daa272"
+    },
+    {
+      "name": "Nicola Limodio",
+      "institution": "Bocconi University, BAFFI, IGIER, CEPR",
+      "is_presenter": false,
+      "papers": [
+        "Household Portfolio and Deposit Insurance: Implications for the Supply of Safe Assets"
+      ],
+      "institution_raw": "Bocconi University, BAFFI, IGIER, CEPR",
+      "institutions": [
+        "Bocconi University, BAFFI, IGIER, CEPR"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_a05ccaf252ac4a651c76"
+    },
+    {
+      "name": "Nishant Vats",
+      "institution": "Washington Universityin St. Louis",
+      "is_presenter": false,
+      "papers": [
+        "Household Portfolio and Deposit Insurance: Implications for the Supply of Safe Assets"
+      ],
+      "institution_raw": "Washington Universityin St. Louis",
+      "institutions": [
+        "Washington Universityin St. Louis"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_8694691b93b829cc8167"
+    },
+    {
+      "name": "Olimpia Carradori",
+      "institution": "University of Zurich, Swiss Finance Institute",
+      "is_presenter": true,
+      "papers": [
+        "Insurers’ Carbon Underwriting Policies"
+      ],
+      "institution_raw": "University of Zurich, Swiss Finance Institute",
+      "institutions": [
+        "University of Zurich, Swiss Finance Institute"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_59ea8842996f70c552c6"
+    },
+    {
+      "name": "Olivier de Jonghe",
+      "institution": "National Bank of Belgium",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "National Bank of Belgium",
+      "institutions": [
+        "National Bank of Belgium"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_02b6a2bcedcbb010a9fb"
+    },
+    {
+      "name": "Parinitha Sastry",
+      "institution": "Wharton, University of Pennsylvania",
+      "is_presenter": false,
+      "papers": [
+        "Banks as Stewards"
+      ],
+      "institution_raw": "Wharton, University of Pennsylvania",
+      "institutions": [
+        "Wharton, University of Pennsylvania"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_04eb6766b7a02ec6f888"
+    },
+    {
+      "name": "Pulak Ghosh",
+      "institution": "Indian Institute of Management",
+      "is_presenter": true,
+      "papers": [
+        "Household Portfolio and Deposit Insurance: Implications for the Supply of Safe Assets"
+      ],
+      "institution_raw": "Indian Institute of Management",
+      "institutions": [
+        "Indian Institute of Management"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_b05ddc8689d0e1cf0d97"
+    },
+    {
+      "name": "Rajesh Vijayaraghavan",
+      "institution": "UBC",
+      "is_presenter": false,
+      "papers": [
+        "Disciplining Banks through Disclosure: Evidence from CFPB Consumer Complaints"
+      ],
+      "institution_raw": "UBC",
+      "institutions": [
+        "UBC"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_97ea87c2e4529d659304"
+    },
+    {
+      "name": "Ralf Meisenzahl",
+      "institution": "Federal Reserve Bank of Chicago",
+      "is_presenter": false,
+      "papers": [
+        "Insurers’ Carbon Underwriting Policies"
+      ],
+      "institution_raw": "Federal Reserve Bank of Chicago",
+      "institutions": [
+        "Federal Reserve Bank of Chicago"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_143e074698c5eed8a7a9"
+    },
+    {
+      "name": "Rustom Irani",
+      "institution": "University of Illinois",
+      "is_presenter": false,
+      "papers": [
+        "Uniform Pricing and Capital Allocation"
+      ],
+      "institution_raw": "University of Illinois",
+      "institutions": [
+        "University of Illinois"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_9ffa239e6b78cbe00cc8"
+    },
+    {
+      "name": "Ryan Banerjee",
+      "institution": "Bank for International Settlements",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Bank for International Settlements",
+      "institutions": [
+        "Bank for International Settlements"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_66d50f78b447ec7755f8"
+    },
+    {
+      "name": "Sebastian Doerr",
+      "institution": "Bank of International Settlements",
+      "is_presenter": false,
+      "papers": [
+        "Liquidity regulation and bank funding costs"
+      ],
+      "institution_raw": "Bank of International Settlements",
+      "institutions": [
+        "Bank of International Settlements"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_80f06f01420239acaa0b"
+    },
+    {
+      "name": "Sophie-Dorothee Rotermund",
+      "institution": "Frankfurt School of Finance & Management",
+      "is_presenter": true,
+      "papers": [
+        "Capital Commitments and Private Debt Lending in Crises"
+      ],
+      "institution_raw": "Frankfurt School of Finance & Management",
+      "institutions": [
+        "Frankfurt School of Finance & Management"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_3b028b88f8f8348debb9"
+    },
+    {
+      "name": "Steven Ongena",
+      "institution": "University of Zurich",
+      "is_presenter": false,
+      "papers": [
+        "Global Banks' Macroeconomic Expectations and Credit Supply"
+      ],
+      "institution_raw": "University of Zurich",
+      "institutions": [
+        "University of Zurich"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_e3a84f45cba56ce58027"
+    },
+    {
+      "name": "Sujiao Emma Zhao",
+      "institution": "The University of Hong Kong, Banco de Portugal, cefUP",
+      "is_presenter": false,
+      "papers": [
+        "Interest Rate Pass-Through With Adjustable Rate Mortgages"
+      ],
+      "institution_raw": "The University of Hong Kong, Banco de Portugal, cefUP",
+      "institutions": [
+        "The University of Hong Kong, Banco de Portugal, cefUP"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_de3749c4d7b73fff0d59"
+    },
+    {
+      "name": "Tamas Vadasz",
+      "institution": "KU Leuven",
+      "is_presenter": false,
+      "papers": [
+        "The Interoperability of Financial Data"
+      ],
+      "institution_raw": "KU Leuven",
+      "institutions": [
+        "KU Leuven"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_5663807e5bd4b72fdd58"
+    },
+    {
+      "name": "Tarik Roukny",
+      "institution": "KU Leuven",
+      "is_presenter": false,
+      "papers": [
+        "The Interoperability of Financial Data"
+      ],
+      "institution_raw": "KU Leuven",
+      "institutions": [
+        "KU Leuven"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_eb0630a6baeea63260ba"
+    },
+    {
+      "name": "Thomas Nellen",
+      "institution": "Swiss National Bank",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Swiss National Bank",
+      "institutions": [
+        "Swiss National Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_0818fb9f1dfc6f6b32b4"
+    },
+    {
+      "name": "Wei Zhai",
+      "institution": "Central University of Finance andEconomics",
+      "is_presenter": false,
+      "papers": [
+        "Nimble banks"
+      ],
+      "institution_raw": "Central University of Finance andEconomics",
+      "institutions": [
+        "Central University of Finance andEconomics"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_b8db61908718789d3563"
+    },
+    {
+      "name": "Wolf Wagner",
+      "institution": "Erasmus University Rotterdam",
+      "is_presenter": false,
+      "papers": [
+        "Nimble banks"
+      ],
+      "institution_raw": "Erasmus University Rotterdam",
+      "institutions": [
+        "Erasmus University Rotterdam"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_5317edaa021f67256762"
+    },
+    {
+      "name": "Wouter Dessein",
+      "institution": "Columbia University",
+      "is_presenter": true,
+      "papers": [
+        "Nimble banks"
+      ],
+      "institution_raw": "Columbia University",
+      "institutions": [
+        "Columbia University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_fd5cee3a6238bb83fb6d"
+    },
+    {
+      "name": "Xiang Li",
+      "institution": "Halle Institute for Economic Research",
+      "is_presenter": true,
+      "papers": [
+        "Global Banks' Macroeconomic Expectations and Credit Supply"
+      ],
+      "institution_raw": "Halle Institute for Economic Research",
+      "institutions": [
+        "Halle Institute for Economic Research"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_dc72bc35a0dff830d16e"
+    },
+    {
+      "name": "Xu Lu",
+      "institution": "University of Washington",
+      "is_presenter": true,
+      "papers": [
+        "Banking on Inattention"
+      ],
+      "institution_raw": "University of Washington",
+      "institutions": [
+        "University of Washington"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_63eb7e093731fe175c04"
+    },
+    {
+      "name": "Yiming Ma",
+      "institution": "Columbia Business School",
+      "is_presenter": false,
+      "papers": [
+        "Bank to Non-Bank Lending and the Reallocation of Credit"
+      ],
+      "institution_raw": "Columbia Business School",
+      "institutions": [
+        "Columbia Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_4614a219822468ad7465"
+    },
+    {
+      "name": "Zacharias Sautner",
+      "institution": "University of Zurich, Swiss Finance Institute",
+      "is_presenter": false,
+      "papers": [
+        "Insurers’ Carbon Underwriting Policies"
+      ],
+      "institution_raw": "University of Zurich, Swiss Finance Institute",
+      "institutions": [
+        "University of Zurich, Swiss Finance Institute"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_10012f808c1f2e508683"
+    },
+    {
+      "name": "Ziang Li",
+      "institution": "Imperial College London",
+      "is_presenter": true,
+      "papers": [
+        "From Long to Short: How Interest Rates Shape Life Insurance Markets"
+      ],
+      "institution_raw": "Imperial College London",
+      "institutions": [
+        "Imperial College London"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_a7e882936316223a880e"
+    }
+  ]
 }

@@ -2,7 +2,7 @@ BOOTSTRAP_PYTHON ?= python3
 VENV ?= .venv
 PYTHON ?= $(VENV)/bin/python
 
-.PHONY: install test lint build coverage check verify registry-check data-audit docs-check schema-check stage1-check stage2-check status-report db-migrate db-rebuild db-sync db-register stage1-load crawl-conftool crawl-all parse-conftool conftool-check crawl-cebra parse-cebra publishcheck parse-cepr crawl-paris parse-paris parse-gdre parse-acmfr parse-ecbarc parse-mprc parse-gfa parse-pdfm clean
+.PHONY: install test lint build coverage check verify registry-check data-audit docs-check schema-check stage1-check stage2-check stage3-check stage3-run stage4-check export export-check app-check app analysis-eea analysis-efa analysis-aea normalize-candidates status-report db-migrate db-rebuild db-sync db-register stage1-load crawl-conftool crawl-all parse-conftool conftool-check crawl-cebra parse-cebra collect-nber parse-nber publishcheck parse-cepr crawl-paris parse-paris parse-gdre parse-acmfr parse-ecbarc parse-mprc parse-gfa parse-pdfm parse-res classify-dry-run classify classify-inferred classify-rerun serve serve-build serve-check db-export-postgres clean
 
 install:
 	@test -x $(PYTHON) || $(BOOTSTRAP_PYTHON) -m venv $(VENV)
@@ -13,7 +13,7 @@ test:
 	$(PYTHON) -m pytest -q
 
 lint:
-	$(PYTHON) -m ruff check schema collect extract normalize app tests
+	$(PYTHON) -m ruff check schema collect extract normalize app tests analysis
 
 build:
 	$(PYTHON) -m build
@@ -27,7 +27,7 @@ coverage:
 check: lint test build
 
 # Final gate: only green when the project is finished (see PROJECT_GOAL.md).
-verify: check coverage registry-check data-audit docs-check schema-check stage1-check stage2-check conftool-check
+verify: check coverage registry-check data-audit docs-check schema-check stage1-check stage2-check stage3-check stage4-check app-check conftool-check export-check serve-check
 
 registry-check:
 	$(PYTHON) -m pytest -q tests/test_registry.py
@@ -43,7 +43,7 @@ conftool-check:
 
 # Stage 0 — schema, migrations, append-only/audit and rebuild tests.
 schema-check:
-	$(PYTHON) -m pytest -q tests/test_schema.py tests/test_schema_stage2.py
+	$(PYTHON) -m pytest -q tests/test_schema.py tests/test_schema_stage2.py tests/test_schema_stage3.py
 
 # Stage 1 — registry sync, raw-file registration and terminal statuses.
 stage1-check:
@@ -53,6 +53,56 @@ stage1-check:
 stage2-check:
 	$(PYTHON) -m pytest -q tests/test_extract_contract.py
 	$(PYTHON) -m extract.audit
+
+# Stage 3 — ROR matching, flags, review queue and accuracy fixture.
+stage3-check:
+	$(PYTHON) -m pytest -q tests/test_normalize_ror.py tests/test_affiliation_accuracy_ror.py
+	$(PYTHON) -m normalize.audit
+
+# Resolve new affiliations against the local ROR snapshot.
+stage3-run:
+	$(PYTHON) -m normalize.run
+
+# Stage 4 — approved-only views and CSV/manifest export.
+stage4-check:
+	$(PYTHON) -m pytest -q tests/test_views.py tests/test_export.py
+
+export:
+	$(PYTHON) -m schema.export
+
+export-check: stage4-check export
+
+# Production serving bundle: PostgreSQL DDL/COPY data + JSON + static HTML.
+serve-check:
+	$(PYTHON) -m pytest -q tests/test_serve.py
+
+serve-build:
+	$(PYTHON) -m serve.build
+
+# Only the PostgreSQL materialisation (schema.sql, load.sql, data/*.csv).
+db-export-postgres:
+	$(PYTHON) -m serve.build --out data/serve
+
+# Stage 4 — read-only query layer and the Streamlit page.
+app-check:
+	$(PYTHON) -m pytest -q tests/test_app_query.py
+
+app:
+	$(PYTHON) -m streamlit run app/streamlit_app.py
+
+# Read-only analysis figure (requires the `analysis` extra).
+analysis-eea:
+	$(PYTHON) analysis/top_institutions.py --edition eea-2026
+
+analysis-efa:
+	$(PYTHON) analysis/top_institutions.py --edition efa-2026
+
+analysis-aea:
+	$(PYTHON) analysis/top_institutions.py --edition aea-2026
+
+# Read-only ROR candidate suggestions for current local-unmatched institutions.
+normalize-candidates:
+	$(PYTHON) -m normalize.candidates --edition eea-2026
 
 db-migrate:
 	$(PYTHON) -m schema.migrate
@@ -127,6 +177,14 @@ parse-mprc:
 		--output-dir data/outputs/mprc-2026 \
 		--published data/conferences/mprc2026/published/data.json --strict
 
+# NBER Summer Institute: archive the index, every sub-conference page and every
+# printable agenda, then parse them offline (one session per sub-conference).
+collect-nber:
+	$(PYTHON) -m collect.nber --edition sic-2026
+
+parse-nber:
+	$(PYTHON) -m extract.cli --edition sic-2026
+
 # German Finance Association (DGF) annual meeting: offline PDF extraction.
 parse-gfa:
 	$(PYTHON) -m extract.dgf_pdf --raw-dir data/raw/gfa2026 \
@@ -139,6 +197,10 @@ parse-pdfm:
 		--output-dir data/outputs/pdfm2026 \
 		--published data/conferences/pdfm2026/published/data.json --strict
 
+# RES: offline parse of the archived Oxford Abstracts GraphQL program.
+parse-res:
+	$(PYTHON) -m extract.oxford_abstracts --edition res-2026
+
 publishcheck:
 	$(PYTHON) -m pytest -q tests/test_cepr_extract.py tests/test_cepr_paris_html.py tests/test_cepr_browser_collect.py tests/test_sciencesconf_extract.py tests/test_sciencesconf_collect.py tests/test_ecb_html.py tests/test_frbsf.py tests/test_dgf_pdf.py tests/test_paris_december.py
 
@@ -146,6 +208,27 @@ publishcheck:
 # collection on 2026-12-05, including sfs-2026 / ifabs-2026 (ADR-015 extension).
 crawl-all:
 	$(PYTHON) -m collect.program --all --exclude efa-2026 --ignore-robots --delay 1.0
+
+# Three-stage JEL classification (Vercel AI Gateway, perplexity/pplx-decider-v1.3).
+# Manual only: never part of verify/check and never run automatically.
+classify-dry-run:
+	$(PYTHON) -m classify --dry-run --no-resume --batch-size 40
+
+# The Perplexity decision model is the classifier of record: `make classify` runs the
+# full pass. The `classify-inferred` rules are an offline fallback that only fires when
+# no API key is set (`--only-if-no-key`), so they never replace a model decision.
+classify: db-migrate
+	$(PYTHON) -m classify --batch-size 40 --harvest-aea
+	$(PYTHON) -m classify.inferred --only-if-no-key
+
+# Full reclassification with the current three-stage pipeline and model.
+# Existing rows are kept and superseded in paper_jel; CSV keeps the latest row.
+# Deterministic, offline JEL codes for known gaps (job-market names, short posters).
+classify-inferred:
+	$(PYTHON) -m classify.inferred
+
+classify-rerun: db-migrate
+	$(PYTHON) -m classify --no-resume --batch-size 40 --harvest-aea
 
 clean:
 	rm -rf .pytest_cache .ruff_cache dist build .coverage htmlcov

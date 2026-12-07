@@ -1,4 +1,5 @@
 # Affiliation quality audit of the frozen legacy published output (measured 2026-12-04).
+# Updated 2026-12-06 with the 11 new programme_suite editions and EC2 2025.
 #
 # `false_split_records` counts multi-affiliation records that are actually ONE
 # institution wrongly split by the legacy `split_affiliations` heuristic. Examples:
@@ -32,14 +33,16 @@ eea:
   multi_affiliation_records: 69
   false_split_records: 16
   clean_multi_affiliation_records: 53
+# Updated 2026-12-06 after RES 2026 authors were recovered from Oxford Abstracts
+# (ADR-012 baseline update).
 dataset:
-  participants: 17372
-  single_affiliation: 12761
-  two_affiliation_records: 2124
-  clean_two_affiliation_records: 1807
-  multi_affiliation_records: 2954
-  false_split_records: 451
-  clean_multi_affiliation_records: 2503
+  participants: 18747
+  single_affiliation: 13897
+  two_affiliation_records: 2269
+  clean_two_affiliation_records: 1948
+  multi_affiliation_records: 3121
+  false_split_records: 463
+  clean_multi_affiliation_records: 2658
 examples:
 - name: Abhijit Tagade
   edition: aea

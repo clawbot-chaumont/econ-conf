@@ -1,0 +1,1104 @@
+{
+  "conference": {
+    "name": "International Conference on Sovereign Bond Markets",
+    "short_name": "SBM",
+    "year": 2026,
+    "start_date": "2026-06-02",
+    "end_date": "2026-06-03",
+    "location": "Luxembourg, Luxembourg",
+    "conference_id": "sbm-2026"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-06T01:30:18.271079+00:00",
+    "source_url": "https://www.greta.it/index.php/en/general-information-26/programme-2026",
+    "program_available": true,
+    "program_type": "html_agenda",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.program_suite",
+      "extractor_version": "0.1.0",
+      "sessions": 6,
+      "papers": 11,
+      "participants": 40,
+      "affiliation_coverage": 0.65
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "OPENING REMARKS",
+      "papers": [
+        {
+          "title": "OPENING REMARKS",
+          "authors": [
+            "Pierre Gramegna",
+            "Patrick Augustin"
+          ],
+          "author_ids": [
+            "person_e9d2baae1a11981d7423",
+            "person_2b10fd43b39f671f96de"
+          ],
+          "author_institutions": {
+            "Pierre Gramegna": [
+              "Managing Director",
+              "European Stability Mechanism"
+            ],
+            "Patrick Augustin": [
+              "McGill University"
+            ]
+          },
+          "presenter": "Pierre Gramegna",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_8c6fcd86d5e1ce8d1027",
+          "time": "13:30 - None"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-06-02",
+      "time": "13:30 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_d049919e878a0066684d"
+    },
+    {
+      "session_title": "GLOBAL FINANCIAL TRENDS",
+      "papers": [
+        {
+          "title": "A Model of U.S. Monetary Policy and the Global Financial Cycle",
+          "authors": [
+            "Moritz Lenel",
+            "Rohan Kekre"
+          ],
+          "author_ids": [
+            "person_20b9328bbb1a0e180737",
+            "person_3eeca91383b24ef8180e"
+          ],
+          "author_institutions": {
+            "Moritz Lenel": [
+              "Princeton University & NBER"
+            ],
+            "Rohan Kekre": []
+          },
+          "presenter": "Moritz Lenel",
+          "discussant": "Wenhao Li",
+          "discussant_institutions": [
+            "USC & NBER"
+          ],
+          "paper_id": "paper_35babab731a7301a0768",
+          "time": "13:45 - None"
+        },
+        {
+          "title": "The US Treasury’s Biggest Short: Duration in the Shadows",
+          "authors": [
+            "Stefano Pegoraro",
+            "Ljubica Georgievska",
+            "Anthony Saunders"
+          ],
+          "author_ids": [
+            "person_e5b5fa20953699088d10",
+            "person_5797aa842d4241d0f6e8",
+            "person_027928ae8c8d4185e01c"
+          ],
+          "author_institutions": {
+            "Stefano Pegoraro": [
+              "University of Notre Dame"
+            ],
+            "Ljubica Georgievska": [],
+            "Anthony Saunders": []
+          },
+          "presenter": "Stefano Pegoraro",
+          "discussant": "Emanuel Mönch",
+          "discussant_institutions": [
+            "Frankfurt School of Finance & Management"
+          ],
+          "paper_id": "paper_9f7d11a8e04b55d3fef0",
+          "time": "13:45 - None"
+        },
+        {
+          "title": "Unconventional Monetary Policy Spillovers and the (In)convenience of Treasuries",
+          "authors": [
+            "Karlye Dilts Stedman",
+            "Andrew Hanson"
+          ],
+          "author_ids": [
+            "person_e789a4e89c66925dc43c",
+            "person_54d72e2dce61531658e7"
+          ],
+          "author_institutions": {
+            "Karlye Dilts Stedman": [
+              "Federal Reserve Bank of Kansas City"
+            ],
+            "Andrew Hanson": []
+          },
+          "presenter": "Karlye Dilts Stedman",
+          "discussant": "Matthias Gnewuch",
+          "discussant_institutions": [
+            "European Stability Mechanism"
+          ],
+          "paper_id": "paper_80897c4a984fa3881442",
+          "time": "13:45 - None"
+        }
+      ],
+      "chair": "Paolo Pasquariello",
+      "chair_institutions": [
+        "Ross School of Business",
+        "University of Michigan"
+      ],
+      "date": "2026-06-02",
+      "time": "13:45 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_1a4636c188a571aa0c65"
+    },
+    {
+      "session_title": "THE PLUMBING OF GLOBAL DEBT MARKETS",
+      "papers": [
+        {
+          "title": "Repo and FX Swap: A Tale of Two Markets",
+          "authors": [
+            "Georg Strasser",
+            "Wenxin Du",
+            "Adrien Verdelhan"
+          ],
+          "author_ids": [
+            "person_1769afa0ac967263abb3",
+            "person_044a45023972f9e39b69",
+            "person_3bbc9ee6e145a14738cd"
+          ],
+          "author_institutions": {
+            "Georg Strasser": [
+              "European Central Bank"
+            ],
+            "Wenxin Du": [],
+            "Adrien Verdelhan": []
+          },
+          "presenter": "Georg Strasser",
+          "discussant": "Karen Lewis",
+          "discussant_institutions": [
+            "University of Pennsylvania"
+          ],
+          "paper_id": "paper_111633717b8d54b6ddd2",
+          "time": "16:15 - None"
+        },
+        {
+          "title": "Collateral Demand in Wholesale Funding Markets",
+          "authors": [
+            "Patrick Coen",
+            "Jamie Coen",
+            "Anne-Caroline Hüser"
+          ],
+          "author_ids": [
+            "person_43ec863fcc3e0dab1729",
+            "person_7b3b2e2c16d55646fd48",
+            "person_212e7d2522b81aceded8"
+          ],
+          "author_institutions": {
+            "Patrick Coen": [
+              "Warwick Business School"
+            ],
+            "Jamie Coen": [],
+            "Anne-Caroline Hüser": []
+          },
+          "presenter": "Patrick Coen",
+          "discussant": "Sven Klingler",
+          "discussant_institutions": [
+            "Frankfurt School of Finance & Management"
+          ],
+          "paper_id": "paper_256cbfdd6ea8548f316e",
+          "time": "16:15 - None"
+        }
+      ],
+      "chair": "Loriana Pelizzon",
+      "chair_institutions": [
+        "Leibniz Institute for Financial Research SAFE"
+      ],
+      "date": "2026-06-02",
+      "time": "16:15 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_a4a9af0229e95ea3fa2d"
+    },
+    {
+      "session_title": "THE POLITICS OF SOVEREIGN BOND MARKETS",
+      "papers": [
+        {
+          "title": "Autocracies, Infrastructure Financing, and Credit Spreads",
+          "authors": [
+            "Ron Giammarino",
+            "Isha Agarwal",
+            "Alberto Teguia",
+            "Emmanuel Yimfor"
+          ],
+          "author_ids": [
+            "person_617acf0704c3857aab2a",
+            "person_852b6e935c5a29236407",
+            "person_a0ab694cdc3bdcd345ae",
+            "person_bf873a146b461542b979"
+          ],
+          "author_institutions": {
+            "Ron Giammarino": [
+              "University of British Columbia"
+            ],
+            "Isha Agarwal": [],
+            "Alberto Teguia": [],
+            "Emmanuel Yimfor": []
+          },
+          "presenter": "Ron Giammarino",
+          "discussant": "Mariano Massimiliano Croce",
+          "discussant_institutions": [
+            "Bocconi University"
+          ],
+          "paper_id": "paper_98806ac09cefd1de82ce",
+          "time": "08:45 - None"
+        },
+        {
+          "title": "A European Safe Asset? Not Without the Investors",
+          "authors": [
+            "Giovanni Bonfanti",
+            "Juri Marcucci"
+          ],
+          "author_ids": [
+            "person_88e303d6dcfd4c45bd22",
+            "person_123ec6b92848b8ce1b8f"
+          ],
+          "author_institutions": {
+            "Giovanni Bonfanti": [
+              "Columbia University"
+            ],
+            "Juri Marcucci": []
+          },
+          "presenter": "Giovanni Bonfanti",
+          "discussant": "Davide Tomio",
+          "discussant_institutions": [
+            "Texas A&M University"
+          ],
+          "paper_id": "paper_c18e5df97e64ab300c51",
+          "time": "08:45 - None"
+        },
+        {
+          "title": "Capital Inflow Shocks and Convenience Yields",
+          "authors": [
+            "Noam Ben-Ze’ev",
+            "Nadav Ben Zeev",
+            "Daniel Nathan"
+          ],
+          "author_ids": [
+            "person_1151f3cd887bd4373093",
+            "person_8c255f3bcaeaf3704701",
+            "person_763cb0f13f35c67af992"
+          ],
+          "author_institutions": {
+            "Noam Ben-Ze’ev": [
+              "Bank of Israel",
+              "Ben-Gurion University of the Negev"
+            ],
+            "Nadav Ben Zeev": [],
+            "Daniel Nathan": []
+          },
+          "presenter": "Noam Ben-Ze’ev",
+          "discussant": "Stefano Corradin",
+          "discussant_institutions": [
+            "European Central Bank"
+          ],
+          "paper_id": "paper_b550ad17dd3d43a50cb3",
+          "time": "08:45 - None"
+        }
+      ],
+      "chair": "Patrick Augustin",
+      "chair_institutions": [
+        "McGill University"
+      ],
+      "date": "2026-06-03",
+      "time": "08:45 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_d2752843f6710f20d1c3"
+    },
+    {
+      "session_title": "SOVEREIGN BOND MARKETS IN GEOPOLITICAL STORMS",
+      "papers": [
+        {
+          "title": "SOVEREIGN BOND MARKETS IN GEOPOLITICAL STORMS",
+          "authors": [
+            "Paul Canty",
+            "Arnaud Delestienne",
+            "Tammo Diemer",
+            "Loriana Pelizzon",
+            "Rolf Strauch"
+          ],
+          "author_ids": [
+            "person_6605be8654e4d87faf5a",
+            "person_fc2ef09eadcad142595a",
+            "person_944e9cdb2c11158d12b2",
+            "person_0e811735ed05e9589ef7",
+            "person_96b8f3d939b7bae907ce"
+          ],
+          "author_institutions": {
+            "Paul Canty": [
+              "Managing Director",
+              "Financing Strategy at the UK Debt Management Office"
+            ],
+            "Arnaud Delestienne": [
+              "Chief Commercial Officer",
+              "Luxembourg Stock Exchange"
+            ],
+            "Tammo Diemer": [
+              "Member of the Executive Board of the German Finance Agency"
+            ],
+            "Loriana Pelizzon": [
+              "Director",
+              "Department \"Financial Markets\" at SAFE"
+            ],
+            "Rolf Strauch": [
+              "Chief Economist European Stability Mechanism"
+            ]
+          },
+          "presenter": "Paul Canty",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_0d84eadd137cfd761283",
+          "time": "11:15 - None"
+        }
+      ],
+      "chair": "Marti Subrahmanyam",
+      "chair_institutions": [
+        "NYU Stern School of Business Panellists:"
+      ],
+      "date": "2026-06-03",
+      "time": "11:15 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_c43e08e3315415a09e28"
+    },
+    {
+      "session_title": "KEYNOTE ADDRESS: TBA",
+      "papers": [
+        {
+          "title": "KEYNOTE ADDRESS: TBA",
+          "authors": [
+            "Darrell Duffie"
+          ],
+          "author_ids": [
+            "person_dd9749c7a45c5fd96249"
+          ],
+          "author_institutions": {
+            "Darrell Duffie": [
+              "Stanford Graduate School of Business & Stanford University"
+            ]
+          },
+          "presenter": "Darrell Duffie",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_ba066c5c701ec4aa1554",
+          "time": "13:45 - None"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-06-03",
+      "time": "13:45 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_660534bf1ce69cf1d774"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Adrien Verdelhan",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Repo and FX Swap: A Tale of Two Markets"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_3bbc9ee6e145a14738cd"
+    },
+    {
+      "name": "Alberto Teguia",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Autocracies, Infrastructure Financing, and Credit Spreads"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_a0ab694cdc3bdcd345ae"
+    },
+    {
+      "name": "Andrew Hanson",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Unconventional Monetary Policy Spillovers and the (In)convenience of Treasuries"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_54d72e2dce61531658e7"
+    },
+    {
+      "name": "Anne-Caroline Hüser",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Collateral Demand in Wholesale Funding Markets"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_212e7d2522b81aceded8"
+    },
+    {
+      "name": "Anthony Saunders",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The US Treasury’s Biggest Short: Duration in the Shadows"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_027928ae8c8d4185e01c"
+    },
+    {
+      "name": "Arnaud Delestienne",
+      "institution": [
+        "Chief Commercial Officer",
+        "Luxembourg Stock Exchange"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "SOVEREIGN BOND MARKETS IN GEOPOLITICAL STORMS"
+      ],
+      "institution_raw": [
+        "Chief Commercial Officer",
+        "Luxembourg Stock Exchange"
+      ],
+      "institutions": [
+        "Chief Commercial Officer",
+        "Luxembourg Stock Exchange"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_fc2ef09eadcad142595a"
+    },
+    {
+      "name": "Daniel Nathan",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Capital Inflow Shocks and Convenience Yields"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_763cb0f13f35c67af992"
+    },
+    {
+      "name": "Darrell Duffie",
+      "institution": "Stanford Graduate School of Business & Stanford University",
+      "is_presenter": true,
+      "papers": [
+        "KEYNOTE ADDRESS: TBA"
+      ],
+      "institution_raw": "Stanford Graduate School of Business & Stanford University",
+      "institutions": [
+        "Stanford Graduate School of Business & Stanford University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_dd9749c7a45c5fd96249"
+    },
+    {
+      "name": "Davide Tomio",
+      "institution": "Texas A&M University",
+      "is_presenter": true,
+      "papers": [
+        "A European Safe Asset? Not Without the Investors"
+      ],
+      "institution_raw": "Texas A&M University",
+      "institutions": [
+        "Texas A&M University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_6639a665357b5f184b5f"
+    },
+    {
+      "name": "Emanuel Mönch",
+      "institution": "Frankfurt School of Finance & Management",
+      "is_presenter": true,
+      "papers": [
+        "The US Treasury’s Biggest Short: Duration in the Shadows"
+      ],
+      "institution_raw": "Frankfurt School of Finance & Management",
+      "institutions": [
+        "Frankfurt School of Finance & Management"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_e8465ea5ef3b4df28afe"
+    },
+    {
+      "name": "Emmanuel Yimfor",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Autocracies, Infrastructure Financing, and Credit Spreads"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_bf873a146b461542b979"
+    },
+    {
+      "name": "Georg Strasser",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Repo and FX Swap: A Tale of Two Markets"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_1769afa0ac967263abb3"
+    },
+    {
+      "name": "Giovanni Bonfanti",
+      "institution": "Columbia University",
+      "is_presenter": true,
+      "papers": [
+        "A European Safe Asset? Not Without the Investors"
+      ],
+      "institution_raw": "Columbia University",
+      "institutions": [
+        "Columbia University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_88e303d6dcfd4c45bd22"
+    },
+    {
+      "name": "Isha Agarwal",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Autocracies, Infrastructure Financing, and Credit Spreads"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_852b6e935c5a29236407"
+    },
+    {
+      "name": "Jamie Coen",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Collateral Demand in Wholesale Funding Markets"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_7b3b2e2c16d55646fd48"
+    },
+    {
+      "name": "Juri Marcucci",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "A European Safe Asset? Not Without the Investors"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_123ec6b92848b8ce1b8f"
+    },
+    {
+      "name": "Karen Lewis",
+      "institution": "University of Pennsylvania",
+      "is_presenter": true,
+      "papers": [
+        "Repo and FX Swap: A Tale of Two Markets"
+      ],
+      "institution_raw": "University of Pennsylvania",
+      "institutions": [
+        "University of Pennsylvania"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_55f52c172fbe07b04729"
+    },
+    {
+      "name": "Karlye Dilts Stedman",
+      "institution": "Federal Reserve Bank of Kansas City",
+      "is_presenter": true,
+      "papers": [
+        "Unconventional Monetary Policy Spillovers and the (In)convenience of Treasuries"
+      ],
+      "institution_raw": "Federal Reserve Bank of Kansas City",
+      "institutions": [
+        "Federal Reserve Bank of Kansas City"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e789a4e89c66925dc43c"
+    },
+    {
+      "name": "Ljubica Georgievska",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The US Treasury’s Biggest Short: Duration in the Shadows"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_5797aa842d4241d0f6e8"
+    },
+    {
+      "name": "Loriana Pelizzon",
+      "institution": [
+        "Leibniz Institute for Financial Research SAFE",
+        "Director",
+        "Department \"Financial Markets\" at SAFE"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "SOVEREIGN BOND MARKETS IN GEOPOLITICAL STORMS"
+      ],
+      "institution_raw": [
+        "Leibniz Institute for Financial Research SAFE",
+        "Director",
+        "Department \"Financial Markets\" at SAFE"
+      ],
+      "institutions": [
+        "Leibniz Institute for Financial Research SAFE",
+        "Director",
+        "Department \"Financial Markets\" at SAFE"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "co-author"
+      ],
+      "person_id": "person_0e811735ed05e9589ef7"
+    },
+    {
+      "name": "Mariano Massimiliano Croce",
+      "institution": "Bocconi University",
+      "is_presenter": true,
+      "papers": [
+        "Autocracies, Infrastructure Financing, and Credit Spreads"
+      ],
+      "institution_raw": "Bocconi University",
+      "institutions": [
+        "Bocconi University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_dcce6dcb8857bea4b1ff"
+    },
+    {
+      "name": "Marti Subrahmanyam",
+      "institution": "NYU Stern School of Business Panellists:",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "NYU Stern School of Business Panellists:",
+      "institutions": [
+        "NYU Stern School of Business Panellists:"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_34eb9467f5171f227685"
+    },
+    {
+      "name": "Matthias Gnewuch",
+      "institution": "European Stability Mechanism",
+      "is_presenter": true,
+      "papers": [
+        "Unconventional Monetary Policy Spillovers and the (In)convenience of Treasuries"
+      ],
+      "institution_raw": "European Stability Mechanism",
+      "institutions": [
+        "European Stability Mechanism"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_8720c47e7dadef7797a3"
+    },
+    {
+      "name": "Moritz Lenel",
+      "institution": "Princeton University & NBER",
+      "is_presenter": true,
+      "papers": [
+        "A Model of U.S. Monetary Policy and the Global Financial Cycle"
+      ],
+      "institution_raw": "Princeton University & NBER",
+      "institutions": [
+        "Princeton University & NBER"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_20b9328bbb1a0e180737"
+    },
+    {
+      "name": "Nadav Ben Zeev",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Capital Inflow Shocks and Convenience Yields"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_8c255f3bcaeaf3704701"
+    },
+    {
+      "name": "Noam Ben-Ze’ev",
+      "institution": [
+        "Bank of Israel",
+        "Ben-Gurion University of the Negev"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Capital Inflow Shocks and Convenience Yields"
+      ],
+      "institution_raw": [
+        "Bank of Israel",
+        "Ben-Gurion University of the Negev"
+      ],
+      "institutions": [
+        "Bank of Israel",
+        "Ben-Gurion University of the Negev"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_1151f3cd887bd4373093"
+    },
+    {
+      "name": "Paolo Pasquariello",
+      "institution": [
+        "Ross School of Business",
+        "University of Michigan"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Ross School of Business",
+        "University of Michigan"
+      ],
+      "institutions": [
+        "Ross School of Business",
+        "University of Michigan"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_6de76c53b6bee2d71e65"
+    },
+    {
+      "name": "Patrick Augustin",
+      "institution": "McGill University",
+      "is_presenter": true,
+      "papers": [
+        "OPENING REMARKS"
+      ],
+      "institution_raw": "McGill University",
+      "institutions": [
+        "McGill University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author",
+        "chair"
+      ],
+      "person_id": "person_2b10fd43b39f671f96de"
+    },
+    {
+      "name": "Patrick Coen",
+      "institution": "Warwick Business School",
+      "is_presenter": true,
+      "papers": [
+        "Collateral Demand in Wholesale Funding Markets"
+      ],
+      "institution_raw": "Warwick Business School",
+      "institutions": [
+        "Warwick Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_43ec863fcc3e0dab1729"
+    },
+    {
+      "name": "Paul Canty",
+      "institution": [
+        "Managing Director",
+        "Financing Strategy at the UK Debt Management Office"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "SOVEREIGN BOND MARKETS IN GEOPOLITICAL STORMS"
+      ],
+      "institution_raw": [
+        "Managing Director",
+        "Financing Strategy at the UK Debt Management Office"
+      ],
+      "institutions": [
+        "Managing Director",
+        "Financing Strategy at the UK Debt Management Office"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_6605be8654e4d87faf5a"
+    },
+    {
+      "name": "Pierre Gramegna",
+      "institution": [
+        "Managing Director",
+        "European Stability Mechanism"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "OPENING REMARKS"
+      ],
+      "institution_raw": [
+        "Managing Director",
+        "European Stability Mechanism"
+      ],
+      "institutions": [
+        "Managing Director",
+        "European Stability Mechanism"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e9d2baae1a11981d7423"
+    },
+    {
+      "name": "Rohan Kekre",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "A Model of U.S. Monetary Policy and the Global Financial Cycle"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_3eeca91383b24ef8180e"
+    },
+    {
+      "name": "Rolf Strauch",
+      "institution": "Chief Economist European Stability Mechanism",
+      "is_presenter": false,
+      "papers": [
+        "SOVEREIGN BOND MARKETS IN GEOPOLITICAL STORMS"
+      ],
+      "institution_raw": "Chief Economist European Stability Mechanism",
+      "institutions": [
+        "Chief Economist European Stability Mechanism"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_96b8f3d939b7bae907ce"
+    },
+    {
+      "name": "Ron Giammarino",
+      "institution": "University of British Columbia",
+      "is_presenter": true,
+      "papers": [
+        "Autocracies, Infrastructure Financing, and Credit Spreads"
+      ],
+      "institution_raw": "University of British Columbia",
+      "institutions": [
+        "University of British Columbia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_617acf0704c3857aab2a"
+    },
+    {
+      "name": "Stefano Corradin",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Capital Inflow Shocks and Convenience Yields"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_09848880fbed27de5af5"
+    },
+    {
+      "name": "Stefano Pegoraro",
+      "institution": "University of Notre Dame",
+      "is_presenter": true,
+      "papers": [
+        "The US Treasury’s Biggest Short: Duration in the Shadows"
+      ],
+      "institution_raw": "University of Notre Dame",
+      "institutions": [
+        "University of Notre Dame"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e5b5fa20953699088d10"
+    },
+    {
+      "name": "Sven Klingler",
+      "institution": "Frankfurt School of Finance & Management",
+      "is_presenter": true,
+      "papers": [
+        "Collateral Demand in Wholesale Funding Markets"
+      ],
+      "institution_raw": "Frankfurt School of Finance & Management",
+      "institutions": [
+        "Frankfurt School of Finance & Management"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_f8f5c321039a3f2c8122"
+    },
+    {
+      "name": "Tammo Diemer",
+      "institution": "Member of the Executive Board of the German Finance Agency",
+      "is_presenter": false,
+      "papers": [
+        "SOVEREIGN BOND MARKETS IN GEOPOLITICAL STORMS"
+      ],
+      "institution_raw": "Member of the Executive Board of the German Finance Agency",
+      "institutions": [
+        "Member of the Executive Board of the German Finance Agency"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_944e9cdb2c11158d12b2"
+    },
+    {
+      "name": "Wenhao Li",
+      "institution": "USC & NBER",
+      "is_presenter": true,
+      "papers": [
+        "A Model of U.S. Monetary Policy and the Global Financial Cycle"
+      ],
+      "institution_raw": "USC & NBER",
+      "institutions": [
+        "USC & NBER"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_9b0d6a9fe73d1a584ada"
+    },
+    {
+      "name": "Wenxin Du",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Repo and FX Swap: A Tale of Two Markets"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_044a45023972f9e39b69"
+    }
+  ]
+}

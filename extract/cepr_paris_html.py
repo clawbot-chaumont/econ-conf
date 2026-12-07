@@ -70,6 +70,11 @@ _DAY = re.compile(
 )
 _TIME = re.compile(r"(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})")
 _PANEL_LABELS = ("Moderator", "Panellists", "Opening remarks", "Chair", "Chairs")
+_UNIT_WORDS = re.compile(
+    r"\b(?:university|college|school|institute|bank|centre|center|department|"
+    r"foundation|council)\b",
+    re.IGNORECASE,
+)
 
 
 def _clean(value: str | None) -> str:
@@ -113,11 +118,26 @@ def _people_with_institutions(value: str) -> list[Author]:
     return people
 
 
+def _plain_author_names(value: str) -> list[Author]:
+    """Parse ``A, B and C`` author lists that omit institutional parentheses."""
+    names: list[Author] = []
+    for chunk in re.split(r",|\s+and\s+", _clean(value)):
+        chunk = chunk.strip()
+        if not chunk or "(" in chunk or _UNIT_WORDS.search(chunk):
+            continue
+        parts = chunk.split()
+        if not 2 <= len(parts) <= 4 or not parts[0][:1].isupper():
+            continue
+        names.append(Author(name=chunk))
+    return names
+
+
 def _paper_with_coauthors(value: str) -> list[Author]:
     """Parse ``Title, Presenter (Inst), with A and B`` -> presenter + coauthors.
 
     The first named person is the presenter; the ``with`` tail may join coauthors
-    with commas and/or ``and``. Coauthor institutions are usually not given.
+    with commas and/or ``and``. Coauthor institutions are usually not given, and
+    some author lists omit the parenthesised institution entirely.
     """
     text = _clean(value)
     if "," not in text:
@@ -125,6 +145,8 @@ def _paper_with_coauthors(value: str) -> list[Author]:
     _, _, tail = text.partition(",")
     lead, _, rest = tail.partition(" with ")
     authors = _people_with_institutions(lead)
+    if not authors:
+        authors = _plain_author_names(lead)
     if not authors:
         return []
     authors[0].is_presenter = True

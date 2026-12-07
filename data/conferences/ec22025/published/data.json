@@ -1,0 +1,3300 @@
+{
+  "conference": {
+    "name": "(EC)^2 Conference",
+    "short_name": "EC2",
+    "year": 2025,
+    "start_date": "2025-12-05",
+    "end_date": "2025-12-06",
+    "location": "Lugano, Switzerland",
+    "conference_id": "ec2-2025"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-06T01:56:38.623333+00:00",
+    "source_url": "https://www.unige.ch/gfri/application/files/7017/6477/4217/EC2_2025_Lugano_program_final_02.12.pdf",
+    "program_available": true,
+    "program_type": "pdf_agenda",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.program_suite",
+      "extractor_version": "0.1.0",
+      "sessions": 14,
+      "papers": 47,
+      "participants": 100,
+      "affiliation_coverage": 1.0
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "Session 1",
+      "papers": [
+        {
+          "title": "Low-Rank and Sparse Network Regression",
+          "authors": [
+            "Weining Wang",
+            "Aureo de Paula",
+            "Yingxing Li"
+          ],
+          "author_ids": [
+            "person_f67a0dfbb06085475511",
+            "person_522f8bdf2e938a08a4a7",
+            "person_ad6ec6e76d2400c9523b"
+          ],
+          "author_institutions": {
+            "Weining Wang": [
+              "University of Bristol"
+            ],
+            "Aureo de Paula": [
+              "University College London"
+            ],
+            "Yingxing Li": [
+              "Xiamen University"
+            ]
+          },
+          "presenter": "Weining Wang",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_01899f9345e164098be0",
+          "time": "9:40 - 10:05"
+        },
+        {
+          "title": "Improved Inference for Nonparametric Regression and Regression-Discontinuity Designs",
+          "authors": [
+            "Morten Nielsen",
+            "Giuseppe Cavaliere",
+            "Sílvia Gonçalves",
+            "Edoardo Zanelli"
+          ],
+          "author_ids": [
+            "person_faf801d8ea0a1e0c31db",
+            "person_a9afa39fd28578b7fa9c",
+            "person_f80390e0338abb56419d",
+            "person_564774dc6b40c8a6cb8f"
+          ],
+          "author_institutions": {
+            "Morten Nielsen": [
+              "Aarhus University"
+            ],
+            "Giuseppe Cavaliere": [
+              "Bologna",
+              "Exeter"
+            ],
+            "Sílvia Gonçalves": [
+              "McGill"
+            ],
+            "Edoardo Zanelli": [
+              "Bologna"
+            ]
+          },
+          "presenter": "Morten Nielsen",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_e433f4fdb5d0e880f4a2",
+          "time": "10:05 - 10:30"
+        }
+      ],
+      "chair": "Patrick Gagliardini",
+      "chair_institutions": [
+        "USI",
+        "SFI"
+      ],
+      "date": "2025-12-05",
+      "time": "9:40 - 10:30",
+      "room": null,
+      "venue": null,
+      "session_id": "session_37ab91f7ade31ad95e9f"
+    },
+    {
+      "session_title": "Session 2",
+      "papers": [
+        {
+          "title": "Estimation in Linear Models with Clustered Data",
+          "authors": [
+            "Mikkel Sölvsten",
+            "Anna Mikusheva",
+            "Baiyun Jing"
+          ],
+          "author_ids": [
+            "person_347b8d1de4adf376e503",
+            "person_1e453d654d4ccf98d45e",
+            "person_d663107f00066bc5ef81"
+          ],
+          "author_institutions": {
+            "Mikkel Sölvsten": [
+              "Aarhus University"
+            ],
+            "Anna Mikusheva": [
+              "MIT",
+              "Aarhus"
+            ],
+            "Baiyun Jing": [
+              "Harvard"
+            ]
+          },
+          "presenter": "Mikkel Sölvsten",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_4b5f0800040d6d6f2b72",
+          "time": "11:00 - 11:25"
+        },
+        {
+          "title": "Simple Robust Two-Stage Estimation and Inference for Generalized Impulse Responses and Multi-Horizon Causality",
+          "authors": [
+            "Endong Wang",
+            "Jean-Marie Dufour"
+          ],
+          "author_ids": [
+            "person_4536e4c063a77d6e46a2",
+            "person_709511d360d690f06b3b"
+          ],
+          "author_institutions": {
+            "Endong Wang": [
+              "University of Mannheim"
+            ],
+            "Jean-Marie Dufour": [
+              "McGill"
+            ]
+          },
+          "presenter": "Endong Wang",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_7d734f37816b6a2f301a",
+          "time": "11:25 - 11:50"
+        },
+        {
+          "title": "Green Silence: Double Machine Learning Carbon Emissions under Sample Selection Bias",
+          "authors": [
+            "Olivier Scaillet",
+            "Cathy Yi-Hsuan Chen",
+            "Abraham Lioui"
+          ],
+          "author_ids": [
+            "person_1753d4046b70230a5d48",
+            "person_b268871da85647527bd5",
+            "person_eb62582238b6001a20f6"
+          ],
+          "author_institutions": {
+            "Olivier Scaillet": [
+              "University of Geneva",
+              "Swiss Finance Institute"
+            ],
+            "Cathy Yi-Hsuan Chen": [
+              "Glasgow"
+            ],
+            "Abraham Lioui": [
+              "EDHEC"
+            ]
+          },
+          "presenter": "Olivier Scaillet",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_8d9172424706e647cf50",
+          "time": "11:50 - 12:15"
+        },
+        {
+          "title": "Double Machine Learning for Static Panel Data with Instrumental Variables: New Method and Applications",
+          "authors": [
+            "Annalivia Polselli",
+            "Anna Baiardi",
+            "Paul Clarke",
+            "Andrea A. Naghi"
+          ],
+          "author_ids": [
+            "person_8572b53fd635d51fa5a4",
+            "person_a20cf62de9cbf84aad73",
+            "person_2c4a59cd928f7b632ad5",
+            "person_276f714be9481ee1e9e3"
+          ],
+          "author_institutions": {
+            "Annalivia Polselli": [
+              "University of Essex"
+            ],
+            "Anna Baiardi": [
+              "Erasmus",
+              "Tinbergen"
+            ],
+            "Paul Clarke": [
+              "Essex"
+            ],
+            "Andrea A. Naghi": [
+              "Queen Mary"
+            ]
+          },
+          "presenter": "Annalivia Polselli",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_f0077a9da1281c32734a",
+          "time": "12:15 - 12:40"
+        }
+      ],
+      "chair": "Annalivia Polselli",
+      "chair_institutions": [
+        "University of Essex"
+      ],
+      "date": "2025-12-05",
+      "time": "11:00 - 12:40",
+      "room": null,
+      "venue": null,
+      "session_id": "session_e94daafcd6481891c425"
+    },
+    {
+      "session_title": "Invited Lecture",
+      "papers": [
+        {
+          "title": "Factor-Augmented Panel Regressions and Variance-Weighted Treatment Effects",
+          "authors": [
+            "Martin Weidner",
+            "Arturas Juodis"
+          ],
+          "author_ids": [
+            "person_6e34e8452e2176c1f5e3",
+            "person_e2b706d09c2433e5d0a9"
+          ],
+          "author_institutions": {
+            "Martin Weidner": [
+              "Oxford University"
+            ],
+            "Arturas Juodis": [
+              "University of Amsterdam"
+            ]
+          },
+          "presenter": "Martin Weidner",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_a23a84fc6fb9e798a8b2",
+          "time": "9:00 - 9:40"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2025-12-05",
+      "time": "9:00 - 9:40",
+      "room": null,
+      "venue": null,
+      "session_id": "session_1652735ebcc17fbc2304"
+    },
+    {
+      "session_title": "Poster Session 1",
+      "papers": [
+        {
+          "title": "Distributional Treatment Effect with Latent Rank Invariance",
+          "authors": [
+            "Myungkou Shin"
+          ],
+          "author_ids": [
+            "person_d51d4f7b0e4d5ba289b5"
+          ],
+          "author_institutions": {
+            "Myungkou Shin": [
+              "University of Surrey"
+            ]
+          },
+          "presenter": "Myungkou Shin",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_84fb0bcc48321ce90134",
+          "time": null
+        },
+        {
+          "title": "A Market-Based Approach to Reverse Stress Testing the Financial System",
+          "authors": [
+            "Javier Ferreiro"
+          ],
+          "author_ids": [
+            "person_0779588da9223283afcb"
+          ],
+          "author_institutions": {
+            "Javier Ferreiro": [
+              "Bank of Canada"
+            ]
+          },
+          "presenter": "Javier Ferreiro",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_8bca1ce624f4a7b1d771",
+          "time": null
+        },
+        {
+          "title": "Automatic Inference for Value-Added Regressions",
+          "authors": [
+            "Tian Xie"
+          ],
+          "author_ids": [
+            "person_3b8f71465aae28945203"
+          ],
+          "author_institutions": {
+            "Tian Xie": [
+              "University College London"
+            ]
+          },
+          "presenter": "Tian Xie",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_3e1c9ce45a25cf01ed1f",
+          "time": null
+        },
+        {
+          "title": "Simultaneous Inference in Possibly Incomplete Multivariate Regressions with Application to Asset Pricing",
+          "authors": [
+            "Jean-Marie Dufour",
+            "Marie-Claude Beaulieu",
+            "Lynda Khalaf",
+            "Olena Melin"
+          ],
+          "author_ids": [
+            "person_709511d360d690f06b3b",
+            "person_3b0a8e9eebdfe664963b",
+            "person_041bc516337642b6663e",
+            "person_7c689d937901f4418ddc"
+          ],
+          "author_institutions": {
+            "Jean-Marie Dufour": [
+              "McGill University"
+            ],
+            "Marie-Claude Beaulieu": [
+              "Laval"
+            ],
+            "Lynda Khalaf": [
+              "Carleton"
+            ],
+            "Olena Melin": [
+              "Bank of Canada"
+            ]
+          },
+          "presenter": "Jean-Marie Dufour",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_fdeab3ceb7c75e3b6433",
+          "time": null
+        },
+        {
+          "title": "An Extended Score-Driven Dynamic Factor Model",
+          "authors": [
+            "Mariia Artemova",
+            "Dick van Dijk",
+            "Evgenii Vladimirov"
+          ],
+          "author_ids": [
+            "person_0d23d9ba0486bf90ab6b",
+            "person_ddab2f784ec05f31f084",
+            "person_45fe09304d01373522b8"
+          ],
+          "author_institutions": {
+            "Mariia Artemova": [
+              "Erasmus Unversity Rotterdam"
+            ],
+            "Dick van Dijk": [
+              "Erasmus",
+              "Tinbergen"
+            ],
+            "Evgenii Vladimirov": [
+              "Erasmus"
+            ]
+          },
+          "presenter": "Mariia Artemova",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_c8af758881932de97c2d",
+          "time": null
+        },
+        {
+          "title": "Assessing Market Beta Estimates",
+          "authors": [
+            "Matthijs Lof",
+            "Petri Jylhä",
+            "Yuekun Liu"
+          ],
+          "author_ids": [
+            "person_f4e08611322f5d4ac193",
+            "person_8347ac7a3b385302ff05",
+            "person_ac72fa10298bc856a3e6"
+          ],
+          "author_institutions": {
+            "Matthijs Lof": [
+              "Aalto University"
+            ],
+            "Petri Jylhä": [
+              "Aalto"
+            ],
+            "Yuekun Liu": [
+              "Manchester"
+            ]
+          },
+          "presenter": "Matthijs Lof",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_7046e3ec83c1b8a40bbc",
+          "time": null
+        },
+        {
+          "title": "A Unified Approach to Estimation and Inference for Short Linear Panel Regression Models with Dynamics, Endogeneity and Interactive Fixed Eﬀects, with Takashi Yamagata (York and Osaka)",
+          "authors": [
+            "Kazuhiko Hayakawa"
+          ],
+          "author_ids": [
+            "person_f80fd7f0ef94e4aa7d38"
+          ],
+          "author_institutions": {
+            "Kazuhiko Hayakawa": [
+              "Hiroshima University"
+            ]
+          },
+          "presenter": "Kazuhiko Hayakawa",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_467ab574b8177510654c",
+          "time": null
+        },
+        {
+          "title": "Specification Testing with Grouped Fixed Effects",
+          "authors": [
+            "Alessandro Pionati",
+            "Claudia Pigini",
+            "Francesco Valentini"
+          ],
+          "author_ids": [
+            "person_f4f883253a66e5cf34ae",
+            "person_9b85094431b341c78885",
+            "person_b569eed4eec73536785d"
+          ],
+          "author_institutions": {
+            "Alessandro Pionati": [
+              "Marche Polytechnic University"
+            ],
+            "Claudia Pigini": [
+              "Marche"
+            ],
+            "Francesco Valentini": [
+              "University of Pisa"
+            ]
+          },
+          "presenter": "Alessandro Pionati",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_69806382a659aa294d87",
+          "time": null
+        },
+        {
+          "title": "Grouped Fixed-Effects Estimation Is More Robust Than You Think",
+          "authors": [
+            "Oriol Gonzalez-Casasus"
+          ],
+          "author_ids": [
+            "person_27d8346f0f87a6cb63c3"
+          ],
+          "author_institutions": {
+            "Oriol Gonzalez-Casasus": [
+              "Universitat Pompeu Fabra"
+            ]
+          },
+          "presenter": "Oriol Gonzalez-Casasus",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_7f19da71eb42d8c1fe5f",
+          "time": null
+        },
+        {
+          "title": "Mixed Membership Estimation in Two-Path Partial Correlation Network Model",
+          "authors": [
+            "Siao Xu"
+          ],
+          "author_ids": [
+            "person_2b6d1f7b2564e5f669d0"
+          ],
+          "author_institutions": {
+            "Siao Xu": [
+              "University of Mannheim"
+            ]
+          },
+          "presenter": "Siao Xu",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_162d1695a60eae7edc9c",
+          "time": null
+        },
+        {
+          "title": "On the numerical approximation of minimax regret rules via fictitious play",
+          "authors": [
+            "Patrik Guggenberger",
+            "Jiaqi Huang"
+          ],
+          "author_ids": [
+            "person_823c93c4ea543b45f111",
+            "person_a686f55a9a58f7376e00"
+          ],
+          "author_institutions": {
+            "Patrik Guggenberger": [
+              "Pennstate"
+            ],
+            "Jiaqi Huang": [
+              "Pennstate"
+            ]
+          },
+          "presenter": "Patrik Guggenberger",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_6cdba0eb14a6d0db2865",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2025-12-05",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_9bace3b3ea92f9ae3c8d"
+    },
+    {
+      "session_title": "Session 3",
+      "papers": [
+        {
+          "title": "Origins and Nature of Macroeconomic Instability in Vector Autoregressions",
+          "authors": [
+            "Marko Mlikota",
+            "Pooyan Amir-Ahmadi",
+            "Dalibor Stevanovic"
+          ],
+          "author_ids": [
+            "person_f40311b1f9352d978635",
+            "person_ab7dc53a801539ee24cd",
+            "person_74c5fe6a07bdfb21e1d2"
+          ],
+          "author_institutions": {
+            "Marko Mlikota": [
+              "Geneva Graduate Institute"
+            ],
+            "Pooyan Amir-Ahmadi": [
+              "Amazon"
+            ],
+            "Dalibor Stevanovic": [
+              "UQAM"
+            ]
+          },
+          "presenter": "Marko Mlikota",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_c59ae5afbd5b63801b07",
+          "time": "14:10 - 14:35"
+        },
+        {
+          "title": "Panel Machine Learning with Mixed-Frequency Data: Monitoring State-Level Fiscal Variables",
+          "authors": [
+            "Massimiliano Marcellino",
+            "Philippe Goulet Coulombe",
+            "Dalibor Stevanovic"
+          ],
+          "author_ids": [
+            "person_76951de34496fc49c3ac",
+            "person_4ad6cafb90bd4a677a6c",
+            "person_74c5fe6a07bdfb21e1d2"
+          ],
+          "author_institutions": {
+            "Massimiliano Marcellino": [
+              "Bocconi University"
+            ],
+            "Philippe Goulet Coulombe": [
+              "UQAM"
+            ],
+            "Dalibor Stevanovic": [
+              "UQAM"
+            ]
+          },
+          "presenter": "Massimiliano Marcellino",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_be9e0079438cb3abe88a",
+          "time": "14:35 - 15:00"
+        },
+        {
+          "title": "A New Approach to Fiscal Multipliers: Time Variation and High Frequency Shocks",
+          "authors": [
+            "Valeria Gargiulo",
+            "Barbara Rossi",
+            "Atsushi Inoue"
+          ],
+          "author_ids": [
+            "person_4f19daa3a193e3c88c4e",
+            "person_140a1c6cef7e2aa85c3c",
+            "person_423275e63d80cdaced92"
+          ],
+          "author_institutions": {
+            "Valeria Gargiulo": [
+              "Pompeu"
+            ],
+            "Barbara Rossi": [
+              "European University Institute, Pompeu Fabra",
+              "BSE"
+            ],
+            "Atsushi Inoue": [
+              "Vanderbilt"
+            ]
+          },
+          "presenter": "Valeria Gargiulo",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_fd429965bafffa1a9ac1",
+          "time": "15:00 - 15:25"
+        }
+      ],
+      "chair": "Valeria Gargiulo",
+      "chair_institutions": [
+        "Pompeu"
+      ],
+      "date": "2025-12-05",
+      "time": "14:10 - 15:25",
+      "room": null,
+      "venue": null,
+      "session_id": "session_debbd689e33a07405265"
+    },
+    {
+      "session_title": "Session 4",
+      "papers": [
+        {
+          "title": "Time-Weighted Difference-in-Differences in Short Panels with Common Shocks",
+          "authors": [
+            "Timo Schenk"
+          ],
+          "author_ids": [
+            "person_f4efff3bed8c9ea4194f"
+          ],
+          "author_institutions": {
+            "Timo Schenk": [
+              "Erasmus University Rotterdam"
+            ]
+          },
+          "presenter": "Timo Schenk",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_1ace1c0b2115be003fd8",
+          "time": "16:00 - 16:25"
+        },
+        {
+          "title": "An Adversarial Approach to Identification",
+          "authors": [
+            "Irène Botarosu",
+            "Isaac Loh",
+            "Chris Muris"
+          ],
+          "author_ids": [
+            "person_4a21ff0d9ab15be2f3ed",
+            "person_f3be29a47d116aa25ae0",
+            "person_f3b870a46a38b3185930"
+          ],
+          "author_institutions": {
+            "Irène Botarosu": [
+              "McMaster University"
+            ],
+            "Isaac Loh": [
+              "North Carolina"
+            ],
+            "Chris Muris": [
+              "McMaster University"
+            ]
+          },
+          "presenter": "Irène Botarosu",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_6ca48f9254fb1d21a2fd",
+          "time": "16:25 - 16:50"
+        }
+      ],
+      "chair": "Irène Botarosu",
+      "chair_institutions": [
+        "McMaster University"
+      ],
+      "date": "2025-12-05",
+      "time": "16:00 - 16:50",
+      "room": null,
+      "venue": null,
+      "session_id": "session_65fcf0176bef1e975186"
+    },
+    {
+      "session_title": "Invited Lecture",
+      "papers": [
+        {
+          "title": "Analysis of Global Economy using Factor Models with Tensor Structures",
+          "authors": [
+            "Yoosoon Chang",
+            "Sangmyung Ha",
+            "Joon Y. Park"
+          ],
+          "author_ids": [
+            "person_f9665694256e3bfc0c2b",
+            "person_e2dab5117b51b5dbc1f9",
+            "person_8d9a3f80190f92965509"
+          ],
+          "author_institutions": {
+            "Yoosoon Chang": [
+              "Indiana University"
+            ],
+            "Sangmyung Ha": [
+              "Indiana University"
+            ],
+            "Joon Y. Park": [
+              "Indiana University"
+            ]
+          },
+          "presenter": "Yoosoon Chang",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_2c0c0ab616cbd07f57d1",
+          "time": "16:50 - 17:30"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2025-12-05",
+      "time": "16:50 - 17:30",
+      "room": null,
+      "venue": null,
+      "session_id": "session_099199cd05d2d1769a32"
+    },
+    {
+      "session_title": "Session 5",
+      "papers": [
+        {
+          "title": "(near) Uniform Bias Correction in Panel Local Projections using Half Panel Jackknife",
+          "authors": [
+            "Arturas Juodis",
+            "Geert Dhaene"
+          ],
+          "author_ids": [
+            "person_e2b706d09c2433e5d0a9",
+            "person_472bee906d5d44433313"
+          ],
+          "author_institutions": {
+            "Arturas Juodis": [
+              "University of Amsterdam"
+            ],
+            "Geert Dhaene": [
+              "Leuven"
+            ]
+          },
+          "presenter": "Arturas Juodis",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_fcd553b0f1d879d32354",
+          "time": "9:40 - 10:05"
+        },
+        {
+          "title": "Quantile on Quantiles",
+          "authors": [
+            "Martina Pons"
+          ],
+          "author_ids": [
+            "person_d2252007bc39d35df26b"
+          ],
+          "author_institutions": {
+            "Martina Pons": [
+              "University of Zürich"
+            ]
+          },
+          "presenter": "Martina Pons",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_8f640dcf896095ca4122",
+          "time": "10:05 - 10:30"
+        }
+      ],
+      "chair": "Martina Pons",
+      "chair_institutions": [
+        "University of Zürich"
+      ],
+      "date": "2025-12-06",
+      "time": "9:40 - 10:30",
+      "room": null,
+      "venue": null,
+      "session_id": "session_ac66c006e7ebf826a2f2"
+    },
+    {
+      "session_title": "Session 6",
+      "papers": [
+        {
+          "title": "Optimal Maximin GMM Tests for Sphericity in Latent Factor Analysis of Short Panels",
+          "authors": [
+            "Alain-Philippe Fortin",
+            "Patrick Gagliardini",
+            "Olivier Scaillet"
+          ],
+          "author_ids": [
+            "person_b3f7cc98a8a5b892718c",
+            "person_053d1b259e50c080acb0",
+            "person_1753d4046b70230a5d48"
+          ],
+          "author_institutions": {
+            "Alain-Philippe Fortin": [
+              "Université de Montréal"
+            ],
+            "Patrick Gagliardini": [
+              "USI",
+              "SFI"
+            ],
+            "Olivier Scaillet": [
+              "UNIGE",
+              "SFI"
+            ]
+          },
+          "presenter": "Alain-Philippe Fortin",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_24253ee21724b486f99d",
+          "time": "11:00 - 11:25"
+        },
+        {
+          "title": "Risk Premia from the Cross-Section of Individual Assets",
+          "authors": [
+            "Frank Kleibergen",
+            "Zhaoguo Zhan"
+          ],
+          "author_ids": [
+            "person_ec775613fb457051a7bb",
+            "person_dfaa7b0ef756fed15385"
+          ],
+          "author_institutions": {
+            "Frank Kleibergen": [
+              "University of Amsterdam"
+            ],
+            "Zhaoguo Zhan": [
+              "Kennesaw"
+            ]
+          },
+          "presenter": "Frank Kleibergen",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_63e7ad2430ee83cee6b7",
+          "time": "11:25 - 11:50"
+        },
+        {
+          "title": "A General Randomized Test for Alpha",
+          "authors": [
+            "Pierluigi Vallarino",
+            "Daniele Massacci",
+            "Lucio Sarno",
+            "Lorenzo Trapani"
+          ],
+          "author_ids": [
+            "person_06de019a05392bc0bc07",
+            "person_6881fafdb440013cfd26",
+            "person_3d41cef7bcd8398c7209",
+            "person_6a9863050256a8446972"
+          ],
+          "author_institutions": {
+            "Pierluigi Vallarino": [
+              "Universitá della Svizzera Italiana"
+            ],
+            "Daniele Massacci": [
+              "King’s College"
+            ],
+            "Lucio Sarno": [
+              "Cambridge"
+            ],
+            "Lorenzo Trapani": [
+              "Pavia",
+              "Leicester"
+            ]
+          },
+          "presenter": "Pierluigi Vallarino",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_b962c8e18938694941e8",
+          "time": "11:50 - 12:15"
+        },
+        {
+          "title": "Joint Estimation of Conditional Mean and Covariance for Unbalanced Panels",
+          "authors": [
+            "Paul Schneider",
+            "Damir Filipovic"
+          ],
+          "author_ids": [
+            "person_0a4ba2690908f98675f4",
+            "person_0ede828ba27c94f6add6"
+          ],
+          "author_institutions": {
+            "Paul Schneider": [
+              "Universitá della Svizzera Italiana",
+              "Swiss Finance Institute"
+            ],
+            "Damir Filipovic": [
+              "EPFL",
+              "SFI"
+            ]
+          },
+          "presenter": "Paul Schneider",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_9cba46e452ce4db5a1b7",
+          "time": "12:15 - 12:40"
+        }
+      ],
+      "chair": "Paul Schneider",
+      "chair_institutions": [
+        "USI",
+        "SFI"
+      ],
+      "date": "2025-12-06",
+      "time": "11:00 - 12:40",
+      "room": null,
+      "venue": null,
+      "session_id": "session_c2d94b8f09fe5d9413df"
+    },
+    {
+      "session_title": "Invited Lecture",
+      "papers": [
+        {
+          "title": "Under the Null of Valid Specification, Pre-Tests Cannot Make Post-Test Inference Liberal",
+          "authors": [
+            "Xavier D’Haultfoeuille",
+            "Clément de Chaisemartin"
+          ],
+          "author_ids": [
+            "person_eab0b5d5248c063c0835",
+            "person_e75a359ffc4f66743869"
+          ],
+          "author_institutions": {
+            "Xavier D’Haultfoeuille": [
+              "CREST"
+            ],
+            "Clément de Chaisemartin": [
+              "Sciences Po"
+            ]
+          },
+          "presenter": "Xavier D’Haultfoeuille",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_af6b9f2ab55efc55e5e6",
+          "time": "9:00 - 9:40"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2025-12-06",
+      "time": "9:00 - 9:40",
+      "room": null,
+      "venue": null,
+      "session_id": "session_11dd2d16b659f6686aa4"
+    },
+    {
+      "session_title": "Poster Session 2",
+      "papers": [
+        {
+          "title": "Weak Instrumental Variables due to Nonlinearities in Panel Data: A Super Learner Control Function estimator",
+          "authors": [
+            "Monika Márquez"
+          ],
+          "author_ids": [
+            "person_61ab6e9cd5f89d6d061c"
+          ],
+          "author_institutions": {
+            "Monika Márquez": [
+              "University of Geneva"
+            ]
+          },
+          "presenter": "Monika Márquez",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_456e2066fa88eb15fe21",
+          "time": null
+        },
+        {
+          "title": "Common Factors in Large Panels of Equity Options",
+          "authors": [
+            "Maria Grith",
+            "Paolo Santucci de Magistris",
+            "Aaron Popa",
+            "Francesco Violante"
+          ],
+          "author_ids": [
+            "person_2cd0a1289b35fcb227fb",
+            "person_94fd2f85a18c2df15589",
+            "person_d96feb22db7b9fc3c79c",
+            "person_fa840906cdee4ec813cb"
+          ],
+          "author_institutions": {
+            "Maria Grith": [
+              "Neoma Business School"
+            ],
+            "Paolo Santucci de Magistris": [
+              "Luiss"
+            ],
+            "Aaron Popa": [
+              "Erasmus"
+            ],
+            "Francesco Violante": [
+              "IESEG"
+            ]
+          },
+          "presenter": "Maria Grith",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_7ba4a2fd66257509aa9d",
+          "time": null
+        },
+        {
+          "title": "Global or Local? Gradient-Boosted Panel MIDAS Trees for Realized Volatility Modeling",
+          "authors": [
+            "Anastasija Tetereva",
+            "Lucas Veraart"
+          ],
+          "author_ids": [
+            "person_c2a15727f71095ce143f",
+            "person_6d8057a40adb96d46fbd"
+          ],
+          "author_institutions": {
+            "Anastasija Tetereva": [
+              "Erasmus University Rotterdam"
+            ],
+            "Lucas Veraart": [
+              "Tinbergen"
+            ]
+          },
+          "presenter": "Anastasija Tetereva",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_385923109768f2a30742",
+          "time": null
+        },
+        {
+          "title": "Non-parametric Identification and Estimation of the Intergenerational Elasticity of Income",
+          "authors": [
+            "Alejandro Puerta-Cuartas"
+          ],
+          "author_ids": [
+            "person_2d8c54073daeb29699ed"
+          ],
+          "author_institutions": {
+            "Alejandro Puerta-Cuartas": [
+              "Universidad Carlos III"
+            ]
+          },
+          "presenter": "Alejandro Puerta-Cuartas",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_20e477005a89ce7ad315",
+          "time": null
+        },
+        {
+          "title": "Markov Regime-Switching Panel Models with Grouped Heterogeneity",
+          "authors": [
+            "Bernhard van der Sluis",
+            "Richard Paap",
+            "Wendun Wang"
+          ],
+          "author_ids": [
+            "person_1c21916d45334d2c8d98",
+            "person_a5501a65ca94003bc384",
+            "person_103fca9f95b6c46e12d9"
+          ],
+          "author_institutions": {
+            "Bernhard van der Sluis": [
+              "Erasmus University Rotterdam"
+            ],
+            "Richard Paap": [
+              "Erasmus",
+              "Tinbergen"
+            ],
+            "Wendun Wang": [
+              "Erasmus",
+              "Tinbergen"
+            ]
+          },
+          "presenter": "Bernhard van der Sluis",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_7e3e66da12da4236586e",
+          "time": null
+        },
+        {
+          "title": "Functional Estimation of Option Pricing Models",
+          "authors": [
+            "Evgenii Vladimirov",
+            "Yannick Dillschneider"
+          ],
+          "author_ids": [
+            "person_45fe09304d01373522b8",
+            "person_69b8535d7d8fb25a4c49"
+          ],
+          "author_institutions": {
+            "Evgenii Vladimirov": [
+              "Erasmus University Rotterdam",
+              "Tinbergen Institute"
+            ],
+            "Yannick Dillschneider": [
+              "Amsterdam",
+              "Tinbergen"
+            ]
+          },
+          "presenter": "Evgenii Vladimirov",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_cbf45411651d4deefa18",
+          "time": null
+        },
+        {
+          "title": "One Global Yield Curve Model to Rule Them All",
+          "authors": [
+            "Aaron Popa",
+            "Maria Grith",
+            "Anastasija Tetereva"
+          ],
+          "author_ids": [
+            "person_d96feb22db7b9fc3c79c",
+            "person_2cd0a1289b35fcb227fb",
+            "person_c2a15727f71095ce143f"
+          ],
+          "author_institutions": {
+            "Aaron Popa": [
+              "Erasmus University Rotterdam"
+            ],
+            "Maria Grith": [
+              "Neoma"
+            ],
+            "Anastasija Tetereva": [
+              "Erasmus"
+            ]
+          },
+          "presenter": "Aaron Popa",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_2b84a50775bb19b0e4ad",
+          "time": null
+        },
+        {
+          "title": "Robust Indirect Inference Estimation of Linear Dynamic Panel Data Models",
+          "authors": [
+            "Pavel Čížek"
+          ],
+          "author_ids": [
+            "person_77b05e1cc5de047b4413"
+          ],
+          "author_institutions": {
+            "Pavel Čížek": [
+              "Tilburg University"
+            ]
+          },
+          "presenter": "Pavel Čížek",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_6486875ecc5aab57ce47",
+          "time": null
+        },
+        {
+          "title": "Many Instruments Estimation and Inference under Clustered Dependence",
+          "authors": [
+            "Maksim Smirnov",
+            "Stanislav Anatolyev"
+          ],
+          "author_ids": [
+            "person_280da8dcf572a3fab521",
+            "person_3ef6672732a0aeb3582c"
+          ],
+          "author_institutions": {
+            "Maksim Smirnov": [
+              "CERGE-EI"
+            ],
+            "Stanislav Anatolyev": [
+              "CERGE-EI",
+              "NES"
+            ]
+          },
+          "presenter": "Maksim Smirnov",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_ebecfcc0250476d7691a",
+          "time": null
+        },
+        {
+          "title": "Robust Estimation in Conditional Moment Models with Time-Varying Parameters",
+          "authors": [
+            "Bertille Antoine",
+            "Farhad Shahryarpoor"
+          ],
+          "author_ids": [
+            "person_d511f85d74ce85b89943",
+            "person_c01c2f8a6b65a902bb9f"
+          ],
+          "author_institutions": {
+            "Bertille Antoine": [
+              "Simon Fraser University"
+            ],
+            "Farhad Shahryarpoor": [
+              "Simon Fraser"
+            ]
+          },
+          "presenter": "Bertille Antoine",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_85f13909e037b6aca94b",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2025-12-06",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_9e3a52d167e562b044e4"
+    },
+    {
+      "session_title": "Session 7",
+      "papers": [
+        {
+          "title": "Score-Driven High-Dimensional Approximate Dynamic Factor Models: Estimation and Inference",
+          "authors": [
+            "Enzo D’Innocenzo",
+            "Matteo Barigozzi"
+          ],
+          "author_ids": [
+            "person_ecd9ee2f2e404187d5d3",
+            "person_d3b1fdb19b9d72567a0d"
+          ],
+          "author_institutions": {
+            "Enzo D’Innocenzo": [
+              "University of Bologna"
+            ],
+            "Matteo Barigozzi": [
+              "Bologna"
+            ]
+          },
+          "presenter": "Enzo D’Innocenzo",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_4a5c67d4933a0930381a",
+          "time": "14:10 - 14:35"
+        },
+        {
+          "title": "Transport-Based Estimation of Time-Varying Factor Models",
+          "authors": [
+            "Emilio Zanetti Chini",
+            "Giovanni Urga"
+          ],
+          "author_ids": [
+            "person_8b56558e1e9874b0e600",
+            "person_ec437c8ed47751265fc2"
+          ],
+          "author_institutions": {
+            "Emilio Zanetti Chini": [
+              "University of Bergamo"
+            ],
+            "Giovanni Urga": [
+              "Bayes"
+            ]
+          },
+          "presenter": "Emilio Zanetti Chini",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_46ff99733e3fbda67743",
+          "time": "14:35 - 15:00"
+        },
+        {
+          "title": "Dynamic Factor Correlation Model",
+          "authors": [
+            "Peter Hansen",
+            "Chen Tong"
+          ],
+          "author_ids": [
+            "person_48733821cc36391c42d7",
+            "person_c18a54f25177890c7aa9"
+          ],
+          "author_institutions": {
+            "Peter Hansen": [
+              "University of North Carolina"
+            ],
+            "Chen Tong": [
+              "Xiamen University"
+            ]
+          },
+          "presenter": "Peter Hansen",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_7f8a0d7c60793b9357c4",
+          "time": "15:00 - 15:25"
+        }
+      ],
+      "chair": "Peter Hansen",
+      "chair_institutions": [
+        "University of North Carolina"
+      ],
+      "date": "2025-12-06",
+      "time": "14:10 - 15:25",
+      "room": null,
+      "venue": null,
+      "session_id": "session_a97145db9d8dcffdbb27"
+    },
+    {
+      "session_title": "Session 8",
+      "papers": [
+        {
+          "title": "Inference after Discretizing Time-Varying Unobserved Heterogeneity",
+          "authors": [
+            "Jad Beyhum",
+            "Martin Mugnier"
+          ],
+          "author_ids": [
+            "person_537d72bcef10afd36365",
+            "person_47c015c5241fa988f903"
+          ],
+          "author_institutions": {
+            "Jad Beyhum": [
+              "KU Leuven"
+            ],
+            "Martin Mugnier": [
+              "PSE"
+            ]
+          },
+          "presenter": "Jad Beyhum",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_563c720173054812038b",
+          "time": "16:00 - 16:25"
+        },
+        {
+          "title": "(Visualizing) Plausible Treatment Effect Paths",
+          "authors": [
+            "Simon Freyaldenhoven",
+            "Christian Hansen"
+          ],
+          "author_ids": [
+            "person_a8ca9e5209ab18095a6d",
+            "person_314c644f7016ea81863f"
+          ],
+          "author_institutions": {
+            "Simon Freyaldenhoven": [
+              "Federal Reserve Bank of Philadelphia"
+            ],
+            "Christian Hansen": [
+              "Chicago"
+            ]
+          },
+          "presenter": "Simon Freyaldenhoven",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_676dee991ccc06b8ed06",
+          "time": "16:25 - 16:50"
+        }
+      ],
+      "chair": "Olivier Scaillet",
+      "chair_institutions": [
+        "UNIGE",
+        "SFI"
+      ],
+      "date": "2025-12-06",
+      "time": "16:00 - 16:50",
+      "room": null,
+      "venue": null,
+      "session_id": "session_e8279cf5e9237b9c2de6"
+    },
+    {
+      "session_title": "Invited Lecture",
+      "papers": [
+        {
+          "title": "Data-driven Nests",
+          "authors": [
+            "Elena Manresa",
+            "Milena Almagro",
+            "Kenneth Lai"
+          ],
+          "author_ids": [
+            "person_0ffd60573a3da83cbf27",
+            "person_5d10ae2245d5640edde9",
+            "person_ffc09a02980ef0b64063"
+          ],
+          "author_institutions": {
+            "Elena Manresa": [
+              "New York University"
+            ],
+            "Milena Almagro": [
+              "Chicago"
+            ],
+            "Kenneth Lai": [
+              "LMU Munich"
+            ]
+          },
+          "presenter": "Elena Manresa",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_ee0468a22833d11b222e",
+          "time": "16:50 - 17:30"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2025-12-06",
+      "time": "16:50 - 17:30",
+      "room": null,
+      "venue": null,
+      "session_id": "session_a1f2f840e0e0337371e6"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Aaron Popa",
+      "institution": [
+        "Erasmus",
+        "Erasmus University Rotterdam"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Common Factors in Large Panels of Equity Options",
+        "One Global Yield Curve Model to Rule Them All"
+      ],
+      "institution_raw": [
+        "Erasmus",
+        "Erasmus University Rotterdam"
+      ],
+      "institutions": [
+        "Erasmus",
+        "Erasmus University Rotterdam"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author",
+        "presenter"
+      ],
+      "person_id": "person_d96feb22db7b9fc3c79c"
+    },
+    {
+      "name": "Abraham Lioui",
+      "institution": "EDHEC",
+      "is_presenter": false,
+      "papers": [
+        "Green Silence: Double Machine Learning Carbon Emissions under Sample Selection Bias"
+      ],
+      "institution_raw": "EDHEC",
+      "institutions": [
+        "EDHEC"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_eb62582238b6001a20f6"
+    },
+    {
+      "name": "Alain-Philippe Fortin",
+      "institution": "Université de Montréal",
+      "is_presenter": true,
+      "papers": [
+        "Optimal Maximin GMM Tests for Sphericity in Latent Factor Analysis of Short Panels"
+      ],
+      "institution_raw": "Université de Montréal",
+      "institutions": [
+        "Université de Montréal"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_b3f7cc98a8a5b892718c"
+    },
+    {
+      "name": "Alejandro Puerta-Cuartas",
+      "institution": "Universidad Carlos III",
+      "is_presenter": true,
+      "papers": [
+        "Non-parametric Identification and Estimation of the Intergenerational Elasticity of Income"
+      ],
+      "institution_raw": "Universidad Carlos III",
+      "institutions": [
+        "Universidad Carlos III"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2d8c54073daeb29699ed"
+    },
+    {
+      "name": "Alessandro Pionati",
+      "institution": "Marche Polytechnic University",
+      "is_presenter": true,
+      "papers": [
+        "Specification Testing with Grouped Fixed Effects"
+      ],
+      "institution_raw": "Marche Polytechnic University",
+      "institutions": [
+        "Marche Polytechnic University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f4f883253a66e5cf34ae"
+    },
+    {
+      "name": "Anastasija Tetereva",
+      "institution": [
+        "Erasmus University Rotterdam",
+        "Erasmus"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Global or Local? Gradient-Boosted Panel MIDAS Trees for Realized Volatility Modeling",
+        "One Global Yield Curve Model to Rule Them All"
+      ],
+      "institution_raw": [
+        "Erasmus University Rotterdam",
+        "Erasmus"
+      ],
+      "institutions": [
+        "Erasmus University Rotterdam",
+        "Erasmus"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "co-author"
+      ],
+      "person_id": "person_c2a15727f71095ce143f"
+    },
+    {
+      "name": "Andrea A. Naghi",
+      "institution": "Queen Mary",
+      "is_presenter": false,
+      "papers": [
+        "Double Machine Learning for Static Panel Data with Instrumental Variables: New Method and Applications"
+      ],
+      "institution_raw": "Queen Mary",
+      "institutions": [
+        "Queen Mary"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_276f714be9481ee1e9e3"
+    },
+    {
+      "name": "Anna Baiardi",
+      "institution": [
+        "Erasmus",
+        "Tinbergen"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Double Machine Learning for Static Panel Data with Instrumental Variables: New Method and Applications"
+      ],
+      "institution_raw": [
+        "Erasmus",
+        "Tinbergen"
+      ],
+      "institutions": [
+        "Erasmus",
+        "Tinbergen"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_a20cf62de9cbf84aad73"
+    },
+    {
+      "name": "Anna Mikusheva",
+      "institution": [
+        "MIT",
+        "Aarhus"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Estimation in Linear Models with Clustered Data"
+      ],
+      "institution_raw": [
+        "MIT",
+        "Aarhus"
+      ],
+      "institutions": [
+        "MIT",
+        "Aarhus"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_1e453d654d4ccf98d45e"
+    },
+    {
+      "name": "Annalivia Polselli",
+      "institution": "University of Essex",
+      "is_presenter": true,
+      "papers": [
+        "Double Machine Learning for Static Panel Data with Instrumental Variables: New Method and Applications"
+      ],
+      "institution_raw": "University of Essex",
+      "institutions": [
+        "University of Essex"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_8572b53fd635d51fa5a4"
+    },
+    {
+      "name": "Arturas Juodis",
+      "institution": "University of Amsterdam",
+      "is_presenter": true,
+      "papers": [
+        "Factor-Augmented Panel Regressions and Variance-Weighted Treatment Effects",
+        "(near) Uniform Bias Correction in Panel Local Projections using Half Panel Jackknife"
+      ],
+      "institution_raw": "University of Amsterdam",
+      "institutions": [
+        "University of Amsterdam"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e2b706d09c2433e5d0a9"
+    },
+    {
+      "name": "Atsushi Inoue",
+      "institution": "Vanderbilt",
+      "is_presenter": false,
+      "papers": [
+        "A New Approach to Fiscal Multipliers: Time Variation and High Frequency Shocks"
+      ],
+      "institution_raw": "Vanderbilt",
+      "institutions": [
+        "Vanderbilt"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_423275e63d80cdaced92"
+    },
+    {
+      "name": "Aureo de Paula",
+      "institution": "University College London",
+      "is_presenter": true,
+      "papers": [
+        "Low-Rank and Sparse Network Regression"
+      ],
+      "institution_raw": "University College London",
+      "institutions": [
+        "University College London"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_522f8bdf2e938a08a4a7"
+    },
+    {
+      "name": "Baiyun Jing",
+      "institution": "Harvard",
+      "is_presenter": false,
+      "papers": [
+        "Estimation in Linear Models with Clustered Data"
+      ],
+      "institution_raw": "Harvard",
+      "institutions": [
+        "Harvard"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_d663107f00066bc5ef81"
+    },
+    {
+      "name": "Barbara Rossi",
+      "institution": [
+        "European University Institute, Pompeu Fabra",
+        "BSE"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "A New Approach to Fiscal Multipliers: Time Variation and High Frequency Shocks"
+      ],
+      "institution_raw": [
+        "European University Institute, Pompeu Fabra",
+        "BSE"
+      ],
+      "institutions": [
+        "European University Institute, Pompeu Fabra",
+        "BSE"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_140a1c6cef7e2aa85c3c"
+    },
+    {
+      "name": "Bernhard van der Sluis",
+      "institution": "Erasmus University Rotterdam",
+      "is_presenter": true,
+      "papers": [
+        "Markov Regime-Switching Panel Models with Grouped Heterogeneity"
+      ],
+      "institution_raw": "Erasmus University Rotterdam",
+      "institutions": [
+        "Erasmus University Rotterdam"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_1c21916d45334d2c8d98"
+    },
+    {
+      "name": "Bertille Antoine",
+      "institution": "Simon Fraser University",
+      "is_presenter": true,
+      "papers": [
+        "Robust Estimation in Conditional Moment Models with Time-Varying Parameters"
+      ],
+      "institution_raw": "Simon Fraser University",
+      "institutions": [
+        "Simon Fraser University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d511f85d74ce85b89943"
+    },
+    {
+      "name": "Cathy Yi-Hsuan Chen",
+      "institution": "Glasgow",
+      "is_presenter": true,
+      "papers": [
+        "Green Silence: Double Machine Learning Carbon Emissions under Sample Selection Bias"
+      ],
+      "institution_raw": "Glasgow",
+      "institutions": [
+        "Glasgow"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_b268871da85647527bd5"
+    },
+    {
+      "name": "Chen Tong",
+      "institution": "Xiamen University",
+      "is_presenter": true,
+      "papers": [
+        "Dynamic Factor Correlation Model"
+      ],
+      "institution_raw": "Xiamen University",
+      "institutions": [
+        "Xiamen University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_c18a54f25177890c7aa9"
+    },
+    {
+      "name": "Chris Muris",
+      "institution": "McMaster University",
+      "is_presenter": false,
+      "papers": [
+        "An Adversarial Approach to Identification"
+      ],
+      "institution_raw": "McMaster University",
+      "institutions": [
+        "McMaster University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_f3b870a46a38b3185930"
+    },
+    {
+      "name": "Christian Hansen",
+      "institution": "Chicago",
+      "is_presenter": true,
+      "papers": [
+        "(Visualizing) Plausible Treatment Effect Paths"
+      ],
+      "institution_raw": "Chicago",
+      "institutions": [
+        "Chicago"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_314c644f7016ea81863f"
+    },
+    {
+      "name": "Claudia Pigini",
+      "institution": "Marche",
+      "is_presenter": true,
+      "papers": [
+        "Specification Testing with Grouped Fixed Effects"
+      ],
+      "institution_raw": "Marche",
+      "institutions": [
+        "Marche"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_9b85094431b341c78885"
+    },
+    {
+      "name": "Clément de Chaisemartin",
+      "institution": "Sciences Po",
+      "is_presenter": true,
+      "papers": [
+        "Under the Null of Valid Specification, Pre-Tests Cannot Make Post-Test Inference Liberal"
+      ],
+      "institution_raw": "Sciences Po",
+      "institutions": [
+        "Sciences Po"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e75a359ffc4f66743869"
+    },
+    {
+      "name": "Dalibor Stevanovic",
+      "institution": "UQAM",
+      "is_presenter": false,
+      "papers": [
+        "Origins and Nature of Macroeconomic Instability in Vector Autoregressions",
+        "Panel Machine Learning with Mixed-Frequency Data: Monitoring State-Level Fiscal Variables"
+      ],
+      "institution_raw": "UQAM",
+      "institutions": [
+        "UQAM"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_74c5fe6a07bdfb21e1d2"
+    },
+    {
+      "name": "Damir Filipovic",
+      "institution": [
+        "EPFL",
+        "SFI"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Joint Estimation of Conditional Mean and Covariance for Unbalanced Panels"
+      ],
+      "institution_raw": [
+        "EPFL",
+        "SFI"
+      ],
+      "institutions": [
+        "EPFL",
+        "SFI"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_0ede828ba27c94f6add6"
+    },
+    {
+      "name": "Daniele Massacci",
+      "institution": "King’s College",
+      "is_presenter": true,
+      "papers": [
+        "A General Randomized Test for Alpha"
+      ],
+      "institution_raw": "King’s College",
+      "institutions": [
+        "King’s College"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_6881fafdb440013cfd26"
+    },
+    {
+      "name": "Dick van Dijk",
+      "institution": [
+        "Erasmus",
+        "Tinbergen"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "An Extended Score-Driven Dynamic Factor Model"
+      ],
+      "institution_raw": [
+        "Erasmus",
+        "Tinbergen"
+      ],
+      "institutions": [
+        "Erasmus",
+        "Tinbergen"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ddab2f784ec05f31f084"
+    },
+    {
+      "name": "Edoardo Zanelli",
+      "institution": "Bologna",
+      "is_presenter": false,
+      "papers": [
+        "Improved Inference for Nonparametric Regression and Regression-Discontinuity Designs"
+      ],
+      "institution_raw": "Bologna",
+      "institutions": [
+        "Bologna"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_564774dc6b40c8a6cb8f"
+    },
+    {
+      "name": "Elena Manresa",
+      "institution": "New York University",
+      "is_presenter": true,
+      "papers": [
+        "Data-driven Nests"
+      ],
+      "institution_raw": "New York University",
+      "institutions": [
+        "New York University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_0ffd60573a3da83cbf27"
+    },
+    {
+      "name": "Emilio Zanetti Chini",
+      "institution": "University of Bergamo",
+      "is_presenter": true,
+      "papers": [
+        "Transport-Based Estimation of Time-Varying Factor Models"
+      ],
+      "institution_raw": "University of Bergamo",
+      "institutions": [
+        "University of Bergamo"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_8b56558e1e9874b0e600"
+    },
+    {
+      "name": "Endong Wang",
+      "institution": "University of Mannheim",
+      "is_presenter": true,
+      "papers": [
+        "Simple Robust Two-Stage Estimation and Inference for Generalized Impulse Responses and Multi-Horizon Causality"
+      ],
+      "institution_raw": "University of Mannheim",
+      "institutions": [
+        "University of Mannheim"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_4536e4c063a77d6e46a2"
+    },
+    {
+      "name": "Enzo D’Innocenzo",
+      "institution": "University of Bologna",
+      "is_presenter": true,
+      "papers": [
+        "Score-Driven High-Dimensional Approximate Dynamic Factor Models: Estimation and Inference"
+      ],
+      "institution_raw": "University of Bologna",
+      "institutions": [
+        "University of Bologna"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ecd9ee2f2e404187d5d3"
+    },
+    {
+      "name": "Evgenii Vladimirov",
+      "institution": [
+        "Erasmus",
+        "Erasmus University Rotterdam",
+        "Tinbergen Institute"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "An Extended Score-Driven Dynamic Factor Model",
+        "Functional Estimation of Option Pricing Models"
+      ],
+      "institution_raw": [
+        "Erasmus",
+        "Erasmus University Rotterdam",
+        "Tinbergen Institute"
+      ],
+      "institutions": [
+        "Erasmus",
+        "Erasmus University Rotterdam",
+        "Tinbergen Institute"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author",
+        "presenter"
+      ],
+      "person_id": "person_45fe09304d01373522b8"
+    },
+    {
+      "name": "Farhad Shahryarpoor",
+      "institution": "Simon Fraser",
+      "is_presenter": true,
+      "papers": [
+        "Robust Estimation in Conditional Moment Models with Time-Varying Parameters"
+      ],
+      "institution_raw": "Simon Fraser",
+      "institutions": [
+        "Simon Fraser"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_c01c2f8a6b65a902bb9f"
+    },
+    {
+      "name": "Francesco Valentini",
+      "institution": "University of Pisa",
+      "is_presenter": false,
+      "papers": [
+        "Specification Testing with Grouped Fixed Effects"
+      ],
+      "institution_raw": "University of Pisa",
+      "institutions": [
+        "University of Pisa"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_b569eed4eec73536785d"
+    },
+    {
+      "name": "Francesco Violante",
+      "institution": "IESEG",
+      "is_presenter": false,
+      "papers": [
+        "Common Factors in Large Panels of Equity Options"
+      ],
+      "institution_raw": "IESEG",
+      "institutions": [
+        "IESEG"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_fa840906cdee4ec813cb"
+    },
+    {
+      "name": "Frank Kleibergen",
+      "institution": "University of Amsterdam",
+      "is_presenter": true,
+      "papers": [
+        "Risk Premia from the Cross-Section of Individual Assets"
+      ],
+      "institution_raw": "University of Amsterdam",
+      "institutions": [
+        "University of Amsterdam"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ec775613fb457051a7bb"
+    },
+    {
+      "name": "Geert Dhaene",
+      "institution": "Leuven",
+      "is_presenter": true,
+      "papers": [
+        "(near) Uniform Bias Correction in Panel Local Projections using Half Panel Jackknife"
+      ],
+      "institution_raw": "Leuven",
+      "institutions": [
+        "Leuven"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_472bee906d5d44433313"
+    },
+    {
+      "name": "Giovanni Urga",
+      "institution": "Bayes",
+      "is_presenter": true,
+      "papers": [
+        "Transport-Based Estimation of Time-Varying Factor Models"
+      ],
+      "institution_raw": "Bayes",
+      "institutions": [
+        "Bayes"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ec437c8ed47751265fc2"
+    },
+    {
+      "name": "Giuseppe Cavaliere",
+      "institution": [
+        "Bologna",
+        "Exeter"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Improved Inference for Nonparametric Regression and Regression-Discontinuity Designs"
+      ],
+      "institution_raw": [
+        "Bologna",
+        "Exeter"
+      ],
+      "institutions": [
+        "Bologna",
+        "Exeter"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_a9afa39fd28578b7fa9c"
+    },
+    {
+      "name": "Irène Botarosu",
+      "institution": "McMaster University",
+      "is_presenter": true,
+      "papers": [
+        "An Adversarial Approach to Identification"
+      ],
+      "institution_raw": "McMaster University",
+      "institutions": [
+        "McMaster University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_4a21ff0d9ab15be2f3ed"
+    },
+    {
+      "name": "Isaac Loh",
+      "institution": "North Carolina",
+      "is_presenter": true,
+      "papers": [
+        "An Adversarial Approach to Identification"
+      ],
+      "institution_raw": "North Carolina",
+      "institutions": [
+        "North Carolina"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f3be29a47d116aa25ae0"
+    },
+    {
+      "name": "Jad Beyhum",
+      "institution": "KU Leuven",
+      "is_presenter": true,
+      "papers": [
+        "Inference after Discretizing Time-Varying Unobserved Heterogeneity"
+      ],
+      "institution_raw": "KU Leuven",
+      "institutions": [
+        "KU Leuven"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_537d72bcef10afd36365"
+    },
+    {
+      "name": "Javier Ferreiro",
+      "institution": "Bank of Canada",
+      "is_presenter": true,
+      "papers": [
+        "A Market-Based Approach to Reverse Stress Testing the Financial System"
+      ],
+      "institution_raw": "Bank of Canada",
+      "institutions": [
+        "Bank of Canada"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_0779588da9223283afcb"
+    },
+    {
+      "name": "Jean-Marie Dufour",
+      "institution": [
+        "McGill",
+        "McGill University"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Simple Robust Two-Stage Estimation and Inference for Generalized Impulse Responses and Multi-Horizon Causality",
+        "Simultaneous Inference in Possibly Incomplete Multivariate Regressions with Application to Asset Pricing"
+      ],
+      "institution_raw": [
+        "McGill",
+        "McGill University"
+      ],
+      "institutions": [
+        "McGill",
+        "McGill University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_709511d360d690f06b3b"
+    },
+    {
+      "name": "Jiaqi Huang",
+      "institution": "Pennstate",
+      "is_presenter": true,
+      "papers": [
+        "On the numerical approximation of minimax regret rules via fictitious play"
+      ],
+      "institution_raw": "Pennstate",
+      "institutions": [
+        "Pennstate"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_a686f55a9a58f7376e00"
+    },
+    {
+      "name": "Joon Y. Park",
+      "institution": "Indiana University",
+      "is_presenter": false,
+      "papers": [
+        "Analysis of Global Economy using Factor Models with Tensor Structures"
+      ],
+      "institution_raw": "Indiana University",
+      "institutions": [
+        "Indiana University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_8d9a3f80190f92965509"
+    },
+    {
+      "name": "Kazuhiko Hayakawa",
+      "institution": "Hiroshima University",
+      "is_presenter": true,
+      "papers": [
+        "A Unified Approach to Estimation and Inference for Short Linear Panel Regression Models with Dynamics, Endogeneity and Interactive Fixed Eﬀects, with Takashi Yamagata (York and Osaka)"
+      ],
+      "institution_raw": "Hiroshima University",
+      "institutions": [
+        "Hiroshima University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f80fd7f0ef94e4aa7d38"
+    },
+    {
+      "name": "Kenneth Lai",
+      "institution": "LMU Munich",
+      "is_presenter": false,
+      "papers": [
+        "Data-driven Nests"
+      ],
+      "institution_raw": "LMU Munich",
+      "institutions": [
+        "LMU Munich"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_ffc09a02980ef0b64063"
+    },
+    {
+      "name": "Lorenzo Trapani",
+      "institution": [
+        "Pavia",
+        "Leicester"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "A General Randomized Test for Alpha"
+      ],
+      "institution_raw": [
+        "Pavia",
+        "Leicester"
+      ],
+      "institutions": [
+        "Pavia",
+        "Leicester"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_6a9863050256a8446972"
+    },
+    {
+      "name": "Lucas Veraart",
+      "institution": "Tinbergen",
+      "is_presenter": true,
+      "papers": [
+        "Global or Local? Gradient-Boosted Panel MIDAS Trees for Realized Volatility Modeling"
+      ],
+      "institution_raw": "Tinbergen",
+      "institutions": [
+        "Tinbergen"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_6d8057a40adb96d46fbd"
+    },
+    {
+      "name": "Lucio Sarno",
+      "institution": "Cambridge",
+      "is_presenter": false,
+      "papers": [
+        "A General Randomized Test for Alpha"
+      ],
+      "institution_raw": "Cambridge",
+      "institutions": [
+        "Cambridge"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_3d41cef7bcd8398c7209"
+    },
+    {
+      "name": "Lynda Khalaf",
+      "institution": "Carleton",
+      "is_presenter": false,
+      "papers": [
+        "Simultaneous Inference in Possibly Incomplete Multivariate Regressions with Application to Asset Pricing"
+      ],
+      "institution_raw": "Carleton",
+      "institutions": [
+        "Carleton"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_041bc516337642b6663e"
+    },
+    {
+      "name": "Maksim Smirnov",
+      "institution": "CERGE-EI",
+      "is_presenter": true,
+      "papers": [
+        "Many Instruments Estimation and Inference under Clustered Dependence"
+      ],
+      "institution_raw": "CERGE-EI",
+      "institutions": [
+        "CERGE-EI"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_280da8dcf572a3fab521"
+    },
+    {
+      "name": "Maria Grith",
+      "institution": [
+        "Neoma Business School",
+        "Neoma"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Common Factors in Large Panels of Equity Options",
+        "One Global Yield Curve Model to Rule Them All"
+      ],
+      "institution_raw": [
+        "Neoma Business School",
+        "Neoma"
+      ],
+      "institutions": [
+        "Neoma Business School",
+        "Neoma"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2cd0a1289b35fcb227fb"
+    },
+    {
+      "name": "Marie-Claude Beaulieu",
+      "institution": "Laval",
+      "is_presenter": true,
+      "papers": [
+        "Simultaneous Inference in Possibly Incomplete Multivariate Regressions with Application to Asset Pricing"
+      ],
+      "institution_raw": "Laval",
+      "institutions": [
+        "Laval"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_3b0a8e9eebdfe664963b"
+    },
+    {
+      "name": "Mariia Artemova",
+      "institution": "Erasmus Unversity Rotterdam",
+      "is_presenter": true,
+      "papers": [
+        "An Extended Score-Driven Dynamic Factor Model"
+      ],
+      "institution_raw": "Erasmus Unversity Rotterdam",
+      "institutions": [
+        "Erasmus Unversity Rotterdam"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_0d23d9ba0486bf90ab6b"
+    },
+    {
+      "name": "Marko Mlikota",
+      "institution": "Geneva Graduate Institute",
+      "is_presenter": true,
+      "papers": [
+        "Origins and Nature of Macroeconomic Instability in Vector Autoregressions"
+      ],
+      "institution_raw": "Geneva Graduate Institute",
+      "institutions": [
+        "Geneva Graduate Institute"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f40311b1f9352d978635"
+    },
+    {
+      "name": "Martin Mugnier",
+      "institution": "PSE",
+      "is_presenter": true,
+      "papers": [
+        "Inference after Discretizing Time-Varying Unobserved Heterogeneity"
+      ],
+      "institution_raw": "PSE",
+      "institutions": [
+        "PSE"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_47c015c5241fa988f903"
+    },
+    {
+      "name": "Martin Weidner",
+      "institution": "Oxford University",
+      "is_presenter": true,
+      "papers": [
+        "Factor-Augmented Panel Regressions and Variance-Weighted Treatment Effects"
+      ],
+      "institution_raw": "Oxford University",
+      "institutions": [
+        "Oxford University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_6e34e8452e2176c1f5e3"
+    },
+    {
+      "name": "Martina Pons",
+      "institution": "University of Zürich",
+      "is_presenter": true,
+      "papers": [
+        "Quantile on Quantiles"
+      ],
+      "institution_raw": "University of Zürich",
+      "institutions": [
+        "University of Zürich"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_d2252007bc39d35df26b"
+    },
+    {
+      "name": "Massimiliano Marcellino",
+      "institution": "Bocconi University",
+      "is_presenter": true,
+      "papers": [
+        "Panel Machine Learning with Mixed-Frequency Data: Monitoring State-Level Fiscal Variables"
+      ],
+      "institution_raw": "Bocconi University",
+      "institutions": [
+        "Bocconi University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_76951de34496fc49c3ac"
+    },
+    {
+      "name": "Matteo Barigozzi",
+      "institution": "Bologna",
+      "is_presenter": true,
+      "papers": [
+        "Score-Driven High-Dimensional Approximate Dynamic Factor Models: Estimation and Inference"
+      ],
+      "institution_raw": "Bologna",
+      "institutions": [
+        "Bologna"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d3b1fdb19b9d72567a0d"
+    },
+    {
+      "name": "Matthijs Lof",
+      "institution": "Aalto University",
+      "is_presenter": true,
+      "papers": [
+        "Assessing Market Beta Estimates"
+      ],
+      "institution_raw": "Aalto University",
+      "institutions": [
+        "Aalto University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f4e08611322f5d4ac193"
+    },
+    {
+      "name": "Mikkel Sölvsten",
+      "institution": "Aarhus University",
+      "is_presenter": true,
+      "papers": [
+        "Estimation in Linear Models with Clustered Data"
+      ],
+      "institution_raw": "Aarhus University",
+      "institutions": [
+        "Aarhus University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_347b8d1de4adf376e503"
+    },
+    {
+      "name": "Milena Almagro",
+      "institution": "Chicago",
+      "is_presenter": true,
+      "papers": [
+        "Data-driven Nests"
+      ],
+      "institution_raw": "Chicago",
+      "institutions": [
+        "Chicago"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_5d10ae2245d5640edde9"
+    },
+    {
+      "name": "Monika Márquez",
+      "institution": "University of Geneva",
+      "is_presenter": true,
+      "papers": [
+        "Weak Instrumental Variables due to Nonlinearities in Panel Data: A Super Learner Control Function estimator"
+      ],
+      "institution_raw": "University of Geneva",
+      "institutions": [
+        "University of Geneva"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_61ab6e9cd5f89d6d061c"
+    },
+    {
+      "name": "Morten Nielsen",
+      "institution": "Aarhus University",
+      "is_presenter": true,
+      "papers": [
+        "Improved Inference for Nonparametric Regression and Regression-Discontinuity Designs"
+      ],
+      "institution_raw": "Aarhus University",
+      "institutions": [
+        "Aarhus University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_faf801d8ea0a1e0c31db"
+    },
+    {
+      "name": "Myungkou Shin",
+      "institution": "University of Surrey",
+      "is_presenter": true,
+      "papers": [
+        "Distributional Treatment Effect with Latent Rank Invariance"
+      ],
+      "institution_raw": "University of Surrey",
+      "institutions": [
+        "University of Surrey"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d51d4f7b0e4d5ba289b5"
+    },
+    {
+      "name": "Olena Melin",
+      "institution": "Bank of Canada",
+      "is_presenter": false,
+      "papers": [
+        "Simultaneous Inference in Possibly Incomplete Multivariate Regressions with Application to Asset Pricing"
+      ],
+      "institution_raw": "Bank of Canada",
+      "institutions": [
+        "Bank of Canada"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_7c689d937901f4418ddc"
+    },
+    {
+      "name": "Olivier Scaillet",
+      "institution": [
+        "University of Geneva",
+        "Swiss Finance Institute",
+        "UNIGE",
+        "SFI"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Green Silence: Double Machine Learning Carbon Emissions under Sample Selection Bias",
+        "Optimal Maximin GMM Tests for Sphericity in Latent Factor Analysis of Short Panels"
+      ],
+      "institution_raw": [
+        "University of Geneva",
+        "Swiss Finance Institute",
+        "UNIGE",
+        "SFI"
+      ],
+      "institutions": [
+        "University of Geneva",
+        "Swiss Finance Institute",
+        "UNIGE",
+        "SFI"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "co-author",
+        "chair"
+      ],
+      "person_id": "person_1753d4046b70230a5d48"
+    },
+    {
+      "name": "Oriol Gonzalez-Casasus",
+      "institution": "Universitat Pompeu Fabra",
+      "is_presenter": true,
+      "papers": [
+        "Grouped Fixed-Effects Estimation Is More Robust Than You Think"
+      ],
+      "institution_raw": "Universitat Pompeu Fabra",
+      "institutions": [
+        "Universitat Pompeu Fabra"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_27d8346f0f87a6cb63c3"
+    },
+    {
+      "name": "Paolo Santucci de Magistris",
+      "institution": "Luiss",
+      "is_presenter": true,
+      "papers": [
+        "Common Factors in Large Panels of Equity Options"
+      ],
+      "institution_raw": "Luiss",
+      "institutions": [
+        "Luiss"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_94fd2f85a18c2df15589"
+    },
+    {
+      "name": "Patrick Gagliardini",
+      "institution": [
+        "USI",
+        "SFI"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Optimal Maximin GMM Tests for Sphericity in Latent Factor Analysis of Short Panels"
+      ],
+      "institution_raw": [
+        "USI",
+        "SFI"
+      ],
+      "institutions": [
+        "USI",
+        "SFI"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_053d1b259e50c080acb0"
+    },
+    {
+      "name": "Patrik Guggenberger",
+      "institution": "Pennstate",
+      "is_presenter": true,
+      "papers": [
+        "On the numerical approximation of minimax regret rules via fictitious play"
+      ],
+      "institution_raw": "Pennstate",
+      "institutions": [
+        "Pennstate"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_823c93c4ea543b45f111"
+    },
+    {
+      "name": "Paul Clarke",
+      "institution": "Essex",
+      "is_presenter": false,
+      "papers": [
+        "Double Machine Learning for Static Panel Data with Instrumental Variables: New Method and Applications"
+      ],
+      "institution_raw": "Essex",
+      "institutions": [
+        "Essex"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_2c4a59cd928f7b632ad5"
+    },
+    {
+      "name": "Paul Schneider",
+      "institution": [
+        "USI",
+        "SFI",
+        "Universitá della Svizzera Italiana",
+        "Swiss Finance Institute"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Joint Estimation of Conditional Mean and Covariance for Unbalanced Panels"
+      ],
+      "institution_raw": [
+        "USI",
+        "SFI",
+        "Universitá della Svizzera Italiana",
+        "Swiss Finance Institute"
+      ],
+      "institutions": [
+        "USI",
+        "SFI",
+        "Universitá della Svizzera Italiana",
+        "Swiss Finance Institute"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_0a4ba2690908f98675f4"
+    },
+    {
+      "name": "Pavel Čížek",
+      "institution": "Tilburg University",
+      "is_presenter": true,
+      "papers": [
+        "Robust Indirect Inference Estimation of Linear Dynamic Panel Data Models"
+      ],
+      "institution_raw": "Tilburg University",
+      "institutions": [
+        "Tilburg University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_77b05e1cc5de047b4413"
+    },
+    {
+      "name": "Peter Hansen",
+      "institution": "University of North Carolina",
+      "is_presenter": true,
+      "papers": [
+        "Dynamic Factor Correlation Model"
+      ],
+      "institution_raw": "University of North Carolina",
+      "institutions": [
+        "University of North Carolina"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_48733821cc36391c42d7"
+    },
+    {
+      "name": "Petri Jylhä",
+      "institution": "Aalto",
+      "is_presenter": true,
+      "papers": [
+        "Assessing Market Beta Estimates"
+      ],
+      "institution_raw": "Aalto",
+      "institutions": [
+        "Aalto"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_8347ac7a3b385302ff05"
+    },
+    {
+      "name": "Philippe Goulet Coulombe",
+      "institution": "UQAM",
+      "is_presenter": true,
+      "papers": [
+        "Panel Machine Learning with Mixed-Frequency Data: Monitoring State-Level Fiscal Variables"
+      ],
+      "institution_raw": "UQAM",
+      "institutions": [
+        "UQAM"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_4ad6cafb90bd4a677a6c"
+    },
+    {
+      "name": "Pierluigi Vallarino",
+      "institution": "Universitá della Svizzera Italiana",
+      "is_presenter": true,
+      "papers": [
+        "A General Randomized Test for Alpha"
+      ],
+      "institution_raw": "Universitá della Svizzera Italiana",
+      "institutions": [
+        "Universitá della Svizzera Italiana"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_06de019a05392bc0bc07"
+    },
+    {
+      "name": "Pooyan Amir-Ahmadi",
+      "institution": "Amazon",
+      "is_presenter": true,
+      "papers": [
+        "Origins and Nature of Macroeconomic Instability in Vector Autoregressions"
+      ],
+      "institution_raw": "Amazon",
+      "institutions": [
+        "Amazon"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ab7dc53a801539ee24cd"
+    },
+    {
+      "name": "Richard Paap",
+      "institution": [
+        "Erasmus",
+        "Tinbergen"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Markov Regime-Switching Panel Models with Grouped Heterogeneity"
+      ],
+      "institution_raw": [
+        "Erasmus",
+        "Tinbergen"
+      ],
+      "institutions": [
+        "Erasmus",
+        "Tinbergen"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_a5501a65ca94003bc384"
+    },
+    {
+      "name": "Sangmyung Ha",
+      "institution": "Indiana University",
+      "is_presenter": true,
+      "papers": [
+        "Analysis of Global Economy using Factor Models with Tensor Structures"
+      ],
+      "institution_raw": "Indiana University",
+      "institutions": [
+        "Indiana University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e2dab5117b51b5dbc1f9"
+    },
+    {
+      "name": "Siao Xu",
+      "institution": "University of Mannheim",
+      "is_presenter": true,
+      "papers": [
+        "Mixed Membership Estimation in Two-Path Partial Correlation Network Model"
+      ],
+      "institution_raw": "University of Mannheim",
+      "institutions": [
+        "University of Mannheim"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2b6d1f7b2564e5f669d0"
+    },
+    {
+      "name": "Simon Freyaldenhoven",
+      "institution": "Federal Reserve Bank of Philadelphia",
+      "is_presenter": true,
+      "papers": [
+        "(Visualizing) Plausible Treatment Effect Paths"
+      ],
+      "institution_raw": "Federal Reserve Bank of Philadelphia",
+      "institutions": [
+        "Federal Reserve Bank of Philadelphia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_a8ca9e5209ab18095a6d"
+    },
+    {
+      "name": "Stanislav Anatolyev",
+      "institution": [
+        "CERGE-EI",
+        "NES"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Many Instruments Estimation and Inference under Clustered Dependence"
+      ],
+      "institution_raw": [
+        "CERGE-EI",
+        "NES"
+      ],
+      "institutions": [
+        "CERGE-EI",
+        "NES"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_3ef6672732a0aeb3582c"
+    },
+    {
+      "name": "Sílvia Gonçalves",
+      "institution": "McGill",
+      "is_presenter": false,
+      "papers": [
+        "Improved Inference for Nonparametric Regression and Regression-Discontinuity Designs"
+      ],
+      "institution_raw": "McGill",
+      "institutions": [
+        "McGill"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_f80390e0338abb56419d"
+    },
+    {
+      "name": "Tian Xie",
+      "institution": "University College London",
+      "is_presenter": true,
+      "papers": [
+        "Automatic Inference for Value-Added Regressions"
+      ],
+      "institution_raw": "University College London",
+      "institutions": [
+        "University College London"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_3b8f71465aae28945203"
+    },
+    {
+      "name": "Timo Schenk",
+      "institution": "Erasmus University Rotterdam",
+      "is_presenter": true,
+      "papers": [
+        "Time-Weighted Difference-in-Differences in Short Panels with Common Shocks"
+      ],
+      "institution_raw": "Erasmus University Rotterdam",
+      "institutions": [
+        "Erasmus University Rotterdam"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f4efff3bed8c9ea4194f"
+    },
+    {
+      "name": "Valeria Gargiulo",
+      "institution": "Pompeu",
+      "is_presenter": true,
+      "papers": [
+        "A New Approach to Fiscal Multipliers: Time Variation and High Frequency Shocks"
+      ],
+      "institution_raw": "Pompeu",
+      "institutions": [
+        "Pompeu"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_4f19daa3a193e3c88c4e"
+    },
+    {
+      "name": "Weining Wang",
+      "institution": "University of Bristol",
+      "is_presenter": true,
+      "papers": [
+        "Low-Rank and Sparse Network Regression"
+      ],
+      "institution_raw": "University of Bristol",
+      "institutions": [
+        "University of Bristol"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f67a0dfbb06085475511"
+    },
+    {
+      "name": "Wendun Wang",
+      "institution": [
+        "Erasmus",
+        "Tinbergen"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Markov Regime-Switching Panel Models with Grouped Heterogeneity"
+      ],
+      "institution_raw": [
+        "Erasmus",
+        "Tinbergen"
+      ],
+      "institutions": [
+        "Erasmus",
+        "Tinbergen"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_103fca9f95b6c46e12d9"
+    },
+    {
+      "name": "Xavier D’Haultfoeuille",
+      "institution": "CREST",
+      "is_presenter": true,
+      "papers": [
+        "Under the Null of Valid Specification, Pre-Tests Cannot Make Post-Test Inference Liberal"
+      ],
+      "institution_raw": "CREST",
+      "institutions": [
+        "CREST"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_eab0b5d5248c063c0835"
+    },
+    {
+      "name": "Yannick Dillschneider",
+      "institution": [
+        "Amsterdam",
+        "Tinbergen"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Functional Estimation of Option Pricing Models"
+      ],
+      "institution_raw": [
+        "Amsterdam",
+        "Tinbergen"
+      ],
+      "institutions": [
+        "Amsterdam",
+        "Tinbergen"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_69b8535d7d8fb25a4c49"
+    },
+    {
+      "name": "Yingxing Li",
+      "institution": "Xiamen University",
+      "is_presenter": false,
+      "papers": [
+        "Low-Rank and Sparse Network Regression"
+      ],
+      "institution_raw": "Xiamen University",
+      "institutions": [
+        "Xiamen University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_ad6ec6e76d2400c9523b"
+    },
+    {
+      "name": "Yoosoon Chang",
+      "institution": "Indiana University",
+      "is_presenter": true,
+      "papers": [
+        "Analysis of Global Economy using Factor Models with Tensor Structures"
+      ],
+      "institution_raw": "Indiana University",
+      "institutions": [
+        "Indiana University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f9665694256e3bfc0c2b"
+    },
+    {
+      "name": "Yuekun Liu",
+      "institution": "Manchester",
+      "is_presenter": false,
+      "papers": [
+        "Assessing Market Beta Estimates"
+      ],
+      "institution_raw": "Manchester",
+      "institutions": [
+        "Manchester"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_ac72fa10298bc856a3e6"
+    },
+    {
+      "name": "Zhaoguo Zhan",
+      "institution": "Kennesaw",
+      "is_presenter": true,
+      "papers": [
+        "Risk Premia from the Cross-Section of Individual Assets"
+      ],
+      "institution_raw": "Kennesaw",
+      "institutions": [
+        "Kennesaw"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_dfaa7b0ef756fed15385"
+    }
+  ]
+}

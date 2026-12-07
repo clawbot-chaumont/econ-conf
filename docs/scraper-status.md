@@ -3,11 +3,74 @@
 Measured 2026-12-04 from `data/conferences/*/published/data.json`.
 Definitions: *papers* = paper records in sessions; *clean authors* = usable author names (dict strings and 'Author N' placeholders excluded); *bad papers* = papers whose author list is empty, malformed or placeholder-only.
 
-> This is a frozen legacy measurement. The registry now tracks **43** editions:
-> SEA, MEA, EEA_AMERICA and ESSFM were abandoned for now on 2026-12-05 (ADR-018).
-> Their historical rows remain below for reference.
+> The legacy measurement below is frozen. Current status is recorded here and in the
+> database; SEA, MEA, EEA_AMERICA and ESSFM were abandoned on 2026-12-05 (ADR-018),
+> and their historical rows remain below for reference.
 
-## Totals
+## Current status (2026-12-06)
+
+The registry has **54 editions**: 52 `extracted`, 0 `collected` and 2 `gone`
+(`csra-2026`, `irmc-2026`). The database has 9,125 papers, 2,673 sessions and 18,624
+author rows. `make verify` is green.
+
+| Edition | Status | Reason | Raw files | Papers | Last scan | Evidence |
+|---|---|---|---:|---:|---|---|
+| `3cmfi-2026` | extracted |  | 2 | 94 |  |  |
+| `acmfr-2026` | extracted |  | 2 | 7 | 2026-12-05T16:39:38+00:00 |  |
+| `aea-2026` | extracted |  | 263 | 2192 |  |  |
+| `afa-2026` | extracted |  | 9 | 364 |  |  |
+| `affi-2026` | extracted |  | 3 | 127 |  |  |
+| `afse-2026` | extracted |  | 3 | 129 |  |  |
+| `bde-2026` | extracted |  | 1 | 9 | 2026-12-06 |  |
+| `bdpcepr-2026` | extracted |  | 2 | 9 |  |  |
+| `bfsr-2026` | extracted |  | 2 | 12 |  |  |
+| `bwbfi-2026` | extracted |  | 4 | 8 |  |  |
+| `cea-2026` | extracted |  | 3 | 616 |  |  |
+| `cebra-2026` | extracted |  | 471 | 151 | 2026-12-05T15:10:21+00:00 |  |
+| `ceprps-2026` | extracted |  | 2 | 63 | 2026-12-05 |  |
+| `cesee-2026` | extracted |  | 1 | 15 | 2026-12-06 |  |
+| `cmfr-2026` | extracted |  | 259 | 10 |  |  |
+| `cmrc-2026` | extracted |  | 114 | 11 |  |  |
+| `cnbw-2026` | extracted |  | 2 | 15 | 2026-12-06 |  |
+| `csra-2026` | gone | removed | 1 | 0 |  | raw_csra-2026_5eb526b05c704460 |
+| `des-2026` | extracted |  | 1 | 45 |  |  |
+| `dnbarc-2026` | extracted |  | 1 | 14 | 2026-12-06 |  |
+| `ec2-2025` | extracted |  | 1 | 47 | 2026-12-06 |  |
+| `ecbarc-2026` | extracted |  | 258 | 8 | 2026-12-05T16:39:38+00:00 |  |
+| `ecbforum-2026` | extracted |  | 8 | 11 | 2026-12-06 |  |
+| `eea-2026` | extracted |  | 300 | 787 |  |  |
+| `eep-2026` | extracted |  | 2 | 86 |  |  |
+| `efa-2026` | extracted |  | 197 | 243 |  |  |
+| `freda-2027` | extracted |  | 1 | 10 | 2026-12-06 |  |
+| `gdre-2026` | extracted |  | 4 | 65 |  |  |
+| `gfa-2026` | extracted |  | 40 | 96 | 2026-12-05T16:39:38+00:00 |  |
+| `gfra-2026` | extracted |  | 1 | 34 | 2026-12-06 |  |
+| `iaae-2026` | extracted |  | 1 | 505 |  |  |
+| `icmaif-2026` | extracted |  | 2 | 199 |  |  |
+| `ifabs-2026` | extracted |  | 78 | 206 |  |  |
+| `irmc-2026` | gone | removed | 1 | 0 |  | raw_irmc-2026_c0613793bfe7ddcc |
+| `jma-2026` | extracted |  | 13 | 93 |  |  |
+| `mofir-2026` | extracted |  | 2 | 22 |  |  |
+| `mprc-2026` | extracted |  | 300 | 17 | 2026-12-05T16:39:38+00:00 |  |
+| `mye-2026` | extracted |  | 5 | 119 |  |  |
+| `nbb-2026` | extracted |  | 1 | 13 | 2026-12-06 |  |
+| `pdfm-2026` | extracted |  | 71 | 78 | 2026-12-05T16:39:38+00:00 |  |
+| `rcea-2026` | extracted |  | 2 | 276 |  |  |
+| `res-2026` | extracted |  | 7 | 364 |  |  |
+| `rfilb-2026` | extracted |  | 1 | 47 |  |  |
+| `sbm-2026` | extracted |  | 6 | 11 | 2026-12-06 |  |
+| `scficf-2026` | extracted |  | 2 | 18 |  |  |
+| `sfs-2026` | extracted |  | 172 | 144 |  |  |
+| `sfwfir-2026` | extracted |  | 2 | 12 |  |  |
+| `sic-2026` | extracted |  | 107 | 639 |  |  |
+| `ssfmr-2026` | extracted |  | 1 | 33 |  |  |
+| `suerf-2026` | extracted |  | 1 | 16 | 2026-12-06 |  |
+| `swcfi-2026` | extracted |  | 2 | 25 |  |  |
+| `wciea-2026` | extracted |  | 3 | 21 |  |  |
+| `weai-2026` | extracted |  | 4 | 797 |  |  |
+| `wfa-2026` | extracted |  | 2 | 156 |  |  |
+
+## Frozen legacy totals
 
 | Metric | Value |
 |---|---|
