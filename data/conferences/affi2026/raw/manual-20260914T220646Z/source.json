@@ -1,0 +1,3676 @@
+{
+  "conference": {
+    "name": "AFFI 2026 - 42nd International Conference of the French Finance Association",
+    "short_name": "AFFI",
+    "year": 2026,
+    "start_date": "2026-05-25",
+    "end_date": "2026-05-27",
+    "location": "France",
+    "conference_id": "conf_057e5b513b254d919ceb"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-06-13T07:46:31.470062",
+    "source_url": "https://affi2026.sciencesconf.org",
+    "program_available": true,
+    "program_type": "web",
+    "errors": [],
+    "pipeline": "raw->parsed->normalized->published"
+  },
+  "sessions": [
+    {
+      "session_title": "Asset Pricing & Financial Markets",
+      "papers": [
+        {
+          "title": "Heterogenous Ex-Dividend Pricing:",
+          "authors": [
+            "Ketian Guan"
+          ],
+          "paper_id": "paper_127a4af81e7677354c91",
+          "author_ids": [
+            "person_502a7b2ccb0efceb9474"
+          ]
+        },
+        {
+          "title": "Passive Flows, Index Rebalancing, and Price Impact: Evidence Hongcheng Xu",
+          "authors": [
+            "Hongcheng Xu"
+          ],
+          "paper_id": "paper_f8406831320594a5a922",
+          "author_ids": [
+            "person_b9c81e1424a59f851311"
+          ]
+        },
+        {
+          "title": "Assessing Liquidity at Risk in Turkish Banks: A Copula-Driven Monte Carlo Serdar Ozgur",
+          "authors": [
+            "Serdar Ozgur"
+          ],
+          "paper_id": "paper_3431f56d0d54ea2bb0de",
+          "author_ids": [
+            "person_6a7d7e8bc99de5b9f487"
+          ]
+        },
+        {
+          "title": "Inconsistency in the Equity",
+          "authors": [
+            "Marius Savatier"
+          ],
+          "paper_id": "paper_c926125660d075227e02",
+          "author_ids": [
+            "person_d5a2ade28ad0f83dec53"
+          ]
+        }
+      ],
+      "chair": "Souad Lajili",
+      "room": "Room 108JD",
+      "session_id": "session_3998dce5d918c6c74a84"
+    },
+    {
+      "session_title": "Climate Finance 1",
+      "papers": [
+        {
+          "title": "Does Carbon Transparency Pay Off?",
+          "authors": [
+            "Radu Burlacu"
+          ],
+          "paper_id": "paper_757a089fff81731a4f34",
+          "author_ids": [
+            "person_ea7d947d63cddfc2b433"
+          ]
+        },
+        {
+          "title": "Blended Finance and Carbon Tax",
+          "authors": [
+            "Jinran Wang Lausanne, Faculté des Hautes Etudes Commerciales (HEC Lausanne)"
+          ],
+          "paper_id": "paper_f8277329a9f1b8dfdc9e",
+          "author_ids": [
+            "person_556fdddac7da8f3c49b0"
+          ]
+        },
+        {
+          "title": "Climate Regulatory Risk and Ruichen Wang",
+          "authors": [
+            "Ruichen Wang"
+          ],
+          "paper_id": "paper_ef6055f227f6cc5d9db1",
+          "author_ids": [
+            "person_70dc4ee42fd17c3d310b"
+          ]
+        }
+      ],
+      "chair": "François Aubert",
+      "room": "Room 104JD",
+      "session_id": "session_f275cfc03a6a17573c3e"
+    },
+    {
+      "session_title": "Behavioral Finance 1",
+      "papers": [
+        {
+          "title": "Context-Dependent Memory and Disagreement: Evidence from",
+          "authors": [
+            "Elie Afolabi"
+          ],
+          "paper_id": "paper_e542cf5f0fbdb25c91ef",
+          "author_ids": [
+            "person_5640ee1bf5ab7ab29dc3"
+          ]
+        },
+        {
+          "title": "Doing Good While Doing Bad?",
+          "authors": [
+            "Fabrice Hervé"
+          ],
+          "paper_id": "paper_16b7de6d483ded64e181",
+          "author_ids": [
+            "person_aa2ed84ac107d9ece7c7"
+          ]
+        },
+        {
+          "title": "for Climate Technology: A Large Language",
+          "authors": [
+            "Dang"
+          ],
+          "paper_id": "paper_ea8a4005fbbe806c21e8",
+          "author_ids": [
+            "person_afa196cc7d8e58b771c9"
+          ]
+        },
+        {
+          "title": "The Role of Inaction Regret",
+          "authors": [
+            "Hugo Chouinard"
+          ],
+          "paper_id": "paper_868c0fe00b8796cee154",
+          "author_ids": [
+            "person_fcba146e6279a554af73"
+          ]
+        }
+      ],
+      "chair": "Jean-François Gajewski",
+      "room": "Room 106JD",
+      "session_id": "session_8379dc5915a349294e24"
+    },
+    {
+      "session_title": "Institutions & Corporate Dynamics",
+      "papers": [
+        {
+          "title": "Structural Monetary Policy,",
+          "authors": [
+            "Yongjun Ma Yongjun Ma (Lingnan College Sun Yat-sen University, China)"
+          ],
+          "paper_id": "paper_0a359a3211b47666608b",
+          "author_ids": [
+            "person_2279ea9df0c8d7c76dbb"
+          ]
+        },
+        {
+          "title": "Born Here, Grown Elsewhere:",
+          "authors": [
+            "Serigne Serigne Ndiaye (Université de Strasbourg - LaRGE, France) Ndiaye"
+          ],
+          "paper_id": "paper_c5f09131e7274b6f9fce",
+          "author_ids": [
+            "person_f408594da1a565c91b04"
+          ]
+        },
+        {
+          "title": "Fair Value Research between",
+          "authors": [
+            "Selim Mankaï"
+          ],
+          "paper_id": "paper_6e72fc3fcda4de8d04af",
+          "author_ids": [
+            "person_499c12195ce628639cb8"
+          ]
+        },
+        {
+          "title": "Properties of Financial Analysts' Earnings Carl Botchwey",
+          "authors": [
+            "François Aubert"
+          ],
+          "paper_id": "paper_1a42fa64cf6e06010669",
+          "author_ids": [
+            "person_0a312e3bae47d263cdd2"
+          ]
+        }
+      ],
+      "chair": "Yves Mard",
+      "room": "Room 110JD",
+      "session_id": "session_a99492ff0aff4a6b3c5a"
+    },
+    {
+      "session_title": "Sustainable Finance 1",
+      "papers": [
+        {
+          "title": "ESG performance disparity and financial",
+          "authors": [
+            "Amal Aouadi"
+          ],
+          "paper_id": "paper_0a911fb34f7c91b0ff9c",
+          "author_ids": [
+            "person_b3a013312d721eaababf"
+          ]
+        },
+        {
+          "title": "Green Bonds Spread; Its Sojoudi Mahdi",
+          "authors": [
+            "Mahdi Sojoudi"
+          ],
+          "paper_id": "paper_ee352815d6ac4793bbfe",
+          "author_ids": [
+            "person_a9efa67e1327a085c686"
+          ]
+        },
+        {
+          "title": "Are Transition and Physical",
+          "authors": [
+            "Clément Clément Toussaint (Université Paris 1 Panthéon-Sorbonne, Toussaint"
+          ],
+          "paper_id": "paper_580e83551dc09e891179",
+          "author_ids": [
+            "person_169c415cb6856017b2dc"
+          ]
+        }
+      ],
+      "chair": "Sylvain Marsat",
+      "room": "Room 109JD",
+      "session_id": "session_76762fc8bf89d726362b"
+    },
+    {
+      "session_title": "Banking 1",
+      "papers": [
+        {
+          "title": "Tales that Cost:",
+          "authors": [
+            "Laurent Weil"
+          ],
+          "paper_id": "paper_12cd6c22854ba7290cfe",
+          "author_ids": [
+            "person_3afbb90eaaf21c002c82"
+          ]
+        },
+        {
+          "title": "The Effects of Banking Consolidation on",
+          "authors": [
+            "Nguyet Anh Truong"
+          ],
+          "paper_id": "paper_d4c7c961da977b0acfa0",
+          "author_ids": [
+            "person_96b710478391e0941b94"
+          ]
+        },
+        {
+          "title": "Effectiveness of a Soft LTV Limit",
+          "authors": [
+            "Rudi Vander Vennet"
+          ],
+          "paper_id": "paper_fb7e5aed8f780351c4cd",
+          "author_ids": [
+            "person_d4631dbb7d9e5a5855fe"
+          ]
+        },
+        {
+          "title": "Delegated Validation in Proof",
+          "authors": [],
+          "paper_id": "paper_8061f967dadb2db375c8",
+          "author_ids": []
+        }
+      ],
+      "chair": "Benjamin Williams-Rambaud",
+      "room": "Room 104JD",
+      "session_id": "session_dc4fc6231a00d4aaa8bf"
+    },
+    {
+      "session_title": "Climate Finance 2",
+      "papers": [
+        {
+          "title": "Arbitraging Greening and Market Neutrality",
+          "authors": [
+            "Christophe Boucher"
+          ],
+          "paper_id": "paper_cb16d986468336018243",
+          "author_ids": [
+            "person_96dcd37015dcffbbaeac"
+          ]
+        },
+        {
+          "title": "Competition and Carbon Emissions",
+          "authors": [
+            "Hanwen Sun"
+          ],
+          "paper_id": "paper_c088663217c18cef607e",
+          "author_ids": [
+            "person_01796618e203bcad1858"
+          ]
+        },
+        {
+          "title": "The Impact of Floods",
+          "authors": [
+            "Jules Tapin"
+          ],
+          "paper_id": "paper_c1e65c183450548fba5e",
+          "author_ids": [
+            "person_afee31d68e803fc85246"
+          ]
+        },
+        {
+          "title": "Does ownership structure",
+          "authors": [
+            "Saqib Aziz"
+          ],
+          "paper_id": "paper_e27b28130b6cbea25b20",
+          "author_ids": [
+            "person_03dffcbf8af461af8afe"
+          ]
+        }
+      ],
+      "chair": "Jean-Laurent Viviani",
+      "room": "Room 106JD",
+      "session_id": "session_c813b62fb83cb7e40604"
+    },
+    {
+      "session_title": "Asset Pricing 1",
+      "papers": [
+        {
+          "title": "Doing  well to doing good?",
+          "authors": [
+            "Serge Darolles"
+          ],
+          "paper_id": "paper_b650e0eae68a8b96708c",
+          "author_ids": [
+            "person_85f20a6e7c57b5c0bdd7"
+          ]
+        },
+        {
+          "title": "Effects of Information Overload on Financial",
+          "authors": [
+            "Valenzuela Marcela"
+          ],
+          "paper_id": "paper_a9b611901ebfe53582df",
+          "author_ids": [
+            "person_c4e198c3ce08f164a394"
+          ]
+        },
+        {
+          "title": "The Shades of Investment Factors",
+          "authors": [
+            "Jiayi Zhu"
+          ],
+          "paper_id": "paper_9e654483865b3c9bd75d",
+          "author_ids": [
+            "person_9a0b131fb4fdad4a1623"
+          ]
+        }
+      ],
+      "chair": "Adam Zaremba",
+      "room": "Room 109JD",
+      "session_id": "session_73f28dd3b8a815168075"
+    },
+    {
+      "session_title": "Sustainable Finance 2",
+      "papers": [
+        {
+          "title": "Sustainable Portfolio Management",
+          "authors": [
+            "Jean-Luc Prigent"
+          ],
+          "paper_id": "paper_5a01a9a8bf7d44e0c285",
+          "author_ids": [
+            "person_4e0c388aaf7bf78f1edb"
+          ]
+        },
+        {
+          "title": "ESG Ratings - Impact of data",
+          "authors": [
+            "Antje Mahayni"
+          ],
+          "paper_id": "paper_ec7d8ea3ded556e97e80",
+          "author_ids": [
+            "person_525c72f18614ef2dc8a9"
+          ]
+        },
+        {
+          "title": "Multidimensional Sustainability and",
+          "authors": [
+            "Magali Aubert"
+          ],
+          "paper_id": "paper_29b4b8fd0e51bdd5f3fa",
+          "author_ids": [
+            "person_fff7a325b7cdf53bd12c"
+          ]
+        }
+      ],
+      "chair": "Fabrice Hervé",
+      "room": "Room 110JD",
+      "session_id": "session_a928889483fe729ed097"
+    },
+    {
+      "session_title": "Corporate Finance 1",
+      "papers": [
+        {
+          "title": "Have Covid-19 state-guaranteed loans",
+          "authors": [
+            "Isabelle Girerd-Potin"
+          ],
+          "paper_id": "paper_22fbe585d27dbd306747",
+          "author_ids": [
+            "person_eb5238882a406ff98c41"
+          ]
+        },
+        {
+          "title": "(Every) 15 seconds to alpha:",
+          "authors": [
+            "Joshua Barratt"
+          ],
+          "paper_id": "paper_62b0382bfaab80e2d899",
+          "author_ids": [
+            "person_c11715f669f9d529a8c1"
+          ]
+        },
+        {
+          "title": "When Sales Fall, Working Capital Stays:",
+          "authors": [
+            "Vivien Lefebvre"
+          ],
+          "paper_id": "paper_bd56c3142e4a5a52e4b6",
+          "author_ids": [
+            "person_b5b808b2f0b3f5f570af"
+          ]
+        },
+        {
+          "title": "Private Capital Markets as a",
+          "authors": [
+            "Alexandre Groh"
+          ],
+          "paper_id": "paper_85e16cf46d561ca135a3",
+          "author_ids": [
+            "person_a4a56e605d243fce276c"
+          ]
+        }
+      ],
+      "chair": "Marion Dupire",
+      "room": "Room 223JD",
+      "session_id": "session_1166fb3cc8e8b06c7e3b"
+    },
+    {
+      "session_title": "Financial Markets",
+      "papers": [
+        {
+          "title": "Local stock markets",
+          "authors": [
+            "Charles Parry"
+          ],
+          "paper_id": "paper_e3ba8ab9e4581ec8dd4a",
+          "author_ids": [
+            "person_8c001bad0c0ab5e36257"
+          ]
+        },
+        {
+          "title": "How is Inflation Priced in Global Markets ? Novdeep Smag",
+          "authors": [
+            "Ines Chaieb"
+          ],
+          "paper_id": "paper_d445c579b59cb7b2f974",
+          "author_ids": [
+            "person_7407ffb10cceb8f34994"
+          ]
+        },
+        {
+          "title": "Geopolitical Risk and the U.S. Stock Market:",
+          "authors": [
+            "Jaroslav Horvath"
+          ],
+          "paper_id": "paper_356f202aff7c4c2b784c",
+          "author_ids": [
+            "person_5f6803ef0272aba01e8c"
+          ]
+        }
+      ],
+      "chair": "Mathieu Gomes",
+      "room": "Room 323JD",
+      "session_id": "session_bec56f1e1afa210764cb"
+    },
+    {
+      "session_title": "Corporate Finance 2",
+      "papers": [
+        {
+          "title": "Save The Date: Analyst/Investor Days as a",
+          "authors": [
+            "Olga Kolokolova"
+          ],
+          "paper_id": "paper_3af0f9bfbb432e993c9c",
+          "author_ids": [
+            "person_7bc83831e4aa6b02161b"
+          ]
+        },
+        {
+          "title": "Cooperative Finance:",
+          "authors": [
+            "Julien Cadot"
+          ],
+          "paper_id": "paper_a7f81f7b5e2f2b591222",
+          "author_ids": [
+            "person_ad01f8d4d924de2bed05"
+          ]
+        },
+        {
+          "title": "Liquidity transfer through trade credit: The",
+          "authors": [
+            "Joël Petey"
+          ],
+          "paper_id": "paper_138c23c948dbb3695c78",
+          "author_ids": [
+            "person_2858da78aaea47720766"
+          ]
+        }
+      ],
+      "chair": "Hubert de La Bruslerie",
+      "room": "Room 104JD",
+      "session_id": "session_c1a8d7d3b6c91c165795"
+    },
+    {
+      "session_title": "AI and Finance",
+      "papers": [
+        {
+          "title": "A Unified Framework for Anomalies",
+          "authors": [
+            "Adam Zaremba"
+          ],
+          "paper_id": "paper_dff6227ee0808efcfedf",
+          "author_ids": [
+            "person_69c79fac930bdb671fee"
+          ]
+        },
+        {
+          "title": "Will AI Replace or Enhance Human Intelligence in Asset Management? Vikram Nanda",
+          "authors": [
+            "Sanghyun Kim"
+          ],
+          "paper_id": "paper_15b2cc2354f4805e73c1",
+          "author_ids": [
+            "person_e9facbdc824d46ef4f7a"
+          ]
+        },
+        {
+          "title": "AI-Enabled Risk Assessment and",
+          "authors": [
+            "Yujing Gong"
+          ],
+          "paper_id": "paper_940539c6cea3a850f627",
+          "author_ids": [
+            "person_5f953a63b29c5ce1b395"
+          ]
+        }
+      ],
+      "chair": "Christophe Pérignon",
+      "room": "Room 106JD",
+      "session_id": "session_9d855e49da601cf14f95"
+    },
+    {
+      "session_title": "Banking 2",
+      "papers": [
+        {
+          "title": "Banks' pass-through and Competition",
+          "authors": [
+            "Tom Lehmann"
+          ],
+          "paper_id": "paper_7ee9c3e32e3c6815eebe",
+          "author_ids": [
+            "person_1bec26469ce4a9aeae00"
+          ]
+        },
+        {
+          "title": "ESG Uncertainty Risk and Financial Stability:",
+          "authors": [
+            "Sandra Kendo"
+          ],
+          "paper_id": "paper_7ae5865515c601a9b893",
+          "author_ids": [
+            "person_a38420cd91c04b5d2bb2"
+          ]
+        },
+        {
+          "title": "Hold-up in Syndicated Lending:",
+          "authors": [
+            "Aurore Burietz"
+          ],
+          "paper_id": "paper_ff5006c402b4dfae315e",
+          "author_ids": [
+            "person_06d9913bffcbc19b9149"
+          ]
+        }
+      ],
+      "chair": "Christophe Godlewski",
+      "room": "Room 109JD",
+      "session_id": "session_0ab98f0026364826bf0e"
+    },
+    {
+      "session_title": "Behavioral Finance 2",
+      "papers": [
+        {
+          "title": "Investment under Fire: Firm-Level Evidence from the War in Ukraine Axelle  Heyert",
+          "authors": [
+            "Zuzana Fungacova"
+          ],
+          "paper_id": "paper_7b313ba6e8cf7e68189a",
+          "author_ids": [
+            "person_9d0587e229174e9ca566"
+          ]
+        },
+        {
+          "title": "Underpricing and crowding out: An analysis of the composition of the Jan Schnitzler",
+          "authors": [
+            "Jan Schnitzler"
+          ],
+          "paper_id": "paper_94629f145431e1077613",
+          "author_ids": [
+            "person_41daa1a432970b6f454a"
+          ]
+        },
+        {
+          "title": "When investing feels right:",
+          "authors": [
+            "Fabrice Hervé"
+          ],
+          "paper_id": "paper_bce2b2373e55d0d0c04e",
+          "author_ids": [
+            "person_aa2ed84ac107d9ece7c7"
+          ]
+        },
+        {
+          "title": "Does the gender gap in",
+          "authors": [
+            "Patrick Roger"
+          ],
+          "paper_id": "paper_d638344bf952178b8be1",
+          "author_ids": [
+            "person_83a734dbf33524fe1fc7"
+          ]
+        }
+      ],
+      "chair": "Sylvain Marsat",
+      "room": "Room 110JD",
+      "session_id": "session_e120a76be6e90a0615fb"
+    },
+    {
+      "session_title": "Derivatives 1",
+      "papers": [
+        {
+          "title": "Option Return Co-movements Thinh Nguyen",
+          "authors": [
+            "Van Quoc Thinh Nguyen"
+          ],
+          "paper_id": "paper_b4d2b608a5f782626020",
+          "author_ids": [
+            "person_9ce9ee9a114c949d15b2"
+          ]
+        },
+        {
+          "title": "The Impact of Early Option Exercise",
+          "authors": [
+            "Lennart Sperling"
+          ],
+          "paper_id": "paper_b5882de2412ad361dc50",
+          "author_ids": [
+            "person_c7c2ed796b3ffd7a5cc0"
+          ]
+        },
+        {
+          "title": "Magnet Effect of Position Limits",
+          "authors": [
+            "Bo Hu"
+          ],
+          "paper_id": "paper_09fb48f78d2f37616191",
+          "author_ids": [
+            "person_0a4d19478860a2eee3bf"
+          ]
+        },
+        {
+          "title": "On the Insurance of Environmental Risks:",
+          "authors": [
+            "Olivier Le Courtois"
+          ],
+          "paper_id": "paper_06ddba4214f352c80adc",
+          "author_ids": [
+            "person_c29f42d07a06806105ac"
+          ]
+        }
+      ],
+      "chair": "Serge Darolles",
+      "room": "Room 223JD",
+      "session_id": "session_9f0c5a8cd72e6d34316b"
+    },
+    {
+      "session_title": "Quantitative Finance",
+      "papers": [
+        {
+          "title": "Bridging Structured Knowledge and Data:",
+          "authors": [
+            "Zexun Chen"
+          ],
+          "paper_id": "paper_46098d0b7b0409f9e7d6",
+          "author_ids": [
+            "person_188254edeb7079a9d6e3"
+          ]
+        },
+        {
+          "title": "Joint Backtesting Procedure",
+          "authors": [
+            "Jérémy Leymarie"
+          ],
+          "paper_id": "paper_d75f0b206dc41e90c213",
+          "author_ids": [
+            "person_8a6c612486c255aedb8a"
+          ]
+        },
+        {
+          "title": "Traded-Coordinate Diagnostics",
+          "authors": [
+            "Erwan Le Saout"
+          ],
+          "paper_id": "paper_b4df065f01eb4254ab42",
+          "author_ids": [
+            "person_b5a5636c022731d2d829"
+          ]
+        }
+      ],
+      "chair": "Fredj Jawadi",
+      "room": "Room 323JD",
+      "session_id": "session_aa9a42c743fc4ddbedcc"
+    },
+    {
+      "session_title": "Green Bonds 1",
+      "papers": [
+        {
+          "title": "The Economics of Sustainability Jean-Laurent",
+          "authors": [
+            "Riadh Ben Jelili"
+          ],
+          "paper_id": "paper_59789922e5e1ed0a4745",
+          "author_ids": [
+            "person_5ba5f05045e5328fa43f"
+          ]
+        },
+        {
+          "title": "Firm-Level Determinants of",
+          "authors": [
+            "Syrine Ayachi"
+          ],
+          "paper_id": "paper_2070aadd110febc528f2",
+          "author_ids": [
+            "person_31bb620ce8f39a0e3d80"
+          ]
+        },
+        {
+          "title": "Managing Credibility in Green Bond Markets",
+          "authors": [
+            "Riadh Ben Jelili"
+          ],
+          "paper_id": "paper_73271129080247af937c",
+          "author_ids": [
+            "person_5ba5f05045e5328fa43f"
+          ]
+        },
+        {
+          "title": "Sustainable Bonds &",
+          "authors": [
+            "Jamil Jaballah"
+          ],
+          "paper_id": "paper_38d70b35437eeda15de1",
+          "author_ids": [
+            "person_e206e4660f995f1c3909"
+          ]
+        }
+      ],
+      "chair": "Geoffroy Enjolras",
+      "room": "Room 104JD",
+      "session_id": "session_ca1c8077507cda5eb024"
+    },
+    {
+      "session_title": "Household and Personal Finance",
+      "papers": [
+        {
+          "title": "From Market Indices to Wealth Indices:",
+          "authors": [
+            "investisseurs institutionnels"
+          ],
+          "paper_id": "paper_36500f30793d93135c53",
+          "author_ids": [
+            "person_4361f527c2d4c2e5aa22"
+          ]
+        },
+        {
+          "title": "Round trip trades,",
+          "authors": [
+            "Ellapulli V. Vasudevan"
+          ],
+          "paper_id": "paper_2836c99a8de51a39cb41",
+          "author_ids": [
+            "person_165cde69a4e724f42cc4"
+          ]
+        },
+        {
+          "title": "Building the Future Together:",
+          "authors": [
+            "Hava Orkut"
+          ],
+          "paper_id": "paper_5976168547f2bcd54884",
+          "author_ids": [
+            "person_1652f30ca9373f8f9f4e"
+          ]
+        }
+      ],
+      "chair": "Marie-Hélène Broihanne",
+      "room": "Room 106JD",
+      "session_id": "session_284cd63d047ab70b8f94"
+    },
+    {
+      "session_title": "International Finance",
+      "papers": [
+        {
+          "title": "Early or Forced? The Determinants of",
+          "authors": [
+            "Faouzi Souissi"
+          ],
+          "paper_id": "paper_38a907b66a9ff5980776",
+          "author_ids": [
+            "person_808f8726bcdb7280359b"
+          ]
+        },
+        {
+          "title": "How does democracy explain",
+          "authors": [
+            "Christian Haddad"
+          ],
+          "paper_id": "paper_2385b36a9464c7cc312b",
+          "author_ids": [
+            "person_8f87fd131d7d5f97c6ef"
+          ]
+        },
+        {
+          "title": "Package Restructuring",
+          "authors": [
+            "Pascal Francois"
+          ],
+          "paper_id": "paper_4bc399059e36cc913522",
+          "author_ids": [
+            "person_4424be6b3a3251ae333e"
+          ]
+        },
+        {
+          "title": "Are SWF official mandate informative ?",
+          "authors": [
+            "Louise Schraverus"
+          ],
+          "paper_id": "paper_40d069870553041b70d3",
+          "author_ids": [
+            "person_1273d3bc889240891f9e"
+          ]
+        }
+      ],
+      "chair": "Philippe Dupuy",
+      "room": "Room 108JD",
+      "session_id": "session_48fd8c7c748ec8627e0b"
+    },
+    {
+      "session_title": "Factors and Anomalies",
+      "papers": [
+        {
+          "title": "Factor Model Selection Using the ICAPM",
+          "authors": [
+            "Gulten Mero"
+          ],
+          "paper_id": "paper_4237847b2d1759e390f0",
+          "author_ids": [
+            "person_d270c8a97c70d19ba12e"
+          ]
+        },
+        {
+          "title": "In Search of Value",
+          "authors": [
+            "Serges Darolles"
+          ],
+          "paper_id": "paper_ffbd999ac3a14c4f3b3b",
+          "author_ids": [
+            "person_806e8530e4f1b789f673"
+          ]
+        },
+        {
+          "title": "Persistent Anomalies and",
+          "authors": [
+            "Christophe Pérignon"
+          ],
+          "paper_id": "paper_a997719e980c2171adcd",
+          "author_ids": [
+            "person_c04f76589aa22ad83824"
+          ]
+        }
+      ],
+      "chair": "Olivier Le Courtois",
+      "room": "Room 109JD",
+      "session_id": "session_6c0bfeade716967b01f3"
+    },
+    {
+      "session_title": "Mergers & Acquisitions",
+      "papers": [
+        {
+          "title": "When Does CFO Turnover Matter?",
+          "authors": [
+            "Jean-Gabriel Cousin"
+          ],
+          "paper_id": "paper_7f86ca0d9197ee8f6156",
+          "author_ids": [
+            "person_363a4d588f7ea120d4b2"
+          ]
+        },
+        {
+          "title": "Innovation Similarity and Post-Merger",
+          "authors": [
+            "Hongrui Feng"
+          ],
+          "paper_id": "paper_be6f4b3c49edc06cf9c1",
+          "author_ids": [
+            "person_83944719fb442c6e2a1e"
+          ]
+        },
+        {
+          "title": "CEO Organizational Identification and",
+          "authors": [
+            "Junhong Yang"
+          ],
+          "paper_id": "paper_c692239bf01426eeecb5",
+          "author_ids": [
+            "person_9e2d1fa7ab7e65a17ce3"
+          ]
+        }
+      ],
+      "chair": "Eric De Bodt",
+      "room": "Room 223JD",
+      "session_id": "session_96e01a3bff9d075ec303"
+    },
+    {
+      "session_title": "Financial Econometrics",
+      "papers": [
+        {
+          "title": "LRISK: Systemic Liquidity Risk Floris Van Dijk",
+          "authors": [
+            "Floris Van Dijk"
+          ],
+          "paper_id": "paper_fe5935d8ad87aae207a0",
+          "author_ids": [
+            "person_52e3926807e328c42988"
+          ]
+        },
+        {
+          "title": "Non-Fundamental Price Risk and",
+          "authors": [
+            "Ruichao Zhu"
+          ],
+          "paper_id": "paper_ef4bddf2a59d73338104",
+          "author_ids": [
+            "person_c1184bda470313f9b94e"
+          ]
+        },
+        {
+          "title": "EGARCH-Conditioned Boltzmann Machines",
+          "authors": [
+            "Benoît Vaucher"
+          ],
+          "paper_id": "paper_276601d006ad290f120d",
+          "author_ids": [
+            "person_adf3a7dcafff7a64e8e7"
+          ]
+        }
+      ],
+      "chair": "Gaëlle Le Fol",
+      "room": "Room 323JD",
+      "session_id": "session_e3ae9f87b1b8beec7cc4"
+    },
+    {
+      "session_title": "Asset Pricing 2",
+      "papers": [
+        {
+          "title": "Art Market Returns and Macro-Financial",
+          "authors": [
+            "Marc Joets"
+          ],
+          "paper_id": "paper_839a45ea1a6d4da1e57d",
+          "author_ids": [
+            "person_377b0b2ed7421f30c8c8"
+          ]
+        },
+        {
+          "title": "The Search-based Investor Recognition",
+          "authors": [
+            "Jiaquan Yao"
+          ],
+          "paper_id": "paper_f100020c04080f8f55b3",
+          "author_ids": [
+            "person_d461e19b676227fa53ea"
+          ]
+        },
+        {
+          "title": "Are Classic Cars Financial Assets? Jean-Philippe",
+          "authors": [
+            "Jean-Philippe Weisskopf (EHL Hospitality Business School, Weisskopf"
+          ],
+          "paper_id": "paper_2be3a7259cde9971eb6c",
+          "author_ids": [
+            "person_65fdde21f200cd2362ab"
+          ]
+        },
+        {
+          "title": "Preference Revelation When",
+          "authors": [
+            "Weidong Tian (University of North Carolina, United States)"
+          ],
+          "paper_id": "paper_117b34b1689baac1bf22",
+          "author_ids": [
+            "person_e9fe37dfab6aeb9f197a"
+          ]
+        }
+      ],
+      "chair": "Jean-François Boulier",
+      "room": "Room 104JD",
+      "session_id": "session_92721a65289b7b2750d7"
+    },
+    {
+      "session_title": "Market Microstructure",
+      "papers": [
+        {
+          "title": "Investor behavior in the pre-opening:",
+          "authors": [
+            "Giuliano Antonio Curatola"
+          ],
+          "paper_id": "paper_c993fcb297e1f7d62479",
+          "author_ids": [
+            "person_c974d9b09012f38f0759"
+          ]
+        },
+        {
+          "title": "Retail Order Flow Segmentation, Price",
+          "authors": [
+            "Benjamin Clapham"
+          ],
+          "paper_id": "paper_88a027f6bc920060dcbb",
+          "author_ids": [
+            "person_0c52b747ca7d13b52478"
+          ]
+        },
+        {
+          "title": "The Welfare Implication of",
+          "authors": [
+            "Wen Chen"
+          ],
+          "paper_id": "paper_c758196eb51ef8b33958",
+          "author_ids": [
+            "person_56c286f0a16d89fc99e1"
+          ]
+        },
+        {
+          "title": "Swaminathan Limits to Arbitrage in",
+          "authors": [
+            "Swaminathan Balasubramaniam (Neoma Business School, am"
+          ],
+          "paper_id": "paper_c4f5ba91755a6901e8db",
+          "author_ids": [
+            "person_111f1130029eca41be68"
+          ]
+        }
+      ],
+      "chair": "Jean-François Gajewski",
+      "room": "Room 106JD",
+      "session_id": "session_1d374b90785be3f41a12"
+    },
+    {
+      "session_title": "Behavioral Finance 3",
+      "papers": [
+        {
+          "title": "Long Distance Matters: The Disappearing",
+          "authors": [
+            "Ran Tao"
+          ],
+          "paper_id": "paper_2e4e2fdceae4f84a30dd",
+          "author_ids": [
+            "person_5499567231b6979c9c61"
+          ]
+        },
+        {
+          "title": "Market Reactions to Complex Tim Loughran",
+          "authors": [
+            "Tim Loughran"
+          ],
+          "paper_id": "paper_e454c9accd32861a09cb",
+          "author_ids": [
+            "person_b62a2f6cc0eaf6f959ad"
+          ]
+        },
+        {
+          "title": "Do Cryptocurrency Investors",
+          "authors": [
+            "Hossein Jahanshahloo"
+          ],
+          "paper_id": "paper_b69cead1915909d9f10d",
+          "author_ids": [
+            "person_93ef88558d44d443dc76"
+          ]
+        }
+      ],
+      "chair": "Patrick Roger",
+      "room": "Room 108JD",
+      "session_id": "session_07733a68db1cb2266481"
+    },
+    {
+      "session_title": "Corporate Governance 1",
+      "papers": [
+        {
+          "title": "Will Dual class shares or control explain Hubert De La",
+          "authors": [
+            "Hubert De La Bruslerie"
+          ],
+          "paper_id": "paper_8dc221bf4a613b5dc63d",
+          "author_ids": [
+            "person_86e59c0276da178f7069"
+          ]
+        },
+        {
+          "title": "Connected Shareholders at the",
+          "authors": [
+            "Shan Zhao"
+          ],
+          "paper_id": "paper_a43271d862f5151610d0",
+          "author_ids": [
+            "person_2b73f9cbef8337939d68"
+          ]
+        },
+        {
+          "title": "Understanding Governance Incidents in",
+          "authors": [
+            "Enrico Onali"
+          ],
+          "paper_id": "paper_59f94e7ff40ab0c7501b",
+          "author_ids": [
+            "person_ac71fcd9c9d7c2e1e705"
+          ]
+        }
+      ],
+      "chair": "Ivana Vitanova",
+      "room": "Room 109JD",
+      "session_id": "session_baffbb8ad0ae1b9c958d"
+    },
+    {
+      "session_title": "Corporate Finance 3",
+      "papers": [
+        {
+          "title": "Downsizing in Business Groups:",
+          "authors": [
+            "Nico Dewaelheyns"
+          ],
+          "paper_id": "paper_d05152dc74de49676abf",
+          "author_ids": [
+            "person_e0089f2258e54becc880"
+          ]
+        },
+        {
+          "title": "Managerial Beliefs and Agency Conflicts Dardan Gashi",
+          "authors": [
+            "Hamid"
+          ],
+          "paper_id": "paper_3fb48f5eb1df795bea1a",
+          "author_ids": [
+            "person_1f9445fb908bf14c9ad5"
+          ]
+        },
+        {
+          "title": "The Rise of Red Equity",
+          "authors": [
+            "Hamid Boustanifar"
+          ],
+          "paper_id": "paper_a8cfee11f9acc2c81ef3",
+          "author_ids": [
+            "person_45169c4063f5336502d3"
+          ]
+        }
+      ],
+      "chair": "Jean-Gabriel Cousin",
+      "room": "Room 223JD",
+      "session_id": "session_990db2fc24c4e6054f4f"
+    },
+    {
+      "session_title": "Corporate Finance 4",
+      "papers": [
+        {
+          "title": "Experience as Social Capital: Evidence from",
+          "authors": [
+            "Yue Xu"
+          ],
+          "paper_id": "paper_33371ae37dc49db2022a",
+          "author_ids": [
+            "person_a8c4316c9868571498c2"
+          ]
+        },
+        {
+          "title": "Warned by the WARN Act?",
+          "authors": [
+            "Yixian Li"
+          ],
+          "paper_id": "paper_fc79abde09cb6e4875e8",
+          "author_ids": [
+            "person_d88ddfdfbe741a657df3"
+          ]
+        },
+        {
+          "title": "When Real Estate Transaction",
+          "authors": [
+            "Mikael Petitjean (Université Catholique de Louvain - LIDAM"
+          ],
+          "paper_id": "paper_bbae2bfbf5d12e111e7f",
+          "author_ids": [
+            "person_480a4b24255202bdd302"
+          ]
+        }
+      ],
+      "chair": "Joël Petey",
+      "room": "Room 104JD",
+      "session_id": "session_43d54107aeab79f36bda"
+    },
+    {
+      "session_title": "Corporate Governance 2",
+      "papers": [
+        {
+          "title": "Do shareholders prioritize maximizing",
+          "authors": [
+            "Magnus Blomkvist Jay Cai"
+          ],
+          "paper_id": "paper_47065f5518dc8da96d9e",
+          "author_ids": [
+            "person_dc5e11cf0efa3e7fdd6c"
+          ]
+        },
+        {
+          "title": "Director Influence",
+          "authors": [
+            "Louis De Mesnard Tu Nguyen"
+          ],
+          "paper_id": "paper_a7cff334c2e36d460325",
+          "author_ids": [
+            "person_b938aa2faab3cd0b3f6c"
+          ]
+        },
+        {
+          "title": "Why do Publicly Listed",
+          "authors": [
+            "Magnus Blomkvist"
+          ],
+          "paper_id": "paper_77bb0859c88a4e053689",
+          "author_ids": [
+            "person_89b804f257699cef2557"
+          ]
+        }
+      ],
+      "chair": "Zhao Shan",
+      "room": "Room 106JD",
+      "session_id": "session_54f0a7d6c90fe570e0e5"
+    },
+    {
+      "session_title": "Climate Finance 3",
+      "papers": [
+        {
+          "title": "Environmental Disclosures in",
+          "authors": [
+            "Xingtan Xingtan Zhang (Cheung Kong Graduate School of Business, Zhang"
+          ],
+          "paper_id": "paper_201ab3ec368e61176bdc",
+          "author_ids": [
+            "person_2415bba1e993026123f0"
+          ]
+        },
+        {
+          "title": "Optimal Dividend Policy under",
+          "authors": [
+            "Moussa Diakho"
+          ],
+          "paper_id": "paper_a2ecaff55a331f3cfde9",
+          "author_ids": [
+            "person_d7039561877bab105b32"
+          ]
+        },
+        {
+          "title": "In Search of the Causal Greenium Rodenkirchen",
+          "authors": [
+            "Patrick Weiss"
+          ],
+          "paper_id": "paper_62f42f2f828d7309aa8b",
+          "author_ids": [
+            "person_f7d5efb43209c3d7125d"
+          ]
+        }
+      ],
+      "chair": "Souad Lajili",
+      "room": "Room 108JD",
+      "session_id": "session_365500320634dfb3b1a7"
+    },
+    {
+      "session_title": "Asset Pricing 3",
+      "papers": [
+        {
+          "title": "The  Elusive CAPM: Idiosyncratic News and",
+          "authors": [
+            "Adam Upenieks"
+          ],
+          "paper_id": "paper_d5c0cbe0702b7d7e5d60",
+          "author_ids": [
+            "person_86834e5d45e6587c5b3c"
+          ]
+        },
+        {
+          "title": "The Golden CAPM",
+          "authors": [
+            "Stici Constantin Stici (Institut de l'analyse financière, Université Alexander"
+          ],
+          "paper_id": "paper_2249d0803f2c17b37f40",
+          "author_ids": [
+            "person_25677f010e61a0d53870"
+          ]
+        },
+        {
+          "title": "The Price of Political Partisanship",
+          "authors": [
+            "David Kolade Oke"
+          ],
+          "paper_id": "paper_b04925d1e8afa3692842",
+          "author_ids": [
+            "person_838c666399891c0b29b0"
+          ]
+        },
+        {
+          "title": "Innovation and Firm Performance: Evidence",
+          "authors": [
+            "Radu Burlacu"
+          ],
+          "paper_id": "paper_e034aa231ca92649b265",
+          "author_ids": [
+            "person_ea7d947d63cddfc2b433"
+          ]
+        }
+      ],
+      "chair": "Pascal François",
+      "room": "Room 109JD",
+      "session_id": "session_be2369385f9dc66d4403"
+    },
+    {
+      "session_title": "Banking 3",
+      "papers": [
+        {
+          "title": "The  Price of Silence: Local Newspaper",
+          "authors": [
+            "Tran Huynh"
+          ],
+          "paper_id": "paper_ad53395518a681cba6c3",
+          "author_ids": [
+            "person_089aa659c8a16ccd0304"
+          ]
+        },
+        {
+          "title": "Two Levers, One Goal: The",
+          "authors": [
+            "Daniel Taylor"
+          ],
+          "paper_id": "paper_a8f73e7b97295296d840",
+          "author_ids": [
+            "person_93adf032e6dbde424ae7"
+          ]
+        },
+        {
+          "title": "Bank Earnings Management",
+          "authors": [
+            "Eunice Cudjoe"
+          ],
+          "paper_id": "paper_21770f9363cd5ab9da4f",
+          "author_ids": [
+            "person_6542762f26765c2b7da6"
+          ]
+        },
+        {
+          "title": "Monetary Policy: Risk-Return Tradeoffs",
+          "authors": [
+            "Prarthna Kaurani John Cotter"
+          ],
+          "paper_id": "paper_f7e10382ee4d1353da64",
+          "author_ids": [
+            "person_89a02d7de7566cc54fbc"
+          ]
+        },
+        {
+          "title": "Local Political Uncertainty",
+          "authors": [
+            "Yong Kyu Gam"
+          ],
+          "paper_id": "paper_44ea0051b49134855a3a",
+          "author_ids": [
+            "person_ab27959e771a38d13f91"
+          ]
+        }
+      ],
+      "chair": "Mathieu Gomes",
+      "room": "Room 223JD",
+      "session_id": "session_f04017e201ccad0bc24d"
+    },
+    {
+      "session_title": "Ownership Structure",
+      "papers": [
+        {
+          "title": "When Experience Hurts: Generational Family",
+          "authors": [
+            "Adam Elage"
+          ],
+          "paper_id": "paper_703576da2190b270b1aa",
+          "author_ids": [
+            "person_ad6f39c745725e1030d4"
+          ]
+        },
+        {
+          "title": "Family Control and Carbon Footprints: Randriamoria",
+          "authors": [
+            "Dusan Isakov"
+          ],
+          "paper_id": "paper_c967026db41f693b404d",
+          "author_ids": [
+            "person_9337b581133c21c13b3d"
+          ]
+        },
+        {
+          "title": "Private Equity and",
+          "authors": [
+            "Walid Faris (Université Paris Dauphine - PSL, DRM-Finance, Walid Faris"
+          ],
+          "paper_id": "paper_8f97e7c0dd176a67380e",
+          "author_ids": [
+            "person_d91ffe3dcdaca6f02fd5"
+          ]
+        }
+      ],
+      "chair": "Yves Mard",
+      "room": "Room 104JD",
+      "session_id": "session_95e5183305c19930ae7d"
+    },
+    {
+      "session_title": "Entrepreunarial Finance",
+      "papers": [
+        {
+          "title": "Cleantech funding puzzle: Did the 2011",
+          "authors": [
+            "Robert Rieg"
+          ],
+          "paper_id": "paper_3ade86f5bf28bd677025",
+          "author_ids": [
+            "person_c691b0a6355bd11f7ccd"
+          ]
+        },
+        {
+          "title": "One's Company, Two's a Crowd:",
+          "authors": [
+            "Laurent Vilanova"
+          ],
+          "paper_id": "paper_dd867741f7d354c9861a",
+          "author_ids": [
+            "person_db741826fb8a83f0a777"
+          ]
+        },
+        {
+          "title": "Silicon Valley Unchained",
+          "authors": [
+            "Aurélie Sannajust"
+          ],
+          "paper_id": "paper_b7c8cd511178aa52e667",
+          "author_ids": [
+            "person_b0471c2c9a065dbb6d7c"
+          ]
+        },
+        {
+          "title": "Entrepreneurial Overoptimism",
+          "authors": [
+            "Anaïs Hamelin"
+          ],
+          "paper_id": "paper_241c79f43f41eab7cac3",
+          "author_ids": [
+            "person_f3eb4e4db47aae61a4fc"
+          ]
+        }
+      ],
+      "chair": "François Aubert",
+      "room": "Room 106JD",
+      "session_id": "session_76ad8e6259366b2d4de1"
+    },
+    {
+      "session_title": "Climate Finance 4",
+      "papers": [
+        {
+          "title": "Can Biodiversity Green Bonds Be Issued at Lower Cost? An Investigation",
+          "authors": [
+            "Jesper Beverdam"
+          ],
+          "paper_id": "paper_0a8d90e44f27e96a6ac8",
+          "author_ids": [
+            "person_5d3d92631994299111b9"
+          ]
+        },
+        {
+          "title": "Biodiversity Bonds Institutional Ownership and",
+          "authors": [
+            "Antonija"
+          ],
+          "paper_id": "paper_8f09095b40135d082512",
+          "author_ids": [
+            "person_329db56f4684de83bde1"
+          ]
+        },
+        {
+          "title": "Underpricing of Corporate Green Bonds",
+          "authors": [
+            "Novak"
+          ],
+          "paper_id": "paper_8ae542dba9ffafd67de8",
+          "author_ids": [
+            "person_aebbc1c2cf30395b0702"
+          ]
+        },
+        {
+          "title": "Can corporate incentives deliver",
+          "authors": [
+            "Borui Qiu"
+          ],
+          "paper_id": "paper_cbb5970ab046dac3b5aa",
+          "author_ids": [
+            "person_96c0d2ff2357cb81ee6d"
+          ]
+        }
+      ],
+      "chair": "Yves Rannou",
+      "room": "Room 108JD",
+      "session_id": "session_060b43c69cb5bc201292"
+    },
+    {
+      "session_title": "Macro Finance",
+      "papers": [
+        {
+          "title": "Equilibrium Real Interest Rate: A Preference-Based Rate with Habit and Hamid Babaei",
+          "authors": [
+            "Hamid Babaei"
+          ],
+          "paper_id": "paper_09e10528789d073adf4c",
+          "author_ids": [
+            "person_807cf414cb9bfe5388f7"
+          ]
+        },
+        {
+          "title": "Can Aggregate Earnings",
+          "authors": [
+            "Hsuan Ethan Chiang"
+          ],
+          "paper_id": "paper_837b3217ee84f6f97f0a",
+          "author_ids": [
+            "person_7b340e36eec2a54fd694"
+          ]
+        },
+        {
+          "title": "European Firms' Investments",
+          "authors": [
+            "Roland Bouillot"
+          ],
+          "paper_id": "paper_10ccf8a33616673ba5d0",
+          "author_ids": [
+            "person_aefd9d5409ebba7c4fa6"
+          ]
+        }
+      ],
+      "chair": "Benjamin Williams-Rambaud",
+      "room": "Room 110JD",
+      "session_id": "session_e7614fc0eb52d23cf417"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Adam Elage",
+      "institution": [
+        "ACCE",
+        "Kedge Business School"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "When Experience Hurts: Generational Family"
+      ],
+      "institution_raw": "ACCE et Kedge Business School, France",
+      "institutions": [
+        "ACCE",
+        "Kedge Business School"
+      ],
+      "institution_ids": [
+        "inst_3c944fa16d82b5f81421",
+        "inst_dd419f93012a298b8cf9"
+      ],
+      "person_id": "person_ad6f39c745725e1030d4"
+    },
+    {
+      "name": "Adam Upenieks",
+      "institution": "University of Calgary",
+      "is_presenter": true,
+      "papers": [
+        "The  Elusive CAPM: Idiosyncratic News and"
+      ],
+      "institution_raw": "University of Calgary, Canada",
+      "institutions": [
+        "University of Calgary"
+      ],
+      "institution_ids": [
+        "inst_a5e59d78a6e72289b90e"
+      ],
+      "person_id": "person_86834e5d45e6587c5b3c"
+    },
+    {
+      "name": "Adam Zaremba",
+      "institution": "MBS School of Business",
+      "is_presenter": true,
+      "papers": [
+        "A Unified Framework for Anomalies"
+      ],
+      "institution_raw": "MBS School of Business, France",
+      "institutions": [
+        "MBS School of Business"
+      ],
+      "institution_ids": [
+        "inst_c3fc8db874dc90bc685e"
+      ],
+      "person_id": "person_69c79fac930bdb671fee"
+    },
+    {
+      "name": "Alexandre Groh",
+      "institution": "Aix-Marseilles Universite",
+      "is_presenter": true,
+      "papers": [
+        "Private Capital Markets as a"
+      ],
+      "institution_raw": "Aix-Marseilles Université, France",
+      "institutions": [
+        "Aix-Marseilles Universite"
+      ],
+      "institution_ids": [
+        "inst_8398ea775466d8972709"
+      ],
+      "person_id": "person_a4a56e605d243fce276c"
+    },
+    {
+      "name": "Amal Aouadi",
+      "institution": [
+        "Universite de Lille",
+        "LUMEN"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "ESG performance disparity and financial"
+      ],
+      "institution_raw": "Université de Lille - LUMEN, France",
+      "institutions": [
+        "Universite de Lille",
+        "LUMEN"
+      ],
+      "institution_ids": [
+        "inst_408c04ca7df1b1e7ed20",
+        "inst_456f45fddc2e725c2948"
+      ],
+      "person_id": "person_b3a013312d721eaababf"
+    },
+    {
+      "name": "Anaïs Hamelin",
+      "institution": [
+        "Universite de Strasbourg",
+        "LaRGE"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Entrepreneurial Overoptimism"
+      ],
+      "institution_raw": "Université de Strasbourg - LaRGE, France",
+      "institutions": [
+        "Universite de Strasbourg",
+        "LaRGE"
+      ],
+      "institution_ids": [
+        "inst_7d758a08638d6f10035d",
+        "inst_d35c416a85b807e9b538"
+      ],
+      "person_id": "person_f3eb4e4db47aae61a4fc"
+    },
+    {
+      "name": "Antje Mahayni",
+      "institution": "University of Duisburg-Essen",
+      "is_presenter": true,
+      "papers": [
+        "ESG Ratings - Impact of data"
+      ],
+      "institution_raw": "University of Duisburg-Essen, Germany",
+      "institutions": [
+        "University of Duisburg-Essen"
+      ],
+      "institution_ids": [
+        "inst_b3383270c4eff457fe86"
+      ],
+      "person_id": "person_525c72f18614ef2dc8a9"
+    },
+    {
+      "name": "Antonija",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Biodiversity Bonds Institutional Ownership and"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_329db56f4684de83bde1"
+    },
+    {
+      "name": "Aurore Burietz",
+      "institution": "IESEG School of Management",
+      "is_presenter": true,
+      "papers": [
+        "Hold-up in Syndicated Lending:"
+      ],
+      "institution_raw": "IESEG School of Management, France",
+      "institutions": [
+        "IESEG School of Management"
+      ],
+      "institution_ids": [
+        "inst_4f2fe43af5fcab3e1037"
+      ],
+      "person_id": "person_06d9913bffcbc19b9149"
+    },
+    {
+      "name": "Aurélie Sannajust",
+      "institution": "KEDGE Business School",
+      "is_presenter": true,
+      "papers": [
+        "Silicon Valley Unchained"
+      ],
+      "institution_raw": "KEDGE Business School, France",
+      "institutions": [
+        "KEDGE Business School"
+      ],
+      "institution_ids": [
+        "inst_dd419f93012a298b8cf9"
+      ],
+      "person_id": "person_b0471c2c9a065dbb6d7c"
+    },
+    {
+      "name": "Benjamin Clapham",
+      "institution": "Goethe University",
+      "is_presenter": true,
+      "papers": [
+        "Retail Order Flow Segmentation, Price"
+      ],
+      "institution_raw": "Goethe University, Germany",
+      "institutions": [
+        "Goethe University"
+      ],
+      "institution_ids": [
+        "inst_4955b71f28083fbeedd7"
+      ],
+      "person_id": "person_0c52b747ca7d13b52478"
+    },
+    {
+      "name": "Benoît Vaucher",
+      "institution": "EDHEC Business School",
+      "is_presenter": true,
+      "papers": [
+        "EGARCH-Conditioned Boltzmann Machines"
+      ],
+      "institution_raw": "Scientific Portfolio an EDHEC venture, France",
+      "institutions": [
+        "EDHEC Business School"
+      ],
+      "institution_ids": [
+        "inst_a67ec2e854c1e45fbd4b"
+      ],
+      "person_id": "person_adf3a7dcafff7a64e8e7"
+    },
+    {
+      "name": "Bo Hu",
+      "institution": "George Mason University",
+      "is_presenter": true,
+      "papers": [
+        "Magnet Effect of Position Limits"
+      ],
+      "institution_raw": "George Mason University, United States",
+      "institutions": [
+        "George Mason University"
+      ],
+      "institution_ids": [
+        "inst_39839f8732e7433b1ef1"
+      ],
+      "person_id": "person_0a4d19478860a2eee3bf"
+    },
+    {
+      "name": "Borui Qiu",
+      "institution": [
+        "EM Lyon Business School",
+        "Coactis"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Can corporate incentives deliver"
+      ],
+      "institution_raw": "EM Lyon Business School - Coactis, France",
+      "institutions": [
+        "EM Lyon Business School",
+        "Coactis"
+      ],
+      "institution_ids": [
+        "inst_25a76c1eec389b078b89",
+        "inst_5e52f0ec62a4ca59335f"
+      ],
+      "person_id": "person_96c0d2ff2357cb81ee6d"
+    },
+    {
+      "name": "Charles Parry",
+      "institution": "University of Cambridge",
+      "is_presenter": true,
+      "papers": [
+        "Local stock markets"
+      ],
+      "institution_raw": "University of Cambridge, United Kingdom",
+      "institutions": [
+        "University of Cambridge"
+      ],
+      "institution_ids": [
+        "inst_0418834df0ffcdf25978"
+      ],
+      "person_id": "person_8c001bad0c0ab5e36257"
+    },
+    {
+      "name": "Christian Haddad",
+      "institution": "Excelia Business School",
+      "is_presenter": true,
+      "papers": [
+        "How does democracy explain"
+      ],
+      "institution_raw": "Excelia Business School, France",
+      "institutions": [
+        "Excelia Business School"
+      ],
+      "institution_ids": [
+        "inst_b22229113cdd9c9bd280"
+      ],
+      "person_id": "person_8f87fd131d7d5f97c6ef"
+    },
+    {
+      "name": "Christophe Boucher",
+      "institution": [
+        "Universite Paris Nanterre",
+        "EconomiX"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Arbitraging Greening and Market Neutrality"
+      ],
+      "institution_raw": "Université Paris Nanterre - EconomiX, France",
+      "institutions": [
+        "Universite Paris Nanterre",
+        "EconomiX"
+      ],
+      "institution_ids": [
+        "inst_75dcd41262dc48e3cc3e",
+        "inst_68e2901691e07eea1d9b"
+      ],
+      "person_id": "person_96dcd37015dcffbbaeac"
+    },
+    {
+      "name": "Christophe Pérignon",
+      "institution": "HEC Paris",
+      "is_presenter": true,
+      "papers": [
+        "Persistent Anomalies and"
+      ],
+      "institution_raw": "HEC Paris, France",
+      "institutions": [
+        "HEC Paris"
+      ],
+      "institution_ids": [
+        "inst_626857b303058d7e54a1"
+      ],
+      "person_id": "person_c04f76589aa22ad83824"
+    },
+    {
+      "name": "Clément Clément Toussaint (Université Paris 1 Panthéon-Sorbonne, Toussaint",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Are Transition and Physical"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_169c415cb6856017b2dc"
+    },
+    {
+      "name": "Dang",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "for Climate Technology: A Large Language"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_afa196cc7d8e58b771c9"
+    },
+    {
+      "name": "Daniel Taylor",
+      "institution": "IESEG School Of Management",
+      "is_presenter": true,
+      "papers": [
+        "Two Levers, One Goal: The"
+      ],
+      "institution_raw": "IESEG School Of Management, France",
+      "institutions": [
+        "IESEG School Of Management"
+      ],
+      "institution_ids": [
+        "inst_4f2fe43af5fcab3e1037"
+      ],
+      "person_id": "person_93adf032e6dbde424ae7"
+    },
+    {
+      "name": "David Kolade Oke",
+      "institution": "Universite Grenoble Alpes-CERAG",
+      "is_presenter": true,
+      "papers": [
+        "The Price of Political Partisanship"
+      ],
+      "institution_raw": "Université Grenoble Alpes-CERAG, France",
+      "institutions": [
+        "Universite Grenoble Alpes-CERAG"
+      ],
+      "institution_ids": [
+        "inst_f098e6f2550897301a61"
+      ],
+      "person_id": "person_838c666399891c0b29b0"
+    },
+    {
+      "name": "Dusan Isakov",
+      "institution": "University of Fribourg",
+      "is_presenter": true,
+      "papers": [
+        "Family Control and Carbon Footprints: Randriamoria"
+      ],
+      "institution_raw": "University of Fribourg, Switzerland",
+      "institutions": [
+        "University of Fribourg"
+      ],
+      "institution_ids": [
+        "inst_3bb40c8016a1bdd01fb0"
+      ],
+      "person_id": "person_9337b581133c21c13b3d"
+    },
+    {
+      "name": "Elie Afolabi",
+      "institution": "Universite Bourgogne Europe",
+      "is_presenter": true,
+      "papers": [
+        "Context-Dependent Memory and Disagreement: Evidence from"
+      ],
+      "institution_raw": "Université Bourgogne Europe, France",
+      "institutions": [
+        "Universite Bourgogne Europe"
+      ],
+      "institution_ids": [
+        "inst_b3976742444e0e05cea7"
+      ],
+      "person_id": "person_5640ee1bf5ab7ab29dc3"
+    },
+    {
+      "name": "Ellapulli V. Vasudevan",
+      "institution": "Indian Institute of Management Ahmedabad",
+      "is_presenter": true,
+      "papers": [
+        "Round trip trades,"
+      ],
+      "institution_raw": "Indian Institute of Management Ahmedabad, India",
+      "institutions": [
+        "Indian Institute of Management Ahmedabad"
+      ],
+      "institution_ids": [
+        "inst_7883640c458adfa362d3"
+      ],
+      "person_id": "person_165cde69a4e724f42cc4"
+    },
+    {
+      "name": "Enrico Onali",
+      "institution": "University of Bristol",
+      "is_presenter": true,
+      "papers": [
+        "Understanding Governance Incidents in"
+      ],
+      "institution_raw": "University of Bristol, United Kingdom",
+      "institutions": [
+        "University of Bristol"
+      ],
+      "institution_ids": [
+        "inst_246fbc23666f6d0a2df4"
+      ],
+      "person_id": "person_ac71fcd9c9d7c2e1e705"
+    },
+    {
+      "name": "Erwan Le Saout",
+      "institution": "Universite Paris 1 Pantheon-Sorbonne",
+      "is_presenter": true,
+      "papers": [
+        "Traded-Coordinate Diagnostics"
+      ],
+      "institution_raw": "Université Paris 1 Panthéon Sorbonne, France",
+      "institutions": [
+        "Universite Paris 1 Pantheon-Sorbonne"
+      ],
+      "institution_ids": [
+        "inst_4bd252b2c34f79a6face"
+      ],
+      "person_id": "person_b5a5636c022731d2d829"
+    },
+    {
+      "name": "Eunice Cudjoe",
+      "institution": "EDHEC Business School",
+      "is_presenter": true,
+      "papers": [
+        "Bank Earnings Management"
+      ],
+      "institution_raw": "EDHEC Business School, France",
+      "institutions": [
+        "EDHEC Business School"
+      ],
+      "institution_ids": [
+        "inst_a67ec2e854c1e45fbd4b"
+      ],
+      "person_id": "person_6542762f26765c2b7da6"
+    },
+    {
+      "name": "Fabrice Hervé",
+      "institution": "Universite Bourgogne Europe",
+      "is_presenter": true,
+      "papers": [
+        "Doing Good While Doing Bad?",
+        "When investing feels right:"
+      ],
+      "institution_raw": "Université Bourgogne Europe, France",
+      "institutions": [
+        "Universite Bourgogne Europe"
+      ],
+      "institution_ids": [
+        "inst_b3976742444e0e05cea7"
+      ],
+      "person_id": "person_aa2ed84ac107d9ece7c7"
+    },
+    {
+      "name": "Faouzi Souissi",
+      "institution": [
+        "Universite de Perpignan Via Domitia",
+        "Louise Schraverus CDEDYS"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Early or Forced? The Determinants of"
+      ],
+      "institution_raw": "Université de Perpignan Via Domitia - Louise Schraverus CDEDYS, France",
+      "institutions": [
+        "Universite de Perpignan Via Domitia",
+        "Louise Schraverus CDEDYS"
+      ],
+      "institution_ids": [
+        "inst_c7703c15ba79849c3e60",
+        "inst_de504705c3b69d9e89d2"
+      ],
+      "person_id": "person_808f8726bcdb7280359b"
+    },
+    {
+      "name": "Floris Van Dijk",
+      "institution": "Banque de France",
+      "is_presenter": true,
+      "papers": [
+        "LRISK: Systemic Liquidity Risk Floris Van Dijk"
+      ],
+      "institution_raw": "Banque de France, France",
+      "institutions": [
+        "Banque de France"
+      ],
+      "institution_ids": [
+        "inst_1907101b28ae214fa9c8"
+      ],
+      "person_id": "person_52e3926807e328c42988"
+    },
+    {
+      "name": "François Aubert",
+      "institution": [
+        "Universite Clermont Auvergne",
+        "CleRMa"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Properties of Financial Analysts' Earnings Carl Botchwey"
+      ],
+      "institution_raw": "Université Clermont Auvergne - CleRMa, France",
+      "institutions": [
+        "Universite Clermont Auvergne",
+        "CleRMa"
+      ],
+      "institution_ids": [
+        "inst_ae89c2c0644a0043ac5b",
+        "inst_fafa3c5d702998855c89"
+      ],
+      "person_id": "person_0a312e3bae47d263cdd2"
+    },
+    {
+      "name": "Giuliano Antonio Curatola",
+      "institution": [
+        "University of Siena",
+        "Department of Economics and Statistics"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Investor behavior in the pre-opening:"
+      ],
+      "institution_raw": "University of Siena - Department of Economics and Statistics,  Italy",
+      "institutions": [
+        "University of Siena",
+        "Department of Economics and Statistics"
+      ],
+      "institution_ids": [
+        "inst_65dbfd1e022f02e2ac68",
+        "inst_ce33e51482dea27accf8"
+      ],
+      "person_id": "person_c974d9b09012f38f0759"
+    },
+    {
+      "name": "Gulten Mero",
+      "institution": [
+        "CY Cergy Paris Universite",
+        "Thema"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Factor Model Selection Using the ICAPM"
+      ],
+      "institution_raw": "CY Cergy Paris Université - Thema, France",
+      "institutions": [
+        "CY Cergy Paris Universite",
+        "Thema"
+      ],
+      "institution_ids": [
+        "inst_e9371f84c1606792b9fd",
+        "inst_3cd4e235b0807dab786e"
+      ],
+      "person_id": "person_d270c8a97c70d19ba12e"
+    },
+    {
+      "name": "Hamid",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Managerial Beliefs and Agency Conflicts Dardan Gashi"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_1f9445fb908bf14c9ad5"
+    },
+    {
+      "name": "Hamid Babaei",
+      "institution": "IESEG School Of Management",
+      "is_presenter": true,
+      "papers": [
+        "Equilibrium Real Interest Rate: A Preference-Based Rate with Habit and Hamid Babaei"
+      ],
+      "institution_raw": "IESEG School Of Management, France",
+      "institutions": [
+        "IESEG School Of Management"
+      ],
+      "institution_ids": [
+        "inst_4f2fe43af5fcab3e1037"
+      ],
+      "person_id": "person_807cf414cb9bfe5388f7"
+    },
+    {
+      "name": "Hamid Boustanifar",
+      "institution": "EDHEC Business School",
+      "is_presenter": true,
+      "papers": [
+        "The Rise of Red Equity"
+      ],
+      "institution_raw": "EDHEC, France",
+      "institutions": [
+        "EDHEC Business School"
+      ],
+      "institution_ids": [
+        "inst_a67ec2e854c1e45fbd4b"
+      ],
+      "person_id": "person_45169c4063f5336502d3"
+    },
+    {
+      "name": "Hanwen Sun",
+      "institution": "University of Bath",
+      "is_presenter": true,
+      "papers": [
+        "Competition and Carbon Emissions"
+      ],
+      "institution_raw": "University of Bath, United Kingdom",
+      "institutions": [
+        "University of Bath"
+      ],
+      "institution_ids": [
+        "inst_35d39b73e4a590bd23c2"
+      ],
+      "person_id": "person_01796618e203bcad1858"
+    },
+    {
+      "name": "Hava Orkut",
+      "institution": [
+        "Universite de Strasbourg",
+        "LaRGE"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Building the Future Together:"
+      ],
+      "institution_raw": "Université de Strasbourg - LaRGE, France",
+      "institutions": [
+        "Universite de Strasbourg",
+        "LaRGE"
+      ],
+      "institution_ids": [
+        "inst_7d758a08638d6f10035d",
+        "inst_d35c416a85b807e9b538"
+      ],
+      "person_id": "person_1652f30ca9373f8f9f4e"
+    },
+    {
+      "name": "Hongcheng Xu",
+      "institution": "University of Oxford",
+      "is_presenter": true,
+      "papers": [
+        "Passive Flows, Index Rebalancing, and Price Impact: Evidence Hongcheng Xu"
+      ],
+      "institution_raw": "University of Oxford, United Kingdom",
+      "institutions": [
+        "University of Oxford"
+      ],
+      "institution_ids": [
+        "inst_87d9a45b3389372f7ffd"
+      ],
+      "person_id": "person_b9c81e1424a59f851311"
+    },
+    {
+      "name": "Hongrui Feng",
+      "institution": "Bocconi University",
+      "is_presenter": true,
+      "papers": [
+        "Innovation Similarity and Post-Merger"
+      ],
+      "institution_raw": "Bocconi University, Italy",
+      "institutions": [
+        "Bocconi University"
+      ],
+      "institution_ids": [
+        "inst_fad91a71ed4583c32263"
+      ],
+      "person_id": "person_83944719fb442c6e2a1e"
+    },
+    {
+      "name": "Hossein Jahanshahloo",
+      "institution": [
+        "Alliance Manchester Business School",
+        "University of Manchester",
+        "United Kingdom"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Do Cryptocurrency Investors"
+      ],
+      "institution_raw": "Alliance Manchester Business School, The University of Manchester, United Kingdom",
+      "institutions": [
+        "Alliance Manchester Business School",
+        "University of Manchester",
+        "United Kingdom"
+      ],
+      "institution_ids": [
+        "inst_d0a692e6b07c1d6b3a2e",
+        "inst_165d5857a9bfb2f28f3c",
+        "inst_0e98cc0b1589b955ff17"
+      ],
+      "person_id": "person_93ef88558d44d443dc76"
+    },
+    {
+      "name": "Hsuan Ethan Chiang",
+      "institution": "University of Liverpool",
+      "is_presenter": true,
+      "papers": [
+        "Can Aggregate Earnings"
+      ],
+      "institution_raw": "University of Liverpool, United Kingdom",
+      "institutions": [
+        "University of Liverpool"
+      ],
+      "institution_ids": [
+        "inst_6897907a26009a77d34e"
+      ],
+      "person_id": "person_7b340e36eec2a54fd694"
+    },
+    {
+      "name": "Hubert De La Bruslerie",
+      "institution": [
+        "IAE Paris",
+        "Sorbonne Business School"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Will Dual class shares or control explain Hubert De La"
+      ],
+      "institution_raw": "IAE Paris - Sorbonne Business School, France",
+      "institutions": [
+        "IAE Paris",
+        "Sorbonne Business School"
+      ],
+      "institution_ids": [
+        "inst_61ec4bd9cedd277d4f67",
+        "inst_b97658cef106438ea855"
+      ],
+      "person_id": "person_86e59c0276da178f7069"
+    },
+    {
+      "name": "Hugo Chouinard",
+      "institution": "Universite Laval",
+      "is_presenter": true,
+      "papers": [
+        "The Role of Inaction Regret"
+      ],
+      "institution_raw": "Université Laval, Canada",
+      "institutions": [
+        "Universite Laval"
+      ],
+      "institution_ids": [
+        "inst_a8049fccb6476949f12d"
+      ],
+      "person_id": "person_fcba146e6279a554af73"
+    },
+    {
+      "name": "Ines Chaieb",
+      "institution": [
+        "University of Geneva",
+        "Swiss Finance Institute"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "How is Inflation Priced in Global Markets ? Novdeep Smag"
+      ],
+      "institution_raw": "University of Geneva and Swiss Finance Institute, Switzerland",
+      "institutions": [
+        "University of Geneva",
+        "Swiss Finance Institute"
+      ],
+      "institution_ids": [
+        "inst_276a66e300f2f4f8d8e5",
+        "inst_17fd2167bbf6bcbc61b3"
+      ],
+      "person_id": "person_7407ffb10cceb8f34994"
+    },
+    {
+      "name": "Isabelle Girerd-Potin",
+      "institution": [
+        "Universite Grenoble Alpes",
+        "CERAG"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Have Covid-19 state-guaranteed loans"
+      ],
+      "institution_raw": "Université Grenoble Alpes - CERAG, France",
+      "institutions": [
+        "Universite Grenoble Alpes",
+        "CERAG"
+      ],
+      "institution_ids": [
+        "inst_cbfd83f30ca739fdb4f4",
+        "inst_7d7bb83a122da56a0ebd"
+      ],
+      "person_id": "person_eb5238882a406ff98c41"
+    },
+    {
+      "name": "Jamil Jaballah",
+      "institution": "Grenoble Alpine Business School",
+      "is_presenter": true,
+      "papers": [
+        "Sustainable Bonds &"
+      ],
+      "institution_raw": "Grenoble Alpine Business School, France",
+      "institutions": [
+        "Grenoble Alpine Business School"
+      ],
+      "institution_ids": [
+        "inst_3552931434dc0b7b2106"
+      ],
+      "person_id": "person_e206e4660f995f1c3909"
+    },
+    {
+      "name": "Jan Schnitzler",
+      "institution": "Grenoble Ecole de Management",
+      "is_presenter": true,
+      "papers": [
+        "Underpricing and crowding out: An analysis of the composition of the Jan Schnitzler"
+      ],
+      "institution_raw": "Grenoble Ecole de Management, France",
+      "institutions": [
+        "Grenoble Ecole de Management"
+      ],
+      "institution_ids": [
+        "inst_724c128fe38d35024890"
+      ],
+      "person_id": "person_41daa1a432970b6f454a"
+    },
+    {
+      "name": "Jaroslav Horvath",
+      "institution": "University of New Hampshire",
+      "is_presenter": true,
+      "papers": [
+        "Geopolitical Risk and the U.S. Stock Market:"
+      ],
+      "institution_raw": "University of New Hampshire, United States",
+      "institutions": [
+        "University of New Hampshire"
+      ],
+      "institution_ids": [
+        "inst_7b0d1f4a239ec5b6f3f8"
+      ],
+      "person_id": "person_5f6803ef0272aba01e8c"
+    },
+    {
+      "name": "Jean-Gabriel Cousin",
+      "institution": [
+        "Universite Nord Lille",
+        "LUMEN"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "When Does CFO Turnover Matter?"
+      ],
+      "institution_raw": "Université Nord Lille - LUMEN, France",
+      "institutions": [
+        "Universite Nord Lille",
+        "LUMEN"
+      ],
+      "institution_ids": [
+        "inst_7e7e340feff3ec33bc84",
+        "inst_456f45fddc2e725c2948"
+      ],
+      "person_id": "person_363a4d588f7ea120d4b2"
+    },
+    {
+      "name": "Jean-Luc Prigent",
+      "institution": [
+        "CY Cergy Paris Universite",
+        "Thema"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Sustainable Portfolio Management"
+      ],
+      "institution_raw": "CY Cergy Paris Université - Thema, France",
+      "institutions": [
+        "CY Cergy Paris Universite",
+        "Thema"
+      ],
+      "institution_ids": [
+        "inst_e9371f84c1606792b9fd",
+        "inst_3cd4e235b0807dab786e"
+      ],
+      "person_id": "person_4e0c388aaf7bf78f1edb"
+    },
+    {
+      "name": "Jean-Philippe Weisskopf (EHL Hospitality Business School, Weisskopf",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Are Classic Cars Financial Assets? Jean-Philippe"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_65fdde21f200cd2362ab"
+    },
+    {
+      "name": "Jesper Beverdam",
+      "institution": "University of Groningen",
+      "is_presenter": true,
+      "papers": [
+        "Can Biodiversity Green Bonds Be Issued at Lower Cost? An Investigation"
+      ],
+      "institution_raw": "University of Groningen, Netherlands",
+      "institutions": [
+        "University of Groningen"
+      ],
+      "institution_ids": [
+        "inst_16778e7f0ed2b60bb89d"
+      ],
+      "person_id": "person_5d3d92631994299111b9"
+    },
+    {
+      "name": "Jiaquan Yao",
+      "institution": "Jinan University",
+      "is_presenter": true,
+      "papers": [
+        "The Search-based Investor Recognition"
+      ],
+      "institution_raw": "Jinan University, China",
+      "institutions": [
+        "Jinan University"
+      ],
+      "institution_ids": [
+        "inst_8632718a2c1444c6cc38"
+      ],
+      "person_id": "person_d461e19b676227fa53ea"
+    },
+    {
+      "name": "Jiayi Zhu",
+      "institution": "Boston University",
+      "is_presenter": true,
+      "papers": [
+        "The Shades of Investment Factors"
+      ],
+      "institution_raw": "Boston University, United States",
+      "institutions": [
+        "Boston University"
+      ],
+      "institution_ids": [
+        "inst_2c846bda509d7d12caef"
+      ],
+      "person_id": "person_9a0b131fb4fdad4a1623"
+    },
+    {
+      "name": "Jinran Wang Lausanne, Faculté des Hautes Etudes Commerciales (HEC Lausanne)",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Blended Finance and Carbon Tax"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_556fdddac7da8f3c49b0"
+    },
+    {
+      "name": "Joshua Barratt",
+      "institution": "Barratt Consulting",
+      "is_presenter": true,
+      "papers": [
+        "(Every) 15 seconds to alpha:"
+      ],
+      "institution_raw": "Barratt Consulting, Germany",
+      "institutions": [
+        "Barratt Consulting"
+      ],
+      "institution_ids": [
+        "inst_75799c8dad8c17ff0557"
+      ],
+      "person_id": "person_c11715f669f9d529a8c1"
+    },
+    {
+      "name": "Joël Petey",
+      "institution": [
+        "Universite de Strasbourg",
+        "LaRGE"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Liquidity transfer through trade credit: The"
+      ],
+      "institution_raw": "Université de Strasbourg - LaRGE, France",
+      "institutions": [
+        "Universite de Strasbourg",
+        "LaRGE"
+      ],
+      "institution_ids": [
+        "inst_7d758a08638d6f10035d",
+        "inst_d35c416a85b807e9b538"
+      ],
+      "person_id": "person_2858da78aaea47720766"
+    },
+    {
+      "name": "Jules Tapin",
+      "institution": "Banque de France (at the time of contribution",
+      "is_presenter": true,
+      "papers": [
+        "The Impact of Floods"
+      ],
+      "institution_raw": "Banque de France (at the time of contribution",
+      "institutions": [
+        "Banque de France (at the time of contribution"
+      ],
+      "institution_ids": [
+        "inst_a883aa50dc56e7e5b364"
+      ],
+      "person_id": "person_afee31d68e803fc85246"
+    },
+    {
+      "name": "Julien Cadot",
+      "institution": "Ferrandi Paris",
+      "is_presenter": true,
+      "papers": [
+        "Cooperative Finance:"
+      ],
+      "institution_raw": "Ferrandi Paris, France",
+      "institutions": [
+        "Ferrandi Paris"
+      ],
+      "institution_ids": [
+        "inst_858f8ddbc8f42cf7dcb8"
+      ],
+      "person_id": "person_ad01f8d4d924de2bed05"
+    },
+    {
+      "name": "Junhong Yang",
+      "institution": "Sheffield University Management School",
+      "is_presenter": true,
+      "papers": [
+        "CEO Organizational Identification and"
+      ],
+      "institution_raw": "Sheffield University Management School, United Kingdom",
+      "institutions": [
+        "Sheffield University Management School"
+      ],
+      "institution_ids": [
+        "inst_9617cb69ecbb94d0fac0"
+      ],
+      "person_id": "person_9e2d1fa7ab7e65a17ce3"
+    },
+    {
+      "name": "Jérémy Leymarie",
+      "institution": [
+        "Clermont School of Business",
+        "CleRMa"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Joint Backtesting Procedure"
+      ],
+      "institution_raw": "Clermont School of Business - CleRMa, France",
+      "institutions": [
+        "Clermont School of Business",
+        "CleRMa"
+      ],
+      "institution_ids": [
+        "inst_13d49dfed14b0b370230",
+        "inst_fafa3c5d702998855c89"
+      ],
+      "person_id": "person_8a6c612486c255aedb8a"
+    },
+    {
+      "name": "Ketian Guan",
+      "institution": "Brandeis University",
+      "is_presenter": true,
+      "papers": [
+        "Heterogenous Ex-Dividend Pricing:"
+      ],
+      "institution_raw": "Brandeis University, United States",
+      "institutions": [
+        "Brandeis University"
+      ],
+      "institution_ids": [
+        "inst_0e074916ccc1b99cef29"
+      ],
+      "person_id": "person_502a7b2ccb0efceb9474"
+    },
+    {
+      "name": "Laurent Vilanova",
+      "institution": "Universite Lumiere Lyon 2",
+      "is_presenter": true,
+      "papers": [
+        "One's Company, Two's a Crowd:"
+      ],
+      "institution_raw": "Université Lumière Lyon 2, France",
+      "institutions": [
+        "Universite Lumiere Lyon 2"
+      ],
+      "institution_ids": [
+        "inst_cc7168cd1b637b327da9"
+      ],
+      "person_id": "person_db741826fb8a83f0a777"
+    },
+    {
+      "name": "Laurent Weil",
+      "institution": [
+        "Universite de Strasbourg",
+        "LaRGE"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Tales that Cost:"
+      ],
+      "institution_raw": "Université de Strasbourg - LaRGE, France",
+      "institutions": [
+        "Universite de Strasbourg",
+        "LaRGE"
+      ],
+      "institution_ids": [
+        "inst_7d758a08638d6f10035d",
+        "inst_d35c416a85b807e9b538"
+      ],
+      "person_id": "person_3afbb90eaaf21c002c82"
+    },
+    {
+      "name": "Lennart Sperling",
+      "institution": "University of Hagen",
+      "is_presenter": true,
+      "papers": [
+        "The Impact of Early Option Exercise"
+      ],
+      "institution_raw": "University of Hagen, Germany",
+      "institutions": [
+        "University of Hagen"
+      ],
+      "institution_ids": [
+        "inst_105c30680582be80a370"
+      ],
+      "person_id": "person_c7c2ed796b3ffd7a5cc0"
+    },
+    {
+      "name": "Louis De Mesnard Tu Nguyen",
+      "institution": "University of Waterloo",
+      "is_presenter": true,
+      "papers": [
+        "Director Influence"
+      ],
+      "institution_raw": "University of Waterloo, Canada",
+      "institutions": [
+        "University of Waterloo"
+      ],
+      "institution_ids": [
+        "inst_7417258b2e3d34918af8"
+      ],
+      "person_id": "person_b938aa2faab3cd0b3f6c"
+    },
+    {
+      "name": "Louise Schraverus",
+      "institution": [
+        "Universite de Namur",
+        "CeReFiM"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Are SWF official mandate informative ?"
+      ],
+      "institution_raw": "Université de Namur - CeReFiM, Belgium",
+      "institutions": [
+        "Universite de Namur",
+        "CeReFiM"
+      ],
+      "institution_ids": [
+        "inst_378e8b7f9d18ecac06a8",
+        "inst_474c55bf5cbb97b6ea47"
+      ],
+      "person_id": "person_1273d3bc889240891f9e"
+    },
+    {
+      "name": "Magali Aubert",
+      "institution": [
+        "UMR MoISA",
+        "Montpellier Interdisciplinary center on Sustainable Agri-food systems"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Multidimensional Sustainability and"
+      ],
+      "institution_raw": "UMR MoISA - Montpellier Interdisciplinary center on Sustainable Agri-food systems, France",
+      "institutions": [
+        "UMR MoISA",
+        "Montpellier Interdisciplinary center on Sustainable Agri-food systems"
+      ],
+      "institution_ids": [
+        "inst_7f0883ac35d2c7cc21f0",
+        "inst_80a2b909d721d92cf2a9"
+      ],
+      "person_id": "person_fff7a325b7cdf53bd12c"
+    },
+    {
+      "name": "Magnus Blomkvist",
+      "institution": "EDHEC Business School",
+      "is_presenter": true,
+      "papers": [
+        "Why do Publicly Listed"
+      ],
+      "institution_raw": "EDHEC Business School, France",
+      "institutions": [
+        "EDHEC Business School"
+      ],
+      "institution_ids": [
+        "inst_a67ec2e854c1e45fbd4b"
+      ],
+      "person_id": "person_89b804f257699cef2557"
+    },
+    {
+      "name": "Magnus Blomkvist Jay Cai",
+      "institution": "Drexel University",
+      "is_presenter": true,
+      "papers": [
+        "Do shareholders prioritize maximizing"
+      ],
+      "institution_raw": "Drexel University, United States",
+      "institutions": [
+        "Drexel University"
+      ],
+      "institution_ids": [
+        "inst_e0fc2ffb269489e70cd7"
+      ],
+      "person_id": "person_dc5e11cf0efa3e7fdd6c"
+    },
+    {
+      "name": "Mahdi Sojoudi",
+      "institution": "Grenoble Ecole de Management",
+      "is_presenter": true,
+      "papers": [
+        "Green Bonds Spread; Its Sojoudi Mahdi"
+      ],
+      "institution_raw": "Grenoble Ecole de Management, France",
+      "institutions": [
+        "Grenoble Ecole de Management"
+      ],
+      "institution_ids": [
+        "inst_724c128fe38d35024890"
+      ],
+      "person_id": "person_a9efa67e1327a085c686"
+    },
+    {
+      "name": "Marc Joets",
+      "institution": "IESEG School of Management",
+      "is_presenter": true,
+      "papers": [
+        "Art Market Returns and Macro-Financial"
+      ],
+      "institution_raw": "IESEG School of Management, France",
+      "institutions": [
+        "IESEG School of Management"
+      ],
+      "institution_ids": [
+        "inst_4f2fe43af5fcab3e1037"
+      ],
+      "person_id": "person_377b0b2ed7421f30c8c8"
+    },
+    {
+      "name": "Marius Savatier",
+      "institution": "Universite Paris Dauphine-PSL",
+      "is_presenter": true,
+      "papers": [
+        "Inconsistency in the Equity"
+      ],
+      "institution_raw": "Dauphine-PSL, France",
+      "institutions": [
+        "Universite Paris Dauphine-PSL"
+      ],
+      "institution_ids": [
+        "inst_00d93a4da88467b51356"
+      ],
+      "person_id": "person_d5a2ade28ad0f83dec53"
+    },
+    {
+      "name": "Mikael Petitjean (Université Catholique de Louvain - LIDAM",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "When Real Estate Transaction"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_480a4b24255202bdd302"
+    },
+    {
+      "name": "Moussa Diakho",
+      "institution": [
+        "Universite de Rennes",
+        "CREM"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Optimal Dividend Policy under"
+      ],
+      "institution_raw": "Université de Rennes - CREM, France",
+      "institutions": [
+        "Universite de Rennes",
+        "CREM"
+      ],
+      "institution_ids": [
+        "inst_893fa5389e1407ad510e",
+        "inst_43ec669a0954bf96e3ee"
+      ],
+      "person_id": "person_d7039561877bab105b32"
+    },
+    {
+      "name": "Nguyet Anh Truong",
+      "institution": "ESCP Business School",
+      "is_presenter": true,
+      "papers": [
+        "The Effects of Banking Consolidation on"
+      ],
+      "institution_raw": "ESCP Business School, France",
+      "institutions": [
+        "ESCP Business School"
+      ],
+      "institution_ids": [
+        "inst_5010964c7a9d7b31634e"
+      ],
+      "person_id": "person_96b710478391e0941b94"
+    },
+    {
+      "name": "Nico Dewaelheyns",
+      "institution": "KU Leuven",
+      "is_presenter": true,
+      "papers": [
+        "Downsizing in Business Groups:"
+      ],
+      "institution_raw": "KU Leuven,  Belgium",
+      "institutions": [
+        "KU Leuven"
+      ],
+      "institution_ids": [
+        "inst_cf1c67afebae55480450"
+      ],
+      "person_id": "person_e0089f2258e54becc880"
+    },
+    {
+      "name": "Novak",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Underpricing of Corporate Green Bonds"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_aebbc1c2cf30395b0702"
+    },
+    {
+      "name": "Olga Kolokolova",
+      "institution": "Lancaster University",
+      "is_presenter": true,
+      "papers": [
+        "Save The Date: Analyst/Investor Days as a"
+      ],
+      "institution_raw": "Lancaster University, United Kingdom",
+      "institutions": [
+        "Lancaster University"
+      ],
+      "institution_ids": [
+        "inst_0c021b1ef9e818a50cd5"
+      ],
+      "person_id": "person_7bc83831e4aa6b02161b"
+    },
+    {
+      "name": "Olivier Le Courtois",
+      "institution": "EMLYON Business School",
+      "is_presenter": true,
+      "papers": [
+        "On the Insurance of Environmental Risks:"
+      ],
+      "institution_raw": "EMLYON Business School, France",
+      "institutions": [
+        "EMLYON Business School"
+      ],
+      "institution_ids": [
+        "inst_9247c7514d6e1ca6ace2"
+      ],
+      "person_id": "person_c29f42d07a06806105ac"
+    },
+    {
+      "name": "Pascal Francois",
+      "institution": "HEC Montreal",
+      "is_presenter": true,
+      "papers": [
+        "Package Restructuring"
+      ],
+      "institution_raw": "HEC Montréal, Canada",
+      "institutions": [
+        "HEC Montreal"
+      ],
+      "institution_ids": [
+        "inst_f1d6e3ee2f7147498d31"
+      ],
+      "person_id": "person_4424be6b3a3251ae333e"
+    },
+    {
+      "name": "Patrick Roger",
+      "institution": [
+        "Universite de Strasbourg",
+        "LaRGE"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Does the gender gap in"
+      ],
+      "institution_raw": "Université de Strasbourg - LaRGE, France",
+      "institutions": [
+        "Universite de Strasbourg",
+        "LaRGE"
+      ],
+      "institution_ids": [
+        "inst_7d758a08638d6f10035d",
+        "inst_d35c416a85b807e9b538"
+      ],
+      "person_id": "person_83a734dbf33524fe1fc7"
+    },
+    {
+      "name": "Patrick Weiss",
+      "institution": "Vienna University of Economics and Business",
+      "is_presenter": true,
+      "papers": [
+        "In Search of the Causal Greenium Rodenkirchen"
+      ],
+      "institution_raw": "Vienna University of Economics and Business, Austria",
+      "institutions": [
+        "Vienna University of Economics and Business"
+      ],
+      "institution_ids": [
+        "inst_f7141cf590c2077eb2b6"
+      ],
+      "person_id": "person_f7d5efb43209c3d7125d"
+    },
+    {
+      "name": "Prarthna Kaurani John Cotter",
+      "institution": "University College Dublin",
+      "is_presenter": true,
+      "papers": [
+        "Monetary Policy: Risk-Return Tradeoffs"
+      ],
+      "institution_raw": "University College Dublin, Ireland",
+      "institutions": [
+        "University College Dublin"
+      ],
+      "institution_ids": [
+        "inst_4cdbeb4bb5d94d04b71a"
+      ],
+      "person_id": "person_89a02d7de7566cc54fbc"
+    },
+    {
+      "name": "Radu Burlacu",
+      "institution": [
+        "Universite Grenoble Alpes",
+        "CERAG"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Does Carbon Transparency Pay Off?",
+        "Innovation and Firm Performance: Evidence"
+      ],
+      "institution_raw": "Université Grenoble Alpes - CERAG, France",
+      "institutions": [
+        "Universite Grenoble Alpes",
+        "CERAG"
+      ],
+      "institution_ids": [
+        "inst_cbfd83f30ca739fdb4f4",
+        "inst_7d7bb83a122da56a0ebd"
+      ],
+      "person_id": "person_ea7d947d63cddfc2b433"
+    },
+    {
+      "name": "Ran Tao",
+      "institution": "University of Bristol",
+      "is_presenter": true,
+      "papers": [
+        "Long Distance Matters: The Disappearing"
+      ],
+      "institution_raw": "University of Bristol, United Kingdom",
+      "institutions": [
+        "University of Bristol"
+      ],
+      "institution_ids": [
+        "inst_246fbc23666f6d0a2df4"
+      ],
+      "person_id": "person_5499567231b6979c9c61"
+    },
+    {
+      "name": "Riadh Ben Jelili",
+      "institution": [
+        "Universite de Bretagne Sud",
+        "LEGO"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "The Economics of Sustainability Jean-Laurent",
+        "Managing Credibility in Green Bond Markets"
+      ],
+      "institution_raw": "Université de Bretagne Sud - LEGO, France",
+      "institutions": [
+        "Universite de Bretagne Sud",
+        "LEGO"
+      ],
+      "institution_ids": [
+        "inst_9259aa4db2ad26809f58",
+        "inst_42ee150e0f7c475178a7"
+      ],
+      "person_id": "person_5ba5f05045e5328fa43f"
+    },
+    {
+      "name": "Robert Rieg",
+      "institution": "Hochschule Aalen, Fakultat Wirtschaftswissenschaften",
+      "is_presenter": true,
+      "papers": [
+        "Cleantech funding puzzle: Did the 2011"
+      ],
+      "institution_raw": "Hochschule Aalen, Fakultät Wirtschaftswissenschaften, Germany",
+      "institutions": [
+        "Hochschule Aalen, Fakultat Wirtschaftswissenschaften"
+      ],
+      "institution_ids": [
+        "inst_91204fa8907c8f8374b7"
+      ],
+      "person_id": "person_c691b0a6355bd11f7ccd"
+    },
+    {
+      "name": "Roland Bouillot",
+      "institution": "Maastricht University, Netherland and UCLouvain",
+      "is_presenter": true,
+      "papers": [
+        "European Firms' Investments"
+      ],
+      "institution_raw": "Maastricht University, Netherland and UCLouvain, Belgium",
+      "institutions": [
+        "Maastricht University, Netherland and UCLouvain"
+      ],
+      "institution_ids": [
+        "inst_100e64c7f24ec8887557"
+      ],
+      "person_id": "person_aefd9d5409ebba7c4fa6"
+    },
+    {
+      "name": "Rudi Vander Vennet",
+      "institution": "Universiteit Gent",
+      "is_presenter": true,
+      "papers": [
+        "Effectiveness of a Soft LTV Limit"
+      ],
+      "institution_raw": "Universiteit Gent, Belgium",
+      "institutions": [
+        "Universiteit Gent"
+      ],
+      "institution_ids": [
+        "inst_d1900f19f86b9f5d1883"
+      ],
+      "person_id": "person_d4631dbb7d9e5a5855fe"
+    },
+    {
+      "name": "Ruichao Zhu",
+      "institution": "NEOMA Business School",
+      "is_presenter": true,
+      "papers": [
+        "Non-Fundamental Price Risk and"
+      ],
+      "institution_raw": "NEOMA Business School, France",
+      "institutions": [
+        "NEOMA Business School"
+      ],
+      "institution_ids": [
+        "inst_ad87c168f86921c358f4"
+      ],
+      "person_id": "person_c1184bda470313f9b94e"
+    },
+    {
+      "name": "Ruichen Wang",
+      "institution": "Universite de Toulouse 1 Capitole",
+      "is_presenter": true,
+      "papers": [
+        "Climate Regulatory Risk and Ruichen Wang"
+      ],
+      "institution_raw": "Université de Toulouse 1 Capitole, France",
+      "institutions": [
+        "Universite de Toulouse 1 Capitole"
+      ],
+      "institution_ids": [
+        "inst_2e462c85818fc5ca5118"
+      ],
+      "person_id": "person_70dc4ee42fd17c3d310b"
+    },
+    {
+      "name": "Sandra Kendo",
+      "institution": "Universite Catholique de Lille",
+      "is_presenter": true,
+      "papers": [
+        "ESG Uncertainty Risk and Financial Stability:"
+      ],
+      "institution_raw": "Université Catholique de Lille, France",
+      "institutions": [
+        "Universite Catholique de Lille"
+      ],
+      "institution_ids": [
+        "inst_1e1f5c75e2b8e0f98b74"
+      ],
+      "person_id": "person_a38420cd91c04b5d2bb2"
+    },
+    {
+      "name": "Sanghyun Kim",
+      "institution": "Wilfrid Laurier University",
+      "is_presenter": true,
+      "papers": [
+        "Will AI Replace or Enhance Human Intelligence in Asset Management? Vikram Nanda"
+      ],
+      "institution_raw": "Wilfrid Laurier University, United States",
+      "institutions": [
+        "Wilfrid Laurier University"
+      ],
+      "institution_ids": [
+        "inst_b854ebf8e47d0fb0f119"
+      ],
+      "person_id": "person_e9facbdc824d46ef4f7a"
+    },
+    {
+      "name": "Saqib Aziz",
+      "institution": "Rennes School of Business",
+      "is_presenter": true,
+      "papers": [
+        "Does ownership structure"
+      ],
+      "institution_raw": "Rennes School of Business, France",
+      "institutions": [
+        "Rennes School of Business"
+      ],
+      "institution_ids": [
+        "inst_981ec2a423770885c4cf"
+      ],
+      "person_id": "person_03dffcbf8af461af8afe"
+    },
+    {
+      "name": "Selim Mankaï",
+      "institution": "Universite de Rouen Normandie",
+      "is_presenter": true,
+      "papers": [
+        "Fair Value Research between"
+      ],
+      "institution_raw": "Université de Rouen Normandie, France",
+      "institutions": [
+        "Universite de Rouen Normandie"
+      ],
+      "institution_ids": [
+        "inst_e8d30be3189ae4329478"
+      ],
+      "person_id": "person_499c12195ce628639cb8"
+    },
+    {
+      "name": "Serdar Ozgur",
+      "institution": "University of Marmara",
+      "is_presenter": true,
+      "papers": [
+        "Assessing Liquidity at Risk in Turkish Banks: A Copula-Driven Monte Carlo Serdar Ozgur"
+      ],
+      "institution_raw": "University of Marmara, Turkey",
+      "institutions": [
+        "University of Marmara"
+      ],
+      "institution_ids": [
+        "inst_c9d0b1302df39b58afc1"
+      ],
+      "person_id": "person_6a7d7e8bc99de5b9f487"
+    },
+    {
+      "name": "Serge Darolles",
+      "institution": [
+        "Universite Paris Dauphine-PSL",
+        "PSL"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Doing  well to doing good?"
+      ],
+      "institution_raw": "Université Paris  Dauphine - PSL, France",
+      "institutions": [
+        "Universite Paris Dauphine-PSL",
+        "PSL"
+      ],
+      "institution_ids": [
+        "inst_00d93a4da88467b51356",
+        "inst_343cb40628bfd83d695c"
+      ],
+      "person_id": "person_85f20a6e7c57b5c0bdd7"
+    },
+    {
+      "name": "Serges Darolles",
+      "institution": [
+        "Universite Paris Dauphine-PSL",
+        "PSL",
+        "DRM- Finance",
+        "France"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "In Search of Value"
+      ],
+      "institution_raw": "Université Paris Dauphine - PSL, DRM- Finance, France",
+      "institutions": [
+        "Universite Paris Dauphine-PSL",
+        "PSL",
+        "DRM- Finance",
+        "France"
+      ],
+      "institution_ids": [
+        "inst_00d93a4da88467b51356",
+        "inst_343cb40628bfd83d695c",
+        "inst_2b910915d912abd3c416",
+        "inst_2c598436e5575a5769b6"
+      ],
+      "person_id": "person_806e8530e4f1b789f673"
+    },
+    {
+      "name": "Serigne Serigne Ndiaye (Université de Strasbourg - LaRGE, France) Ndiaye",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Born Here, Grown Elsewhere:"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_f408594da1a565c91b04"
+    },
+    {
+      "name": "Shan Zhao",
+      "institution": [
+        "CY Cergy Paris Universite",
+        "Thema"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Connected Shareholders at the"
+      ],
+      "institution_raw": "CY Cergy Paris Université - Thema, France",
+      "institutions": [
+        "CY Cergy Paris Universite",
+        "Thema"
+      ],
+      "institution_ids": [
+        "inst_e9371f84c1606792b9fd",
+        "inst_3cd4e235b0807dab786e"
+      ],
+      "person_id": "person_2b73f9cbef8337939d68"
+    },
+    {
+      "name": "Stici Constantin Stici (Institut de l'analyse financière, Université Alexander",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "The Golden CAPM"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_25677f010e61a0d53870"
+    },
+    {
+      "name": "Swaminathan Balasubramaniam (Neoma Business School, am",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Swaminathan Limits to Arbitrage in"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_111f1130029eca41be68"
+    },
+    {
+      "name": "Syrine Ayachi",
+      "institution": "University of Namur",
+      "is_presenter": true,
+      "papers": [
+        "Firm-Level Determinants of"
+      ],
+      "institution_raw": "University of Namur, Belgium",
+      "institutions": [
+        "University of Namur"
+      ],
+      "institution_ids": [
+        "inst_53d11db64546a6d4a6de"
+      ],
+      "person_id": "person_31bb620ce8f39a0e3d80"
+    },
+    {
+      "name": "Tim Loughran",
+      "institution": "University of Notre Dame",
+      "is_presenter": true,
+      "papers": [
+        "Market Reactions to Complex Tim Loughran"
+      ],
+      "institution_raw": "University of Notre Dame, United States",
+      "institutions": [
+        "University of Notre Dame"
+      ],
+      "institution_ids": [
+        "inst_6e3493399ce76a7d512d"
+      ],
+      "person_id": "person_b62a2f6cc0eaf6f959ad"
+    },
+    {
+      "name": "Tom Lehmann",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": true,
+      "papers": [
+        "Banks' pass-through and Competition"
+      ],
+      "institution_raw": "Deutsche Bundesbank, Germany",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [
+        "inst_fa042772219a0a0eca44"
+      ],
+      "person_id": "person_1bec26469ce4a9aeae00"
+    },
+    {
+      "name": "Tran Huynh",
+      "institution": "Durham University",
+      "is_presenter": true,
+      "papers": [
+        "The  Price of Silence: Local Newspaper"
+      ],
+      "institution_raw": "Durham University, United Kingdom",
+      "institutions": [
+        "Durham University"
+      ],
+      "institution_ids": [
+        "inst_c4054751056bf439a310"
+      ],
+      "person_id": "person_089aa659c8a16ccd0304"
+    },
+    {
+      "name": "Valenzuela Marcela",
+      "institution": "School of Management, Pontificia Universidad Catholica de Chile",
+      "is_presenter": true,
+      "papers": [
+        "Effects of Information Overload on Financial"
+      ],
+      "institution_raw": "School of Management, Pontificia Universidad Catholica de Chile, Chile",
+      "institutions": [
+        "School of Management, Pontificia Universidad Catholica de Chile"
+      ],
+      "institution_ids": [
+        "inst_3b0a29a62ac3a114cc0b"
+      ],
+      "person_id": "person_c4e198c3ce08f164a394"
+    },
+    {
+      "name": "Van Quoc Thinh Nguyen",
+      "institution": "University of Sydney",
+      "is_presenter": true,
+      "papers": [
+        "Option Return Co-movements Thinh Nguyen"
+      ],
+      "institution_raw": "University of Sydney, Australia",
+      "institutions": [
+        "University of Sydney"
+      ],
+      "institution_ids": [
+        "inst_965434eee0b97685e4b5"
+      ],
+      "person_id": "person_9ce9ee9a114c949d15b2"
+    },
+    {
+      "name": "Vivien Lefebvre",
+      "institution": [
+        "Universite de Strasbourg",
+        "LaRGE"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "When Sales Fall, Working Capital Stays:"
+      ],
+      "institution_raw": "Université de Strasbourg - LaRGE, France",
+      "institutions": [
+        "Universite de Strasbourg",
+        "LaRGE"
+      ],
+      "institution_ids": [
+        "inst_7d758a08638d6f10035d",
+        "inst_d35c416a85b807e9b538"
+      ],
+      "person_id": "person_b5b808b2f0b3f5f570af"
+    },
+    {
+      "name": "Walid Faris (Université Paris Dauphine - PSL, DRM-Finance, Walid Faris",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Private Equity and"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_d91ffe3dcdaca6f02fd5"
+    },
+    {
+      "name": "Weidong Tian (University of North Carolina, United States)",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Preference Revelation When"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_e9fe37dfab6aeb9f197a"
+    },
+    {
+      "name": "Wen Chen",
+      "institution": "Texas Tech University",
+      "is_presenter": true,
+      "papers": [
+        "The Welfare Implication of"
+      ],
+      "institution_raw": "Texas Tech University, United States",
+      "institutions": [
+        "Texas Tech University"
+      ],
+      "institution_ids": [
+        "inst_5c5bb5ad830242f41574"
+      ],
+      "person_id": "person_56c286f0a16d89fc99e1"
+    },
+    {
+      "name": "Xingtan Xingtan Zhang (Cheung Kong Graduate School of Business, Zhang",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Environmental Disclosures in"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_2415bba1e993026123f0"
+    },
+    {
+      "name": "Yixian Li",
+      "institution": "Xiamen University",
+      "is_presenter": true,
+      "papers": [
+        "Warned by the WARN Act?"
+      ],
+      "institution_raw": "Xiamen University, China",
+      "institutions": [
+        "Xiamen University"
+      ],
+      "institution_ids": [
+        "inst_929ddef9540ec1e76a47"
+      ],
+      "person_id": "person_d88ddfdfbe741a657df3"
+    },
+    {
+      "name": "Yong Kyu Gam",
+      "institution": "University College Dublin",
+      "is_presenter": true,
+      "papers": [
+        "Local Political Uncertainty"
+      ],
+      "institution_raw": "University College Dublin, Ireland",
+      "institutions": [
+        "University College Dublin"
+      ],
+      "institution_ids": [
+        "inst_4cdbeb4bb5d94d04b71a"
+      ],
+      "person_id": "person_ab27959e771a38d13f91"
+    },
+    {
+      "name": "Yongjun Ma Yongjun Ma (Lingnan College Sun Yat-sen University, China)",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Structural Monetary Policy,"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_2279ea9df0c8d7c76dbb"
+    },
+    {
+      "name": "Yue Xu",
+      "institution": "Durham University",
+      "is_presenter": true,
+      "papers": [
+        "Experience as Social Capital: Evidence from"
+      ],
+      "institution_raw": "Durham University, United Kingdom",
+      "institutions": [
+        "Durham University"
+      ],
+      "institution_ids": [
+        "inst_c4054751056bf439a310"
+      ],
+      "person_id": "person_a8c4316c9868571498c2"
+    },
+    {
+      "name": "Yujing Gong",
+      "institution": "University of Liverpool",
+      "is_presenter": true,
+      "papers": [
+        "AI-Enabled Risk Assessment and"
+      ],
+      "institution_raw": "University of Liverpool, United Kingdom",
+      "institutions": [
+        "University of Liverpool"
+      ],
+      "institution_ids": [
+        "inst_6897907a26009a77d34e"
+      ],
+      "person_id": "person_5f953a63b29c5ce1b395"
+    },
+    {
+      "name": "Zexun Chen",
+      "institution": "University of Edinburgh",
+      "is_presenter": true,
+      "papers": [
+        "Bridging Structured Knowledge and Data:"
+      ],
+      "institution_raw": "University of Edinburgh, United Kingdom",
+      "institutions": [
+        "University of Edinburgh"
+      ],
+      "institution_ids": [
+        "inst_9ffc21de60b360ff8653"
+      ],
+      "person_id": "person_188254edeb7079a9d6e3"
+    },
+    {
+      "name": "Zuzana Fungacova",
+      "institution": "Bank of Finland",
+      "is_presenter": true,
+      "papers": [
+        "Investment under Fire: Firm-Level Evidence from the War in Ukraine Axelle  Heyert"
+      ],
+      "institution_raw": "Bank of Finland, Finland",
+      "institutions": [
+        "Bank of Finland"
+      ],
+      "institution_ids": [
+        "inst_35a7e283fe99e2bc49dc"
+      ],
+      "person_id": "person_9d0587e229174e9ca566"
+    },
+    {
+      "name": "investisseurs institutionnels",
+      "institution": "Af2i",
+      "is_presenter": true,
+      "papers": [
+        "From Market Indices to Wealth Indices:"
+      ],
+      "institution_raw": "Af2i",
+      "institutions": [
+        "Af2i"
+      ],
+      "institution_ids": [
+        "inst_89339b35ab3aef1e09ec"
+      ],
+      "person_id": "person_4361f527c2d4c2e5aa22"
+    }
+  ]
+}

@@ -1,0 +1,2120 @@
+{
+  "conference": {
+    "name": "AFSE 2026 - 74th Congress of the French Economic Association",
+    "short_name": "AFSE",
+    "year": 2026,
+    "start_date": "2026-06-17",
+    "end_date": "2026-06-19",
+    "location": "Paris, France",
+    "conference_id": "conf_5e7dacdd0bd783252599"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-06-13T07:46:32.550385",
+    "source_url": "https://afse2026.sciencesconf.org",
+    "program_available": true,
+    "program_type": "web",
+    "errors": [],
+    "pipeline": "raw->parsed->normalized->published"
+  },
+  "sessions": [
+    {
+      "session_title": "AFC  Histoire de la pensee economique",
+      "papers": [
+        {
+          "title": "De l'ombre a la Memoire : Redonner une voix aux femmes  Mortes pour la France  en 1914-1918",
+          "authors": [
+            "Jaoul-Grammare Magali"
+          ]
+        },
+        {
+          "title": "Werner Sombart and the Deep Origins of Creative Destruction",
+          "authors": [
+            "Diebolt Claude"
+          ]
+        },
+        {
+          "title": "Between economics and philosophy: a reappraisal of the Rawls-Harsanyi debate",
+          "authors": [
+            "Igersheim Herrade"
+          ]
+        }
+      ],
+      "chair": "Magali Jaoul- Grammare",
+      "room": "Room 207"
+    },
+    {
+      "session_title": "Carbon Markets and Climate Finance",
+      "papers": [
+        {
+          "title": "Navigating frictions in decentralised carbon credit markets: exploring buyers responses to uncertainty",
+          "authors": [
+            "L'horty Tara"
+          ]
+        },
+        {
+          "title": "PSL Climate Black-Litterman: physical risk integration in portfolio management",
+          "authors": [
+            "Bhaugeerutty Meghna"
+          ]
+        },
+        {
+          "title": "Cergy Paris Universite The Insurer-Investor Dilemma: When Insurers Fuel the Risks They Cover",
+          "authors": [
+            "De Villeneuve Bargemon"
+          ]
+        },
+        {
+          "title": "Self-Selection in Retail Electricity Contracts",
+          "authors": [
+            "Monjoie Leopold"
+          ]
+        }
+      ],
+      "chair": "Room 105 De Villeneuve Bargemon Mahaut"
+    },
+    {
+      "session_title": "Biodiversity, Planetary Boundaries and Land Use",
+      "papers": [
+        {
+          "title": "Accounting for interrelated planetary boundaries: a model with biodiversity and climate change",
+          "authors": [
+            "Rangel Guevara Andrea"
+          ]
+        },
+        {
+          "title": "Who Participates in Voluntary Climate Programs? Evidence of Self- Selection in Citizen Decarbonization Initiatives",
+          "authors": [
+            "Collet Charles"
+          ]
+        },
+        {
+          "title": "Housing as Environmental Mediator: Evidence from the Rouen Metropolitan Area",
+          "authors": [
+            "Borne Romuald"
+          ]
+        },
+        {
+          "title": "Choosing Homes, Facing Hazards: Evidence on Environmental Risk Perceptions",
+          "authors": [
+            "Carrere Sebastien"
+          ]
+        }
+      ],
+      "chair": "Room 206 Carrere Sebastien"
+    },
+    {
+      "session_title": "Hiring Discrimination: Experiments and",
+      "papers": [
+        {
+          "title": "Field Experimental Evidence on Hiring Discrimination in the German Apprenticeship Market",
+          "authors": [
+            "Wiemann Dilara"
+          ]
+        },
+        {
+          "title": "Lyon 1 Hiring Discrimination Based on Visible Disability: Evidence from a French Experiment with video CV",
+          "authors": [
+            "Mahmoudi Naomie"
+          ]
+        },
+        {
+          "title": "Hiring Discrimination Against Women Wearing Headscarves in France: A Test on Access to Apprenticeships",
+          "authors": [
+            "Chareyron Sylvain"
+          ]
+        },
+        {
+          "title": "How Teachers Value School Behavior",
+          "authors": [
+            "Dagorn Etienne"
+          ]
+        }
+      ],
+      "chair": "Evidence Room 205 Dagorn Etienne"
+    },
+    {
+      "session_title": "Economic History and Long-Run Growth",
+      "papers": [
+        {
+          "title": "A Theory of Inequality in Early Agricultural Societies",
+          "authors": [
+            "Le Fur Tanguy"
+          ]
+        },
+        {
+          "title": "Deskilling in Germany? An Inquiry into the German Industrial Revolution",
+          "authors": [
+            "Motel-Combes Pascale"
+          ]
+        },
+        {
+          "title": "CREST Left Behind: The Local Effects of Deindustrialization in France",
+          "authors": [
+            "Berland Brice"
+          ]
+        }
+      ],
+      "chair": "Berland Brice",
+      "room": "Room 108"
+    },
+    {
+      "session_title": "AFREN  Economie numerique",
+      "papers": [
+        {
+          "title": "Business School Exploring Digital Sovereignty Through Data Flows : Empirical Evidence from the Backbone of the Internet",
+          "authors": [
+            "Leka Enxhi"
+          ]
+        },
+        {
+          "title": "Deliver Us from Crime? Gig Jobs, Labor Market Opportunities, and Offending",
+          "authors": [
+            "Allouard Hugo"
+          ]
+        },
+        {
+          "title": "Antipolis Digital labor platforms : Are bad freelancers driving out good ones ?",
+          "authors": [
+            "Dominique Torre"
+          ]
+        }
+      ],
+      "chair": "Dominique Torre",
+      "room": "Room 207"
+    },
+    {
+      "session_title": "International Finance",
+      "papers": [
+        {
+          "title": "PSL Systemic Risk and International Trade",
+          "authors": [
+            "Liu Renzhi"
+          ]
+        },
+        {
+          "title": "From Diversification to Retrenchment: Geopolitical Exposure and Corporate Internationalization. A Panel Study on G7 firms, 2000- 2023",
+          "authors": [
+            "Mulkay Benoit"
+          ]
+        },
+        {
+          "title": "Ouverture commerciale, corruption et productivite : cas des pays de lUEMOA",
+          "authors": [
+            "Kouassi Yao"
+          ]
+        }
+      ],
+      "chair": "and Trade Room 105 Kouassi Yao"
+    },
+    {
+      "session_title": "AFEDEV  Economie du developpement (I)",
+      "papers": [
+        {
+          "title": "PSL Child Nutritional Vulnerability to Rainfall Shocks",
+          "authors": [
+            "Lecuit Florence"
+          ]
+        },
+        {
+          "title": "PSL Crises and Women's Labour Market Dynamics in Brazil",
+          "authors": [
+            "Bouvier Mathilde"
+          ]
+        },
+        {
+          "title": "Impact of a wage subsidy policy on skilled female employment: the Moroccan case",
+          "authors": [
+            "Yassine Nour El Hoda"
+          ]
+        },
+        {
+          "title": "Automated Market Making for Energy Sharing",
+          "authors": [
+            "Fabi Michele"
+          ]
+        }
+      ],
+      "chair": "Lecuit Florence",
+      "room": "Room 206"
+    },
+    {
+      "session_title": "Green Finance: Green Bonds and ESG",
+      "papers": [
+        {
+          "title": "Firm-Level Determinants of Green Bond Issuance in a Global, Institutionally Heterogeneous Setting",
+          "authors": [
+            "Ayachi Syrine"
+          ]
+        },
+        {
+          "title": "Greenium and Bond Spreads: An Empirical Study of Green Bonds",
+          "authors": [
+            "Tournierou Paul"
+          ]
+        },
+        {
+          "title": "Paris School of Economics Green investment, inequality and misallocation",
+          "authors": [
+            "Harpedanne De Belleville"
+          ]
+        },
+        {
+          "title": "What students want: Eliciting students preferences for graduate programs",
+          "authors": [
+            "Cariou Clement"
+          ]
+        }
+      ],
+      "chair": "Investing Room 109 Harpedanne De Belleville Louis-Marie"
+    },
+    {
+      "session_title": "Higher Education, Mobility and Second",
+      "papers": [
+        {
+          "title": "Second Chances in Higher Education: Turning Setbacks into New Opportunities",
+          "authors": [
+            "Bechichi Nagui"
+          ]
+        },
+        {
+          "title": "Public policies and educational mobility in higher education: Evidence from Reunion Island",
+          "authors": [
+            "Naminzo Sarodja"
+          ]
+        },
+        {
+          "title": "Peer Gender Composition and Persistence in French Higher Education",
+          "authors": [
+            "Fils-Aime Berlanda"
+          ]
+        }
+      ],
+      "chair": "Cariou Clement",
+      "room": "Room 108"
+    },
+    {
+      "session_title": "Trade Frictions and Cultural Integration",
+      "papers": [
+        {
+          "title": "Sorbonne How Due Diligence Shapes Firms' Imports",
+          "authors": [
+            "Abdelsalam Farida"
+          ]
+        },
+        {
+          "title": "PSL Trade Sanctions and Military Conflicts",
+          "authors": [
+            "Shaban Ramy"
+          ]
+        },
+        {
+          "title": "Cultural Shock Transmission and Sense of Home among Second-Generation Immigrants",
+          "authors": [
+            "Bour Muriel"
+          ]
+        }
+      ],
+      "chair": "Room 205 Bour Muriel"
+    },
+    {
+      "session_title": "INFER  Finance internationale (I)",
+      "papers": [
+        {
+          "title": "Does oversight pay off? Independent Fiscal Institutions and Forecast Accuracy",
+          "authors": [
+            "Metz Theo"
+          ]
+        },
+        {
+          "title": "Housing Deposit Channel of Monetary Policy and Housing Price Double-Dip",
+          "authors": [
+            "Ghiaie Hamed"
+          ]
+        },
+        {
+          "title": "Political Affiliation and Fiscal Dominance in the USA",
+          "authors": [
+            "Lenkongui Lord"
+          ]
+        }
+      ],
+      "chair": "Cristina Badarau",
+      "room": "Room 105"
+    },
+    {
+      "session_title": "Gender, Work and Economic Independence",
+      "papers": [
+        {
+          "title": "PSL Public Sector, Private Power? Public Services and Women's Economic Independence Within and Beyond the Household",
+          "authors": [
+            "Frecheville Romane"
+          ]
+        },
+        {
+          "title": "Gender and Academic Mobility",
+          "authors": [
+            "Bisantis Alienor"
+          ]
+        },
+        {
+          "title": "Assas Competing Apart or Together? Gender, Performance, and Participation",
+          "authors": [
+            "De Marcellus Kieran"
+          ]
+        },
+        {
+          "title": "Geographical mobilities of young health professionals",
+          "authors": [
+            "Fouquet Florian"
+          ]
+        }
+      ],
+      "chair": "Room 208 De Marcellus Kieran"
+    },
+    {
+      "session_title": "Health Economics: Competition and Access",
+      "papers": [
+        {
+          "title": "Overlapping scopes of practice and competition between health professional groups. The case of sexual and reproductive primary care in France.",
+          "authors": [
+            "Delaye Jean-Baptiste"
+          ]
+        },
+        {
+          "title": "Patients Relocation and Hospital Responses to Hospital Closures: Evidence from France",
+          "authors": [
+            "Menard Gaetan"
+          ]
+        },
+        {
+          "title": "Population Preferences for the Diagnosis of Chronic Obstructive Pulmonary Disease: a Discrete Choice Experiment",
+          "authors": [
+            "Glass Audrey"
+          ]
+        }
+      ],
+      "chair": "Fouquet Florian",
+      "room": "Room 108"
+    },
+    {
+      "session_title": "AFED : Antitrust and Law & Econ",
+      "papers": [
+        {
+          "title": "Medical Decisions and Legal Liability: What does AI change ?",
+          "authors": [
+            "Briquet Lucie"
+          ]
+        },
+        {
+          "title": "Dynamic effects of antitrust enforcement: The case of the antitrust inquiry in Quebec, Canada",
+          "authors": [
+            "Marin Ivan"
+          ]
+        },
+        {
+          "title": "The Hidden Hand of Political Institutions in Technological Progress.",
+          "authors": [
+            "Bonnal Michael"
+          ]
+        },
+        {
+          "title": "Decoding Central Bank Communication: A Transformer-Based Analysis of Monetary Policy Stance and Internal Dissent",
+          "authors": [
+            "Gautier Virginie"
+          ]
+        }
+      ],
+      "chair": "Ludivine Roussey",
+      "room": "Room 207"
+    },
+    {
+      "session_title": "Digital Economy, Innovation and Technology",
+      "papers": [
+        {
+          "title": "PSL Chips and Credit in Europe - AI Investment under Financial Frictions",
+          "authors": [
+            "Patureau Lise"
+          ]
+        },
+        {
+          "title": "Sorbonne Editorial recommendation and emerging artists' highlighting on Spotify",
+          "authors": [
+            "Laqueyrerie Lena"
+          ]
+        }
+      ],
+      "chair": "Gautier Virginie",
+      "room": "Room 205"
+    },
+    {
+      "session_title": "FAERE  Economie de l'environnement",
+      "papers": [
+        {
+          "title": "Leuven Beyond protectionism: Circular Economy policies as a geopolitical strategy for sufficiency and equity",
+          "authors": [
+            "Metta Julie"
+          ]
+        },
+        {
+          "title": "Build at your own risk. Integrating natural hazards into land use regulations",
+          "authors": [
+            "Paul-Venturine Julia"
+          ]
+        },
+        {
+          "title": "Exploring Farmers' Preferences in Adopting Organic Farming Under Uncertainty",
+          "authors": [
+            "Nguyen-Van Phu"
+          ]
+        },
+        {
+          "title": "Limites de l'effet de saillance apres un accident industriel majeur",
+          "authors": [
+            "Briand Anne"
+          ]
+        }
+      ],
+      "chair": "Serge Garcia",
+      "room": "Room 105"
+    },
+    {
+      "session_title": "Political Economy and Electoral Politics",
+      "papers": [
+        {
+          "title": "Political Involvement and Parental Transmission",
+          "authors": [
+            "Arnout Alexandre"
+          ]
+        },
+        {
+          "title": "Necessary or Optional? Gender and Coalition Strategies in French Municipal Elections",
+          "authors": [
+            "Nibourel Chloe"
+          ]
+        },
+        {
+          "title": "The newer the better? Electoral turnovers and public procurement outcomes: evidence from French municipalities",
+          "authors": [
+            "Jardine Vincent"
+          ]
+        },
+        {
+          "title": "Public procurement and educational outcomes: Evidence from primary education in France (2015-2024)",
+          "authors": [
+            "Naudy Camille"
+          ]
+        }
+      ],
+      "chair": "Agora Jardine Vincent"
+    },
+    {
+      "session_title": "AFEDEV  Economie du developpement",
+      "papers": [
+        {
+          "title": "Pantheon Sorbonne Minimum Wages in Dualistic Labor Markets",
+          "authors": [
+            "Powers Abigail"
+          ]
+        },
+        {
+          "title": "Creteil Scope and Challenges of Rising Informal Employment in Egypt over 2012-2023",
+          "authors": [
+            "Adair Philippe"
+          ]
+        },
+        {
+          "title": "Understanding Workers' Migration Response to Shocks: Mass Layoffs in Brazil",
+          "authors": [
+            "Sachdev Takshil"
+          ]
+        }
+      ],
+      "chair": "(II) Room 108 Sachdev Takshil"
+    },
+    {
+      "session_title": "Wages, Inequality and Skill Premium",
+      "papers": [
+        {
+          "title": "The Impact of Firm-Level Agreements on Wage Inequalities in France",
+          "authors": [
+            "Wittmer Arnaud"
+          ]
+        },
+        {
+          "title": "Rising Skill Premium and Shrinking Middle Class",
+          "authors": [
+            "Hellier Joel"
+          ]
+        },
+        {
+          "title": "Pantheon Sorbonne Should Workers of the World Unite? Native- Immigrant Wage Gap and Labor Unions",
+          "authors": [
+            "Poupelin Elsa"
+          ]
+        }
+      ],
+      "chair": "Poupelin Elsa",
+      "room": "Room 208"
+    },
+    {
+      "session_title": "Public Economics, Taxation and Economic Theory",
+      "papers": [
+        {
+          "title": "Pantheon-Assas Distortions for Nothing - Optimal Taxation of (Un)Distributed Profit",
+          "authors": [
+            "Lehmann Etienne"
+          ]
+        },
+        {
+          "title": "Alphes Emergent properties of a competitive economy through the gradient flow approach",
+          "authors": [
+            "Fabbri Giorgio"
+          ]
+        },
+        {
+          "title": "Saclay Overtaking criteria and supermodular payoff function",
+          "authors": [
+            "Ha-Huy Thai"
+          ]
+        },
+        {
+          "title": "Pantheon Sorbonne Does political instability matter for sovereign yield spreads in the euro area market? A dynamic panel analysis",
+          "authors": [
+            "Matei Iuliana"
+          ]
+        }
+      ],
+      "chair": "Matei Iuliana",
+      "room": "Room 109"
+    },
+    {
+      "session_title": "INFER  Finance internationale (II)",
+      "papers": [
+        {
+          "title": "Standardized Mortgage Risk under New Reforms:Implications for Housing Wealth and Income Inequality",
+          "authors": [
+            "Roussel Corentin"
+          ]
+        },
+        {
+          "title": "Corporate debt structure and monetary policy transmission",
+          "authors": [
+            "Badarau Cristina"
+          ]
+        },
+        {
+          "title": "Monetary policy autonomy and spillover effects in an integrated world: a novel network- based indice",
+          "authors": [
+            "Turcu Camelia"
+          ]
+        }
+      ],
+      "chair": "Turcu Camelia",
+      "room": "Room 207"
+    },
+    {
+      "session_title": "FAERE  Economie de l'environnement (II)",
+      "papers": [
+        {
+          "title": "Impact of physical climate risk on the French agricultural sector : a study of heterogeneity",
+          "authors": [
+            "Renault-Dubois Louis"
+          ]
+        },
+        {
+          "title": "Assas Political Uncertainty and Green Investment",
+          "authors": [
+            "Baud Antoine"
+          ]
+        },
+        {
+          "title": "Universite d'Orleans Climate Action in a Geofragmented World: Do Armed Conflicts Reduce Countries' Performance Under Climate Agreements?",
+          "authors": [
+            "Nikiema Pengd-Wende"
+          ]
+        },
+        {
+          "title": "How green skepticism affects competition, the environment, and welfare",
+          "authors": [
+            "Brecard Dorothee"
+          ]
+        }
+      ],
+      "chair": "Julie Metta",
+      "room": "Room 108"
+    },
+    {
+      "session_title": "GdRE  Monnaie, Banque, Finance (I)",
+      "papers": [
+        {
+          "title": "Clientelist Banking and Bank Fragility in Central Africa",
+          "authors": [
+            "Djekna Votsoma"
+          ]
+        },
+        {
+          "title": "French Firm-Level Accounting and Credit Data: Guidelines and coverage of Banque de France's databases",
+          "authors": [
+            "Zapha Chloe"
+          ]
+        },
+        {
+          "title": "Impact of African Diaspora on Foreign Direct Investment: The Role of Skills",
+          "authors": [
+            "Sodre Kadiatou"
+          ]
+        }
+      ],
+      "chair": "Chloe Zapha",
+      "room": "Room 105"
+    },
+    {
+      "session_title": "Banking, Monetary Policy and Inflation",
+      "papers": [
+        {
+          "title": "Firms' inflation and wage expectations during the inflation surge",
+          "authors": [
+            "Gautier Erwan"
+          ]
+        },
+        {
+          "title": "Nonlinearities in the Inflation-Growth Relationship and the Role of Uncertainty: Evidence from China's Provinces",
+          "authors": [
+            "Glawe Linda"
+          ]
+        },
+        {
+          "title": "Small Talks and the Fed Predictability",
+          "authors": [
+            "Gauthier David"
+          ]
+        }
+      ],
+      "chair": "Room 208 Gauthier David"
+    },
+    {
+      "session_title": "Health, Aging and",
+      "papers": [
+        {
+          "title": "de Gestion de l'Ouest Health, Life Satisfaction, and Quality of Life in Ageing Economies",
+          "authors": [
+            "Paul Pavitra"
+          ]
+        },
+        {
+          "title": "Who Is Most at Risk? Uncovering the Determinants of Population Vulnerability to Heat Waves in France",
+          "authors": [
+            "Pourroy Marc"
+          ]
+        },
+        {
+          "title": "Assas The Impact of a One-Day Waiting Period on Ordinary Sick Leave in the French Local Civil Service: Evidence from Administrative Data",
+          "authors": [
+            "Mayans Josephine"
+          ]
+        }
+      ],
+      "chair": "Wellbeing Room 205 Mayans Josephine"
+    },
+    {
+      "session_title": "Institutions, Growth and",
+      "papers": [
+        {
+          "title": "Unveiling Hidden Wealth: The Impact of Beneficial Ownership Regulation on Real Estate Transparency",
+          "authors": [
+            "Frachot Stephane"
+          ]
+        },
+        {
+          "title": "Balancing Informality and Inequality in the Presence of Gender Disparities",
+          "authors": [
+            "Pietri Oceane"
+          ]
+        },
+        {
+          "title": "Neo-Schumpeterian Growth: Political and Religious Stability Matter",
+          "authors": [
+            "Schild Nathan"
+          ]
+        }
+      ],
+      "chair": "Schild Nathan",
+      "room": "Room 207"
+    },
+    {
+      "session_title": "AEE  Economie de l'energie (III)",
+      "papers": [
+        {
+          "title": "Renewable Uncertainty and the Value of supply-flexibility",
+          "authors": [
+            "Ekoue Kangni Maurce"
+          ]
+        },
+        {
+          "title": "Assas When Eligibility is Not Enough: Lessons from France's Energy Voucher Policy",
+          "authors": [
+            "Anquetin Romane"
+          ]
+        },
+        {
+          "title": "When Words Save Watts: Government Communication and Household Electricity Use",
+          "authors": [
+            "Bruguet Marie"
+          ]
+        }
+      ],
+      "chair": "Room 208 Bruguet Marie"
+    },
+    {
+      "session_title": "Public Procurement, Cartels and Public",
+      "papers": [
+        {
+          "title": "Sustainable Public Procurement under Natural Disasters: Evidence from Earthquakes in Japan",
+          "authors": [
+            "Deschamps Adrien"
+          ]
+        },
+        {
+          "title": "Public Acceptance of International Redistribution in High-Income Countries",
+          "authors": [
+            "Fabre Adrien"
+          ]
+        },
+        {
+          "title": "Assas Anatomy of a Fall: an Empirical Analysis of Corporate Cartel Networks Stability",
+          "authors": [
+            "Thierry-Coudon Florian"
+          ]
+        },
+        {
+          "title": "Flash Droughts and Bank Stability in the United States",
+          "authors": [
+            "Fajeau Maxime"
+          ]
+        }
+      ],
+      "chair": "Fabre Adrien",
+      "room": "Room 109"
+    },
+    {
+      "session_title": "GdRE  Monnaie, Banque, Finance (II)",
+      "papers": [
+        {
+          "title": "Verne Natural disasters and inflation crises in Europe",
+          "authors": [
+            "Egbetoke Ametepe"
+          ]
+        },
+        {
+          "title": "Vulnerability and Contagion in the U.S. Equity Mutual Funds",
+          "authors": [
+            "Nguyen Bui Dieu Thao"
+          ]
+        },
+        {
+          "title": "Under the Spell of Crypto ? Crypto-Equity Spillovers and the Role of Market Integration.",
+          "authors": [
+            "Kraus Florian"
+          ]
+        }
+      ],
+      "chair": "Maxime Fajeau",
+      "room": "Room 206"
+    },
+    {
+      "session_title": "Macroeconomics: Communication, Uncertainty and Convergence",
+      "papers": [
+        {
+          "title": "Does economic convergence challenge global climate goals?",
+          "authors": [
+            "Lecat Remy"
+          ]
+        },
+        {
+          "title": "Normandie On Macroeconomic Uncertainty VS Financial Uncertainty: Some new measures",
+          "authors": [
+            "Himounet Nicolas"
+          ]
+        },
+        {
+          "title": "Winner-Takes-All Firms and the Cyclicality of the Labor Share",
+          "authors": [
+            "Isore Marlene"
+          ]
+        },
+        {
+          "title": "Impact Evaluation of Parental Education Campaign on Child Development",
+          "authors": [
+            "Djemai Elodie"
+          ]
+        }
+      ],
+      "chair": "Room 105 Isore Marlene"
+    },
+    {
+      "session_title": "Behavioral and Experimental Economics",
+      "papers": [
+        {
+          "title": "Centralisation institutionnelle et composition des dons de sang : une analyse internationale en donnees de panel, 20112018",
+          "authors": [
+            "Diaby Ousmane"
+          ]
+        },
+        {
+          "title": "More than money: Institutional trust and social incentives to sustain organic farming",
+          "authors": [
+            "Nguyen Huong Nhai"
+          ]
+        },
+        {
+          "title": "Teaching or Steering? How Boosts and Defaults Shape Optimization Behaviour in the Lab",
+          "authors": [
+            "Ouvrard Benjamin"
+          ]
+        }
+      ],
+      "chair": "Djemai Elodie",
+      "room": "Room 108"
+    },
+    {
+      "session_title": "Motherhood, Family Economics and Social",
+      "papers": [
+        {
+          "title": "The social image cost of motherhood. Evidence from the movie industry",
+          "authors": [
+            "Debroise Auguste"
+          ]
+        },
+        {
+          "title": "The Serial Monogamist and the Involuntary Celibate: How Divorce Shapes the Gender Gap in Childlessness",
+          "authors": [
+            "Vallette Adrien"
+          ]
+        },
+        {
+          "title": "Learning Together, Working Together? Coeducation and the Gender Wage Gap in France",
+          "authors": [
+            "Giorgi Lucie"
+          ]
+        },
+        {
+          "title": "Homogamy in Arranged Marriages",
+          "authors": [
+            "Hotte Rozenn"
+          ]
+        }
+      ],
+      "chair": "Hotte Rozenn",
+      "room": "Room 205"
+    },
+    {
+      "session_title": "Electoral Redistricting, Housing and Fiscal",
+      "papers": [
+        {
+          "title": "Public housing sales, constructions and public policy in France",
+          "authors": [
+            "Durand Romain"
+          ]
+        },
+        {
+          "title": "Assas Electoral Inequalities and Outcomes in France: An Algorithmic Redistricting Approach",
+          "authors": [
+            "Barriola Illan"
+          ]
+        },
+        {
+          "title": "CREST Tax Consent and Wasteful Government Spending",
+          "authors": [
+            "Taugourdeau Emmanuelle"
+          ]
+        }
+      ],
+      "chair": "Policy Room 205 Taugourdeau Emmanuelle"
+    },
+    {
+      "session_title": "ASRDLF  Economie regionale et urbaine",
+      "papers": [
+        {
+          "title": "Universite Bourgogne Europe Agglomeration economies and firm selection in european regions: a multi- level approach",
+          "authors": [
+            "Ngoy Banza Kajimbika"
+          ]
+        },
+        {
+          "title": "Professional, Personal and Residential Determinants of self-employed General Practitioners' location: evidence from France (2022)",
+          "authors": [
+            "Dufau Johanna"
+          ]
+        },
+        {
+          "title": "l'Innovation Sectoral diversity and employment dynamics in Frances circular economy: the role of related and unrelated variety",
+          "authors": [
+            "Kane Abdoulaye"
+          ]
+        }
+      ],
+      "chair": "Kane Abdoulaye",
+      "room": "Room 105"
+    },
+    {
+      "session_title": "FAERE  Economie de l'environnement (III)",
+      "papers": [
+        {
+          "title": "Environmental and economic trade-offs in datacenter location under jurisdictional competition",
+          "authors": [
+            "Aubouin Mathilde"
+          ]
+        },
+        {
+          "title": "Combined social norms: when meters matter !",
+          "authors": [
+            "Pedehour Pauline"
+          ]
+        },
+        {
+          "title": "The Impact of Floods on Firm Performance and Relocation",
+          "authors": [
+            "Zapha Chloe"
+          ]
+        }
+      ],
+      "chair": "Pierre-Alexandre Mahieu",
+      "room": "Room 206"
+    },
+    {
+      "session_title": "Macroeconomic Shocks, Climate and Resource Risk",
+      "papers": [
+        {
+          "title": "The transmission of firm-level shocks across sectors and regions: Evidence from France",
+          "authors": [
+            "Vertier Paul"
+          ]
+        },
+        {
+          "title": "The Natural Resources Curse and Critical Raw Materials: Comparing Dependence and Abundance Measures",
+          "authors": [
+            "Viguie Noe"
+          ]
+        },
+        {
+          "title": "Quantile Analysis of Climate Risks and Financial Stability in Emerging Market Economies",
+          "authors": [
+            "Person Margaux"
+          ]
+        },
+        {
+          "title": "PSL Subsidies for innovative technology adoption: Experimental evidence",
+          "authors": [
+            "Djemai Elodie"
+          ]
+        }
+      ],
+      "chair": "Person Margaux",
+      "room": "Room 208"
+    },
+    {
+      "session_title": "Development, Migration and Informality",
+      "papers": [
+        {
+          "title": "Sorbonne Hunger-Driven Emigration: Evidence From Venezuela",
+          "authors": [
+            "Arciniegas Alejandro"
+          ]
+        },
+        {
+          "title": "Left Without Origins? Child Fostering and Schooling under Missing Family Information",
+          "authors": [
+            "Gautrain Elsa"
+          ]
+        },
+        {
+          "title": "Temporary Internal Migration and Household Diets: Evidence from Nigeria",
+          "authors": [
+            "Giraldo Alejandra"
+          ]
+        }
+      ],
+      "chair": "Room 108 Djemai Elodie"
+    },
+    {
+      "session_title": "Job Search and Employment",
+      "papers": [
+        {
+          "title": "Wirtschaftsforschung Job search assistance for Vocational Students",
+          "authors": [
+            "Hervelin Jeremy"
+          ]
+        },
+        {
+          "title": "Do Blood Levels Predict Employment for Male Workers Above Age 50? English Longitudinal Evidence from OLS, Machine Learning Ridge Regressions, and Random Forests",
+          "authors": [
+            "Puhani Patrick"
+          ]
+        },
+        {
+          "title": "Job Search Monitoring and Standard of Proof: The Role of Job Advisors Preferences",
+          "authors": [
+            "Menard Sebastien"
+          ]
+        },
+        {
+          "title": "Research Unit Matching Firms and Apprentices Online: Evidence from A Nationwide Experiment",
+          "authors": [
+            "Brebion Clement"
+          ]
+        }
+      ],
+      "chair": "Room 207 Brebion Clement"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Abdelsalam Farida",
+      "institution": "Universite Paris 1 Pantheon-Sorbonne",
+      "is_presenter": true,
+      "papers": [
+        "Sorbonne How Due Diligence Shapes Firms' Imports"
+      ]
+    },
+    {
+      "name": "Adair Philippe",
+      "institution": "Universite Paris-Est Creteil",
+      "is_presenter": true,
+      "papers": [
+        "Creteil Scope and Challenges of Rising Informal Employment in Egypt over 2012-2023"
+      ]
+    },
+    {
+      "name": "Allouard Hugo",
+      "institution": "ESSEC Business School",
+      "is_presenter": true,
+      "papers": [
+        "Deliver Us from Crime? Gig Jobs, Labor Market Opportunities, and Offending"
+      ]
+    },
+    {
+      "name": "Anquetin Romane",
+      "institution": "Universite Paris-Pantheon-Assas",
+      "is_presenter": true,
+      "papers": [
+        "Assas When Eligibility is Not Enough: Lessons from France's Energy Voucher Policy"
+      ]
+    },
+    {
+      "name": "Arciniegas Alejandro",
+      "institution": "Universite Paris 1 Pantheon-Sorbonne",
+      "is_presenter": true,
+      "papers": [
+        "Sorbonne Hunger-Driven Emigration: Evidence From Venezuela"
+      ]
+    },
+    {
+      "name": "Arnout Alexandre",
+      "institution": "Aix-Marseille University",
+      "is_presenter": true,
+      "papers": [
+        "Political Involvement and Parental Transmission"
+      ]
+    },
+    {
+      "name": "Aubouin Mathilde",
+      "institution": "Universite Grenoble Alpes",
+      "is_presenter": true,
+      "papers": [
+        "Environmental and economic trade-offs in datacenter location under jurisdictional competition"
+      ]
+    },
+    {
+      "name": "Ayachi Syrine",
+      "institution": "University of Namur",
+      "is_presenter": true,
+      "papers": [
+        "Firm-Level Determinants of Green Bond Issuance in a Global, Institutionally Heterogeneous Setting"
+      ]
+    },
+    {
+      "name": "Badarau Cristina",
+      "institution": "Universite de Bordeaux",
+      "is_presenter": true,
+      "papers": [
+        "Corporate debt structure and monetary policy transmission"
+      ]
+    },
+    {
+      "name": "Barriola Illan",
+      "institution": "Universite Paris-Pantheon-Assas",
+      "is_presenter": true,
+      "papers": [
+        "Assas Electoral Inequalities and Outcomes in France: An Algorithmic Redistricting Approach"
+      ]
+    },
+    {
+      "name": "Baud Antoine",
+      "institution": "Universite Paris-Pantheon-Assas",
+      "is_presenter": true,
+      "papers": [
+        "Assas Political Uncertainty and Green Investment"
+      ]
+    },
+    {
+      "name": "Bechichi Nagui",
+      "institution": "Paris School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Second Chances in Higher Education: Turning Setbacks into New Opportunities"
+      ]
+    },
+    {
+      "name": "Berland Brice",
+      "institution": [
+        "Ecole Polytechnique",
+        "CREST"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "CREST Left Behind: The Local Effects of Deindustrialization in France"
+      ]
+    },
+    {
+      "name": "Bhaugeerutty Meghna",
+      "institution": "Universite Paris Dauphine-PSL",
+      "is_presenter": true,
+      "papers": [
+        "PSL Climate Black-Litterman: physical risk integration in portfolio management"
+      ]
+    },
+    {
+      "name": "Bisantis Alienor",
+      "institution": "Aix-Marseille University",
+      "is_presenter": true,
+      "papers": [
+        "Gender and Academic Mobility"
+      ]
+    },
+    {
+      "name": "Bonnal Michael",
+      "institution": "Colorado College",
+      "is_presenter": true,
+      "papers": [
+        "The Hidden Hand of Political Institutions in Technological Progress."
+      ]
+    },
+    {
+      "name": "Borne Romuald",
+      "institution": "Nantes Universite",
+      "is_presenter": true,
+      "papers": [
+        "Housing as Environmental Mediator: Evidence from the Rouen Metropolitan Area"
+      ]
+    },
+    {
+      "name": "Bour Muriel",
+      "institution": "Universite de Lille",
+      "is_presenter": true,
+      "papers": [
+        "Cultural Shock Transmission and Sense of Home among Second-Generation Immigrants"
+      ]
+    },
+    {
+      "name": "Bouvier Mathilde",
+      "institution": "Universite Paris Dauphine-PSL",
+      "is_presenter": true,
+      "papers": [
+        "PSL Crises and Women's Labour Market Dynamics in Brazil"
+      ]
+    },
+    {
+      "name": "Brebion Clement",
+      "institution": "Rockwool Foundation",
+      "is_presenter": true,
+      "papers": [
+        "Research Unit Matching Firms and Apprentices Online: Evidence from A Nationwide Experiment"
+      ]
+    },
+    {
+      "name": "Brecard Dorothee",
+      "institution": "Universite de Toulon",
+      "is_presenter": true,
+      "papers": [
+        "How green skepticism affects competition, the environment, and welfare"
+      ]
+    },
+    {
+      "name": "Briand Anne",
+      "institution": "Universite de Rouen",
+      "is_presenter": true,
+      "papers": [
+        "Limites de l'effet de saillance apres un accident industriel majeur"
+      ]
+    },
+    {
+      "name": "Briquet Lucie",
+      "institution": "Universite de Strasbourg",
+      "is_presenter": true,
+      "papers": [
+        "Medical Decisions and Legal Liability: What does AI change ?"
+      ]
+    },
+    {
+      "name": "Bruguet Marie",
+      "institution": "Universite Paris Dauphine-PSL",
+      "is_presenter": true,
+      "papers": [
+        "When Words Save Watts: Government Communication and Household Electricity Use"
+      ]
+    },
+    {
+      "name": "Cariou Clement",
+      "institution": "Nantes Universite",
+      "is_presenter": true,
+      "papers": [
+        "What students want: Eliciting students preferences for graduate programs"
+      ]
+    },
+    {
+      "name": "Carrere Sebastien",
+      "institution": "Universite Grenoble Alpes",
+      "is_presenter": true,
+      "papers": [
+        "Choosing Homes, Facing Hazards: Evidence on Environmental Risk Perceptions"
+      ]
+    },
+    {
+      "name": "Chareyron Sylvain",
+      "institution": "Universite Paris-Est Creteil",
+      "is_presenter": true,
+      "papers": [
+        "Hiring Discrimination Against Women Wearing Headscarves in France: A Test on Access to Apprenticeships"
+      ]
+    },
+    {
+      "name": "Collet Charles",
+      "institution": "Universite Gustave Eiffel",
+      "is_presenter": true,
+      "papers": [
+        "Who Participates in Voluntary Climate Programs? Evidence of Self- Selection in Citizen Decarbonization Initiatives"
+      ]
+    },
+    {
+      "name": "Dagorn Etienne",
+      "institution": "Universite de Lille",
+      "is_presenter": true,
+      "papers": [
+        "How Teachers Value School Behavior"
+      ]
+    },
+    {
+      "name": "De Marcellus Kieran",
+      "institution": "Universite Paris-Pantheon-Assas",
+      "is_presenter": true,
+      "papers": [
+        "Assas Competing Apart or Together? Gender, Performance, and Participation"
+      ]
+    },
+    {
+      "name": "De Villeneuve Bargemon",
+      "institution": "CY Cergy Paris Universite",
+      "is_presenter": true,
+      "papers": [
+        "Cergy Paris Universite The Insurer-Investor Dilemma: When Insurers Fuel the Risks They Cover"
+      ]
+    },
+    {
+      "name": "Debroise Auguste",
+      "institution": "Universite de Namur",
+      "is_presenter": true,
+      "papers": [
+        "The social image cost of motherhood. Evidence from the movie industry"
+      ]
+    },
+    {
+      "name": "Delaye Jean-Baptiste",
+      "institution": "Universite de Strasbourg",
+      "is_presenter": true,
+      "papers": [
+        "Overlapping scopes of practice and competition between health professional groups. The case of sexual and reproductive primary care in France."
+      ]
+    },
+    {
+      "name": "Deschamps Adrien",
+      "institution": "Avignon Universite",
+      "is_presenter": true,
+      "papers": [
+        "Sustainable Public Procurement under Natural Disasters: Evidence from Earthquakes in Japan"
+      ]
+    },
+    {
+      "name": "Diaby Ousmane",
+      "institution": "University of Yaounde II",
+      "is_presenter": true,
+      "papers": [
+        "Centralisation institutionnelle et composition des dons de sang : une analyse internationale en donnees de panel, 20112018"
+      ]
+    },
+    {
+      "name": "Diebolt Claude",
+      "institution": "Universite de Strasbourg",
+      "is_presenter": true,
+      "papers": [
+        "Werner Sombart and the Deep Origins of Creative Destruction"
+      ]
+    },
+    {
+      "name": "Djekna Votsoma",
+      "institution": "Universite de Perpignan",
+      "is_presenter": true,
+      "papers": [
+        "Clientelist Banking and Bank Fragility in Central Africa"
+      ]
+    },
+    {
+      "name": "Djemai Elodie",
+      "institution": "Universite Paris Dauphine-PSL",
+      "is_presenter": true,
+      "papers": [
+        "Impact Evaluation of Parental Education Campaign on Child Development",
+        "PSL Subsidies for innovative technology adoption: Experimental evidence"
+      ]
+    },
+    {
+      "name": "Dominique Torre",
+      "institution": "Universite Nice Sophia",
+      "is_presenter": true,
+      "papers": [
+        "Antipolis Digital labor platforms : Are bad freelancers driving out good ones ?"
+      ]
+    },
+    {
+      "name": "Dufau Johanna",
+      "institution": "Universite de Bordeaux",
+      "is_presenter": true,
+      "papers": [
+        "Professional, Personal and Residential Determinants of self-employed General Practitioners' location: evidence from France (2022)"
+      ]
+    },
+    {
+      "name": "Durand Romain",
+      "institution": "Universite Lumiere Lyon 2",
+      "is_presenter": true,
+      "papers": [
+        "Public housing sales, constructions and public policy in France"
+      ]
+    },
+    {
+      "name": "Egbetoke Ametepe",
+      "institution": "Universite Picardie Jules",
+      "is_presenter": true,
+      "papers": [
+        "Verne Natural disasters and inflation crises in Europe"
+      ]
+    },
+    {
+      "name": "Ekoue Kangni Maurce",
+      "institution": "Universite Grenoble Alphes",
+      "is_presenter": true,
+      "papers": [
+        "Renewable Uncertainty and the Value of supply-flexibility"
+      ]
+    },
+    {
+      "name": "Fabbri Giorgio",
+      "institution": "Universite Grenoble",
+      "is_presenter": true,
+      "papers": [
+        "Alphes Emergent properties of a competitive economy through the gradient flow approach"
+      ]
+    },
+    {
+      "name": "Fabi Michele",
+      "institution": "CREST - IP Paris",
+      "is_presenter": true,
+      "papers": [
+        "Automated Market Making for Energy Sharing"
+      ]
+    },
+    {
+      "name": "Fabre Adrien",
+      "institution": "CIRED",
+      "is_presenter": true,
+      "papers": [
+        "Public Acceptance of International Redistribution in High-Income Countries"
+      ]
+    },
+    {
+      "name": "Fajeau Maxime",
+      "institution": "Universite de Lille",
+      "is_presenter": true,
+      "papers": [
+        "Flash Droughts and Bank Stability in the United States"
+      ]
+    },
+    {
+      "name": "Fils-Aime Berlanda",
+      "institution": "Universite Gustave Eiffel",
+      "is_presenter": true,
+      "papers": [
+        "Peer Gender Composition and Persistence in French Higher Education"
+      ]
+    },
+    {
+      "name": "Fouquet Florian",
+      "institution": "Universite Lyon-1",
+      "is_presenter": true,
+      "papers": [
+        "Geographical mobilities of young health professionals"
+      ]
+    },
+    {
+      "name": "Frachot Stephane",
+      "institution": "Paris School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Unveiling Hidden Wealth: The Impact of Beneficial Ownership Regulation on Real Estate Transparency"
+      ]
+    },
+    {
+      "name": "Frecheville Romane",
+      "institution": "Universite Paris Dauphine-PSL",
+      "is_presenter": true,
+      "papers": [
+        "PSL Public Sector, Private Power? Public Services and Women's Economic Independence Within and Beyond the Household"
+      ]
+    },
+    {
+      "name": "Gauthier David",
+      "institution": "Paris School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Small Talks and the Fed Predictability"
+      ]
+    },
+    {
+      "name": "Gautier Erwan",
+      "institution": "Banque de France",
+      "is_presenter": true,
+      "papers": [
+        "Firms' inflation and wage expectations during the inflation surge"
+      ]
+    },
+    {
+      "name": "Gautier Virginie",
+      "institution": "Tac Economics",
+      "is_presenter": true,
+      "papers": [
+        "Decoding Central Bank Communication: A Transformer-Based Analysis of Monetary Policy Stance and Internal Dissent"
+      ]
+    },
+    {
+      "name": "Gautrain Elsa",
+      "institution": "Universite de Fribourg",
+      "is_presenter": true,
+      "papers": [
+        "Left Without Origins? Child Fostering and Schooling under Missing Family Information"
+      ]
+    },
+    {
+      "name": "Ghiaie Hamed",
+      "institution": "Escp Europe",
+      "is_presenter": true,
+      "papers": [
+        "Housing Deposit Channel of Monetary Policy and Housing Price Double-Dip"
+      ]
+    },
+    {
+      "name": "Giorgi Lucie",
+      "institution": "Aix-Marseille University",
+      "is_presenter": true,
+      "papers": [
+        "Learning Together, Working Together? Coeducation and the Gender Wage Gap in France"
+      ]
+    },
+    {
+      "name": "Giraldo Alejandra",
+      "institution": "INRAE",
+      "is_presenter": true,
+      "papers": [
+        "Temporary Internal Migration and Household Diets: Evidence from Nigeria"
+      ]
+    },
+    {
+      "name": "Glass Audrey",
+      "institution": "Universite de Lille",
+      "is_presenter": true,
+      "papers": [
+        "Population Preferences for the Diagnosis of Chronic Obstructive Pulmonary Disease: a Discrete Choice Experiment"
+      ]
+    },
+    {
+      "name": "Glawe Linda",
+      "institution": "University of Rostock",
+      "is_presenter": true,
+      "papers": [
+        "Nonlinearities in the Inflation-Growth Relationship and the Role of Uncertainty: Evidence from China's Provinces"
+      ]
+    },
+    {
+      "name": "Ha-Huy Thai",
+      "institution": "Universite Paris-Saclay",
+      "is_presenter": true,
+      "papers": [
+        "Saclay Overtaking criteria and supermodular payoff function"
+      ]
+    },
+    {
+      "name": "Harpedanne De Belleville",
+      "institution": "Paris School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Paris School of Economics Green investment, inequality and misallocation"
+      ]
+    },
+    {
+      "name": "Hellier Joel",
+      "institution": "Universite de Lille",
+      "is_presenter": true,
+      "papers": [
+        "Rising Skill Premium and Shrinking Middle Class"
+      ]
+    },
+    {
+      "name": "Hervelin Jeremy",
+      "institution": "Zentrum Fur Europaische",
+      "is_presenter": true,
+      "papers": [
+        "Wirtschaftsforschung Job search assistance for Vocational Students"
+      ]
+    },
+    {
+      "name": "Himounet Nicolas",
+      "institution": "Universite le Havre",
+      "is_presenter": true,
+      "papers": [
+        "Normandie On Macroeconomic Uncertainty VS Financial Uncertainty: Some new measures"
+      ]
+    },
+    {
+      "name": "Hotte Rozenn",
+      "institution": "Universite d'Orleans",
+      "is_presenter": true,
+      "papers": [
+        "Homogamy in Arranged Marriages"
+      ]
+    },
+    {
+      "name": "Igersheim Herrade",
+      "institution": "CNRS",
+      "is_presenter": true,
+      "papers": [
+        "Between economics and philosophy: a reappraisal of the Rawls-Harsanyi debate"
+      ]
+    },
+    {
+      "name": "Isore Marlene",
+      "institution": "Universite Paris-Saclay",
+      "is_presenter": true,
+      "papers": [
+        "Winner-Takes-All Firms and the Cyclicality of the Labor Share"
+      ]
+    },
+    {
+      "name": "Jaoul-Grammare Magali",
+      "institution": "Universite de Strasbourg",
+      "is_presenter": true,
+      "papers": [
+        "De l'ombre a la Memoire : Redonner une voix aux femmes  Mortes pour la France  en 1914-1918"
+      ]
+    },
+    {
+      "name": "Jardine Vincent",
+      "institution": "Sciences Po",
+      "is_presenter": true,
+      "papers": [
+        "The newer the better? Electoral turnovers and public procurement outcomes: evidence from French municipalities"
+      ]
+    },
+    {
+      "name": "Kane Abdoulaye",
+      "institution": "Institut Interdisciplinaire de",
+      "is_presenter": true,
+      "papers": [
+        "l'Innovation Sectoral diversity and employment dynamics in Frances circular economy: the role of related and unrelated variety"
+      ]
+    },
+    {
+      "name": "Kouassi Yao",
+      "institution": "Universite de Bourgogne",
+      "is_presenter": true,
+      "papers": [
+        "Ouverture commerciale, corruption et productivite : cas des pays de lUEMOA"
+      ]
+    },
+    {
+      "name": "Kraus Florian",
+      "institution": "Universite de Bordeaux",
+      "is_presenter": true,
+      "papers": [
+        "Under the Spell of Crypto ? Crypto-Equity Spillovers and the Role of Market Integration."
+      ]
+    },
+    {
+      "name": "L'horty Tara",
+      "institution": "INRAE",
+      "is_presenter": true,
+      "papers": [
+        "Navigating frictions in decentralised carbon credit markets: exploring buyers responses to uncertainty"
+      ]
+    },
+    {
+      "name": "Laqueyrerie Lena",
+      "institution": "Universite Paris 1 Pantheon-Sorbonne",
+      "is_presenter": true,
+      "papers": [
+        "Sorbonne Editorial recommendation and emerging artists' highlighting on Spotify"
+      ]
+    },
+    {
+      "name": "Le Fur Tanguy",
+      "institution": "Universite de Lille",
+      "is_presenter": true,
+      "papers": [
+        "A Theory of Inequality in Early Agricultural Societies"
+      ]
+    },
+    {
+      "name": "Lecat Remy",
+      "institution": "Banque de France",
+      "is_presenter": true,
+      "papers": [
+        "Does economic convergence challenge global climate goals?"
+      ]
+    },
+    {
+      "name": "Lecuit Florence",
+      "institution": "Universite Paris Dauphine-PSL",
+      "is_presenter": true,
+      "papers": [
+        "PSL Child Nutritional Vulnerability to Rainfall Shocks"
+      ]
+    },
+    {
+      "name": "Lehmann Etienne",
+      "institution": "Universite Paris-Pantheon-Assas",
+      "is_presenter": true,
+      "papers": [
+        "Pantheon-Assas Distortions for Nothing - Optimal Taxation of (Un)Distributed Profit"
+      ]
+    },
+    {
+      "name": "Leka Enxhi",
+      "institution": "Institut Mines-Telecom Business School",
+      "is_presenter": true,
+      "papers": [
+        "Business School Exploring Digital Sovereignty Through Data Flows : Empirical Evidence from the Backbone of the Internet"
+      ]
+    },
+    {
+      "name": "Lenkongui Lord",
+      "institution": "Universite Paris Nanterre",
+      "is_presenter": true,
+      "papers": [
+        "Political Affiliation and Fiscal Dominance in the USA"
+      ]
+    },
+    {
+      "name": "Liu Renzhi",
+      "institution": "Universite Paris Dauphine-PSL",
+      "is_presenter": true,
+      "papers": [
+        "PSL Systemic Risk and International Trade"
+      ]
+    },
+    {
+      "name": "Mahmoudi Naomie",
+      "institution": "Universite Claude Bernard",
+      "is_presenter": true,
+      "papers": [
+        "Lyon 1 Hiring Discrimination Based on Visible Disability: Evidence from a French Experiment with video CV"
+      ]
+    },
+    {
+      "name": "Marin Ivan",
+      "institution": "Institut Agro Dijon",
+      "is_presenter": true,
+      "papers": [
+        "Dynamic effects of antitrust enforcement: The case of the antitrust inquiry in Quebec, Canada"
+      ]
+    },
+    {
+      "name": "Matei Iuliana",
+      "institution": "Universite Paris 1 Pantheon-Sorbonne",
+      "is_presenter": true,
+      "papers": [
+        "Pantheon Sorbonne Does political instability matter for sovereign yield spreads in the euro area market? A dynamic panel analysis"
+      ]
+    },
+    {
+      "name": "Mayans Josephine",
+      "institution": "Universite Paris-Pantheon-Assas",
+      "is_presenter": true,
+      "papers": [
+        "Assas The Impact of a One-Day Waiting Period on Ordinary Sick Leave in the French Local Civil Service: Evidence from Administrative Data"
+      ]
+    },
+    {
+      "name": "Menard Gaetan",
+      "institution": "CREST",
+      "is_presenter": true,
+      "papers": [
+        "Patients Relocation and Hospital Responses to Hospital Closures: Evidence from France"
+      ]
+    },
+    {
+      "name": "Menard Sebastien",
+      "institution": "Universite du Mans",
+      "is_presenter": true,
+      "papers": [
+        "Job Search Monitoring and Standard of Proof: The Role of Job Advisors Preferences"
+      ]
+    },
+    {
+      "name": "Metta Julie",
+      "institution": "Katholieke Universiteit",
+      "is_presenter": true,
+      "papers": [
+        "Leuven Beyond protectionism: Circular Economy policies as a geopolitical strategy for sufficiency and equity"
+      ]
+    },
+    {
+      "name": "Metz Theo",
+      "institution": "Universite de Strasbourg",
+      "is_presenter": true,
+      "papers": [
+        "Does oversight pay off? Independent Fiscal Institutions and Forecast Accuracy"
+      ]
+    },
+    {
+      "name": "Monjoie Leopold",
+      "institution": "Aalto University",
+      "is_presenter": true,
+      "papers": [
+        "Self-Selection in Retail Electricity Contracts"
+      ]
+    },
+    {
+      "name": "Motel-Combes Pascale",
+      "institution": "Universite d'Orleans",
+      "is_presenter": true,
+      "papers": [
+        "Deskilling in Germany? An Inquiry into the German Industrial Revolution"
+      ]
+    },
+    {
+      "name": "Mulkay Benoit",
+      "institution": "Universite de Montpellier",
+      "is_presenter": true,
+      "papers": [
+        "From Diversification to Retrenchment: Geopolitical Exposure and Corporate Internationalization. A Panel Study on G7 firms, 2000- 2023"
+      ]
+    },
+    {
+      "name": "Naminzo Sarodja",
+      "institution": "Universite de Montpellier",
+      "is_presenter": true,
+      "papers": [
+        "Public policies and educational mobility in higher education: Evidence from Reunion Island"
+      ]
+    },
+    {
+      "name": "Naudy Camille",
+      "institution": "Universite de Lille",
+      "is_presenter": true,
+      "papers": [
+        "Public procurement and educational outcomes: Evidence from primary education in France (2015-2024)"
+      ]
+    },
+    {
+      "name": "Ngoy Banza Kajimbika",
+      "institution": "Universite Bourgogne Europe",
+      "is_presenter": true,
+      "papers": [
+        "Universite Bourgogne Europe Agglomeration economies and firm selection in european regions: a multi- level approach"
+      ]
+    },
+    {
+      "name": "Nguyen Bui Dieu Thao",
+      "institution": "Gains-Tepp",
+      "is_presenter": true,
+      "papers": [
+        "Vulnerability and Contagion in the U.S. Equity Mutual Funds"
+      ]
+    },
+    {
+      "name": "Nguyen Huong Nhai",
+      "institution": "Universite de Strasbourg",
+      "is_presenter": true,
+      "papers": [
+        "More than money: Institutional trust and social incentives to sustain organic farming"
+      ]
+    },
+    {
+      "name": "Nguyen-Van Phu",
+      "institution": "Universite Paris Nanterre",
+      "is_presenter": true,
+      "papers": [
+        "Exploring Farmers' Preferences in Adopting Organic Farming Under Uncertainty"
+      ]
+    },
+    {
+      "name": "Nibourel Chloe",
+      "institution": "Stockholm University",
+      "is_presenter": true,
+      "papers": [
+        "Necessary or Optional? Gender and Coalition Strategies in French Municipal Elections"
+      ]
+    },
+    {
+      "name": "Nikiema Pengd-Wende",
+      "institution": "Universite d'Orleans",
+      "is_presenter": true,
+      "papers": [
+        "Universite d'Orleans Climate Action in a Geofragmented World: Do Armed Conflicts Reduce Countries' Performance Under Climate Agreements?"
+      ]
+    },
+    {
+      "name": "Ouvrard Benjamin",
+      "institution": "INRAE",
+      "is_presenter": true,
+      "papers": [
+        "Teaching or Steering? How Boosts and Defaults Shape Optimization Behaviour in the Lab"
+      ]
+    },
+    {
+      "name": "Patureau Lise",
+      "institution": "Universite Paris Dauphine-PSL",
+      "is_presenter": true,
+      "papers": [
+        "PSL Chips and Credit in Europe - AI Investment under Financial Frictions"
+      ]
+    },
+    {
+      "name": "Paul Pavitra",
+      "institution": "Laboratoire D'economie et",
+      "is_presenter": true,
+      "papers": [
+        "de Gestion de l'Ouest Health, Life Satisfaction, and Quality of Life in Ageing Economies"
+      ]
+    },
+    {
+      "name": "Paul-Venturine Julia",
+      "institution": "University of Cologne",
+      "is_presenter": true,
+      "papers": [
+        "Build at your own risk. Integrating natural hazards into land use regulations"
+      ]
+    },
+    {
+      "name": "Pedehour Pauline",
+      "institution": "Universite D'angers",
+      "is_presenter": true,
+      "papers": [
+        "Combined social norms: when meters matter !"
+      ]
+    },
+    {
+      "name": "Person Margaux",
+      "institution": "Nantes Universite",
+      "is_presenter": true,
+      "papers": [
+        "Quantile Analysis of Climate Risks and Financial Stability in Emerging Market Economies"
+      ]
+    },
+    {
+      "name": "Pietri Oceane",
+      "institution": "Universite de Lorraine",
+      "is_presenter": true,
+      "papers": [
+        "Balancing Informality and Inequality in the Presence of Gender Disparities"
+      ]
+    },
+    {
+      "name": "Poupelin Elsa",
+      "institution": "Universite Paris 1 Pantheon-Sorbonne",
+      "is_presenter": true,
+      "papers": [
+        "Pantheon Sorbonne Should Workers of the World Unite? Native- Immigrant Wage Gap and Labor Unions"
+      ]
+    },
+    {
+      "name": "Pourroy Marc",
+      "institution": "Universite de Poitiers",
+      "is_presenter": true,
+      "papers": [
+        "Who Is Most at Risk? Uncovering the Determinants of Population Vulnerability to Heat Waves in France"
+      ]
+    },
+    {
+      "name": "Powers Abigail",
+      "institution": "Universite Paris 1 Pantheon-Sorbonne",
+      "is_presenter": true,
+      "papers": [
+        "Pantheon Sorbonne Minimum Wages in Dualistic Labor Markets"
+      ]
+    },
+    {
+      "name": "Puhani Patrick",
+      "institution": "Leibniz Universitat Hannover",
+      "is_presenter": true,
+      "papers": [
+        "Do Blood Levels Predict Employment for Male Workers Above Age 50? English Longitudinal Evidence from OLS, Machine Learning Ridge Regressions, and Random Forests"
+      ]
+    },
+    {
+      "name": "Rangel Guevara Andrea",
+      "institution": "Universite Savoie Mont Blanc",
+      "is_presenter": true,
+      "papers": [
+        "Accounting for interrelated planetary boundaries: a model with biodiversity and climate change"
+      ]
+    },
+    {
+      "name": "Renault-Dubois Louis",
+      "institution": "Universite de Rennes",
+      "is_presenter": true,
+      "papers": [
+        "Impact of physical climate risk on the French agricultural sector : a study of heterogeneity"
+      ]
+    },
+    {
+      "name": "Roussel Corentin",
+      "institution": "Universite de Strasbourg",
+      "is_presenter": true,
+      "papers": [
+        "Standardized Mortgage Risk under New Reforms:Implications for Housing Wealth and Income Inequality"
+      ]
+    },
+    {
+      "name": "Sachdev Takshil",
+      "institution": "Cornell University",
+      "is_presenter": true,
+      "papers": [
+        "Understanding Workers' Migration Response to Shocks: Mass Layoffs in Brazil"
+      ]
+    },
+    {
+      "name": "Schild Nathan",
+      "institution": "Universite de Strasbourg",
+      "is_presenter": true,
+      "papers": [
+        "Neo-Schumpeterian Growth: Political and Religious Stability Matter"
+      ]
+    },
+    {
+      "name": "Shaban Ramy",
+      "institution": "Universite Paris Dauphine-PSL",
+      "is_presenter": true,
+      "papers": [
+        "PSL Trade Sanctions and Military Conflicts"
+      ]
+    },
+    {
+      "name": "Sodre Kadiatou",
+      "institution": "Universite Paris Nanterre",
+      "is_presenter": true,
+      "papers": [
+        "Impact of African Diaspora on Foreign Direct Investment: The Role of Skills"
+      ]
+    },
+    {
+      "name": "Taugourdeau Emmanuelle",
+      "institution": [
+        "Ecole Polytechnique",
+        "CREST"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "CREST Tax Consent and Wasteful Government Spending"
+      ]
+    },
+    {
+      "name": "Thierry-Coudon Florian",
+      "institution": "Universite Paris-Pantheon-Assas",
+      "is_presenter": true,
+      "papers": [
+        "Assas Anatomy of a Fall: an Empirical Analysis of Corporate Cartel Networks Stability"
+      ]
+    },
+    {
+      "name": "Tournierou Paul",
+      "institution": "Universite de Bordeaux",
+      "is_presenter": true,
+      "papers": [
+        "Greenium and Bond Spreads: An Empirical Study of Green Bonds"
+      ]
+    },
+    {
+      "name": "Turcu Camelia",
+      "institution": "Universite d'Orleans",
+      "is_presenter": true,
+      "papers": [
+        "Monetary policy autonomy and spillover effects in an integrated world: a novel network- based indice"
+      ]
+    },
+    {
+      "name": "Vallette Adrien",
+      "institution": "CREST - IP Paris",
+      "is_presenter": true,
+      "papers": [
+        "The Serial Monogamist and the Involuntary Celibate: How Divorce Shapes the Gender Gap in Childlessness"
+      ]
+    },
+    {
+      "name": "Vertier Paul",
+      "institution": "Banque de France",
+      "is_presenter": true,
+      "papers": [
+        "The transmission of firm-level shocks across sectors and regions: Evidence from France"
+      ]
+    },
+    {
+      "name": "Viguie Noe",
+      "institution": "Universite Paris Nanterre",
+      "is_presenter": true,
+      "papers": [
+        "The Natural Resources Curse and Critical Raw Materials: Comparing Dependence and Abundance Measures"
+      ]
+    },
+    {
+      "name": "Wiemann Dilara",
+      "institution": "Universitat Siegen",
+      "is_presenter": true,
+      "papers": [
+        "Field Experimental Evidence on Hiring Discrimination in the German Apprenticeship Market"
+      ]
+    },
+    {
+      "name": "Wittmer Arnaud",
+      "institution": "Universite de Strasbourg",
+      "is_presenter": true,
+      "papers": [
+        "The Impact of Firm-Level Agreements on Wage Inequalities in France"
+      ]
+    },
+    {
+      "name": "Yassine Nour El Hoda",
+      "institution": "Universite du Havre",
+      "is_presenter": true,
+      "papers": [
+        "Impact of a wage subsidy policy on skilled female employment: the Moroccan case"
+      ]
+    },
+    {
+      "name": "Zapha Chloe",
+      "institution": "Banque de France",
+      "is_presenter": true,
+      "papers": [
+        "French Firm-Level Accounting and Credit Data: Guidelines and coverage of Banque de France's databases",
+        "The Impact of Floods on Firm Performance and Relocation"
+      ]
+    }
+  ]
+}

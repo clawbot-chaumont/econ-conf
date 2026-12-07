@@ -1,0 +1,18 @@
+{
+  "run_id": "2026-09-14T221135.596023Z",
+  "conference": "AEA",
+  "source_url": "https://www.aeaweb.org/conference/2026",
+  "retrieved_at": "2026-09-14T22:11:35.596023+00:00",
+  "scraper_succeeded": true,
+  "status": "published",
+  "quality_score": 7253,
+  "reasons": [],
+  "sha256": "ccd9345b68cce9b67b9ff21e2671908e89369700250c4dc30c80b791e99ddccd",
+  "files": [],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/aea2026/raw/2026-09-14T221135.596023Z/source.json",
+    "parsed": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/aea2026/parsed/2026-09-14T221135.596023Z/data.json",
+    "normalized": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/aea2026/normalized/data.json",
+    "published": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/aea2026/published/data.json"
+  }
+}

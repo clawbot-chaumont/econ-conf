@@ -1,0 +1,42 @@
+# Frozen baseline for the whole legacy dataset (all editions with published output).
+#
+# Source: data/conferences/*/published/data.json, measured 2026-12-04.
+# Updated 2026-12-05: CEBRA 2026 scraped (56 sessions, 152 papers, 466 participants).
+# Updated 2026-12-05: GDRE 2026 re-extracted by extract/sciencesconf.py
+#   (22 sessions, 65 papers) so it is no longer an empty edition.
+# Updated 2026-12-05: CEPR Paris 2026 extracted by extract/cepr_paris_html.py
+#   (47 sessions, 63 papers, 135 participants) so it is no longer an empty edition.
+# Updated 2026-12-05: ACMFR, ECBARC, MPRC (HTML), GFA (PDF) and PDFM (HTML)
+#   extracted, so they are no longer empty editions.
+# Updated 2026-12-06: 11 new 2026 events extracted by extract/program_suite.py
+#   (BDE, CESEE, CNBW, DNBARC, ECBFORUM, FREDA 2027, SBM, GFRA, NBB, SUERF).
+# Updated 2026-12-06: EC2 2026 was empty; replaced by EC2 2025 Lugano
+#   (14 sessions, 47 papers, 100 participants).
+# Updated 2026-12-06: EEP 2026 (27 sessions, 86 papers), SCFICF 2026
+#   (6 sessions, 18 papers), SWCFI 2026 (9 sessions, 25 papers) and CMRC 2026
+#   (4 sessions, 11 papers) extracted by extract/program_suite.py; CMRC is no
+#   longer an empty edition and the SCFICF/SWCFI placeholder outputs are replaced.
+# Updated 2026-12-06: RES 2026 paper titles and authors recovered from the
+#   Oxford Abstracts GraphQL program (137 sessions, 364 paper links, 734 participants).
+# See docs/decisions.md ADR-012: this detects accidental dataset changes; it is
+# not a quality target and must never be edited to make a test pass.
+published_editions: 57
+empty_editions:
+- efa2026
+- essfm2026
+- sea2026
+totals:
+  sessions: 2653
+  papers: 9721
+  participants: 18747
+  empty_sessions: 190
+  papers_without_authors: 478
+  papers_without_title: 0
+  participants_without_name: 0
+  participants_without_institution: 1729
+  participants_two_affiliations: 2269
+  participants_multi_affiliation: 3121
+  duplicate_person_ids: 5
+pilots:
+  authors_in_at_least_two_conferences: 59
+  authors_in_all_three_conferences: 0

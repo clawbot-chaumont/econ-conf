@@ -1,0 +1,3782 @@
+{
+  "conference": {
+    "name": "Encuentro de Economía Pública",
+    "short_name": "EEP",
+    "year": 2026,
+    "start_date": "2026-05-21",
+    "end_date": "2026-05-22",
+    "location": "Valladolid, Spain",
+    "conference_id": "eep-2026"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-06T14:59:35.588217+00:00",
+    "source_url": "https://editorialexpress.com/conference/XXXIIIEEP/program/XXXIIIEEP.html",
+    "program_available": true,
+    "program_type": "editorial_express",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.program_suite",
+      "extractor_version": "0.1.0",
+      "sessions": 27,
+      "papers": 86,
+      "participants": 81,
+      "affiliation_coverage": 0.9877
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "ECONOMÍA URBANA (SPANISH)",
+      "papers": [
+        {
+          "title": "Climate Sensitivity and Public Bike-Sharing Demand in Urban Areas: Evidence from Seville Using Self-Organizing Maps",
+          "authors": [
+            "Jose Carlos Vides Gonzalez"
+          ],
+          "author_ids": [
+            "person_c893530b9a367a5f98bd"
+          ],
+          "author_institutions": {
+            "Jose Carlos Vides Gonzalez": [
+              "Universidad de Sevilla"
+            ]
+          },
+          "presenter": "Jose Carlos Vides Gonzalez",
+          "discussant": "Enrique López-Bazo",
+          "discussant_institutions": [
+            "AQR, University of Barcelona"
+          ],
+          "paper_id": "paper_4552357d32e0641d4334",
+          "time": null
+        },
+        {
+          "title": "La fórmula de la eficiencia: análisis del diseño óptimo de las subvenciones al transporte público urbano",
+          "authors": [
+            "Pablo Povedano Fernández"
+          ],
+          "author_ids": [
+            "person_3d43a333a6c4d75829cd"
+          ],
+          "author_institutions": {
+            "Pablo Povedano Fernández": [
+              "Universidad de Granada"
+            ]
+          },
+          "presenter": "Pablo Povedano Fernández",
+          "discussant": "Jose Carlos Vides Gonzalez",
+          "discussant_institutions": [
+            "Universidad de Sevilla"
+          ],
+          "paper_id": "paper_47b2aa1b5f66930ea020",
+          "time": null
+        },
+        {
+          "title": "Low-cost import competition, innovation outcomes, and regional manufacturing specialization: Evidence from China’s imports in Spain.",
+          "authors": [
+            "Enrique López-Bazo"
+          ],
+          "author_ids": [
+            "person_2e67ad950a590dfa53d7"
+          ],
+          "author_institutions": {
+            "Enrique López-Bazo": [
+              "AQR, University of Barcelona"
+            ]
+          },
+          "presenter": "Enrique López-Bazo",
+          "discussant": "Pablo Povedano Fernández",
+          "discussant_institutions": [
+            "Universidad de Granada"
+          ],
+          "paper_id": "paper_258aca35a0105fde2cc0",
+          "time": null
+        }
+      ],
+      "chair": "Pablo Povedano Fernández",
+      "chair_institutions": [
+        "Universidad de Granada"
+      ],
+      "date": "2026-05-21",
+      "time": "None - None",
+      "room": "Rector Calixto Valverde",
+      "venue": null,
+      "session_id": "session_b0c55e235f8c4622c7bb"
+    },
+    {
+      "session_title": "ENVIRONMENTAL POLICIES I (ENGLISH)",
+      "papers": [
+        {
+          "title": "Does shrub-clearing reduce wildfires? A quasi-experimental approach in Spanish mid-mountain areas",
+          "authors": [
+            "Jordi Rosell"
+          ],
+          "author_ids": [
+            "person_9429303269d830ab92d9"
+          ],
+          "author_institutions": {
+            "Jordi Rosell": [
+              "Universitat de Girona"
+            ]
+          },
+          "presenter": "Jordi Rosell",
+          "discussant": "Nicolas Boccard",
+          "discussant_institutions": [
+            "University of Girona"
+          ],
+          "paper_id": "paper_f62e50769e5e7ce2080b",
+          "time": null
+        },
+        {
+          "title": "Solar rebound: does PV help decarbonize the house ?",
+          "authors": [
+            "Nicolas Boccard"
+          ],
+          "author_ids": [
+            "person_24fd66c8636ac89cbc7e"
+          ],
+          "author_institutions": {
+            "Nicolas Boccard": [
+              "University of Girona"
+            ]
+          },
+          "presenter": "Nicolas Boccard",
+          "discussant": "Francisco Labarca Trucios",
+          "discussant_institutions": [
+            "Universidad Rey Juan Carlos"
+          ],
+          "paper_id": "paper_0f9570ad63ec441e420b",
+          "time": null
+        },
+        {
+          "title": "Is ESG Performance Relevant for Market Valuation? A Comparative Analysis Between Chile and Spain",
+          "authors": [
+            "Francisco Labarca Trucios"
+          ],
+          "author_ids": [
+            "person_0d3cdc957ba05cfa2866"
+          ],
+          "author_institutions": {
+            "Francisco Labarca Trucios": [
+              "Universidad Rey Juan Carlos"
+            ]
+          },
+          "presenter": "Francisco Labarca Trucios",
+          "discussant": "Jordi Rosell",
+          "discussant_institutions": [
+            "Universitat de Girona"
+          ],
+          "paper_id": "paper_458095416e5c19dfd8f5",
+          "time": null
+        }
+      ],
+      "chair": "Nicolas Boccard",
+      "chair_institutions": [
+        "University of Girona"
+      ],
+      "date": "2026-05-21",
+      "time": "None - None",
+      "room": "José Zorrilla",
+      "venue": null,
+      "session_id": "session_4d065afc2290e2bc570c"
+    },
+    {
+      "session_title": "PUBLIC SPENDING AND MICROSIMULATION (ENGLISH/SPANISH)",
+      "papers": [
+        {
+          "title": "Hacia un nuevo diseño de la política familiar española: evaluación de reformas con policy swaps en EUROMOD",
+          "authors": [
+            "Georgina Solaz Moreno"
+          ],
+          "author_ids": [
+            "person_a8ccfbeab545fa456ccb"
+          ],
+          "author_institutions": {
+            "Georgina Solaz Moreno": [
+              "Universitat de València"
+            ]
+          },
+          "presenter": "Georgina Solaz Moreno",
+          "discussant": "Alfonso Moral",
+          "discussant_institutions": [
+            "University of Valladolid"
+          ],
+          "paper_id": "paper_486fefb60aa24d103e72",
+          "time": null
+        },
+        {
+          "title": "Integración del Panel de Hogares en EUROMOD",
+          "authors": [
+            "Diego Muñoz Higueras"
+          ],
+          "author_ids": [
+            "person_44499a3180b4823e5443"
+          ],
+          "author_institutions": {
+            "Diego Muñoz Higueras": [
+              "Universidad de Valencia"
+            ]
+          },
+          "presenter": "Diego Muñoz Higueras",
+          "discussant": "Michael Christl",
+          "discussant_institutions": [
+            "Universidad Loyola Andalucia"
+          ],
+          "paper_id": "paper_45a37b7388a69c4032a6",
+          "time": null
+        },
+        {
+          "title": "Do Migrants Pay Their Way? A Net Fiscal Analysis for Germany",
+          "authors": [
+            "Michael Christl"
+          ],
+          "author_ids": [
+            "person_fa3bc80e51773ef516e2"
+          ],
+          "author_institutions": {
+            "Michael Christl": [
+              "Universidad Loyola Andalucia"
+            ]
+          },
+          "presenter": "Michael Christl",
+          "discussant": "Georgina Solaz Moreno",
+          "discussant_institutions": [
+            "Universitat de València"
+          ],
+          "paper_id": "paper_3a671ad0f9c664d8eda0",
+          "time": null
+        },
+        {
+          "title": "Efectos de un subsidio especial por desempleo en los mercados de trabajo locales: un enfoque de evaluación de impacto.",
+          "authors": [
+            "Alfonso Moral"
+          ],
+          "author_ids": [
+            "person_f66f6e2917159321593a"
+          ],
+          "author_institutions": {
+            "Alfonso Moral": [
+              "University of Valladolid"
+            ]
+          },
+          "presenter": "Alfonso Moral",
+          "discussant": "Diego Muñoz Higueras",
+          "discussant_institutions": [
+            "Universidad de Valencia"
+          ],
+          "paper_id": "paper_c56bea9e1367338a1434",
+          "time": null
+        }
+      ],
+      "chair": "Diego Muñoz Higueras",
+      "chair_institutions": [
+        "Universidad de Valencia"
+      ],
+      "date": "2026-05-21",
+      "time": "None - None",
+      "room": "Rey Felipe II",
+      "venue": null,
+      "session_id": "session_aa18d73a0714d4607396"
+    },
+    {
+      "session_title": "FISCAL FEDERALISM (SPANISH/ENGLISH)",
+      "papers": [
+        {
+          "title": "El saldo estructural de las Comunidades Autónomas, 2023-2024",
+          "authors": [
+            "Diego Martinez-Lopez"
+          ],
+          "author_ids": [
+            "person_5dc06068c2f995cae9d5"
+          ],
+          "author_institutions": {
+            "Diego Martinez-Lopez": [
+              "Pablo Olavide University at Seville"
+            ]
+          },
+          "presenter": "Diego Martinez-Lopez",
+          "discussant": "Rafael Domenech",
+          "discussant_institutions": [
+            "BBVA and University of Valencia"
+          ],
+          "paper_id": "paper_b72ce50c10905da3ddb0",
+          "time": null
+        },
+        {
+          "title": "Más nivelación y menos modulación: Lecciones de la reforma de la financiación autonómica",
+          "authors": [
+            "José Guillermo Rodríguez Sánchez de la Nieta"
+          ],
+          "author_ids": [
+            "person_79d020aef7e3a3aa0159"
+          ],
+          "author_institutions": {
+            "José Guillermo Rodríguez Sánchez de la Nieta": [
+              "UNIVERSIDAD DE CASTILLA- LA MANCHA"
+            ]
+          },
+          "presenter": "José Guillermo Rodríguez Sánchez de la Nieta",
+          "discussant": "Diego Martinez-Lopez",
+          "discussant_institutions": [
+            "Pablo Olavide University at Seville"
+          ],
+          "paper_id": "paper_3c738cadd678f9e9db1c",
+          "time": null
+        },
+        {
+          "title": "Criterios operativos de equidad para el Sistema de Financiación Autonómica con aplicación a la nueva propuesta de reforma",
+          "authors": [
+            "Rafael Domenech"
+          ],
+          "author_ids": [
+            "person_aa3e5bf147023f299ec3"
+          ],
+          "author_institutions": {
+            "Rafael Domenech": [
+              "BBVA and University of Valencia"
+            ]
+          },
+          "presenter": "Rafael Domenech",
+          "discussant": "José Guillermo Rodríguez Sánchez de la Nieta",
+          "discussant_institutions": [
+            "UNIVERSIDAD DE CASTILLA- LA MANCHA"
+          ],
+          "paper_id": "paper_d7dd4ce20f8e26c4d721",
+          "time": null
+        }
+      ],
+      "chair": "Rafael Domenech",
+      "chair_institutions": [
+        "BBVA and University of Valencia"
+      ],
+      "date": "2026-05-21",
+      "time": "None - None",
+      "room": "Dr. Luis de Mercado",
+      "venue": null,
+      "session_id": "session_c6c89b614b311ff218d5"
+    },
+    {
+      "session_title": "TECNOLOGÍA, POLARIZACIÓN Y (DES)IGUALDAD SALARIAL (SPANISH)",
+      "papers": [
+        {
+          "title": "NEW TECHNOLOGIES AND THE RISE OF WAGE INEQUALITY",
+          "authors": [
+            "Raquel Sebastian"
+          ],
+          "author_ids": [
+            "person_bb61b806c4a7e8854c26"
+          ],
+          "author_institutions": {
+            "Raquel Sebastian": [
+              "Universidad Complutense de Madrid"
+            ]
+          },
+          "presenter": "Raquel Sebastian",
+          "discussant": "Joan Mut Benitez",
+          "discussant_institutions": [
+            "Universidad Complutense de Madrid"
+          ],
+          "paper_id": "paper_90db2b732b4cd0248a49",
+          "time": null
+        },
+        {
+          "title": "Beyond the Beta Lorenz Curve: A New Parametric Family for Poverty and Inequality Estimation",
+          "authors": [
+            "Vanesa Jorda"
+          ],
+          "author_ids": [
+            "person_15958b561fa85dd670fc"
+          ],
+          "author_institutions": {
+            "Vanesa Jorda": [
+              "University of Cantabria"
+            ]
+          },
+          "presenter": "Vanesa Jorda",
+          "discussant": "Raquel Sebastian",
+          "discussant_institutions": [
+            "Universidad Complutense de Madrid"
+          ],
+          "paper_id": "paper_d6675d26338f15b81ec5",
+          "time": null
+        },
+        {
+          "title": "Job Polarization and wage inequality in Europe: Not even close",
+          "authors": [
+            "Joan Mut Benitez"
+          ],
+          "author_ids": [
+            "person_00c04cd8751ee95488f8"
+          ],
+          "author_institutions": {
+            "Joan Mut Benitez": [
+              "Universidad Complutense de Madrid"
+            ]
+          },
+          "presenter": "Joan Mut Benitez",
+          "discussant": "Vanesa Jorda",
+          "discussant_institutions": [
+            "University of Cantabria"
+          ],
+          "paper_id": "paper_ce22b847f07d559edc3d",
+          "time": null
+        }
+      ],
+      "chair": "Raquel Sebastian",
+      "chair_institutions": [
+        "Universidad Complutense de Madrid"
+      ],
+      "date": "2026-05-21",
+      "time": "None - None",
+      "room": "Claudio Moyano",
+      "venue": null,
+      "session_id": "session_f95d62a0f9c885ca3d4e"
+    },
+    {
+      "session_title": "GENDER POLICIES I (ENGLISH)",
+      "papers": [
+        {
+          "title": "Policy and Practice: How Ethiopia’s Legal Marriage Age Requirements Shape Marriage Timing and Spousal Age Differences",
+          "authors": [
+            "Kwabena Nkansah"
+          ],
+          "author_ids": [
+            "person_df0c47dcd2655b1476a0"
+          ],
+          "author_institutions": {
+            "Kwabena Nkansah": [
+              "University of Alicante"
+            ]
+          },
+          "presenter": "Kwabena Nkansah",
+          "discussant": "Adela Recio",
+          "discussant_institutions": [
+            "Instituto de Estudios Fiscales"
+          ],
+          "paper_id": "paper_95530202e9d1ea9e0aff",
+          "time": null
+        },
+        {
+          "title": "Mecanismos normativos de los permisos de maternidad, paternidad y parentales que generan un uso desigual por parte de madres y padres: Evidencia de 30 países europeos",
+          "authors": [
+            "Adela Recio"
+          ],
+          "author_ids": [
+            "person_5c504f64ed7f764832d8"
+          ],
+          "author_institutions": {
+            "Adela Recio": [
+              "Instituto de Estudios Fiscales"
+            ]
+          },
+          "presenter": "Adela Recio",
+          "discussant": "Antonio Jesus Sanchez Fuentes",
+          "discussant_institutions": [
+            "Instituto Complutense Estudios Internacionales (ICEI-UCM)"
+          ],
+          "paper_id": "paper_d5354c494c3f0e7027dd",
+          "time": null
+        },
+        {
+          "title": "Motherhood as a mediator of gender labor market gaps dynamics: evidence from Spain using an agnostic multivariate causal approach",
+          "authors": [
+            "Antonio Jesus Sanchez Fuentes"
+          ],
+          "author_ids": [
+            "person_29bc66c9696d06f0edde"
+          ],
+          "author_institutions": {
+            "Antonio Jesus Sanchez Fuentes": [
+              "Instituto Complutense Estudios Internacionales (ICEI-UCM)"
+            ]
+          },
+          "presenter": "Antonio Jesus Sanchez Fuentes",
+          "discussant": "Kwabena Nkansah",
+          "discussant_institutions": [
+            "University of Alicante"
+          ],
+          "paper_id": "paper_f11be3893845b4117749",
+          "time": null
+        }
+      ],
+      "chair": "Antonio Jesus Sanchez Fuentes",
+      "chair_institutions": [
+        "Instituto Complutense Estudios Internacionales (ICEI-UCM)"
+      ],
+      "date": "2026-05-21",
+      "time": "None - None",
+      "room": "Real Chancillería",
+      "venue": null,
+      "session_id": "session_e56eada439fd3c2f07e2"
+    },
+    {
+      "session_title": "EFICIENCIA, DESIGUALDAD Y GOBERNANZA EN EL ÁMBITO MUNICIPAL (SPANISH/ENGLISH)",
+      "papers": [
+        {
+          "title": "School Segregation in Europe by Immigrant Status: Does the Distribution of Resources Exacerbate its Effects?",
+          "authors": [
+            "Olga Alonso-Villar"
+          ],
+          "author_ids": [
+            "person_f11037e2123bbdc4217d"
+          ],
+          "author_institutions": {
+            "Olga Alonso-Villar": [
+              "Universidade de Vigo"
+            ]
+          },
+          "presenter": "Olga Alonso-Villar",
+          "discussant": "Ana Muñoz-Fernández",
+          "discussant_institutions": [
+            "Universidad de Malaga"
+          ],
+          "paper_id": "paper_5298913f5a1d348c4890",
+          "time": null
+        },
+        {
+          "title": "Income Convergence Across Municipalities in the Province of Malaga",
+          "authors": [
+            "Ana Muñoz-Fernández"
+          ],
+          "author_ids": [
+            "person_d0d21874e5d2a782fbdb"
+          ],
+          "author_institutions": {
+            "Ana Muñoz-Fernández": [
+              "Universidad de Malaga"
+            ]
+          },
+          "presenter": "Ana Muñoz-Fernández",
+          "discussant": "Olga Alonso-Villar",
+          "discussant_institutions": [
+            "Universidade de Vigo"
+          ],
+          "paper_id": "paper_730ac8e89d5f5e12630a",
+          "time": null
+        }
+      ],
+      "chair": "Olga Alonso-Villar",
+      "chair_institutions": [
+        "Universidade de Vigo"
+      ],
+      "date": "2026-05-21",
+      "time": "None - None",
+      "room": "Rector Calixto Valverde",
+      "venue": null,
+      "session_id": "session_ff2ac506ad6b099d5279"
+    },
+    {
+      "session_title": "CURRENT ISSUES ON FISCAL AND MACROECONOMIC POLICY (ENGLISH)",
+      "papers": [
+        {
+          "title": "Bonded Together? Welfare and Stability in a Monetary Union with Core-Periphery Preference Convergence",
+          "authors": [
+            "Javier Ferri"
+          ],
+          "author_ids": [
+            "person_690b73313c830f5de654"
+          ],
+          "author_institutions": {
+            "Javier Ferri": [
+              "University of Valencia"
+            ]
+          },
+          "presenter": "Javier Ferri",
+          "discussant": "Mario Alloza",
+          "discussant_institutions": [
+            "Bank of Spain"
+          ],
+          "paper_id": "paper_1b7a856dd6273083f8f2",
+          "time": null
+        },
+        {
+          "title": "The Macroeconomic Effects of Defence Expenditure: Evidence from Spain",
+          "authors": [
+            "Mario Alloza"
+          ],
+          "author_ids": [
+            "person_ec18955af2bf68bf7f36"
+          ],
+          "author_institutions": {
+            "Mario Alloza": [
+              "Bank of Spain"
+            ]
+          },
+          "presenter": "Mario Alloza",
+          "discussant": "Elena Del Rey",
+          "discussant_institutions": [
+            "University of Girona"
+          ],
+          "paper_id": "paper_c002122b1754263880e5",
+          "time": null
+        },
+        {
+          "title": "Optimal fiscal policy in the presence of consumption externalities: The case for a Universal Basic Income?",
+          "authors": [
+            "Elena Del Rey"
+          ],
+          "author_ids": [
+            "person_8026f19d7d937b58542b"
+          ],
+          "author_institutions": {
+            "Elena Del Rey": [
+              "University of Girona"
+            ]
+          },
+          "presenter": "Elena Del Rey",
+          "discussant": "Javier Ferri",
+          "discussant_institutions": [
+            "University of Valencia"
+          ],
+          "paper_id": "paper_2a8b006cf569d7302463",
+          "time": null
+        }
+      ],
+      "chair": "Mario Alloza",
+      "chair_institutions": [
+        "Bank of Spain"
+      ],
+      "date": "2026-05-21",
+      "time": "None - None",
+      "room": "Rey Felipe II",
+      "venue": null,
+      "session_id": "session_fd48370df0e62c9744e9"
+    },
+    {
+      "session_title": "PENSIONS (ENGLISH/SPANISH)",
+      "papers": [
+        {
+          "title": "THE IMPACT OF POPULATION AGEING ON CONSUMPTION IN SPAIN: REVISITING THE RETIREMENT-CONSUMPTION PUZZLE",
+          "authors": [
+            "Antonio Cutanda"
+          ],
+          "author_ids": [
+            "person_3b0a1066e12cab85d228"
+          ],
+          "author_institutions": {
+            "Antonio Cutanda": [
+              "Universidad de Valencia"
+            ]
+          },
+          "presenter": "Antonio Cutanda",
+          "discussant": "Manuel Alvarez Rodriguez",
+          "discussant_institutions": [
+            "UCM"
+          ],
+          "paper_id": "paper_cce68cc7f4b13da753f0",
+          "time": null
+        },
+        {
+          "title": "Market and Operational Risk in Complementary Pension Plans: An Empirical Decomposition of Net Asset Value Volatility",
+          "authors": [
+            "Manuel Álvarez Rodríguez"
+          ],
+          "author_ids": [
+            "person_5af967d9241df848fa65"
+          ],
+          "author_institutions": {
+            "Manuel Álvarez Rodríguez": [
+              "Universidad Complutense de Madrid"
+            ]
+          },
+          "presenter": "Manuel Álvarez Rodríguez",
+          "discussant": "Antonio Cutanda",
+          "discussant_institutions": [
+            "Universidad de Valencia"
+          ],
+          "paper_id": "paper_9ab6cfe77adab9869880",
+          "time": null
+        }
+      ],
+      "chair": "Antonio Cutanda",
+      "chair_institutions": [
+        "Universidad de Valencia"
+      ],
+      "date": "2026-05-21",
+      "time": "None - None",
+      "room": "Dr. Luis de Mercado",
+      "venue": null,
+      "session_id": "session_c5d5c9a151a7977eeba0"
+    },
+    {
+      "session_title": "INTERGENERATIONAL TRANSFERS, HOUSING AND WEALTH (ENGLISH/SPANISH)",
+      "papers": [
+        {
+          "title": "Demographic Aging and the Timing of Inheritances",
+          "authors": [
+            "Francisco García Rodríguez"
+          ],
+          "author_ids": [
+            "person_7a404896ed36934a58ba"
+          ],
+          "author_institutions": {
+            "Francisco García Rodríguez": [
+              "Universidad de Alcalá"
+            ]
+          },
+          "presenter": "Francisco García Rodríguez",
+          "discussant": "Paloma Lanza-León",
+          "discussant_institutions": [
+            "University of Cantabria"
+          ],
+          "paper_id": "paper_ea54c697009649e5ca29",
+          "time": null
+        },
+        {
+          "title": "Intergenerational private transfers in European households: Evidence from the Great Recession",
+          "authors": [
+            "Paloma Lanza-León"
+          ],
+          "author_ids": [
+            "person_c6976845321dd3bc9a88"
+          ],
+          "author_institutions": {
+            "Paloma Lanza-León": [
+              "University of Cantabria"
+            ]
+          },
+          "presenter": "Paloma Lanza-León",
+          "discussant": "Jorge Onrubia-Fernandez",
+          "discussant_institutions": [
+            "Universidad Complutense de Madrid"
+          ],
+          "paper_id": "paper_e6fec9a82d537ed3cc66",
+          "time": null
+        },
+        {
+          "title": "Cuentas generacionales de los miembros de los hogares, 2022 (Cuentas Nacionales de Transferencia para España)",
+          "authors": [
+            "Jorge Onrubia-Fernandez"
+          ],
+          "author_ids": [
+            "person_5bf0fbc6f3783a217973"
+          ],
+          "author_institutions": {
+            "Jorge Onrubia-Fernandez": [
+              "Universidad Complutense de Madrid"
+            ]
+          },
+          "presenter": "Jorge Onrubia-Fernandez",
+          "discussant": "Francisco García Rodríguez",
+          "discussant_institutions": [
+            "Universidad de Alcalá"
+          ],
+          "paper_id": "paper_0ba7189924601138e6b5",
+          "time": null
+        }
+      ],
+      "chair": "Jorge Onrubia-Fernandez",
+      "chair_institutions": [
+        "Universidad Complutense de Madrid"
+      ],
+      "date": "2026-05-21",
+      "time": "None - None",
+      "room": "Claudio Moyano",
+      "venue": null,
+      "session_id": "session_d8612e99ec5f34f7feee"
+    },
+    {
+      "session_title": "SOCIAL PROTECTION (SPANISH/ENGLISH)",
+      "papers": [
+        {
+          "title": "Is Spain’s Energy Voucher Lighting the Way for the Poor? A Microeconomic Evaluation of the Bono Social Eléctrico",
+          "authors": [
+            "Ana Rodríguez Álvarez"
+          ],
+          "author_ids": [
+            "person_5520985cd146248473ad"
+          ],
+          "author_institutions": {
+            "Ana Rodríguez Álvarez": [
+              "Universidad de Oviedo"
+            ]
+          },
+          "presenter": "Ana Rodríguez Álvarez",
+          "discussant": "Javier Martín-Román",
+          "discussant_institutions": [
+            "UNED"
+          ],
+          "paper_id": "paper_9131445ea93865ff18fb",
+          "time": null
+        },
+        {
+          "title": "Determinantes del gasto en servicios sociales en el ámbito local español: un análisis empírico",
+          "authors": [
+            "Ana Herrero"
+          ],
+          "author_ids": [
+            "person_d6f07d4aa8d81c824b5f"
+          ],
+          "author_institutions": {
+            "Ana Herrero": [
+              "UNED"
+            ]
+          },
+          "presenter": "Ana Herrero",
+          "discussant": "Ana Rodríguez Álvarez",
+          "discussant_institutions": [
+            "Universidad de Oviedo"
+          ],
+          "paper_id": "paper_c0e5ddcf21c9d6394d75",
+          "time": null
+        },
+        {
+          "title": "From a Safety Net to a Wage Subsidy: The Poverty Effects of Extending Minimum Income Through an IWB",
+          "authors": [
+            "Javier Martín-Román"
+          ],
+          "author_ids": [
+            "person_4feead0e0c7b332295af"
+          ],
+          "author_institutions": {
+            "Javier Martín-Román": [
+              "UNED"
+            ]
+          },
+          "presenter": "Javier Martín-Román",
+          "discussant": "Ana Herrero",
+          "discussant_institutions": [
+            "UNED"
+          ],
+          "paper_id": "paper_c911095d29b7a6f8d404",
+          "time": null
+        }
+      ],
+      "chair": "Javier Martín-Román",
+      "chair_institutions": [
+        "UNED"
+      ],
+      "date": "2026-05-21",
+      "time": "None - None",
+      "room": "Real Chancillería",
+      "venue": null,
+      "session_id": "session_19954f0adadbc8610b46"
+    },
+    {
+      "session_title": "GENDER, INSTITUTIONS AND ECONOMIC OUTCOMES (ENGLISH)",
+      "papers": [
+        {
+          "title": "Gender norms and parents' employment characteristics in Europe",
+          "authors": [
+            "Natalia Carralero"
+          ],
+          "author_ids": [
+            "person_21a632dfee20f658939e"
+          ],
+          "author_institutions": {
+            "Natalia Carralero": [
+              "University of Barcelona & IEB"
+            ]
+          },
+          "presenter": "Natalia Carralero",
+          "discussant": "Miguel Diaz Salazar",
+          "discussant_institutions": [
+            "Universidad Complutense Madrid"
+          ],
+          "paper_id": "paper_5a459a3876e2c00639a4",
+          "time": null
+        },
+        {
+          "title": "Designing Gender-Balanced Evaluation Committees with AI",
+          "authors": [
+            "Miguel Diaz Salazar"
+          ],
+          "author_ids": [
+            "person_9393f164bf22fe703bd3"
+          ],
+          "author_institutions": {
+            "Miguel Diaz Salazar": [
+              "Universidad Complutense Madrid"
+            ]
+          },
+          "presenter": "Miguel Diaz Salazar",
+          "discussant": "Natalia Carralero",
+          "discussant_institutions": [
+            "University of Barcelona & IEB"
+          ],
+          "paper_id": "paper_d3e9b9e4ad759c0489ba",
+          "time": null
+        }
+      ],
+      "chair": "Miguel Diaz Salazar",
+      "chair_institutions": [
+        "Universidad Complutense Madrid"
+      ],
+      "date": "2026-05-21",
+      "time": "None - None",
+      "room": "Rector Calixto Valverde",
+      "venue": null,
+      "session_id": "session_a069252c6e61ae475e90"
+    },
+    {
+      "session_title": "POLÍTICAS PÚBLICAS, PROTECCIÓN SOCIAL Y DINÁMICAS LABORALES (ESPAÑOL)",
+      "papers": [
+        {
+          "title": "Evaluación de las acciones de orientación laboral en Asturias",
+          "authors": [
+            "Begona Cueto"
+          ],
+          "author_ids": [
+            "person_e7a4897df8075d4e8a1a"
+          ],
+          "author_institutions": {
+            "Begona Cueto": [
+              "University of Oviedo"
+            ]
+          },
+          "presenter": "Begona Cueto",
+          "discussant": "Ángel Luis Martín Román",
+          "discussant_institutions": [
+            "University of Valladolid"
+          ],
+          "paper_id": "paper_40ce668c2b9a3cb33e66",
+          "time": null
+        },
+        {
+          "title": "Una propuesta de Complemento Salarial para España. Efectos sobre la Oferta Laboral",
+          "authors": [
+            "Bárbara López"
+          ],
+          "author_ids": [
+            "person_c653c06a7b13c3e4a574"
+          ],
+          "author_institutions": {
+            "Bárbara López": [
+              "Universidad de Valencia"
+            ]
+          },
+          "presenter": "Bárbara López",
+          "discussant": "Begona Cueto",
+          "discussant_institutions": [
+            "University of Oviedo"
+          ],
+          "paper_id": "paper_a806d0d8a7644418d9b8",
+          "time": null
+        },
+        {
+          "title": "Unemployment Benefits for the Self-Employed and Future Job Quality: An Impact Evaluation",
+          "authors": [
+            "Ángel Luis Martín Román"
+          ],
+          "author_ids": [
+            "person_038a28020c31e7afcd05"
+          ],
+          "author_institutions": {
+            "Ángel Luis Martín Román": [
+              "University of Valladolid"
+            ]
+          },
+          "presenter": "Ángel Luis Martín Román",
+          "discussant": "Bárbara López",
+          "discussant_institutions": [
+            "Universidad de Valencia"
+          ],
+          "paper_id": "paper_faac669356641a794fb2",
+          "time": null
+        }
+      ],
+      "chair": "Ángel Luis Martín Román",
+      "chair_institutions": [
+        "University of Valladolid"
+      ],
+      "date": "2026-05-21",
+      "time": "None - None",
+      "room": "Rey Felipe II",
+      "venue": null,
+      "session_id": "session_81812e09624aa3832835"
+    },
+    {
+      "session_title": "POBREZA MULTIDIMENSIONAL Y EXCLUSIÓN SOCIAL (SPANISH)",
+      "papers": [
+        {
+          "title": "Exclusión social como interacción: cuando el lugar de residencia modifica el riesgo personal",
+          "authors": [
+            "Jesús Pérez-Mayo"
+          ],
+          "author_ids": [
+            "person_ae954ef7aadb8120ac5f"
+          ],
+          "author_institutions": {
+            "Jesús Pérez-Mayo": [
+              "University of Extremadura"
+            ]
+          },
+          "presenter": "Jesús Pérez-Mayo",
+          "discussant": "José Espinoza-Delgado",
+          "discussant_institutions": [
+            "National University of Distance Education"
+          ],
+          "paper_id": "paper_d4fbed1db1c0a24dd659",
+          "time": null
+        },
+        {
+          "title": "Más de la mitad de los niños nutricionalmente privados en los países en desarrollo no vive en hogares IPM-severamente pobres",
+          "authors": [
+            "José Espinoza-Delgado"
+          ],
+          "author_ids": [
+            "person_5a4b218e93557949fd58"
+          ],
+          "author_institutions": {
+            "José Espinoza-Delgado": [
+              "National University of Distance Education"
+            ]
+          },
+          "presenter": "José Espinoza-Delgado",
+          "discussant": "Mercedes Prieto-Alaiz",
+          "discussant_institutions": [
+            "University of Valladolid"
+          ],
+          "paper_id": "paper_5411ca6b183e2e850043",
+          "time": null
+        },
+        {
+          "title": "Nueva evidencia sobre la pobreza multidimensional en España",
+          "authors": [
+            "Mercedes Prieto-Alaiz"
+          ],
+          "author_ids": [
+            "person_7832a2b7e1e771e19190"
+          ],
+          "author_institutions": {
+            "Mercedes Prieto-Alaiz": [
+              "University of Valladolid"
+            ]
+          },
+          "presenter": "Mercedes Prieto-Alaiz",
+          "discussant": "Jesús Pérez-Mayo",
+          "discussant_institutions": [
+            "University of Extremadura"
+          ],
+          "paper_id": "paper_e86e1801eb9641081e14",
+          "time": null
+        }
+      ],
+      "chair": "Jesús Pérez-Mayo",
+      "chair_institutions": [
+        "University of Extremadura"
+      ],
+      "date": "2026-05-21",
+      "time": "None - None",
+      "room": "Dr. Luis de Mercado",
+      "venue": null,
+      "session_id": "session_661baca77a991aa70f78"
+    },
+    {
+      "session_title": "EVALUATION AND POLITICAL ECONOMY OF NATIONAL AND REGIONAL PUBLIC POLICIES (ENGLISH)",
+      "papers": [
+        {
+          "title": "Selection of innovation projects for the consolidation of the business value chain in the Valencian Community",
+          "authors": [
+            "Ivet del Sol Alonso"
+          ],
+          "author_ids": [
+            "person_90391d01cafdeacb3843"
+          ],
+          "author_institutions": {
+            "Ivet del Sol Alonso": [
+              "Universitat de Valencia"
+            ]
+          },
+          "presenter": "Ivet del Sol Alonso",
+          "discussant": "Pilar Sorribas-Navarro",
+          "discussant_institutions": [
+            "University of Barcelona - IEB"
+          ],
+          "paper_id": "paper_fedb5171fed357f6d7b3",
+          "time": null
+        },
+        {
+          "title": "Loser’s rule: Much ado about nothing",
+          "authors": [
+            "Pilar Sorribas-Navarro"
+          ],
+          "author_ids": [
+            "person_6066f6b67c81934c674f"
+          ],
+          "author_institutions": {
+            "Pilar Sorribas-Navarro": [
+              "University of Barcelona - IEB"
+            ]
+          },
+          "presenter": "Pilar Sorribas-Navarro",
+          "discussant": "Ivet del Sol Alonso",
+          "discussant_institutions": [
+            "Universitat de Valencia"
+          ],
+          "paper_id": "paper_0e9548c817a37a154505",
+          "time": null
+        },
+        {
+          "title": "Who Benefits from R&D Tax Incentives? Micro-Evidence from Colombia",
+          "authors": [
+            "Ivet del Sol Alonso"
+          ],
+          "author_ids": [
+            "person_90391d01cafdeacb3843"
+          ],
+          "author_institutions": {
+            "Ivet del Sol Alonso": [
+              "Universitat de Valencia"
+            ]
+          },
+          "presenter": "Ivet del Sol Alonso",
+          "discussant": "Fátima Espinosa-Casero",
+          "discussant_institutions": [
+            "Universidad de Valladolid"
+          ],
+          "paper_id": "paper_46b4952ed15d2a774f10",
+          "time": null
+        },
+        {
+          "title": "A Counterfactual Evaluation of the Spanish Youth Culture Voucher",
+          "authors": [
+            "Fátima Espinosa-Casero"
+          ],
+          "author_ids": [
+            "person_2139cb4c458820a6cace"
+          ],
+          "author_institutions": {
+            "Fátima Espinosa-Casero": [
+              "Universidad de Valladolid"
+            ]
+          },
+          "presenter": "Fátima Espinosa-Casero",
+          "discussant": "Ivet del Sol Alonso",
+          "discussant_institutions": [
+            "Universitat de Valencia"
+          ],
+          "paper_id": "paper_a7e9758716d24c1dceb3",
+          "time": null
+        }
+      ],
+      "chair": "Pilar Sorribas-Navarro",
+      "chair_institutions": [
+        "University of Barcelona - IEB"
+      ],
+      "date": "2026-05-22",
+      "time": "None - None",
+      "room": "Real Chancillería",
+      "venue": null,
+      "session_id": "session_afdd362118d68913b6a3"
+    },
+    {
+      "session_title": "ENVIRONMENTAL POLICIES II (ENGLISH/SPANISH)",
+      "papers": [
+        {
+          "title": "EL ÍNDICE DE ECOINNOVACIÓN FISCAL PARA LOS PAÍSES DE LA UNIÓN EUROPEA",
+          "authors": [
+            "Idoia Zabaleta"
+          ],
+          "author_ids": [
+            "person_4ce06d62b3386b42f7db"
+          ],
+          "author_institutions": {
+            "Idoia Zabaleta": [
+              "UPNA"
+            ]
+          },
+          "presenter": "Idoia Zabaleta",
+          "discussant": "Francisco Cabo",
+          "discussant_institutions": [
+            "Universidad de Valladolid"
+          ],
+          "paper_id": "paper_930d6b437be7be9d472a",
+          "time": null
+        },
+        {
+          "title": "To which extent can the Social Climate Fund mitigate the distributional effects of the Emission Trading System 2?",
+          "authors": [
+            "Silvia De Poli"
+          ],
+          "author_ids": [
+            "person_8dc17914afbdab804b63"
+          ],
+          "author_institutions": {
+            "Silvia De Poli": [
+              "Universidad Complutense de Madrid"
+            ]
+          },
+          "presenter": "Silvia De Poli",
+          "discussant": "Marta Roig Casanova",
+          "discussant_institutions": [
+            "University of Valencia"
+          ],
+          "paper_id": "paper_ecc276dc09c5e2bd8100",
+          "time": null
+        },
+        {
+          "title": "Reto de la Actuación Pública ante los Riesgos Medioambientales",
+          "authors": [
+            "Marta Roig Casanova"
+          ],
+          "author_ids": [
+            "person_a448d4bb6ca950cb754d"
+          ],
+          "author_institutions": {
+            "Marta Roig Casanova": [
+              "University of Valencia"
+            ]
+          },
+          "presenter": "Marta Roig Casanova",
+          "discussant": "Idoia Zabaleta",
+          "discussant_institutions": [
+            "UPNA"
+          ],
+          "paper_id": "paper_aed5690a9c4f3c30fb28",
+          "time": null
+        },
+        {
+          "title": "Environmental regulation and green reputation: tax evasion versus greenwashing",
+          "authors": [
+            "Francisco Cabo"
+          ],
+          "author_ids": [
+            "person_7aad4940cd15ec2fc8c2"
+          ],
+          "author_institutions": {
+            "Francisco Cabo": [
+              "Universidad de Valladolid"
+            ]
+          },
+          "presenter": "Francisco Cabo",
+          "discussant": "Silvia De Poli",
+          "discussant_institutions": [
+            "Universidad Complutense de Madrid"
+          ],
+          "paper_id": "paper_4a1b9fd552bb59c5d1dd",
+          "time": null
+        }
+      ],
+      "chair": "Silvia De Poli",
+      "chair_institutions": [
+        "Universidad Complutense de Madrid"
+      ],
+      "date": "2026-05-22",
+      "time": "None - None",
+      "room": "Rector Calixto Valverde",
+      "venue": null,
+      "session_id": "session_73f8ba7b4639128cd867"
+    },
+    {
+      "session_title": "TAXATION I: COMPLIANCE, ENFORCEMENT, AND TAX ATTITUDES (ENGLISH/SPANISH)",
+      "papers": [
+        {
+          "title": "Radiografía del cumplimiento fiscal en España (2003-2022): Un análisis de la brecha fiscal en el IRPF",
+          "authors": [
+            "Jaime Vallés-Giménez"
+          ],
+          "author_ids": [
+            "person_e3e219c56ba37797b730"
+          ],
+          "author_institutions": {
+            "Jaime Vallés-Giménez": [
+              "Universidad de Zaragoza"
+            ]
+          },
+          "presenter": "Jaime Vallés-Giménez",
+          "discussant": "Alejandro Esteller-Moré",
+          "discussant_institutions": [
+            "University of Barcelona-IEB"
+          ],
+          "paper_id": "paper_63fee5493c1b5d6cdf30",
+          "time": null
+        },
+        {
+          "title": "How Much Net Wealth Tax Enforcement?",
+          "authors": [
+            "Alejandro Esteller-Moré"
+          ],
+          "author_ids": [
+            "person_578d9b3dd34b8db8c951"
+          ],
+          "author_institutions": {
+            "Alejandro Esteller-Moré": [
+              "University of Barcelona-IEB"
+            ]
+          },
+          "presenter": "Alejandro Esteller-Moré",
+          "discussant": "Fernando Rodrigo Sauco",
+          "discussant_institutions": [
+            "Universidad de Zaragoza"
+          ],
+          "paper_id": "paper_8f1afdf5204f6bc132c0",
+          "time": null
+        },
+        {
+          "title": "El diablo está en los detalles. Estimación del fraude en el IRPF de empresarios y profesionales en función de su régimen de tributación",
+          "authors": [
+            "Fernando Rodrigo Sauco"
+          ],
+          "author_ids": [
+            "person_c41c6123fd6dec25a8b9"
+          ],
+          "author_institutions": {
+            "Fernando Rodrigo Sauco": [
+              "Universidad de Zaragoza"
+            ]
+          },
+          "presenter": "Fernando Rodrigo Sauco",
+          "discussant": "Ana Herrero",
+          "discussant_institutions": [
+            "UNED"
+          ],
+          "paper_id": "paper_45da43fe2cb269b2555c",
+          "time": null
+        },
+        {
+          "title": "Is the Tax Consensus Heading for Bump or a Cliff? The Current Generational Divide in Spaniards´ Tax Attitudes",
+          "authors": [
+            "Ana Herrero"
+          ],
+          "author_ids": [
+            "person_d6f07d4aa8d81c824b5f"
+          ],
+          "author_institutions": {
+            "Ana Herrero": [
+              "UNED"
+            ]
+          },
+          "presenter": "Ana Herrero",
+          "discussant": "Jaime Vallés-Giménez",
+          "discussant_institutions": [
+            "Universidad de Zaragoza"
+          ],
+          "paper_id": "paper_61a1a05c6f97e246b08f",
+          "time": null
+        }
+      ],
+      "chair": "Alejandro Esteller-Moré",
+      "chair_institutions": [
+        "University of Barcelona-IEB"
+      ],
+      "date": "2026-05-22",
+      "time": "None - None",
+      "room": "Rey Felipe II",
+      "venue": null,
+      "session_id": "session_a8241fa6d67729d766fc"
+    },
+    {
+      "session_title": "MACROECONOMIC EFFECTS OF FISCAL POLICY (ENGLISH)",
+      "papers": [
+        {
+          "title": "Long-run fiscal multipliers: a model averaging approach",
+          "authors": [
+            "Iván Medrano Escalada"
+          ],
+          "author_ids": [
+            "person_57bfff418de4eb29b43d"
+          ],
+          "author_institutions": {
+            "Iván Medrano Escalada": [
+              "Universidad de Zaragoza"
+            ]
+          },
+          "presenter": "Iván Medrano Escalada",
+          "discussant": "André Teixeira",
+          "discussant_institutions": [
+            "ISCTE Business School"
+          ],
+          "paper_id": "paper_7dff9d09207a082e4228",
+          "time": null
+        },
+        {
+          "title": "Do Fiscal Consolidations Make Banks Safer or Riskier?",
+          "authors": [
+            "André Teixeira"
+          ],
+          "author_ids": [
+            "person_27ff88b03489fd315f99"
+          ],
+          "author_institutions": {
+            "André Teixeira": [
+              "ISCTE Business School"
+            ]
+          },
+          "presenter": "André Teixeira",
+          "discussant": "Javier Garcia-Rodriguez",
+          "discussant_institutions": [],
+          "paper_id": "paper_c11f2091dc3b1901a980",
+          "time": null
+        },
+        {
+          "title": "What Does Fiscal Policy Do in Spain? Evidence from an Expost-Narrative Identification of a SVAR Model",
+          "authors": [
+            "Javier Garcia-Rodriguez"
+          ],
+          "author_ids": [
+            "person_6259ff8f94135f8476d0"
+          ],
+          "author_institutions": {
+            "Javier Garcia-Rodriguez": []
+          },
+          "presenter": "Javier Garcia-Rodriguez",
+          "discussant": "Hugo Quiñones Pinilla",
+          "discussant_institutions": [
+            "Universidad Complutense de Madrid"
+          ],
+          "paper_id": "paper_0e3a78b36c77e5c484db",
+          "time": null
+        },
+        {
+          "title": "Designing a Counter-Cyclical Fiscal Stabilisation Mechanism for Spanish Autonomous Communities.",
+          "authors": [
+            "Hugo Quiñones Pinilla"
+          ],
+          "author_ids": [
+            "person_47abdae1b29475fe0f97"
+          ],
+          "author_institutions": {
+            "Hugo Quiñones Pinilla": [
+              "Universidad Complutense de Madrid"
+            ]
+          },
+          "presenter": "Hugo Quiñones Pinilla",
+          "discussant": "Iván Medrano Escalada",
+          "discussant_institutions": [
+            "Universidad de Zaragoza"
+          ],
+          "paper_id": "paper_148442328483d5363ab6",
+          "time": null
+        }
+      ],
+      "chair": "Iván Medrano Escalada",
+      "chair_institutions": [
+        "Universidad de Zaragoza"
+      ],
+      "date": "2026-05-22",
+      "time": "None - None",
+      "room": "Dr. Luis de Mercado",
+      "venue": null,
+      "session_id": "session_cdc7041bc4574cb05769"
+    },
+    {
+      "session_title": "LABOUR MARKET INEQUALITIES AND POLICY INTERVENTIONS (ENGLISH)",
+      "papers": [
+        {
+          "title": "The Macroeconomics of Gender Equality: Reducing Wage Gaps in a Developing Economy",
+          "authors": [
+            "Oscar Avila-Montealegre"
+          ],
+          "author_ids": [
+            "person_bf02731de6f888d9364a"
+          ],
+          "author_institutions": {
+            "Oscar Avila-Montealegre": [
+              "Central Bank of Colombia"
+            ]
+          },
+          "presenter": "Oscar Avila-Montealegre",
+          "discussant": "Marina Marfil Cotilla",
+          "discussant_institutions": [
+            "Universidad de Valencia"
+          ],
+          "paper_id": "paper_7d09e723de736f941f9c",
+          "time": null
+        },
+        {
+          "title": "Minimum Wage and Labour Market Dynamics in Pakistan",
+          "authors": [
+            "Aicha Kharazi"
+          ],
+          "author_ids": [
+            "person_b8cf6aa34d22acb2013f"
+          ],
+          "author_institutions": {
+            "Aicha Kharazi": [
+              "University of Warwick"
+            ]
+          },
+          "presenter": "Aicha Kharazi",
+          "discussant": "Daniel Montolio",
+          "discussant_institutions": [
+            "University of Barcelona, IEB"
+          ],
+          "paper_id": "paper_73daa46bbf5b32f64b4c",
+          "time": null
+        },
+        {
+          "title": "Sectoral and Distributional Patterns of the Gender Wage Gap in Tourism: Strategic Evidence to Drive Transformative Equality Policies in Spain",
+          "authors": [
+            "Marina Marfil Cotilla"
+          ],
+          "author_ids": [
+            "person_b07a5b69bd8a4fa4f869"
+          ],
+          "author_institutions": {
+            "Marina Marfil Cotilla": [
+              "Universidad de Valencia"
+            ]
+          },
+          "presenter": "Marina Marfil Cotilla",
+          "discussant": "Aicha Kharazi",
+          "discussant_institutions": [
+            "University of Warwick"
+          ],
+          "paper_id": "paper_48a8374c6795601f6f10",
+          "time": null
+        },
+        {
+          "title": "Dual Vocational Education and Crime",
+          "authors": [
+            "Daniel Montolio"
+          ],
+          "author_ids": [
+            "person_3af87de56511786ef38b"
+          ],
+          "author_institutions": {
+            "Daniel Montolio": [
+              "University of Barcelona, IEB"
+            ]
+          },
+          "presenter": "Daniel Montolio",
+          "discussant": "Oscar Avila-Montealegre",
+          "discussant_institutions": [
+            "Central Bank of Colombia"
+          ],
+          "paper_id": "paper_ea8a0847bcba72761d6d",
+          "time": null
+        }
+      ],
+      "chair": "Daniel Montolio",
+      "chair_institutions": [
+        "University of Barcelona, IEB"
+      ],
+      "date": "2026-05-22",
+      "time": "None - None",
+      "room": "Claudio Moyano",
+      "venue": null,
+      "session_id": "session_61d251f20e407c190ee1"
+    },
+    {
+      "session_title": "POLITICAL ECONOMY (ENGLISH)",
+      "papers": [
+        {
+          "title": "Competition Pressure and Firms’ Innovation: Global Evidence",
+          "authors": [
+            "Emmanuel Duodu"
+          ],
+          "author_ids": [
+            "person_b5ab577f22d21e7f6b7d"
+          ],
+          "author_institutions": {
+            "Emmanuel Duodu": [
+              "University of Alicante"
+            ]
+          },
+          "presenter": "Emmanuel Duodu",
+          "discussant": "Carlos Victoria-Lanzon",
+          "discussant_institutions": [
+            "Universidad Complutense de Madrid"
+          ],
+          "paper_id": "paper_2f9596e3a9a6c3d629ea",
+          "time": null
+        },
+        {
+          "title": "The effectiveness of the regional Spanish fiscal policy on employment and inequality",
+          "authors": [
+            "Celia Melguizo"
+          ],
+          "author_ids": [
+            "person_eb0022f12902f8d3359b"
+          ],
+          "author_institutions": {
+            "Celia Melguizo": [
+              "Universitat de Valencia"
+            ]
+          },
+          "presenter": "Celia Melguizo",
+          "discussant": "Matteo Gamalerio",
+          "discussant_institutions": [
+            "University of Barcelona"
+          ],
+          "paper_id": "paper_e0da39c41a526e3371de",
+          "time": null
+        },
+        {
+          "title": "JUMPING WITHOUT PARACHUTES. REVOLVING DOORS AND POLITICAL INCENTIVES",
+          "authors": [
+            "Matteo Gamalerio"
+          ],
+          "author_ids": [
+            "person_653c372f0b8a021aae62"
+          ],
+          "author_institutions": {
+            "Matteo Gamalerio": [
+              "University of Barcelona"
+            ]
+          },
+          "presenter": "Matteo Gamalerio",
+          "discussant": "Emmanuel Duodu",
+          "discussant_institutions": [
+            "University of Alicante"
+          ],
+          "paper_id": "paper_ede958abc6dfbeaad10c",
+          "time": null
+        },
+        {
+          "title": "What drives fiscal partisanship? Evidence from Spanish local elections",
+          "authors": [
+            "Carlos Victoria-Lanzon"
+          ],
+          "author_ids": [
+            "person_fdb3a47b2fd2bc968d3d"
+          ],
+          "author_institutions": {
+            "Carlos Victoria-Lanzon": [
+              "Universidad Complutense de Madrid"
+            ]
+          },
+          "presenter": "Carlos Victoria-Lanzon",
+          "discussant": "Celia Melguizo",
+          "discussant_institutions": [
+            "Universitat de Valencia"
+          ],
+          "paper_id": "paper_289833ab1c16de7983fa",
+          "time": null
+        }
+      ],
+      "chair": "Matteo Gamalerio",
+      "chair_institutions": [
+        "University of Barcelona"
+      ],
+      "date": "2026-05-22",
+      "time": "None - None",
+      "room": "Real Chancillería",
+      "venue": null,
+      "session_id": "session_bbabae61e0994ec7aed1"
+    },
+    {
+      "session_title": "TAXATION II: DESIGN, REDISTRIBUTION, AND BEHAVIORAL RESPONSES",
+      "papers": [
+        {
+          "title": "Progressivity and Redistribution of Wealth Taxation in Spain: a Microsimulation Analysis using Tax Register Data",
+          "authors": [
+            "Francisco García Rodríguez"
+          ],
+          "author_ids": [
+            "person_7a404896ed36934a58ba"
+          ],
+          "author_institutions": {
+            "Francisco García Rodríguez": [
+              "Universidad de Alcalá"
+            ]
+          },
+          "presenter": "Francisco García Rodríguez",
+          "discussant": "Ignacio Moral-Arce",
+          "discussant_institutions": [
+            "Instituto de Estudios Fiscales"
+          ],
+          "paper_id": "paper_a2d3e7ee1562d031d1bb",
+          "time": null
+        },
+        {
+          "title": "Efectos de las reformas del Impuesto sobre Sucesiones y Donaciones sobre el comportamiento de los contribuyentes en la Comunitat Valenciana",
+          "authors": [
+            "Rubén Amo Cifuentes"
+          ],
+          "author_ids": [
+            "person_548f75adb8fef393d897"
+          ],
+          "author_institutions": {
+            "Rubén Amo Cifuentes": [
+              "Universitat de València (UV) (Valencia/València)"
+            ]
+          },
+          "presenter": "Rubén Amo Cifuentes",
+          "discussant": "Francisco García Rodríguez",
+          "discussant_institutions": [
+            "Universidad de Alcalá"
+          ],
+          "paper_id": "paper_640cdfdf82edbd472efa",
+          "time": null
+        },
+        {
+          "title": "Efectividad de la Deducción fiscal por eficiencia energética en España: una evaluación de impacto con datos administrativos georreferenciados",
+          "authors": [
+            "Ignacio Moral-Arce"
+          ],
+          "author_ids": [
+            "person_565436a9750fb49a68a3"
+          ],
+          "author_institutions": {
+            "Ignacio Moral-Arce": [
+              "Instituto de Estudios Fiscales"
+            ]
+          },
+          "presenter": "Ignacio Moral-Arce",
+          "discussant": "Rubén Amo Cifuentes",
+          "discussant_institutions": [
+            "Universitat de València (UV) (Valencia/València)"
+          ],
+          "paper_id": "paper_1db740c9763ba0d45d3d",
+          "time": null
+        }
+      ],
+      "chair": "Ignacio Moral-Arce",
+      "chair_institutions": [
+        "Instituto de Estudios Fiscales"
+      ],
+      "date": "2026-05-22",
+      "time": "None - None",
+      "room": "Rector Calixto Valverde",
+      "venue": null,
+      "session_id": "session_2e73bdb6ae9c23b41713"
+    },
+    {
+      "session_title": "DOCENCIA EN ECONOMÍA PÚBLICA (ESPAÑOL)",
+      "papers": [
+        {
+          "title": "Tutores de inteligencia artificial en la docencia de la fiscalidad empresarial: aprendizaje, rendimiento académico y detección crítica de errores",
+          "authors": [
+            "María del Carmen Rodado"
+          ],
+          "author_ids": [
+            "person_b0b0dbacf68caa553be8"
+          ],
+          "author_institutions": {
+            "María del Carmen Rodado": [
+              "Univ. Rey Juan Carlos"
+            ]
+          },
+          "presenter": "María del Carmen Rodado",
+          "discussant": "Antonio Jesus Sanchez Fuentes",
+          "discussant_institutions": [
+            "Instituto Complutense Estudios Internacionales (ICEI-UCM)"
+          ],
+          "paper_id": "paper_dd8fb628f6ac0c2a36e2",
+          "time": null
+        },
+        {
+          "title": "UNA PROPUESTA DOCENTE INTEGRADORA PARA LA ENSEÑANZA DE LA FISCALIDAD EN EL DOBLE GRADO DE ECONOMIA Y MATEMATICA",
+          "authors": [
+            "Antonio Jesus Sanchez Fuentes"
+          ],
+          "author_ids": [
+            "person_29bc66c9696d06f0edde"
+          ],
+          "author_institutions": {
+            "Antonio Jesus Sanchez Fuentes": [
+              "Instituto Complutense Estudios Internacionales (ICEI-UCM)"
+            ]
+          },
+          "presenter": "Antonio Jesus Sanchez Fuentes",
+          "discussant": "María del Carmen Rodado",
+          "discussant_institutions": [
+            "Univ. Rey Juan Carlos"
+          ],
+          "paper_id": "paper_0752e9b6d8ae4f2da04d",
+          "time": null
+        },
+        {
+          "title": "Del uso instrumental a la competencia crítica: Impacto de una intervención docente guiada sobre el uso de IA generativa en estudiantes universitarios",
+          "authors": [
+            "Antonio Jesus Sanchez Fuentes"
+          ],
+          "author_ids": [
+            "person_29bc66c9696d06f0edde"
+          ],
+          "author_institutions": {
+            "Antonio Jesus Sanchez Fuentes": [
+              "Instituto Complutense Estudios Internacionales (ICEI-UCM)"
+            ]
+          },
+          "presenter": "Antonio Jesus Sanchez Fuentes",
+          "discussant": "Jose Carlos Vides Gonzalez",
+          "discussant_institutions": [
+            "Universidad de Sevilla"
+          ],
+          "paper_id": "paper_b948a64fffc2378dd775",
+          "time": null
+        }
+      ],
+      "chair": "Antonio Jesus Sanchez Fuentes",
+      "chair_institutions": [
+        "Instituto Complutense Estudios Internacionales (ICEI-UCM)"
+      ],
+      "date": "2026-05-22",
+      "time": "None - None",
+      "room": "Rey Felipe II",
+      "venue": null,
+      "session_id": "session_c528b319d33da7e13888"
+    },
+    {
+      "session_title": "INEQUALITY OF OPPORTUNITY AND REDISTRIBUTIVE POLICIES (ENGLISH)",
+      "papers": [
+        {
+          "title": "Willingness to compensate for unequal circumstances and effort: Evidence based on an experimental questionnaire",
+          "authors": [
+            "Xavier Ramos"
+          ],
+          "author_ids": [
+            "person_13a9711806be26fb845e"
+          ],
+          "author_institutions": {
+            "Xavier Ramos": [
+              "Universitat Autònoma de Barcelona"
+            ]
+          },
+          "presenter": "Xavier Ramos",
+          "discussant": "Diego Muñoz Higueras",
+          "discussant_institutions": [
+            "Universidad de Valencia"
+          ],
+          "paper_id": "paper_a6f922c3a329908983ea",
+          "time": null
+        },
+        {
+          "title": "Inequality of opportunity: An analysis based on twins",
+          "authors": [
+            "Juan Gabriel Rodríguez"
+          ],
+          "author_ids": [
+            "person_3501ab38b66ec5e64033"
+          ],
+          "author_institutions": {
+            "Juan Gabriel Rodríguez": [
+              "Universidad Complutense de Madrid"
+            ]
+          },
+          "presenter": "Juan Gabriel Rodríguez",
+          "discussant": "Xavier Ramos",
+          "discussant_institutions": [
+            "Universitat Autònoma de Barcelona"
+          ],
+          "paper_id": "paper_78f2eff5489cfdf5085f",
+          "time": null
+        },
+        {
+          "title": "Non-take-up and In-work Poverty Reduction: The Case of the Working Family Payment",
+          "authors": [
+            "Diego Muñoz Higueras"
+          ],
+          "author_ids": [
+            "person_44499a3180b4823e5443"
+          ],
+          "author_institutions": {
+            "Diego Muñoz Higueras": [
+              "Universidad de Valencia"
+            ]
+          },
+          "presenter": "Diego Muñoz Higueras",
+          "discussant": "Juan Gabriel Rodríguez",
+          "discussant_institutions": [
+            "Universidad Complutense de Madrid"
+          ],
+          "paper_id": "paper_5caa747f482e159ddc47",
+          "time": null
+        }
+      ],
+      "chair": "Juan Gabriel Rodríguez",
+      "chair_institutions": [
+        "Universidad Complutense de Madrid"
+      ],
+      "date": "2026-05-22",
+      "time": "None - None",
+      "room": "Dr. Luis de Mercado",
+      "venue": null,
+      "session_id": "session_5b5cc756c803e1ba46aa"
+    },
+    {
+      "session_title": "DYNAMIC POVERTY, EXCLUSION AND TERRITORY (ENGLISH)",
+      "papers": [
+        {
+          "title": "Intergenerational mobility in Spain: a copula approach",
+          "authors": [
+            "César García-Gómez"
+          ],
+          "author_ids": [
+            "person_9dad6bf54a9d949b9274"
+          ],
+          "author_institutions": {
+            "César García-Gómez": [
+              "University of Valladolid"
+            ]
+          },
+          "presenter": "César García-Gómez",
+          "discussant": "Shaun Da Costa",
+          "discussant_institutions": [
+            "Joint Research Centre"
+          ],
+          "paper_id": "paper_9e09bbb2b324fa05b283",
+          "time": null
+        },
+        {
+          "title": "Is Chronicity Growing? Exploring Intertemporal Poverty in the Spain over Three Decades",
+          "authors": [
+            "Miguel Parra"
+          ],
+          "author_ids": [
+            "person_48706882e95df8a0e872"
+          ],
+          "author_institutions": {
+            "Miguel Parra": [
+              "Universidad de Alcalá"
+            ]
+          },
+          "presenter": "Miguel Parra",
+          "discussant": "César García-Gómez",
+          "discussant_institutions": [
+            "University of Valladolid"
+          ],
+          "paper_id": "paper_f41491e57de32e02e644",
+          "time": null
+        },
+        {
+          "title": "The impact of the COVID-19 pandemic on dynamic poverty across Europe",
+          "authors": [
+            "Shaun Da Costa"
+          ],
+          "author_ids": [
+            "person_b1c33d254e60ee3d8177"
+          ],
+          "author_institutions": {
+            "Shaun Da Costa": [
+              "Joint Research Centre"
+            ]
+          },
+          "presenter": "Shaun Da Costa",
+          "discussant": "Miguel Parra",
+          "discussant_institutions": [
+            "Universidad de Alcalá"
+          ],
+          "paper_id": "paper_9e0b90f9b131a53cf878",
+          "time": null
+        }
+      ],
+      "chair": "Miguel Parra",
+      "chair_institutions": [
+        "Universidad de Alcalá"
+      ],
+      "date": "2026-05-22",
+      "time": "None - None",
+      "room": "Claudio Moyano",
+      "venue": null,
+      "session_id": "session_3b61d7a930e0c9de1a51"
+    },
+    {
+      "session_title": "ECONOMÍA DE LA SALUD (SPANISH)",
+      "papers": [
+        {
+          "title": "Digital Teleconsultation and Primary Care Efficiency: Evidence from a Staggered Rollout and Reinforcement Learning in Catalonia",
+          "authors": [
+            "Toni Mora"
+          ],
+          "author_ids": [
+            "person_e44f53d25e7a62b695c4"
+          ],
+          "author_institutions": {
+            "Toni Mora": [
+              "Universitat Internacional de Catalunya, Fundació Privada"
+            ]
+          },
+          "presenter": "Toni Mora",
+          "discussant": "Manuel Del Campo Villares",
+          "discussant_institutions": [
+            "Universidad de A Coruña"
+          ],
+          "paper_id": "paper_5b69ea2b37eea6986a52",
+          "time": null
+        },
+        {
+          "title": "Economic Determinants of Health Inequality: Evidence from Sub-Saharan Africa",
+          "authors": [
+            "Mercedes Tejería"
+          ],
+          "author_ids": [
+            "person_ab1689e654ca37ab063b"
+          ],
+          "author_institutions": {
+            "Mercedes Tejería": [
+              "Universidad de Cantabria"
+            ]
+          },
+          "presenter": "Mercedes Tejería",
+          "discussant": "Toni Mora",
+          "discussant_institutions": [
+            "Universitat Internacional de Catalunya, Fundació Privada"
+          ],
+          "paper_id": "paper_efbcda61e660249d9d03",
+          "time": null
+        },
+        {
+          "title": "Accesibilidad al servicio farmacéutico en España por Comunidades Autónomas y localización, 2010-2024",
+          "authors": [
+            "Manuel Del Campo Villares"
+          ],
+          "author_ids": [
+            "person_bb6424c3803deac41180"
+          ],
+          "author_institutions": {
+            "Manuel Del Campo Villares": [
+              "Universidad de A Coruña"
+            ]
+          },
+          "presenter": "Manuel Del Campo Villares",
+          "discussant": "Mercedes Tejería",
+          "discussant_institutions": [
+            "Universidad de Cantabria"
+          ],
+          "paper_id": "paper_feefbb61aa5fb1451c23",
+          "time": null
+        }
+      ],
+      "chair": "Manuel Del Campo Villares",
+      "chair_institutions": [
+        "Universidad de A Coruña"
+      ],
+      "date": "2026-05-22",
+      "time": "None - None",
+      "room": "Real Chancillería",
+      "venue": null,
+      "session_id": "session_d07e1fcb0f8da264d183"
+    },
+    {
+      "session_title": "REDISTRIBUTION, FAIRNESS AND TAX POLICY (ENGLISH)",
+      "papers": [
+        {
+          "title": "¿Cuánto importa la renta en la satisfacción declarada? Un análisis para España.",
+          "authors": [
+            "Nuria Badenes Plá"
+          ],
+          "author_ids": [
+            "person_e81baace91f702fd9fb1"
+          ],
+          "author_institutions": {
+            "Nuria Badenes Plá": [
+              "Instituto de Estudios Fiscales"
+            ]
+          },
+          "presenter": "Nuria Badenes Plá",
+          "discussant": "Begoña Cabeza Martínez",
+          "discussant_institutions": [
+            "Joint Research Centre, European Commission"
+          ],
+          "paper_id": "paper_84b3988519ad3f108a75",
+          "time": null
+        },
+        {
+          "title": "Fairness or Self-Interest? An experiment on how communication shapes European views of fairness in the EU asylum relocation system",
+          "authors": [
+            "Begoña Cabeza Martínez"
+          ],
+          "author_ids": [
+            "person_f97a5104fa8e375107dc"
+          ],
+          "author_institutions": {
+            "Begoña Cabeza Martínez": [
+              "Joint Research Centre, European Commission"
+            ]
+          },
+          "presenter": "Begoña Cabeza Martínez",
+          "discussant": "Javier Lera",
+          "discussant_institutions": [
+            "University of Cantabria"
+          ],
+          "paper_id": "paper_6a947d55339daf33302d",
+          "time": null
+        },
+        {
+          "title": "¿Más tipos, más tramos o tipo único? Microsimulación del IRPF español y sus efectos sobre desigualdad y redistribución",
+          "authors": [
+            "Javier Lera"
+          ],
+          "author_ids": [
+            "person_c48c5c0690de5b46cc0f"
+          ],
+          "author_institutions": {
+            "Javier Lera": [
+              "University of Cantabria"
+            ]
+          },
+          "presenter": "Javier Lera",
+          "discussant": "Nuria Badenes Plá",
+          "discussant_institutions": [
+            "Instituto de Estudios Fiscales"
+          ],
+          "paper_id": "paper_89ce52c238a573fe6cc6",
+          "time": null
+        }
+      ],
+      "chair": "Nuria Badenes Plá",
+      "chair_institutions": [
+        "Instituto de Estudios Fiscales"
+      ],
+      "date": "2026-05-22",
+      "time": "None - None",
+      "room": "Rector Calixto Valverde",
+      "venue": null,
+      "session_id": "session_9a036c4ac34aa84a9c34"
+    },
+    {
+      "session_title": "POLÍTICA FISCAL Y SOSTENIBILIDAD DE LA DEUDA (SPANISH)",
+      "papers": [
+        {
+          "title": "Testing public debt sustainability with time-varying volatility: the case of Italy, 1861-2024",
+          "authors": [
+            "Nicola Rubino"
+          ],
+          "author_ids": [
+            "person_28d720bb24e83db73203"
+          ],
+          "author_institutions": {
+            "Nicola Rubino": [
+              "University of Valencia"
+            ]
+          },
+          "presenter": "Nicola Rubino",
+          "discussant": "Ana Laura Imbernó Díaz",
+          "discussant_institutions": [
+            "Universidad de Oviedo"
+          ],
+          "paper_id": "paper_fde395abd8586f28c1ab",
+          "time": null
+        },
+        {
+          "title": "Tax expenditures in the EU: recent trends and new policy challenges",
+          "authors": [
+            "Fidel Picos"
+          ],
+          "author_ids": [
+            "person_3ab8e930c936fb7edf49"
+          ],
+          "author_institutions": {
+            "Fidel Picos": [
+              "JRC-European Commission"
+            ]
+          },
+          "presenter": "Fidel Picos",
+          "discussant": "Inés P. Murillo Huertas",
+          "discussant_institutions": [
+            "Universidad de Extremadura"
+          ],
+          "paper_id": "paper_c189d26cb09c143580da",
+          "time": null
+        },
+        {
+          "title": "Fronteras estocásticas y desempeño macroeconómico: evidencia sobre la ineficiencia relativa de Cuba en relación con América Latina",
+          "authors": [
+            "Ana Laura Imbernó Díaz"
+          ],
+          "author_ids": [
+            "person_26a7a0f832cefb41a2f9"
+          ],
+          "author_institutions": {
+            "Ana Laura Imbernó Díaz": [
+              "Universidad de Oviedo"
+            ]
+          },
+          "presenter": "Ana Laura Imbernó Díaz",
+          "discussant": "Fidel Picos",
+          "discussant_institutions": [
+            "JRC-European Commission"
+          ],
+          "paper_id": "paper_dadac5f668c92945703f",
+          "time": null
+        },
+        {
+          "title": "A Stochastic Approach to Debt Sustainability in EU Countries",
+          "authors": [
+            "Inés P. Murillo Huertas"
+          ],
+          "author_ids": [
+            "person_cea6434c3cb070988fd0"
+          ],
+          "author_institutions": {
+            "Inés P. Murillo Huertas": [
+              "Universidad de Extremadura"
+            ]
+          },
+          "presenter": "Inés P. Murillo Huertas",
+          "discussant": "Nicola Rubino",
+          "discussant_institutions": [
+            "University of Valencia"
+          ],
+          "paper_id": "paper_3114dfeb904df1156a59",
+          "time": null
+        }
+      ],
+      "chair": "Inés P. Murillo Huertas",
+      "chair_institutions": [
+        "Universidad de Extremadura"
+      ],
+      "date": "2026-05-22",
+      "time": "None - None",
+      "room": "Rey Felipe II",
+      "venue": null,
+      "session_id": "session_6813e7f185ef1e667bfa"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Adela Recio",
+      "institution": "Instituto de Estudios Fiscales",
+      "is_presenter": true,
+      "papers": [
+        "Policy and Practice: How Ethiopia’s Legal Marriage Age Requirements Shape Marriage Timing and Spousal Age Differences",
+        "Mecanismos normativos de los permisos de maternidad, paternidad y parentales que generan un uso desigual por parte de madres y padres: Evidencia de 30 países europeos"
+      ],
+      "institution_raw": "Instituto de Estudios Fiscales",
+      "institutions": [
+        "Instituto de Estudios Fiscales"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_5c504f64ed7f764832d8"
+    },
+    {
+      "name": "Aicha Kharazi",
+      "institution": "University of Warwick",
+      "is_presenter": true,
+      "papers": [
+        "Minimum Wage and Labour Market Dynamics in Pakistan",
+        "Sectoral and Distributional Patterns of the Gender Wage Gap in Tourism: Strategic Evidence to Drive Transformative Equality Policies in Spain"
+      ],
+      "institution_raw": "University of Warwick",
+      "institutions": [
+        "University of Warwick"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_b8cf6aa34d22acb2013f"
+    },
+    {
+      "name": "Alejandro Esteller-Moré",
+      "institution": "University of Barcelona-IEB",
+      "is_presenter": true,
+      "papers": [
+        "Radiografía del cumplimiento fiscal en España (2003-2022): Un análisis de la brecha fiscal en el IRPF",
+        "How Much Net Wealth Tax Enforcement?"
+      ],
+      "institution_raw": "University of Barcelona-IEB",
+      "institutions": [
+        "University of Barcelona-IEB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_578d9b3dd34b8db8c951"
+    },
+    {
+      "name": "Alfonso Moral",
+      "institution": "University of Valladolid",
+      "is_presenter": true,
+      "papers": [
+        "Hacia un nuevo diseño de la política familiar española: evaluación de reformas con policy swaps en EUROMOD",
+        "Efectos de un subsidio especial por desempleo en los mercados de trabajo locales: un enfoque de evaluación de impacto."
+      ],
+      "institution_raw": "University of Valladolid",
+      "institutions": [
+        "University of Valladolid"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_f66f6e2917159321593a"
+    },
+    {
+      "name": "Ana Herrero",
+      "institution": "UNED",
+      "is_presenter": true,
+      "papers": [
+        "Determinantes del gasto en servicios sociales en el ámbito local español: un análisis empírico",
+        "From a Safety Net to a Wage Subsidy: The Poverty Effects of Extending Minimum Income Through an IWB",
+        "El diablo está en los detalles. Estimación del fraude en el IRPF de empresarios y profesionales en función de su régimen de tributación",
+        "Is the Tax Consensus Heading for Bump or a Cliff? The Current Generational Divide in Spaniards´ Tax Attitudes"
+      ],
+      "institution_raw": "UNED",
+      "institutions": [
+        "UNED"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_d6f07d4aa8d81c824b5f"
+    },
+    {
+      "name": "Ana Laura Imbernó Díaz",
+      "institution": "Universidad de Oviedo",
+      "is_presenter": true,
+      "papers": [
+        "Testing public debt sustainability with time-varying volatility: the case of Italy, 1861-2024",
+        "Fronteras estocásticas y desempeño macroeconómico: evidencia sobre la ineficiencia relativa de Cuba en relación con América Latina"
+      ],
+      "institution_raw": "Universidad de Oviedo",
+      "institutions": [
+        "Universidad de Oviedo"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_26a7a0f832cefb41a2f9"
+    },
+    {
+      "name": "Ana Muñoz-Fernández",
+      "institution": "Universidad de Malaga",
+      "is_presenter": true,
+      "papers": [
+        "School Segregation in Europe by Immigrant Status: Does the Distribution of Resources Exacerbate its Effects?",
+        "Income Convergence Across Municipalities in the Province of Malaga"
+      ],
+      "institution_raw": "Universidad de Malaga",
+      "institutions": [
+        "Universidad de Malaga"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_d0d21874e5d2a782fbdb"
+    },
+    {
+      "name": "Ana Rodríguez Álvarez",
+      "institution": "Universidad de Oviedo",
+      "is_presenter": true,
+      "papers": [
+        "Is Spain’s Energy Voucher Lighting the Way for the Poor? A Microeconomic Evaluation of the Bono Social Eléctrico",
+        "Determinantes del gasto en servicios sociales en el ámbito local español: un análisis empírico"
+      ],
+      "institution_raw": "Universidad de Oviedo",
+      "institutions": [
+        "Universidad de Oviedo"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_5520985cd146248473ad"
+    },
+    {
+      "name": "André Teixeira",
+      "institution": "ISCTE Business School",
+      "is_presenter": true,
+      "papers": [
+        "Long-run fiscal multipliers: a model averaging approach",
+        "Do Fiscal Consolidations Make Banks Safer or Riskier?"
+      ],
+      "institution_raw": "ISCTE Business School",
+      "institutions": [
+        "ISCTE Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_27ff88b03489fd315f99"
+    },
+    {
+      "name": "Antonio Cutanda",
+      "institution": "Universidad de Valencia",
+      "is_presenter": true,
+      "papers": [
+        "THE IMPACT OF POPULATION AGEING ON CONSUMPTION IN SPAIN: REVISITING THE RETIREMENT-CONSUMPTION PUZZLE",
+        "Market and Operational Risk in Complementary Pension Plans: An Empirical Decomposition of Net Asset Value Volatility"
+      ],
+      "institution_raw": "Universidad de Valencia",
+      "institutions": [
+        "Universidad de Valencia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_3b0a1066e12cab85d228"
+    },
+    {
+      "name": "Antonio Jesus Sanchez Fuentes",
+      "institution": "Instituto Complutense Estudios Internacionales (ICEI-UCM)",
+      "is_presenter": true,
+      "papers": [
+        "Mecanismos normativos de los permisos de maternidad, paternidad y parentales que generan un uso desigual por parte de madres y padres: Evidencia de 30 países europeos",
+        "Motherhood as a mediator of gender labor market gaps dynamics: evidence from Spain using an agnostic multivariate causal approach",
+        "Tutores de inteligencia artificial en la docencia de la fiscalidad empresarial: aprendizaje, rendimiento académico y detección crítica de errores",
+        "UNA PROPUESTA DOCENTE INTEGRADORA PARA LA ENSEÑANZA DE LA FISCALIDAD EN EL DOBLE GRADO DE ECONOMIA Y MATEMATICA",
+        "Del uso instrumental a la competencia crítica: Impacto de una intervención docente guiada sobre el uso de IA generativa en estudiantes universitarios"
+      ],
+      "institution_raw": "Instituto Complutense Estudios Internacionales (ICEI-UCM)",
+      "institutions": [
+        "Instituto Complutense Estudios Internacionales (ICEI-UCM)"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_29bc66c9696d06f0edde"
+    },
+    {
+      "name": "Begona Cueto",
+      "institution": "University of Oviedo",
+      "is_presenter": true,
+      "papers": [
+        "Evaluación de las acciones de orientación laboral en Asturias",
+        "Una propuesta de Complemento Salarial para España. Efectos sobre la Oferta Laboral"
+      ],
+      "institution_raw": "University of Oviedo",
+      "institutions": [
+        "University of Oviedo"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_e7a4897df8075d4e8a1a"
+    },
+    {
+      "name": "Begoña Cabeza Martínez",
+      "institution": "Joint Research Centre, European Commission",
+      "is_presenter": true,
+      "papers": [
+        "¿Cuánto importa la renta en la satisfacción declarada? Un análisis para España.",
+        "Fairness or Self-Interest? An experiment on how communication shapes European views of fairness in the EU asylum relocation system"
+      ],
+      "institution_raw": "Joint Research Centre, European Commission",
+      "institutions": [
+        "Joint Research Centre, European Commission"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_f97a5104fa8e375107dc"
+    },
+    {
+      "name": "Bárbara López",
+      "institution": "Universidad de Valencia",
+      "is_presenter": true,
+      "papers": [
+        "Una propuesta de Complemento Salarial para España. Efectos sobre la Oferta Laboral",
+        "Unemployment Benefits for the Self-Employed and Future Job Quality: An Impact Evaluation"
+      ],
+      "institution_raw": "Universidad de Valencia",
+      "institutions": [
+        "Universidad de Valencia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_c653c06a7b13c3e4a574"
+    },
+    {
+      "name": "Carlos Victoria-Lanzon",
+      "institution": "Universidad Complutense de Madrid",
+      "is_presenter": true,
+      "papers": [
+        "Competition Pressure and Firms’ Innovation: Global Evidence",
+        "What drives fiscal partisanship? Evidence from Spanish local elections"
+      ],
+      "institution_raw": "Universidad Complutense de Madrid",
+      "institutions": [
+        "Universidad Complutense de Madrid"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_fdb3a47b2fd2bc968d3d"
+    },
+    {
+      "name": "Celia Melguizo",
+      "institution": "Universitat de Valencia",
+      "is_presenter": true,
+      "papers": [
+        "The effectiveness of the regional Spanish fiscal policy on employment and inequality",
+        "What drives fiscal partisanship? Evidence from Spanish local elections"
+      ],
+      "institution_raw": "Universitat de Valencia",
+      "institutions": [
+        "Universitat de Valencia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_eb0022f12902f8d3359b"
+    },
+    {
+      "name": "César García-Gómez",
+      "institution": "University of Valladolid",
+      "is_presenter": true,
+      "papers": [
+        "Intergenerational mobility in Spain: a copula approach",
+        "Is Chronicity Growing? Exploring Intertemporal Poverty in the Spain over Three Decades"
+      ],
+      "institution_raw": "University of Valladolid",
+      "institutions": [
+        "University of Valladolid"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_9dad6bf54a9d949b9274"
+    },
+    {
+      "name": "Daniel Montolio",
+      "institution": "University of Barcelona, IEB",
+      "is_presenter": true,
+      "papers": [
+        "Minimum Wage and Labour Market Dynamics in Pakistan",
+        "Dual Vocational Education and Crime"
+      ],
+      "institution_raw": "University of Barcelona, IEB",
+      "institutions": [
+        "University of Barcelona, IEB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_3af87de56511786ef38b"
+    },
+    {
+      "name": "Diego Martinez-Lopez",
+      "institution": "Pablo Olavide University at Seville",
+      "is_presenter": true,
+      "papers": [
+        "El saldo estructural de las Comunidades Autónomas, 2023-2024",
+        "Más nivelación y menos modulación: Lecciones de la reforma de la financiación autonómica"
+      ],
+      "institution_raw": "Pablo Olavide University at Seville",
+      "institutions": [
+        "Pablo Olavide University at Seville"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_5dc06068c2f995cae9d5"
+    },
+    {
+      "name": "Diego Muñoz Higueras",
+      "institution": "Universidad de Valencia",
+      "is_presenter": true,
+      "papers": [
+        "Integración del Panel de Hogares en EUROMOD",
+        "Efectos de un subsidio especial por desempleo en los mercados de trabajo locales: un enfoque de evaluación de impacto.",
+        "Willingness to compensate for unequal circumstances and effort: Evidence based on an experimental questionnaire",
+        "Non-take-up and In-work Poverty Reduction: The Case of the Working Family Payment"
+      ],
+      "institution_raw": "Universidad de Valencia",
+      "institutions": [
+        "Universidad de Valencia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_44499a3180b4823e5443"
+    },
+    {
+      "name": "Elena Del Rey",
+      "institution": "University of Girona",
+      "is_presenter": true,
+      "papers": [
+        "The Macroeconomic Effects of Defence Expenditure: Evidence from Spain",
+        "Optimal fiscal policy in the presence of consumption externalities: The case for a Universal Basic Income?"
+      ],
+      "institution_raw": "University of Girona",
+      "institutions": [
+        "University of Girona"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_8026f19d7d937b58542b"
+    },
+    {
+      "name": "Emmanuel Duodu",
+      "institution": "University of Alicante",
+      "is_presenter": true,
+      "papers": [
+        "Competition Pressure and Firms’ Innovation: Global Evidence",
+        "JUMPING WITHOUT PARACHUTES. REVOLVING DOORS AND POLITICAL INCENTIVES"
+      ],
+      "institution_raw": "University of Alicante",
+      "institutions": [
+        "University of Alicante"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_b5ab577f22d21e7f6b7d"
+    },
+    {
+      "name": "Enrique López-Bazo",
+      "institution": "AQR, University of Barcelona",
+      "is_presenter": true,
+      "papers": [
+        "Climate Sensitivity and Public Bike-Sharing Demand in Urban Areas: Evidence from Seville Using Self-Organizing Maps",
+        "Low-cost import competition, innovation outcomes, and regional manufacturing specialization: Evidence from China’s imports in Spain."
+      ],
+      "institution_raw": "AQR, University of Barcelona",
+      "institutions": [
+        "AQR, University of Barcelona"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_2e67ad950a590dfa53d7"
+    },
+    {
+      "name": "Fernando Rodrigo Sauco",
+      "institution": "Universidad de Zaragoza",
+      "is_presenter": true,
+      "papers": [
+        "How Much Net Wealth Tax Enforcement?",
+        "El diablo está en los detalles. Estimación del fraude en el IRPF de empresarios y profesionales en función de su régimen de tributación"
+      ],
+      "institution_raw": "Universidad de Zaragoza",
+      "institutions": [
+        "Universidad de Zaragoza"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_c41c6123fd6dec25a8b9"
+    },
+    {
+      "name": "Fidel Picos",
+      "institution": "JRC-European Commission",
+      "is_presenter": true,
+      "papers": [
+        "Tax expenditures in the EU: recent trends and new policy challenges",
+        "Fronteras estocásticas y desempeño macroeconómico: evidencia sobre la ineficiencia relativa de Cuba en relación con América Latina"
+      ],
+      "institution_raw": "JRC-European Commission",
+      "institutions": [
+        "JRC-European Commission"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_3ab8e930c936fb7edf49"
+    },
+    {
+      "name": "Francisco Cabo",
+      "institution": "Universidad de Valladolid",
+      "is_presenter": true,
+      "papers": [
+        "EL ÍNDICE DE ECOINNOVACIÓN FISCAL PARA LOS PAÍSES DE LA UNIÓN EUROPEA",
+        "Environmental regulation and green reputation: tax evasion versus greenwashing"
+      ],
+      "institution_raw": "Universidad de Valladolid",
+      "institutions": [
+        "Universidad de Valladolid"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_7aad4940cd15ec2fc8c2"
+    },
+    {
+      "name": "Francisco García Rodríguez",
+      "institution": "Universidad de Alcalá",
+      "is_presenter": true,
+      "papers": [
+        "Demographic Aging and the Timing of Inheritances",
+        "Cuentas generacionales de los miembros de los hogares, 2022 (Cuentas Nacionales de Transferencia para España)",
+        "Progressivity and Redistribution of Wealth Taxation in Spain: a Microsimulation Analysis using Tax Register Data",
+        "Efectos de las reformas del Impuesto sobre Sucesiones y Donaciones sobre el comportamiento de los contribuyentes en la Comunitat Valenciana"
+      ],
+      "institution_raw": "Universidad de Alcalá",
+      "institutions": [
+        "Universidad de Alcalá"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_7a404896ed36934a58ba"
+    },
+    {
+      "name": "Francisco Labarca Trucios",
+      "institution": "Universidad Rey Juan Carlos",
+      "is_presenter": true,
+      "papers": [
+        "Solar rebound: does PV help decarbonize the house ?",
+        "Is ESG Performance Relevant for Market Valuation? A Comparative Analysis Between Chile and Spain"
+      ],
+      "institution_raw": "Universidad Rey Juan Carlos",
+      "institutions": [
+        "Universidad Rey Juan Carlos"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_0d3cdc957ba05cfa2866"
+    },
+    {
+      "name": "Fátima Espinosa-Casero",
+      "institution": "Universidad de Valladolid",
+      "is_presenter": true,
+      "papers": [
+        "Who Benefits from R&D Tax Incentives? Micro-Evidence from Colombia",
+        "A Counterfactual Evaluation of the Spanish Youth Culture Voucher"
+      ],
+      "institution_raw": "Universidad de Valladolid",
+      "institutions": [
+        "Universidad de Valladolid"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_2139cb4c458820a6cace"
+    },
+    {
+      "name": "Georgina Solaz Moreno",
+      "institution": "Universitat de València",
+      "is_presenter": true,
+      "papers": [
+        "Hacia un nuevo diseño de la política familiar española: evaluación de reformas con policy swaps en EUROMOD",
+        "Do Migrants Pay Their Way? A Net Fiscal Analysis for Germany"
+      ],
+      "institution_raw": "Universitat de València",
+      "institutions": [
+        "Universitat de València"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_a8ccfbeab545fa456ccb"
+    },
+    {
+      "name": "Hugo Quiñones Pinilla",
+      "institution": "Universidad Complutense de Madrid",
+      "is_presenter": true,
+      "papers": [
+        "What Does Fiscal Policy Do in Spain? Evidence from an Expost-Narrative Identification of a SVAR Model",
+        "Designing a Counter-Cyclical Fiscal Stabilisation Mechanism for Spanish Autonomous Communities."
+      ],
+      "institution_raw": "Universidad Complutense de Madrid",
+      "institutions": [
+        "Universidad Complutense de Madrid"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_47abdae1b29475fe0f97"
+    },
+    {
+      "name": "Idoia Zabaleta",
+      "institution": "UPNA",
+      "is_presenter": true,
+      "papers": [
+        "EL ÍNDICE DE ECOINNOVACIÓN FISCAL PARA LOS PAÍSES DE LA UNIÓN EUROPEA",
+        "Reto de la Actuación Pública ante los Riesgos Medioambientales"
+      ],
+      "institution_raw": "UPNA",
+      "institutions": [
+        "UPNA"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_4ce06d62b3386b42f7db"
+    },
+    {
+      "name": "Ignacio Moral-Arce",
+      "institution": "Instituto de Estudios Fiscales",
+      "is_presenter": true,
+      "papers": [
+        "Progressivity and Redistribution of Wealth Taxation in Spain: a Microsimulation Analysis using Tax Register Data",
+        "Efectividad de la Deducción fiscal por eficiencia energética en España: una evaluación de impacto con datos administrativos georreferenciados"
+      ],
+      "institution_raw": "Instituto de Estudios Fiscales",
+      "institutions": [
+        "Instituto de Estudios Fiscales"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_565436a9750fb49a68a3"
+    },
+    {
+      "name": "Inés P. Murillo Huertas",
+      "institution": "Universidad de Extremadura",
+      "is_presenter": true,
+      "papers": [
+        "Tax expenditures in the EU: recent trends and new policy challenges",
+        "A Stochastic Approach to Debt Sustainability in EU Countries"
+      ],
+      "institution_raw": "Universidad de Extremadura",
+      "institutions": [
+        "Universidad de Extremadura"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_cea6434c3cb070988fd0"
+    },
+    {
+      "name": "Ivet del Sol Alonso",
+      "institution": "Universitat de Valencia",
+      "is_presenter": true,
+      "papers": [
+        "Selection of innovation projects for the consolidation of the business value chain in the Valencian Community",
+        "Loser’s rule: Much ado about nothing",
+        "Who Benefits from R&D Tax Incentives? Micro-Evidence from Colombia",
+        "A Counterfactual Evaluation of the Spanish Youth Culture Voucher"
+      ],
+      "institution_raw": "Universitat de Valencia",
+      "institutions": [
+        "Universitat de Valencia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_90391d01cafdeacb3843"
+    },
+    {
+      "name": "Iván Medrano Escalada",
+      "institution": "Universidad de Zaragoza",
+      "is_presenter": true,
+      "papers": [
+        "Long-run fiscal multipliers: a model averaging approach",
+        "Designing a Counter-Cyclical Fiscal Stabilisation Mechanism for Spanish Autonomous Communities."
+      ],
+      "institution_raw": "Universidad de Zaragoza",
+      "institutions": [
+        "Universidad de Zaragoza"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_57bfff418de4eb29b43d"
+    },
+    {
+      "name": "Jaime Vallés-Giménez",
+      "institution": "Universidad de Zaragoza",
+      "is_presenter": true,
+      "papers": [
+        "Radiografía del cumplimiento fiscal en España (2003-2022): Un análisis de la brecha fiscal en el IRPF",
+        "Is the Tax Consensus Heading for Bump or a Cliff? The Current Generational Divide in Spaniards´ Tax Attitudes"
+      ],
+      "institution_raw": "Universidad de Zaragoza",
+      "institutions": [
+        "Universidad de Zaragoza"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_e3e219c56ba37797b730"
+    },
+    {
+      "name": "Javier Ferri",
+      "institution": "University of Valencia",
+      "is_presenter": true,
+      "papers": [
+        "Bonded Together? Welfare and Stability in a Monetary Union with Core-Periphery Preference Convergence",
+        "Optimal fiscal policy in the presence of consumption externalities: The case for a Universal Basic Income?"
+      ],
+      "institution_raw": "University of Valencia",
+      "institutions": [
+        "University of Valencia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_690b73313c830f5de654"
+    },
+    {
+      "name": "Javier Garcia-Rodriguez",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Do Fiscal Consolidations Make Banks Safer or Riskier?",
+        "What Does Fiscal Policy Do in Spain? Evidence from an Expost-Narrative Identification of a SVAR Model"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_6259ff8f94135f8476d0"
+    },
+    {
+      "name": "Javier Lera",
+      "institution": "University of Cantabria",
+      "is_presenter": true,
+      "papers": [
+        "Fairness or Self-Interest? An experiment on how communication shapes European views of fairness in the EU asylum relocation system",
+        "¿Más tipos, más tramos o tipo único? Microsimulación del IRPF español y sus efectos sobre desigualdad y redistribución"
+      ],
+      "institution_raw": "University of Cantabria",
+      "institutions": [
+        "University of Cantabria"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_c48c5c0690de5b46cc0f"
+    },
+    {
+      "name": "Javier Martín-Román",
+      "institution": "UNED",
+      "is_presenter": true,
+      "papers": [
+        "Is Spain’s Energy Voucher Lighting the Way for the Poor? A Microeconomic Evaluation of the Bono Social Eléctrico",
+        "From a Safety Net to a Wage Subsidy: The Poverty Effects of Extending Minimum Income Through an IWB"
+      ],
+      "institution_raw": "UNED",
+      "institutions": [
+        "UNED"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_4feead0e0c7b332295af"
+    },
+    {
+      "name": "Jesús Pérez-Mayo",
+      "institution": "University of Extremadura",
+      "is_presenter": true,
+      "papers": [
+        "Exclusión social como interacción: cuando el lugar de residencia modifica el riesgo personal",
+        "Nueva evidencia sobre la pobreza multidimensional en España"
+      ],
+      "institution_raw": "University of Extremadura",
+      "institutions": [
+        "University of Extremadura"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_ae954ef7aadb8120ac5f"
+    },
+    {
+      "name": "Joan Mut Benitez",
+      "institution": "Universidad Complutense de Madrid",
+      "is_presenter": true,
+      "papers": [
+        "NEW TECHNOLOGIES AND THE RISE OF WAGE INEQUALITY",
+        "Job Polarization and wage inequality in Europe: Not even close"
+      ],
+      "institution_raw": "Universidad Complutense de Madrid",
+      "institutions": [
+        "Universidad Complutense de Madrid"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_00c04cd8751ee95488f8"
+    },
+    {
+      "name": "Jordi Rosell",
+      "institution": "Universitat de Girona",
+      "is_presenter": true,
+      "papers": [
+        "Does shrub-clearing reduce wildfires? A quasi-experimental approach in Spanish mid-mountain areas",
+        "Is ESG Performance Relevant for Market Valuation? A Comparative Analysis Between Chile and Spain"
+      ],
+      "institution_raw": "Universitat de Girona",
+      "institutions": [
+        "Universitat de Girona"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_9429303269d830ab92d9"
+    },
+    {
+      "name": "Jorge Onrubia-Fernandez",
+      "institution": "Universidad Complutense de Madrid",
+      "is_presenter": true,
+      "papers": [
+        "Intergenerational private transfers in European households: Evidence from the Great Recession",
+        "Cuentas generacionales de los miembros de los hogares, 2022 (Cuentas Nacionales de Transferencia para España)"
+      ],
+      "institution_raw": "Universidad Complutense de Madrid",
+      "institutions": [
+        "Universidad Complutense de Madrid"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_5bf0fbc6f3783a217973"
+    },
+    {
+      "name": "Jose Carlos Vides Gonzalez",
+      "institution": "Universidad de Sevilla",
+      "is_presenter": true,
+      "papers": [
+        "Climate Sensitivity and Public Bike-Sharing Demand in Urban Areas: Evidence from Seville Using Self-Organizing Maps",
+        "La fórmula de la eficiencia: análisis del diseño óptimo de las subvenciones al transporte público urbano",
+        "Del uso instrumental a la competencia crítica: Impacto de una intervención docente guiada sobre el uso de IA generativa en estudiantes universitarios"
+      ],
+      "institution_raw": "Universidad de Sevilla",
+      "institutions": [
+        "Universidad de Sevilla"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_c893530b9a367a5f98bd"
+    },
+    {
+      "name": "José Espinoza-Delgado",
+      "institution": "National University of Distance Education",
+      "is_presenter": true,
+      "papers": [
+        "Exclusión social como interacción: cuando el lugar de residencia modifica el riesgo personal",
+        "Más de la mitad de los niños nutricionalmente privados en los países en desarrollo no vive en hogares IPM-severamente pobres"
+      ],
+      "institution_raw": "National University of Distance Education",
+      "institutions": [
+        "National University of Distance Education"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_5a4b218e93557949fd58"
+    },
+    {
+      "name": "José Guillermo Rodríguez Sánchez de la Nieta",
+      "institution": "UNIVERSIDAD DE CASTILLA- LA MANCHA",
+      "is_presenter": true,
+      "papers": [
+        "Más nivelación y menos modulación: Lecciones de la reforma de la financiación autonómica",
+        "Criterios operativos de equidad para el Sistema de Financiación Autonómica con aplicación a la nueva propuesta de reforma"
+      ],
+      "institution_raw": "UNIVERSIDAD DE CASTILLA- LA MANCHA",
+      "institutions": [
+        "UNIVERSIDAD DE CASTILLA- LA MANCHA"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_79d020aef7e3a3aa0159"
+    },
+    {
+      "name": "Juan Gabriel Rodríguez",
+      "institution": "Universidad Complutense de Madrid",
+      "is_presenter": true,
+      "papers": [
+        "Inequality of opportunity: An analysis based on twins",
+        "Non-take-up and In-work Poverty Reduction: The Case of the Working Family Payment"
+      ],
+      "institution_raw": "Universidad Complutense de Madrid",
+      "institutions": [
+        "Universidad Complutense de Madrid"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_3501ab38b66ec5e64033"
+    },
+    {
+      "name": "Kwabena Nkansah",
+      "institution": "University of Alicante",
+      "is_presenter": true,
+      "papers": [
+        "Policy and Practice: How Ethiopia’s Legal Marriage Age Requirements Shape Marriage Timing and Spousal Age Differences",
+        "Motherhood as a mediator of gender labor market gaps dynamics: evidence from Spain using an agnostic multivariate causal approach"
+      ],
+      "institution_raw": "University of Alicante",
+      "institutions": [
+        "University of Alicante"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_df0c47dcd2655b1476a0"
+    },
+    {
+      "name": "Manuel Alvarez Rodriguez",
+      "institution": "UCM",
+      "is_presenter": false,
+      "papers": [
+        "THE IMPACT OF POPULATION AGEING ON CONSUMPTION IN SPAIN: REVISITING THE RETIREMENT-CONSUMPTION PUZZLE"
+      ],
+      "institution_raw": "UCM",
+      "institutions": [
+        "UCM"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_70fd51546d8978e3301d"
+    },
+    {
+      "name": "Manuel Del Campo Villares",
+      "institution": "Universidad de A Coruña",
+      "is_presenter": true,
+      "papers": [
+        "Digital Teleconsultation and Primary Care Efficiency: Evidence from a Staggered Rollout and Reinforcement Learning in Catalonia",
+        "Accesibilidad al servicio farmacéutico en España por Comunidades Autónomas y localización, 2010-2024"
+      ],
+      "institution_raw": "Universidad de A Coruña",
+      "institutions": [
+        "Universidad de A Coruña"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_bb6424c3803deac41180"
+    },
+    {
+      "name": "Manuel Álvarez Rodríguez",
+      "institution": "Universidad Complutense de Madrid",
+      "is_presenter": true,
+      "papers": [
+        "Market and Operational Risk in Complementary Pension Plans: An Empirical Decomposition of Net Asset Value Volatility"
+      ],
+      "institution_raw": "Universidad Complutense de Madrid",
+      "institutions": [
+        "Universidad Complutense de Madrid"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_5af967d9241df848fa65"
+    },
+    {
+      "name": "Marina Marfil Cotilla",
+      "institution": "Universidad de Valencia",
+      "is_presenter": true,
+      "papers": [
+        "The Macroeconomics of Gender Equality: Reducing Wage Gaps in a Developing Economy",
+        "Sectoral and Distributional Patterns of the Gender Wage Gap in Tourism: Strategic Evidence to Drive Transformative Equality Policies in Spain"
+      ],
+      "institution_raw": "Universidad de Valencia",
+      "institutions": [
+        "Universidad de Valencia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_b07a5b69bd8a4fa4f869"
+    },
+    {
+      "name": "Mario Alloza",
+      "institution": "Bank of Spain",
+      "is_presenter": true,
+      "papers": [
+        "Bonded Together? Welfare and Stability in a Monetary Union with Core-Periphery Preference Convergence",
+        "The Macroeconomic Effects of Defence Expenditure: Evidence from Spain"
+      ],
+      "institution_raw": "Bank of Spain",
+      "institutions": [
+        "Bank of Spain"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_ec18955af2bf68bf7f36"
+    },
+    {
+      "name": "Marta Roig Casanova",
+      "institution": "University of Valencia",
+      "is_presenter": true,
+      "papers": [
+        "To which extent can the Social Climate Fund mitigate the distributional effects of the Emission Trading System 2?",
+        "Reto de la Actuación Pública ante los Riesgos Medioambientales"
+      ],
+      "institution_raw": "University of Valencia",
+      "institutions": [
+        "University of Valencia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_a448d4bb6ca950cb754d"
+    },
+    {
+      "name": "María del Carmen Rodado",
+      "institution": "Univ. Rey Juan Carlos",
+      "is_presenter": true,
+      "papers": [
+        "Tutores de inteligencia artificial en la docencia de la fiscalidad empresarial: aprendizaje, rendimiento académico y detección crítica de errores",
+        "UNA PROPUESTA DOCENTE INTEGRADORA PARA LA ENSEÑANZA DE LA FISCALIDAD EN EL DOBLE GRADO DE ECONOMIA Y MATEMATICA"
+      ],
+      "institution_raw": "Univ. Rey Juan Carlos",
+      "institutions": [
+        "Univ. Rey Juan Carlos"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_b0b0dbacf68caa553be8"
+    },
+    {
+      "name": "Matteo Gamalerio",
+      "institution": "University of Barcelona",
+      "is_presenter": true,
+      "papers": [
+        "The effectiveness of the regional Spanish fiscal policy on employment and inequality",
+        "JUMPING WITHOUT PARACHUTES. REVOLVING DOORS AND POLITICAL INCENTIVES"
+      ],
+      "institution_raw": "University of Barcelona",
+      "institutions": [
+        "University of Barcelona"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_653c372f0b8a021aae62"
+    },
+    {
+      "name": "Mercedes Prieto-Alaiz",
+      "institution": "University of Valladolid",
+      "is_presenter": true,
+      "papers": [
+        "Más de la mitad de los niños nutricionalmente privados en los países en desarrollo no vive en hogares IPM-severamente pobres",
+        "Nueva evidencia sobre la pobreza multidimensional en España"
+      ],
+      "institution_raw": "University of Valladolid",
+      "institutions": [
+        "University of Valladolid"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_7832a2b7e1e771e19190"
+    },
+    {
+      "name": "Mercedes Tejería",
+      "institution": "Universidad de Cantabria",
+      "is_presenter": true,
+      "papers": [
+        "Economic Determinants of Health Inequality: Evidence from Sub-Saharan Africa",
+        "Accesibilidad al servicio farmacéutico en España por Comunidades Autónomas y localización, 2010-2024"
+      ],
+      "institution_raw": "Universidad de Cantabria",
+      "institutions": [
+        "Universidad de Cantabria"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_ab1689e654ca37ab063b"
+    },
+    {
+      "name": "Michael Christl",
+      "institution": "Universidad Loyola Andalucia",
+      "is_presenter": true,
+      "papers": [
+        "Integración del Panel de Hogares en EUROMOD",
+        "Do Migrants Pay Their Way? A Net Fiscal Analysis for Germany"
+      ],
+      "institution_raw": "Universidad Loyola Andalucia",
+      "institutions": [
+        "Universidad Loyola Andalucia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_fa3bc80e51773ef516e2"
+    },
+    {
+      "name": "Miguel Diaz Salazar",
+      "institution": "Universidad Complutense Madrid",
+      "is_presenter": true,
+      "papers": [
+        "Gender norms and parents' employment characteristics in Europe",
+        "Designing Gender-Balanced Evaluation Committees with AI"
+      ],
+      "institution_raw": "Universidad Complutense Madrid",
+      "institutions": [
+        "Universidad Complutense Madrid"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_9393f164bf22fe703bd3"
+    },
+    {
+      "name": "Miguel Parra",
+      "institution": "Universidad de Alcalá",
+      "is_presenter": true,
+      "papers": [
+        "Is Chronicity Growing? Exploring Intertemporal Poverty in the Spain over Three Decades",
+        "The impact of the COVID-19 pandemic on dynamic poverty across Europe"
+      ],
+      "institution_raw": "Universidad de Alcalá",
+      "institutions": [
+        "Universidad de Alcalá"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_48706882e95df8a0e872"
+    },
+    {
+      "name": "Natalia Carralero",
+      "institution": "University of Barcelona & IEB",
+      "is_presenter": true,
+      "papers": [
+        "Gender norms and parents' employment characteristics in Europe",
+        "Designing Gender-Balanced Evaluation Committees with AI"
+      ],
+      "institution_raw": "University of Barcelona & IEB",
+      "institutions": [
+        "University of Barcelona & IEB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_21a632dfee20f658939e"
+    },
+    {
+      "name": "Nicola Rubino",
+      "institution": "University of Valencia",
+      "is_presenter": true,
+      "papers": [
+        "Testing public debt sustainability with time-varying volatility: the case of Italy, 1861-2024",
+        "A Stochastic Approach to Debt Sustainability in EU Countries"
+      ],
+      "institution_raw": "University of Valencia",
+      "institutions": [
+        "University of Valencia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_28d720bb24e83db73203"
+    },
+    {
+      "name": "Nicolas Boccard",
+      "institution": "University of Girona",
+      "is_presenter": true,
+      "papers": [
+        "Does shrub-clearing reduce wildfires? A quasi-experimental approach in Spanish mid-mountain areas",
+        "Solar rebound: does PV help decarbonize the house ?"
+      ],
+      "institution_raw": "University of Girona",
+      "institutions": [
+        "University of Girona"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_24fd66c8636ac89cbc7e"
+    },
+    {
+      "name": "Nuria Badenes Plá",
+      "institution": "Instituto de Estudios Fiscales",
+      "is_presenter": true,
+      "papers": [
+        "¿Cuánto importa la renta en la satisfacción declarada? Un análisis para España.",
+        "¿Más tipos, más tramos o tipo único? Microsimulación del IRPF español y sus efectos sobre desigualdad y redistribución"
+      ],
+      "institution_raw": "Instituto de Estudios Fiscales",
+      "institutions": [
+        "Instituto de Estudios Fiscales"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_e81baace91f702fd9fb1"
+    },
+    {
+      "name": "Olga Alonso-Villar",
+      "institution": "Universidade de Vigo",
+      "is_presenter": true,
+      "papers": [
+        "School Segregation in Europe by Immigrant Status: Does the Distribution of Resources Exacerbate its Effects?",
+        "Income Convergence Across Municipalities in the Province of Malaga"
+      ],
+      "institution_raw": "Universidade de Vigo",
+      "institutions": [
+        "Universidade de Vigo"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_f11037e2123bbdc4217d"
+    },
+    {
+      "name": "Oscar Avila-Montealegre",
+      "institution": "Central Bank of Colombia",
+      "is_presenter": true,
+      "papers": [
+        "The Macroeconomics of Gender Equality: Reducing Wage Gaps in a Developing Economy",
+        "Dual Vocational Education and Crime"
+      ],
+      "institution_raw": "Central Bank of Colombia",
+      "institutions": [
+        "Central Bank of Colombia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_bf02731de6f888d9364a"
+    },
+    {
+      "name": "Pablo Povedano Fernández",
+      "institution": "Universidad de Granada",
+      "is_presenter": true,
+      "papers": [
+        "La fórmula de la eficiencia: análisis del diseño óptimo de las subvenciones al transporte público urbano",
+        "Low-cost import competition, innovation outcomes, and regional manufacturing specialization: Evidence from China’s imports in Spain."
+      ],
+      "institution_raw": "Universidad de Granada",
+      "institutions": [
+        "Universidad de Granada"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_3d43a333a6c4d75829cd"
+    },
+    {
+      "name": "Paloma Lanza-León",
+      "institution": "University of Cantabria",
+      "is_presenter": true,
+      "papers": [
+        "Demographic Aging and the Timing of Inheritances",
+        "Intergenerational private transfers in European households: Evidence from the Great Recession"
+      ],
+      "institution_raw": "University of Cantabria",
+      "institutions": [
+        "University of Cantabria"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_c6976845321dd3bc9a88"
+    },
+    {
+      "name": "Pilar Sorribas-Navarro",
+      "institution": "University of Barcelona - IEB",
+      "is_presenter": true,
+      "papers": [
+        "Selection of innovation projects for the consolidation of the business value chain in the Valencian Community",
+        "Loser’s rule: Much ado about nothing"
+      ],
+      "institution_raw": "University of Barcelona - IEB",
+      "institutions": [
+        "University of Barcelona - IEB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_6066f6b67c81934c674f"
+    },
+    {
+      "name": "Rafael Domenech",
+      "institution": "BBVA and University of Valencia",
+      "is_presenter": true,
+      "papers": [
+        "El saldo estructural de las Comunidades Autónomas, 2023-2024",
+        "Criterios operativos de equidad para el Sistema de Financiación Autonómica con aplicación a la nueva propuesta de reforma"
+      ],
+      "institution_raw": "BBVA and University of Valencia",
+      "institutions": [
+        "BBVA and University of Valencia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_aa3e5bf147023f299ec3"
+    },
+    {
+      "name": "Raquel Sebastian",
+      "institution": "Universidad Complutense de Madrid",
+      "is_presenter": true,
+      "papers": [
+        "NEW TECHNOLOGIES AND THE RISE OF WAGE INEQUALITY",
+        "Beyond the Beta Lorenz Curve: A New Parametric Family for Poverty and Inequality Estimation"
+      ],
+      "institution_raw": "Universidad Complutense de Madrid",
+      "institutions": [
+        "Universidad Complutense de Madrid"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_bb61b806c4a7e8854c26"
+    },
+    {
+      "name": "Rubén Amo Cifuentes",
+      "institution": "Universitat de València (UV) (Valencia/València)",
+      "is_presenter": true,
+      "papers": [
+        "Efectos de las reformas del Impuesto sobre Sucesiones y Donaciones sobre el comportamiento de los contribuyentes en la Comunitat Valenciana",
+        "Efectividad de la Deducción fiscal por eficiencia energética en España: una evaluación de impacto con datos administrativos georreferenciados"
+      ],
+      "institution_raw": "Universitat de València (UV) (Valencia/València)",
+      "institutions": [
+        "Universitat de València (UV) (Valencia/València)"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_548f75adb8fef393d897"
+    },
+    {
+      "name": "Shaun Da Costa",
+      "institution": "Joint Research Centre",
+      "is_presenter": true,
+      "papers": [
+        "Intergenerational mobility in Spain: a copula approach",
+        "The impact of the COVID-19 pandemic on dynamic poverty across Europe"
+      ],
+      "institution_raw": "Joint Research Centre",
+      "institutions": [
+        "Joint Research Centre"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_b1c33d254e60ee3d8177"
+    },
+    {
+      "name": "Silvia De Poli",
+      "institution": "Universidad Complutense de Madrid",
+      "is_presenter": true,
+      "papers": [
+        "To which extent can the Social Climate Fund mitigate the distributional effects of the Emission Trading System 2?",
+        "Environmental regulation and green reputation: tax evasion versus greenwashing"
+      ],
+      "institution_raw": "Universidad Complutense de Madrid",
+      "institutions": [
+        "Universidad Complutense de Madrid"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_8dc17914afbdab804b63"
+    },
+    {
+      "name": "Toni Mora",
+      "institution": "Universitat Internacional de Catalunya, Fundació Privada",
+      "is_presenter": true,
+      "papers": [
+        "Digital Teleconsultation and Primary Care Efficiency: Evidence from a Staggered Rollout and Reinforcement Learning in Catalonia",
+        "Economic Determinants of Health Inequality: Evidence from Sub-Saharan Africa"
+      ],
+      "institution_raw": "Universitat Internacional de Catalunya, Fundació Privada",
+      "institutions": [
+        "Universitat Internacional de Catalunya, Fundació Privada"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_e44f53d25e7a62b695c4"
+    },
+    {
+      "name": "Vanesa Jorda",
+      "institution": "University of Cantabria",
+      "is_presenter": true,
+      "papers": [
+        "Beyond the Beta Lorenz Curve: A New Parametric Family for Poverty and Inequality Estimation",
+        "Job Polarization and wage inequality in Europe: Not even close"
+      ],
+      "institution_raw": "University of Cantabria",
+      "institutions": [
+        "University of Cantabria"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_15958b561fa85dd670fc"
+    },
+    {
+      "name": "Xavier Ramos",
+      "institution": "Universitat Autònoma de Barcelona",
+      "is_presenter": true,
+      "papers": [
+        "Willingness to compensate for unequal circumstances and effort: Evidence based on an experimental questionnaire",
+        "Inequality of opportunity: An analysis based on twins"
+      ],
+      "institution_raw": "Universitat Autònoma de Barcelona",
+      "institutions": [
+        "Universitat Autònoma de Barcelona"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_13a9711806be26fb845e"
+    },
+    {
+      "name": "Ángel Luis Martín Román",
+      "institution": "University of Valladolid",
+      "is_presenter": true,
+      "papers": [
+        "Evaluación de las acciones de orientación laboral en Asturias",
+        "Unemployment Benefits for the Self-Employed and Future Job Quality: An Impact Evaluation"
+      ],
+      "institution_raw": "University of Valladolid",
+      "institutions": [
+        "University of Valladolid"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_038a28020c31e7afcd05"
+    }
+  ]
+}

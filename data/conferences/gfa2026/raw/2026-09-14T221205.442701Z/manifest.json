@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-09-14T221205.442701Z",
+  "conference": "GFA",
+  "source_url": "https://www.dgf.info/",
+  "retrieved_at": "2026-09-14T22:12:05.442701+00:00",
+  "scraper_succeeded": true,
+  "status": "rejected",
+  "quality_score": 0,
+  "reasons": [
+    "no program records"
+  ],
+  "sha256": "0f0071c5bf5156451cdc77c731db88711ad7f544ba6e51f527ab674bd03e8958",
+  "files": [],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/gfa2026/raw/2026-09-14T221205.442701Z/source.json",
+    "parsed": null,
+    "normalized": null,
+    "published": null
+  }
+}

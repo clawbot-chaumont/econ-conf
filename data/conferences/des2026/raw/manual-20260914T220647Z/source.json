@@ -1,0 +1,2126 @@
+{
+  "conference": {
+    "name": "Danish Economic Society Annual Meeting",
+    "short_name": "DES",
+    "year": 2026,
+    "start_date": "2026-01-09",
+    "end_date": "2026-01-10",
+    "location": "Kolding, Denmark",
+    "extras": {
+      "extras": {
+        "extras": {
+          "edition": "2026",
+          "venue": "Koldingfjord",
+          "city": "Kolding",
+          "country": "Denmark",
+          "website": "https://nof.econ.ku.dk/arrangementer/årsmoeder/",
+          "program_url": "https://nof.econ.ku.dk/arrangementer/årsmoeder/",
+          "organizer": "Nationaløkonomisk Forening (Danish Economic Society)",
+          "extras": {
+            "keynote_speakers": [
+              "Philip R. Lane (European Central Bank)",
+              "Signe Krogstrup (Danmarks Nationalbank)"
+            ],
+            "theme": "Danish and international economic policy",
+            "language": "Danish / English"
+          }
+        }
+      }
+    },
+    "conference_id": "conf_1d072bb0fe8b56acc600"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-06-13T11:32:45.041316+00:00",
+    "source_url": "https://nof.econ.ku.dk/arrangementer/årsmoeder/",
+    "script_name": "add_five_conferences.py",
+    "program_available": true,
+    "program_type": "pdf_extracted",
+    "pdf_file": "sessionsbeskrivelse_final.pdf",
+    "errors": [],
+    "notes": "Full parallel session program extracted from PDF (19 pages). Two parallel session slots on Jan 9: 9:10-10:30 (6 sessions) and 12:00-13:20 (6 sessions). Total: 1 keynote + 12 parallel sessions, 45 papers, 86 participants.",
+    "pipeline": "raw->parsed->normalized->published"
+  },
+  "sessions": [
+    {
+      "session_title": "Keynote: The euro in a changing world",
+      "papers": [
+        {
+          "title": "The euro in a changing world",
+          "authors": [
+            "Philip R. Lane"
+          ],
+          "presenter": "Philip R. Lane",
+          "paper_id": "paper_3e596a6dfa35768d3380",
+          "author_ids": [
+            "person_897a08ee0429f6f2966f"
+          ]
+        }
+      ],
+      "date": "2026-01-09",
+      "session_id": "session_66cf9bfcf10b4e2094ad"
+    },
+    {
+      "session_title": "Erhvervsøkonomisk analyse i en makroøkonomisk kontekst",
+      "papers": [
+        {
+          "title": "Which Firms Profit from Size-Dependent Regulation?",
+          "authors": [
+            "Allan Sørensen",
+            "Philipp Schröder"
+          ],
+          "paper_id": "paper_eb109d1a8d2f0758d142",
+          "author_ids": [
+            "person_deea8df8a49b37557ef0",
+            "person_a63c02016adc8c14c3c6"
+          ]
+        },
+        {
+          "title": "One-off exporting: Firms' product and country scope expansion in granular data",
+          "authors": [
+            "Allan Sørensen",
+            "Eliane Choquette",
+            "Ingo Geishecker",
+            "Philipp Schröder"
+          ],
+          "paper_id": "paper_ba7ca5fc33899325ed86",
+          "author_ids": [
+            "person_deea8df8a49b37557ef0",
+            "person_8f763c28e19b75077eda",
+            "person_b2bb620a4bff67b45258",
+            "person_a63c02016adc8c14c3c6"
+          ]
+        },
+        {
+          "title": "Nyt analyseprojekt om superstjerne-virksomheder i Danmark",
+          "authors": [
+            "Claus Aastrup Seidelin"
+          ],
+          "presenter": "Claus Aastrup Seidelin",
+          "paper_id": "paper_d306dc20e96b8f9d0fcd",
+          "author_ids": [
+            "person_22e6ccb7905ea6bc1d8f"
+          ]
+        },
+        {
+          "title": "Trading Through Times of Disintegration: How Services Help Firms Weather Shocks",
+          "authors": [
+            "Michael Koch",
+            "Holger Görg",
+            "Michael Irlacher",
+            "Saskia Meuchelböck"
+          ],
+          "paper_id": "paper_f6ba079ab7d63941dd6d",
+          "author_ids": [
+            "person_da214562f6dcc4a41972",
+            "person_0face2a64235a5732173",
+            "person_d73f6efe9f2a644bb052",
+            "person_1d35818c1bdd4d30cc56"
+          ]
+        }
+      ],
+      "chair": "Michael Koch",
+      "date": "2026-01-09",
+      "time": "9:10-10:30",
+      "room": "Magnoliesalen",
+      "session_id": "session_665ccbcd1dbca33266d4"
+    },
+    {
+      "session_title": "Klima, grøn omstilling og ressourcer",
+      "papers": [
+        {
+          "title": "Subsidies and adoption of individual heat pumps",
+          "authors": [
+            "Katrin Menne",
+            "August Twile Nielsen"
+          ],
+          "paper_id": "paper_3603c6820263a1fd529b",
+          "author_ids": [
+            "person_e5974853d2a91f7c20b9",
+            "person_0d9e3b5fe0afb2825dc0"
+          ]
+        },
+        {
+          "title": "En gennemgang af den nyere klimaøkonomiske forskning",
+          "authors": [
+            "Otto Brøns-Petersen",
+            "Line Andersen"
+          ],
+          "paper_id": "paper_2e354abce644402799d7",
+          "author_ids": [
+            "person_ba8b8846afb2c32a1664",
+            "person_2ea515057cb5da9c3c0c"
+          ]
+        },
+        {
+          "title": "The Greener, the Better? Subsidising Private R&D in Denmark",
+          "authors": [
+            "Ilya Manuylov",
+            "Freja Hein Svendsen"
+          ],
+          "paper_id": "paper_9c8173b54d10c6a941a9",
+          "author_ids": [
+            "person_4e0d8576f4cdc4ed6f2b",
+            "person_05fad8e8fe35fc467fb1"
+          ]
+        },
+        {
+          "title": "On the role of natural capital - sustainability, dynamic (in)efficiency, and inclusive wealth",
+          "authors": [
+            "Torben M Andersen",
+            "Cecilie Marie Løchte Jørgensen",
+            "Allan Sørensen"
+          ],
+          "paper_id": "paper_c952aaf04190e6d10e4a",
+          "author_ids": [
+            "person_405b4733795066bec773",
+            "person_bda5e2cd2756515bc2f3",
+            "person_deea8df8a49b37557ef0"
+          ]
+        }
+      ],
+      "chair": "Cecilie Marie Løchte Jørgensen",
+      "date": "2026-01-09",
+      "time": "9:10-10:30",
+      "room": "625",
+      "session_id": "session_cd573311fd75d32440ee"
+    },
+    {
+      "session_title": "Lønforskelle mellem ungdomsuddannelser",
+      "papers": [
+        {
+          "title": "Veje gennem erhvervsuddannelserne",
+          "authors": [
+            "Anne Fløe",
+            "Kristian Thor Jakobsen",
+            "Signe Koch"
+          ],
+          "paper_id": "paper_bb282423ecc187a4c417",
+          "author_ids": [
+            "person_1c20bf3b0a28c70252f1",
+            "person_764e963c2f9750ebb588",
+            "person_0e29e38f5e8037843cf0"
+          ]
+        },
+        {
+          "title": "Lønforskelle mellem erhvervsuddannelse og gymnasiet",
+          "authors": [
+            "Nicolai Kaarsen",
+            "Jakob Langager",
+            "Elise Stenholt Lange"
+          ],
+          "paper_id": "paper_c1ec1e71d82980c17e71",
+          "author_ids": [
+            "person_1c2c6d6a09a671a70f9e",
+            "person_0d7840c5465bf77e36c1",
+            "person_718975823e5d8fb78268"
+          ]
+        },
+        {
+          "title": "Udviklingen i gevinsten ved uddannelse",
+          "authors": [
+            "Troels Lund Jensen",
+            "Rasmus Lindø Kaslund"
+          ],
+          "paper_id": "paper_16511e0debe613207684",
+          "author_ids": [
+            "person_d2aeac04473a6a57386e",
+            "person_80665016933a6e9c2ad8"
+          ]
+        },
+        {
+          "title": "Vocational versus general upper secondary education and earnings",
+          "authors": [
+            "Eskil Heinesen",
+            "Elise Stenholt Lange"
+          ],
+          "paper_id": "paper_5cbe5b4f16ea50db43a6",
+          "author_ids": [
+            "person_b1e37d6aa982e1625166",
+            "person_718975823e5d8fb78268"
+          ]
+        }
+      ],
+      "chair": "Nicolai Kaarsen",
+      "date": "2026-01-09",
+      "time": "9:10-10:30",
+      "room": "605",
+      "session_id": "session_3d342088d410bf802392"
+    },
+    {
+      "session_title": "Fremskrivninger af befolkningen",
+      "papers": [
+        {
+          "title": "Fertilitet: Fremskrivninger af fertilitet – en kohortebaseret tilgang",
+          "authors": [
+            "Marianne Frank Hansen"
+          ],
+          "presenter": "Marianne Frank Hansen",
+          "paper_id": "paper_84edfa034d51b8a32daa",
+          "author_ids": [
+            "person_4b0b0c41aa220bf8eca8"
+          ]
+        },
+        {
+          "title": "Indvandring: Alternativ metode til fremskrivning af nettoindvandring",
+          "authors": [
+            "Thor Askov Jensen",
+            "Mads Thorndahl"
+          ],
+          "paper_id": "paper_ce592d6ca4b296e5f2c9",
+          "author_ids": [
+            "person_5eaca8cb05228092e0dc",
+            "person_f3cc31105988d005e6ab"
+          ]
+        },
+        {
+          "title": "Tilbagetrækning: Opdateret fremskrivning for tidlig pension",
+          "authors": [
+            "Anne-Line Koch Helsø",
+            "Malene Lynggaard Eskildsen"
+          ],
+          "paper_id": "paper_d136ff07550da335be02",
+          "author_ids": [
+            "person_81c458025757efa5e174",
+            "person_80767958917d4b623601"
+          ]
+        }
+      ],
+      "chair": "Mikkel Nørlem Hermansen",
+      "date": "2026-01-09",
+      "time": "9:10-10:30",
+      "room": "603+604",
+      "session_id": "session_4de576ba11c369e556ae"
+    },
+    {
+      "session_title": "Danmark og Europa i en usikker tid",
+      "papers": [
+        {
+          "title": "Europas produktivitet haler ind på USA's",
+          "authors": [
+            "Solveig Prag Blicher"
+          ],
+          "presenter": "Solveig Prag Blicher",
+          "paper_id": "paper_d281776d1a723cb08772",
+          "author_ids": [
+            "person_f78216a624ee3e40e29b"
+          ]
+        },
+        {
+          "title": "Up-or-out i erhvervslivet. Produktivitetsforløb for danske virksomheder.",
+          "authors": [
+            "Jakob Møller-Pedersen",
+            "Andreas Østergaard Iversen"
+          ],
+          "paper_id": "paper_456b8fb89ad735be5e0e",
+          "author_ids": [
+            "person_2a3559efc458cad7e9f0",
+            "person_5d67c3cb68f34c23841b"
+          ]
+        },
+        {
+          "title": "Faglige færdigheder og tillid blandt voksne i Danmark, Europa og USA",
+          "authors": [
+            "Ulrik Beck"
+          ],
+          "presenter": "Ulrik Beck",
+          "paper_id": "paper_423ec11ce2ad767b22d0",
+          "author_ids": [
+            "person_fd2ce67e0ef926843b3f"
+          ]
+        },
+        {
+          "title": "Europæisk oprustning og militær forsyningssikkerhed",
+          "authors": [
+            "Rasmus Richter Salmon"
+          ],
+          "presenter": "Rasmus Richter Salmon",
+          "paper_id": "paper_f1e5bdce9a2eb74742bd",
+          "author_ids": [
+            "person_d10f80c200096a7fa077"
+          ]
+        }
+      ],
+      "chair": "Rasmus Richter Salmon",
+      "date": "2026-01-09",
+      "time": "9:10-10:30",
+      "room": "622+623",
+      "session_id": "session_8755ca672516eeb5d368"
+    },
+    {
+      "session_title": "Effekter af økonomisk politik",
+      "papers": [
+        {
+          "title": "Kvinders barsel har meget lille betydning for deres pension",
+          "authors": [
+            "Lene Back Kjærsgaard",
+            "Andreas Østergaard Nielsen"
+          ],
+          "paper_id": "paper_0c37d9c5373e95940f58",
+          "author_ids": [
+            "person_347d39fb08d57b91028e",
+            "person_c7f4aeb45f57a8042a4f"
+          ]
+        },
+        {
+          "title": "Don't Jump to faulty conclusions: Using the synthetic control method to evaluate the effect of a counterfactual lockdown in Sweden",
+          "authors": [
+            "Jonas Herby"
+          ],
+          "presenter": "Jonas Herby",
+          "paper_id": "paper_bb4b4f514f019326dcfe",
+          "author_ids": [
+            "person_6735e225b12e01d61dd4"
+          ]
+        },
+        {
+          "title": "Finanspolitikken kan lempes uden at give økonomien hedetur",
+          "authors": [
+            "Sofie Holme Andersen",
+            "Sebastian Schwartz"
+          ],
+          "paper_id": "paper_7ba6536c71ba53083cc3",
+          "author_ids": [
+            "person_2c3f149dcabe35cc0036",
+            "person_c3506ce1b36aec4f8160"
+          ]
+        }
+      ],
+      "chair": "Sofie Holme Andersen",
+      "date": "2026-01-09",
+      "time": "9:10-10:30",
+      "room": "624",
+      "session_id": "session_f5290b056f80ee07db5c"
+    },
+    {
+      "session_title": "Produktivitet, globalisering og konkurrenceevne",
+      "papers": [
+        {
+          "title": "Forskelle i EU-landes produktivitetsudfordringer",
+          "authors": [
+            "Søren Vester Sørensen"
+          ],
+          "presenter": "Søren Vester Sørensen",
+          "paper_id": "paper_d4e0a48a994ab91d438a",
+          "author_ids": [
+            "person_0b69c8e3546183a16fd6"
+          ]
+        },
+        {
+          "title": "Færre barrierer i EU's indre marked kan øge dansk velstand",
+          "authors": [
+            "Oliver Hammershøj Bentsen",
+            "Madeleine Sophia van Deurs",
+            "Amy Yuan Zhuang"
+          ],
+          "paper_id": "paper_5b447d7cae05e359fa55",
+          "author_ids": [
+            "person_e2b7888eb97b521dcfff",
+            "person_3e249693acd24fc603ba",
+            "person_a9fc87d423940b7b99f2"
+          ]
+        },
+        {
+          "title": "Nybrud i EU-kommissionens industripolitik",
+          "authors": [
+            "Alfred Arnborg",
+            "Thomas Damsgaard Tørsløv"
+          ],
+          "paper_id": "paper_2816e7dde0072a71d2e4",
+          "author_ids": [
+            "person_d26506995a356f5ab340",
+            "person_dd09d0a47f980251fa06"
+          ]
+        },
+        {
+          "title": "Dansk produktivitet og konkurrenceevne i en globaliseret verden",
+          "authors": [
+            "Andreas Kuchler",
+            "Morten Spange",
+            "Mathias Busk Tjørnum",
+            "Thomas Damsgaard Tørsløv",
+            "Robert Wederkinck"
+          ],
+          "paper_id": "paper_5c596cae741fc46d23a2",
+          "author_ids": [
+            "person_ff350c9f0cb3d7af9801",
+            "person_9ea317645b46ef1030e7",
+            "person_5baf39e8e777b80115a8",
+            "person_dd09d0a47f980251fa06",
+            "person_73bd065f17c91667abf6"
+          ]
+        }
+      ],
+      "chair": "Morten Spange",
+      "date": "2026-01-09",
+      "time": "12:00-13:20",
+      "room": "Magnoliesalen",
+      "session_id": "session_cc6982fa468e5366124a"
+    },
+    {
+      "session_title": "Klimamål for 2035",
+      "papers": [
+        {
+          "title": "Klimaneutralitet",
+          "authors": [
+            "Mads Rickers Østergaard",
+            "Christian Ellermann-Aarslev"
+          ],
+          "paper_id": "paper_c6b881f9a51c9c1303c7",
+          "author_ids": [
+            "person_00762a926aac7133b809",
+            "person_2d86966a2bc0a3b2c4a6"
+          ]
+        },
+        {
+          "title": "CO2e-afgifter kan øges uden at påvirke økonomisk og finansiel stabilitet",
+          "authors": [
+            "Jonas Deis-Bach",
+            "Marcus Mølbak Ingholt"
+          ],
+          "paper_id": "paper_01addb81db48641ad401",
+          "author_ids": [
+            "person_64200b5b1dff6eb3d6e1",
+            "person_1b77c735ca3d0f45ed48"
+          ]
+        },
+        {
+          "title": "Virkemidler til 2035-klimamål",
+          "authors": [
+            "Torsten Hasforth"
+          ],
+          "presenter": "Torsten Hasforth",
+          "paper_id": "paper_3928956077db40ba7757",
+          "author_ids": [
+            "person_d137dc41e9670adabefa"
+          ]
+        },
+        {
+          "title": "Skyggepriser og politikevaluering",
+          "authors": [
+            "Jens Sand Kirk",
+            "Thomas Nyvang Dalgaard",
+            "Jesper Sølver Schou"
+          ],
+          "paper_id": "paper_0a805fe6901b4147332f",
+          "author_ids": [
+            "person_901a365b59f97f46adc7",
+            "person_61b70cdbbe87ffda36a2",
+            "person_3ce20bfeba679b89d3e6"
+          ]
+        }
+      ],
+      "chair": "Jesper Sølver Schou",
+      "date": "2026-01-09",
+      "time": "12:00-13:20",
+      "room": "625",
+      "session_id": "session_37a6d6ba143ebb377f9d"
+    },
+    {
+      "session_title": "Erhvervsuddannelser – frafald, virksomheder og karakterkrav",
+      "papers": [
+        {
+          "title": "Absence and Completion among Students in Vocational Education",
+          "authors": [
+            "Fane Groes",
+            "Edith Madsen",
+            "Tróndur Møller Sandoy"
+          ],
+          "paper_id": "paper_84bb3e84f0174aecbf31",
+          "author_ids": [
+            "person_2de5ee281aa1701f213f",
+            "person_9132f85ac02d5c728eeb",
+            "person_e5f921e2edf4d1ad9b70"
+          ]
+        },
+        {
+          "title": "Incentivizing firms to train: Evidence from a Danish Apprenticeship Levy Reform",
+          "authors": [
+            "Mette Ejrnæs",
+            "Jesper Eriksen"
+          ],
+          "paper_id": "paper_347c93c1e4df95aa0b1e",
+          "author_ids": [
+            "person_2940d930c0ad0df16ff1",
+            "person_9293c93566026361c03f"
+          ]
+        },
+        {
+          "title": "Human Capital and Labor Market Returns for Marginal Students: Evidence from a Grade Requirements in Vocational Education",
+          "authors": [
+            "Marius Opstrup Morthorst"
+          ],
+          "presenter": "Marius Opstrup Morthorst",
+          "paper_id": "paper_d020d4b7470bcc1d37a7",
+          "author_ids": [
+            "person_4f109d2c9acd6e9bee4b"
+          ]
+        }
+      ],
+      "chair": "Marius Opstrup Morthorst",
+      "date": "2026-01-09",
+      "time": "12:00-13:20",
+      "room": "603+604",
+      "session_id": "session_c2caf92a7f3273cccdfe"
+    },
+    {
+      "session_title": "Fusioner, konkurrence og produktivitet",
+      "papers": [
+        {
+          "title": "Multiproduct Firms, Horizontal Mergers, and International Trade",
+          "authors": [
+            "Jackie M.L. Chan",
+            "Michael Irlacher",
+            "Michael Koch"
+          ],
+          "paper_id": "paper_692d52c4b36c3a5e4c7e",
+          "author_ids": [
+            "person_0468678ec0a347da360d",
+            "person_d73f6efe9f2a644bb052",
+            "person_da214562f6dcc4a41972"
+          ]
+        },
+        {
+          "title": "Disentangling Price and Productivity Effects of Acquisitions in Denmark",
+          "authors": [
+            "Jakob Langager",
+            "Ilya Manuylov"
+          ],
+          "paper_id": "paper_6f0a676702a8f321f720",
+          "author_ids": [
+            "person_0d7840c5465bf77e36c1",
+            "person_4e0d8576f4cdc4ed6f2b"
+          ]
+        },
+        {
+          "title": "Mapping Successful Startups: Grow, Move or Get Acquired?",
+          "authors": [
+            "Nicolai Kaarsen",
+            "Anders Sørensen"
+          ],
+          "paper_id": "paper_82cfa034aea910e6bb81",
+          "author_ids": [
+            "person_1c2c6d6a09a671a70f9e",
+            "person_dd77140bfef4b8b411a7"
+          ]
+        },
+        {
+          "title": "Pre-Merger Control: Why and How?",
+          "authors": [
+            "Peter Mouritzen"
+          ],
+          "presenter": "Peter Mouritzen",
+          "paper_id": "paper_1770cdbe8b4f1320760c",
+          "author_ids": [
+            "person_6e33d389f719e5d7d5ff"
+          ]
+        }
+      ],
+      "chair": "Thomas Bue Bjørner",
+      "date": "2026-01-09",
+      "time": "12:00-13:20",
+      "room": "622+623",
+      "session_id": "session_ffeda618ab638a822d16"
+    },
+    {
+      "session_title": "Regneprincipper",
+      "papers": [
+        {
+          "title": "Effekten af de ændrede modregningsregler i folkepensionen",
+          "authors": [
+            "Jesper Grunnet-Lauridsen"
+          ],
+          "presenter": "Jesper Grunnet-Lauridsen",
+          "paper_id": "paper_4aec22b12823137723e0",
+          "author_ids": [
+            "person_3806207574007ac98ba5"
+          ]
+        },
+        {
+          "title": "Hovedaktionærers indkomsttransformation",
+          "authors": [
+            "Jens Christian Bendixen Aggebo",
+            "Kristian Grünberg Olesen Larsen",
+            "Morten Harding Jensen"
+          ],
+          "paper_id": "paper_7425aa7a2738a6d9fb0c",
+          "author_ids": [
+            "person_694c5bca958ff829e7e7",
+            "person_7f6512eb844e7b43ec8e",
+            "person_4ca153b7763332b94631"
+          ]
+        },
+        {
+          "title": "Konsekvenser ved at hæve tobaksafgifter i Danmark",
+          "authors": [
+            "Mikael Bjørk Andersen",
+            "Nicoline Nagel Nilsson"
+          ],
+          "paper_id": "paper_a6781d18eb55125f0aad",
+          "author_ids": [
+            "person_9baac64efb1d468a9889",
+            "person_6ae3d62570f521b172e8"
+          ]
+        },
+        {
+          "title": "Forvridningstabet ved dansk beskatning – et generelt ligevægtsperspektiv",
+          "authors": [
+            "Otto Brøns-Petersen"
+          ],
+          "presenter": "Otto Brøns-Petersen",
+          "paper_id": "paper_f257291f7594e537b117",
+          "author_ids": [
+            "person_ba8b8846afb2c32a1664"
+          ]
+        }
+      ],
+      "chair": "Otto Brøns-Petersen",
+      "date": "2026-01-09",
+      "time": "12:00-13:20",
+      "room": "622+623",
+      "session_id": "session_9e1dd3d7d1be625bfc05"
+    },
+    {
+      "session_title": "Nye grænser for makroøkonomisk forskning",
+      "papers": [
+        {
+          "title": "Deep Learning Algorithms for Finite-Horizon Economic Models",
+          "authors": [
+            "Jeppe Druedahl",
+            "Raphaël Huleux",
+            "Jacob Røpke"
+          ],
+          "paper_id": "paper_b086b919abac823b55dc",
+          "author_ids": [
+            "person_105b64a3e27640c2cc50",
+            "person_024938edc7ad9605270b",
+            "person_cf9ee97cb87409e38ede"
+          ]
+        },
+        {
+          "title": "Fiscal Multipliers in Small Open Economies with Heterogeneous Households",
+          "authors": [
+            "Jeppe Druedahl",
+            "Søren Hove Ravn",
+            "Laura Sunder-Plassmann",
+            "Jacob Marott Sundram",
+            "Nicolai Waldstrøm"
+          ],
+          "paper_id": "paper_4375605394ca05731413",
+          "author_ids": [
+            "person_105b64a3e27640c2cc50",
+            "person_f413e6f5311a28ba512e",
+            "person_6f13d3a8abd9ead3b58b",
+            "person_4930fadb66ec5609ef3e",
+            "person_3b12948bec6606ac6023"
+          ]
+        },
+        {
+          "title": "Rational Expectations of Inflation Undergoing Unforeseeable Change",
+          "authors": [
+            "Roman Frydman",
+            "Morten Nyboe Tabor"
+          ],
+          "paper_id": "paper_2a04d683f233295434f5",
+          "author_ids": [
+            "person_3dbc2fd2dc28c3810871",
+            "person_83c2d2fbcb00fe2c0775"
+          ]
+        }
+      ],
+      "chair": "Jeppe Druedahl",
+      "date": "2026-01-09",
+      "time": "12:00-13:20",
+      "room": "624",
+      "session_id": "session_50c83ddbd9f5b144633e"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Alfred Arnborg",
+      "institution": "Tænketanken Europa",
+      "is_presenter": true,
+      "papers": [
+        "Nybrud i EU-kommissionens industripolitik"
+      ],
+      "institution_raw": "Tænketanken Europa",
+      "institutions": [
+        "Tænketanken Europa"
+      ],
+      "institution_ids": [
+        "inst_9882d6df5dd2a7fbe4a2"
+      ],
+      "person_id": "person_d26506995a356f5ab340"
+    },
+    {
+      "name": "Allan Sørensen",
+      "institution": "Aarhus University",
+      "is_presenter": false,
+      "papers": [
+        "Which Firms Profit from Size-Dependent Regulation?",
+        "One-off exporting: Firms' product and country scope expansion in granular data",
+        "On the role of natural capital - sustainability, dynamic (in)efficiency, and inclusive wealth"
+      ],
+      "institution_raw": "CEFAU og Aarhus Universitet",
+      "institutions": [
+        "Aarhus University"
+      ],
+      "institution_ids": [
+        "inst_b85a1a866c0c7fe88231"
+      ],
+      "person_id": "person_deea8df8a49b37557ef0"
+    },
+    {
+      "name": "Amy Yuan Zhuang",
+      "institution": "Danmarks Nationalbank",
+      "is_presenter": false,
+      "papers": [
+        "Færre barrierer i EU's indre marked kan øge dansk velstand"
+      ],
+      "institution_raw": "Danmarks Nationalbank",
+      "institutions": [
+        "Danmarks Nationalbank"
+      ],
+      "institution_ids": [
+        "inst_2333b607e4f9734a076b"
+      ],
+      "person_id": "person_a9fc87d423940b7b99f2"
+    },
+    {
+      "name": "Anders Sørensen",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Mapping Successful Startups: Grow, Move or Get Acquired?"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_dd77140bfef4b8b411a7"
+    },
+    {
+      "name": "Andreas Kuchler",
+      "institution": "Danmarks Nationalbank",
+      "is_presenter": false,
+      "papers": [
+        "Dansk produktivitet og konkurrenceevne i en globaliseret verden"
+      ],
+      "institution_raw": "Danmarks Nationalbank",
+      "institutions": [
+        "Danmarks Nationalbank"
+      ],
+      "institution_ids": [
+        "inst_2333b607e4f9734a076b"
+      ],
+      "person_id": "person_ff350c9f0cb3d7af9801"
+    },
+    {
+      "name": "Andreas Østergaard Iversen",
+      "institution": "Erhvervsministeriet",
+      "is_presenter": false,
+      "papers": [
+        "Up-or-out i erhvervslivet. Produktivitetsforløb for danske virksomheder."
+      ],
+      "institution_raw": "Erhvervsministeriet",
+      "institutions": [
+        "Erhvervsministeriet"
+      ],
+      "institution_ids": [
+        "inst_5123d42b47141668d329"
+      ],
+      "person_id": "person_5d67c3cb68f34c23841b"
+    },
+    {
+      "name": "Andreas Østergaard Nielsen",
+      "institution": [
+        "Forsikring",
+        "Pension"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Kvinders barsel har meget lille betydning for deres pension"
+      ],
+      "institution_raw": "Forsikring & Pension",
+      "institutions": [
+        "Forsikring",
+        "Pension"
+      ],
+      "institution_ids": [
+        "inst_5798629d123ffc67b2c5",
+        "inst_f94510ee44a9bbec84a7"
+      ],
+      "person_id": "person_c7f4aeb45f57a8042a4f"
+    },
+    {
+      "name": "Anne Fløe",
+      "institution": "Tænketanken DEA",
+      "is_presenter": false,
+      "papers": [
+        "Veje gennem erhvervsuddannelserne"
+      ],
+      "institution_raw": "Tænketanken DEA",
+      "institutions": [
+        "Tænketanken DEA"
+      ],
+      "institution_ids": [
+        "inst_09994b8da41fb4f522f1"
+      ],
+      "person_id": "person_1c20bf3b0a28c70252f1"
+    },
+    {
+      "name": "Anne-Line Koch Helsø",
+      "institution": "Finansministeriet",
+      "is_presenter": false,
+      "papers": [
+        "Tilbagetrækning: Opdateret fremskrivning for tidlig pension"
+      ],
+      "institution_raw": "Finansministeriet",
+      "institutions": [
+        "Finansministeriet"
+      ],
+      "institution_ids": [
+        "inst_2a516f3df100a5fd67ee"
+      ],
+      "person_id": "person_81c458025757efa5e174"
+    },
+    {
+      "name": "August Twile Nielsen",
+      "institution": "De Økonomiske Rads sekretariat",
+      "is_presenter": false,
+      "papers": [
+        "Subsidies and adoption of individual heat pumps"
+      ],
+      "institution_raw": "De Økonomiske Råds sekretariat",
+      "institutions": [
+        "De Økonomiske Rads sekretariat"
+      ],
+      "institution_ids": [
+        "inst_12ed7f49c1c464b12fe7"
+      ],
+      "person_id": "person_0d9e3b5fe0afb2825dc0"
+    },
+    {
+      "name": "Cecilie Marie Løchte Jørgensen",
+      "institution": "Aarhus University",
+      "is_presenter": true,
+      "papers": [
+        "On the role of natural capital - sustainability, dynamic (in)efficiency, and inclusive wealth"
+      ],
+      "institution_raw": "CEFAU og Aarhus Universitet",
+      "institutions": [
+        "Aarhus University"
+      ],
+      "institution_ids": [
+        "inst_b85a1a866c0c7fe88231"
+      ],
+      "person_id": "person_bda5e2cd2756515bc2f3"
+    },
+    {
+      "name": "Christian Ellermann-Aarslev",
+      "institution": "De Økonomiske Rads sekretariat",
+      "is_presenter": false,
+      "papers": [
+        "Klimaneutralitet"
+      ],
+      "institution_raw": "De Økonomiske Råds sekretariat",
+      "institutions": [
+        "De Økonomiske Rads sekretariat"
+      ],
+      "institution_ids": [
+        "inst_12ed7f49c1c464b12fe7"
+      ],
+      "person_id": "person_2d86966a2bc0a3b2c4a6"
+    },
+    {
+      "name": "Claus Aastrup Seidelin",
+      "institution": "Dansk Industri",
+      "is_presenter": true,
+      "papers": [
+        "Nyt analyseprojekt om superstjerne-virksomheder i Danmark"
+      ],
+      "institution_raw": "Dansk Industri",
+      "institutions": [
+        "Dansk Industri"
+      ],
+      "institution_ids": [
+        "inst_808c3444d2f29c8509a7"
+      ],
+      "person_id": "person_22e6ccb7905ea6bc1d8f"
+    },
+    {
+      "name": "Edith Madsen",
+      "institution": "Copenhagen Business School",
+      "is_presenter": false,
+      "papers": [
+        "Absence and Completion among Students in Vocational Education"
+      ],
+      "institution_raw": "Copenhagen Business School",
+      "institutions": [
+        "Copenhagen Business School"
+      ],
+      "institution_ids": [
+        "inst_53bc09403c62a3c84a0c"
+      ],
+      "person_id": "person_9132f85ac02d5c728eeb"
+    },
+    {
+      "name": "Eliane Choquette",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "One-off exporting: Firms' product and country scope expansion in granular data"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_8f763c28e19b75077eda"
+    },
+    {
+      "name": "Elise Stenholt Lange",
+      "institution": "Aalborg Universitet",
+      "is_presenter": false,
+      "papers": [
+        "Lønforskelle mellem erhvervsuddannelse og gymnasiet",
+        "Vocational versus general upper secondary education and earnings"
+      ],
+      "institution_raw": "Aalborg Universitet",
+      "institutions": [
+        "Aalborg Universitet"
+      ],
+      "institution_ids": [
+        "inst_98432907d62251674e67"
+      ],
+      "person_id": "person_718975823e5d8fb78268"
+    },
+    {
+      "name": "Eskil Heinesen",
+      "institution": "Rockwool Fonden",
+      "is_presenter": false,
+      "papers": [
+        "Vocational versus general upper secondary education and earnings"
+      ],
+      "institution_raw": "Rockwool Fonden",
+      "institutions": [
+        "Rockwool Fonden"
+      ],
+      "institution_ids": [
+        "inst_0218765ea7073e9726c5"
+      ],
+      "person_id": "person_b1e37d6aa982e1625166"
+    },
+    {
+      "name": "Fane Groes",
+      "institution": "Copenhagen Business School",
+      "is_presenter": false,
+      "papers": [
+        "Absence and Completion among Students in Vocational Education"
+      ],
+      "institution_raw": "Copenhagen Business School",
+      "institutions": [
+        "Copenhagen Business School"
+      ],
+      "institution_ids": [
+        "inst_53bc09403c62a3c84a0c"
+      ],
+      "person_id": "person_2de5ee281aa1701f213f"
+    },
+    {
+      "name": "Freja Hein Svendsen",
+      "institution": "De Økonomiske Rads sekretariat",
+      "is_presenter": false,
+      "papers": [
+        "The Greener, the Better? Subsidising Private R&D in Denmark"
+      ],
+      "institution_raw": "De Økonomiske Råds sekretariat",
+      "institutions": [
+        "De Økonomiske Rads sekretariat"
+      ],
+      "institution_ids": [
+        "inst_12ed7f49c1c464b12fe7"
+      ],
+      "person_id": "person_05fad8e8fe35fc467fb1"
+    },
+    {
+      "name": "Holger Görg",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Trading Through Times of Disintegration: How Services Help Firms Weather Shocks"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_0face2a64235a5732173"
+    },
+    {
+      "name": "Ilya Manuylov",
+      "institution": "De Økonomiske Rads sekretariat",
+      "is_presenter": false,
+      "papers": [
+        "The Greener, the Better? Subsidising Private R&D in Denmark",
+        "Disentangling Price and Productivity Effects of Acquisitions in Denmark"
+      ],
+      "institution_raw": "De Økonomiske Råds sekretariat",
+      "institutions": [
+        "De Økonomiske Rads sekretariat"
+      ],
+      "institution_ids": [
+        "inst_12ed7f49c1c464b12fe7"
+      ],
+      "person_id": "person_4e0d8576f4cdc4ed6f2b"
+    },
+    {
+      "name": "Ingo Geishecker",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "One-off exporting: Firms' product and country scope expansion in granular data"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_b2bb620a4bff67b45258"
+    },
+    {
+      "name": "Jackie M.L. Chan",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Multiproduct Firms, Horizontal Mergers, and International Trade"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_0468678ec0a347da360d"
+    },
+    {
+      "name": "Jacob Marott Sundram",
+      "institution": "Københavns Universitet",
+      "is_presenter": false,
+      "papers": [
+        "Fiscal Multipliers in Small Open Economies with Heterogeneous Households"
+      ],
+      "institution_raw": "Københavns Universitet",
+      "institutions": [
+        "Københavns Universitet"
+      ],
+      "institution_ids": [
+        "inst_f6afee3751626cdce16b"
+      ],
+      "person_id": "person_4930fadb66ec5609ef3e"
+    },
+    {
+      "name": "Jacob Røpke",
+      "institution": "Københavns Universitet",
+      "is_presenter": false,
+      "papers": [
+        "Deep Learning Algorithms for Finite-Horizon Economic Models"
+      ],
+      "institution_raw": "Københavns Universitet",
+      "institutions": [
+        "Københavns Universitet"
+      ],
+      "institution_ids": [
+        "inst_f6afee3751626cdce16b"
+      ],
+      "person_id": "person_cf9ee97cb87409e38ede"
+    },
+    {
+      "name": "Jakob Langager",
+      "institution": "De Økonomiske Rads sekretariat",
+      "is_presenter": false,
+      "papers": [
+        "Lønforskelle mellem erhvervsuddannelse og gymnasiet",
+        "Disentangling Price and Productivity Effects of Acquisitions in Denmark"
+      ],
+      "institution_raw": "De Økonomiske Råds sekretariat",
+      "institutions": [
+        "De Økonomiske Rads sekretariat"
+      ],
+      "institution_ids": [
+        "inst_12ed7f49c1c464b12fe7"
+      ],
+      "person_id": "person_0d7840c5465bf77e36c1"
+    },
+    {
+      "name": "Jakob Møller-Pedersen",
+      "institution": "Erhvervsministeriet",
+      "is_presenter": false,
+      "papers": [
+        "Up-or-out i erhvervslivet. Produktivitetsforløb for danske virksomheder."
+      ],
+      "institution_raw": "Erhvervsministeriet",
+      "institutions": [
+        "Erhvervsministeriet"
+      ],
+      "institution_ids": [
+        "inst_5123d42b47141668d329"
+      ],
+      "person_id": "person_2a3559efc458cad7e9f0"
+    },
+    {
+      "name": "Jens Christian Bendixen Aggebo",
+      "institution": "Skatteministeriet",
+      "is_presenter": false,
+      "papers": [
+        "Hovedaktionærers indkomsttransformation"
+      ],
+      "institution_raw": "Skatteministeriet",
+      "institutions": [
+        "Skatteministeriet"
+      ],
+      "institution_ids": [
+        "inst_0afe2a5834a44f960c61"
+      ],
+      "person_id": "person_694c5bca958ff829e7e7"
+    },
+    {
+      "name": "Jens Sand Kirk",
+      "institution": "DREAM",
+      "is_presenter": false,
+      "papers": [
+        "Skyggepriser og politikevaluering"
+      ],
+      "institution_raw": "DREAM",
+      "institutions": [
+        "DREAM"
+      ],
+      "institution_ids": [
+        "inst_30fde358b34772de141e"
+      ],
+      "person_id": "person_901a365b59f97f46adc7"
+    },
+    {
+      "name": "Jeppe Druedahl",
+      "institution": [
+        "København Universitet",
+        "Økonomisk Institut"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Deep Learning Algorithms for Finite-Horizon Economic Models",
+        "Fiscal Multipliers in Small Open Economies with Heterogeneous Households"
+      ],
+      "institution_raw": "København Universitet, Økonomisk Institut",
+      "institutions": [
+        "København Universitet",
+        "Økonomisk Institut"
+      ],
+      "institution_ids": [
+        "inst_7e27262832b27e4e728b",
+        "inst_e7e88c8368b0589a3851"
+      ],
+      "person_id": "person_105b64a3e27640c2cc50"
+    },
+    {
+      "name": "Jesper Eriksen",
+      "institution": "Københavns Universitet",
+      "is_presenter": false,
+      "papers": [
+        "Incentivizing firms to train: Evidence from a Danish Apprenticeship Levy Reform"
+      ],
+      "institution_raw": "Københavns Universitet",
+      "institutions": [
+        "Københavns Universitet"
+      ],
+      "institution_ids": [
+        "inst_f6afee3751626cdce16b"
+      ],
+      "person_id": "person_9293c93566026361c03f"
+    },
+    {
+      "name": "Jesper Grunnet-Lauridsen",
+      "institution": "3F",
+      "is_presenter": true,
+      "papers": [
+        "Effekten af de ændrede modregningsregler i folkepensionen"
+      ],
+      "institution_raw": "3F",
+      "institutions": [
+        "3F"
+      ],
+      "institution_ids": [
+        "inst_24b1f6eadc6fbef2d6ec"
+      ],
+      "person_id": "person_3806207574007ac98ba5"
+    },
+    {
+      "name": "Jesper Sølver Schou",
+      "institution": "Klimaradets sekretariat",
+      "is_presenter": false,
+      "papers": [
+        "Skyggepriser og politikevaluering"
+      ],
+      "institution_raw": "Klimarådets sekretariat",
+      "institutions": [
+        "Klimaradets sekretariat"
+      ],
+      "institution_ids": [
+        "inst_d2dcbe867a6b33304f2c"
+      ],
+      "person_id": "person_3ce20bfeba679b89d3e6"
+    },
+    {
+      "name": "Jonas Deis-Bach",
+      "institution": "Danmarks Nationalbank",
+      "is_presenter": false,
+      "papers": [
+        "CO2e-afgifter kan øges uden at påvirke økonomisk og finansiel stabilitet"
+      ],
+      "institution_raw": "Danmarks Nationalbank",
+      "institutions": [
+        "Danmarks Nationalbank"
+      ],
+      "institution_ids": [
+        "inst_2333b607e4f9734a076b"
+      ],
+      "person_id": "person_64200b5b1dff6eb3d6e1"
+    },
+    {
+      "name": "Jonas Herby",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Don't Jump to faulty conclusions: Using the synthetic control method to evaluate the effect of a counterfactual lockdown in Sweden"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_6735e225b12e01d61dd4"
+    },
+    {
+      "name": "Katrin Menne",
+      "institution": "De Økonomiske Rads sekretariat",
+      "is_presenter": false,
+      "papers": [
+        "Subsidies and adoption of individual heat pumps"
+      ],
+      "institution_raw": "De Økonomiske Råds sekretariat",
+      "institutions": [
+        "De Økonomiske Rads sekretariat"
+      ],
+      "institution_ids": [
+        "inst_12ed7f49c1c464b12fe7"
+      ],
+      "person_id": "person_e5974853d2a91f7c20b9"
+    },
+    {
+      "name": "Kristian Grünberg Olesen Larsen",
+      "institution": "Skatteministeriet",
+      "is_presenter": false,
+      "papers": [
+        "Hovedaktionærers indkomsttransformation"
+      ],
+      "institution_raw": "Skatteministeriet",
+      "institutions": [
+        "Skatteministeriet"
+      ],
+      "institution_ids": [
+        "inst_0afe2a5834a44f960c61"
+      ],
+      "person_id": "person_7f6512eb844e7b43ec8e"
+    },
+    {
+      "name": "Kristian Thor Jakobsen",
+      "institution": "Tænketanken DEA",
+      "is_presenter": false,
+      "papers": [
+        "Veje gennem erhvervsuddannelserne"
+      ],
+      "institution_raw": "Tænketanken DEA",
+      "institutions": [
+        "Tænketanken DEA"
+      ],
+      "institution_ids": [
+        "inst_09994b8da41fb4f522f1"
+      ],
+      "person_id": "person_764e963c2f9750ebb588"
+    },
+    {
+      "name": "Laura Sunder-Plassmann",
+      "institution": [
+        "University of Rostock",
+        "Department of Economics"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Fiscal Multipliers in Small Open Economies with Heterogeneous Households"
+      ],
+      "institution_raw": "University of Rostock, Department of Economics",
+      "institutions": [
+        "University of Rostock",
+        "Department of Economics"
+      ],
+      "institution_ids": [
+        "inst_3a319794d25162d8bb42",
+        "inst_cb01a6ad8cc97a696833"
+      ],
+      "person_id": "person_6f13d3a8abd9ead3b58b"
+    },
+    {
+      "name": "Lene Back Kjærsgaard",
+      "institution": [
+        "Forsikring",
+        "Pension"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Kvinders barsel har meget lille betydning for deres pension"
+      ],
+      "institution_raw": "Forsikring & Pension",
+      "institutions": [
+        "Forsikring",
+        "Pension"
+      ],
+      "institution_ids": [
+        "inst_5798629d123ffc67b2c5",
+        "inst_f94510ee44a9bbec84a7"
+      ],
+      "person_id": "person_347d39fb08d57b91028e"
+    },
+    {
+      "name": "Line Andersen",
+      "institution": "CEPOS",
+      "is_presenter": false,
+      "papers": [
+        "En gennemgang af den nyere klimaøkonomiske forskning"
+      ],
+      "institution_raw": "CEPOS",
+      "institutions": [
+        "CEPOS"
+      ],
+      "institution_ids": [
+        "inst_16cd1977a09dc621171c"
+      ],
+      "person_id": "person_2ea515057cb5da9c3c0c"
+    },
+    {
+      "name": "Madeleine Sophia van Deurs",
+      "institution": "Danmarks Nationalbank",
+      "is_presenter": false,
+      "papers": [
+        "Færre barrierer i EU's indre marked kan øge dansk velstand"
+      ],
+      "institution_raw": "Danmarks Nationalbank",
+      "institutions": [
+        "Danmarks Nationalbank"
+      ],
+      "institution_ids": [
+        "inst_2333b607e4f9734a076b"
+      ],
+      "person_id": "person_3e249693acd24fc603ba"
+    },
+    {
+      "name": "Mads Rickers Østergaard",
+      "institution": "De Økonomiske Rads sekretariat",
+      "is_presenter": false,
+      "papers": [
+        "Klimaneutralitet"
+      ],
+      "institution_raw": "De Økonomiske Råds sekretariat",
+      "institutions": [
+        "De Økonomiske Rads sekretariat"
+      ],
+      "institution_ids": [
+        "inst_12ed7f49c1c464b12fe7"
+      ],
+      "person_id": "person_00762a926aac7133b809"
+    },
+    {
+      "name": "Mads Thorndahl",
+      "institution": "Finansministeriet",
+      "is_presenter": false,
+      "papers": [
+        "Indvandring: Alternativ metode til fremskrivning af nettoindvandring"
+      ],
+      "institution_raw": "Finansministeriet",
+      "institutions": [
+        "Finansministeriet"
+      ],
+      "institution_ids": [
+        "inst_2a516f3df100a5fd67ee"
+      ],
+      "person_id": "person_f3cc31105988d005e6ab"
+    },
+    {
+      "name": "Malene Lynggaard Eskildsen",
+      "institution": "Finansministeriet",
+      "is_presenter": false,
+      "papers": [
+        "Tilbagetrækning: Opdateret fremskrivning for tidlig pension"
+      ],
+      "institution_raw": "Finansministeriet",
+      "institutions": [
+        "Finansministeriet"
+      ],
+      "institution_ids": [
+        "inst_2a516f3df100a5fd67ee"
+      ],
+      "person_id": "person_80767958917d4b623601"
+    },
+    {
+      "name": "Marcus Mølbak Ingholt",
+      "institution": "Danmarks Nationalbank",
+      "is_presenter": false,
+      "papers": [
+        "CO2e-afgifter kan øges uden at påvirke økonomisk og finansiel stabilitet"
+      ],
+      "institution_raw": "Danmarks Nationalbank",
+      "institutions": [
+        "Danmarks Nationalbank"
+      ],
+      "institution_ids": [
+        "inst_2333b607e4f9734a076b"
+      ],
+      "person_id": "person_1b77c735ca3d0f45ed48"
+    },
+    {
+      "name": "Marianne Frank Hansen",
+      "institution": "DREAM",
+      "is_presenter": true,
+      "papers": [
+        "Fertilitet: Fremskrivninger af fertilitet – en kohortebaseret tilgang"
+      ],
+      "institution_raw": "DREAM",
+      "institutions": [
+        "DREAM"
+      ],
+      "institution_ids": [
+        "inst_30fde358b34772de141e"
+      ],
+      "person_id": "person_4b0b0c41aa220bf8eca8"
+    },
+    {
+      "name": "Marius Opstrup Morthorst",
+      "institution": "Aarhus University",
+      "is_presenter": true,
+      "papers": [
+        "Human Capital and Labor Market Returns for Marginal Students: Evidence from a Grade Requirements in Vocational Education"
+      ],
+      "institution_raw": "Aarhus Universitet",
+      "institutions": [
+        "Aarhus University"
+      ],
+      "institution_ids": [
+        "inst_b85a1a866c0c7fe88231"
+      ],
+      "person_id": "person_4f109d2c9acd6e9bee4b"
+    },
+    {
+      "name": "Mathias Busk Tjørnum",
+      "institution": "Danmarks Nationalbank",
+      "is_presenter": false,
+      "papers": [
+        "Dansk produktivitet og konkurrenceevne i en globaliseret verden"
+      ],
+      "institution_raw": "Danmarks Nationalbank",
+      "institutions": [
+        "Danmarks Nationalbank"
+      ],
+      "institution_ids": [
+        "inst_2333b607e4f9734a076b"
+      ],
+      "person_id": "person_5baf39e8e777b80115a8"
+    },
+    {
+      "name": "Mette Ejrnæs",
+      "institution": "Københavns Universitet",
+      "is_presenter": false,
+      "papers": [
+        "Incentivizing firms to train: Evidence from a Danish Apprenticeship Levy Reform"
+      ],
+      "institution_raw": "Københavns Universitet",
+      "institutions": [
+        "Københavns Universitet"
+      ],
+      "institution_ids": [
+        "inst_f6afee3751626cdce16b"
+      ],
+      "person_id": "person_2940d930c0ad0df16ff1"
+    },
+    {
+      "name": "Michael Irlacher",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Trading Through Times of Disintegration: How Services Help Firms Weather Shocks",
+        "Multiproduct Firms, Horizontal Mergers, and International Trade"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_d73f6efe9f2a644bb052"
+    },
+    {
+      "name": "Michael Koch",
+      "institution": "Aarhus University",
+      "is_presenter": false,
+      "papers": [
+        "Trading Through Times of Disintegration: How Services Help Firms Weather Shocks",
+        "Multiproduct Firms, Horizontal Mergers, and International Trade"
+      ],
+      "institution_raw": "CEFAU og Aarhus Universitet",
+      "institutions": [
+        "Aarhus University"
+      ],
+      "institution_ids": [
+        "inst_b85a1a866c0c7fe88231"
+      ],
+      "person_id": "person_da214562f6dcc4a41972"
+    },
+    {
+      "name": "Mikael Bjørk Andersen",
+      "institution": "Kraka Economics",
+      "is_presenter": false,
+      "papers": [
+        "Konsekvenser ved at hæve tobaksafgifter i Danmark"
+      ],
+      "institution_raw": "Kraka Economics",
+      "institutions": [
+        "Kraka Economics"
+      ],
+      "institution_ids": [
+        "inst_44241d03cf39bd080f3f"
+      ],
+      "person_id": "person_9baac64efb1d468a9889"
+    },
+    {
+      "name": "Mikkel Nørlem Hermansen",
+      "institution": "Finansministeriet",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Finansministeriet",
+      "institutions": [
+        "Finansministeriet"
+      ],
+      "institution_ids": [
+        "inst_2a516f3df100a5fd67ee"
+      ],
+      "person_id": "person_75ee27ed7b682a7b1d43"
+    },
+    {
+      "name": "Morten Harding Jensen",
+      "institution": "Skatteministeriet",
+      "is_presenter": false,
+      "papers": [
+        "Hovedaktionærers indkomsttransformation"
+      ],
+      "institution_raw": "Skatteministeriet",
+      "institutions": [
+        "Skatteministeriet"
+      ],
+      "institution_ids": [
+        "inst_0afe2a5834a44f960c61"
+      ],
+      "person_id": "person_4ca153b7763332b94631"
+    },
+    {
+      "name": "Morten Nyboe Tabor",
+      "institution": "INET Center on Knightian Uncertainty",
+      "is_presenter": false,
+      "papers": [
+        "Rational Expectations of Inflation Undergoing Unforeseeable Change"
+      ],
+      "institution_raw": "INET Center on Knightian Uncertainty",
+      "institutions": [
+        "INET Center on Knightian Uncertainty"
+      ],
+      "institution_ids": [
+        "inst_4d8359768c4035a091d9"
+      ],
+      "person_id": "person_83c2d2fbcb00fe2c0775"
+    },
+    {
+      "name": "Morten Spange",
+      "institution": "Danmarks Nationalbank",
+      "is_presenter": false,
+      "papers": [
+        "Dansk produktivitet og konkurrenceevne i en globaliseret verden"
+      ],
+      "institution_raw": "Danmarks Nationalbank",
+      "institutions": [
+        "Danmarks Nationalbank"
+      ],
+      "institution_ids": [
+        "inst_2333b607e4f9734a076b"
+      ],
+      "person_id": "person_9ea317645b46ef1030e7"
+    },
+    {
+      "name": "Nicolai Kaarsen",
+      "institution": "Rockwool Fonden",
+      "is_presenter": false,
+      "papers": [
+        "Lønforskelle mellem erhvervsuddannelse og gymnasiet",
+        "Mapping Successful Startups: Grow, Move or Get Acquired?"
+      ],
+      "institution_raw": "Rockwool Fonden",
+      "institutions": [
+        "Rockwool Fonden"
+      ],
+      "institution_ids": [
+        "inst_0218765ea7073e9726c5"
+      ],
+      "person_id": "person_1c2c6d6a09a671a70f9e"
+    },
+    {
+      "name": "Nicolai Waldstrøm",
+      "institution": [
+        "University of Zurich",
+        "Department of Economics"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Fiscal Multipliers in Small Open Economies with Heterogeneous Households"
+      ],
+      "institution_raw": "University of Zürich, Department of Economics",
+      "institutions": [
+        "University of Zurich",
+        "Department of Economics"
+      ],
+      "institution_ids": [
+        "inst_aa6fa1fe7779eb5ccade",
+        "inst_cb01a6ad8cc97a696833"
+      ],
+      "person_id": "person_3b12948bec6606ac6023"
+    },
+    {
+      "name": "Nicoline Nagel Nilsson",
+      "institution": "Kraka Economics",
+      "is_presenter": false,
+      "papers": [
+        "Konsekvenser ved at hæve tobaksafgifter i Danmark"
+      ],
+      "institution_raw": "Kraka Economics",
+      "institutions": [
+        "Kraka Economics"
+      ],
+      "institution_ids": [
+        "inst_44241d03cf39bd080f3f"
+      ],
+      "person_id": "person_6ae3d62570f521b172e8"
+    },
+    {
+      "name": "Oliver Hammershøj Bentsen",
+      "institution": "Danmarks Nationalbank",
+      "is_presenter": false,
+      "papers": [
+        "Færre barrierer i EU's indre marked kan øge dansk velstand"
+      ],
+      "institution_raw": "Danmarks Nationalbank",
+      "institutions": [
+        "Danmarks Nationalbank"
+      ],
+      "institution_ids": [
+        "inst_2333b607e4f9734a076b"
+      ],
+      "person_id": "person_e2b7888eb97b521dcfff"
+    },
+    {
+      "name": "Otto Brøns-Petersen",
+      "institution": "CEPOS",
+      "is_presenter": true,
+      "papers": [
+        "En gennemgang af den nyere klimaøkonomiske forskning",
+        "Forvridningstabet ved dansk beskatning – et generelt ligevægtsperspektiv"
+      ],
+      "institution_raw": "CEPOS",
+      "institutions": [
+        "CEPOS"
+      ],
+      "institution_ids": [
+        "inst_16cd1977a09dc621171c"
+      ],
+      "person_id": "person_ba8b8846afb2c32a1664"
+    },
+    {
+      "name": "Peter Mouritzen",
+      "institution": "Konkurrence- og Forbrugerstyrelsen",
+      "is_presenter": true,
+      "papers": [
+        "Pre-Merger Control: Why and How?"
+      ],
+      "institution_raw": "Konkurrence- og Forbrugerstyrelsen",
+      "institutions": [
+        "Konkurrence- og Forbrugerstyrelsen"
+      ],
+      "institution_ids": [
+        "inst_021425ec52b30c0d38a4"
+      ],
+      "person_id": "person_6e33d389f719e5d7d5ff"
+    },
+    {
+      "name": "Philip R. Lane",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "The euro in a changing world"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [
+        "inst_f7157a064063d81988d7"
+      ],
+      "person_id": "person_897a08ee0429f6f2966f"
+    },
+    {
+      "name": "Philipp Schröder",
+      "institution": "Aarhus University",
+      "is_presenter": false,
+      "papers": [
+        "Which Firms Profit from Size-Dependent Regulation?",
+        "One-off exporting: Firms' product and country scope expansion in granular data"
+      ],
+      "institution_raw": "CEFAU og Aarhus Universitet",
+      "institutions": [
+        "Aarhus University"
+      ],
+      "institution_ids": [
+        "inst_b85a1a866c0c7fe88231"
+      ],
+      "person_id": "person_a63c02016adc8c14c3c6"
+    },
+    {
+      "name": "Raphaël Huleux",
+      "institution": "Københavns Universitet",
+      "is_presenter": false,
+      "papers": [
+        "Deep Learning Algorithms for Finite-Horizon Economic Models"
+      ],
+      "institution_raw": "Københavns Universitet",
+      "institutions": [
+        "Københavns Universitet"
+      ],
+      "institution_ids": [
+        "inst_f6afee3751626cdce16b"
+      ],
+      "person_id": "person_024938edc7ad9605270b"
+    },
+    {
+      "name": "Rasmus Lindø Kaslund",
+      "institution": "Arbejderbevægelsens Erhvervsrad",
+      "is_presenter": false,
+      "papers": [
+        "Udviklingen i gevinsten ved uddannelse"
+      ],
+      "institution_raw": "Arbejderbevægelsens Erhvervsråd",
+      "institutions": [
+        "Arbejderbevægelsens Erhvervsrad"
+      ],
+      "institution_ids": [
+        "inst_a8c8ebb20b0e067c21c8"
+      ],
+      "person_id": "person_80665016933a6e9c2ad8"
+    },
+    {
+      "name": "Rasmus Richter Salmon",
+      "institution": "Tænketanken Kraka",
+      "is_presenter": true,
+      "papers": [
+        "Europæisk oprustning og militær forsyningssikkerhed"
+      ],
+      "institution_raw": "Tænketanken Kraka",
+      "institutions": [
+        "Tænketanken Kraka"
+      ],
+      "institution_ids": [
+        "inst_efa8d19f859d466ea91b"
+      ],
+      "person_id": "person_d10f80c200096a7fa077"
+    },
+    {
+      "name": "Robert Wederkinck",
+      "institution": "Danmarks Nationalbank",
+      "is_presenter": false,
+      "papers": [
+        "Dansk produktivitet og konkurrenceevne i en globaliseret verden"
+      ],
+      "institution_raw": "Danmarks Nationalbank",
+      "institutions": [
+        "Danmarks Nationalbank"
+      ],
+      "institution_ids": [
+        "inst_2333b607e4f9734a076b"
+      ],
+      "person_id": "person_73bd065f17c91667abf6"
+    },
+    {
+      "name": "Roman Frydman",
+      "institution": [
+        "New York University",
+        "Department of Economics"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Rational Expectations of Inflation Undergoing Unforeseeable Change"
+      ],
+      "institution_raw": "New York University, Department of Economics",
+      "institutions": [
+        "New York University",
+        "Department of Economics"
+      ],
+      "institution_ids": [
+        "inst_c83aeae887827902336d",
+        "inst_cb01a6ad8cc97a696833"
+      ],
+      "person_id": "person_3dbc2fd2dc28c3810871"
+    },
+    {
+      "name": "Saskia Meuchelböck",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Trading Through Times of Disintegration: How Services Help Firms Weather Shocks"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_1d35818c1bdd4d30cc56"
+    },
+    {
+      "name": "Sebastian Schwartz",
+      "institution": "Tidligere Arbejderbevægelsens Erhvervsrad",
+      "is_presenter": false,
+      "papers": [
+        "Finanspolitikken kan lempes uden at give økonomien hedetur"
+      ],
+      "institution_raw": "Tidligere Arbejderbevægelsens Erhvervsråd",
+      "institutions": [
+        "Tidligere Arbejderbevægelsens Erhvervsrad"
+      ],
+      "institution_ids": [
+        "inst_b44b3de696b456840898"
+      ],
+      "person_id": "person_c3506ce1b36aec4f8160"
+    },
+    {
+      "name": "Signe Koch",
+      "institution": "Tænketanken DEA",
+      "is_presenter": false,
+      "papers": [
+        "Veje gennem erhvervsuddannelserne"
+      ],
+      "institution_raw": "Tænketanken DEA",
+      "institutions": [
+        "Tænketanken DEA"
+      ],
+      "institution_ids": [
+        "inst_09994b8da41fb4f522f1"
+      ],
+      "person_id": "person_0e29e38f5e8037843cf0"
+    },
+    {
+      "name": "Sofie Holme Andersen",
+      "institution": "Arbejderbevægelsens Erhvervsrad",
+      "is_presenter": false,
+      "papers": [
+        "Finanspolitikken kan lempes uden at give økonomien hedetur"
+      ],
+      "institution_raw": "Arbejderbevægelsens Erhvervsråd",
+      "institutions": [
+        "Arbejderbevægelsens Erhvervsrad"
+      ],
+      "institution_ids": [
+        "inst_a8c8ebb20b0e067c21c8"
+      ],
+      "person_id": "person_2c3f149dcabe35cc0036"
+    },
+    {
+      "name": "Solveig Prag Blicher",
+      "institution": "Tænketanken Kraka",
+      "is_presenter": true,
+      "papers": [
+        "Europas produktivitet haler ind på USA's"
+      ],
+      "institution_raw": "Tænketanken Kraka",
+      "institutions": [
+        "Tænketanken Kraka"
+      ],
+      "institution_ids": [
+        "inst_efa8d19f859d466ea91b"
+      ],
+      "person_id": "person_f78216a624ee3e40e29b"
+    },
+    {
+      "name": "Søren Hove Ravn",
+      "institution": [
+        "København Universitet",
+        "Økonomisk Institut"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Fiscal Multipliers in Small Open Economies with Heterogeneous Households"
+      ],
+      "institution_raw": "København Universitet, Økonomisk Institut",
+      "institutions": [
+        "København Universitet",
+        "Økonomisk Institut"
+      ],
+      "institution_ids": [
+        "inst_7e27262832b27e4e728b",
+        "inst_e7e88c8368b0589a3851"
+      ],
+      "person_id": "person_f413e6f5311a28ba512e"
+    },
+    {
+      "name": "Søren Vester Sørensen",
+      "institution": "Økonomiministeriet",
+      "is_presenter": true,
+      "papers": [
+        "Forskelle i EU-landes produktivitetsudfordringer"
+      ],
+      "institution_raw": "Økonomiministeriet",
+      "institutions": [
+        "Økonomiministeriet"
+      ],
+      "institution_ids": [
+        "inst_bedba5db3ce04c15e37f"
+      ],
+      "person_id": "person_0b69c8e3546183a16fd6"
+    },
+    {
+      "name": "Thomas Bue Bjørner",
+      "institution": "De Økonomiske Rads sekretariat",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "De Økonomiske Råds sekretariat",
+      "institutions": [
+        "De Økonomiske Rads sekretariat"
+      ],
+      "institution_ids": [
+        "inst_12ed7f49c1c464b12fe7"
+      ],
+      "person_id": "person_386bd96e60385730e21d"
+    },
+    {
+      "name": "Thomas Damsgaard Tørsløv",
+      "institution": "Tænketanken Europa (tidl. Danmarks Nationalbank)",
+      "is_presenter": false,
+      "papers": [
+        "Nybrud i EU-kommissionens industripolitik",
+        "Dansk produktivitet og konkurrenceevne i en globaliseret verden"
+      ],
+      "institution_raw": "Tænketanken Europa (tidl. Danmarks Nationalbank)",
+      "institutions": [
+        "Tænketanken Europa (tidl. Danmarks Nationalbank)"
+      ],
+      "institution_ids": [
+        "inst_31401e2a6ba321111262"
+      ],
+      "person_id": "person_dd09d0a47f980251fa06"
+    },
+    {
+      "name": "Thomas Nyvang Dalgaard",
+      "institution": "DREAM",
+      "is_presenter": false,
+      "papers": [
+        "Skyggepriser og politikevaluering"
+      ],
+      "institution_raw": "DREAM",
+      "institutions": [
+        "DREAM"
+      ],
+      "institution_ids": [
+        "inst_30fde358b34772de141e"
+      ],
+      "person_id": "person_61b70cdbbe87ffda36a2"
+    },
+    {
+      "name": "Thor Askov Jensen",
+      "institution": "Finansministeriet",
+      "is_presenter": false,
+      "papers": [
+        "Indvandring: Alternativ metode til fremskrivning af nettoindvandring"
+      ],
+      "institution_raw": "Finansministeriet",
+      "institutions": [
+        "Finansministeriet"
+      ],
+      "institution_ids": [
+        "inst_2a516f3df100a5fd67ee"
+      ],
+      "person_id": "person_5eaca8cb05228092e0dc"
+    },
+    {
+      "name": "Torben M Andersen",
+      "institution": "Aarhus University",
+      "is_presenter": false,
+      "papers": [
+        "On the role of natural capital - sustainability, dynamic (in)efficiency, and inclusive wealth"
+      ],
+      "institution_raw": "CEFAU og Aarhus Universitet",
+      "institutions": [
+        "Aarhus University"
+      ],
+      "institution_ids": [
+        "inst_b85a1a866c0c7fe88231"
+      ],
+      "person_id": "person_405b4733795066bec773"
+    },
+    {
+      "name": "Torsten Hasforth",
+      "institution": "CONCITO",
+      "is_presenter": true,
+      "papers": [
+        "Virkemidler til 2035-klimamål"
+      ],
+      "institution_raw": "CONCITO",
+      "institutions": [
+        "CONCITO"
+      ],
+      "institution_ids": [
+        "inst_f5fe6c1b2d06973f5b15"
+      ],
+      "person_id": "person_d137dc41e9670adabefa"
+    },
+    {
+      "name": "Troels Lund Jensen",
+      "institution": "Arbejderbevægelsens Erhvervsrad",
+      "is_presenter": false,
+      "papers": [
+        "Udviklingen i gevinsten ved uddannelse"
+      ],
+      "institution_raw": "Arbejderbevægelsens Erhvervsråd",
+      "institutions": [
+        "Arbejderbevægelsens Erhvervsrad"
+      ],
+      "institution_ids": [
+        "inst_a8c8ebb20b0e067c21c8"
+      ],
+      "person_id": "person_d2aeac04473a6a57386e"
+    },
+    {
+      "name": "Tróndur Møller Sandoy",
+      "institution": "University of the Faroe Islands",
+      "is_presenter": false,
+      "papers": [
+        "Absence and Completion among Students in Vocational Education"
+      ],
+      "institution_raw": "The University of the Faroe Islands",
+      "institutions": [
+        "University of the Faroe Islands"
+      ],
+      "institution_ids": [
+        "inst_a25cc053017f86dc4786"
+      ],
+      "person_id": "person_e5f921e2edf4d1ad9b70"
+    },
+    {
+      "name": "Ulrik Beck",
+      "institution": "Tænketanken Kraka",
+      "is_presenter": true,
+      "papers": [
+        "Faglige færdigheder og tillid blandt voksne i Danmark, Europa og USA"
+      ],
+      "institution_raw": "Tænketanken Kraka",
+      "institutions": [
+        "Tænketanken Kraka"
+      ],
+      "institution_ids": [
+        "inst_efa8d19f859d466ea91b"
+      ],
+      "person_id": "person_fd2ce67e0ef926843b3f"
+    }
+  ]
+}

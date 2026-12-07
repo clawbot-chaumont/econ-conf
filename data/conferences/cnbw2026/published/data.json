@@ -1,0 +1,1500 @@
+{
+  "conference": {
+    "name": "Czech National Bank Workshop on Financial Stability and Macroprudential Policy",
+    "short_name": "CNBW",
+    "year": 2026,
+    "start_date": "2026-12-07",
+    "end_date": "2026-12-08",
+    "location": "Prague, Czechia",
+    "conference_id": "cnbw-2026"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-06T01:39:16.775570+00:00",
+    "source_url": "https://www.cnb.cz/en/economic-research/conferences-seminars-and-workshops/third-czech-national-bank-workshop-on-financial-stability-and-macroprudential-policy/index.html",
+    "program_available": true,
+    "program_type": "pdf_programme",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.program_suite",
+      "extractor_version": "0.1.0",
+      "sessions": 7,
+      "papers": 15,
+      "participants": 53,
+      "affiliation_coverage": 1.0
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "BANKING SECTOR RESILIENCE AND REGULATORY FRAMEWORK",
+      "papers": [
+        {
+          "title": "Screening Precision, Collateral, and Credit Reallocation",
+          "authors": [
+            "Angela Maddaloni",
+            "Franco Fiordelisi",
+            "Manju Puri",
+            "Saverio Stentella Lopes",
+            "David Marques Ibanez"
+          ],
+          "author_ids": [
+            "person_ee9ef0e9367febcfc9bb",
+            "person_732035461d5e382cfecf",
+            "person_4dc3fbb1499c3d594ae1",
+            "person_07cf1a304be2a54404ca",
+            "person_c47227797cc1d4962bd8"
+          ],
+          "author_institutions": {
+            "Angela Maddaloni": [
+              "European Central Bank"
+            ],
+            "Franco Fiordelisi": [
+              "University of Essex"
+            ],
+            "Manju Puri": [
+              "Fuqua School of Business at Duke University",
+              "NBER"
+            ],
+            "Saverio Stentella Lopes": [
+              "University of Roma Tre"
+            ],
+            "David Marques Ibanez": [
+              "European Central Bank"
+            ]
+          },
+          "presenter": "Angela Maddaloni",
+          "discussant": "Marco Giometti",
+          "discussant_institutions": [
+            "Universidad Carlos III de Madrid"
+          ],
+          "paper_id": "paper_10e1be0b5393fb49b2c8",
+          "time": "09:00 - None"
+        },
+        {
+          "title": "The Role of Bail-in Debt in Bank Recovery and Resolution",
+          "authors": [
+            "Kalin Nikolov",
+            "Javier Suarez",
+            "Dominik Supera"
+          ],
+          "author_ids": [
+            "person_2e4eb00a90ee695b32a7",
+            "person_8ae657ac95827ada5e0d",
+            "person_b0551e28721903017971"
+          ],
+          "author_institutions": {
+            "Kalin Nikolov": [
+              "European Central Bank"
+            ],
+            "Javier Suarez": [
+              "CEMFI"
+            ],
+            "Dominik Supera": [
+              "Columbia Business School"
+            ]
+          },
+          "presenter": "Kalin Nikolov",
+          "discussant": "Chiara Punzo",
+          "discussant_institutions": [
+            "Bank of England"
+          ],
+          "paper_id": "paper_60d639f65bb63b5d76d9",
+          "time": "09:40 - None"
+        },
+        {
+          "title": "Macroprudential Policy in a Shock-Prone World",
+          "authors": [
+            "Kazuhiro Hiraki",
+            "Jaunius Karmelavičius",
+            "Erlend Nier"
+          ],
+          "author_ids": [
+            "person_886786ee8e23ab555c2f",
+            "person_c5d7b0f9cf394893a856",
+            "person_dfb30bf53abdd3ac9131"
+          ],
+          "author_institutions": {
+            "Kazuhiro Hiraki": [
+              "International Monetary Fund"
+            ],
+            "Jaunius Karmelavičius": [
+              "International Monetary Fund"
+            ],
+            "Erlend Nier": [
+              "International Monetary Fund"
+            ]
+          },
+          "presenter": "Kazuhiro Hiraki",
+          "discussant": "Gregor Weiss",
+          "discussant_institutions": [
+            "Leipzig University"
+          ],
+          "paper_id": "paper_58e689cf38edd7e799ea",
+          "time": "10:20 - None"
+        }
+      ],
+      "chair": "Zlatuše Komárková",
+      "chair_institutions": [
+        "Czech National Bank"
+      ],
+      "date": "2026-12-07",
+      "time": "09:00 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_41fbabfba765db6b0e37"
+    },
+    {
+      "session_title": "Keynote Speech",
+      "papers": [
+        {
+          "title": "Keynote Speech: Banking Supervision for Slow-Burning Risks",
+          "authors": [
+            "Ignazio Angeloni"
+          ],
+          "author_ids": [
+            "person_80136db2ba03a13f2ab6"
+          ],
+          "author_institutions": {
+            "Ignazio Angeloni": [
+              "SAFE at Goethe University",
+              "Bocconi University"
+            ]
+          },
+          "presenter": "Ignazio Angeloni",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_1b943a0abb6c1a8766e3",
+          "time": "11:20 - None"
+        }
+      ],
+      "chair": "Martin Hodula",
+      "chair_institutions": [
+        "Czech National Bank"
+      ],
+      "date": "2026-12-07",
+      "time": "11:20 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_318a2923b86b0f638d63"
+    },
+    {
+      "session_title": "CENTRAL BANK COMMUNICATION AND MACROPRUDENTIAL POLICY",
+      "papers": [
+        {
+          "title": "Central Bank Communication on Financial Stability – What Can We Learn from Central Europe",
+          "authors": [
+            "Reiner Martin",
+            "Piroska Nagy Mohácsi",
+            "Ján Klacso",
+            "Olga Ponomarenko"
+          ],
+          "author_ids": [
+            "person_80ccc390368b497554c7",
+            "person_75a4dceb58745cd34a20",
+            "person_c53378c79f6d27284a39",
+            "person_34eefb00b3c7c8be3243"
+          ],
+          "author_institutions": {
+            "Reiner Martin": [
+              "National Bank of Slovakia"
+            ],
+            "Piroska Nagy Mohácsi": [
+              "London School of Economics"
+            ],
+            "Ján Klacso": [
+              "National Bank of Slovakia"
+            ],
+            "Olga Ponomarenko": [
+              "Caplight"
+            ]
+          },
+          "presenter": "Reiner Martin",
+          "discussant": "Lena Tonzer",
+          "discussant_institutions": [
+            "Leipzig University"
+          ],
+          "paper_id": "paper_17365a99c979f2308ea0",
+          "time": "13:20 - None"
+        },
+        {
+          "title": "State-contingent capital requirements",
+          "authors": [
+            "Debosmita Chatterjee",
+            "Petros Katsoulis",
+            "Aakriti Mathur",
+            "David Young"
+          ],
+          "author_ids": [
+            "person_793911e05e62dd4e7571",
+            "person_25dfacf205b7817784cd",
+            "person_5b64b6c33a5aca0eb53d",
+            "person_e620468cc3ec2de6adf6"
+          ],
+          "author_institutions": {
+            "Debosmita Chatterjee": [
+              "Bayes Business School"
+            ],
+            "Petros Katsoulis": [
+              "Bank of England"
+            ],
+            "Aakriti Mathur": [
+              "Bank of England"
+            ],
+            "David Young": [
+              "Bank of England"
+            ]
+          },
+          "presenter": "Debosmita Chatterjee",
+          "discussant": "Kazuhiro Hiraki",
+          "discussant_institutions": [
+            "International Monetary Fund"
+          ],
+          "paper_id": "paper_9b7a536d6ff1217260e4",
+          "time": "14:00 - None"
+        },
+        {
+          "title": "Climate-Related Communication of Central Banks and Systemic Risk",
+          "authors": [
+            "Alin Marius Andrieș",
+            "Steven Ongena",
+            "Nicu Sprincean"
+          ],
+          "author_ids": [
+            "person_323f2e7374510d46f5bc",
+            "person_e3a84f45cba56ce58027",
+            "person_7810ae67c361256bf879"
+          ],
+          "author_institutions": {
+            "Alin Marius Andrieș": [
+              "Alexandru Ioan Cuza University of Iasi"
+            ],
+            "Steven Ongena": [
+              "University of Zurich, Swiss Finance Institute, KU Leuven, NTNU Business School"
+            ],
+            "Nicu Sprincean": [
+              "Alexandru Ioan Cuza University of Iasi"
+            ]
+          },
+          "presenter": "Alin Marius Andrieș",
+          "discussant": "Jakub Červenka",
+          "discussant_institutions": [
+            "Theia Finance Labs"
+          ],
+          "paper_id": "paper_ef211150b5479678bd36",
+          "time": "14:40 - None"
+        }
+      ],
+      "chair": "Angela Maddaloni",
+      "chair_institutions": [
+        "European Central Bank"
+      ],
+      "date": "2026-12-07",
+      "time": "13:20 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_6684fffb763172d23e3f"
+    },
+    {
+      "session_title": "EMERGING SYSTEMIC RISKS: GEOPOLITICS",
+      "papers": [
+        {
+          "title": "Geopolitical Risk Premium: Evidence from the Euro Area",
+          "authors": [
+            "Bernadette Glunz"
+          ],
+          "author_ids": [
+            "person_bc8898e6ccd56d34f291"
+          ],
+          "author_institutions": {
+            "Bernadette Glunz": [
+              "Deutsche Bundesbank"
+            ]
+          },
+          "presenter": "Bernadette Glunz",
+          "discussant": "Zuzana Fungáčová",
+          "discussant_institutions": [
+            "Bank of Finland"
+          ],
+          "paper_id": "paper_7b0caca7bd6a00dbd2bf",
+          "time": "15:40 - None"
+        },
+        {
+          "title": "Arming the Portfolio: Geopolitical Risk, ESG Preferences and the European Defense Rally",
+          "authors": [
+            "Martijn Boermans",
+            "Martin Hodula"
+          ],
+          "author_ids": [
+            "person_eded08360ec1fcaa8d16",
+            "person_2aac75d7ed4f53e0358a"
+          ],
+          "author_institutions": {
+            "Martijn Boermans": [
+              "Czech National Bank",
+              "University of Amsterdam"
+            ],
+            "Martin Hodula": [
+              "Czech National Bank"
+            ]
+          },
+          "presenter": "Martijn Boermans",
+          "discussant": "Zhandos Ybrayev",
+          "discussant_institutions": [
+            "National Bank of Kazakhstan"
+          ],
+          "paper_id": "paper_14735b1a9e645a1d061c",
+          "time": "16:20 - None"
+        }
+      ],
+      "chair": "Adam Geršl",
+      "chair_institutions": [
+        "Charles University"
+      ],
+      "date": "2026-12-07",
+      "time": "15:40 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_2990dca77e830e27599f"
+    },
+    {
+      "session_title": "Keynote Speech",
+      "papers": [
+        {
+          "title": "Keynote Speech: The Roles of Central Banks and Central Bank Money in the Evolving Payment System",
+          "authors": [
+            "Peter Wierts"
+          ],
+          "author_ids": [
+            "person_511315e72efda1b80554"
+          ],
+          "author_institutions": {
+            "Peter Wierts": [
+              "Bank for International Settlements"
+            ]
+          },
+          "presenter": "Peter Wierts",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_1b56e29dff3d7ac04808",
+          "time": "09:00 - None"
+        }
+      ],
+      "chair": "Martin Hodula",
+      "chair_institutions": [
+        "Czech National Bank"
+      ],
+      "date": "2026-12-08",
+      "time": "09:00 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_d6736479159fa1c8ea63"
+    },
+    {
+      "session_title": "REAL ESTATE AND CREDIT CYCLES",
+      "papers": [
+        {
+          "title": "The Equilibrium Effect of the Tax Cuts and Jobs Act on the Housing Market",
+          "authors": [
+            "Kamila Sommer",
+            "Paul Sullivan",
+            "Pavel Krivenko"
+          ],
+          "author_ids": [
+            "person_447516d0f2ce43adc601",
+            "person_034b9ae6324c1a958556",
+            "person_3dba8e9e8f47f5e4b6df"
+          ],
+          "author_institutions": {
+            "Kamila Sommer": [
+              "Federal Reserve Board"
+            ],
+            "Paul Sullivan": [
+              "American University"
+            ],
+            "Pavel Krivenko": [
+              "Baruch College"
+            ]
+          },
+          "presenter": "Kamila Sommer",
+          "discussant": "Sofie R Waltl",
+          "discussant_institutions": [
+            "University of Cambridge"
+          ],
+          "paper_id": "paper_522d9c1d6fa97e7b12e0",
+          "time": "10:20 - None"
+        },
+        {
+          "title": "Costs and Benefits of Mortgage Measures: A Housing Model Perspective",
+          "authors": [
+            "Patrik Gorse",
+            "Fang Yao"
+          ],
+          "author_ids": [
+            "person_a2014db33b5845c9f79b",
+            "person_b90f02802c0e98d212ae"
+          ],
+          "author_institutions": {
+            "Patrik Gorse": [
+              "Central Bank of Ireland"
+            ],
+            "Fang Yao": [
+              "Central Bank of Ireland"
+            ]
+          },
+          "presenter": "Patrik Gorse",
+          "discussant": "Ilisa Goenka",
+          "discussant_institutions": [
+            "CERGE-EI"
+          ],
+          "paper_id": "paper_989ae2c829f355c01ec8",
+          "time": "11:00 - None"
+        },
+        {
+          "title": "Banks' Foreign Homes",
+          "authors": [
+            "Kirsten Schmidt",
+            "Lena Tonzer"
+          ],
+          "author_ids": [
+            "person_c00568b926e6ec16e814",
+            "person_1fc983add775c9847f42"
+          ],
+          "author_institutions": {
+            "Kirsten Schmidt": [
+              "Deutsche Bundesbank"
+            ],
+            "Lena Tonzer": [
+              "Leipzig University"
+            ]
+          },
+          "presenter": "Kirsten Schmidt",
+          "discussant": "Eva Hromádková",
+          "discussant_institutions": [
+            "Czech National Bank"
+          ],
+          "paper_id": "paper_4d76bc8d96117f087f36",
+          "time": "11:40 - None"
+        }
+      ],
+      "chair": "Miroslav Plašil",
+      "chair_institutions": [
+        "Czech National Bank"
+      ],
+      "date": "2026-12-08",
+      "time": "10:20 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_e2fe1548e51a30200bf2"
+    },
+    {
+      "session_title": "EMERGING SYSTEMIC RISKS: DIGITALISATION AND CYBER THREATS",
+      "papers": [
+        {
+          "title": "The Macroeconomics of Stablecoins",
+          "authors": [
+            "Boris Hofmann",
+            "Matthias Kaldorf",
+            "Matthias Rottner"
+          ],
+          "author_ids": [
+            "person_25580e30904a7f1d7368",
+            "person_0d8e45805a189e1d9bb2",
+            "person_303ca43316eace970823"
+          ],
+          "author_institutions": {
+            "Boris Hofmann": [
+              "Bank for International Settlements"
+            ],
+            "Matthias Kaldorf": [
+              "Deutsche Bundesbank"
+            ],
+            "Matthias Rottner": [
+              "Deutsche Bundesbank"
+            ]
+          },
+          "presenter": "Boris Hofmann",
+          "discussant": "Maxi Guennewig",
+          "discussant_institutions": [
+            "CERGE-EI"
+          ],
+          "paper_id": "paper_fbeac8ffa860dde6d612",
+          "time": "13:20 - None"
+        },
+        {
+          "title": "CyRISK: A Capital-Shortfall Measure of Cyber Risk in the Financial System",
+          "authors": [
+            "Martin Eling",
+            "Niklas Häusle",
+            "Felix Irresberger",
+            "Gregor Weiß"
+          ],
+          "author_ids": [
+            "person_0d8256322a7623353946",
+            "person_02856d67ebea6c40f123",
+            "person_2a035f8ce8155bf8ef58",
+            "person_4d7103f5dc1748af5a42"
+          ],
+          "author_institutions": {
+            "Martin Eling": [
+              "University of St. Gallen"
+            ],
+            "Niklas Häusle": [
+              "Leipzig University"
+            ],
+            "Felix Irresberger": [
+              "Durham University"
+            ],
+            "Gregor Weiß": [
+              "Leipzig University"
+            ]
+          },
+          "presenter": "Martin Eling",
+          "discussant": "Fang Yao",
+          "discussant_institutions": [
+            "Central Bank of Ireland"
+          ],
+          "paper_id": "paper_b81d968ee4713a1cd320",
+          "time": "14:00 - None"
+        }
+      ],
+      "chair": "Kamila Sommer",
+      "chair_institutions": [
+        "Federal Reserve Board"
+      ],
+      "date": "2026-12-08",
+      "time": "13:20 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_8771d4026d785fb14a60"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Aakriti Mathur",
+      "institution": "Bank of England",
+      "is_presenter": true,
+      "papers": [
+        "State-contingent capital requirements"
+      ],
+      "institution_raw": "Bank of England",
+      "institutions": [
+        "Bank of England"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_5b64b6c33a5aca0eb53d"
+    },
+    {
+      "name": "Adam Geršl",
+      "institution": "Charles University",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Charles University",
+      "institutions": [
+        "Charles University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_4a47db8ed0ffd4177247"
+    },
+    {
+      "name": "Alin Marius Andrieș",
+      "institution": "Alexandru Ioan Cuza University of Iasi",
+      "is_presenter": true,
+      "papers": [
+        "Climate-Related Communication of Central Banks and Systemic Risk"
+      ],
+      "institution_raw": "Alexandru Ioan Cuza University of Iasi",
+      "institutions": [
+        "Alexandru Ioan Cuza University of Iasi"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_323f2e7374510d46f5bc"
+    },
+    {
+      "name": "Angela Maddaloni",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Screening Precision, Collateral, and Credit Reallocation"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "chair"
+      ],
+      "person_id": "person_ee9ef0e9367febcfc9bb"
+    },
+    {
+      "name": "Bernadette Glunz",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": true,
+      "papers": [
+        "Geopolitical Risk Premium: Evidence from the Euro Area"
+      ],
+      "institution_raw": "Deutsche Bundesbank",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_bc8898e6ccd56d34f291"
+    },
+    {
+      "name": "Boris Hofmann",
+      "institution": "Bank for International Settlements",
+      "is_presenter": true,
+      "papers": [
+        "The Macroeconomics of Stablecoins"
+      ],
+      "institution_raw": "Bank for International Settlements",
+      "institutions": [
+        "Bank for International Settlements"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_25580e30904a7f1d7368"
+    },
+    {
+      "name": "Chiara Punzo",
+      "institution": "Bank of England",
+      "is_presenter": true,
+      "papers": [
+        "The Role of Bail-in Debt in Bank Recovery and Resolution"
+      ],
+      "institution_raw": "Bank of England",
+      "institutions": [
+        "Bank of England"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_e178d20bcc651cbc2b81"
+    },
+    {
+      "name": "David Marques Ibanez",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Screening Precision, Collateral, and Credit Reallocation"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_c47227797cc1d4962bd8"
+    },
+    {
+      "name": "David Young",
+      "institution": "Bank of England",
+      "is_presenter": true,
+      "papers": [
+        "State-contingent capital requirements"
+      ],
+      "institution_raw": "Bank of England",
+      "institutions": [
+        "Bank of England"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e620468cc3ec2de6adf6"
+    },
+    {
+      "name": "Debosmita Chatterjee",
+      "institution": "Bayes Business School",
+      "is_presenter": true,
+      "papers": [
+        "State-contingent capital requirements"
+      ],
+      "institution_raw": "Bayes Business School",
+      "institutions": [
+        "Bayes Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_793911e05e62dd4e7571"
+    },
+    {
+      "name": "Dominik Supera",
+      "institution": "Columbia Business School",
+      "is_presenter": true,
+      "papers": [
+        "The Role of Bail-in Debt in Bank Recovery and Resolution"
+      ],
+      "institution_raw": "Columbia Business School",
+      "institutions": [
+        "Columbia Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_b0551e28721903017971"
+    },
+    {
+      "name": "Erlend Nier",
+      "institution": "International Monetary Fund",
+      "is_presenter": true,
+      "papers": [
+        "Macroprudential Policy in a Shock-Prone World"
+      ],
+      "institution_raw": "International Monetary Fund",
+      "institutions": [
+        "International Monetary Fund"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_dfb30bf53abdd3ac9131"
+    },
+    {
+      "name": "Eva Hromádková",
+      "institution": "Czech National Bank",
+      "is_presenter": true,
+      "papers": [
+        "Banks' Foreign Homes"
+      ],
+      "institution_raw": "Czech National Bank",
+      "institutions": [
+        "Czech National Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_a4b0ccd1cd49030232f0"
+    },
+    {
+      "name": "Fang Yao",
+      "institution": "Central Bank of Ireland",
+      "is_presenter": true,
+      "papers": [
+        "Costs and Benefits of Mortgage Measures: A Housing Model Perspective",
+        "CyRISK: A Capital-Shortfall Measure of Cyber Risk in the Financial System"
+      ],
+      "institution_raw": "Central Bank of Ireland",
+      "institutions": [
+        "Central Bank of Ireland"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_b90f02802c0e98d212ae"
+    },
+    {
+      "name": "Felix Irresberger",
+      "institution": "Durham University",
+      "is_presenter": true,
+      "papers": [
+        "CyRISK: A Capital-Shortfall Measure of Cyber Risk in the Financial System"
+      ],
+      "institution_raw": "Durham University",
+      "institutions": [
+        "Durham University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2a035f8ce8155bf8ef58"
+    },
+    {
+      "name": "Franco Fiordelisi",
+      "institution": "University of Essex",
+      "is_presenter": true,
+      "papers": [
+        "Screening Precision, Collateral, and Credit Reallocation"
+      ],
+      "institution_raw": "University of Essex",
+      "institutions": [
+        "University of Essex"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_732035461d5e382cfecf"
+    },
+    {
+      "name": "Gregor Weiss",
+      "institution": "Leipzig University",
+      "is_presenter": true,
+      "papers": [
+        "Macroprudential Policy in a Shock-Prone World",
+        "CyRISK: A Capital-Shortfall Measure of Cyber Risk in the Financial System"
+      ],
+      "institution_raw": "Leipzig University",
+      "institutions": [
+        "Leipzig University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_4d7103f5dc1748af5a42"
+    },
+    {
+      "name": "Ignazio Angeloni",
+      "institution": [
+        "SAFE at Goethe University",
+        "Bocconi University"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Keynote Speech: Banking Supervision for Slow-Burning Risks"
+      ],
+      "institution_raw": [
+        "SAFE at Goethe University",
+        "Bocconi University"
+      ],
+      "institutions": [
+        "SAFE at Goethe University",
+        "Bocconi University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_80136db2ba03a13f2ab6"
+    },
+    {
+      "name": "Ilisa Goenka",
+      "institution": "CERGE-EI",
+      "is_presenter": true,
+      "papers": [
+        "Costs and Benefits of Mortgage Measures: A Housing Model Perspective"
+      ],
+      "institution_raw": "CERGE-EI",
+      "institutions": [
+        "CERGE-EI"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_8388de5c85cc1a56bd9d"
+    },
+    {
+      "name": "Jakub Červenka",
+      "institution": "Theia Finance Labs",
+      "is_presenter": true,
+      "papers": [
+        "Climate-Related Communication of Central Banks and Systemic Risk"
+      ],
+      "institution_raw": "Theia Finance Labs",
+      "institutions": [
+        "Theia Finance Labs"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_8b3ed755d0bc00d56210"
+    },
+    {
+      "name": "Jaunius Karmelavičius",
+      "institution": "International Monetary Fund",
+      "is_presenter": true,
+      "papers": [
+        "Macroprudential Policy in a Shock-Prone World"
+      ],
+      "institution_raw": "International Monetary Fund",
+      "institutions": [
+        "International Monetary Fund"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_c5d7b0f9cf394893a856"
+    },
+    {
+      "name": "Javier Suarez",
+      "institution": "CEMFI",
+      "is_presenter": true,
+      "papers": [
+        "The Role of Bail-in Debt in Bank Recovery and Resolution"
+      ],
+      "institution_raw": "CEMFI",
+      "institutions": [
+        "CEMFI"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_8ae657ac95827ada5e0d"
+    },
+    {
+      "name": "Ján Klacso",
+      "institution": "National Bank of Slovakia",
+      "is_presenter": true,
+      "papers": [
+        "Central Bank Communication on Financial Stability – What Can We Learn from Central Europe"
+      ],
+      "institution_raw": "National Bank of Slovakia",
+      "institutions": [
+        "National Bank of Slovakia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_c53378c79f6d27284a39"
+    },
+    {
+      "name": "Kalin Nikolov",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "The Role of Bail-in Debt in Bank Recovery and Resolution"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2e4eb00a90ee695b32a7"
+    },
+    {
+      "name": "Kamila Sommer",
+      "institution": "Federal Reserve Board",
+      "is_presenter": true,
+      "papers": [
+        "The Equilibrium Effect of the Tax Cuts and Jobs Act on the Housing Market"
+      ],
+      "institution_raw": "Federal Reserve Board",
+      "institutions": [
+        "Federal Reserve Board"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "chair"
+      ],
+      "person_id": "person_447516d0f2ce43adc601"
+    },
+    {
+      "name": "Kazuhiro Hiraki",
+      "institution": "International Monetary Fund",
+      "is_presenter": true,
+      "papers": [
+        "Macroprudential Policy in a Shock-Prone World",
+        "State-contingent capital requirements"
+      ],
+      "institution_raw": "International Monetary Fund",
+      "institutions": [
+        "International Monetary Fund"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_886786ee8e23ab555c2f"
+    },
+    {
+      "name": "Kirsten Schmidt",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": true,
+      "papers": [
+        "Banks' Foreign Homes"
+      ],
+      "institution_raw": "Deutsche Bundesbank",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_c00568b926e6ec16e814"
+    },
+    {
+      "name": "Lena Tonzer",
+      "institution": "Leipzig University",
+      "is_presenter": true,
+      "papers": [
+        "Central Bank Communication on Financial Stability – What Can We Learn from Central Europe",
+        "Banks' Foreign Homes"
+      ],
+      "institution_raw": "Leipzig University",
+      "institutions": [
+        "Leipzig University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_1fc983add775c9847f42"
+    },
+    {
+      "name": "Manju Puri",
+      "institution": [
+        "Fuqua School of Business at Duke University",
+        "NBER"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Screening Precision, Collateral, and Credit Reallocation"
+      ],
+      "institution_raw": [
+        "Fuqua School of Business at Duke University",
+        "NBER"
+      ],
+      "institutions": [
+        "Fuqua School of Business at Duke University",
+        "NBER"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_4dc3fbb1499c3d594ae1"
+    },
+    {
+      "name": "Marco Giometti",
+      "institution": "Universidad Carlos III de Madrid",
+      "is_presenter": true,
+      "papers": [
+        "Screening Precision, Collateral, and Credit Reallocation"
+      ],
+      "institution_raw": "Universidad Carlos III de Madrid",
+      "institutions": [
+        "Universidad Carlos III de Madrid"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_015ed8adfb274edd632a"
+    },
+    {
+      "name": "Martijn Boermans",
+      "institution": [
+        "Czech National Bank",
+        "University of Amsterdam"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Arming the Portfolio: Geopolitical Risk, ESG Preferences and the European Defense Rally"
+      ],
+      "institution_raw": [
+        "Czech National Bank",
+        "University of Amsterdam"
+      ],
+      "institutions": [
+        "Czech National Bank",
+        "University of Amsterdam"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_eded08360ec1fcaa8d16"
+    },
+    {
+      "name": "Martin Eling",
+      "institution": "University of St. Gallen",
+      "is_presenter": true,
+      "papers": [
+        "CyRISK: A Capital-Shortfall Measure of Cyber Risk in the Financial System"
+      ],
+      "institution_raw": "University of St. Gallen",
+      "institutions": [
+        "University of St. Gallen"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_0d8256322a7623353946"
+    },
+    {
+      "name": "Martin Hodula",
+      "institution": "Czech National Bank",
+      "is_presenter": true,
+      "papers": [
+        "Arming the Portfolio: Geopolitical Risk, ESG Preferences and the European Defense Rally"
+      ],
+      "institution_raw": "Czech National Bank",
+      "institutions": [
+        "Czech National Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_2aac75d7ed4f53e0358a"
+    },
+    {
+      "name": "Matthias Kaldorf",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": true,
+      "papers": [
+        "The Macroeconomics of Stablecoins"
+      ],
+      "institution_raw": "Deutsche Bundesbank",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_0d8e45805a189e1d9bb2"
+    },
+    {
+      "name": "Matthias Rottner",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": true,
+      "papers": [
+        "The Macroeconomics of Stablecoins"
+      ],
+      "institution_raw": "Deutsche Bundesbank",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_303ca43316eace970823"
+    },
+    {
+      "name": "Maxi Guennewig",
+      "institution": "CERGE-EI",
+      "is_presenter": true,
+      "papers": [
+        "The Macroeconomics of Stablecoins"
+      ],
+      "institution_raw": "CERGE-EI",
+      "institutions": [
+        "CERGE-EI"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_504bed4cc955cb109b49"
+    },
+    {
+      "name": "Miroslav Plašil",
+      "institution": "Czech National Bank",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Czech National Bank",
+      "institutions": [
+        "Czech National Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_64a64032d34a607ea854"
+    },
+    {
+      "name": "Nicu Sprincean",
+      "institution": "Alexandru Ioan Cuza University of Iasi",
+      "is_presenter": true,
+      "papers": [
+        "Climate-Related Communication of Central Banks and Systemic Risk"
+      ],
+      "institution_raw": "Alexandru Ioan Cuza University of Iasi",
+      "institutions": [
+        "Alexandru Ioan Cuza University of Iasi"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_7810ae67c361256bf879"
+    },
+    {
+      "name": "Niklas Häusle",
+      "institution": "Leipzig University",
+      "is_presenter": true,
+      "papers": [
+        "CyRISK: A Capital-Shortfall Measure of Cyber Risk in the Financial System"
+      ],
+      "institution_raw": "Leipzig University",
+      "institutions": [
+        "Leipzig University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_02856d67ebea6c40f123"
+    },
+    {
+      "name": "Olga Ponomarenko",
+      "institution": "Caplight",
+      "is_presenter": true,
+      "papers": [
+        "Central Bank Communication on Financial Stability – What Can We Learn from Central Europe"
+      ],
+      "institution_raw": "Caplight",
+      "institutions": [
+        "Caplight"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_34eefb00b3c7c8be3243"
+    },
+    {
+      "name": "Patrik Gorse",
+      "institution": "Central Bank of Ireland",
+      "is_presenter": true,
+      "papers": [
+        "Costs and Benefits of Mortgage Measures: A Housing Model Perspective"
+      ],
+      "institution_raw": "Central Bank of Ireland",
+      "institutions": [
+        "Central Bank of Ireland"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_a2014db33b5845c9f79b"
+    },
+    {
+      "name": "Paul Sullivan",
+      "institution": "American University",
+      "is_presenter": true,
+      "papers": [
+        "The Equilibrium Effect of the Tax Cuts and Jobs Act on the Housing Market"
+      ],
+      "institution_raw": "American University",
+      "institutions": [
+        "American University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_034b9ae6324c1a958556"
+    },
+    {
+      "name": "Pavel Krivenko",
+      "institution": "Baruch College",
+      "is_presenter": true,
+      "papers": [
+        "The Equilibrium Effect of the Tax Cuts and Jobs Act on the Housing Market"
+      ],
+      "institution_raw": "Baruch College",
+      "institutions": [
+        "Baruch College"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_3dba8e9e8f47f5e4b6df"
+    },
+    {
+      "name": "Peter Wierts",
+      "institution": "Bank for International Settlements",
+      "is_presenter": true,
+      "papers": [
+        "Keynote Speech: The Roles of Central Banks and Central Bank Money in the Evolving Payment System"
+      ],
+      "institution_raw": "Bank for International Settlements",
+      "institutions": [
+        "Bank for International Settlements"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_511315e72efda1b80554"
+    },
+    {
+      "name": "Petros Katsoulis",
+      "institution": "Bank of England",
+      "is_presenter": true,
+      "papers": [
+        "State-contingent capital requirements"
+      ],
+      "institution_raw": "Bank of England",
+      "institutions": [
+        "Bank of England"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_25dfacf205b7817784cd"
+    },
+    {
+      "name": "Piroska Nagy Mohácsi",
+      "institution": "London School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Central Bank Communication on Financial Stability – What Can We Learn from Central Europe"
+      ],
+      "institution_raw": "London School of Economics",
+      "institutions": [
+        "London School of Economics"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_75a4dceb58745cd34a20"
+    },
+    {
+      "name": "Reiner Martin",
+      "institution": "National Bank of Slovakia",
+      "is_presenter": true,
+      "papers": [
+        "Central Bank Communication on Financial Stability – What Can We Learn from Central Europe"
+      ],
+      "institution_raw": "National Bank of Slovakia",
+      "institutions": [
+        "National Bank of Slovakia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_80ccc390368b497554c7"
+    },
+    {
+      "name": "Saverio Stentella Lopes",
+      "institution": "University of Roma Tre",
+      "is_presenter": true,
+      "papers": [
+        "Screening Precision, Collateral, and Credit Reallocation"
+      ],
+      "institution_raw": "University of Roma Tre",
+      "institutions": [
+        "University of Roma Tre"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_07cf1a304be2a54404ca"
+    },
+    {
+      "name": "Sofie R Waltl",
+      "institution": "University of Cambridge",
+      "is_presenter": true,
+      "papers": [
+        "The Equilibrium Effect of the Tax Cuts and Jobs Act on the Housing Market"
+      ],
+      "institution_raw": "University of Cambridge",
+      "institutions": [
+        "University of Cambridge"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_5d5032469e62da65bc4e"
+    },
+    {
+      "name": "Steven Ongena",
+      "institution": "University of Zurich, Swiss Finance Institute, KU Leuven, NTNU Business School",
+      "is_presenter": true,
+      "papers": [
+        "Climate-Related Communication of Central Banks and Systemic Risk"
+      ],
+      "institution_raw": "University of Zurich, Swiss Finance Institute, KU Leuven, NTNU Business School",
+      "institutions": [
+        "University of Zurich, Swiss Finance Institute, KU Leuven, NTNU Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e3a84f45cba56ce58027"
+    },
+    {
+      "name": "Zhandos Ybrayev",
+      "institution": "National Bank of Kazakhstan",
+      "is_presenter": true,
+      "papers": [
+        "Arming the Portfolio: Geopolitical Risk, ESG Preferences and the European Defense Rally"
+      ],
+      "institution_raw": "National Bank of Kazakhstan",
+      "institutions": [
+        "National Bank of Kazakhstan"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_6c13dda8019aecb10487"
+    },
+    {
+      "name": "Zlatuše Komárková",
+      "institution": "Czech National Bank",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Czech National Bank",
+      "institutions": [
+        "Czech National Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_c4544ede3647b6eac508"
+    },
+    {
+      "name": "Zuzana Fungáčová",
+      "institution": "Bank of Finland",
+      "is_presenter": true,
+      "papers": [
+        "Geopolitical Risk Premium: Evidence from the Euro Area"
+      ],
+      "institution_raw": "Bank of Finland",
+      "institutions": [
+        "Bank of Finland"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_dd6d02aa89c43e69e508"
+    }
+  ]
+}

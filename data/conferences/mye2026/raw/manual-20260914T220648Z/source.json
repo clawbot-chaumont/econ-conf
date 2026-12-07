@@ -1,0 +1,3694 @@
+{
+  "conference": {
+    "name": "EAYE Annual Meeting (formerly Spring Meeting of Young Economists)",
+    "short_name": "MYE",
+    "year": 2026,
+    "start_date": "2026-05-18",
+    "end_date": "2026-05-20",
+    "location": "Bilbao, Spain",
+    "extras": {
+      "extras": {
+        "former_name": "Spring Meeting of Young Economists (SMYE)",
+        "host": "University of the Basque Country",
+        "venue": "Bizkaia Aretoa",
+        "keynote_speakers": [
+          {
+            "name": "Manuel Arellano",
+            "institution": "CEMFI"
+          },
+          {
+            "name": "Giacomo Ponzetto",
+            "institution": "CREI and Universitat Pompeu Fabra"
+          }
+        ],
+        "organizer": "European Association of Young Economists (EAYE)"
+      }
+    },
+    "conference_id": "conf_4efa7c4bd1dc04362472"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-06-13",
+    "source_url": "https://www.uik.eus/sites/default/files/programa/2717-es-e51-program-eaye-2026-v11052026-redcido.pdf",
+    "program_available": true,
+    "program_type": "pdf",
+    "notes": "46 sessions, 119 papers, 119 participants",
+    "errors": [],
+    "pipeline": "raw->parsed->normalized->published"
+  },
+  "sessions": [
+    {
+      "session_title": "Parallel Session 1: Oteiza — Labour: Family and the Labor Market",
+      "papers": [
+        {
+          "title": "Co-Parenting and Careers after Divorce",
+          "authors": [
+            "Katarina Kuske"
+          ],
+          "presenter": "Katarina Kuske",
+          "paper_id": "paper_3610f72a9e45d360a49d",
+          "author_ids": [
+            "person_fc0b02421cdb46ccc604"
+          ]
+        },
+        {
+          "title": "The Geography of Jobs and Couple Migration",
+          "authors": [
+            "Olatz Román"
+          ],
+          "presenter": "Olatz Román",
+          "paper_id": "paper_e0057045bc9629877376",
+          "author_ids": [
+            "person_5bd31c37bb11b97b2913"
+          ]
+        },
+        {
+          "title": "Child Penalties and Childhood Disability",
+          "authors": [
+            "Sofía Sierra Vásquez"
+          ],
+          "presenter": "Sofía Sierra Vásquez",
+          "paper_id": "paper_bffed2a2ea6a62aa7d4d",
+          "author_ids": [
+            "person_2cf8b3079de4d9836158"
+          ]
+        }
+      ],
+      "date": "2026-05-18",
+      "time": "9:00 - 10:30",
+      "room": "Oteiza (1st Floor)",
+      "session_id": "session_92a5b887a15b5ea3256a"
+    },
+    {
+      "session_title": "Parallel Session 1: Etxepare — Theory: Choices and Menus",
+      "papers": [
+        {
+          "title": "The Luce Model, Regularity, and Choice Overload",
+          "authors": [
+            "Daniele Caliari"
+          ],
+          "presenter": "Daniele Caliari",
+          "paper_id": "paper_a6753bd27c4b41a974bc",
+          "author_ids": [
+            "person_6ffcdab04917fdd46664"
+          ]
+        },
+        {
+          "title": "Choice by Contextual Associations",
+          "authors": [
+            "Andrea Salvanti"
+          ],
+          "presenter": "Andrea Salvanti",
+          "paper_id": "paper_e9b608cadd6a2007c63b",
+          "author_ids": [
+            "person_f50413133f87abe13256"
+          ]
+        },
+        {
+          "title": "Product Line Design with Frictions",
+          "authors": [
+            "Nicolás Pastrian Contador"
+          ],
+          "presenter": "Nicolás Pastrian Contador",
+          "paper_id": "paper_50e93fb5c2d433dd88ac",
+          "author_ids": [
+            "person_573b05b5d9bdbca4aed1"
+          ]
+        }
+      ],
+      "date": "2026-05-18",
+      "time": "9:00 - 10:30",
+      "room": "Etxepare (1st Floor)",
+      "session_id": "session_8e615ec4940b70ce6116"
+    },
+    {
+      "session_title": "Parallel Session 1: Arriaga — International Economics: Trade, Services, and Firm Boundaries",
+      "papers": [
+        {
+          "title": "Economies of Scope and the Profitability of Diversification: Evidence from French Manufacturing",
+          "authors": [
+            "Haiming Wu"
+          ],
+          "presenter": "Haiming Wu",
+          "paper_id": "paper_0dc2918f308aced08419",
+          "author_ids": [
+            "person_194f6f39b6d08b15f043"
+          ]
+        },
+        {
+          "title": "Trade in Services under Regulatory Barriers: Evidence from UK Banking",
+          "authors": [
+            "Shania Bhalotia"
+          ],
+          "presenter": "Shania Bhalotia",
+          "paper_id": "paper_10d040b9e89da33bde91",
+          "author_ids": [
+            "person_12b7a154a5b6327d5685"
+          ]
+        },
+        {
+          "title": "Trade and Firm-Level Adjustments to Geopolitical Shifts: Evidence from Armenia",
+          "authors": [
+            "Mushegh Tovmasyan"
+          ],
+          "presenter": "Mushegh Tovmasyan",
+          "paper_id": "paper_572929996ca96e3faaf9",
+          "author_ids": [
+            "person_c9f16df9d127d919a967"
+          ]
+        }
+      ],
+      "date": "2026-05-18",
+      "time": "9:00 - 10:30",
+      "room": "Arriaga (2nd Floor)",
+      "session_id": "session_9ce95432b27303fc2061"
+    },
+    {
+      "session_title": "Parallel Session 1: Laboa — Econometrics: Causal Inference",
+      "papers": [
+        {
+          "title": "Making Event Study Plots Honest: A Functional Data Approach to Causal Inference",
+          "authors": [
+            "Chencheng Fang"
+          ],
+          "presenter": "Chencheng Fang",
+          "paper_id": "paper_39d87f0296bb8e9e4e5c",
+          "author_ids": [
+            "person_1d4188e3fa0432cdd745"
+          ]
+        },
+        {
+          "title": "Waiting for Balance: Covariate-Adaptive Randomization in Sequential Experiments",
+          "authors": [
+            "Pedro Vergara Merino"
+          ],
+          "presenter": "Pedro Vergara Merino",
+          "paper_id": "paper_87e1038d3f58647e91ac",
+          "author_ids": [
+            "person_72b493be1cbdc7718c48"
+          ]
+        },
+        {
+          "title": "Estimating the Intensive Margin Effect in Panel Data Settings",
+          "authors": [
+            "Javier Viviens"
+          ],
+          "presenter": "Javier Viviens",
+          "paper_id": "paper_733e97ee0d58adbf5a33",
+          "author_ids": [
+            "person_386e076beebbaf4fbd84"
+          ]
+        }
+      ],
+      "date": "2026-05-18",
+      "time": "9:00 - 10:30",
+      "room": "Laboa (2nd Floor)",
+      "session_id": "session_df35519db4deb8bf72a9"
+    },
+    {
+      "session_title": "Parallel Session 2: Oteiza — Labour: Labor Market Adjustments",
+      "papers": [
+        {
+          "title": "Labor Market Dynamics after Cost-of-Living Shocks",
+          "authors": [
+            "Yannick Reichlin"
+          ],
+          "presenter": "Yannick Reichlin",
+          "paper_id": "paper_c5b9e846a28b093f6358",
+          "author_ids": [
+            "person_db852d3fc6b9451583d8"
+          ]
+        },
+        {
+          "title": "Displacement or Complementarity? The Labor Market Impact of Generative AI",
+          "authors": [
+            "Saleh Zakerinia"
+          ],
+          "presenter": "Saleh Zakerinia",
+          "paper_id": "paper_934d9ee256cc3691f8cf",
+          "author_ids": [
+            "person_1cfb5292a1ec5545409b"
+          ]
+        },
+        {
+          "title": "The Economic Impact of Advance Child Support: Financial Well-being, Labor Supply, and Consumption of Single- Parent Households",
+          "authors": [
+            "Elena Ziege"
+          ],
+          "presenter": "Elena Ziege",
+          "paper_id": "paper_16b7c4b1108fb2a1ba2f",
+          "author_ids": [
+            "person_c6c983e77642e79a2f3b"
+          ]
+        }
+      ],
+      "date": "2026-05-18",
+      "time": "10:50 - 12:20",
+      "room": "Oteiza (1st Floor)",
+      "session_id": "session_7be46f2a1ea42ca3cbea"
+    },
+    {
+      "session_title": "Parallel Session 2: Etxepare — Theory: Recommendations and Persuasion",
+      "papers": [
+        {
+          "title": "Influence Motivated Communication",
+          "authors": [
+            "Konuray Mutluer"
+          ],
+          "presenter": "Konuray Mutluer",
+          "paper_id": "paper_52bf9366029ed037fea9",
+          "author_ids": [
+            "person_7bd513255b5d5891dcb5"
+          ]
+        },
+        {
+          "title": "Recommender systems and efficient social learning",
+          "authors": [
+            "Ivan Conjeaud"
+          ],
+          "presenter": "Ivan Conjeaud",
+          "paper_id": "paper_546a6765be1cf015a4af",
+          "author_ids": [
+            "person_da9f7076ddf2bb096529"
+          ]
+        },
+        {
+          "title": "The Recommendation Principle in Information Design",
+          "authors": [
+            "Giacomo Rubbini"
+          ],
+          "presenter": "Giacomo Rubbini",
+          "paper_id": "paper_8bd005ed29c1cf1e4cb5",
+          "author_ids": [
+            "person_d7c9fb7003d345d31f3e"
+          ]
+        }
+      ],
+      "date": "2026-05-18",
+      "time": "10:50 - 12:20",
+      "room": "Etxepare (1st Floor)",
+      "session_id": "session_5f3b2973e8aee5903c4d"
+    },
+    {
+      "session_title": "Parallel Session 2: Arriaga — International Economics: War, Trade, and Supply Chains",
+      "papers": [
+        {
+          "title": "Beyond Cheap Supplies: Risk and Competition in Global Sourcing",
+          "authors": [
+            "Tao Wang"
+          ],
+          "presenter": "Tao Wang",
+          "paper_id": "paper_6d99825fa02c3e04a5cc",
+          "author_ids": [
+            "person_73bf4b34491e315f79cd"
+          ]
+        },
+        {
+          "title": "The Economic Consequences of War",
+          "authors": [
+            "Joao Monteiro"
+          ],
+          "presenter": "Joao Monteiro",
+          "paper_id": "paper_3db5652f0f3b818209ac",
+          "author_ids": [
+            "person_09d0f3a15ea848aac360"
+          ]
+        },
+        {
+          "title": "Tariffs across the supply chain",
+          "authors": [
+            "Nicolò Gnocato"
+          ],
+          "presenter": "Nicolò Gnocato",
+          "paper_id": "paper_642f9b54d765fbdde412",
+          "author_ids": [
+            "person_2e7924bc61845e175cff"
+          ]
+        }
+      ],
+      "date": "2026-05-18",
+      "time": "10:50 - 12:20",
+      "room": "Arriaga (2nd Floor)",
+      "session_id": "session_6590dc04e7728c267232"
+    },
+    {
+      "session_title": "Parallel Session 2: Laboa — Econometrics: Time Series",
+      "papers": [
+        {
+          "title": "Supervised Detrending",
+          "authors": [
+            "Anne Valder"
+          ],
+          "presenter": "Anne Valder",
+          "paper_id": "paper_a1fdf097461635d43d93",
+          "author_ids": [
+            "person_f30503c658cd0d47c0bb"
+          ]
+        },
+        {
+          "title": "Mean and Variance Regimes in Threshold VARs: Revisiting Regime-dependent Fiscal Multipliers",
+          "authors": [
+            "Valeria Gargiulo"
+          ],
+          "presenter": "Valeria Gargiulo",
+          "paper_id": "paper_cbd44d8dd56b98af21d3",
+          "author_ids": [
+            "person_08b5dced43991ed76694"
+          ]
+        }
+      ],
+      "date": "2026-05-18",
+      "time": "10:50 - 12:20",
+      "room": "Laboa (2nd Floor)",
+      "session_id": "session_133d788b4f3fc336b723"
+    },
+    {
+      "session_title": "Parallel Session 3: Oteiza — Labour: Wages and Work Organization",
+      "papers": [
+        {
+          "title": "The Asymmetric Effect of Wage Floors: A Natural Experiment with a Rising and Falling Minimum Wage",
+          "authors": [
+            "Jon Piqueras"
+          ],
+          "presenter": "Jon Piqueras",
+          "paper_id": "paper_d02b363fdf9c0c1f2039",
+          "author_ids": [
+            "person_19bca0aee2aa9159c2c0"
+          ]
+        },
+        {
+          "title": "When specialization becomes repetition: The division of labor and routinization of work",
+          "authors": [
+            "Peter Njekwa Ryberg"
+          ],
+          "presenter": "Peter Njekwa Ryberg",
+          "paper_id": "paper_46ec2225deb1ce7175be",
+          "author_ids": [
+            "person_fdc6e2767aa225cee1fa"
+          ]
+        },
+        {
+          "title": "Career ladders and the skill structure of the labour market",
+          "authors": [
+            "Paul David Boll"
+          ],
+          "presenter": "Paul David Boll",
+          "paper_id": "paper_7b9cc80e3be755a0e16c",
+          "author_ids": [
+            "person_36d3a8ad2e5bf2fb7105"
+          ]
+        }
+      ],
+      "date": "2026-05-18",
+      "time": "13:20 - 14:50",
+      "room": "Oteiza (1st Floor)",
+      "session_id": "session_db54dbfb8b456251a191"
+    },
+    {
+      "session_title": "Parallel Session 3: Etxepare — Theory: Information In Groups",
+      "papers": [
+        {
+          "title": "Coarse Agents and Intergroup Phenomena",
+          "authors": [
+            "Giacomo Weber"
+          ],
+          "presenter": "Giacomo Weber",
+          "paper_id": "paper_137a4d85b3c14c155e9c",
+          "author_ids": [
+            "person_d74dbf4e797cc619a87c"
+          ]
+        },
+        {
+          "title": "Misperceived Social Norms: A Unified Framework",
+          "authors": [
+            "Raquel Lorenzo"
+          ],
+          "presenter": "Raquel Lorenzo",
+          "paper_id": "paper_bdba1dab67a19b7b9df5",
+          "author_ids": [
+            "person_faa2dd6d237e81ead779"
+          ]
+        },
+        {
+          "title": "(Mis-)Perceptions of Politically Motivated Reasoning",
+          "authors": [
+            "Guy Yanay"
+          ],
+          "presenter": "Guy Yanay",
+          "paper_id": "paper_632f2c78420e5d61333b",
+          "author_ids": [
+            "person_782ae39d6357740618a6"
+          ]
+        }
+      ],
+      "date": "2026-05-18",
+      "time": "13:20 - 14:50",
+      "room": "Etxepare (1st Floor)",
+      "session_id": "session_d7865c50ab6532b41483"
+    },
+    {
+      "session_title": "Parallel Session 3: Arriaga — Macroeconomics: Banking, Credit, and Monetary Transmission",
+      "papers": [
+        {
+          "title": "Bridging the Gap: How Banks’ Maturity Mismatch Shapes Monetary Policy Transmission",
+          "authors": [
+            "Serkan Kocabas"
+          ],
+          "presenter": "Serkan Kocabas",
+          "paper_id": "paper_48b54972b8d6a9939472",
+          "author_ids": [
+            "person_63204e57e92c5364604f"
+          ]
+        },
+        {
+          "title": "The Heterogeneous Bank Lending Channel of Monetary Policy",
+          "authors": [
+            "Salomon Garcia Villegas"
+          ],
+          "presenter": "Salomon Garcia Villegas",
+          "paper_id": "paper_aa598940464206fef2bf",
+          "author_ids": [
+            "person_013810a3d0070f183f89"
+          ]
+        },
+        {
+          "title": "Bankruptcy Resolution and the Macroeconomics of Cash Flow Based Lending",
+          "authors": [
+            "Barnabás Székely"
+          ],
+          "presenter": "Barnabás Székely",
+          "paper_id": "paper_ac475bbb7a404ec0f140",
+          "author_ids": [
+            "person_e8c2bf4d8c0adb339fa7"
+          ]
+        }
+      ],
+      "date": "2026-05-18",
+      "time": "13:20 - 14:50",
+      "room": "Arriaga (2nd Floor)",
+      "session_id": "session_4c8d9f51c126d7985d6f"
+    },
+    {
+      "session_title": "Parallel Session 3: Laboa — Econometrics: Microeconometrics",
+      "papers": [
+        {
+          "title": "What to Fix and What to Estimate in Structural Economic Models",
+          "authors": [
+            "Joan Alegre Canton"
+          ],
+          "presenter": "Joan Alegre Canton",
+          "paper_id": "paper_c3be81d006b34468366e",
+          "author_ids": [
+            "person_5248bae89bd437e4cbf4"
+          ]
+        },
+        {
+          "title": "Estimation uncertainty in repeated finite populations",
+          "authors": [
+            "Víctor Sancibrián"
+          ],
+          "presenter": "Víctor Sancibrián",
+          "paper_id": "paper_d03470fe0fd6a9d52339",
+          "author_ids": [
+            "person_19c997e749aa97fef357"
+          ]
+        },
+        {
+          "title": "Beyond Memorylessness: Truncation-Adjusted Weibull Duration Models",
+          "authors": [
+            "Tobias Jansen"
+          ],
+          "presenter": "Tobias Jansen",
+          "paper_id": "paper_df10ea656c5f9ce88cfe",
+          "author_ids": [
+            "person_6543e930d76ad75159b6"
+          ]
+        }
+      ],
+      "date": "2026-05-18",
+      "time": "13:20 - 14:50",
+      "room": "Laboa (2nd Floor)",
+      "session_id": "session_0ef8a9c2b24c4b90cd1f"
+    },
+    {
+      "session_title": "Parallel Session 4: Oteiza — Labour: Gender Gaps",
+      "papers": [
+        {
+          "title": "Working From Home and Sorting of Female and Male Workers",
+          "authors": [
+            "Chiara Bernardi"
+          ],
+          "presenter": "Chiara Bernardi",
+          "paper_id": "paper_286820abf33fe819cf35",
+          "author_ids": [
+            "person_ea7eb34121599a1817a5"
+          ]
+        },
+        {
+          "title": "Retirement after divorce: A life-cycle model of pensions, divorce and retirement",
+          "authors": [
+            "Annasofie Olesen"
+          ],
+          "presenter": "Annasofie Olesen",
+          "paper_id": "paper_ef62c04b61f7d3f13237",
+          "author_ids": [
+            "person_35342aa226fbe45f600c"
+          ]
+        },
+        {
+          "title": "Gender Wage Disparities and Job Mobility: Evidence from the Technology Industry",
+          "authors": [
+            "Noa Barnir"
+          ],
+          "presenter": "Noa Barnir",
+          "paper_id": "paper_2e98a193728948104235",
+          "author_ids": [
+            "person_34fc8cb370c3b8ef6e33"
+          ]
+        }
+      ],
+      "date": "2026-05-18",
+      "time": "15:10 - 16:40",
+      "room": "Oteiza (1st Floor)",
+      "session_id": "session_9b08a009e34700fffefa"
+    },
+    {
+      "session_title": "Parallel Session 4: Etxepare — Theory: Uncertainty in Games",
+      "papers": [
+        {
+          "title": "Free Play Equilibrium Targeted Recruitment Over the Business Cycle",
+          "authors": [
+            "Amit Dekel"
+          ],
+          "presenter": "Amit Dekel",
+          "paper_id": "paper_3bf65b2a20815c80d8cd",
+          "author_ids": [
+            "person_965678421f963a2e557f"
+          ]
+        },
+        {
+          "title": "Ambiguity in Games - Information and Communication",
+          "authors": [
+            "Francesco Conti"
+          ],
+          "presenter": "Francesco Conti",
+          "paper_id": "paper_41e96561697a9c925f92",
+          "author_ids": [
+            "person_60c2e9d1b099096b12a0"
+          ]
+        },
+        {
+          "title": "Bargaining Power and Market Tightness: A Microfoundation for Generalised Nash Bargaining",
+          "authors": [
+            "Tuna Dökmeci"
+          ],
+          "presenter": "Tuna Dökmeci",
+          "paper_id": "paper_01c5eaacb948ccc47e91",
+          "author_ids": [
+            "person_2b8b28afd4a88de42450"
+          ]
+        }
+      ],
+      "date": "2026-05-18",
+      "time": "15:10 - 16:40",
+      "room": "Etxepare (1st Floor)",
+      "session_id": "session_11ff28242cf5f8a3b25f"
+    },
+    {
+      "session_title": "Parallel Session 4: Arriaga — Macroeconomics: Business Cycles, Recessions, and Inequality",
+      "papers": [
+        {
+          "title": "Not-So-Cleansing Recessions",
+          "authors": [
+            "Igli Bajo"
+          ],
+          "presenter": "Igli Bajo",
+          "paper_id": "paper_6233548fa96dfe8fcf2e",
+          "author_ids": [
+            "person_a041bf498d2c2e87815e"
+          ]
+        },
+        {
+          "title": "Young Households during the GFC - Wealth Dynamics and Long- term Inequality",
+          "authors": [
+            "Gustavo García Bernal"
+          ],
+          "presenter": "Gustavo García Bernal",
+          "paper_id": "paper_291b8d42991b3eef0af3",
+          "author_ids": [
+            "person_9b95ea1a4792b7161d86"
+          ]
+        }
+      ],
+      "date": "2026-05-18",
+      "time": "15:10 - 16:40",
+      "room": "Arriaga (2nd Floor)",
+      "session_id": "session_2f63e3985415bf33e448"
+    },
+    {
+      "session_title": "Parallel Session 4: Laboa — Political Economy: Culture, religion, and politics",
+      "papers": [
+        {
+          "title": "Formal Jobs and the Cultural Right",
+          "authors": [
+            "Antonio León"
+          ],
+          "presenter": "Antonio León",
+          "paper_id": "paper_8561368a5b611b1da65c",
+          "author_ids": [
+            "person_4cd54d4efdebf806c28b"
+          ]
+        },
+        {
+          "title": "The Hand of God at the Ballot Box: Religious Polling Places and Electoral Outcomes",
+          "authors": [
+            "Teresa Esteban Casanelles"
+          ],
+          "presenter": "Teresa Esteban Casanelles",
+          "paper_id": "paper_4ca924e494079d00758c",
+          "author_ids": [
+            "person_7f3ac6f7a1351123cfa3"
+          ]
+        }
+      ],
+      "date": "2026-05-18",
+      "time": "15:10 - 16:40",
+      "room": "Laboa (2nd Floor)",
+      "session_id": "session_ddb2df0338308d20c7a3"
+    },
+    {
+      "session_title": "Parallel Session 5: Elhuyar — Public: Taxation Political Economy: Information, Norms, and Political Knowledge",
+      "papers": [
+        {
+          "title": "Political Competition and Tax Expenditures: A Machine Learning Approach to 121 years of U.S. Laws",
+          "authors": [
+            "Jesús Rodriguez"
+          ],
+          "presenter": "Jesús Rodriguez",
+          "paper_id": "paper_1e573a43d1d395ff076f",
+          "author_ids": [
+            "person_0beb1fbe788094e0f822"
+          ]
+        },
+        {
+          "title": "Turbulence in Taxation: A Study on Tax Avoidance with Private Jets",
+          "authors": [
+            "Düzgün Dilsiz"
+          ],
+          "presenter": "Düzgün Dilsiz",
+          "paper_id": "paper_9eb1020b7d95dee8495f",
+          "author_ids": [
+            "person_0910de091f8a6a46f21f"
+          ]
+        }
+      ],
+      "date": "2026-05-19",
+      "time": "9:00 - 10:30",
+      "room": "Elhuyar (Ground Floor)",
+      "session_id": "session_a15444315cb4579bc8c1"
+    },
+    {
+      "session_title": "Parallel Session 5: Oteiza",
+      "papers": [
+        {
+          "title": "How to Silence Researchers? Evidence from Illiberal Policies in Hungary",
+          "authors": [
+            "Luc Paluskiewicz"
+          ],
+          "presenter": "Luc Paluskiewicz",
+          "paper_id": "paper_9d5a41d95d78b89ed22b",
+          "author_ids": [
+            "person_421d232515d59255d3ac"
+          ]
+        },
+        {
+          "title": "Indirect Effects of Repression: Evidence from Academic Dismissals in Turkey",
+          "authors": [
+            "Ezgi Kurt"
+          ],
+          "presenter": "Ezgi Kurt",
+          "paper_id": "paper_b01b7203f32b7341da5b",
+          "author_ids": [
+            "person_95c54823bd0cfaf62724"
+          ]
+        }
+      ],
+      "date": "2026-05-19",
+      "time": "9:00 - 10:30",
+      "room": "Oteiza (1st Floor)",
+      "session_id": "session_4c6a049c182a8ca7b2f0"
+    },
+    {
+      "session_title": "Parallel Session 5: Etxepare — Environmental: Climate Risk, Adaptation, and Policy",
+      "papers": [
+        {
+          "title": "Shifting Seasons: Agricultural Adaptation and Resilience in Africa",
+          "authors": [
+            "Iván Jomin Kim Taveras"
+          ],
+          "presenter": "Iván Jomin Kim Taveras",
+          "paper_id": "paper_922390a6bbec724bd53d",
+          "author_ids": [
+            "person_a6995965b5954fc8302d"
+          ]
+        },
+        {
+          "title": "Social Learning, Limited Scale: Pesticide Use Reduction under France’s DEPHY Program",
+          "authors": [
+            "Marc Yeterian"
+          ],
+          "presenter": "Marc Yeterian",
+          "paper_id": "paper_3f5d2ff35a3886357f4e",
+          "author_ids": [
+            "person_9c38260b7ff1c307b0a5"
+          ]
+        }
+      ],
+      "date": "2026-05-19",
+      "time": "9:00 - 10:30",
+      "room": "Etxepare (1st Floor)",
+      "session_id": "session_1a56db4e5a600601e272"
+    },
+    {
+      "session_title": "Parallel Session 5: Arriaga — Macroeconomics: Innovation, Firms, and Growth",
+      "papers": [
+        {
+          "title": "Market Power when Ideas get Harder to Find: A Theory of Directed Innovation",
+          "authors": [
+            "Julian Schärer"
+          ],
+          "presenter": "Julian Schärer",
+          "paper_id": "paper_fef7da0807dd7f2ca7b2",
+          "author_ids": [
+            "person_135e2bef19c6e69cc43f"
+          ]
+        },
+        {
+          "title": "Learning and Selection in Venture Capital Financing, and the Firm Life Cycle",
+          "authors": [
+            "Fernando Riveiro Formoso"
+          ],
+          "presenter": "Fernando Riveiro Formoso",
+          "paper_id": "paper_0cf1e8bf6bc6c6446c34",
+          "author_ids": [
+            "person_168165a7cb3dde8abe00"
+          ]
+        },
+        {
+          "title": "Intermediates- specific Technological Progress, Structural Change, and Growth",
+          "authors": [
+            "Davide Marco Difino"
+          ],
+          "presenter": "Davide Marco Difino",
+          "paper_id": "paper_be1c344e603a3b773a59",
+          "author_ids": [
+            "person_b7b2ab0658a48f73a48e"
+          ]
+        }
+      ],
+      "date": "2026-05-19",
+      "time": "9:00 - 10:30",
+      "room": "Arriaga (2nd Floor)",
+      "session_id": "session_4724e4a4b78b1789c59f"
+    },
+    {
+      "session_title": "Parallel Session 5: Laboa — Labour: Youth in the Labour Market",
+      "papers": [
+        {
+          "title": "Labour Market Effects of Declining Teen Employment",
+          "authors": [
+            "Afonso Câmara Leme"
+          ],
+          "presenter": "Afonso Câmara Leme",
+          "paper_id": "paper_f23923af1ff722c6639b",
+          "author_ids": [
+            "person_6f8692ac0f13ac91160f"
+          ]
+        },
+        {
+          "title": "Escaping Temporary Traps: Evidence for Young and Adult Workers",
+          "authors": [
+            "Henry Redondo Gomez"
+          ],
+          "presenter": "Henry Redondo Gomez",
+          "paper_id": "paper_e15a239c4a304ed10c60",
+          "author_ids": [
+            "person_9afe38b57736b07bc310"
+          ]
+        }
+      ],
+      "date": "2026-05-19",
+      "time": "9:00 - 10:30",
+      "room": "Laboa (2nd Floor)",
+      "session_id": "session_5044005581cacd23d9bc"
+    },
+    {
+      "session_title": "Parallel Session 6: Elhuyar — Development: Institutions, Corruption, and Market Access",
+      "papers": [
+        {
+          "title": "Beliefs, Reputation, and Barriers to Entry in Online Labor Markets",
+          "authors": [
+            "Ruoxuan Wu"
+          ],
+          "presenter": "Ruoxuan Wu",
+          "paper_id": "paper_a5d2f6d2354285ed69eb",
+          "author_ids": [
+            "person_71e173e959ae722d25dc"
+          ]
+        },
+        {
+          "title": "Can Competition Reduce Corruption?",
+          "authors": [
+            "Muhammad Haseeb"
+          ],
+          "presenter": "Muhammad Haseeb",
+          "paper_id": "paper_afdfa215dbf6f4c99e99",
+          "author_ids": [
+            "person_3baf32fc73c37720c3f0"
+          ]
+        },
+        {
+          "title": "Education Policy and the Quality of Public Servants",
+          "authors": [
+            "Juan Pal"
+          ],
+          "presenter": "Juan Pal",
+          "paper_id": "paper_7f53c4b530aa0a4c2778",
+          "author_ids": [
+            "person_bd66c08e1449b14f650b"
+          ]
+        }
+      ],
+      "date": "2026-05-19",
+      "time": "10:50 - 12:20",
+      "room": "Elhuyar (Ground Floor)",
+      "session_id": "session_b8555a185fa59e2a4724"
+    },
+    {
+      "session_title": "Parallel Session 6: Oteiza — Experimental: Narratives & Polarization",
+      "papers": [
+        {
+          "title": "How digital media markets amplify news sentiment",
+          "authors": [
+            "Lara Berger"
+          ],
+          "presenter": "Lara Berger",
+          "paper_id": "paper_04a048814b27c66be69b",
+          "author_ids": [
+            "person_390036af5f17d5f95b60"
+          ]
+        },
+        {
+          "title": "Narratives and Memories of a Past Conflict and Their Present-Day Political Consequences: Evidence from Spain",
+          "authors": [
+            "Cristina Figueroa Sisniega"
+          ],
+          "presenter": "Cristina Figueroa Sisniega",
+          "paper_id": "paper_9b77ac90f9763671939f",
+          "author_ids": [
+            "person_c4081ef068177e1db1bf"
+          ]
+        },
+        {
+          "title": "Divided we act: The role of social sanctions in a polarized world",
+          "authors": [
+            "Anna Hochleitner"
+          ],
+          "presenter": "Anna Hochleitner",
+          "paper_id": "paper_f8a2ea498ac665c48cda",
+          "author_ids": [
+            "person_aa772c760bcec01cf3d9"
+          ]
+        }
+      ],
+      "date": "2026-05-19",
+      "time": "10:50 - 12:20",
+      "room": "Oteiza (1st Floor)",
+      "session_id": "session_643b57226ec5c3bfa1aa"
+    },
+    {
+      "session_title": "Parallel Session 6: Etxepare — Political Economy: Culture and immigrants",
+      "papers": [
+        {
+          "title": "The Cultural Assimilation of Individualism and Preferences for Redistribution",
+          "authors": [
+            "Olle Hammar"
+          ],
+          "presenter": "Olle Hammar",
+          "paper_id": "paper_c8d76426eaa4cefab80c",
+          "author_ids": [
+            "person_8376b010efcc8a4672d6"
+          ]
+        },
+        {
+          "title": "Harsh Rhetoric and Cultural Identity: Backlash Effects of Denmark's Ghetto Plan",
+          "authors": [
+            "Teresa Freitas Monteiro"
+          ],
+          "presenter": "Teresa Freitas Monteiro",
+          "paper_id": "paper_9766e5aa0bc8fc2eddfa",
+          "author_ids": [
+            "person_a8905d5f3f8442265a32"
+          ]
+        },
+        {
+          "title": "The Cultural Premium: How Cultural Origin, Economic Contributions and Value Alignment Shape Immigration Attitudes",
+          "authors": [
+            "Elaheh Fatemipour"
+          ],
+          "presenter": "Elaheh Fatemipour",
+          "paper_id": "paper_00e5be8efa634ca7a08e",
+          "author_ids": [
+            "person_5976f21866b1a02d4aca"
+          ]
+        }
+      ],
+      "date": "2026-05-19",
+      "time": "10:50 - 12:20",
+      "room": "Etxepare (1st Floor)",
+      "session_id": "session_7742e28f0b521aa265b0"
+    },
+    {
+      "session_title": "Parallel Session 6: Arriaga — Labour: Working conditions",
+      "papers": [
+        {
+          "title": "Well-being Salience in Corporate Disclosures and Employee Mental Health",
+          "authors": [
+            "Riccardo Di Francesco"
+          ],
+          "presenter": "Riccardo Di Francesco",
+          "paper_id": "paper_c2b06141d931ada788b3",
+          "author_ids": [
+            "person_1b313f483955cf0f28ed"
+          ]
+        },
+        {
+          "title": "Count Your Losses: Reference Dependence across Intertemporal and Uncompensated Labor Supply",
+          "authors": [
+            "Michele Cantarella"
+          ],
+          "presenter": "Michele Cantarella",
+          "paper_id": "paper_c4b79a1165052f1376ac",
+          "author_ids": [
+            "person_2af25864c8b5bbd40470"
+          ]
+        },
+        {
+          "title": "Violation and Enforcement of Workplace Regulations: Evidence from Mexican Firm Inspections",
+          "authors": [
+            "Agustina Colonna"
+          ],
+          "presenter": "Agustina Colonna",
+          "paper_id": "paper_aec5c6ba9216402cc74f",
+          "author_ids": [
+            "person_22193b36362b3e2a7ec6"
+          ]
+        }
+      ],
+      "date": "2026-05-19",
+      "time": "10:50 - 12:20",
+      "room": "Arriaga (2nd Floor)",
+      "session_id": "session_fb3ac90c7354fd6a33be"
+    },
+    {
+      "session_title": "Parallel Session 6: Laboa — Macroeconomics: Expectations, Beliefs, and Macroeconomic Behavior",
+      "papers": [
+        {
+          "title": "The Demand for Economic Narratives",
+          "authors": [
+            "Philipp Heil"
+          ],
+          "presenter": "Philipp Heil",
+          "paper_id": "paper_ec31fc9b88c54dc11685",
+          "author_ids": [
+            "person_04f4516dc5d3dbf2681b"
+          ]
+        },
+        {
+          "title": "Households’ Inflation Expectations and Consumption in New Keynesian Models: A Negative Real Income Channel",
+          "authors": [
+            "Frantisek Masek"
+          ],
+          "presenter": "Frantisek Masek",
+          "paper_id": "paper_44703c4d5ec98ebd3c46",
+          "author_ids": [
+            "person_9963ddf8dab9c32ac70c"
+          ]
+        },
+        {
+          "title": "Marginal Propensities to Consume with Finite-Planning Horizons",
+          "authors": [
+            "Ilisa Goenka"
+          ],
+          "presenter": "Ilisa Goenka",
+          "paper_id": "paper_948d361f3fdaf4310202",
+          "author_ids": [
+            "person_afa3e1ac1d3c3175176f"
+          ]
+        }
+      ],
+      "date": "2026-05-19",
+      "time": "10:50 - 12:20",
+      "room": "Laboa (2nd Floor)",
+      "session_id": "session_21ae1d513cf8b5e50fe6"
+    },
+    {
+      "session_title": "Parallel Session 7: Elhuyar — Public: Bias in law enforcement and crime deterrence policies",
+      "papers": [
+        {
+          "title": "Racial Discrimination Against Crime Victims: Evidence from Investigations of Violent Crime",
+          "authors": [
+            "Luca Rizzotti"
+          ],
+          "presenter": "Luca Rizzotti",
+          "paper_id": "paper_322c56eeb4ea04680ae3",
+          "author_ids": [
+            "person_47a273b45bc5a345265e"
+          ]
+        },
+        {
+          "title": "Firearms laws and violence against women",
+          "authors": [
+            "Alyvia McTague"
+          ],
+          "presenter": "Alyvia McTague",
+          "paper_id": "paper_696917e4d68cd58ff6d8",
+          "author_ids": [
+            "person_ee507c66d684992292f4"
+          ]
+        }
+      ],
+      "date": "2026-05-19",
+      "time": "13:20 - 14:50",
+      "room": "Elhuyar (Ground Floor)",
+      "session_id": "session_7668aa92526a0636d9a1"
+    },
+    {
+      "session_title": "Parallel Session 7: Oteiza — Experimental: Bounded Rationality in Games",
+      "papers": [
+        {
+          "title": "Magic Mirror on the Wall, Who Is the Smartest One of All?",
+          "authors": [
+            "Johannes Hoelzemann"
+          ],
+          "presenter": "Johannes Hoelzemann",
+          "paper_id": "paper_52c7c222cfdc998d106a",
+          "author_ids": [
+            "person_51b1d3682a82dc07f1ee"
+          ]
+        }
+      ],
+      "date": "2026-05-19",
+      "time": "13:20 - 14:50",
+      "room": "Oteiza (1st Floor)",
+      "session_id": "session_de1c4dfcb465dc5ec80c"
+    },
+    {
+      "session_title": "Parallel Session 7: Etxepare — Political Economy: Social media and news outlets",
+      "papers": [
+        {
+          "title": "Can hate speech be banned online? The effects of shutting down toxic forums on Reddit",
+          "authors": [
+            "Adam Di Lizia"
+          ],
+          "presenter": "Adam Di Lizia",
+          "paper_id": "paper_263c17c861ac38878aaf",
+          "author_ids": [
+            "person_a28996da2a5d985e7479"
+          ]
+        },
+        {
+          "title": "Off-Path Beliefs Social Media Toxicity and Mental Health: Experimental Evidence",
+          "authors": [
+            "Francesco Capozza"
+          ],
+          "presenter": "Francesco Capozza",
+          "paper_id": "paper_62b7d07aec81fd34d5a9",
+          "author_ids": [
+            "person_e1b949eb00f13dd23f49"
+          ]
+        },
+        {
+          "title": "AI Images, Labels and News Demand.",
+          "authors": [
+            "Eleonora Alabrese"
+          ],
+          "presenter": "Eleonora Alabrese",
+          "paper_id": "paper_522c3f80f6a6e7c25e7a",
+          "author_ids": [
+            "person_88668797ef9c324875de"
+          ]
+        }
+      ],
+      "date": "2026-05-19",
+      "time": "13:20 - 14:50",
+      "room": "Etxepare (1st Floor)",
+      "session_id": "session_0f1100126d80ac4425e4"
+    },
+    {
+      "session_title": "Parallel Session 7: Arriaga — Macroeconomics: Gender, Households, and Labor Supply",
+      "papers": [
+        {
+          "title": "Daddy's Home? Paternity Leave and Labour Market Outcomes",
+          "authors": [
+            "Jenny Peters"
+          ],
+          "presenter": "Jenny Peters",
+          "paper_id": "paper_0af01deb31bd85b143e5",
+          "author_ids": [
+            "person_c2b9a73606c27d41e7b0"
+          ]
+        },
+        {
+          "title": "Informality, Children and Female Occupational Choice",
+          "authors": [
+            "Adilya Abdrazakova"
+          ],
+          "presenter": "Adilya Abdrazakova",
+          "paper_id": "paper_8ce33b3f7acf06d7bb50",
+          "author_ids": [
+            "person_db0d56bda07b3610a304"
+          ]
+        },
+        {
+          "title": "Misreading the Biological Clock: Beliefs, Career and Fertility Decisions",
+          "authors": [
+            "Lidia Cruces De Sousa"
+          ],
+          "presenter": "Lidia Cruces De Sousa",
+          "paper_id": "paper_81ffac90a8dee81ce4a4",
+          "author_ids": [
+            "person_2e4386b77beaa2929033"
+          ]
+        }
+      ],
+      "date": "2026-05-19",
+      "time": "13:20 - 14:50",
+      "room": "Arriaga (2nd Floor)",
+      "session_id": "session_01b6ae3bd4133bb04f4d"
+    },
+    {
+      "session_title": "Parallel Session 7: Laboa — Development: Labor Markets and Economic Development",
+      "papers": [
+        {
+          "title": "Occupational Variety and Economic Development",
+          "authors": [
+            "Anton Heil"
+          ],
+          "presenter": "Anton Heil",
+          "paper_id": "paper_7d9ef6c479469d24dc46",
+          "author_ids": [
+            "person_851d9d6d39be9ee60929"
+          ]
+        },
+        {
+          "title": "The Unintended Consequences of Place-Based Industrial Policies: Evidence from Colombia",
+          "authors": [
+            "Laura Contreras Portela"
+          ],
+          "presenter": "Laura Contreras Portela",
+          "paper_id": "paper_dea1b4d366822a88c72c",
+          "author_ids": [
+            "person_bfa564f5d19f0cc23027"
+          ]
+        },
+        {
+          "title": "Plurilingualism and Brain Drain: Unexpected Consequences of Access to Foreign TV",
+          "authors": [
+            "Damiano Argan"
+          ],
+          "presenter": "Damiano Argan",
+          "paper_id": "paper_f2758ebfae1f10659cc4",
+          "author_ids": [
+            "person_ca239c5ad6f01dc0bc52"
+          ]
+        }
+      ],
+      "date": "2026-05-19",
+      "time": "13:20 - 14:50",
+      "room": "Laboa (2nd Floor)",
+      "session_id": "session_8f3e5262c8f4d9c30ebc"
+    },
+    {
+      "session_title": "Parallel Session 8: Elhuyar — Political Economy: Political Accountability, Policy Making and Media",
+      "papers": [
+        {
+          "title": "Government by Discussion: Deliberation, Media, and Policy- Making",
+          "authors": [
+            "Priyama Majumdar"
+          ],
+          "presenter": "Priyama Majumdar",
+          "paper_id": "paper_a9c6b7b12e1257cd83d8",
+          "author_ids": [
+            "person_94aaaf6c5a1b52403e71"
+          ]
+        },
+        {
+          "title": "Strategic Drones Exposing Implicit Bias: Intersectionality Reveals Hidden Stereotypes",
+          "authors": [
+            "Jaime Marques- Pereira"
+          ],
+          "presenter": "Jaime Marques- Pereira",
+          "paper_id": "paper_a5f7d2d1083c28381df7",
+          "author_ids": [
+            "person_85cb8ad5bfe304facecf"
+          ]
+        },
+        {
+          "title": "News Norms Gender- Stereotypes in Task Choice: An Experimental Investigation of Taste-Based vs. Statistical Self- Stereotyping",
+          "authors": [
+            "Timm Gries"
+          ],
+          "presenter": "Timm Gries",
+          "paper_id": "paper_7c0f4a7c048a508a4909",
+          "author_ids": [
+            "person_442cbc57af21e3e3c244"
+          ]
+        }
+      ],
+      "date": "2026-05-19",
+      "time": "15:10 - 16:40",
+      "room": "Elhuyar (Ground Floor)",
+      "session_id": "session_933f7fa48c671fa9a3b6"
+    },
+    {
+      "session_title": "Parallel Session 8: Oteiza — Experimental: Stereotypes & Gender",
+      "papers": [
+        {
+          "title": "Motivated memory and favoritism",
+          "authors": [
+            "Charlotte Cordes"
+          ],
+          "presenter": "Charlotte Cordes",
+          "paper_id": "paper_cefa44dea48a69e9c0f3",
+          "author_ids": [
+            "person_19669464be90a0ca60a3"
+          ]
+        }
+      ],
+      "date": "2026-05-19",
+      "time": "15:10 - 16:40",
+      "room": "Oteiza (1st Floor)",
+      "session_id": "session_bc78584292f8424ace23"
+    },
+    {
+      "session_title": "Parallel Session 8: Etxepare — Urban: Skills, Sorting, and Spatial Inequality",
+      "papers": [
+        {
+          "title": "Regional Occupations, Local Rents and Worker Mobility",
+          "authors": [
+            "Johannes Weber"
+          ],
+          "presenter": "Johannes Weber",
+          "paper_id": "paper_1598b973180fcca03038",
+          "author_ids": [
+            "person_1b653d38011608b79d54"
+          ]
+        },
+        {
+          "title": "Occupational Change, Skill Sorting and the Urban Wage Premium",
+          "authors": [
+            "Katja Gehr"
+          ],
+          "presenter": "Katja Gehr",
+          "paper_id": "paper_9b01121342e84a6adfb5",
+          "author_ids": [
+            "person_4cf453a4241bdfa5b88d"
+          ]
+        },
+        {
+          "title": "Multidimensional skills and spatial sorting",
+          "authors": [
+            "Pablo Warnes"
+          ],
+          "presenter": "Pablo Warnes",
+          "paper_id": "paper_e06c52d5abd4f27b12cd",
+          "author_ids": [
+            "person_ec9e6b263ca2deeb204f"
+          ]
+        }
+      ],
+      "date": "2026-05-19",
+      "time": "15:10 - 16:40",
+      "room": "Etxepare (1st Floor)",
+      "session_id": "session_ebe97fa4a6fe4a77a897"
+    },
+    {
+      "session_title": "Parallel Session 8: Arriaga — Macroeconomics: Labor Markets, Mobility, and Career Dynamics",
+      "papers": [
+        {
+          "title": "Career Mobility in Dual Labor Markets",
+          "authors": [
+            "Ismael Gálvez Iniesta"
+          ],
+          "presenter": "Ismael Gálvez Iniesta",
+          "paper_id": "paper_fceb964f3827dd90de93",
+          "author_ids": [
+            "person_5da82b3edf7957e41e16"
+          ]
+        },
+        {
+          "title": "Disappearing Stepping Stones: Technological Change and Career Paths",
+          "authors": [
+            "Daniil Kashkarov"
+          ],
+          "presenter": "Daniil Kashkarov",
+          "paper_id": "paper_03598a3d37e4cb9c1cba",
+          "author_ids": [
+            "person_cce2f8497dc191d6082f"
+          ]
+        },
+        {
+          "title": "Social Security and Life-Cycle Variation in the Cost of Job Loss",
+          "authors": [
+            "Frank Leenders"
+          ],
+          "presenter": "Frank Leenders",
+          "paper_id": "paper_395d7b141eec1fa66fe4",
+          "author_ids": [
+            "person_b8068b6020fb577b1f18"
+          ]
+        }
+      ],
+      "date": "2026-05-19",
+      "time": "15:10 - 16:40",
+      "room": "Arriaga (2nd Floor)",
+      "session_id": "session_afa09c80c4a4ed609810"
+    },
+    {
+      "session_title": "Parallel Session 8: Laboa — Development: Natural Resources, Conflict, and Development",
+      "papers": [
+        {
+          "title": "Beggar Thy Neighbor? Illicit Gold Trade and Conflict in the African Great Lakes Region",
+          "authors": [
+            "Diego Malo Rico"
+          ],
+          "presenter": "Diego Malo Rico",
+          "paper_id": "paper_99e1341b88f46d29a70f",
+          "author_ids": [
+            "person_9e7cb1423f63bf26c6c3"
+          ]
+        },
+        {
+          "title": "Deforestation without Development? The Agricultural Resource Curse",
+          "authors": [
+            "Kilian Kamkar"
+          ],
+          "presenter": "Kilian Kamkar",
+          "paper_id": "paper_7e61a3a1f9d2cc96364f",
+          "author_ids": [
+            "person_1c495934edf93557e0ea"
+          ]
+        },
+        {
+          "title": "Can International Initiatives Promote Peace? Diamond Certification and Armed Conflicts in Africa",
+          "authors": [
+            "Andreas Link"
+          ],
+          "presenter": "Andreas Link",
+          "paper_id": "paper_9100a96e84c5c9cd68e6",
+          "author_ids": [
+            "person_901ff9232d56e9018218"
+          ]
+        }
+      ],
+      "date": "2026-05-19",
+      "time": "15:10 - 16:40",
+      "room": "Laboa (2nd Floor)",
+      "session_id": "session_8b879c260599817ff439"
+    },
+    {
+      "session_title": "Parallel Session 9: Elhuyar — Economic History: Institutions and Ideas",
+      "papers": [
+        {
+          "title": "Coffeehouses and the Rise of Science",
+          "authors": [
+            "Monir Bounadi"
+          ],
+          "presenter": "Monir Bounadi",
+          "paper_id": "paper_8c3e72c48178d3ec54df",
+          "author_ids": [
+            "person_4f9c4d53cc22132f2891"
+          ]
+        },
+        {
+          "title": "The Market for Stories: How Market Consolidation Shaped Narratives in US History Textbooks",
+          "authors": [
+            "Vitalia Eliseeva"
+          ],
+          "presenter": "Vitalia Eliseeva",
+          "paper_id": "paper_29bcd236d2a3985fd95e",
+          "author_ids": [
+            "person_9c6d22661dab841a94fa"
+          ]
+        }
+      ],
+      "date": "2026-05-20",
+      "time": "9:00 - 10:30",
+      "room": "Elhuyar (Ground Floor)",
+      "session_id": "session_7770d52079b7baa59342"
+    },
+    {
+      "session_title": "Parallel Session 9: Oteiza — Education: Education Policy",
+      "papers": [
+        {
+          "title": "Less is More? The Education and Earnings Effects of Shorter University Degrees",
+          "authors": [
+            "Emma Scandolo"
+          ],
+          "presenter": "Emma Scandolo",
+          "paper_id": "paper_0df2db017979b6ce22f2",
+          "author_ids": [
+            "person_4b967961524f33cd4be6"
+          ]
+        },
+        {
+          "title": "Teacher Mobility to High-Cost Urban Areas",
+          "authors": [
+            "Ricardo Colaço"
+          ],
+          "presenter": "Ricardo Colaço",
+          "paper_id": "paper_5f9f28d5fe7b17ecd236",
+          "author_ids": [
+            "person_f478df822675812b03e5"
+          ]
+        }
+      ],
+      "date": "2026-05-20",
+      "time": "9:00 - 10:30",
+      "room": "Oteiza (1st Floor)",
+      "session_id": "session_3a523acddc6d4b6fed16"
+    },
+    {
+      "session_title": "Parallel Session 9: Etxepare — Theory: Incentives and Contracting in Principal–Agent Models",
+      "papers": [
+        {
+          "title": "Providing Certainty Urbanization, slums and growth",
+          "authors": [
+            "Andrew Choi"
+          ],
+          "presenter": "Andrew Choi",
+          "paper_id": "paper_5d07e0b8bffc4676e967",
+          "author_ids": [
+            "person_7fa279dbf25ed2d19e4a"
+          ]
+        },
+        {
+          "title": "Trust with Evidence Minimum Wages, Inequality, and the Informal Sector",
+          "authors": [
+            "Amirreza Ahmadzadeh"
+          ],
+          "presenter": "Amirreza Ahmadzadeh",
+          "paper_id": "paper_92f36ab9b6fb4cdfb792",
+          "author_ids": [
+            "person_cf80ae701d3a5d3bdd1e"
+          ]
+        },
+        {
+          "title": "Screening in a Priority-Based Assignment Problem",
+          "authors": [
+            "Allen Bueno Magsino"
+          ],
+          "presenter": "Allen Bueno Magsino",
+          "paper_id": "paper_5aea937332d1e2952cde",
+          "author_ids": [
+            "person_ad907c174417a524a70f"
+          ]
+        }
+      ],
+      "date": "2026-05-20",
+      "time": "9:00 - 10:30",
+      "room": "Etxepare (1st Floor)",
+      "session_id": "session_be24afc0d6d0510709b1"
+    },
+    {
+      "session_title": "Parallel Session 9: Arriaga — Macroeconomics: Structural Change, Development, and Urbanization",
+      "papers": [
+        {
+          "title": "The Evolution of TFP in Spain and Italy",
+          "authors": [
+            "Luis Perez"
+          ],
+          "presenter": "Luis Perez",
+          "paper_id": "paper_c7464cd82f9239ff0de8",
+          "author_ids": [
+            "person_be09aff30cb0810b500e"
+          ]
+        }
+      ],
+      "date": "2026-05-20",
+      "time": "9:00 - 10:30",
+      "room": "Arriaga (2nd Floor)",
+      "session_id": "session_d3dabc847525283274a5"
+    },
+    {
+      "session_title": "Parallel Session 9: Laboa — Public: Crime and Incarceration",
+      "papers": [
+        {
+          "title": "Standing in Prisoners’ Shoes: A Randomized Trial on How Incarceration Shapes Criminal Justice Preferences",
+          "authors": [
+            "Aljosha Henkel"
+          ],
+          "presenter": "Aljosha Henkel",
+          "paper_id": "paper_e6f88d3bccdcb8e29628",
+          "author_ids": [
+            "person_7289c27152b41667fe1d"
+          ]
+        },
+        {
+          "title": "Prison, Probation, and the Community",
+          "authors": [
+            "Samuel Kang"
+          ],
+          "presenter": "Samuel Kang",
+          "paper_id": "paper_91a6edae6abe3e44e5be",
+          "author_ids": [
+            "person_0a74a122ed367d85ce7a"
+          ]
+        },
+        {
+          "title": "Undocumented Immigration & Crime in the United States: A Micro- Level Analysis",
+          "authors": [
+            "William LeRoy"
+          ],
+          "presenter": "William LeRoy",
+          "paper_id": "paper_bb107ef36c358818046e",
+          "author_ids": [
+            "person_237b4b740ac854dcd0d9"
+          ]
+        }
+      ],
+      "date": "2026-05-20",
+      "time": "9:00 - 10:30",
+      "room": "Laboa (2nd Floor)",
+      "session_id": "session_4af97ab79097f89a2ef2"
+    },
+    {
+      "session_title": "Parallel Session 10: Elhuyar — Economic History: Gender and Democracy",
+      "papers": [
+        {
+          "title": "Can Democracy Leave a Trace? Evidence from the 1815–1860 Franco- Piedmontese Border",
+          "authors": [
+            "Antoine Boucher"
+          ],
+          "presenter": "Antoine Boucher",
+          "paper_id": "paper_c5d14e9034ba00c20ed3",
+          "author_ids": [
+            "person_e2015762aa11d7bb1681"
+          ]
+        },
+        {
+          "title": "Sorting across a Century of High Skilled Women and Men: Evidence from the Rise of Modern Health Care",
+          "authors": [
+            "Frederik Plesner Lyngse"
+          ],
+          "presenter": "Frederik Plesner Lyngse",
+          "paper_id": "paper_6f5b4d9396046cf3e9ed",
+          "author_ids": [
+            "person_43ab87e58361b316eefb"
+          ]
+        }
+      ],
+      "date": "2026-05-20",
+      "time": "10:50 - 12:20",
+      "room": "Elhuyar (Ground Floor)",
+      "session_id": "session_4488cac544ea5b4a8415"
+    },
+    {
+      "session_title": "Parallel Session 10: Oteiza — Education: School Environment and Human Capital Fomation",
+      "papers": [
+        {
+          "title": "A Rotten Apple: Peer Effects of Criminal Exposure in Schools",
+          "authors": [
+            "Hikaru Kawarazaki"
+          ],
+          "presenter": "Hikaru Kawarazaki",
+          "paper_id": "paper_6aca7973933503dd2471",
+          "author_ids": [
+            "person_8cb08e5bc4cab1627833"
+          ]
+        },
+        {
+          "title": "Expectation Formation and Educational Investment: Evidence from Labor Market Shocks",
+          "authors": [
+            "Moritz Mendel"
+          ],
+          "presenter": "Moritz Mendel",
+          "paper_id": "paper_632de847ddf82a3d1127",
+          "author_ids": [
+            "person_81b594e380b96448e7d6"
+          ]
+        }
+      ],
+      "date": "2026-05-20",
+      "time": "10:50 - 12:20",
+      "room": "Oteiza (1st Floor)",
+      "session_id": "session_a17ed1c6b8384039b371"
+    },
+    {
+      "session_title": "Parallel Session 10: Etxepare — Theory: Optimization and Learning",
+      "papers": [
+        {
+          "title": "Continuity, Convexity, Centrality: Axiomatizing and Comparing Location Indices",
+          "authors": [
+            "Stefania Merone"
+          ],
+          "presenter": "Stefania Merone",
+          "paper_id": "paper_a994059571b28832c1a3",
+          "author_ids": [
+            "person_86745cb2576115c6c008"
+          ]
+        },
+        {
+          "title": "Coarse Q-learning in Decision-Making: Indifference vs. Indeterminacy vs. Instability",
+          "authors": [
+            "Aviman Satpathy"
+          ],
+          "presenter": "Aviman Satpathy",
+          "paper_id": "paper_0c296c13bcd1dfa1ba01",
+          "author_ids": [
+            "person_010e62eddc7c00a55d20"
+          ]
+        },
+        {
+          "title": "The Economics of Convex Function Intervals",
+          "authors": [
+            "Victor Augias"
+          ],
+          "presenter": "Victor Augias",
+          "paper_id": "paper_fe9029ba98b3a0c5b9ea",
+          "author_ids": [
+            "person_03ba36319ff68b02a564"
+          ]
+        }
+      ],
+      "date": "2026-05-20",
+      "time": "10:50 - 12:20",
+      "room": "Etxepare (1st Floor)",
+      "session_id": "session_56bcc6f01235338a4e18"
+    },
+    {
+      "session_title": "Parallel Session 10: Arriaga — Public: Fertility Macroeconomics: Risk and Heterogeneity in Macroeconomics",
+      "papers": [
+        {
+          "title": "The Serial Monogamist and the Involuntary Celibate: How Divorce Shapes the Gender Gap in Childlessness",
+          "authors": [
+            "Adrien Vallette"
+          ],
+          "presenter": "Adrien Vallette",
+          "paper_id": "paper_3d5dec9e3900f9d1d4cf",
+          "author_ids": [
+            "person_e8665b403565723302d6"
+          ]
+        },
+        {
+          "title": "Delaying Fertility, Advancing Careers: The Lasting Consequences of Growing Up with a Safety Net",
+          "authors": [
+            "Matias Giaccobasso"
+          ],
+          "presenter": "Matias Giaccobasso",
+          "paper_id": "paper_a3d1340de52482ef7f96",
+          "author_ids": [
+            "person_416aad714fc7b79d2e3c"
+          ]
+        },
+        {
+          "title": "Maternity Leave Extensions and Gender Gaps: Evidence from an Online Job Platform",
+          "authors": [
+            "Miao Yu"
+          ],
+          "presenter": "Miao Yu",
+          "paper_id": "paper_8e3e2e02c52a9bb904d0",
+          "author_ids": [
+            "person_b7d57a6155fa41dd896e"
+          ]
+        }
+      ],
+      "date": "2026-05-20",
+      "time": "10:50 - 12:20",
+      "room": "Arriaga (2nd Floor)",
+      "session_id": "session_897d1fa20b1935797e93"
+    },
+    {
+      "session_title": "Parallel Session 10: Laboa",
+      "papers": [
+        {
+          "title": "Disaster Risk and Wealth Inequality",
+          "authors": [
+            "Maximilian Weiß"
+          ],
+          "presenter": "Maximilian Weiß",
+          "paper_id": "paper_467d2ee50dd946c75c67",
+          "author_ids": [
+            "person_a7601cb3956bd9eb2365"
+          ]
+        },
+        {
+          "title": "Dangerous Liaisons? Debt Supply and Convenience Yield Spillovers in the Euro Area",
+          "authors": [
+            "Cristian Arcidiacono"
+          ],
+          "presenter": "Cristian Arcidiacono",
+          "paper_id": "paper_3333f602eec75fce070c",
+          "author_ids": [
+            "person_8e44db700a0ed3ebe5fe"
+          ]
+        }
+      ],
+      "date": "2026-05-20",
+      "time": "10:50 - 12:20",
+      "room": "Laboa (2nd Floor)",
+      "session_id": "session_1e8fb975aeaefa97deba"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Katarina Kuske",
+      "institution": "Bocconi University",
+      "is_presenter": true,
+      "papers": [
+        "Co-Parenting and Careers after Divorce"
+      ],
+      "institution_raw": "Bocconi University",
+      "institutions": [
+        "Bocconi University"
+      ],
+      "institution_ids": [
+        "inst_fad91a71ed4583c32263"
+      ],
+      "person_id": "person_fc0b02421cdb46ccc604"
+    },
+    {
+      "name": "Olatz Román",
+      "institution": "University of Mannheim",
+      "is_presenter": true,
+      "papers": [
+        "The Geography of Jobs and Couple Migration"
+      ],
+      "institution_raw": "University of  Mannheim",
+      "institutions": [
+        "University of Mannheim"
+      ],
+      "institution_ids": [
+        "inst_957fef132942e033867e"
+      ],
+      "person_id": "person_5bd31c37bb11b97b2913"
+    },
+    {
+      "name": "Sofía Sierra Vásquez",
+      "institution": "University of St. Gallen",
+      "is_presenter": true,
+      "papers": [
+        "Child Penalties and Childhood Disability"
+      ],
+      "institution_raw": "University of St. Gallen",
+      "institutions": [
+        "University of St. Gallen"
+      ],
+      "institution_ids": [
+        "inst_e6a89a6961262911a90b"
+      ],
+      "person_id": "person_2cf8b3079de4d9836158"
+    },
+    {
+      "name": "Daniele Caliari",
+      "institution": "Berlin Social Science Center",
+      "is_presenter": true,
+      "papers": [
+        "The Luce Model, Regularity, and Choice Overload"
+      ],
+      "institution_raw": "Berlin Social Science  Center",
+      "institutions": [
+        "Berlin Social Science Center"
+      ],
+      "institution_ids": [
+        "inst_7b4230f14f0fdfc2e033"
+      ],
+      "person_id": "person_6ffcdab04917fdd46664"
+    },
+    {
+      "name": "Andrea Salvanti",
+      "institution": "University Pompeu Fabra",
+      "is_presenter": true,
+      "papers": [
+        "Choice by Contextual Associations"
+      ],
+      "institution_raw": "University Pompeu  Fabra",
+      "institutions": [
+        "University Pompeu Fabra"
+      ],
+      "institution_ids": [
+        "inst_591dd9ed6d124a2b8810"
+      ],
+      "person_id": "person_f50413133f87abe13256"
+    },
+    {
+      "name": "Nicolás Pastrian Contador",
+      "institution": "Universidad de O'Higgins",
+      "is_presenter": true,
+      "papers": [
+        "Product Line Design with Frictions"
+      ],
+      "institution_raw": "Universidad de  O'Higgins",
+      "institutions": [
+        "Universidad de O'Higgins"
+      ],
+      "institution_ids": [
+        "inst_684c91c82c10759fbf1b"
+      ],
+      "person_id": "person_573b05b5d9bdbca4aed1"
+    },
+    {
+      "name": "Haiming Wu",
+      "institution": "University College London",
+      "is_presenter": true,
+      "papers": [
+        "Economies of Scope and the Profitability of Diversification: Evidence from French Manufacturing"
+      ],
+      "institution_raw": "University College  London",
+      "institutions": [
+        "University College London"
+      ],
+      "institution_ids": [
+        "inst_fa3c75d12710670b8e96"
+      ],
+      "person_id": "person_194f6f39b6d08b15f043"
+    },
+    {
+      "name": "Shania Bhalotia",
+      "institution": "London School of Economics and Political Science (LSE)",
+      "is_presenter": true,
+      "papers": [
+        "Trade in Services under Regulatory Barriers: Evidence from UK Banking"
+      ],
+      "institution_raw": "London School of  Economics",
+      "institutions": [
+        "London School of Economics and Political Science (LSE)"
+      ],
+      "institution_ids": [
+        "inst_bd8f3e2f174b645d19fe"
+      ],
+      "person_id": "person_12b7a154a5b6327d5685"
+    },
+    {
+      "name": "Mushegh Tovmasyan",
+      "institution": "Universite Paris-Saclay",
+      "is_presenter": true,
+      "papers": [
+        "Trade and Firm-Level Adjustments to Geopolitical Shifts: Evidence from Armenia"
+      ],
+      "institution_raw": "University Paris-Saclay",
+      "institutions": [
+        "Universite Paris-Saclay"
+      ],
+      "institution_ids": [
+        "inst_fcfa9381ed96c85a3a58"
+      ],
+      "person_id": "person_c9f16df9d127d919a967"
+    },
+    {
+      "name": "Chencheng Fang",
+      "institution": "University of Bonn",
+      "is_presenter": true,
+      "papers": [
+        "Making Event Study Plots Honest: A Functional Data Approach to Causal Inference"
+      ],
+      "institution_raw": "University of Bonn",
+      "institutions": [
+        "University of Bonn"
+      ],
+      "institution_ids": [
+        "inst_610848049e237294fd24"
+      ],
+      "person_id": "person_1d4188e3fa0432cdd745"
+    },
+    {
+      "name": "Pedro Vergara Merino",
+      "institution": [
+        "CREST",
+        "IP Paris"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Waiting for Balance: Covariate-Adaptive Randomization in Sequential Experiments"
+      ],
+      "institution_raw": "CREST - IP Paris",
+      "institutions": [
+        "CREST",
+        "IP Paris"
+      ],
+      "institution_ids": [
+        "inst_ac384d4204164a952d7a",
+        "inst_6f25a2beca7e21e7fe7c"
+      ],
+      "person_id": "person_72b493be1cbdc7718c48"
+    },
+    {
+      "name": "Javier Viviens",
+      "institution": "European University Institute",
+      "is_presenter": true,
+      "papers": [
+        "Estimating the Intensive Margin Effect in Panel Data Settings"
+      ],
+      "institution_raw": "European University  Institute",
+      "institutions": [
+        "European University Institute"
+      ],
+      "institution_ids": [
+        "inst_75fa09278f85974f2c82"
+      ],
+      "person_id": "person_386e076beebbaf4fbd84"
+    },
+    {
+      "name": "Yannick Reichlin",
+      "institution": "Bocconi University",
+      "is_presenter": true,
+      "papers": [
+        "Labor Market Dynamics after Cost-of-Living Shocks"
+      ],
+      "institution_raw": "Bocconi University",
+      "institutions": [
+        "Bocconi University"
+      ],
+      "institution_ids": [
+        "inst_fad91a71ed4583c32263"
+      ],
+      "person_id": "person_db852d3fc6b9451583d8"
+    },
+    {
+      "name": "Saleh Zakerinia",
+      "institution": "Halle Institute for Economic Research (IWH",
+      "is_presenter": true,
+      "papers": [
+        "Displacement or Complementarity? The Labor Market Impact of Generative AI"
+      ],
+      "institution_raw": "Halle Institute for  Economic Research  (IWH",
+      "institutions": [
+        "Halle Institute for Economic Research (IWH"
+      ],
+      "institution_ids": [
+        "inst_ad1f5208b65717a57127"
+      ],
+      "person_id": "person_1cfb5292a1ec5545409b"
+    },
+    {
+      "name": "Elena Ziege",
+      "institution": "Federal Institute for Population Research",
+      "is_presenter": true,
+      "papers": [
+        "The Economic Impact of Advance Child Support: Financial Well-being, Labor Supply, and Consumption of Single- Parent Households"
+      ],
+      "institution_raw": "Federal Institute for  Population Research",
+      "institutions": [
+        "Federal Institute for Population Research"
+      ],
+      "institution_ids": [
+        "inst_e2896215d704f4380f18"
+      ],
+      "person_id": "person_c6c983e77642e79a2f3b"
+    },
+    {
+      "name": "Konuray Mutluer",
+      "institution": "CERGE-EI",
+      "is_presenter": true,
+      "papers": [
+        "Influence Motivated Communication"
+      ],
+      "institution_raw": "CERGE-EI",
+      "institutions": [
+        "CERGE-EI"
+      ],
+      "institution_ids": [
+        "inst_ef322c10d696ed6f9353"
+      ],
+      "person_id": "person_7bd513255b5d5891dcb5"
+    },
+    {
+      "name": "Ivan Conjeaud",
+      "institution": "Paris School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Recommender systems and efficient social learning"
+      ],
+      "institution_raw": "Paris School of  Economics",
+      "institutions": [
+        "Paris School of Economics"
+      ],
+      "institution_ids": [
+        "inst_35d2c919e87506461ccd"
+      ],
+      "person_id": "person_da9f7076ddf2bb096529"
+    },
+    {
+      "name": "Giacomo Rubbini",
+      "institution": "University of Bologna",
+      "is_presenter": true,
+      "papers": [
+        "The Recommendation Principle in Information Design"
+      ],
+      "institution_raw": "University of Bologna",
+      "institutions": [
+        "University of Bologna"
+      ],
+      "institution_ids": [
+        "inst_e73ae6a6d6ff3735f995"
+      ],
+      "person_id": "person_d7c9fb7003d345d31f3e"
+    },
+    {
+      "name": "Tao Wang",
+      "institution": "CEMFI",
+      "is_presenter": true,
+      "papers": [
+        "Beyond Cheap Supplies: Risk and Competition in Global Sourcing"
+      ],
+      "institution_raw": "CEMFI",
+      "institutions": [
+        "CEMFI"
+      ],
+      "institution_ids": [
+        "inst_56e60abfda70d4932081"
+      ],
+      "person_id": "person_73bf4b34491e315f79cd"
+    },
+    {
+      "name": "Joao Monteiro",
+      "institution": "Einaudi Institute for Economics and Finance",
+      "is_presenter": true,
+      "papers": [
+        "The Economic Consequences of War"
+      ],
+      "institution_raw": "EIEF",
+      "institutions": [
+        "Einaudi Institute for Economics and Finance"
+      ],
+      "institution_ids": [
+        "inst_42c7853bc7d9c7616486"
+      ],
+      "person_id": "person_09d0f3a15ea848aac360"
+    },
+    {
+      "name": "Nicolò Gnocato",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Tariffs across the supply chain"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [
+        "inst_f7157a064063d81988d7"
+      ],
+      "person_id": "person_2e7924bc61845e175cff"
+    },
+    {
+      "name": "Anne Valder",
+      "institution": "WU Vienna University of Economics and Business",
+      "is_presenter": true,
+      "papers": [
+        "Supervised Detrending"
+      ],
+      "institution_raw": "WU Vienna University of  Economics and  Business",
+      "institutions": [
+        "WU Vienna University of Economics and Business"
+      ],
+      "institution_ids": [
+        "inst_53f6eb2685ed43b439e5"
+      ],
+      "person_id": "person_f30503c658cd0d47c0bb"
+    },
+    {
+      "name": "Valeria Gargiulo",
+      "institution": "Universitat Pompeu Fabra",
+      "is_presenter": true,
+      "papers": [
+        "Mean and Variance Regimes in Threshold VARs: Revisiting Regime-dependent Fiscal Multipliers"
+      ],
+      "institution_raw": "Universitat Pompeu  Fabra",
+      "institutions": [
+        "Universitat Pompeu Fabra"
+      ],
+      "institution_ids": [
+        "inst_1e9d69871a957c2f600e"
+      ],
+      "person_id": "person_08b5dced43991ed76694"
+    },
+    {
+      "name": "Jon Piqueras",
+      "institution": "Universidad Carlos III de Madrid",
+      "is_presenter": true,
+      "papers": [
+        "The Asymmetric Effect of Wage Floors: A Natural Experiment with a Rising and Falling Minimum Wage"
+      ],
+      "institution_raw": "Universidad Carlos III  de Madrid",
+      "institutions": [
+        "Universidad Carlos III de Madrid"
+      ],
+      "institution_ids": [
+        "inst_797529bc6ad7d4fad663"
+      ],
+      "person_id": "person_19bca0aee2aa9159c2c0"
+    },
+    {
+      "name": "Peter Njekwa Ryberg",
+      "institution": "Jonkoping International Business School",
+      "is_presenter": true,
+      "papers": [
+        "When specialization becomes repetition: The division of labor and routinization of work"
+      ],
+      "institution_raw": "Jönköping International  Business School",
+      "institutions": [
+        "Jonkoping International Business School"
+      ],
+      "institution_ids": [
+        "inst_79e60f37eb68415133a9"
+      ],
+      "person_id": "person_fdc6e2767aa225cee1fa"
+    },
+    {
+      "name": "Paul David Boll",
+      "institution": "University of Warwick",
+      "is_presenter": true,
+      "papers": [
+        "Career ladders and the skill structure of the labour market"
+      ],
+      "institution_raw": "University of Warwick",
+      "institutions": [
+        "University of Warwick"
+      ],
+      "institution_ids": [
+        "inst_4d3dd6848c184118ec62"
+      ],
+      "person_id": "person_36d3a8ad2e5bf2fb7105"
+    },
+    {
+      "name": "Giacomo Weber",
+      "institution": "Bocconi University",
+      "is_presenter": true,
+      "papers": [
+        "Coarse Agents and Intergroup Phenomena"
+      ],
+      "institution_raw": "Bocconi University",
+      "institutions": [
+        "Bocconi University"
+      ],
+      "institution_ids": [
+        "inst_fad91a71ed4583c32263"
+      ],
+      "person_id": "person_d74dbf4e797cc619a87c"
+    },
+    {
+      "name": "Raquel Lorenzo",
+      "institution": "Universitat Pompeu Fabra",
+      "is_presenter": true,
+      "papers": [
+        "Misperceived Social Norms: A Unified Framework"
+      ],
+      "institution_raw": "Universitat Pompeu  Fabra",
+      "institutions": [
+        "Universitat Pompeu Fabra"
+      ],
+      "institution_ids": [
+        "inst_1e9d69871a957c2f600e"
+      ],
+      "person_id": "person_faa2dd6d237e81ead779"
+    },
+    {
+      "name": "Guy Yanay",
+      "institution": "Hebrew University of Jerusalem",
+      "is_presenter": true,
+      "papers": [
+        "(Mis-)Perceptions of Politically Motivated Reasoning"
+      ],
+      "institution_raw": "Hebrew University of  Jerusalem",
+      "institutions": [
+        "Hebrew University of Jerusalem"
+      ],
+      "institution_ids": [
+        "inst_4bd5b44d8ae72efbe23c"
+      ],
+      "person_id": "person_782ae39d6357740618a6"
+    },
+    {
+      "name": "Serkan Kocabas",
+      "institution": "Universidad Carlos III de Madrid",
+      "is_presenter": true,
+      "papers": [
+        "Bridging the Gap: How Banks’ Maturity Mismatch Shapes Monetary Policy Transmission"
+      ],
+      "institution_raw": "Universidad Carlos III  de Madrid",
+      "institutions": [
+        "Universidad Carlos III de Madrid"
+      ],
+      "institution_ids": [
+        "inst_797529bc6ad7d4fad663"
+      ],
+      "person_id": "person_63204e57e92c5364604f"
+    },
+    {
+      "name": "Salomon Garcia Villegas",
+      "institution": "CUNEF Universidad",
+      "is_presenter": true,
+      "papers": [
+        "The Heterogeneous Bank Lending Channel of Monetary Policy"
+      ],
+      "institution_raw": "CUNEF Universidad",
+      "institutions": [
+        "CUNEF Universidad"
+      ],
+      "institution_ids": [
+        "inst_6380073995bc36de3dde"
+      ],
+      "person_id": "person_013810a3d0070f183f89"
+    },
+    {
+      "name": "Barnabás Székely",
+      "institution": "Goethe University, Frankfurt",
+      "is_presenter": true,
+      "papers": [
+        "Bankruptcy Resolution and the Macroeconomics of Cash Flow Based Lending"
+      ],
+      "institution_raw": "Goethe University,  Frankfurt",
+      "institutions": [
+        "Goethe University, Frankfurt"
+      ],
+      "institution_ids": [
+        "inst_d9238f63cff6d000a076"
+      ],
+      "person_id": "person_e8c2bf4d8c0adb339fa7"
+    },
+    {
+      "name": "Joan Alegre Canton",
+      "institution": "Universidad Carlos III de Madrid",
+      "is_presenter": true,
+      "papers": [
+        "What to Fix and What to Estimate in Structural Economic Models"
+      ],
+      "institution_raw": "Universidad Carlos III de  Madrid",
+      "institutions": [
+        "Universidad Carlos III de Madrid"
+      ],
+      "institution_ids": [
+        "inst_797529bc6ad7d4fad663"
+      ],
+      "person_id": "person_5248bae89bd437e4cbf4"
+    },
+    {
+      "name": "Víctor Sancibrián",
+      "institution": "Bocconi University",
+      "is_presenter": true,
+      "papers": [
+        "Estimation uncertainty in repeated finite populations"
+      ],
+      "institution_raw": "Bocconi University",
+      "institutions": [
+        "Bocconi University"
+      ],
+      "institution_ids": [
+        "inst_fad91a71ed4583c32263"
+      ],
+      "person_id": "person_19c997e749aa97fef357"
+    },
+    {
+      "name": "Tobias Jansen",
+      "institution": "University of Cologne",
+      "is_presenter": true,
+      "papers": [
+        "Beyond Memorylessness: Truncation-Adjusted Weibull Duration Models"
+      ],
+      "institution_raw": "University  of Cologne",
+      "institutions": [
+        "University of Cologne"
+      ],
+      "institution_ids": [
+        "inst_b26b3dd818fa0b71707a"
+      ],
+      "person_id": "person_6543e930d76ad75159b6"
+    },
+    {
+      "name": "Chiara Bernardi",
+      "institution": "Queen Mary University of London",
+      "is_presenter": true,
+      "papers": [
+        "Working From Home and Sorting of Female and Male Workers"
+      ],
+      "institution_raw": "Queen Mary University  of London",
+      "institutions": [
+        "Queen Mary University of London"
+      ],
+      "institution_ids": [
+        "inst_c5eade35ea50a85601d3"
+      ],
+      "person_id": "person_ea7eb34121599a1817a5"
+    },
+    {
+      "name": "Annasofie Olesen",
+      "institution": "University of Copenhagen",
+      "is_presenter": true,
+      "papers": [
+        "Retirement after divorce: A life-cycle model of pensions, divorce and retirement"
+      ],
+      "institution_raw": "University of  Copenhagen",
+      "institutions": [
+        "University of Copenhagen"
+      ],
+      "institution_ids": [
+        "inst_7dc526e4471527e66620"
+      ],
+      "person_id": "person_35342aa226fbe45f600c"
+    },
+    {
+      "name": "Noa Barnir",
+      "institution": "Tel Aviv University",
+      "is_presenter": true,
+      "papers": [
+        "Gender Wage Disparities and Job Mobility: Evidence from the Technology Industry"
+      ],
+      "institution_raw": "Tel Aviv Univesity",
+      "institutions": [
+        "Tel Aviv University"
+      ],
+      "institution_ids": [
+        "inst_7df4a1601453f80627c5"
+      ],
+      "person_id": "person_34fc8cb370c3b8ef6e33"
+    },
+    {
+      "name": "Amit Dekel",
+      "institution": "Aix-Marseille School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Free Play Equilibrium Targeted Recruitment Over the Business Cycle"
+      ],
+      "institution_raw": "Aix-Marseille School of  Economics",
+      "institutions": [
+        "Aix-Marseille School of Economics"
+      ],
+      "institution_ids": [
+        "inst_8a0dc90c0d8a17914084"
+      ],
+      "person_id": "person_965678421f963a2e557f"
+    },
+    {
+      "name": "Francesco Conti",
+      "institution": "University of Texas at Austin",
+      "is_presenter": true,
+      "papers": [
+        "Ambiguity in Games - Information and Communication"
+      ],
+      "institution_raw": "The University of Texas  at Austin",
+      "institutions": [
+        "University of Texas at Austin"
+      ],
+      "institution_ids": [
+        "inst_5d8a75c45c7dbfa4e238"
+      ],
+      "person_id": "person_60c2e9d1b099096b12a0"
+    },
+    {
+      "name": "Tuna Dökmeci",
+      "institution": "European University Intitute",
+      "is_presenter": true,
+      "papers": [
+        "Bargaining Power and Market Tightness: A Microfoundation for Generalised Nash Bargaining"
+      ],
+      "institution_raw": "European University  Intitute",
+      "institutions": [
+        "European University Intitute"
+      ],
+      "institution_ids": [
+        "inst_4114b77b28fe1b27549a"
+      ],
+      "person_id": "person_2b8b28afd4a88de42450"
+    },
+    {
+      "name": "Igli Bajo",
+      "institution": "University of Zurich",
+      "is_presenter": true,
+      "papers": [
+        "Not-So-Cleansing Recessions"
+      ],
+      "institution_raw": "University of Zurich",
+      "institutions": [
+        "University of Zurich"
+      ],
+      "institution_ids": [
+        "inst_aa6fa1fe7779eb5ccade"
+      ],
+      "person_id": "person_a041bf498d2c2e87815e"
+    },
+    {
+      "name": "Gustavo García Bernal",
+      "institution": "Sciences Po",
+      "is_presenter": true,
+      "papers": [
+        "Young Households during the GFC - Wealth Dynamics and Long- term Inequality"
+      ],
+      "institution_raw": "Sciences Po",
+      "institutions": [
+        "Sciences Po"
+      ],
+      "institution_ids": [
+        "inst_9e9e206fc63e970b4237"
+      ],
+      "person_id": "person_9b95ea1a4792b7161d86"
+    },
+    {
+      "name": "Antonio León",
+      "institution": "Bocconi University",
+      "is_presenter": true,
+      "papers": [
+        "Formal Jobs and the Cultural Right"
+      ],
+      "institution_raw": "Bocconi University",
+      "institutions": [
+        "Bocconi University"
+      ],
+      "institution_ids": [
+        "inst_fad91a71ed4583c32263"
+      ],
+      "person_id": "person_4cd54d4efdebf806c28b"
+    },
+    {
+      "name": "Teresa Esteban Casanelles",
+      "institution": "King's College London",
+      "is_presenter": true,
+      "papers": [
+        "The Hand of God at the Ballot Box: Religious Polling Places and Electoral Outcomes"
+      ],
+      "institution_raw": "King's College London",
+      "institutions": [
+        "King's College London"
+      ],
+      "institution_ids": [
+        "inst_7478cdadd19b2f22461d"
+      ],
+      "person_id": "person_7f3ac6f7a1351123cfa3"
+    },
+    {
+      "name": "Jesús Rodriguez",
+      "institution": "University of Nottingham",
+      "is_presenter": true,
+      "papers": [
+        "Political Competition and Tax Expenditures: A Machine Learning Approach to 121 years of U.S. Laws"
+      ],
+      "institution_raw": "University of  Nottingham",
+      "institutions": [
+        "University of Nottingham"
+      ],
+      "institution_ids": [
+        "inst_ccdc5b0a343ed83b3dd4"
+      ],
+      "person_id": "person_0beb1fbe788094e0f822"
+    },
+    {
+      "name": "Düzgün Dilsiz",
+      "institution": "University of Basel",
+      "is_presenter": true,
+      "papers": [
+        "Turbulence in Taxation: A Study on Tax Avoidance with Private Jets"
+      ],
+      "institution_raw": "University of Basel",
+      "institutions": [
+        "University of Basel"
+      ],
+      "institution_ids": [
+        "inst_a59ab2b5b9ce5b6a107b"
+      ],
+      "person_id": "person_0910de091f8a6a46f21f"
+    },
+    {
+      "name": "Luc Paluskiewicz",
+      "institution": "Paris School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "How to Silence Researchers? Evidence from Illiberal Policies in Hungary"
+      ],
+      "institution_raw": "PSE, Collège de  France",
+      "institutions": [
+        "Paris School of Economics"
+      ],
+      "institution_ids": [
+        "inst_35d2c919e87506461ccd"
+      ],
+      "person_id": "person_421d232515d59255d3ac"
+    },
+    {
+      "name": "Ezgi Kurt",
+      "institution": "Queen Mary University of London",
+      "is_presenter": true,
+      "papers": [
+        "Indirect Effects of Repression: Evidence from Academic Dismissals in Turkey"
+      ],
+      "institution_raw": "QMUL",
+      "institutions": [
+        "Queen Mary University of London"
+      ],
+      "institution_ids": [
+        "inst_c5eade35ea50a85601d3"
+      ],
+      "person_id": "person_95c54823bd0cfaf62724"
+    },
+    {
+      "name": "Iván Jomin Kim Taveras",
+      "institution": "Bocconi University",
+      "is_presenter": true,
+      "papers": [
+        "Shifting Seasons: Agricultural Adaptation and Resilience in Africa"
+      ],
+      "institution_raw": "Bocconi University",
+      "institutions": [
+        "Bocconi University"
+      ],
+      "institution_ids": [
+        "inst_fad91a71ed4583c32263"
+      ],
+      "person_id": "person_a6995965b5954fc8302d"
+    },
+    {
+      "name": "Marc Yeterian",
+      "institution": "SLU",
+      "is_presenter": true,
+      "papers": [
+        "Social Learning, Limited Scale: Pesticide Use Reduction under France’s DEPHY Program"
+      ],
+      "institution_raw": "SLU",
+      "institutions": [
+        "SLU"
+      ],
+      "institution_ids": [
+        "inst_c922505f5fc0614bc253"
+      ],
+      "person_id": "person_9c38260b7ff1c307b0a5"
+    },
+    {
+      "name": "Julian Schärer",
+      "institution": "University of St. Gallen",
+      "is_presenter": true,
+      "papers": [
+        "Market Power when Ideas get Harder to Find: A Theory of Directed Innovation"
+      ],
+      "institution_raw": "University of St.  Gallen",
+      "institutions": [
+        "University of St. Gallen"
+      ],
+      "institution_ids": [
+        "inst_e6a89a6961262911a90b"
+      ],
+      "person_id": "person_135e2bef19c6e69cc43f"
+    },
+    {
+      "name": "Fernando Riveiro Formoso",
+      "institution": "Universitat de les Illes Balears",
+      "is_presenter": true,
+      "papers": [
+        "Learning and Selection in Venture Capital Financing, and the Firm Life Cycle"
+      ],
+      "institution_raw": "Universitat de les  Illes Balears",
+      "institutions": [
+        "Universitat de les Illes Balears"
+      ],
+      "institution_ids": [
+        "inst_89833225e44bf47a7023"
+      ],
+      "person_id": "person_168165a7cb3dde8abe00"
+    },
+    {
+      "name": "Davide Marco Difino",
+      "institution": "Goethe University Frankfurt",
+      "is_presenter": true,
+      "papers": [
+        "Intermediates- specific Technological Progress, Structural Change, and Growth"
+      ],
+      "institution_raw": "Goethe University  Frankfurt",
+      "institutions": [
+        "Goethe University Frankfurt"
+      ],
+      "institution_ids": [
+        "inst_a00bfe93f245c1b38a1e"
+      ],
+      "person_id": "person_b7b2ab0658a48f73a48e"
+    },
+    {
+      "name": "Afonso Câmara Leme",
+      "institution": "Aix-Marseille School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Labour Market Effects of Declining Teen Employment"
+      ],
+      "institution_raw": "Aix-Marseille  School of  Economics",
+      "institutions": [
+        "Aix-Marseille School of Economics"
+      ],
+      "institution_ids": [
+        "inst_8a0dc90c0d8a17914084"
+      ],
+      "person_id": "person_6f8692ac0f13ac91160f"
+    },
+    {
+      "name": "Henry Redondo Gomez",
+      "institution": "Universidad de Alicante",
+      "is_presenter": true,
+      "papers": [
+        "Escaping Temporary Traps: Evidence for Young and Adult Workers"
+      ],
+      "institution_raw": "Universidad de  Alicante",
+      "institutions": [
+        "Universidad de Alicante"
+      ],
+      "institution_ids": [
+        "inst_0a34fdb1c323df517557"
+      ],
+      "person_id": "person_9afe38b57736b07bc310"
+    },
+    {
+      "name": "Ruoxuan Wu",
+      "institution": "University of Chicago",
+      "is_presenter": true,
+      "papers": [
+        "Beliefs, Reputation, and Barriers to Entry in Online Labor Markets"
+      ],
+      "institution_raw": "University of  Chicago",
+      "institutions": [
+        "University of Chicago"
+      ],
+      "institution_ids": [
+        "inst_7d7f56dced000a0989a3"
+      ],
+      "person_id": "person_71e173e959ae722d25dc"
+    },
+    {
+      "name": "Muhammad Haseeb",
+      "institution": "University of Bristol",
+      "is_presenter": true,
+      "papers": [
+        "Can Competition Reduce Corruption?"
+      ],
+      "institution_raw": "University of  Bristol",
+      "institutions": [
+        "University of Bristol"
+      ],
+      "institution_ids": [
+        "inst_246fbc23666f6d0a2df4"
+      ],
+      "person_id": "person_3baf32fc73c37720c3f0"
+    },
+    {
+      "name": "Juan Pal",
+      "institution": "Toulouse School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Education Policy and the Quality of Public Servants"
+      ],
+      "institution_raw": "Toulouse School of  Economics",
+      "institutions": [
+        "Toulouse School of Economics"
+      ],
+      "institution_ids": [
+        "inst_e7272360d2321af89f0d"
+      ],
+      "person_id": "person_bd66c08e1449b14f650b"
+    },
+    {
+      "name": "Lara Berger",
+      "institution": "University of Cologne",
+      "is_presenter": true,
+      "papers": [
+        "How digital media markets amplify news sentiment"
+      ],
+      "institution_raw": "University of  Cologne",
+      "institutions": [
+        "University of Cologne"
+      ],
+      "institution_ids": [
+        "inst_b26b3dd818fa0b71707a"
+      ],
+      "person_id": "person_390036af5f17d5f95b60"
+    },
+    {
+      "name": "Cristina Figueroa Sisniega",
+      "institution": "University of Amsterdam",
+      "is_presenter": true,
+      "papers": [
+        "Narratives and Memories of a Past Conflict and Their Present-Day Political Consequences: Evidence from Spain"
+      ],
+      "institution_raw": "University of  Amsterdam",
+      "institutions": [
+        "University of Amsterdam"
+      ],
+      "institution_ids": [
+        "inst_4a9a14dbf4357b3807c3"
+      ],
+      "person_id": "person_c4081ef068177e1db1bf"
+    },
+    {
+      "name": "Anna Hochleitner",
+      "institution": "Norwegian School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Divided we act: The role of social sanctions in a polarized world"
+      ],
+      "institution_raw": "Norwegian School  of Economics",
+      "institutions": [
+        "Norwegian School of Economics"
+      ],
+      "institution_ids": [
+        "inst_adfabe9d295c7a64d308"
+      ],
+      "person_id": "person_aa772c760bcec01cf3d9"
+    },
+    {
+      "name": "Olle Hammar",
+      "institution": "Linnaeus University",
+      "is_presenter": true,
+      "papers": [
+        "The Cultural Assimilation of Individualism and Preferences for Redistribution"
+      ],
+      "institution_raw": "Linnaeus  University",
+      "institutions": [
+        "Linnaeus University"
+      ],
+      "institution_ids": [
+        "inst_bbe0a5359f5120328c3b"
+      ],
+      "person_id": "person_8376b010efcc8a4672d6"
+    },
+    {
+      "name": "Teresa Freitas Monteiro",
+      "institution": "CERGE- EI",
+      "is_presenter": true,
+      "papers": [
+        "Harsh Rhetoric and Cultural Identity: Backlash Effects of Denmark's Ghetto Plan"
+      ],
+      "institution_raw": "CERGE- EI",
+      "institutions": [
+        "CERGE- EI"
+      ],
+      "institution_ids": [
+        "inst_d3be95389bccb7dc9ebe"
+      ],
+      "person_id": "person_a8905d5f3f8442265a32"
+    },
+    {
+      "name": "Elaheh Fatemipour",
+      "institution": "University of Warwick",
+      "is_presenter": true,
+      "papers": [
+        "The Cultural Premium: How Cultural Origin, Economic Contributions and Value Alignment Shape Immigration Attitudes"
+      ],
+      "institution_raw": "University of  Warwick",
+      "institutions": [
+        "University of Warwick"
+      ],
+      "institution_ids": [
+        "inst_4d3dd6848c184118ec62"
+      ],
+      "person_id": "person_5976f21866b1a02d4aca"
+    },
+    {
+      "name": "Riccardo Di Francesco",
+      "institution": "University of Southern Denmark",
+      "is_presenter": true,
+      "papers": [
+        "Well-being Salience in Corporate Disclosures and Employee Mental Health"
+      ],
+      "institution_raw": "University of  Southern Denmark",
+      "institutions": [
+        "University of Southern Denmark"
+      ],
+      "institution_ids": [
+        "inst_c27ba6b4c07428cf9213"
+      ],
+      "person_id": "person_1b313f483955cf0f28ed"
+    },
+    {
+      "name": "Michele Cantarella",
+      "institution": "Technical University of Denmark",
+      "is_presenter": true,
+      "papers": [
+        "Count Your Losses: Reference Dependence across Intertemporal and Uncompensated Labor Supply"
+      ],
+      "institution_raw": "Technical  University of  Denmark",
+      "institutions": [
+        "Technical University of Denmark"
+      ],
+      "institution_ids": [
+        "inst_f286650e7bd06be6648d"
+      ],
+      "person_id": "person_2af25864c8b5bbd40470"
+    },
+    {
+      "name": "Agustina Colonna",
+      "institution": "University of Zurich",
+      "is_presenter": true,
+      "papers": [
+        "Violation and Enforcement of Workplace Regulations: Evidence from Mexican Firm Inspections"
+      ],
+      "institution_raw": "University of  Zurich",
+      "institutions": [
+        "University of Zurich"
+      ],
+      "institution_ids": [
+        "inst_aa6fa1fe7779eb5ccade"
+      ],
+      "person_id": "person_22193b36362b3e2a7ec6"
+    },
+    {
+      "name": "Philipp Heil",
+      "institution": "HEC Paris",
+      "is_presenter": true,
+      "papers": [
+        "The Demand for Economic Narratives"
+      ],
+      "institution_raw": "HEC Paris",
+      "institutions": [
+        "HEC Paris"
+      ],
+      "institution_ids": [
+        "inst_626857b303058d7e54a1"
+      ],
+      "person_id": "person_04f4516dc5d3dbf2681b"
+    },
+    {
+      "name": "Frantisek Masek",
+      "institution": "Czech National Bank",
+      "is_presenter": true,
+      "papers": [
+        "Households’ Inflation Expectations and Consumption in New Keynesian Models: A Negative Real Income Channel"
+      ],
+      "institution_raw": "Czech National  Bank",
+      "institutions": [
+        "Czech National Bank"
+      ],
+      "institution_ids": [
+        "inst_5b3867c6e4789f3b1136"
+      ],
+      "person_id": "person_9963ddf8dab9c32ac70c"
+    },
+    {
+      "name": "Ilisa Goenka",
+      "institution": "CERGE-EI",
+      "is_presenter": true,
+      "papers": [
+        "Marginal Propensities to Consume with Finite-Planning Horizons"
+      ],
+      "institution_raw": "CERGE-EI",
+      "institutions": [
+        "CERGE-EI"
+      ],
+      "institution_ids": [
+        "inst_ef322c10d696ed6f9353"
+      ],
+      "person_id": "person_afa3e1ac1d3c3175176f"
+    },
+    {
+      "name": "Luca Rizzotti",
+      "institution": "Institute for Fiscal Studies",
+      "is_presenter": true,
+      "papers": [
+        "Racial Discrimination Against Crime Victims: Evidence from Investigations of Violent Crime"
+      ],
+      "institution_raw": "Institute for Fiscal  Studies",
+      "institutions": [
+        "Institute for Fiscal Studies"
+      ],
+      "institution_ids": [
+        "inst_1f9188f6ba267f685da9"
+      ],
+      "person_id": "person_47a273b45bc5a345265e"
+    },
+    {
+      "name": "Alyvia McTague",
+      "institution": "Universitat de Barcelona",
+      "is_presenter": true,
+      "papers": [
+        "Firearms laws and violence against women"
+      ],
+      "institution_raw": "Universitat de  Barcelona",
+      "institutions": [
+        "Universitat de Barcelona"
+      ],
+      "institution_ids": [
+        "inst_6b49a1ccb1d040c1f8ed"
+      ],
+      "person_id": "person_ee507c66d684992292f4"
+    },
+    {
+      "name": "Johannes Hoelzemann",
+      "institution": "U Vienna",
+      "is_presenter": true,
+      "papers": [
+        "Magic Mirror on the Wall, Who Is the Smartest One of All?"
+      ],
+      "institution_raw": "U Vienna",
+      "institutions": [
+        "U Vienna"
+      ],
+      "institution_ids": [
+        "inst_9a9172757d525aba5b03"
+      ],
+      "person_id": "person_51b1d3682a82dc07f1ee"
+    },
+    {
+      "name": "Adam Di Lizia",
+      "institution": "University of Warwick",
+      "is_presenter": true,
+      "papers": [
+        "Can hate speech be banned online? The effects of shutting down toxic forums on Reddit"
+      ],
+      "institution_raw": "University of  Warwick",
+      "institutions": [
+        "University of Warwick"
+      ],
+      "institution_ids": [
+        "inst_4d3dd6848c184118ec62"
+      ],
+      "person_id": "person_a28996da2a5d985e7479"
+    },
+    {
+      "name": "Francesco Capozza",
+      "institution": [
+        "University of Barcelona",
+        "IEB"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Off-Path Beliefs Social Media Toxicity and Mental Health: Experimental Evidence"
+      ],
+      "institution_raw": "University of  Barcelona and IEB",
+      "institutions": [
+        "University of Barcelona",
+        "IEB"
+      ],
+      "institution_ids": [
+        "inst_8ae1417559ceffc9aa20",
+        "inst_72bff9e8c60a36cd18af"
+      ],
+      "person_id": "person_e1b949eb00f13dd23f49"
+    },
+    {
+      "name": "Eleonora Alabrese",
+      "institution": "University of Bath",
+      "is_presenter": true,
+      "papers": [
+        "AI Images, Labels and News Demand."
+      ],
+      "institution_raw": "University of Bath",
+      "institutions": [
+        "University of Bath"
+      ],
+      "institution_ids": [
+        "inst_35d39b73e4a590bd23c2"
+      ],
+      "person_id": "person_88668797ef9c324875de"
+    },
+    {
+      "name": "Jenny Peters",
+      "institution": "University of Edinburgh",
+      "is_presenter": true,
+      "papers": [
+        "Daddy's Home? Paternity Leave and Labour Market Outcomes"
+      ],
+      "institution_raw": "The University of  Edinburgh",
+      "institutions": [
+        "University of Edinburgh"
+      ],
+      "institution_ids": [
+        "inst_9ffc21de60b360ff8653"
+      ],
+      "person_id": "person_c2b9a73606c27d41e7b0"
+    },
+    {
+      "name": "Adilya Abdrazakova",
+      "institution": "Universidad de Alicante",
+      "is_presenter": true,
+      "papers": [
+        "Informality, Children and Female Occupational Choice"
+      ],
+      "institution_raw": "Universidad de  Alicante",
+      "institutions": [
+        "Universidad de Alicante"
+      ],
+      "institution_ids": [
+        "inst_0a34fdb1c323df517557"
+      ],
+      "person_id": "person_db0d56bda07b3610a304"
+    },
+    {
+      "name": "Lidia Cruces De Sousa",
+      "institution": "Goethe University Frankfurt",
+      "is_presenter": true,
+      "papers": [
+        "Misreading the Biological Clock: Beliefs, Career and Fertility Decisions"
+      ],
+      "institution_raw": "Goethe  University  Frankfurt",
+      "institutions": [
+        "Goethe University Frankfurt"
+      ],
+      "institution_ids": [
+        "inst_a00bfe93f245c1b38a1e"
+      ],
+      "person_id": "person_2e4386b77beaa2929033"
+    },
+    {
+      "name": "Anton Heil",
+      "institution": "London School of Economics and Political Science (LSE)",
+      "is_presenter": true,
+      "papers": [
+        "Occupational Variety and Economic Development"
+      ],
+      "institution_raw": "London School of  Economics",
+      "institutions": [
+        "London School of Economics and Political Science (LSE)"
+      ],
+      "institution_ids": [
+        "inst_bd8f3e2f174b645d19fe"
+      ],
+      "person_id": "person_851d9d6d39be9ee60929"
+    },
+    {
+      "name": "Laura Contreras Portela",
+      "institution": "Aix-Marseille School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "The Unintended Consequences of Place-Based Industrial Policies: Evidence from Colombia"
+      ],
+      "institution_raw": "Aix-Marseille  School of  Economics",
+      "institutions": [
+        "Aix-Marseille School of Economics"
+      ],
+      "institution_ids": [
+        "inst_8a0dc90c0d8a17914084"
+      ],
+      "person_id": "person_bfa564f5d19f0cc23027"
+    },
+    {
+      "name": "Damiano Argan",
+      "institution": "Bocconi University",
+      "is_presenter": true,
+      "papers": [
+        "Plurilingualism and Brain Drain: Unexpected Consequences of Access to Foreign TV"
+      ],
+      "institution_raw": "Bocconi University",
+      "institutions": [
+        "Bocconi University"
+      ],
+      "institution_ids": [
+        "inst_fad91a71ed4583c32263"
+      ],
+      "person_id": "person_ca239c5ad6f01dc0bc52"
+    },
+    {
+      "name": "Priyama Majumdar",
+      "institution": "University of Warwick",
+      "is_presenter": true,
+      "papers": [
+        "Government by Discussion: Deliberation, Media, and Policy- Making"
+      ],
+      "institution_raw": "University of  Warwick",
+      "institutions": [
+        "University of Warwick"
+      ],
+      "institution_ids": [
+        "inst_4d3dd6848c184118ec62"
+      ],
+      "person_id": "person_94aaaf6c5a1b52403e71"
+    },
+    {
+      "name": "Jaime Marques- Pereira",
+      "institution": "Lancaster University",
+      "is_presenter": true,
+      "papers": [
+        "Strategic Drones Exposing Implicit Bias: Intersectionality Reveals Hidden Stereotypes"
+      ],
+      "institution_raw": "Lancaster  University",
+      "institutions": [
+        "Lancaster University"
+      ],
+      "institution_ids": [
+        "inst_0c021b1ef9e818a50cd5"
+      ],
+      "person_id": "person_85cb8ad5bfe304facecf"
+    },
+    {
+      "name": "Timm Gries",
+      "institution": "Bocconi University",
+      "is_presenter": true,
+      "papers": [
+        "News Norms Gender- Stereotypes in Task Choice: An Experimental Investigation of Taste-Based vs. Statistical Self- Stereotyping"
+      ],
+      "institution_raw": "Bocconi University",
+      "institutions": [
+        "Bocconi University"
+      ],
+      "institution_ids": [
+        "inst_fad91a71ed4583c32263"
+      ],
+      "person_id": "person_442cbc57af21e3e3c244"
+    },
+    {
+      "name": "Charlotte Cordes",
+      "institution": "Ludwig- Maximilians- Universitat Munchen",
+      "is_presenter": true,
+      "papers": [
+        "Motivated memory and favoritism"
+      ],
+      "institution_raw": "Ludwig- Maximilians- Universität  München",
+      "institutions": [
+        "Ludwig- Maximilians- Universitat Munchen"
+      ],
+      "institution_ids": [
+        "inst_3e1aaf1a72396b64d84e"
+      ],
+      "person_id": "person_19669464be90a0ca60a3"
+    },
+    {
+      "name": "Johannes Weber",
+      "institution": "University of Bonn",
+      "is_presenter": true,
+      "papers": [
+        "Regional Occupations, Local Rents and Worker Mobility"
+      ],
+      "institution_raw": "University of Bonn",
+      "institutions": [
+        "University of Bonn"
+      ],
+      "institution_ids": [
+        "inst_610848049e237294fd24"
+      ],
+      "person_id": "person_1b653d38011608b79d54"
+    },
+    {
+      "name": "Katja Gehr",
+      "institution": "University of Wuerzburg",
+      "is_presenter": true,
+      "papers": [
+        "Occupational Change, Skill Sorting and the Urban Wage Premium"
+      ],
+      "institution_raw": "University of  Wuerzburg",
+      "institutions": [
+        "University of Wuerzburg"
+      ],
+      "institution_ids": [
+        "inst_8586330201d48dadc8d1"
+      ],
+      "person_id": "person_4cf453a4241bdfa5b88d"
+    },
+    {
+      "name": "Pablo Warnes",
+      "institution": "Aalto University",
+      "is_presenter": true,
+      "papers": [
+        "Multidimensional skills and spatial sorting"
+      ],
+      "institution_raw": "Aalto University",
+      "institutions": [
+        "Aalto University"
+      ],
+      "institution_ids": [
+        "inst_ea04dd2fac0b8330dcec"
+      ],
+      "person_id": "person_ec9e6b263ca2deeb204f"
+    },
+    {
+      "name": "Ismael Gálvez Iniesta",
+      "institution": "Universitat de les Illes Balears",
+      "is_presenter": true,
+      "papers": [
+        "Career Mobility in Dual Labor Markets"
+      ],
+      "institution_raw": "Universitat de les  Illes Balears",
+      "institutions": [
+        "Universitat de les Illes Balears"
+      ],
+      "institution_ids": [
+        "inst_89833225e44bf47a7023"
+      ],
+      "person_id": "person_5da82b3edf7957e41e16"
+    },
+    {
+      "name": "Daniil Kashkarov",
+      "institution": "Universidad Carlos III de Madrid",
+      "is_presenter": true,
+      "papers": [
+        "Disappearing Stepping Stones: Technological Change and Career Paths"
+      ],
+      "institution_raw": "Universidad Carlos  III de Madrid",
+      "institutions": [
+        "Universidad Carlos III de Madrid"
+      ],
+      "institution_ids": [
+        "inst_797529bc6ad7d4fad663"
+      ],
+      "person_id": "person_cce2f8497dc191d6082f"
+    },
+    {
+      "name": "Frank Leenders",
+      "institution": "Universidad Carlos III de Madrid",
+      "is_presenter": true,
+      "papers": [
+        "Social Security and Life-Cycle Variation in the Cost of Job Loss"
+      ],
+      "institution_raw": "Universidad Carlos  III de Madrid",
+      "institutions": [
+        "Universidad Carlos III de Madrid"
+      ],
+      "institution_ids": [
+        "inst_797529bc6ad7d4fad663"
+      ],
+      "person_id": "person_b8068b6020fb577b1f18"
+    },
+    {
+      "name": "Diego Malo Rico",
+      "institution": "Universidad de Navarra",
+      "is_presenter": true,
+      "papers": [
+        "Beggar Thy Neighbor? Illicit Gold Trade and Conflict in the African Great Lakes Region"
+      ],
+      "institution_raw": "Universidad de  Navarra",
+      "institutions": [
+        "Universidad de Navarra"
+      ],
+      "institution_ids": [
+        "inst_c2a787811fd7545b81e1"
+      ],
+      "person_id": "person_9e7cb1423f63bf26c6c3"
+    },
+    {
+      "name": "Kilian Kamkar",
+      "institution": "University of Cambridge",
+      "is_presenter": true,
+      "papers": [
+        "Deforestation without Development? The Agricultural Resource Curse"
+      ],
+      "institution_raw": "University of  Cambridge",
+      "institutions": [
+        "University of Cambridge"
+      ],
+      "institution_ids": [
+        "inst_0418834df0ffcdf25978"
+      ],
+      "person_id": "person_1c495934edf93557e0ea"
+    },
+    {
+      "name": "Andreas Link",
+      "institution": "University of Erlangen- Nuremberg",
+      "is_presenter": true,
+      "papers": [
+        "Can International Initiatives Promote Peace? Diamond Certification and Armed Conflicts in Africa"
+      ],
+      "institution_raw": "University of  Erlangen- Nuremberg",
+      "institutions": [
+        "University of Erlangen- Nuremberg"
+      ],
+      "institution_ids": [
+        "inst_38afe3bd4efbddc4cb71"
+      ],
+      "person_id": "person_901ff9232d56e9018218"
+    },
+    {
+      "name": "Monir Bounadi",
+      "institution": "Stockholm University",
+      "is_presenter": true,
+      "papers": [
+        "Coffeehouses and the Rise of Science"
+      ],
+      "institution_raw": "Stockholm  University",
+      "institutions": [
+        "Stockholm University"
+      ],
+      "institution_ids": [
+        "inst_98d6c02091fe3347fd8b"
+      ],
+      "person_id": "person_4f9c4d53cc22132f2891"
+    },
+    {
+      "name": "Vitalia Eliseeva",
+      "institution": "Paris School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "The Market for Stories: How Market Consolidation Shaped Narratives in US History Textbooks"
+      ],
+      "institution_raw": "Paris School of  Economics",
+      "institutions": [
+        "Paris School of Economics"
+      ],
+      "institution_ids": [
+        "inst_35d2c919e87506461ccd"
+      ],
+      "person_id": "person_9c6d22661dab841a94fa"
+    },
+    {
+      "name": "Emma Scandolo",
+      "institution": "University College London",
+      "is_presenter": true,
+      "papers": [
+        "Less is More? The Education and Earnings Effects of Shorter University Degrees"
+      ],
+      "institution_raw": "University College  London",
+      "institutions": [
+        "University College London"
+      ],
+      "institution_ids": [
+        "inst_fa3c75d12710670b8e96"
+      ],
+      "person_id": "person_4b967961524f33cd4be6"
+    },
+    {
+      "name": "Ricardo Colaço",
+      "institution": [
+        "Nova School of Business",
+        "Economics"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Teacher Mobility to High-Cost Urban Areas"
+      ],
+      "institution_raw": "Nova School of  Business and  Economics",
+      "institutions": [
+        "Nova School of Business",
+        "Economics"
+      ],
+      "institution_ids": [
+        "inst_168625a63ad053cd6d7e",
+        "inst_5e9ad751b5e6102bb17b"
+      ],
+      "person_id": "person_f478df822675812b03e5"
+    },
+    {
+      "name": "Andrew Choi",
+      "institution": "University of Michigan",
+      "is_presenter": true,
+      "papers": [
+        "Providing Certainty Urbanization, slums and growth"
+      ],
+      "institution_raw": "University of  Michigan",
+      "institutions": [
+        "University of Michigan"
+      ],
+      "institution_ids": [
+        "inst_89b9b3962b3327c86a1c"
+      ],
+      "person_id": "person_7fa279dbf25ed2d19e4a"
+    },
+    {
+      "name": "Amirreza Ahmadzadeh",
+      "institution": "Toulouse School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Trust with Evidence Minimum Wages, Inequality, and the Informal Sector"
+      ],
+      "institution_raw": "Toulouse School of  Economics",
+      "institutions": [
+        "Toulouse School of Economics"
+      ],
+      "institution_ids": [
+        "inst_e7272360d2321af89f0d"
+      ],
+      "person_id": "person_cf80ae701d3a5d3bdd1e"
+    },
+    {
+      "name": "Allen Bueno Magsino",
+      "institution": "European University Institute",
+      "is_presenter": true,
+      "papers": [
+        "Screening in a Priority-Based Assignment Problem"
+      ],
+      "institution_raw": "European  University Institute",
+      "institutions": [
+        "European University Institute"
+      ],
+      "institution_ids": [
+        "inst_75fa09278f85974f2c82"
+      ],
+      "person_id": "person_ad907c174417a524a70f"
+    },
+    {
+      "name": "Luis Perez",
+      "institution": "Southern Methodist University",
+      "is_presenter": true,
+      "papers": [
+        "The Evolution of TFP in Spain and Italy"
+      ],
+      "institution_raw": "Southern  Methodist  University",
+      "institutions": [
+        "Southern Methodist University"
+      ],
+      "institution_ids": [
+        "inst_9b4b05049491870fa101"
+      ],
+      "person_id": "person_be09aff30cb0810b500e"
+    },
+    {
+      "name": "Aljosha Henkel",
+      "institution": "ETH Zurich",
+      "is_presenter": true,
+      "papers": [
+        "Standing in Prisoners’ Shoes: A Randomized Trial on How Incarceration Shapes Criminal Justice Preferences"
+      ],
+      "institution_raw": "ETH Zürich",
+      "institutions": [
+        "ETH Zurich"
+      ],
+      "institution_ids": [
+        "inst_8af390e38bab9df50445"
+      ],
+      "person_id": "person_7289c27152b41667fe1d"
+    },
+    {
+      "name": "Samuel Kang",
+      "institution": "University of St. Gallen",
+      "is_presenter": true,
+      "papers": [
+        "Prison, Probation, and the Community"
+      ],
+      "institution_raw": "University of St.  Gallen",
+      "institutions": [
+        "University of St. Gallen"
+      ],
+      "institution_ids": [
+        "inst_e6a89a6961262911a90b"
+      ],
+      "person_id": "person_0a74a122ed367d85ce7a"
+    },
+    {
+      "name": "William LeRoy",
+      "institution": [
+        "Faculty of Law",
+        "Charles University in Prague"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Undocumented Immigration & Crime in the United States: A Micro- Level Analysis"
+      ],
+      "institution_raw": "Faculty of Law,  Charles University  in Prague",
+      "institutions": [
+        "Faculty of Law",
+        "Charles University in Prague"
+      ],
+      "institution_ids": [
+        "inst_7f083ed61998a74bfadc",
+        "inst_a566cab8b9b936a8081e"
+      ],
+      "person_id": "person_237b4b740ac854dcd0d9"
+    },
+    {
+      "name": "Antoine Boucher",
+      "institution": "Aix-Marseille School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Can Democracy Leave a Trace? Evidence from the 1815–1860 Franco- Piedmontese Border"
+      ],
+      "institution_raw": "Aix-Marseille  School of  Economics",
+      "institutions": [
+        "Aix-Marseille School of Economics"
+      ],
+      "institution_ids": [
+        "inst_8a0dc90c0d8a17914084"
+      ],
+      "person_id": "person_e2015762aa11d7bb1681"
+    },
+    {
+      "name": "Frederik Plesner Lyngse",
+      "institution": "University of Copenhagen",
+      "is_presenter": true,
+      "papers": [
+        "Sorting across a Century of High Skilled Women and Men: Evidence from the Rise of Modern Health Care"
+      ],
+      "institution_raw": "University of  Copenhagen",
+      "institutions": [
+        "University of Copenhagen"
+      ],
+      "institution_ids": [
+        "inst_7dc526e4471527e66620"
+      ],
+      "person_id": "person_43ab87e58361b316eefb"
+    },
+    {
+      "name": "Hikaru Kawarazaki",
+      "institution": "Institute for Fiscal Studies",
+      "is_presenter": true,
+      "papers": [
+        "A Rotten Apple: Peer Effects of Criminal Exposure in Schools"
+      ],
+      "institution_raw": "Institute for Fiscal  Studies",
+      "institutions": [
+        "Institute for Fiscal Studies"
+      ],
+      "institution_ids": [
+        "inst_1f9188f6ba267f685da9"
+      ],
+      "person_id": "person_8cb08e5bc4cab1627833"
+    },
+    {
+      "name": "Moritz Mendel",
+      "institution": "Aalto University",
+      "is_presenter": true,
+      "papers": [
+        "Expectation Formation and Educational Investment: Evidence from Labor Market Shocks"
+      ],
+      "institution_raw": "Aalto University",
+      "institutions": [
+        "Aalto University"
+      ],
+      "institution_ids": [
+        "inst_ea04dd2fac0b8330dcec"
+      ],
+      "person_id": "person_81b594e380b96448e7d6"
+    },
+    {
+      "name": "Stefania Merone",
+      "institution": "University of Oxford",
+      "is_presenter": true,
+      "papers": [
+        "Continuity, Convexity, Centrality: Axiomatizing and Comparing Location Indices"
+      ],
+      "institution_raw": "University of  Oxford",
+      "institutions": [
+        "University of Oxford"
+      ],
+      "institution_ids": [
+        "inst_87d9a45b3389372f7ffd"
+      ],
+      "person_id": "person_86745cb2576115c6c008"
+    },
+    {
+      "name": "Aviman Satpathy",
+      "institution": "Paris School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Coarse Q-learning in Decision-Making: Indifference vs. Indeterminacy vs. Instability"
+      ],
+      "institution_raw": "Paris School of  Economics",
+      "institutions": [
+        "Paris School of Economics"
+      ],
+      "institution_ids": [
+        "inst_35d2c919e87506461ccd"
+      ],
+      "person_id": "person_010e62eddc7c00a55d20"
+    },
+    {
+      "name": "Victor Augias",
+      "institution": "University of Bonn",
+      "is_presenter": true,
+      "papers": [
+        "The Economics of Convex Function Intervals"
+      ],
+      "institution_raw": "University of Bonn",
+      "institutions": [
+        "University of Bonn"
+      ],
+      "institution_ids": [
+        "inst_610848049e237294fd24"
+      ],
+      "person_id": "person_03ba36319ff68b02a564"
+    },
+    {
+      "name": "Adrien Vallette",
+      "institution": [
+        "CREST",
+        "Institut Polytechnique de Paris"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "The Serial Monogamist and the Involuntary Celibate: How Divorce Shapes the Gender Gap in Childlessness"
+      ],
+      "institution_raw": "CREST - Institut  Polytechnique de  Paris",
+      "institutions": [
+        "CREST",
+        "Institut Polytechnique de Paris"
+      ],
+      "institution_ids": [
+        "inst_ac384d4204164a952d7a",
+        "inst_e0a37df6f8d06088d7fb"
+      ],
+      "person_id": "person_e8665b403565723302d6"
+    },
+    {
+      "name": "Matias Giaccobasso",
+      "institution": "VATT Institute for Economic Research",
+      "is_presenter": true,
+      "papers": [
+        "Delaying Fertility, Advancing Careers: The Lasting Consequences of Growing Up with a Safety Net"
+      ],
+      "institution_raw": "VATT Institute for  Economic  Research",
+      "institutions": [
+        "VATT Institute for Economic Research"
+      ],
+      "institution_ids": [
+        "inst_440b89a94861b6b4421d"
+      ],
+      "person_id": "person_416aad714fc7b79d2e3c"
+    },
+    {
+      "name": "Miao Yu",
+      "institution": "Peking University , National School of Development",
+      "is_presenter": true,
+      "papers": [
+        "Maternity Leave Extensions and Gender Gaps: Evidence from an Online Job Platform"
+      ],
+      "institution_raw": "Peking  University ， National School of  Development",
+      "institutions": [
+        "Peking University , National School of Development"
+      ],
+      "institution_ids": [
+        "inst_47ae8d74d2ade3a6b5b6"
+      ],
+      "person_id": "person_b7d57a6155fa41dd896e"
+    },
+    {
+      "name": "Maximilian Weiß",
+      "institution": "University Tuebingen",
+      "is_presenter": true,
+      "papers": [
+        "Disaster Risk and Wealth Inequality"
+      ],
+      "institution_raw": "University  Tuebingen",
+      "institutions": [
+        "University Tuebingen"
+      ],
+      "institution_ids": [
+        "inst_1586640a72b65fbdc7ed"
+      ],
+      "person_id": "person_a7601cb3956bd9eb2365"
+    },
+    {
+      "name": "Cristian Arcidiacono",
+      "institution": "University of Bern",
+      "is_presenter": true,
+      "papers": [
+        "Dangerous Liaisons? Debt Supply and Convenience Yield Spillovers in the Euro Area"
+      ],
+      "institution_raw": "University of Bern",
+      "institutions": [
+        "University of Bern"
+      ],
+      "institution_ids": [
+        "inst_b4689a3954627ed4545b"
+      ],
+      "person_id": "person_8e44db700a0ed3ebe5fe"
+    }
+  ]
+}

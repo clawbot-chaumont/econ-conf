@@ -1,0 +1,1226 @@
+{
+  "conference": {
+    "name": "SUERF Colloquium",
+    "short_name": "SUERF",
+    "year": 2026,
+    "start_date": "2026-11-19",
+    "end_date": "2026-11-20",
+    "location": "Rome, Italy",
+    "conference_id": "suerf-2026"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-06T01:30:18.317833+00:00",
+    "source_url": "https://www.bancaditalia.it/media/agenda/convegni-2026/Conference_programme_Inflation.pdf?language_id=1",
+    "program_available": true,
+    "program_type": "pdf_programme",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.program_suite",
+      "extractor_version": "0.1.0",
+      "sessions": 7,
+      "papers": 16,
+      "participants": 45,
+      "affiliation_coverage": 0.6444
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "Professional Forecasters and Inflation Expectations",
+      "papers": [
+        {
+          "title": "Investors and inflation",
+          "authors": [
+            "Johannes Breckenfelder",
+            "Marie Hoerova",
+            "Giuditta Perinelli"
+          ],
+          "author_ids": [
+            "person_319968384ba226c00e36",
+            "person_c97bc531c3c07fb30619",
+            "person_046f3facf12559571b8c"
+          ],
+          "author_institutions": {
+            "Johannes Breckenfelder": [],
+            "Marie Hoerova": [
+              "ECB"
+            ],
+            "Giuditta Perinelli": []
+          },
+          "presenter": "Johannes Breckenfelder",
+          "discussant": "Philip Schnorpfei",
+          "discussant_institutions": [
+            "Goethe University Frankfurt"
+          ],
+          "paper_id": "paper_afaef5ca9446950d5044",
+          "time": "09:30 - 11:00"
+        },
+        {
+          "title": "Beyond the Numbers: Professional Forecasters’ Narratives about Inflation and Stock Market Performance",
+          "authors": [
+            "Christian Conrad",
+            "Julius Theodor Schoelkopf",
+            "Michael Weber",
+            "Frank Brueckbauer"
+          ],
+          "author_ids": [
+            "person_aade654ce6bad8bdaee4",
+            "person_fcc91b0f03e5d2c0018f",
+            "person_68f7655a00f8ffb70d6c",
+            "person_4fcbb2609a9b8cbaac85"
+          ],
+          "author_institutions": {
+            "Christian Conrad": [],
+            "Julius Theodor Schoelkopf": [
+              "Heidelberg University"
+            ],
+            "Michael Weber": [],
+            "Frank Brueckbauer": []
+          },
+          "presenter": "Christian Conrad",
+          "discussant": "Nils Wehrhofer",
+          "discussant_institutions": [
+            "Deutsche Bundesbank"
+          ],
+          "paper_id": "paper_7194160d8e6001413ac7",
+          "time": "09:30 - 11:00"
+        }
+      ],
+      "chair": "Fabrizio Venditti",
+      "chair_institutions": [
+        "Banca d'Italia"
+      ],
+      "date": "2026-11-19",
+      "time": "09:30 - 11:00",
+      "room": null,
+      "venue": null,
+      "session_id": "session_c14cbfd3a6d0efe68de5"
+    },
+    {
+      "session_title": "SUERF Marjolin Lecture",
+      "papers": [
+        {
+          "title": "Central Bank Information or Neo-Fisher Effect",
+          "authors": [
+            "Stephanie Schmitt-Grohé"
+          ],
+          "author_ids": [
+            "person_e918262392b1721ada82"
+          ],
+          "author_institutions": {
+            "Stephanie Schmitt-Grohé": [
+              "Columbia University"
+            ]
+          },
+          "presenter": "Stephanie Schmitt-Grohé",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_a86ea47e32fc23a55bd8",
+          "time": null
+        }
+      ],
+      "chair": "Ernest Gnan",
+      "chair_institutions": [
+        "SUERF"
+      ],
+      "date": "2026-11-19",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_2b0cbb7153237b7e423a"
+    },
+    {
+      "session_title": "Poster Session",
+      "papers": [
+        {
+          "title": "Food for Thought: Inflation Perceptions and Household Heterogeneity",
+          "authors": [
+            "Giuseppe Pagano Giorgianni"
+          ],
+          "author_ids": [
+            "person_90a1a592b19a1fdd9948"
+          ],
+          "author_institutions": {
+            "Giuseppe Pagano Giorgianni": [
+              "Sapienza"
+            ]
+          },
+          "presenter": "Giuseppe Pagano Giorgianni",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_05e03a07bece313dbb86",
+          "time": "12:30 - 14:00"
+        },
+        {
+          "title": "The Hand-to-Mouth Share Over the Business Cycle",
+          "authors": [
+            "Alessandro Guerriero"
+          ],
+          "author_ids": [
+            "person_bd1fc320ef9172316148"
+          ],
+          "author_institutions": {
+            "Alessandro Guerriero": [
+              "Sapienza"
+            ]
+          },
+          "presenter": "Alessandro Guerriero",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_dd9dd659b44e41601e2e",
+          "time": "12:30 - 14:00"
+        },
+        {
+          "title": "State-Dependent Phillips Curves and Disinflation Transmission",
+          "authors": [
+            "Mirabela Bik"
+          ],
+          "author_ids": [
+            "person_f5121fdf0fcc674693b4"
+          ],
+          "author_institutions": {
+            "Mirabela Bik": [
+              "Sapienza"
+            ]
+          },
+          "presenter": "Mirabela Bik",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_a72e92ff98b1f89ab2ba",
+          "time": "12:30 - 14:00"
+        },
+        {
+          "title": "Inflation Expectations and Price-Setting Decisions: Insights from the Housing Market",
+          "authors": [
+            "Elisa Guglielminetti"
+          ],
+          "author_ids": [
+            "person_058aeb8d149fba3fc697"
+          ],
+          "author_institutions": {
+            "Elisa Guglielminetti": [
+              "Banca d’Italia"
+            ]
+          },
+          "presenter": "Elisa Guglielminetti",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_f3ffa93254731647fb61",
+          "time": "12:30 - 14:00"
+        },
+        {
+          "title": "AI diffusion in the euro area: Adoption, workplace effects and economic expectations",
+          "authors": [
+            "Justus Meyer"
+          ],
+          "author_ids": [
+            "person_894d30d85d235da5afc8"
+          ],
+          "author_institutions": {
+            "Justus Meyer": [
+              "European Central Bank"
+            ]
+          },
+          "presenter": "Justus Meyer",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_999d3358d280176be350",
+          "time": "12:30 - 14:00"
+        },
+        {
+          "title": "Wage and Tax Bracket Erosion: Where Inflation Losses Fall",
+          "authors": [
+            "Sara Licciardi"
+          ],
+          "author_ids": [
+            "person_af4807212b5e9ca1a0ec"
+          ],
+          "author_institutions": {
+            "Sara Licciardi": [
+              "Federico II"
+            ]
+          },
+          "presenter": "Sara Licciardi",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_dd0c5a985c070a1bb4d0",
+          "time": "12:30 - 14:00"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-11-19",
+      "time": "12:30 - 14:00",
+      "room": null,
+      "venue": null,
+      "session_id": "session_1186053515f16a1e38b4"
+    },
+    {
+      "session_title": "Monetary Policy, Uncertainty, and the Labor Market",
+      "papers": [
+        {
+          "title": "The Employment Concentration Channel of Monetary Policy",
+          "authors": [
+            "Guido Ascari",
+            "Andrea Colciago",
+            "Marco Membretti"
+          ],
+          "author_ids": [
+            "person_2889ff8560d827268669",
+            "person_7270e334a08738383f18",
+            "person_659518e3b5b60ed5f73d"
+          ],
+          "author_institutions": {
+            "Guido Ascari": [],
+            "Andrea Colciago": [
+              "Deutsche Bundesbank"
+            ],
+            "Marco Membretti": []
+          },
+          "presenter": "Guido Ascari",
+          "discussant": "Beatriz Gonzalez",
+          "discussant_institutions": [
+            "Bank of Spain"
+          ],
+          "paper_id": "paper_cc9ba2d21170dd426672",
+          "time": "14:00 - 15:30"
+        },
+        {
+          "title": "Real Activity and Uncertainty Shocks: The Long and the Short of It",
+          "authors": [
+            "Mathias Krogh",
+            "Giovanni Pellegrino"
+          ],
+          "author_ids": [
+            "person_495a037336759d7fee80",
+            "person_1d046a758d23853002ee"
+          ],
+          "author_institutions": {
+            "Mathias Krogh": [],
+            "Giovanni Pellegrino": [
+              "University of Padova"
+            ]
+          },
+          "presenter": "Mathias Krogh",
+          "discussant": "Luca Gemmi",
+          "discussant_institutions": [
+            "University of Bologna"
+          ],
+          "paper_id": "paper_927ab4a594cc55ab1142",
+          "time": "14:00 - 15:30"
+        }
+      ],
+      "chair": "Marianna Riggi",
+      "chair_institutions": [
+        "Banca d'Italia"
+      ],
+      "date": "2026-11-19",
+      "time": "14:00 - 15:30",
+      "room": null,
+      "venue": null,
+      "session_id": "session_7722efe98bf0ccd813a3"
+    },
+    {
+      "session_title": "Inflation Expectations, Confidence, and Savings",
+      "papers": [
+        {
+          "title": "Forecast Confidence and Exposure in Inflation Expectations: Evidence from the Gender Gap",
+          "authors": [
+            "Lovisa Reiche"
+          ],
+          "author_ids": [
+            "person_25d6a09bdffea4c73535"
+          ],
+          "author_institutions": {
+            "Lovisa Reiche": [
+              "BI Norwegian Business School"
+            ]
+          },
+          "presenter": "Lovisa Reiche",
+          "discussant": "Elisa Guglielminetti",
+          "discussant_institutions": [
+            "Banca d’Italia"
+          ],
+          "paper_id": "paper_bfea659fa676ca9e5bb4",
+          "time": "15:50 - 17:20"
+        },
+        {
+          "title": "Saving by Consuming: The Intertemporal Behavior of Hand-to-Mouth Households",
+          "authors": [
+            "Mathieu Pedemonte",
+            "Esteban Verdugo"
+          ],
+          "author_ids": [
+            "person_42913f36bf733e2c11bf",
+            "person_b79d666ebf8891fb459d"
+          ],
+          "author_institutions": {
+            "Mathieu Pedemonte": [
+              "Inter-American Development Bank"
+            ],
+            "Esteban Verdugo": []
+          },
+          "presenter": "Mathieu Pedemonte",
+          "discussant": "Alistair Macaulay",
+          "discussant_institutions": [
+            "University of Surrey"
+          ],
+          "paper_id": "paper_b5d9eb2d2c5aaaf3b310",
+          "time": "15:50 - 17:20"
+        }
+      ],
+      "chair": "Stefano Pica",
+      "chair_institutions": [
+        "Banca d'Italia"
+      ],
+      "date": "2026-11-19",
+      "time": "15:50 - 17:20",
+      "room": null,
+      "venue": null,
+      "session_id": "session_b394025d62a65f847aa7"
+    },
+    {
+      "session_title": "Keynote Lecture",
+      "papers": [
+        {
+          "title": "Higher-order perturbation in the sequence space: nonlinear inflation dynamics in menu cost models",
+          "authors": [
+            "Adrien Auclert"
+          ],
+          "author_ids": [
+            "person_4c39afde6503b31099dc"
+          ],
+          "author_institutions": {
+            "Adrien Auclert": [
+              "Stanford University"
+            ]
+          },
+          "presenter": "Adrien Auclert",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_26ca3eab899352201923",
+          "time": null
+        }
+      ],
+      "chair": "Alessandro Lin",
+      "chair_institutions": [
+        "Banca d'Italia"
+      ],
+      "date": "2026-11-20",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_7afda1aaa7149576b099"
+    },
+    {
+      "session_title": "Firm Pricing and Macroeconomic Shocks",
+      "papers": [
+        {
+          "title": "Beyond the Short Run: Monetary Policy and Innovation Investment",
+          "authors": [
+            "Michaela Elfsbacka-Schmoller",
+            "Olga Goldfayn-Frank",
+            "Tobias Schmidt"
+          ],
+          "author_ids": [
+            "person_85422a185728893920d0",
+            "person_09eb0fe4af738377678f",
+            "person_c8245a36d1053bfd41cc"
+          ],
+          "author_institutions": {
+            "Michaela Elfsbacka-Schmoller": [],
+            "Olga Goldfayn-Frank": [
+              "Deutsche Bundesbank"
+            ],
+            "Tobias Schmidt": []
+          },
+          "presenter": "Michaela Elfsbacka-Schmoller",
+          "discussant": "Luca Riva",
+          "discussant_institutions": [
+            "Central Bank of Ireland"
+          ],
+          "paper_id": "paper_0c0564aee1c64ca313e9",
+          "time": "11:00 - 12:30"
+        },
+        {
+          "title": "State and Time-Dependent Pricing",
+          "authors": [
+            "Philip Bunn",
+            "Nicholas Bloom",
+            "Craig Menzies",
+            "Paul Mizen",
+            "Gregory Thwaites",
+            "Ivan Yotzov"
+          ],
+          "author_ids": [
+            "person_d6b1b0157e73498e3fe3",
+            "person_8d84a700c49b47341fa3",
+            "person_61237a00373a53a542b2",
+            "person_b789fc70e55901098781",
+            "person_33316edd0da82744f731",
+            "person_dc4f2cad33eea22ebfa3"
+          ],
+          "author_institutions": {
+            "Philip Bunn": [],
+            "Nicholas Bloom": [],
+            "Craig Menzies": [],
+            "Paul Mizen": [
+              "King’s College London"
+            ],
+            "Gregory Thwaites": [],
+            "Ivan Yotzov": []
+          },
+          "presenter": "Philip Bunn",
+          "discussant": "Giulia Gitti",
+          "discussant_institutions": [
+            "Collegio Carlo Alberto",
+            "University of Turin"
+          ],
+          "paper_id": "paper_20a80d254e990ec519c1",
+          "time": "11:00 - 12:30"
+        }
+      ],
+      "chair": "Giacomo Mangiante",
+      "chair_institutions": [
+        "Banca d'Italia"
+      ],
+      "date": "2026-11-20",
+      "time": "11:00 - 12:30",
+      "room": null,
+      "venue": null,
+      "session_id": "session_f6052187496c564bdab4"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Adrien Auclert",
+      "institution": "Stanford University",
+      "is_presenter": true,
+      "papers": [
+        "Higher-order perturbation in the sequence space: nonlinear inflation dynamics in menu cost models"
+      ],
+      "institution_raw": "Stanford University",
+      "institutions": [
+        "Stanford University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_4c39afde6503b31099dc"
+    },
+    {
+      "name": "Alessandro Guerriero",
+      "institution": "Sapienza",
+      "is_presenter": true,
+      "papers": [
+        "The Hand-to-Mouth Share Over the Business Cycle"
+      ],
+      "institution_raw": "Sapienza",
+      "institutions": [
+        "Sapienza"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_bd1fc320ef9172316148"
+    },
+    {
+      "name": "Alessandro Lin",
+      "institution": "Banca d'Italia",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Banca d'Italia",
+      "institutions": [
+        "Banca d'Italia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_559e329e8e5b7e8e6e4b"
+    },
+    {
+      "name": "Alistair Macaulay",
+      "institution": "University of Surrey",
+      "is_presenter": true,
+      "papers": [
+        "Saving by Consuming: The Intertemporal Behavior of Hand-to-Mouth Households"
+      ],
+      "institution_raw": "University of Surrey",
+      "institutions": [
+        "University of Surrey"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_0bb84b00fbd4419c4ce9"
+    },
+    {
+      "name": "Andrea Colciago",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": false,
+      "papers": [
+        "The Employment Concentration Channel of Monetary Policy"
+      ],
+      "institution_raw": "Deutsche Bundesbank",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_7270e334a08738383f18"
+    },
+    {
+      "name": "Beatriz Gonzalez",
+      "institution": "Bank of Spain",
+      "is_presenter": true,
+      "papers": [
+        "The Employment Concentration Channel of Monetary Policy"
+      ],
+      "institution_raw": "Bank of Spain",
+      "institutions": [
+        "Bank of Spain"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_0c1666af4f6ab171abc5"
+    },
+    {
+      "name": "Christian Conrad",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Beyond the Numbers: Professional Forecasters’ Narratives about Inflation and Stock Market Performance"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_aade654ce6bad8bdaee4"
+    },
+    {
+      "name": "Craig Menzies",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "State and Time-Dependent Pricing"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_61237a00373a53a542b2"
+    },
+    {
+      "name": "Elisa Guglielminetti",
+      "institution": "Banca d’Italia",
+      "is_presenter": true,
+      "papers": [
+        "Inflation Expectations and Price-Setting Decisions: Insights from the Housing Market",
+        "Forecast Confidence and Exposure in Inflation Expectations: Evidence from the Gender Gap"
+      ],
+      "institution_raw": "Banca d’Italia",
+      "institutions": [
+        "Banca d’Italia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_058aeb8d149fba3fc697"
+    },
+    {
+      "name": "Ernest Gnan",
+      "institution": "SUERF",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "SUERF",
+      "institutions": [
+        "SUERF"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_35ad1a150b2b6cda9ceb"
+    },
+    {
+      "name": "Esteban Verdugo",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Saving by Consuming: The Intertemporal Behavior of Hand-to-Mouth Households"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_b79d666ebf8891fb459d"
+    },
+    {
+      "name": "Fabrizio Venditti",
+      "institution": "Banca d'Italia",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Banca d'Italia",
+      "institutions": [
+        "Banca d'Italia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_fba963f737e2babf7b6f"
+    },
+    {
+      "name": "Frank Brueckbauer",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Beyond the Numbers: Professional Forecasters’ Narratives about Inflation and Stock Market Performance"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_4fcbb2609a9b8cbaac85"
+    },
+    {
+      "name": "Giacomo Mangiante",
+      "institution": "Banca d'Italia",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Banca d'Italia",
+      "institutions": [
+        "Banca d'Italia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_573609ffeb346b26b262"
+    },
+    {
+      "name": "Giovanni Pellegrino",
+      "institution": "University of Padova",
+      "is_presenter": false,
+      "papers": [
+        "Real Activity and Uncertainty Shocks: The Long and the Short of It"
+      ],
+      "institution_raw": "University of Padova",
+      "institutions": [
+        "University of Padova"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_1d046a758d23853002ee"
+    },
+    {
+      "name": "Giuditta Perinelli",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Investors and inflation"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_046f3facf12559571b8c"
+    },
+    {
+      "name": "Giulia Gitti",
+      "institution": [
+        "Collegio Carlo Alberto",
+        "University of Turin"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "State and Time-Dependent Pricing"
+      ],
+      "institution_raw": [
+        "Collegio Carlo Alberto",
+        "University of Turin"
+      ],
+      "institutions": [
+        "Collegio Carlo Alberto",
+        "University of Turin"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_afb5af11bb8ea569608f"
+    },
+    {
+      "name": "Giuseppe Pagano Giorgianni",
+      "institution": "Sapienza",
+      "is_presenter": true,
+      "papers": [
+        "Food for Thought: Inflation Perceptions and Household Heterogeneity"
+      ],
+      "institution_raw": "Sapienza",
+      "institutions": [
+        "Sapienza"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_90a1a592b19a1fdd9948"
+    },
+    {
+      "name": "Gregory Thwaites",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "State and Time-Dependent Pricing"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_33316edd0da82744f731"
+    },
+    {
+      "name": "Guido Ascari",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "The Employment Concentration Channel of Monetary Policy"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2889ff8560d827268669"
+    },
+    {
+      "name": "Ivan Yotzov",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "State and Time-Dependent Pricing"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_dc4f2cad33eea22ebfa3"
+    },
+    {
+      "name": "Johannes Breckenfelder",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Investors and inflation"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_319968384ba226c00e36"
+    },
+    {
+      "name": "Julius Theodor Schoelkopf",
+      "institution": "Heidelberg University",
+      "is_presenter": false,
+      "papers": [
+        "Beyond the Numbers: Professional Forecasters’ Narratives about Inflation and Stock Market Performance"
+      ],
+      "institution_raw": "Heidelberg University",
+      "institutions": [
+        "Heidelberg University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_fcc91b0f03e5d2c0018f"
+    },
+    {
+      "name": "Justus Meyer",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "AI diffusion in the euro area: Adoption, workplace effects and economic expectations"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_894d30d85d235da5afc8"
+    },
+    {
+      "name": "Lovisa Reiche",
+      "institution": "BI Norwegian Business School",
+      "is_presenter": true,
+      "papers": [
+        "Forecast Confidence and Exposure in Inflation Expectations: Evidence from the Gender Gap"
+      ],
+      "institution_raw": "BI Norwegian Business School",
+      "institutions": [
+        "BI Norwegian Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_25d6a09bdffea4c73535"
+    },
+    {
+      "name": "Luca Gemmi",
+      "institution": "University of Bologna",
+      "is_presenter": true,
+      "papers": [
+        "Real Activity and Uncertainty Shocks: The Long and the Short of It"
+      ],
+      "institution_raw": "University of Bologna",
+      "institutions": [
+        "University of Bologna"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_0d335dafef327edcd6be"
+    },
+    {
+      "name": "Luca Riva",
+      "institution": "Central Bank of Ireland",
+      "is_presenter": true,
+      "papers": [
+        "Beyond the Short Run: Monetary Policy and Innovation Investment"
+      ],
+      "institution_raw": "Central Bank of Ireland",
+      "institutions": [
+        "Central Bank of Ireland"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_5deb695c2e194ef718b8"
+    },
+    {
+      "name": "Marco Membretti",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Employment Concentration Channel of Monetary Policy"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_659518e3b5b60ed5f73d"
+    },
+    {
+      "name": "Marianna Riggi",
+      "institution": "Banca d'Italia",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Banca d'Italia",
+      "institutions": [
+        "Banca d'Italia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_9cd98686ada65eccdc48"
+    },
+    {
+      "name": "Marie Hoerova",
+      "institution": "ECB",
+      "is_presenter": false,
+      "papers": [
+        "Investors and inflation"
+      ],
+      "institution_raw": "ECB",
+      "institutions": [
+        "ECB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_c97bc531c3c07fb30619"
+    },
+    {
+      "name": "Mathias Krogh",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Real Activity and Uncertainty Shocks: The Long and the Short of It"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_495a037336759d7fee80"
+    },
+    {
+      "name": "Mathieu Pedemonte",
+      "institution": "Inter-American Development Bank",
+      "is_presenter": true,
+      "papers": [
+        "Saving by Consuming: The Intertemporal Behavior of Hand-to-Mouth Households"
+      ],
+      "institution_raw": "Inter-American Development Bank",
+      "institutions": [
+        "Inter-American Development Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_42913f36bf733e2c11bf"
+    },
+    {
+      "name": "Michael Weber",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Beyond the Numbers: Professional Forecasters’ Narratives about Inflation and Stock Market Performance"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_68f7655a00f8ffb70d6c"
+    },
+    {
+      "name": "Michaela Elfsbacka-Schmoller",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Beyond the Short Run: Monetary Policy and Innovation Investment"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_85422a185728893920d0"
+    },
+    {
+      "name": "Mirabela Bik",
+      "institution": "Sapienza",
+      "is_presenter": true,
+      "papers": [
+        "State-Dependent Phillips Curves and Disinflation Transmission"
+      ],
+      "institution_raw": "Sapienza",
+      "institutions": [
+        "Sapienza"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f5121fdf0fcc674693b4"
+    },
+    {
+      "name": "Nicholas Bloom",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "State and Time-Dependent Pricing"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_8d84a700c49b47341fa3"
+    },
+    {
+      "name": "Nils Wehrhofer",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": true,
+      "papers": [
+        "Beyond the Numbers: Professional Forecasters’ Narratives about Inflation and Stock Market Performance"
+      ],
+      "institution_raw": "Deutsche Bundesbank",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_8311d7901387c4f9e64f"
+    },
+    {
+      "name": "Olga Goldfayn-Frank",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": false,
+      "papers": [
+        "Beyond the Short Run: Monetary Policy and Innovation Investment"
+      ],
+      "institution_raw": "Deutsche Bundesbank",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_09eb0fe4af738377678f"
+    },
+    {
+      "name": "Paul Mizen",
+      "institution": "King’s College London",
+      "is_presenter": false,
+      "papers": [
+        "State and Time-Dependent Pricing"
+      ],
+      "institution_raw": "King’s College London",
+      "institutions": [
+        "King’s College London"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_b789fc70e55901098781"
+    },
+    {
+      "name": "Philip Bunn",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "State and Time-Dependent Pricing"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d6b1b0157e73498e3fe3"
+    },
+    {
+      "name": "Philip Schnorpfei",
+      "institution": "Goethe University Frankfurt",
+      "is_presenter": true,
+      "papers": [
+        "Investors and inflation"
+      ],
+      "institution_raw": "Goethe University Frankfurt",
+      "institutions": [
+        "Goethe University Frankfurt"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_7d786a1088e021575325"
+    },
+    {
+      "name": "Sara Licciardi",
+      "institution": "Federico II",
+      "is_presenter": true,
+      "papers": [
+        "Wage and Tax Bracket Erosion: Where Inflation Losses Fall"
+      ],
+      "institution_raw": "Federico II",
+      "institutions": [
+        "Federico II"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_af4807212b5e9ca1a0ec"
+    },
+    {
+      "name": "Stefano Pica",
+      "institution": "Banca d'Italia",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Banca d'Italia",
+      "institutions": [
+        "Banca d'Italia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_f32fbe2c053050de2854"
+    },
+    {
+      "name": "Stephanie Schmitt-Grohé",
+      "institution": "Columbia University",
+      "is_presenter": true,
+      "papers": [
+        "Central Bank Information or Neo-Fisher Effect"
+      ],
+      "institution_raw": "Columbia University",
+      "institutions": [
+        "Columbia University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e918262392b1721ada82"
+    },
+    {
+      "name": "Tobias Schmidt",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Beyond the Short Run: Monetary Policy and Innovation Investment"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_c8245a36d1053bfd41cc"
+    }
+  ]
+}

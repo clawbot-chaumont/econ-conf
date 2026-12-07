@@ -1,18 +1,20 @@
 {
   "conference": {
     "name": "Annual Conference on Macro-Finance Research",
-    "short_name": "AC-MFR",
+    "short_name": "ACMFR",
     "year": 2026,
     "start_date": "2026-10-09",
     "end_date": "2026-10-09",
-    "location": "San Francisco, USA"
+    "location": "San Francisco, USA",
+    "conference_id": "conf_261ba28e478f5dee4dcb"
   },
   "scrape_metadata": {
     "scraped_at": "2026-06-13T17:50:39.251049",
     "source_url": "https://www.frbsf.org/news-and-media/events/conferences/2026/10/conference-on-macro-finance-research-2026/",
     "program_available": false,
     "program_type": "web",
-    "errors": []
+    "errors": [],
+    "pipeline": "raw->parsed->normalized->published"
   },
   "sessions": [],
   "participants": []

@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-09-14T221024.691987Z",
+  "conference": "MPRC",
+  "source_url": "https://www.ecb.europa.eu/pub/conferences/html/20260520_ecb_imf_macroprudential_conference.en.html",
+  "retrieved_at": "2026-09-14T22:10:24.691987+00:00",
+  "scraper_succeeded": true,
+  "status": "rejected",
+  "quality_score": 0,
+  "reasons": [
+    "no program records"
+  ],
+  "sha256": "fda87d86d7a5c0923d6434b1e6a074c18c70759b8107a8e4118915cf0199f736",
+  "files": [],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/mprc2026/raw/2026-09-14T221024.691987Z/source.json",
+    "parsed": null,
+    "normalized": null,
+    "published": null
+  }
+}

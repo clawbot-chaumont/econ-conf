@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-09-14T221222.645072Z",
+  "conference": "SFS",
+  "source_url": "https://sfs.org/sfs-cavalcade-north-america-2026/",
+  "retrieved_at": "2026-09-14T22:12:22.645072+00:00",
+  "scraper_succeeded": false,
+  "status": "rejected",
+  "quality_score": 0,
+  "reasons": [
+    "scraper failed, produced invalid JSON, or did not update the configured export"
+  ],
+  "sha256": null,
+  "files": [],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/sfs2026/raw/2026-09-14T221222.645072Z/source.json",
+    "parsed": null,
+    "normalized": null,
+    "published": null
+  }
+}

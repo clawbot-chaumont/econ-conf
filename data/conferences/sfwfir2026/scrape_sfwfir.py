@@ -7,9 +7,13 @@ PDF_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "program.pdf
 OUTPUT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json")
 
 # Extract text from PDF
-import subprocess
-result = subprocess.run(["pdftotext", PDF_PATH, "-"], capture_output=True, text=True)
-text = result.stdout
+try:
+    import subprocess
+    result = subprocess.run(["pdftotext", PDF_PATH, "-"], capture_output=True, text=True)
+    text = result.stdout
+except FileNotFoundError:
+    import fitz
+    text = "\n".join(page.get_text() for page in fitz.open(PDF_PATH))
 
 # Parse sessions
 # Structure: Session N followed by presenter lines

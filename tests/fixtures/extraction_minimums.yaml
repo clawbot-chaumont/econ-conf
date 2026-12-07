@@ -1,0 +1,59 @@
+# Hand-verified minimum paper counts per edition (Stage 2 quality gate).
+#
+# Seed values are the paper counts recovered from the archived raw programs by the
+# offline family extractors on 2026-12-06. A minimum may not be lowered without an ADR
+# and a new hand count (PROJECT_GOAL.md §5, Stage 2).
+minimums:
+  3cmfi-2026: 94
+  acmfr-2026: 7
+  aea-2026: 2192
+  afa-2026: 364
+  affi-2026: 127
+  afse-2026: 129
+  bde-2026: 9
+  bdpcepr-2026: 9
+  bfsr-2026: 12
+  bwbfi-2026: 8
+  cea-2026: 616
+  # 151 unique papers; the legacy published JSON repeats one poster twice (ADR-026).
+  cebra-2026: 151
+  ceprps-2026: 62
+  cesee-2026: 15
+  cmfr-2026: 10
+  cmrc-2026: 11
+  cnbw-2026: 15
+  des-2026: 45
+  dnbarc-2026: 14
+  ec2-2025: 47
+  ecbarc-2026: 8
+  ecbforum-2026: 11
+  eea-2026: 787
+  eep-2026: 86
+  efa-2026: 243
+  freda-2027: 10
+  gdre-2026: 65
+  gfa-2026: 96
+  gfra-2026: 34
+  iaae-2026: 505
+  icmaif-2026: 199
+  ifabs-2026: 206
+  jma-2026: 93
+  mofir-2026: 22
+  mprc-2026: 17
+  mye-2026: 119
+  nbb-2026: 13
+  pdfm-2026: 78
+  rcea-2026: 276
+  res-2026: 363
+  rfilb-2026: 47
+  sbm-2026: 11
+  scficf-2026: 18
+  sfs-2026: 144
+  sfwfir-2026: 12
+  sic-2026: 639
+  ssfmr-2026: 33
+  suerf-2026: 16
+  swcfi-2026: 25
+  wciea-2026: 21
+  weai-2026: 797
+  wfa-2026: 156

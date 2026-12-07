@@ -1,0 +1,187 @@
+{
+  "source": {
+    "url": "https://www.conftool.com/efa2026/index.php?page=browseSessions&form_date=2026-08-20&form_session=570&mode=table",
+    "sha256": "fixture"
+  },
+  "session": {
+    "title": "HF 01: Household Debt",
+    "chair": {
+      "name": "Francisco Gomes",
+      "institution": "London Business School"
+    },
+    "date": "Thursday, 20/Aug/2026",
+    "time": "9:00am - 10:30am",
+    "room": "LR N0.5 (Floor 0)"
+  },
+  "papers": [
+    {
+      "external_id": 272,
+      "title": "Unlocking Mortgage Lock-In: Equilibrium Effects in a Spatial Housing Ladder Model",
+      "abstract": "Mortgage borrowers are \"locked in\": forgoing moves to keep low rates. We show missing downsizers stay in larger homes, raising net demand. We design a spatial housing ladder model with long-term mortgages, generating a distribution of locked-in rates and causal mobility effects consistent with the data. A temporary rate hike causes lock-in, increasing house prices by 4.4% and rents by 1.4% relative to a counterfactual without lock-in, offsetting a third of the house-price decline caused by higher rates. A starter-home seller subsidy modestly increases mobility at a high cost per marginal move, suggesting demand-based policies are poorly targeted responses.",
+      "authors": [
+        {
+          "name": "Julia Fonseca",
+          "institutions": [
+            "UIUC Gies"
+          ],
+          "is_presenter": false,
+          "raw": "Julia Fonseca1",
+          "supers": [
+            1
+          ]
+        },
+        {
+          "name": "Lu Liu",
+          "institutions": [
+            "Wharton"
+          ],
+          "is_presenter": false,
+          "raw": "Lu Liu2",
+          "supers": [
+            2
+          ]
+        },
+        {
+          "name": "Pierre Mabille",
+          "institutions": [
+            "INSEAD"
+          ],
+          "is_presenter": true,
+          "raw": "Pierre Mabille3",
+          "supers": [
+            3
+          ]
+        }
+      ],
+      "discussants": [
+        {
+          "name": "Marta Cota",
+          "institution": "Nova School of Business and Economics"
+        }
+      ],
+      "pdf_url": "https://www.conftool.com/efa2026/index.php/EFA2026_272_HF_01_Unlocking_Mortgage_Lock-In.pdf?page=downloadPaper&filename=EFA2026_272_HF_01_Unlocking_Mortgage_Lock-In.pdf&form_id=272&form_version=final",
+      "organisation_count": 3,
+      "unresolved_supers": []
+    },
+    {
+      "external_id": 469,
+      "title": "A Danish Fix for U.S. Mortgage Lock-in?",
+      "abstract": "We study Danish fixed-rate mortgage contracts, which are identical to those in the United States except that borrowers may repurchase their mortgages at market value.\n\nUsing Danish administrative data, we show that households actively buy back debt when mortgage prices fall below par and that household mobility is largely insensitive when existing mortgage rates are below prevailing market rates --- unlike in the United States, where moving rates fall sharply as rates rise.\n\nWe develop an equilibrium model that explains these patterns and show that introducing a repurchase-at-market option into U.S. mortgages substantially reduces interest-rate-induced lock-in with limited effects on equilibrium mortgage rates.",
+      "authors": [
+        {
+          "name": "David Berger",
+          "institutions": [
+            "Duke University"
+          ],
+          "is_presenter": false,
+          "raw": "David Berger1",
+          "supers": [
+            1
+          ]
+        },
+        {
+          "name": "Jaehun Jeong",
+          "institutions": [
+            "Duke University"
+          ],
+          "is_presenter": false,
+          "raw": "Jaehun Jeong1",
+          "supers": [
+            1
+          ]
+        },
+        {
+          "name": "Julie Marx",
+          "institutions": [
+            "Copenhagen Business School"
+          ],
+          "is_presenter": true,
+          "raw": "Julie Marx2",
+          "supers": [
+            2
+          ]
+        },
+        {
+          "name": "Maria Victoria Olesen",
+          "institutions": [
+            "Copenhagen Business School"
+          ],
+          "is_presenter": false,
+          "raw": "Maria Victoria Olesen2",
+          "supers": [
+            2
+          ]
+        },
+        {
+          "name": "Fabrice Tourre",
+          "institutions": [
+            "Baruch College, City University of New York"
+          ],
+          "is_presenter": false,
+          "raw": "Fabrice Tourre3",
+          "supers": [
+            3
+          ]
+        }
+      ],
+      "discussants": [
+        {
+          "name": "Purnoor Tak",
+          "institution": "London Business School"
+        }
+      ],
+      "pdf_url": "https://www.conftool.com/efa2026/index.php/EFA2026_469_HF_01_A_Danish_Fix_for_US_Mortgage_Lock-in_.pdf?page=downloadPaper&filename=EFA2026_469_HF_01_A_Danish_Fix_for_US_Mortgage_Lock-in_.pdf&form_id=469&form_version=final",
+      "organisation_count": 3,
+      "unresolved_supers": []
+    },
+    {
+      "external_id": 1486,
+      "title": "The costs of financial fraud victimization",
+      "abstract": "This paper documents the extent of identity theft fraud and victimization costs. We find that between 2010 and 2022, over 26 million borrowers reported being victims. An average victim flagged two accounts on which they owed \\$28,278. Victims, on average, take three years to detect fraud, which acts as the main friction driving long-run costs. Victims face reduced credit access, increased financial distress, and six-month delay in homeownership compared with non-victims. Delayed detection and credit demand shocks drive these costs. Low-income borrowers are more likely to become victims and incur higher costs, exacerbating credit access gaps over the income distribution.",
+      "authors": [
+        {
+          "name": "Naser Hamdi",
+          "institutions": [
+            "Equifax Inc"
+          ],
+          "is_presenter": false,
+          "raw": "Naser Hamdi1",
+          "supers": [
+            1
+          ]
+        },
+        {
+          "name": "Ankit Kalda",
+          "institutions": [
+            "Indiana University"
+          ],
+          "is_presenter": true,
+          "raw": "Ankit Kalda2",
+          "supers": [
+            2
+          ]
+        },
+        {
+          "name": "David Sovich",
+          "institutions": [
+            "University of Kentucky"
+          ],
+          "is_presenter": false,
+          "raw": "David Sovich3",
+          "supers": [
+            3
+          ]
+        }
+      ],
+      "discussants": [
+        {
+          "name": "Bo Bian",
+          "institution": "University of British Columbia"
+        }
+      ],
+      "pdf_url": "https://www.conftool.com/efa2026/index.php/EFA2026_1486_HF_01_The_costs_of_financial_fraud_victimization.pdf?page=downloadPaper&filename=EFA2026_1486_HF_01_The_costs_of_financial_fraud_victimization.pdf&form_id=1486&form_version=final",
+      "organisation_count": 3,
+      "unresolved_supers": []
+    }
+  ]
+}

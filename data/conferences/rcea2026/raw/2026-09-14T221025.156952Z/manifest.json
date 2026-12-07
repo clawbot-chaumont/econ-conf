@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-09-14T221025.156952Z",
+  "conference": "RCEA",
+  "source_url": "https://editorialexpress.com/conference/RCEA2026/",
+  "retrieved_at": "2026-09-14T22:10:25.156952+00:00",
+  "scraper_succeeded": false,
+  "status": "rejected",
+  "quality_score": 0,
+  "reasons": [
+    "scraper failed, produced invalid JSON, or did not update the configured export"
+  ],
+  "sha256": null,
+  "files": [],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/rcea2026/raw/2026-09-14T221025.156952Z/source.json",
+    "parsed": null,
+    "normalized": null,
+    "published": null
+  }
+}

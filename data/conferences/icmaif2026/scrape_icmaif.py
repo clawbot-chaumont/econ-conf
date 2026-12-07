@@ -23,13 +23,19 @@ def extract_text(re_extract=False):
     if not re_extract and os.path.exists(TEXT_PATH):
         with open(TEXT_PATH, "r") as f:
             return f.read()
-    import subprocess
-    result = subprocess.run(
-        ["pdftotext", "-layout", PDF_PATH, TEXT_PATH],
-        capture_output=True, text=True
-    )
-    if result.returncode != 0:
-        raise RuntimeError(f"pdftotext failed: {result.stderr}")
+    try:
+        import subprocess
+        result = subprocess.run(
+            ["pdftotext", "-layout", PDF_PATH, TEXT_PATH],
+            capture_output=True, text=True
+        )
+        if result.returncode != 0:
+            raise RuntimeError(result.stderr)
+    except (FileNotFoundError, RuntimeError):
+        import fitz
+        text = "\n".join(page.get_text() for page in fitz.open(PDF_PATH))
+        with open(TEXT_PATH, "w") as f:
+            f.write(text)
     with open(TEXT_PATH, "r") as f:
         return f.read()
 

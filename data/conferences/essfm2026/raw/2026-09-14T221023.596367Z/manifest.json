@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-09-14T221023.596367Z",
+  "conference": "ESSFM",
+  "source_url": "https://cepr.org/events/essfm-2026",
+  "retrieved_at": "2026-09-14T22:10:23.596367+00:00",
+  "scraper_succeeded": true,
+  "status": "rejected",
+  "quality_score": 0,
+  "reasons": [
+    "no program records"
+  ],
+  "sha256": "2e0da8a09422fa781a1e46cceaa96207abacd1ce2a1b9316627084187b40af30",
+  "files": [],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/essfm2026/raw/2026-09-14T221023.596367Z/source.json",
+    "parsed": null,
+    "normalized": null,
+    "published": null
+  }
+}

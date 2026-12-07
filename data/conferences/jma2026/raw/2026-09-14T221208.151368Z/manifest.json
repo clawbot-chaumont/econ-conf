@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-09-14T221208.151368Z",
+  "conference": "JMA",
+  "source_url": "https://jma2026.sciencesconf.org/",
+  "retrieved_at": "2026-09-14T22:12:08.151368+00:00",
+  "scraper_succeeded": true,
+  "status": "rejected",
+  "quality_score": 0,
+  "reasons": [
+    "scraper failed, produced invalid JSON, or did not update the configured export"
+  ],
+  "sha256": null,
+  "files": [],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/jma2026/raw/2026-09-14T221208.151368Z/source.json",
+    "parsed": null,
+    "normalized": null,
+    "published": null
+  }
+}

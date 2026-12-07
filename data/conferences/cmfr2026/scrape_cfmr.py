@@ -3,6 +3,7 @@
 import requests
 import json
 import re
+from pathlib import Path
 from bs4 import BeautifulSoup
 
 BASE = "https://www.conftool.org/cfmr2026"
@@ -177,6 +178,6 @@ for s in output["sessions"]:
                 pd = participant_data.get(a, {})
                 print(f"  {a:30s} -> {pd.get('institution','?')}")
 
-with open("/root/economics-conferences/cmfr2026/data.json", "w") as f:
+with (Path(__file__).resolve().parent / "data.json").open("w", encoding="utf-8") as f:
     json.dump(output, f, indent=2, ensure_ascii=False)
 print("\nSaved!")

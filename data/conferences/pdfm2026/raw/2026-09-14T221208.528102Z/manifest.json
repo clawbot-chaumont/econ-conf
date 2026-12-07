@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-09-14T221208.528102Z",
+  "conference": "PDFM",
+  "source_url": "https://www.paris-december.eu/",
+  "retrieved_at": "2026-09-14T22:12:08.528102+00:00",
+  "scraper_succeeded": true,
+  "status": "rejected",
+  "quality_score": 0,
+  "reasons": [
+    "no program records"
+  ],
+  "sha256": "c9a4a822cce2842cf0fd8e0b6c7b5bc1e978017fce6711769e81bf6be8f18ed6",
+  "files": [],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/pdfm2026/raw/2026-09-14T221208.528102Z/source.json",
+    "parsed": null,
+    "normalized": null,
+    "published": null
+  }
+}

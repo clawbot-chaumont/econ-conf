@@ -1,0 +1,794 @@
+{
+  "conference": {
+    "name": "13th Annual Conference on Financial Market Regulation (CFMR)",
+    "short_name": "CMFR",
+    "year": 2026,
+    "start_date": "2026-05-07",
+    "end_date": "2026-05-08",
+    "location": "Washington DC, USA",
+    "conference_id": "conf_2d434a299249dbc81476"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-06-13T17:00:00",
+    "source_url": "https://www.conftool.org/cfmr2026/sessions.php",
+    "program_available": true,
+    "program_type": "web",
+    "errors": [],
+    "pipeline": "raw->parsed->normalized->published"
+  },
+  "sessions": [
+    {
+      "session_title": "Enforcement",
+      "papers": [
+        {
+          "title": "Broken Windows Securities Enforcement",
+          "authors": [
+            "Nathan Herrmann"
+          ],
+          "presenter": "Nathan Herrmann",
+          "paper_id": "paper_fbc0970238fea9e198ad",
+          "author_ids": [
+            "person_daab997401027b280a21"
+          ]
+        },
+        {
+          "title": "Is Confidential Supervisory Information Material to Investors? Evaluating the Conflict between Banking and Securities Law",
+          "authors": [
+            "Peter Conti-Brown",
+            "Patrick Corrigan",
+            "Jeffery Zhang"
+          ],
+          "presenter": "Jeffery Zhang",
+          "paper_id": "paper_f1bf224a817ab24f14ac",
+          "author_ids": [
+            "person_c0eb5b20c0cc09c49bcd",
+            "person_d609724d5ef75e4bd3ff",
+            "person_0d000991f8dfc96cc1b7"
+          ]
+        }
+      ],
+      "chair": "Kayti Schumann-Foster, SEC",
+      "date": "2026-05-07",
+      "session_id": "session_8ed9e6025f586595e11c"
+    },
+    {
+      "session_title": "Market Microstructure",
+      "papers": [
+        {
+          "title": "Does 0DTE Options Trading Increase Volatility?",
+          "authors": [
+            "Jonathan Brogaard",
+            "Jaehee Han",
+            "Peter Won"
+          ],
+          "presenter": "Peter Won",
+          "paper_id": "paper_49295fc6f9314cbb0332",
+          "author_ids": [
+            "person_266eefbdfada829bb8b4",
+            "person_6ef47d7f6dc9f1fc6758",
+            "person_f28c103ed6665f85743a"
+          ]
+        },
+        {
+          "title": "Nocturnal Trading",
+          "authors": [
+            "Gregory Eaton",
+            "Andriy Shkilko",
+            "Ingrid Werner"
+          ],
+          "presenter": "Gregory Eaton",
+          "paper_id": "paper_3fbe05355c506655eaed",
+          "author_ids": [
+            "person_ddb4587d44dac585735f",
+            "person_8623aaad47d397f64643",
+            "person_801ca86694a1adbe218a"
+          ]
+        }
+      ],
+      "chair": "Jonathan Sokobin, FINRA",
+      "date": "2026-05-07",
+      "session_id": "session_f69545a15214c061a036"
+    },
+    {
+      "session_title": "Corporate Finance",
+      "papers": [
+        {
+          "title": "Cryptocurrency Regulation: Protective vs. Enabling Approaches",
+          "authors": [
+            "Jillian Grennan"
+          ],
+          "presenter": "Jillian Grennan",
+          "paper_id": "paper_46524c7daa639092c002",
+          "author_ids": [
+            "person_fe9746c3c458a03bc662"
+          ]
+        },
+        {
+          "title": "Decentralized Voting in Mutual Fund Families",
+          "authors": [
+            "Roni Michaely",
+            "Matthew Ringgenberg",
+            "Silvina Rubio",
+            "Irene Yi"
+          ],
+          "presenter": "Matthew Ringgenberg",
+          "paper_id": "paper_ba08b6522db0915d6d86",
+          "author_ids": [
+            "person_7fe6ea04a500b1c4d5b9",
+            "person_d5670a35944a46cb188c",
+            "person_320122f927223dd71511",
+            "person_2557cadbed42c6e97aa4"
+          ]
+        }
+      ],
+      "chair": "Paul Brockman, Lehigh University",
+      "date": "2026-05-08",
+      "session_id": "session_9df6ad9b46301974c2a3"
+    },
+    {
+      "session_title": "Financial Intermediation",
+      "papers": [
+        {
+          "title": "From Rating-Takers to Rating-Movers: Investors’ Influence on Corporate Loan Ratings",
+          "authors": [
+            "Han Xia",
+            "David Xu"
+          ],
+          "presenter": "David Xu",
+          "paper_id": "paper_c98e4e470b7cc4ee81d7",
+          "author_ids": [
+            "person_c5346fb78b8ba6737d13",
+            "person_2fba07a9845d9e0dd0cc"
+          ]
+        },
+        {
+          "title": "Liquidity Flows to Bank-Affiliated Broker Dealers: Insights from Volumes and Prices",
+          "authors": [
+            "Jennie Bai",
+            "Erik Bostrom",
+            "Sebastian Infante",
+            "Victoria Ivashina"
+          ],
+          "presenter": "Sebastian Infante",
+          "paper_id": "paper_8dba9ea77ac2e8496700",
+          "author_ids": [
+            "person_d63bad6dcbffee24f397",
+            "person_10d8872affdf5c8654b2",
+            "person_6682ee750f67133ad101",
+            "person_0cded6fb0daa7a788c8a"
+          ]
+        }
+      ],
+      "chair": "Diana Knyazeva, SEC",
+      "date": "2026-05-08",
+      "session_id": "session_53ffcdaa26cf7d630207"
+    },
+    {
+      "session_title": "Asset Management",
+      "papers": [
+        {
+          "title": "Active ETFs as Attention Assets: Retail Trading Meets Managed Funds",
+          "authors": [
+            "Da Huang",
+            "Vasudha Nair",
+            "Christopher Schwarz"
+          ],
+          "presenter": "Da Huang",
+          "paper_id": "paper_00cd4939993509491b60",
+          "author_ids": [
+            "person_5b7800ea6d2d2fc60d07",
+            "person_b4801e19e47395b2310b",
+            "person_cdb6ebb989dbfd07f2f3"
+          ]
+        },
+        {
+          "title": "Asset Reclassification and Mutual Fund Flows",
+          "authors": [
+            "Nick Bollen",
+            "Veronika Pool, Alexey Vasilenko"
+          ],
+          "presenter": "Nick Bollen",
+          "paper_id": "paper_06f1b3217b31124ff9a5",
+          "author_ids": [
+            "person_a84b7335935e9cba2274",
+            "person_0e421f0b6edb75a471ed"
+          ]
+        }
+      ],
+      "chair": "Shuaiyu Chen, Univ of VA, Darden School of Business",
+      "date": "2026-05-08",
+      "session_id": "session_fdc3e19975c976a0036b"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Andriy Shkilko",
+      "institution": [
+        "1: University of Georgia",
+        "2: The Ohio State University"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Nocturnal Trading"
+      ],
+      "institution_raw": "1: University of Georgia; 2: The Ohio State University",
+      "institutions": [
+        "1: University of Georgia",
+        "2: The Ohio State University"
+      ],
+      "institution_ids": [
+        "inst_f3c58bb4150ef087b00b",
+        "inst_88761d4ec8c4f755bf74"
+      ],
+      "person_id": "person_8623aaad47d397f64643"
+    },
+    {
+      "name": "Christopher Schwarz",
+      "institution": [
+        "1: Northeastern University",
+        "2: University of Utah",
+        "3: University of California, Irvine, United States of America"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Active ETFs as Attention Assets: Retail Trading Meets Managed Funds"
+      ],
+      "institution_raw": "1: Northeastern University; 2: University of Utah; 3: University of California, Irvine, United States of America",
+      "institutions": [
+        "1: Northeastern University",
+        "2: University of Utah",
+        "3: University of California, Irvine, United States of America"
+      ],
+      "institution_ids": [
+        "inst_95eee0742279f673a5df",
+        "inst_eed6e1b1f9ee1479d081",
+        "inst_2647563f90a0565ea893"
+      ],
+      "person_id": "person_cdb6ebb989dbfd07f2f3"
+    },
+    {
+      "name": "Da Huang",
+      "institution": [
+        "1: Northeastern University",
+        "2: University of Utah",
+        "3: University of California, Irvine, United States of America"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Active ETFs as Attention Assets: Retail Trading Meets Managed Funds"
+      ],
+      "institution_raw": "1: Northeastern University; 2: University of Utah; 3: University of California, Irvine, United States of America",
+      "institutions": [
+        "1: Northeastern University",
+        "2: University of Utah",
+        "3: University of California, Irvine, United States of America"
+      ],
+      "institution_ids": [
+        "inst_95eee0742279f673a5df",
+        "inst_eed6e1b1f9ee1479d081",
+        "inst_2647563f90a0565ea893"
+      ],
+      "person_id": "person_5b7800ea6d2d2fc60d07"
+    },
+    {
+      "name": "David Xu",
+      "institution": [
+        "1: Southern Methodist University, United States of America",
+        "2: University of Texas at Dallas"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "From Rating-Takers to Rating-Movers: Investors’ Influence on Corporate Loan Ratings"
+      ],
+      "institution_raw": "1: Southern Methodist University, United States of America; 2: University of Texas at Dallas",
+      "institutions": [
+        "1: Southern Methodist University, United States of America",
+        "2: University of Texas at Dallas"
+      ],
+      "institution_ids": [
+        "inst_50abadea4b7562d2aa67",
+        "inst_51f23b3628ce434ec177"
+      ],
+      "person_id": "person_2fba07a9845d9e0dd0cc"
+    },
+    {
+      "name": "Erik Bostrom",
+      "institution": [
+        "1: Georgetown University",
+        "2: Federal Reserve Board",
+        "3: Harvard Business School"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Liquidity Flows to Bank-Affiliated Broker Dealers: Insights from Volumes and Prices"
+      ],
+      "institution_raw": "1: Georgetown University; 2: Federal Reserve Board; 3: HBS",
+      "institutions": [
+        "1: Georgetown University",
+        "2: Federal Reserve Board",
+        "3: Harvard Business School"
+      ],
+      "institution_ids": [
+        "inst_bc41e3368944f2366829",
+        "inst_fac482932c668d7ff785",
+        "inst_64ad20e40c603d3db1cf"
+      ],
+      "person_id": "person_10d8872affdf5c8654b2"
+    },
+    {
+      "name": "Gregory Eaton",
+      "institution": [
+        "1: University of Georgia",
+        "2: The Ohio State University"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Nocturnal Trading"
+      ],
+      "institution_raw": "1: University of Georgia; 2: The Ohio State University",
+      "institutions": [
+        "1: University of Georgia",
+        "2: The Ohio State University"
+      ],
+      "institution_ids": [
+        "inst_f3c58bb4150ef087b00b",
+        "inst_88761d4ec8c4f755bf74"
+      ],
+      "person_id": "person_ddb4587d44dac585735f"
+    },
+    {
+      "name": "Han Xia",
+      "institution": [
+        "1: Southern Methodist University, United States of America",
+        "2: University of Texas at Dallas"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "From Rating-Takers to Rating-Movers: Investors’ Influence on Corporate Loan Ratings"
+      ],
+      "institution_raw": "1: Southern Methodist University, United States of America; 2: University of Texas at Dallas",
+      "institutions": [
+        "1: Southern Methodist University, United States of America",
+        "2: University of Texas at Dallas"
+      ],
+      "institution_ids": [
+        "inst_50abadea4b7562d2aa67",
+        "inst_51f23b3628ce434ec177"
+      ],
+      "person_id": "person_c5346fb78b8ba6737d13"
+    },
+    {
+      "name": "Ingrid Werner",
+      "institution": [
+        "1: University of Georgia",
+        "2: The Ohio State University"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Nocturnal Trading"
+      ],
+      "institution_raw": "1: University of Georgia; 2: The Ohio State University",
+      "institutions": [
+        "1: University of Georgia",
+        "2: The Ohio State University"
+      ],
+      "institution_ids": [
+        "inst_f3c58bb4150ef087b00b",
+        "inst_88761d4ec8c4f755bf74"
+      ],
+      "person_id": "person_801ca86694a1adbe218a"
+    },
+    {
+      "name": "Irene Yi",
+      "institution": [
+        "1: University of Hong Kong",
+        "2: University of Utah",
+        "3: Nova School of Business Economics",
+        "4: University of Toronto"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Decentralized Voting in Mutual Fund Families"
+      ],
+      "institution_raw": "1: University of Hong Kong; 2: University of Utah; 3: Nova School of Business Economics; 4: University of Toronto",
+      "institutions": [
+        "1: University of Hong Kong",
+        "2: University of Utah",
+        "3: Nova School of Business Economics",
+        "4: University of Toronto"
+      ],
+      "institution_ids": [
+        "inst_b04b08c92cd41bfd9be6",
+        "inst_eed6e1b1f9ee1479d081",
+        "inst_89be45017bfe9102ffd9",
+        "inst_8f0cff612ff652608af3"
+      ],
+      "person_id": "person_2557cadbed42c6e97aa4"
+    },
+    {
+      "name": "Jaehee Han",
+      "institution": [
+        "1: University of Utah",
+        "2: University of Utah",
+        "3: University of Utah"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Does 0DTE Options Trading Increase Volatility?"
+      ],
+      "institution_raw": "1: University of Utah; 2: University of Utah; 3: University of Utah",
+      "institutions": [
+        "1: University of Utah",
+        "2: University of Utah",
+        "3: University of Utah"
+      ],
+      "institution_ids": [
+        "inst_f5ee4020e00bc6c8f908",
+        "inst_eed6e1b1f9ee1479d081",
+        "inst_cfcb0c0e8f700df76827"
+      ],
+      "person_id": "person_6ef47d7f6dc9f1fc6758"
+    },
+    {
+      "name": "Jeffery Zhang",
+      "institution": [
+        "1: Wharton",
+        "2: University of Notre Dame",
+        "3: University of Michigan"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Is Confidential Supervisory Information Material to Investors? Evaluating the Conflict between Banking and Securities Law"
+      ],
+      "institution_raw": "1: Wharton; 2: University of Notre Dame; 3: University of Michigan",
+      "institutions": [
+        "1: Wharton",
+        "2: University of Notre Dame",
+        "3: University of Michigan"
+      ],
+      "institution_ids": [
+        "inst_3689b5815c90b6e4b636",
+        "inst_404dfaf9619c66b6369f",
+        "inst_13247f99ac4c36485c81"
+      ],
+      "person_id": "person_0d000991f8dfc96cc1b7"
+    },
+    {
+      "name": "Jennie Bai",
+      "institution": [
+        "1: Georgetown University",
+        "2: Federal Reserve Board",
+        "3: Harvard Business School"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Liquidity Flows to Bank-Affiliated Broker Dealers: Insights from Volumes and Prices"
+      ],
+      "institution_raw": "1: Georgetown University; 2: Federal Reserve Board; 3: HBS",
+      "institutions": [
+        "1: Georgetown University",
+        "2: Federal Reserve Board",
+        "3: Harvard Business School"
+      ],
+      "institution_ids": [
+        "inst_bc41e3368944f2366829",
+        "inst_fac482932c668d7ff785",
+        "inst_64ad20e40c603d3db1cf"
+      ],
+      "person_id": "person_d63bad6dcbffee24f397"
+    },
+    {
+      "name": "Jillian Grennan",
+      "institution": "Emory University, United States of America",
+      "is_presenter": true,
+      "papers": [
+        "Cryptocurrency Regulation: Protective vs. Enabling Approaches"
+      ],
+      "institution_raw": "Emory University, United States of America",
+      "institutions": [
+        "Emory University, United States of America"
+      ],
+      "institution_ids": [
+        "inst_5ef5601506f69319705a"
+      ],
+      "person_id": "person_fe9746c3c458a03bc662"
+    },
+    {
+      "name": "Jonathan Brogaard",
+      "institution": [
+        "1: University of Utah",
+        "2: University of Utah",
+        "3: University of Utah"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Does 0DTE Options Trading Increase Volatility?"
+      ],
+      "institution_raw": "1: University of Utah; 2: University of Utah; 3: University of Utah",
+      "institutions": [
+        "1: University of Utah",
+        "2: University of Utah",
+        "3: University of Utah"
+      ],
+      "institution_ids": [
+        "inst_f5ee4020e00bc6c8f908",
+        "inst_eed6e1b1f9ee1479d081",
+        "inst_cfcb0c0e8f700df76827"
+      ],
+      "person_id": "person_266eefbdfada829bb8b4"
+    },
+    {
+      "name": "Matthew Ringgenberg",
+      "institution": [
+        "1: University of Hong Kong",
+        "2: University of Utah",
+        "3: Nova School of Business Economics",
+        "4: University of Toronto"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Decentralized Voting in Mutual Fund Families"
+      ],
+      "institution_raw": "1: University of Hong Kong; 2: University of Utah; 3: Nova School of Business Economics; 4: University of Toronto",
+      "institutions": [
+        "1: University of Hong Kong",
+        "2: University of Utah",
+        "3: Nova School of Business Economics",
+        "4: University of Toronto"
+      ],
+      "institution_ids": [
+        "inst_b04b08c92cd41bfd9be6",
+        "inst_eed6e1b1f9ee1479d081",
+        "inst_89be45017bfe9102ffd9",
+        "inst_8f0cff612ff652608af3"
+      ],
+      "person_id": "person_d5670a35944a46cb188c"
+    },
+    {
+      "name": "Nathan Herrmann",
+      "institution": "University of Texas at Austin, United States of America",
+      "is_presenter": true,
+      "papers": [
+        "Broken Windows Securities Enforcement"
+      ],
+      "institution_raw": "University of Texas at Austin, United States of America",
+      "institutions": [
+        "University of Texas at Austin, United States of America"
+      ],
+      "institution_ids": [
+        "inst_ae467aa100576a2f7c32"
+      ],
+      "person_id": "person_daab997401027b280a21"
+    },
+    {
+      "name": "Nick Bollen",
+      "institution": "Vanderbilt University, United States of America",
+      "is_presenter": true,
+      "papers": [
+        "Asset Reclassification and Mutual Fund Flows"
+      ],
+      "institution_raw": "Vanderbilt University, United States of America",
+      "institutions": [
+        "Vanderbilt University, United States of America"
+      ],
+      "institution_ids": [
+        "inst_a8cc3418bf9be9eb86e6"
+      ],
+      "person_id": "person_a84b7335935e9cba2274"
+    },
+    {
+      "name": "Patrick Corrigan",
+      "institution": [
+        "1: Wharton",
+        "2: University of Notre Dame",
+        "3: University of Michigan"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Is Confidential Supervisory Information Material to Investors? Evaluating the Conflict between Banking and Securities Law"
+      ],
+      "institution_raw": "1: Wharton; 2: University of Notre Dame; 3: University of Michigan",
+      "institutions": [
+        "1: Wharton",
+        "2: University of Notre Dame",
+        "3: University of Michigan"
+      ],
+      "institution_ids": [
+        "inst_3689b5815c90b6e4b636",
+        "inst_404dfaf9619c66b6369f",
+        "inst_13247f99ac4c36485c81"
+      ],
+      "person_id": "person_d609724d5ef75e4bd3ff"
+    },
+    {
+      "name": "Peter Conti-Brown",
+      "institution": [
+        "1: Wharton",
+        "2: University of Notre Dame",
+        "3: University of Michigan"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Is Confidential Supervisory Information Material to Investors? Evaluating the Conflict between Banking and Securities Law"
+      ],
+      "institution_raw": "1: Wharton; 2: University of Notre Dame; 3: University of Michigan",
+      "institutions": [
+        "1: Wharton",
+        "2: University of Notre Dame",
+        "3: University of Michigan"
+      ],
+      "institution_ids": [
+        "inst_3689b5815c90b6e4b636",
+        "inst_404dfaf9619c66b6369f",
+        "inst_13247f99ac4c36485c81"
+      ],
+      "person_id": "person_c0eb5b20c0cc09c49bcd"
+    },
+    {
+      "name": "Peter Won",
+      "institution": [
+        "1: University of Utah",
+        "2: University of Utah",
+        "3: University of Utah"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Does 0DTE Options Trading Increase Volatility?"
+      ],
+      "institution_raw": "1: University of Utah; 2: University of Utah; 3: University of Utah",
+      "institutions": [
+        "1: University of Utah",
+        "2: University of Utah",
+        "3: University of Utah"
+      ],
+      "institution_ids": [
+        "inst_f5ee4020e00bc6c8f908",
+        "inst_eed6e1b1f9ee1479d081",
+        "inst_cfcb0c0e8f700df76827"
+      ],
+      "person_id": "person_f28c103ed6665f85743a"
+    },
+    {
+      "name": "Roni Michaely",
+      "institution": [
+        "1: University of Hong Kong",
+        "2: University of Utah",
+        "3: Nova School of Business Economics",
+        "4: University of Toronto"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Decentralized Voting in Mutual Fund Families"
+      ],
+      "institution_raw": "1: University of Hong Kong; 2: University of Utah; 3: Nova School of Business Economics; 4: University of Toronto",
+      "institutions": [
+        "1: University of Hong Kong",
+        "2: University of Utah",
+        "3: Nova School of Business Economics",
+        "4: University of Toronto"
+      ],
+      "institution_ids": [
+        "inst_b04b08c92cd41bfd9be6",
+        "inst_eed6e1b1f9ee1479d081",
+        "inst_89be45017bfe9102ffd9",
+        "inst_8f0cff612ff652608af3"
+      ],
+      "person_id": "person_7fe6ea04a500b1c4d5b9"
+    },
+    {
+      "name": "Sebastian Infante",
+      "institution": [
+        "1: Georgetown University",
+        "2: Federal Reserve Board",
+        "3: Harvard Business School"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Liquidity Flows to Bank-Affiliated Broker Dealers: Insights from Volumes and Prices"
+      ],
+      "institution_raw": "1: Georgetown University; 2: Federal Reserve Board; 3: HBS",
+      "institutions": [
+        "1: Georgetown University",
+        "2: Federal Reserve Board",
+        "3: Harvard Business School"
+      ],
+      "institution_ids": [
+        "inst_bc41e3368944f2366829",
+        "inst_fac482932c668d7ff785",
+        "inst_64ad20e40c603d3db1cf"
+      ],
+      "person_id": "person_6682ee750f67133ad101"
+    },
+    {
+      "name": "Silvina Rubio",
+      "institution": [
+        "1: University of Hong Kong",
+        "2: University of Utah",
+        "3: Nova School of Business Economics",
+        "4: University of Toronto"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Decentralized Voting in Mutual Fund Families"
+      ],
+      "institution_raw": "1: University of Hong Kong; 2: University of Utah; 3: Nova School of Business Economics; 4: University of Toronto",
+      "institutions": [
+        "1: University of Hong Kong",
+        "2: University of Utah",
+        "3: Nova School of Business Economics",
+        "4: University of Toronto"
+      ],
+      "institution_ids": [
+        "inst_b04b08c92cd41bfd9be6",
+        "inst_eed6e1b1f9ee1479d081",
+        "inst_89be45017bfe9102ffd9",
+        "inst_8f0cff612ff652608af3"
+      ],
+      "person_id": "person_320122f927223dd71511"
+    },
+    {
+      "name": "Vasudha Nair",
+      "institution": [
+        "1: Northeastern University",
+        "2: University of Utah",
+        "3: University of California, Irvine, United States of America"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Active ETFs as Attention Assets: Retail Trading Meets Managed Funds"
+      ],
+      "institution_raw": "1: Northeastern University; 2: University of Utah; 3: University of California, Irvine, United States of America",
+      "institutions": [
+        "1: Northeastern University",
+        "2: University of Utah",
+        "3: University of California, Irvine, United States of America"
+      ],
+      "institution_ids": [
+        "inst_95eee0742279f673a5df",
+        "inst_eed6e1b1f9ee1479d081",
+        "inst_2647563f90a0565ea893"
+      ],
+      "person_id": "person_b4801e19e47395b2310b"
+    },
+    {
+      "name": "Veronika Pool, Alexey Vasilenko",
+      "institution": "Vanderbilt University, United States of America",
+      "is_presenter": false,
+      "papers": [
+        "Asset Reclassification and Mutual Fund Flows"
+      ],
+      "institution_raw": "Vanderbilt University, United States of America",
+      "institutions": [
+        "Vanderbilt University, United States of America"
+      ],
+      "institution_ids": [
+        "inst_a8cc3418bf9be9eb86e6"
+      ],
+      "person_id": "person_0e421f0b6edb75a471ed"
+    },
+    {
+      "name": "Victoria Ivashina",
+      "institution": [
+        "1: Georgetown University",
+        "2: Federal Reserve Board",
+        "3: Harvard Business School"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Liquidity Flows to Bank-Affiliated Broker Dealers: Insights from Volumes and Prices"
+      ],
+      "institution_raw": "1: Georgetown University; 2: Federal Reserve Board; 3: HBS",
+      "institutions": [
+        "1: Georgetown University",
+        "2: Federal Reserve Board",
+        "3: Harvard Business School"
+      ],
+      "institution_ids": [
+        "inst_bc41e3368944f2366829",
+        "inst_fac482932c668d7ff785",
+        "inst_64ad20e40c603d3db1cf"
+      ],
+      "person_id": "person_0cded6fb0daa7a788c8a"
+    }
+  ]
+}

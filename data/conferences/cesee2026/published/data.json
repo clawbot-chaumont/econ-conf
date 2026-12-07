@@ -1,0 +1,1097 @@
+{
+  "conference": {
+    "name": "CESEE.net Workshop",
+    "short_name": "CESEE",
+    "year": 2026,
+    "start_date": "2026-02-12",
+    "end_date": "2026-02-13",
+    "location": "Bratislava, Slovakia",
+    "conference_id": "cesee-2026"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-06T01:30:17.897625+00:00",
+    "source_url": "https://nbs.sk/dokument/d02a211d-f989-44c6-9956-a7ce61b1873f/stiahnut/?force=false",
+    "program_available": true,
+    "program_type": "pdf_programme",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.program_suite",
+      "extractor_version": "0.1.0",
+      "sessions": 9,
+      "papers": 15,
+      "participants": 33,
+      "affiliation_coverage": 1.0
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "Keynote 1 (incl. discussion and Q&A)",
+      "papers": [
+        {
+          "title": "Certainty of Population Aging in a Changing World",
+          "authors": [
+            "Alessandra Venturini"
+          ],
+          "author_ids": [
+            "person_80510f152f81f42ee538"
+          ],
+          "author_institutions": {
+            "Alessandra Venturini": [
+              "University of Torino"
+            ]
+          },
+          "presenter": "Alessandra Venturini",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_27553cfe258be6ffeb50",
+          "time": null
+        }
+      ],
+      "chair": "Jochen Mankart",
+      "chair_institutions": [
+        "Head of Research",
+        "Národná banka Slovenska"
+      ],
+      "date": "2026-02-12",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_d297aa26bf982fcc7a44"
+    },
+    {
+      "session_title": "Session 1: (Mis-)allocation",
+      "papers": [
+        {
+          "title": "The Geography of Assortative Matching",
+          "authors": [
+            "Giacomo Carlini"
+          ],
+          "author_ids": [
+            "person_8c2399687b8d7a4a3eb1"
+          ],
+          "author_institutions": {
+            "Giacomo Carlini": [
+              "Národná banka Slovenska"
+            ]
+          },
+          "presenter": "Giacomo Carlini",
+          "discussant": "Anna Naszódi",
+          "discussant_institutions": [
+            "Magyar Nemzeti Bank"
+          ],
+          "paper_id": "paper_6ba21643c19ec80be785",
+          "time": null
+        },
+        {
+          "title": "How large is misallocation of resources in the Polish economy?",
+          "authors": [
+            "Michal Gradzewicz"
+          ],
+          "author_ids": [
+            "person_93bfc3404d77e5cc6f71"
+          ],
+          "author_institutions": {
+            "Michal Gradzewicz": [
+              "Narodowy Bank Polski"
+            ]
+          },
+          "presenter": "Michal Gradzewicz",
+          "discussant": "Olegs Tkacevs",
+          "discussant_institutions": [
+            "Latvijas Banka"
+          ],
+          "paper_id": "paper_4f540420ee1617836115",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-02-12",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_6085b391c3a47d98a22f"
+    },
+    {
+      "session_title": "Session 2: Fiscal shocks and inflation",
+      "papers": [
+        {
+          "title": "Fiscal Shocks and Public Debt in the European Union. New Evidence using Forecast-Error Identification",
+          "authors": [
+            "Olegs Tkacevs"
+          ],
+          "author_ids": [
+            "person_23c6ab3d02cd2a37af07"
+          ],
+          "author_institutions": {
+            "Olegs Tkacevs": [
+              "Latvijas Banka"
+            ]
+          },
+          "presenter": "Olegs Tkacevs",
+          "discussant": "Florian Exler",
+          "discussant_institutions": [
+            "Národná banka Slovenska"
+          ],
+          "paper_id": "paper_41d6b5219a7eba9fc5dc",
+          "time": null
+        },
+        {
+          "title": "Sectoral Labour Shortages and Their Inflationary Pressures",
+          "authors": [
+            "Madalin Viziniuc"
+          ],
+          "author_ids": [
+            "person_3291278903944ddff766"
+          ],
+          "author_institutions": {
+            "Madalin Viziniuc": [
+              "Banca Nationala a Românie"
+            ]
+          },
+          "presenter": "Madalin Viziniuc",
+          "discussant": "Alessandro Chiari",
+          "discussant_institutions": [
+            "Česká Národní Banka"
+          ],
+          "paper_id": "paper_9c9404195d22965a4cfc",
+          "time": null
+        }
+      ],
+      "chair": "Karlis Vilerts",
+      "chair_institutions": [
+        "Head of Research",
+        "Latvijas Banka"
+      ],
+      "date": "2026-02-12",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_a901d14f4d472e4db35f"
+    },
+    {
+      "session_title": "Keynote 2 (incl. Q&A)",
+      "papers": [
+        {
+          "title": "Made in Europe",
+          "authors": [
+            "Isabel Schnabel"
+          ],
+          "author_ids": [
+            "person_1f3002c3fe628f0e6324"
+          ],
+          "author_institutions": {
+            "Isabel Schnabel": [
+              "Executive Board",
+              "ECB"
+            ]
+          },
+          "presenter": "Isabel Schnabel",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_520eb0cd03ec6d338715",
+          "time": null
+        }
+      ],
+      "chair": "Reiner Martin",
+      "chair_institutions": [
+        "Executive Director Research",
+        "Statistics",
+        "Economic Education",
+        "Národná banka Slovenska"
+      ],
+      "date": "2026-02-12",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_0f2e66f3dcb2dc63ed1c"
+    },
+    {
+      "session_title": "Session 3: Monetary Policy Spillovers",
+      "papers": [
+        {
+          "title": "International Spillovers from Euro Area Monetary Policy to Advanced Small Open Economies: Investment Behavior of Czech Firms",
+          "authors": [
+            "Volha Audzei"
+          ],
+          "author_ids": [
+            "person_6e7ba782f80a3a3b34dc"
+          ],
+          "author_institutions": {
+            "Volha Audzei": [
+              "Česká Národní Banka"
+            ]
+          },
+          "presenter": "Volha Audzei",
+          "discussant": "Robert Ferstl",
+          "discussant_institutions": [
+            "Oesterreichische Nationalbank"
+          ],
+          "paper_id": "paper_39db32f3ffd47a752ea6",
+          "time": null
+        },
+        {
+          "title": "Autonomy or alignment? Monetary policy in the vicinity of the euro area",
+          "authors": [
+            "Martin Feldkircher"
+          ],
+          "author_ids": [
+            "person_06e9ee889ecef638b0e1"
+          ],
+          "author_institutions": {
+            "Martin Feldkircher": [
+              "Vienna School of International Studies & OeNB"
+            ]
+          },
+          "presenter": "Martin Feldkircher",
+          "discussant": "Boris Fisera",
+          "discussant_institutions": [
+            "Charles University & Slovak Academy of Sciences"
+          ],
+          "paper_id": "paper_320459ca03ac70c086de",
+          "time": null
+        }
+      ],
+      "chair": "Joan Paredes",
+      "chair_institutions": [
+        "Head of Monetary Policy",
+        "Národná banka Slovenska"
+      ],
+      "date": "2026-02-12",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_3482a032073cef98b3bc"
+    },
+    {
+      "session_title": "Session 4: Macroeconomic Consequences of Demographic Change",
+      "papers": [
+        {
+          "title": "Demography, House Prices, and Macroprudential Policy: Evidence from Slovakia",
+          "authors": [
+            "Patrik Kupkovic"
+          ],
+          "author_ids": [
+            "person_45aed5e957f83ee1b992"
+          ],
+          "author_institutions": {
+            "Patrik Kupkovic": [
+              "Národná banka Slovenska"
+            ]
+          },
+          "presenter": "Patrik Kupkovic",
+          "discussant": "David Zettler",
+          "discussant_institutions": [
+            "TU Wien"
+          ],
+          "paper_id": "paper_e7df4540953cf833c758",
+          "time": null
+        },
+        {
+          "title": "Macroeconomic implications of demographic changes in Bulgaria",
+          "authors": [
+            "Ventsislav Ivanov"
+          ],
+          "author_ids": [
+            "person_303d57ac2d0caa8e0310"
+          ],
+          "author_institutions": {
+            "Ventsislav Ivanov": [
+              "Bulgarska narodna banka"
+            ]
+          },
+          "presenter": "Ventsislav Ivanov",
+          "discussant": "Olga Popova",
+          "discussant_institutions": [
+            "Leibniz Institute for East",
+            "Southeast European Studies",
+            "Regensburg"
+          ],
+          "paper_id": "paper_95ba9d0d3caa86fa1a0d",
+          "time": null
+        }
+      ],
+      "chair": "Branislav Rel’ovský",
+      "chair_institutions": [
+        "Head of Strategic Initiatives Department",
+        "Národná banka Slovenska"
+      ],
+      "date": "2026-02-12",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_8beadf72901db93ea9f8"
+    },
+    {
+      "session_title": "Session 5: Geopolitics",
+      "papers": [
+        {
+          "title": "Go with the (trade) flow: Firms’ exports, sanctions, and trade circumvention",
+          "authors": [
+            "Nicolas Gavoille"
+          ],
+          "author_ids": [
+            "person_e4ccef6b28455fc2e0dd"
+          ],
+          "author_institutions": {
+            "Nicolas Gavoille": [
+              "Latvijas Banka"
+            ]
+          },
+          "presenter": "Nicolas Gavoille",
+          "discussant": "Jaromír Baxa",
+          "discussant_institutions": [
+            "Charles University"
+          ],
+          "paper_id": "paper_e40567fa3fb82d9a3631",
+          "time": null
+        },
+        {
+          "title": "Flight from the Front Line: Geopolitical Risk, Distance, and Capital Flow Dynamics",
+          "authors": [
+            "Martin Hodula"
+          ],
+          "author_ids": [
+            "person_2aac75d7ed4f53e0358a"
+          ],
+          "author_institutions": {
+            "Martin Hodula": [
+              "Česká Národní Banka"
+            ]
+          },
+          "presenter": "Martin Hodula",
+          "discussant": "Martin Feldkircher",
+          "discussant_institutions": [
+            "Vienna School of International Studies & OeNB"
+          ],
+          "paper_id": "paper_084f4af4c4ef4fa2f754",
+          "time": null
+        }
+      ],
+      "chair": "Pavel Gertler",
+      "chair_institutions": [
+        "Head of Macroeconomic Research",
+        "Národná banka Slovenska"
+      ],
+      "date": "2026-02-13",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_d8b1d25b0704cde7bff4"
+    },
+    {
+      "session_title": "Keynote 3 (incl. discussion and Q&A)",
+      "papers": [
+        {
+          "title": "Age Against the Machine",
+          "authors": [
+            "Pradhan Manoj"
+          ],
+          "author_ids": [
+            "person_f91e3a835651484abc3f"
+          ],
+          "author_institutions": {
+            "Pradhan Manoj": [
+              "Talking Heads Macro"
+            ]
+          },
+          "presenter": "Pradhan Manoj",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_da400565a92fb91c76b9",
+          "time": null
+        }
+      ],
+      "chair": "Michal Horváth",
+      "chair_institutions": [
+        "Executive Director Monetary Policy",
+        "Markets"
+      ],
+      "date": "2026-02-13",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_cc2dca269ab4fd1630be"
+    },
+    {
+      "session_title": "Session 6: Country experiences",
+      "papers": [
+        {
+          "title": "Access to Finance for SMEs in Albania under Monetary Tightening",
+          "authors": [
+            "Elona Dushku"
+          ],
+          "author_ids": [
+            "person_d1a95e24886ce217c8e3"
+          ],
+          "author_institutions": {
+            "Elona Dushku": [
+              "Banka e Shqipërisë"
+            ]
+          },
+          "presenter": "Elona Dushku",
+          "discussant": "Helmut Elsinger",
+          "discussant_institutions": [
+            "Oesterreichische Nationalbank"
+          ],
+          "paper_id": "paper_0452d4139e6489c998f5",
+          "time": null
+        },
+        {
+          "title": "How Much Are Ukrainian Refugees Contributing to the Polish Economy?",
+          "authors": [
+            "Robert Wyszyński"
+          ],
+          "author_ids": [
+            "person_ba7d1e1a4733f366dd37"
+          ],
+          "author_institutions": {
+            "Robert Wyszyński": [
+              "Narodowy Bank Polski"
+            ]
+          },
+          "presenter": "Robert Wyszyński",
+          "discussant": "Peter Toth",
+          "discussant_institutions": [
+            "Národná banka Slovenska"
+          ],
+          "paper_id": "paper_873c9dcbc8d6ee18b91f",
+          "time": null
+        }
+      ],
+      "chair": "Tomas Slacik",
+      "chair_institutions": [
+        "Oesterreichische Nationalbank"
+      ],
+      "date": "2026-02-13",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_a7aa7ade0c09a237f912"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Alessandra Venturini",
+      "institution": "University of Torino",
+      "is_presenter": true,
+      "papers": [
+        "Certainty of Population Aging in a Changing World"
+      ],
+      "institution_raw": "University of Torino",
+      "institutions": [
+        "University of Torino"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_80510f152f81f42ee538"
+    },
+    {
+      "name": "Alessandro Chiari",
+      "institution": "Česká Národní Banka",
+      "is_presenter": true,
+      "papers": [
+        "Sectoral Labour Shortages and Their Inflationary Pressures"
+      ],
+      "institution_raw": "Česká Národní Banka",
+      "institutions": [
+        "Česká Národní Banka"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_183c90852ddd2244b2a6"
+    },
+    {
+      "name": "Anna Naszódi",
+      "institution": "Magyar Nemzeti Bank",
+      "is_presenter": true,
+      "papers": [
+        "The Geography of Assortative Matching"
+      ],
+      "institution_raw": "Magyar Nemzeti Bank",
+      "institutions": [
+        "Magyar Nemzeti Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_326d1e5c2f30c21d6fe4"
+    },
+    {
+      "name": "Boris Fisera",
+      "institution": "Charles University & Slovak Academy of Sciences",
+      "is_presenter": true,
+      "papers": [
+        "Autonomy or alignment? Monetary policy in the vicinity of the euro area"
+      ],
+      "institution_raw": "Charles University & Slovak Academy of Sciences",
+      "institutions": [
+        "Charles University & Slovak Academy of Sciences"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_21385d6816865b00a389"
+    },
+    {
+      "name": "Branislav Rel’ovský",
+      "institution": [
+        "Head of Strategic Initiatives Department",
+        "Národná banka Slovenska"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Head of Strategic Initiatives Department",
+        "Národná banka Slovenska"
+      ],
+      "institutions": [
+        "Head of Strategic Initiatives Department",
+        "Národná banka Slovenska"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_d8b9ea3723269caf825c"
+    },
+    {
+      "name": "David Zettler",
+      "institution": "TU Wien",
+      "is_presenter": true,
+      "papers": [
+        "Demography, House Prices, and Macroprudential Policy: Evidence from Slovakia"
+      ],
+      "institution_raw": "TU Wien",
+      "institutions": [
+        "TU Wien"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_c99d3beab8eb93161baf"
+    },
+    {
+      "name": "Elona Dushku",
+      "institution": "Banka e Shqipërisë",
+      "is_presenter": true,
+      "papers": [
+        "Access to Finance for SMEs in Albania under Monetary Tightening"
+      ],
+      "institution_raw": "Banka e Shqipërisë",
+      "institutions": [
+        "Banka e Shqipërisë"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d1a95e24886ce217c8e3"
+    },
+    {
+      "name": "Florian Exler",
+      "institution": "Národná banka Slovenska",
+      "is_presenter": true,
+      "papers": [
+        "Fiscal Shocks and Public Debt in the European Union. New Evidence using Forecast-Error Identification"
+      ],
+      "institution_raw": "Národná banka Slovenska",
+      "institutions": [
+        "Národná banka Slovenska"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_6762aadf3f74fb6184b9"
+    },
+    {
+      "name": "Giacomo Carlini",
+      "institution": "Národná banka Slovenska",
+      "is_presenter": true,
+      "papers": [
+        "The Geography of Assortative Matching"
+      ],
+      "institution_raw": "Národná banka Slovenska",
+      "institutions": [
+        "Národná banka Slovenska"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_8c2399687b8d7a4a3eb1"
+    },
+    {
+      "name": "Helmut Elsinger",
+      "institution": "Oesterreichische Nationalbank",
+      "is_presenter": true,
+      "papers": [
+        "Access to Finance for SMEs in Albania under Monetary Tightening"
+      ],
+      "institution_raw": "Oesterreichische Nationalbank",
+      "institutions": [
+        "Oesterreichische Nationalbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_97dab73cce14856e9b01"
+    },
+    {
+      "name": "Isabel Schnabel",
+      "institution": [
+        "Executive Board",
+        "ECB"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Made in Europe"
+      ],
+      "institution_raw": [
+        "Executive Board",
+        "ECB"
+      ],
+      "institutions": [
+        "Executive Board",
+        "ECB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_1f3002c3fe628f0e6324"
+    },
+    {
+      "name": "Jaromír Baxa",
+      "institution": "Charles University",
+      "is_presenter": true,
+      "papers": [
+        "Go with the (trade) flow: Firms’ exports, sanctions, and trade circumvention"
+      ],
+      "institution_raw": "Charles University",
+      "institutions": [
+        "Charles University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_dd883431fa914f70047d"
+    },
+    {
+      "name": "Joan Paredes",
+      "institution": [
+        "Head of Monetary Policy",
+        "Národná banka Slovenska"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Head of Monetary Policy",
+        "Národná banka Slovenska"
+      ],
+      "institutions": [
+        "Head of Monetary Policy",
+        "Národná banka Slovenska"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_8356c78f65cfcb31e5b5"
+    },
+    {
+      "name": "Jochen Mankart",
+      "institution": [
+        "Head of Research",
+        "Národná banka Slovenska"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Head of Research",
+        "Národná banka Slovenska"
+      ],
+      "institutions": [
+        "Head of Research",
+        "Národná banka Slovenska"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_b642b257ba85a0c6c39b"
+    },
+    {
+      "name": "Karlis Vilerts",
+      "institution": [
+        "Head of Research",
+        "Latvijas Banka"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Head of Research",
+        "Latvijas Banka"
+      ],
+      "institutions": [
+        "Head of Research",
+        "Latvijas Banka"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_bd6d4daad2aeb15507d8"
+    },
+    {
+      "name": "Madalin Viziniuc",
+      "institution": "Banca Nationala a Românie",
+      "is_presenter": true,
+      "papers": [
+        "Sectoral Labour Shortages and Their Inflationary Pressures"
+      ],
+      "institution_raw": "Banca Nationala a Românie",
+      "institutions": [
+        "Banca Nationala a Românie"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_3291278903944ddff766"
+    },
+    {
+      "name": "Martin Feldkircher",
+      "institution": "Vienna School of International Studies & OeNB",
+      "is_presenter": true,
+      "papers": [
+        "Autonomy or alignment? Monetary policy in the vicinity of the euro area",
+        "Flight from the Front Line: Geopolitical Risk, Distance, and Capital Flow Dynamics"
+      ],
+      "institution_raw": "Vienna School of International Studies & OeNB",
+      "institutions": [
+        "Vienna School of International Studies & OeNB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_06e9ee889ecef638b0e1"
+    },
+    {
+      "name": "Martin Hodula",
+      "institution": "Česká Národní Banka",
+      "is_presenter": true,
+      "papers": [
+        "Flight from the Front Line: Geopolitical Risk, Distance, and Capital Flow Dynamics"
+      ],
+      "institution_raw": "Česká Národní Banka",
+      "institutions": [
+        "Česká Národní Banka"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2aac75d7ed4f53e0358a"
+    },
+    {
+      "name": "Michal Gradzewicz",
+      "institution": "Narodowy Bank Polski",
+      "is_presenter": true,
+      "papers": [
+        "How large is misallocation of resources in the Polish economy?"
+      ],
+      "institution_raw": "Narodowy Bank Polski",
+      "institutions": [
+        "Narodowy Bank Polski"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_93bfc3404d77e5cc6f71"
+    },
+    {
+      "name": "Michal Horváth",
+      "institution": [
+        "Executive Director Monetary Policy",
+        "Markets"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Executive Director Monetary Policy",
+        "Markets"
+      ],
+      "institutions": [
+        "Executive Director Monetary Policy",
+        "Markets"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_6b2f2e3a64a2219f9938"
+    },
+    {
+      "name": "Nicolas Gavoille",
+      "institution": "Latvijas Banka",
+      "is_presenter": true,
+      "papers": [
+        "Go with the (trade) flow: Firms’ exports, sanctions, and trade circumvention"
+      ],
+      "institution_raw": "Latvijas Banka",
+      "institutions": [
+        "Latvijas Banka"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e4ccef6b28455fc2e0dd"
+    },
+    {
+      "name": "Olegs Tkacevs",
+      "institution": "Latvijas Banka",
+      "is_presenter": true,
+      "papers": [
+        "How large is misallocation of resources in the Polish economy?",
+        "Fiscal Shocks and Public Debt in the European Union. New Evidence using Forecast-Error Identification"
+      ],
+      "institution_raw": "Latvijas Banka",
+      "institutions": [
+        "Latvijas Banka"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_23c6ab3d02cd2a37af07"
+    },
+    {
+      "name": "Olga Popova",
+      "institution": [
+        "Leibniz Institute for East",
+        "Southeast European Studies",
+        "Regensburg"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Macroeconomic implications of demographic changes in Bulgaria"
+      ],
+      "institution_raw": [
+        "Leibniz Institute for East",
+        "Southeast European Studies",
+        "Regensburg"
+      ],
+      "institutions": [
+        "Leibniz Institute for East",
+        "Southeast European Studies",
+        "Regensburg"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_164b204251aeb78f8d0e"
+    },
+    {
+      "name": "Patrik Kupkovic",
+      "institution": "Národná banka Slovenska",
+      "is_presenter": true,
+      "papers": [
+        "Demography, House Prices, and Macroprudential Policy: Evidence from Slovakia"
+      ],
+      "institution_raw": "Národná banka Slovenska",
+      "institutions": [
+        "Národná banka Slovenska"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_45aed5e957f83ee1b992"
+    },
+    {
+      "name": "Pavel Gertler",
+      "institution": [
+        "Head of Macroeconomic Research",
+        "Národná banka Slovenska"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Head of Macroeconomic Research",
+        "Národná banka Slovenska"
+      ],
+      "institutions": [
+        "Head of Macroeconomic Research",
+        "Národná banka Slovenska"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_d4780d6ef7fb9045f689"
+    },
+    {
+      "name": "Peter Toth",
+      "institution": "Národná banka Slovenska",
+      "is_presenter": true,
+      "papers": [
+        "How Much Are Ukrainian Refugees Contributing to the Polish Economy?"
+      ],
+      "institution_raw": "Národná banka Slovenska",
+      "institutions": [
+        "Národná banka Slovenska"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_ce718839c3dfc41dfe0a"
+    },
+    {
+      "name": "Pradhan Manoj",
+      "institution": "Talking Heads Macro",
+      "is_presenter": true,
+      "papers": [
+        "Age Against the Machine"
+      ],
+      "institution_raw": "Talking Heads Macro",
+      "institutions": [
+        "Talking Heads Macro"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f91e3a835651484abc3f"
+    },
+    {
+      "name": "Reiner Martin",
+      "institution": [
+        "Executive Director Research",
+        "Statistics",
+        "Economic Education",
+        "Národná banka Slovenska"
+      ],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [
+        "Executive Director Research",
+        "Statistics",
+        "Economic Education",
+        "Národná banka Slovenska"
+      ],
+      "institutions": [
+        "Executive Director Research",
+        "Statistics",
+        "Economic Education",
+        "Národná banka Slovenska"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_80ccc390368b497554c7"
+    },
+    {
+      "name": "Robert Ferstl",
+      "institution": "Oesterreichische Nationalbank",
+      "is_presenter": true,
+      "papers": [
+        "International Spillovers from Euro Area Monetary Policy to Advanced Small Open Economies: Investment Behavior of Czech Firms"
+      ],
+      "institution_raw": "Oesterreichische Nationalbank",
+      "institutions": [
+        "Oesterreichische Nationalbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_1992eb42e448c651e603"
+    },
+    {
+      "name": "Robert Wyszyński",
+      "institution": "Narodowy Bank Polski",
+      "is_presenter": true,
+      "papers": [
+        "How Much Are Ukrainian Refugees Contributing to the Polish Economy?"
+      ],
+      "institution_raw": "Narodowy Bank Polski",
+      "institutions": [
+        "Narodowy Bank Polski"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ba7d1e1a4733f366dd37"
+    },
+    {
+      "name": "Tomas Slacik",
+      "institution": "Oesterreichische Nationalbank",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Oesterreichische Nationalbank",
+      "institutions": [
+        "Oesterreichische Nationalbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_e5bf25aa9b551b531764"
+    },
+    {
+      "name": "Ventsislav Ivanov",
+      "institution": "Bulgarska narodna banka",
+      "is_presenter": true,
+      "papers": [
+        "Macroeconomic implications of demographic changes in Bulgaria"
+      ],
+      "institution_raw": "Bulgarska narodna banka",
+      "institutions": [
+        "Bulgarska narodna banka"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_303d57ac2d0caa8e0310"
+    },
+    {
+      "name": "Volha Audzei",
+      "institution": "Česká Národní Banka",
+      "is_presenter": true,
+      "papers": [
+        "International Spillovers from Euro Area Monetary Policy to Advanced Small Open Economies: Investment Behavior of Czech Firms"
+      ],
+      "institution_raw": "Česká Národní Banka",
+      "institutions": [
+        "Česká Národní Banka"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_6e7ba782f80a3a3b34dc"
+    }
+  ]
+}

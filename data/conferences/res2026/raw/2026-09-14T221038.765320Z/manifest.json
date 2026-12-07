@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-09-14T221038.765320Z",
+  "conference": "RES",
+  "source_url": "https://res.org.uk/event-listing/res-2026-annual-conference/",
+  "retrieved_at": "2026-09-14T22:10:38.765320+00:00",
+  "scraper_succeeded": false,
+  "status": "rejected",
+  "quality_score": 0,
+  "reasons": [
+    "scraper failed, produced invalid JSON, or did not update the configured export"
+  ],
+  "sha256": null,
+  "files": [],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/res2026/raw/2026-09-14T221038.765320Z/source.json",
+    "parsed": null,
+    "normalized": null,
+    "published": null
+  }
+}

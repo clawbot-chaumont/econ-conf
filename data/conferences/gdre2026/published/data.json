@@ -1,0 +1,2764 @@
+{
+  "conference": {
+    "name": "Symposium on Money Banking and Finance (GDR Economie Monetaire)",
+    "short_name": "GDRE",
+    "year": 2026,
+    "start_date": "2026-06-25",
+    "end_date": "2026-06-26",
+    "location": "Rennes, France",
+    "conference_id": "gdre-2026"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-05T16:13:37.420520+00:00",
+    "source_url": "https://gdre-2026.sciencesconf.org/program/details",
+    "program_available": true,
+    "program_type": "sciencesconf_details",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.sciencesconf",
+      "extractor_version": "0.1.0",
+      "sessions": 23,
+      "papers": 65,
+      "participants": 74,
+      "affiliation_coverage": 0.8514,
+      "paper_institution_coverage": 0.9077
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "Banking",
+      "papers": [
+        {
+          "title": "Bank balance sheets, uncertainty and macroeconomy",
+          "authors": [
+            "Ekaterina Pirozhkova"
+          ],
+          "author_ids": [
+            "person_ffc1625786430d8a75b8"
+          ],
+          "institutions": [
+            "EM Normandie",
+            "Metis Lab",
+            "South African Reserve Bank"
+          ],
+          "presenter": "Ekaterina Pirozhkova",
+          "contributor": "Ekaterina Pirozhkova",
+          "paper_id": "paper_8280201e309308668aaf",
+          "time": "11:00 - 11:30",
+          "abstract": null
+        },
+        {
+          "title": "Les déterminants de la littératie financière étudiante : au-delà des connaissances, le rôle des variables psychologiques",
+          "authors": [
+            "Guizani Asma"
+          ],
+          "author_ids": [
+            "person_03bd324a4a4a4cca63d2"
+          ],
+          "institutions": [],
+          "presenter": "Guizani Asma",
+          "contributor": "Guizani Asma",
+          "paper_id": "paper_eb0e04341df39278f318",
+          "time": "11:30 - 12:00",
+          "abstract": null
+        },
+        {
+          "title": "Scoping Out Borrowers: The Role of Bank Scope in Small Business Lending",
+          "authors": [
+            "Lé Mathias"
+          ],
+          "author_ids": [
+            "person_4102504c428956eaa291"
+          ],
+          "institutions": [],
+          "presenter": "Lé Mathias",
+          "contributor": "Lé Mathias",
+          "paper_id": "paper_367ccbfb4a655208f7ad",
+          "time": "12:00 - 12:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Mathias Lé",
+      "panelists": [],
+      "date": "2026-06-25",
+      "time": "11:00 - 12:30",
+      "room": "Amphi 2",
+      "session_id": "265398"
+    },
+    {
+      "session_title": "International Finance & Trade",
+      "papers": [
+        {
+          "title": "Sovereign exposure to the Global Financial Cycle and unconventional monetary policy in emerging markets",
+          "authors": [
+            "Anatole Meunier"
+          ],
+          "author_ids": [
+            "person_364d57c8c0167182850d"
+          ],
+          "institutions": [
+            "Laboratoire d'Economie de Dauphine"
+          ],
+          "presenter": "Anatole Meunier",
+          "contributor": "Anatole Meunier",
+          "paper_id": "paper_7795ced690aa8ce76678",
+          "time": "11:00 - 11:30",
+          "abstract": null
+        },
+        {
+          "title": "The aftermath of the economic impact of natural disasters on the current account: The case of emerging economies",
+          "authors": [
+            "Yossri Dribek"
+          ],
+          "author_ids": [
+            "person_95efbb66aa8aec9f4ecc"
+          ],
+          "institutions": [
+            "Laboratoire d'économie de Poitiers LéP"
+          ],
+          "presenter": "Yossri Dribek",
+          "contributor": "Yossri Dribek",
+          "paper_id": "paper_cbbe363cc0fe7fd48616",
+          "time": "11:30 - 12:00",
+          "abstract": null
+        },
+        {
+          "title": "Euro Adoption and Sovereign Borrowing Costs: Asymmetric Effects and Risk Redistribution",
+          "authors": [
+            "Xavier Goenaga"
+          ],
+          "author_ids": [
+            "person_538ff2a9353ce8ee468c"
+          ],
+          "institutions": [
+            "Université Paris-Panthéon-Assas"
+          ],
+          "presenter": "Xavier Goenaga",
+          "contributor": "Xavier Goenaga",
+          "paper_id": "paper_989f7bd528d85be753c3",
+          "time": "12:00 - 12:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Xavier Goenaga",
+      "panelists": [],
+      "date": "2026-06-25",
+      "time": "11:00 - 12:30",
+      "room": "Room 007",
+      "session_id": "265444"
+    },
+    {
+      "session_title": "Monetary History",
+      "papers": [
+        {
+          "title": "The New Keynesian 3-Equations Model: A Revisited History. An inquiry into its origins in the works of Jeffrey Fuhrer and George Moore.",
+          "authors": [
+            "guillaume L'oeillet, Centre de Recherche en Economie et Management"
+          ],
+          "author_ids": [
+            "person_d41a1d2a84fd8f147b8e"
+          ],
+          "institutions": [],
+          "presenter": "guillaume L'oeillet, Centre de Recherche en Economie et Management",
+          "contributor": "guillaume L'oeillet",
+          "paper_id": "paper_b15c8fa6af11b2abfd1c",
+          "time": "11:00 - 11:30",
+          "abstract": null
+        },
+        {
+          "title": "Money coordination in a payment economy",
+          "authors": [
+            "Jean Cartelier"
+          ],
+          "author_ids": [
+            "person_07e7c1ad3652ef8dac4e"
+          ],
+          "institutions": [
+            "Université Paris-Ouest"
+          ],
+          "presenter": "Jean Cartelier",
+          "contributor": "Jean Cartelier",
+          "paper_id": "paper_ed67cef89307cb28f0b7",
+          "time": "11:30 - 12:00",
+          "abstract": null
+        },
+        {
+          "title": "À la recherche d'une monnaie idéale : La querelle des macutes et le statut de l'unité de compte dans la pensée monétaire",
+          "authors": [
+            "Patrick Villieu"
+          ],
+          "author_ids": [
+            "person_c0f516ff25f912d9db7c"
+          ],
+          "institutions": [
+            "Laboratoire d'économie d'Orleans"
+          ],
+          "presenter": "Patrick Villieu",
+          "contributor": "PATRICK VILLIEU",
+          "paper_id": "paper_f5b136595022b9974031",
+          "time": "12:00 - 12:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Patrick Villieu",
+      "panelists": [],
+      "date": "2026-06-25",
+      "time": "11:00 - 12:30",
+      "room": "Amphi Krier",
+      "session_id": "265448"
+    },
+    {
+      "session_title": "Monetary policy",
+      "papers": [
+        {
+          "title": "The Trafalgar Squeeze of Global Liquidity",
+          "authors": [
+            "Vincent Bignon"
+          ],
+          "author_ids": [
+            "person_333e6a37440ae2018a1a"
+          ],
+          "institutions": [
+            "Banque de France"
+          ],
+          "presenter": "Vincent Bignon",
+          "contributor": "Vincent Bignon",
+          "paper_id": "paper_d625eab9ebcdeac79a40",
+          "time": "11:00 - 11:30",
+          "abstract": null
+        },
+        {
+          "title": "Geopolitical Risk and Asset Pricing Across Market Regimes",
+          "authors": [
+            "Natasha Abou Rjaily"
+          ],
+          "author_ids": [
+            "person_02e0eced63bc75d54698"
+          ],
+          "institutions": [
+            "Centre for Economics at Paris-Saclay",
+            "AMUNDI Asset Management"
+          ],
+          "presenter": "Natasha Abou Rjaily",
+          "contributor": "Natasha Abou Rjaily",
+          "paper_id": "paper_6a1d55b36514f5485afb",
+          "time": "11:30 - 12:00",
+          "abstract": null
+        },
+        {
+          "title": "Decoding Central Bank Communication: A Transformer-Based Analysis of Monetary Policy Stance and Internal Dissent",
+          "authors": [
+            "Virginie Gautier"
+          ],
+          "author_ids": [
+            "person_719f44cc49de442c8ed6"
+          ],
+          "institutions": [
+            "Centre de recherche en économie et management",
+            "TAC Economics"
+          ],
+          "presenter": "Virginie Gautier",
+          "contributor": "Virginie Gautier",
+          "paper_id": "paper_67ddd1aa5719be1f140a",
+          "time": "12:00 - 12:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Virginie Gautier",
+      "panelists": [],
+      "date": "2026-06-25",
+      "time": "11:00 - 12:30",
+      "room": "Amphi 1",
+      "session_id": "265397"
+    },
+    {
+      "session_title": "Cryptoassets",
+      "papers": [
+        {
+          "title": "On Risk Pricing and Arbitrage in the Cryptomarket: Risk Exposure",
+          "authors": [
+            "Josué Thélissaint"
+          ],
+          "author_ids": [
+            "person_d402bdafd95828fa3c5a"
+          ],
+          "institutions": [
+            "University of Rennes"
+          ],
+          "presenter": "Josué Thélissaint",
+          "contributor": "Josué Thélissaint",
+          "paper_id": "paper_7b0d6e8252e89164f69c",
+          "time": "14:00 - 14:30",
+          "abstract": null
+        },
+        {
+          "title": "Cross-exchange liquidity dynamics: decentralized and centralized crypto platforms during the US banking crisis",
+          "authors": [
+            "Daniel Finnan"
+          ],
+          "author_ids": [
+            "person_ba2d3f834990efb9d821"
+          ],
+          "institutions": [
+            "Centre d'enseignement Cnam Paris"
+          ],
+          "presenter": "Daniel Finnan",
+          "contributor": "Daniel Finnan",
+          "paper_id": "paper_e7f678a44d2f2960f8a1",
+          "time": "14:30 - 15:00",
+          "abstract": null
+        },
+        {
+          "title": "Pulse of the Cryptomarkets: Revisiting Systematic and Idiosyncratic Risks through High-Frequency Connectedness",
+          "authors": [
+            "Franck Martin"
+          ],
+          "author_ids": [
+            "person_760d6a7f24afc60c3bb7"
+          ],
+          "institutions": [
+            "Centre de recherche en économie et management"
+          ],
+          "presenter": "Franck Martin",
+          "contributor": "Franck Martin",
+          "paper_id": "paper_040b2b9e1e6348616c47",
+          "time": "15:00 - 15:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Franck Martin",
+      "panelists": [],
+      "date": "2026-06-25",
+      "time": "14:00 - 15:30",
+      "room": "Room 007",
+      "session_id": "265451"
+    },
+    {
+      "session_title": "Fiscal policy, and policy mix",
+      "papers": [
+        {
+          "title": "Can fiscal rules stringency curb corruption in developing countries ?",
+          "authors": [
+            "Kakoum Eudes Somda"
+          ],
+          "author_ids": [
+            "person_f69a2b9446bd857b98b1"
+          ],
+          "institutions": [
+            "Equipe de Recherche sur l'Utilisation des Données Individuelles en lien avec la Théorie Economique",
+            "UNIVERSITE PARIS EST CRETEIL"
+          ],
+          "presenter": "Kakoum Eudes Somda",
+          "contributor": "Kakoum Eudes SOMDA",
+          "paper_id": "paper_cafbfb8d4276532fabca",
+          "time": "14:00 - 14:30",
+          "abstract": null
+        },
+        {
+          "title": "The Political Economy of Green Transition: Evidence from EU Allocation to French Municipalities",
+          "authors": [
+            "Samuel Ligonnière"
+          ],
+          "author_ids": [
+            "person_e85a7e36730f7b513c64"
+          ],
+          "institutions": [
+            "Centre d'Etudes des Politiques Economiques"
+          ],
+          "presenter": "Samuel Ligonnière",
+          "contributor": "Samuel Ligonnière",
+          "paper_id": "paper_a61c93030b03c7387833",
+          "time": "14:30 - 15:00",
+          "abstract": null
+        },
+        {
+          "title": "The Inflationary Impact of Government Spending Shocks: Do Funding Choices Matter?",
+          "authors": [
+            "Giovanni Caggiano"
+          ],
+          "author_ids": [
+            "person_7202fde65733325a4033"
+          ],
+          "institutions": [
+            "Università degli Studi di Padova = University of Padua"
+          ],
+          "presenter": "Giovanni Caggiano",
+          "contributor": "Giovanni Caggiano",
+          "paper_id": "paper_c4b82adddb45acbf4725",
+          "time": "15:00 - 15:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Giovanni Caggiano",
+      "panelists": [],
+      "date": "2026-06-25",
+      "time": "14:00 - 15:30",
+      "room": "Amphi Krier",
+      "session_id": "265452"
+    },
+    {
+      "session_title": "Green Finance",
+      "papers": [
+        {
+          "title": "Administrative and Market Frictions in the Choice Between Green and Conventional Bonds",
+          "authors": [
+            "Syrine Ayachi"
+          ],
+          "author_ids": [
+            "person_ef56e8e929af8515a6f5"
+          ],
+          "institutions": [
+            "University of Namur",
+            "CeReFiM",
+            "University of Namur",
+            "naXys"
+          ],
+          "presenter": "Syrine Ayachi",
+          "contributor": "Syrine Ayachi",
+          "paper_id": "paper_e1d10f29fe148a7d7c6f",
+          "time": "14:00 - 14:30",
+          "abstract": null
+        },
+        {
+          "title": "Greenium and Bond Spreads: An Empirical Study of Green Bonds",
+          "authors": [
+            "Paul Tournierou"
+          ],
+          "author_ids": [
+            "person_4d8f1f83955a501f17fb"
+          ],
+          "institutions": [
+            "Bordeaux sciences économiques"
+          ],
+          "presenter": "Paul Tournierou",
+          "contributor": "Paul Tournierou",
+          "paper_id": "paper_d16377dff2d1f4c734da",
+          "time": "14:30 - 15:00",
+          "abstract": null
+        },
+        {
+          "title": "Environmental Innovation and Market Valuation: Implications for Managerial Incentive Design",
+          "authors": [
+            "Ellen Pei-yi Yu Yu"
+          ],
+          "author_ids": [
+            "person_59371a152907cdf7d000"
+          ],
+          "institutions": [
+            "Birkbeck College [University of London]"
+          ],
+          "presenter": "Ellen Pei-yi Yu Yu",
+          "contributor": "Ellen Pei-yi Yu Yu",
+          "paper_id": "paper_2cf19b2d644ea14a1d09",
+          "time": "15:00 - 15:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Yu Ellen Pei-Yi Yu",
+      "panelists": [],
+      "date": "2026-06-25",
+      "time": "14:00 - 15:30",
+      "room": "Amphi 2",
+      "session_id": "265450"
+    },
+    {
+      "session_title": "Monetary policy",
+      "papers": [
+        {
+          "title": "Subsistence Consumption and Inflation Heterogeneity: Implications for Monetary Policy Transmission in a HANK Model",
+          "authors": [
+            "Ulrike Neyer"
+          ],
+          "author_ids": [
+            "person_eef535f3426efa942dae"
+          ],
+          "institutions": [
+            "Heinrich Heine University Duesseldorf"
+          ],
+          "presenter": "Ulrike Neyer",
+          "contributor": "Ulrike Neyer",
+          "paper_id": "paper_15d7be95ea3a0fd7b43f",
+          "time": "14:00 - 14:30",
+          "abstract": null
+        },
+        {
+          "title": "Synergizing green monetary and transparency policies: impacts on corporate lending",
+          "authors": [
+            "Jacques Aganze Bisimwa"
+          ],
+          "author_ids": [
+            "person_d83fd8688f2e6b86f07b"
+          ],
+          "institutions": [
+            "Laboratoire d'Analyse et de Prospective Economiques",
+            "Université Evangélique en Afrique"
+          ],
+          "presenter": "Jacques Aganze Bisimwa",
+          "contributor": "Jacques Aganze Bisimwa",
+          "paper_id": "paper_c32481eb987a591876c3",
+          "time": "14:30 - 15:00",
+          "abstract": null
+        },
+        {
+          "title": "Non-linear Monetary Shocks in the Euro Area: The Role of Liquidity Constraints and Labor Market Frictions",
+          "authors": [
+            "Louise Narbonne"
+          ],
+          "author_ids": [
+            "person_20927ff7f07322a620bd"
+          ],
+          "institutions": [
+            "Université de Rennes"
+          ],
+          "presenter": "Louise Narbonne",
+          "contributor": "Louise Narbonne",
+          "paper_id": "paper_5db6b7106634a9ae8380",
+          "time": "15:00 - 15:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Louise Narbonne",
+      "panelists": [],
+      "date": "2026-06-25",
+      "time": "14:00 - 15:30",
+      "room": "Amphi 1",
+      "session_id": "265401"
+    },
+    {
+      "session_title": "Panel Discussion",
+      "papers": [],
+      "chair": null,
+      "panelists": [
+        "Claudine Hurman",
+        "Jean-Christophe Poutineau",
+        "Mariana Rojas-breu",
+        "Armand Thomas"
+      ],
+      "date": "2026-06-25",
+      "time": "16:00 - 17:30",
+      "room": "Amphithéâtre 2",
+      "session_id": "265392"
+    },
+    {
+      "session_title": "Banking",
+      "papers": [
+        {
+          "title": "External Public Debt and Real Exchange Rate: A Nonlinear Relationship across Developing Countries",
+          "authors": [
+            "Gregory Donnat"
+          ],
+          "author_ids": [
+            "person_220b1f9323c9458a7a63"
+          ],
+          "institutions": [
+            "Université Côte d'Azur"
+          ],
+          "presenter": "Gregory Donnat",
+          "contributor": "Gregory Donnat",
+          "paper_id": "paper_55d8da801bed984082f2",
+          "time": "09:00 - 09:30",
+          "abstract": null
+        },
+        {
+          "title": "Mandatory extra-financial sustainability reporting framework, bank stock price performance and sensitivity to ESG controversies",
+          "authors": [
+            "Cédric Faure"
+          ],
+          "author_ids": [
+            "person_5e2c808d0ea8b54df7ca"
+          ],
+          "institutions": [
+            "Laboratoire d'Analyse et de Prospective Economiques"
+          ],
+          "presenter": "Cédric Faure",
+          "contributor": "Cédric FAURE",
+          "paper_id": "paper_b635e855143245d4f622",
+          "time": "09:30 - 10:00",
+          "abstract": null
+        },
+        {
+          "title": "Flash Droughts and Bank Stability in the United States",
+          "authors": [
+            "Maxime Fajeau"
+          ],
+          "author_ids": [
+            "person_be358b7c9f27f2198f8c"
+          ],
+          "institutions": [
+            "Lille économie management - UMR 9221"
+          ],
+          "presenter": "Maxime Fajeau",
+          "contributor": "Maxime FAJEAU",
+          "paper_id": "paper_e68e855cf45d0486ad15",
+          "time": "10:00 - 10:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Maxime Fajeau",
+      "panelists": [],
+      "date": "2026-06-26",
+      "time": "09:00 - 10:30",
+      "room": "Amphi 2",
+      "session_id": "265467"
+    },
+    {
+      "session_title": "Financial Markets",
+      "papers": [
+        {
+          "title": "Les valeurs à lots à la Bourse de Paris",
+          "authors": [
+            "Christian Rietsch"
+          ],
+          "author_ids": [
+            "person_574210438effd4f0e008"
+          ],
+          "institutions": [
+            "Laboratoire d\\'Économie dÓrleans"
+          ],
+          "presenter": "Christian Rietsch",
+          "contributor": "Christian RIETSCH",
+          "paper_id": "paper_874d3a732e5c4a9a0343",
+          "time": "09:00 - 09:30",
+          "abstract": null
+        },
+        {
+          "title": "Scarring vs Cleansing: A Historical Perspective",
+          "authors": [
+            "Stilianos Fountas"
+          ],
+          "author_ids": [
+            "person_ab986e2bcbe91bc7ec6f"
+          ],
+          "institutions": [
+            "University of Macedonia [Thessaloniki]"
+          ],
+          "presenter": "Stilianos Fountas",
+          "contributor": "STILIANOS FOUNTAS",
+          "paper_id": "paper_b05ec0ad197b7db535e7",
+          "time": "09:30 - 10:00",
+          "abstract": null
+        },
+        {
+          "title": "Dating housing bubbles in Hong Kong",
+          "authors": [
+            "eric girardin, Aix-Marseille Sciences Economiques, Aix Marseille school of economics, Aix-Marseille university"
+          ],
+          "author_ids": [
+            "person_fdaf628034cca1bb9a5d"
+          ],
+          "institutions": [],
+          "presenter": "eric girardin, Aix-Marseille Sciences Economiques, Aix Marseille school of economics, Aix-Marseille university",
+          "contributor": "eric girardin",
+          "paper_id": "paper_9c767317647985a6770c",
+          "time": "10:00 - 10:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Eric Girardin",
+      "panelists": [],
+      "date": "2026-06-26",
+      "time": "09:00 - 10:30",
+      "room": "Amphi Krier",
+      "session_id": "265469"
+    },
+    {
+      "session_title": "International Finance & Trade",
+      "papers": [
+        {
+          "title": "GEOPOLITICAL RISK AND CROSS-BORDER PORTFOLIO FLOWS: TRANSMISSION CHANNELS AND EFFECTS",
+          "authors": [
+            "Guglielmo Maria Caporale"
+          ],
+          "author_ids": [
+            "person_478ecf954c58c352cb6b"
+          ],
+          "institutions": [
+            "Brunel University"
+          ],
+          "presenter": "Guglielmo Maria Caporale",
+          "contributor": "Guglielmo Maria Caporale",
+          "paper_id": "paper_3c6a139368a9dede3c2c",
+          "time": "09:00 - 09:30",
+          "abstract": null
+        },
+        {
+          "title": "What shapes monetary policy spillovers to firms in EMDEs ?",
+          "authors": [
+            "Albin Salmon"
+          ],
+          "author_ids": [
+            "person_035e469e2596e603a42c"
+          ],
+          "institutions": [
+            "EconomiX",
+            "Banque de France"
+          ],
+          "presenter": "Albin Salmon",
+          "contributor": "Albin Salmon",
+          "paper_id": "paper_66a50fc85ebf84034ef4",
+          "time": "09:30 - 10:00",
+          "abstract": null
+        },
+        {
+          "title": "Are Lame-Duck Central Bankers More Active?",
+          "authors": [
+            "Etienne Farvaque"
+          ],
+          "author_ids": [
+            "person_ad6b61367553122b5459"
+          ],
+          "institutions": [
+            "Université de Lille"
+          ],
+          "presenter": "Etienne Farvaque",
+          "contributor": "Etienne Farvaque",
+          "paper_id": "paper_ea90dd7f795e4fcc8da2",
+          "time": "10:00 - 10:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Etienne Farvaque",
+      "panelists": [],
+      "date": "2026-06-26",
+      "time": "09:00 - 10:30",
+      "room": "Room 007",
+      "session_id": "265468"
+    },
+    {
+      "session_title": "Monetary History",
+      "papers": [
+        {
+          "title": "An Illusory Feeling of Stability: Bank Failures in France in the 1920s",
+          "authors": [
+            "Demilly David"
+          ],
+          "author_ids": [
+            "person_7b460c4223676a095045"
+          ],
+          "institutions": [
+            "Bank of France",
+            "banque de france"
+          ],
+          "presenter": "Demilly David",
+          "contributor": "Demilly David",
+          "paper_id": "paper_a7bc1a6c6f1f2c52425a",
+          "time": "09:00 - 09:30",
+          "abstract": null
+        },
+        {
+          "title": "French firm-level financial data : Guidelines, coverage and quality of Banque de France's databases",
+          "authors": [
+            "Chloé Zapha"
+          ],
+          "author_ids": [
+            "person_245366f489ee2cefed65"
+          ],
+          "institutions": [
+            "Banque de France"
+          ],
+          "presenter": "Chloé Zapha",
+          "contributor": "Chloé Zapha",
+          "paper_id": "paper_d179c1d7a8d9da54dddc",
+          "time": "09:30 - 10:00",
+          "abstract": null
+        },
+        {
+          "title": "Un Américain à Paris",
+          "authors": [
+            "Dominique Torre"
+          ],
+          "author_ids": [
+            "person_35e02df19ccd6172f13a"
+          ],
+          "institutions": [
+            "Université Côte d'Azur - École universitaire de recherche ELMI - Économie et management - Nicolas Barbaroux",
+            "Banque de France"
+          ],
+          "presenter": "Dominique Torre",
+          "contributor": "Dominique Torre",
+          "paper_id": "paper_4384e985898da6ba6a0b",
+          "time": "10:00 - 10:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Dominique Torre",
+      "panelists": [],
+      "date": "2026-06-26",
+      "time": "09:00 - 10:30",
+      "room": "Room 017",
+      "session_id": "265470"
+    },
+    {
+      "session_title": "Monetary policy",
+      "papers": [
+        {
+          "title": "European Firms' Investments Fragmentation The Role of Monetary Policy and Credit Structure",
+          "authors": [
+            "Roland Bouillot"
+          ],
+          "author_ids": [
+            "person_93b7315d69605c7b3d67"
+          ],
+          "institutions": [
+            "Maastricht University",
+            "UCLouvain"
+          ],
+          "presenter": "Roland Bouillot",
+          "contributor": "Roland Bouillot",
+          "paper_id": "paper_3346f972efd59d8d27d8",
+          "time": "09:00 - 09:30",
+          "abstract": null
+        },
+        {
+          "title": "Measuring Inflation as a Multi-Scale Phenomenon: Frequency-Hybrid Inflation Indicators",
+          "authors": [
+            "Marie Bidan"
+          ],
+          "author_ids": [
+            "person_40aea8c661e820d0f2e2"
+          ],
+          "institutions": [
+            "Montpellier Recherche en Economie"
+          ],
+          "presenter": "Marie Bidan",
+          "contributor": "Marie Bidan",
+          "paper_id": "paper_03c9702b5b34dcc0f94d",
+          "time": "09:30 - 10:00",
+          "abstract": null
+        },
+        {
+          "title": "The Phase-Dependent Effects of Monetary Policy: Plateau vs Cycle",
+          "authors": [
+            "Rose Portier"
+          ],
+          "author_ids": [
+            "person_00af5ebe0993551ced55"
+          ],
+          "institutions": [
+            "Centre d'économie de la Sorbonne"
+          ],
+          "presenter": "Rose Portier",
+          "contributor": "Rose Portier",
+          "paper_id": "paper_8778da54adc32909f044",
+          "time": "10:00 - 10:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Rose Portier",
+      "panelists": [],
+      "date": "2026-06-26",
+      "time": "09:00 - 10:30",
+      "room": "Amphi 1",
+      "session_id": "265466"
+    },
+    {
+      "session_title": "Banking",
+      "papers": [
+        {
+          "title": "Relationship Banking and Corporate Green Investments",
+          "authors": [
+            "Lucas Marchand"
+          ],
+          "author_ids": [
+            "person_a4ee7da5c2ce568bcf04"
+          ],
+          "institutions": [
+            "Laboratoire d'Analyse et de Prospective Economiques"
+          ],
+          "presenter": "Lucas Marchand",
+          "contributor": "Lucas Marchand",
+          "paper_id": "paper_6e9587f0cda6faa3fe29",
+          "time": "11:00 - 11:30",
+          "abstract": null
+        },
+        {
+          "title": "Imperfect Supervision, Regulatory Penalties, and Banks' Disclosing Culture",
+          "authors": [
+            "Oscar Lange"
+          ],
+          "author_ids": [
+            "person_655377bc0697ad16abbc"
+          ],
+          "institutions": [
+            "Stratégie et Dynamiques Financières"
+          ],
+          "presenter": "Oscar Lange",
+          "contributor": "Oscar Lange",
+          "paper_id": "paper_ef039869d38223d2c36c",
+          "time": "11:30 - 12:00",
+          "abstract": null
+        },
+        {
+          "title": "ESG Equity Funds Beyond Rhetoric",
+          "authors": [
+            "Simon Cornée"
+          ],
+          "author_ids": [
+            "person_534a5d806cdff4bc843a"
+          ],
+          "institutions": [
+            "Université de Rennes"
+          ],
+          "presenter": "Simon Cornée",
+          "contributor": "Simon Cornée",
+          "paper_id": "paper_eb2b485bc22abf57026c",
+          "time": "12:00 - 12:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Simon Cornée",
+      "panelists": [],
+      "date": "2026-06-26",
+      "time": "11:00 - 12:30",
+      "room": "Amphi 1",
+      "session_id": "265473"
+    },
+    {
+      "session_title": "Cryptoassets",
+      "papers": [
+        {
+          "title": "Évaluation multifactorielle du Bitcoin : un actif hybride entre fonctions monétaire et financière",
+          "authors": [
+            "Ines Chaari"
+          ],
+          "author_ids": [
+            "person_7b2292ca90705c9c3f0b"
+          ],
+          "institutions": [
+            "INES CHAARI"
+          ],
+          "presenter": "Ines Chaari",
+          "contributor": "INES CHAARI",
+          "paper_id": "paper_009f134d44b675dc4f18",
+          "time": "11:00 - 11:30",
+          "abstract": null
+        },
+        {
+          "title": "Under the Spell of Crypto ? Crypto-Equity Spillovers and the Role of Market Integration.",
+          "authors": [
+            "Florian Kraus"
+          ],
+          "author_ids": [
+            "person_c1e5d61db93b1aa66c4b"
+          ],
+          "institutions": [
+            "Bordeaux Sciences Economiques"
+          ],
+          "presenter": "Florian Kraus",
+          "contributor": "Florian Kraus",
+          "paper_id": "paper_e00c203eb1f8ad4e55ca",
+          "time": "11:30 - 12:00",
+          "abstract": null
+        },
+        {
+          "title": "Replicating Bitcoin Performance: A Connectedness Analysis of Equity Portfolios",
+          "authors": [
+            "Lorette Danilo"
+          ],
+          "author_ids": [
+            "person_45c12dc73ac73a5e1031"
+          ],
+          "institutions": [
+            "Centre de recherche en économie et management"
+          ],
+          "presenter": "Lorette Danilo",
+          "contributor": "Lorette Danilo",
+          "paper_id": "paper_5837b121f77f29576e01",
+          "time": "12:00 - 12:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Lorette Danilo",
+      "panelists": [],
+      "date": "2026-06-26",
+      "time": "11:00 - 12:30",
+      "room": "Room 007",
+      "session_id": "265475"
+    },
+    {
+      "session_title": "Financial Macroeconomics",
+      "papers": [
+        {
+          "title": "Does finance change the taste for redistribution?",
+          "authors": [
+            "Laurent Weill"
+          ],
+          "author_ids": [
+            "person_f7e6d144e49f5be0e63c"
+          ],
+          "institutions": [
+            "Laboratoire de Recherche en Gestion et Economie"
+          ],
+          "presenter": "Laurent Weill",
+          "contributor": "Laurent Weill",
+          "paper_id": "paper_35676682ab5beb3f21d3",
+          "time": "11:00 - 11:30",
+          "abstract": null
+        },
+        {
+          "title": "Intertemporal Preferences with Consumption Indivisibility",
+          "authors": [
+            "Alexis Direr"
+          ],
+          "author_ids": [
+            "person_1bc6e6ec8f40915a874a"
+          ],
+          "institutions": [
+            "Laboratoire d'Economie d'Orléans"
+          ],
+          "presenter": "Alexis Direr",
+          "contributor": "Alexis Direr",
+          "paper_id": "paper_6a5847a4e0b1333d4850",
+          "time": "11:30 - 12:00",
+          "abstract": null
+        },
+        {
+          "title": "A Closed-Form Linear-Quadratic Approximation for the Stochastic Growth Model",
+          "authors": [
+            "Jean-Bernard Chatelain"
+          ],
+          "author_ids": [
+            "person_e58bac1fef4eda123293"
+          ],
+          "institutions": [
+            "Paris School of Economics"
+          ],
+          "presenter": "Jean-Bernard Chatelain",
+          "contributor": "Jean-Bernard Chatelain",
+          "paper_id": "paper_cdbb70c0a8d62a32999c",
+          "time": "12:00 - 12:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Jean-Bernard Chatelain",
+      "panelists": [],
+      "date": "2026-06-26",
+      "time": "11:00 - 12:30",
+      "room": "Amphi Krier",
+      "session_id": "265476"
+    },
+    {
+      "session_title": "Financial Markets",
+      "papers": [
+        {
+          "title": "Settling down for good? The effects of the US T+1 transition",
+          "authors": [
+            "Elias Bengtsson"
+          ],
+          "author_ids": [
+            "person_19cb42bd93f15ab53abc"
+          ],
+          "institutions": [
+            "Lund University"
+          ],
+          "presenter": "Elias Bengtsson",
+          "contributor": "Elias Bengtsson",
+          "paper_id": "paper_b6b6a92dc97a4a7a4ff7",
+          "time": "11:00 - 11:30",
+          "abstract": null
+        },
+        {
+          "title": "How Interest Rate Evolutions Impact the SCR of Insurance Companies: Portfolio Construction and Hedging Strategies under Solvency II",
+          "authors": [
+            "Margot Bailliet"
+          ],
+          "author_ids": [
+            "person_dae6db9be983fbffe7d4"
+          ],
+          "institutions": [],
+          "presenter": "Margot Bailliet",
+          "contributor": "Margot Bailliet",
+          "paper_id": "paper_48674d85f209c12810f8",
+          "time": "11:30 - 12:00",
+          "abstract": null
+        },
+        {
+          "title": "The risky portfolio of French households after the 2017 tax reform",
+          "authors": [
+            "Jerome Coffinet"
+          ],
+          "author_ids": [
+            "person_c79467c7a2934bf24f70"
+          ],
+          "institutions": [
+            "Banque de France"
+          ],
+          "presenter": "Jerome Coffinet",
+          "contributor": "Jerome Coffinet",
+          "paper_id": "paper_7311a9327fe70bcd7043",
+          "time": "12:00 - 12:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Jerome Coffinet",
+      "panelists": [],
+      "date": "2026-06-26",
+      "time": "11:00 - 12:30",
+      "room": "Amphi 2",
+      "session_id": "265474"
+    },
+    {
+      "session_title": "Banking",
+      "papers": [
+        {
+          "title": "Enforcing individual claims against firms: How are bank account garnishments used?",
+          "authors": [
+            "Nguyet Anh Truong"
+          ],
+          "author_ids": [
+            "person_0d183e94005bc84ccbd3"
+          ],
+          "institutions": [
+            "ESCP Business School"
+          ],
+          "presenter": "Nguyet Anh Truong",
+          "contributor": "Nguyet Anh Truong",
+          "paper_id": "paper_2fa5b6ee4b517a2bde59",
+          "time": "14:00 - 14:30",
+          "abstract": null
+        },
+        {
+          "title": "The demand for shadow banks",
+          "authors": [
+            "Francisco Santinelli Arenillas"
+          ],
+          "author_ids": [
+            "person_de8619e24ec8acf5af7a"
+          ],
+          "institutions": [
+            "Universidad Carlos III de Madrid = University of Carlos III of Madrid"
+          ],
+          "presenter": "Francisco Santinelli Arenillas",
+          "contributor": "Francisco Santinelli Arenillas",
+          "paper_id": "paper_b06288fba89c04060d86",
+          "time": "14:30 - 15:00",
+          "abstract": null
+        },
+        {
+          "title": "Banks and Shadow Banks, a Happy Marriage?",
+          "authors": [
+            "Esther Jeffers"
+          ],
+          "author_ids": [
+            "person_55d5976f0dd4c41372dd"
+          ],
+          "institutions": [
+            "CRIISEA",
+            "UFR d'Économie et de Gestion - Université de Picardie Jules Verne"
+          ],
+          "presenter": "Esther Jeffers",
+          "contributor": "Esther Jeffers",
+          "paper_id": "paper_7bcbd7e1032a65bb14e1",
+          "time": "15:00 - 15:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Esther Jeffers",
+      "panelists": [],
+      "date": "2026-06-26",
+      "time": "14:00 - 15:30",
+      "room": "Amphi 2",
+      "session_id": "265480"
+    },
+    {
+      "session_title": "Climate Risks",
+      "papers": [
+        {
+          "title": "Are Transition and Physical Climate Risks Priced? Evidence from Directional News-Based Measures",
+          "authors": [
+            "Clément Toussaint"
+          ],
+          "author_ids": [
+            "person_5721034da748fba43879"
+          ],
+          "institutions": [
+            "Université Paris 1 Panthéon-Sorbonne"
+          ],
+          "presenter": "Clément Toussaint",
+          "contributor": "Clément Toussaint",
+          "paper_id": "paper_be1b45ba4d2220ee6c07",
+          "time": "14:00 - 14:30",
+          "abstract": null
+        },
+        {
+          "title": "Disentangling Epistemic Uncertainty in Fluvial Flood Risk Assessment for Financial Decision-Making",
+          "authors": [
+            "Sarah Desaivres"
+          ],
+          "author_ids": [
+            "person_b013d3f3219e9a269c01"
+          ],
+          "institutions": [
+            "Université Paris 1 Panthéon-Sorbonne"
+          ],
+          "presenter": "Sarah Desaivres",
+          "contributor": "Sarah Desaivres",
+          "paper_id": "paper_d6e422d7681e95bf4d5a",
+          "time": "14:30 - 15:00",
+          "abstract": null
+        },
+        {
+          "title": "The Credit Channel of Acute vs Chronic Climate Change-Related Risk",
+          "authors": [
+            "Skander Maraoui"
+          ],
+          "author_ids": [
+            "person_7acc97fd61215346f525"
+          ],
+          "institutions": [
+            "Université Paris-Est Créteil Val-de-Marne - Paris 12 - Olivier De bandt",
+            "Banque de France"
+          ],
+          "presenter": "Skander Maraoui",
+          "contributor": "Skander Maraoui",
+          "paper_id": "paper_8095e8896da333503c46",
+          "time": "15:00 - 15:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Maraoui Skander",
+      "panelists": [],
+      "date": "2026-06-26",
+      "time": "14:00 - 15:30",
+      "room": "Room 017",
+      "session_id": "265483"
+    },
+    {
+      "session_title": "Financial Markets",
+      "papers": [
+        {
+          "title": "Stock Market Dynamics in the RBC Framework",
+          "authors": [
+            "Arthur Galichère"
+          ],
+          "author_ids": [
+            "person_fe79e71e05e19d03534d"
+          ],
+          "institutions": [
+            "University of Warwick"
+          ],
+          "presenter": "Arthur Galichère",
+          "contributor": "Arthur Galichère",
+          "paper_id": "paper_a2e15fca024387d86fa6",
+          "time": "14:30 - 15:00",
+          "abstract": null
+        },
+        {
+          "title": "Financial Structure Heterogeneity and Asymmetric Monetary Policy Transmission in a Monetary Union",
+          "authors": [
+            "Cristina Badarau"
+          ],
+          "author_ids": [
+            "person_62c0ed9c1217f3d23e4d"
+          ],
+          "institutions": [
+            "Bordeaux Sciences Economiques (BxSE)"
+          ],
+          "presenter": "Cristina Badarau",
+          "contributor": "Cristina BADARAU",
+          "paper_id": "paper_cf2b74ba140d779587c0",
+          "time": "15:00 - 15:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Cristina Badarau",
+      "panelists": [],
+      "date": "2026-06-26",
+      "time": "14:00 - 15:30",
+      "room": "Amphi Krier",
+      "session_id": "265482"
+    },
+    {
+      "session_title": "Inflation Dynamics",
+      "papers": [
+        {
+          "title": "Heterogeneity in the Transmission of the U.S. Monetary Policy: A Minimum Wage Matter",
+          "authors": [
+            "Johanna Gilbert"
+          ],
+          "author_ids": [
+            "person_ab0f95ebe485d4bfaa42"
+          ],
+          "institutions": [
+            "Centre d'économie de la Sorbonne",
+            "Banque de France - DEMFI"
+          ],
+          "presenter": "Johanna Gilbert",
+          "contributor": "Johanna GILBERT",
+          "paper_id": "paper_3311eeb2f798f89fa110",
+          "time": "14:00 - 14:30",
+          "abstract": null
+        },
+        {
+          "title": "Natural disasters and inflation crises in Europe",
+          "authors": [
+            "Amétépé Egbétoké"
+          ],
+          "author_ids": [
+            "person_a6699976f44b61014dbe"
+          ],
+          "institutions": [
+            "Laboratoire d'Économie",
+            "Finance",
+            "Management et Innovation - UR UPJV 4286"
+          ],
+          "presenter": "Amétépé Egbétoké",
+          "contributor": "Amétépé Egbétoké",
+          "paper_id": "paper_fe3aa06e7884f04cd61c",
+          "time": "14:30 - 15:00",
+          "abstract": null
+        },
+        {
+          "title": "The effect of geopolitical risks on inflation in emerging economies: What is the role of the Original sin redux channel?",
+          "authors": [
+            "Anne-Gaël Vaubourg"
+          ],
+          "author_ids": [
+            "person_af62257c81a71b092c28"
+          ],
+          "institutions": [
+            "LéP",
+            "Université de Poitiers"
+          ],
+          "presenter": "Anne-Gaël Vaubourg",
+          "contributor": "Anne-Gaël VAUBOURG",
+          "paper_id": "paper_4699085bb066e79f4aeb",
+          "time": "15:00 - 15:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Anne-Gaël Vaubourg",
+      "panelists": [],
+      "date": "2026-06-26",
+      "time": "14:00 - 15:30",
+      "room": "Amphi 1",
+      "session_id": "265479"
+    },
+    {
+      "session_title": "International Finance & Trade",
+      "papers": [
+        {
+          "title": "Climate narratives and emissions: Evidence from corporate disclosure using LLMs",
+          "authors": [
+            "Bahini Yacoub"
+          ],
+          "author_ids": [
+            "person_4eff9d21ec269dab2b61"
+          ],
+          "institutions": [],
+          "presenter": "Bahini Yacoub",
+          "contributor": "Bahini Yacoub",
+          "paper_id": "paper_9f2d788a6ed45eea2c61",
+          "time": "14:00 - 14:30",
+          "abstract": null
+        },
+        {
+          "title": "Currency Value in Emerging Markets: A Purchasing Power Parity Approach with Real-Time Data",
+          "authors": [
+            "Bac Van Luu"
+          ],
+          "author_ids": [
+            "person_5658ffb5b2137e2de7a6"
+          ],
+          "institutions": [
+            "Russell Investments"
+          ],
+          "presenter": "Bac Van Luu",
+          "contributor": "Bac Van Luu",
+          "paper_id": "paper_f47aedae0265d0f6e6ab",
+          "time": "14:30 - 15:00",
+          "abstract": null
+        },
+        {
+          "title": "UIP holds conditional on monetary policy shocks",
+          "authors": [
+            "Nicolas Groshenny"
+          ],
+          "author_ids": [
+            "person_ba6cdd18081698c762b3"
+          ],
+          "institutions": [
+            "Groupe dÁnalyse des Itinéraires et des Niveaux Salariaux"
+          ],
+          "presenter": "Nicolas Groshenny",
+          "contributor": "Nicolas Groshenny",
+          "paper_id": "paper_d894c72865697c535dab",
+          "time": "15:00 - 15:30",
+          "abstract": null
+        }
+      ],
+      "chair": "Groshenny Nicolas",
+      "panelists": [],
+      "date": "2026-06-26",
+      "time": "14:00 - 15:30",
+      "room": "Room 007",
+      "session_id": "265481"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Albin Salmon",
+      "institution": [
+        "EconomiX",
+        "Banque de France"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "What shapes monetary policy spillovers to firms in EMDEs ?"
+      ],
+      "institution_raw": [
+        "EconomiX",
+        "Banque de France"
+      ],
+      "institutions": [
+        "EconomiX",
+        "Banque de France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_035e469e2596e603a42c"
+    },
+    {
+      "name": "Alexis Direr",
+      "institution": "Laboratoire d'Economie d'Orléans",
+      "is_presenter": true,
+      "papers": [
+        "Intertemporal Preferences with Consumption Indivisibility"
+      ],
+      "institution_raw": "Laboratoire d'Economie d'Orléans",
+      "institutions": [
+        "Laboratoire d'Economie d'Orléans"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_1bc6e6ec8f40915a874a"
+    },
+    {
+      "name": "Amétépé Egbétoké",
+      "institution": [
+        "Laboratoire d'Économie",
+        "Finance",
+        "Management et Innovation - UR UPJV 4286"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Natural disasters and inflation crises in Europe"
+      ],
+      "institution_raw": [
+        "Laboratoire d'Économie",
+        "Finance",
+        "Management et Innovation - UR UPJV 4286"
+      ],
+      "institutions": [
+        "Laboratoire d'Économie",
+        "Finance",
+        "Management et Innovation - UR UPJV 4286"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_a6699976f44b61014dbe"
+    },
+    {
+      "name": "Anatole Meunier",
+      "institution": "Laboratoire d'Economie de Dauphine",
+      "is_presenter": true,
+      "papers": [
+        "Sovereign exposure to the Global Financial Cycle and unconventional monetary policy in emerging markets"
+      ],
+      "institution_raw": "Laboratoire d'Economie de Dauphine",
+      "institutions": [
+        "Laboratoire d'Economie de Dauphine"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_364d57c8c0167182850d"
+    },
+    {
+      "name": "Anne-Gaël Vaubourg",
+      "institution": [
+        "LéP",
+        "Université de Poitiers"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "The effect of geopolitical risks on inflation in emerging economies: What is the role of the Original sin redux channel?"
+      ],
+      "institution_raw": [
+        "LéP",
+        "Université de Poitiers"
+      ],
+      "institutions": [
+        "LéP",
+        "Université de Poitiers"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_af62257c81a71b092c28"
+    },
+    {
+      "name": "Armand Thomas",
+      "institution": [
+        "Chargé des politiques publiques en matière de paiement",
+        "Banque de France"
+      ],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [
+        "Chargé des politiques publiques en matière de paiement",
+        "Banque de France"
+      ],
+      "institutions": [
+        "Chargé des politiques publiques en matière de paiement",
+        "Banque de France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "panelist"
+      ],
+      "person_id": "person_3de53e404f96eb9db6aa"
+    },
+    {
+      "name": "Arthur Galichère",
+      "institution": "University of Warwick",
+      "is_presenter": true,
+      "papers": [
+        "Stock Market Dynamics in the RBC Framework"
+      ],
+      "institution_raw": "University of Warwick",
+      "institutions": [
+        "University of Warwick"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_fe79e71e05e19d03534d"
+    },
+    {
+      "name": "Bac Van Luu",
+      "institution": "Russell Investments",
+      "is_presenter": true,
+      "papers": [
+        "Currency Value in Emerging Markets: A Purchasing Power Parity Approach with Real-Time Data"
+      ],
+      "institution_raw": "Russell Investments",
+      "institutions": [
+        "Russell Investments"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_5658ffb5b2137e2de7a6"
+    },
+    {
+      "name": "Bahini Yacoub",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Climate narratives and emissions: Evidence from corporate disclosure using LLMs"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_4eff9d21ec269dab2b61"
+    },
+    {
+      "name": "Chloé Zapha",
+      "institution": "Banque de France",
+      "is_presenter": true,
+      "papers": [
+        "French firm-level financial data : Guidelines, coverage and quality of Banque de France's databases"
+      ],
+      "institution_raw": "Banque de France",
+      "institutions": [
+        "Banque de France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_245366f489ee2cefed65"
+    },
+    {
+      "name": "Christian Rietsch",
+      "institution": "Laboratoire d\\'Économie dÓrleans",
+      "is_presenter": true,
+      "papers": [
+        "Les valeurs à lots à la Bourse de Paris"
+      ],
+      "institution_raw": "Laboratoire d\\'Économie dÓrleans",
+      "institutions": [
+        "Laboratoire d\\'Économie dÓrleans"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_574210438effd4f0e008"
+    },
+    {
+      "name": "Claudine Hurman",
+      "institution": [
+        "Directrice régionale Bretagne",
+        "Banque de France"
+      ],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [
+        "Directrice régionale Bretagne",
+        "Banque de France"
+      ],
+      "institutions": [
+        "Directrice régionale Bretagne",
+        "Banque de France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "panelist"
+      ],
+      "person_id": "person_45c0af5da0ac9a4976c5"
+    },
+    {
+      "name": "Clément Toussaint",
+      "institution": "Université Paris 1 Panthéon-Sorbonne",
+      "is_presenter": true,
+      "papers": [
+        "Are Transition and Physical Climate Risks Priced? Evidence from Directional News-Based Measures"
+      ],
+      "institution_raw": "Université Paris 1 Panthéon-Sorbonne",
+      "institutions": [
+        "Université Paris 1 Panthéon-Sorbonne"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_5721034da748fba43879"
+    },
+    {
+      "name": "Cristina Badarau",
+      "institution": "Bordeaux Sciences Economiques (BxSE)",
+      "is_presenter": true,
+      "papers": [
+        "Financial Structure Heterogeneity and Asymmetric Monetary Policy Transmission in a Monetary Union"
+      ],
+      "institution_raw": "Bordeaux Sciences Economiques (BxSE)",
+      "institutions": [
+        "Bordeaux Sciences Economiques (BxSE)"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_62c0ed9c1217f3d23e4d"
+    },
+    {
+      "name": "Cédric Faure",
+      "institution": "Laboratoire d'Analyse et de Prospective Economiques",
+      "is_presenter": true,
+      "papers": [
+        "Mandatory extra-financial sustainability reporting framework, bank stock price performance and sensitivity to ESG controversies"
+      ],
+      "institution_raw": "Laboratoire d'Analyse et de Prospective Economiques",
+      "institutions": [
+        "Laboratoire d'Analyse et de Prospective Economiques"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_5e2c808d0ea8b54df7ca"
+    },
+    {
+      "name": "Daniel Finnan",
+      "institution": "Centre d'enseignement Cnam Paris",
+      "is_presenter": true,
+      "papers": [
+        "Cross-exchange liquidity dynamics: decentralized and centralized crypto platforms during the US banking crisis"
+      ],
+      "institution_raw": "Centre d'enseignement Cnam Paris",
+      "institutions": [
+        "Centre d'enseignement Cnam Paris"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ba2d3f834990efb9d821"
+    },
+    {
+      "name": "Demilly David",
+      "institution": [
+        "Bank of France",
+        "banque de france"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "An Illusory Feeling of Stability: Bank Failures in France in the 1920s"
+      ],
+      "institution_raw": [
+        "Bank of France",
+        "banque de france"
+      ],
+      "institutions": [
+        "Bank of France",
+        "banque de france"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_7b460c4223676a095045"
+    },
+    {
+      "name": "Dominique Torre",
+      "institution": [
+        "Université Côte d'Azur - École universitaire de recherche ELMI - Économie et management - Nicolas Barbaroux",
+        "Banque de France"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Un Américain à Paris"
+      ],
+      "institution_raw": [
+        "Université Côte d'Azur - École universitaire de recherche ELMI - Économie et management - Nicolas Barbaroux",
+        "Banque de France"
+      ],
+      "institutions": [
+        "Université Côte d'Azur - École universitaire de recherche ELMI - Économie et management - Nicolas Barbaroux",
+        "Banque de France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_35e02df19ccd6172f13a"
+    },
+    {
+      "name": "Ekaterina Pirozhkova",
+      "institution": [
+        "EM Normandie",
+        "Metis Lab",
+        "South African Reserve Bank"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Bank balance sheets, uncertainty and macroeconomy"
+      ],
+      "institution_raw": [
+        "EM Normandie",
+        "Metis Lab",
+        "South African Reserve Bank"
+      ],
+      "institutions": [
+        "EM Normandie",
+        "Metis Lab",
+        "South African Reserve Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ffc1625786430d8a75b8"
+    },
+    {
+      "name": "Elias Bengtsson",
+      "institution": "Lund University",
+      "is_presenter": true,
+      "papers": [
+        "Settling down for good? The effects of the US T+1 transition"
+      ],
+      "institution_raw": "Lund University",
+      "institutions": [
+        "Lund University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_19cb42bd93f15ab53abc"
+    },
+    {
+      "name": "Ellen Pei-yi Yu Yu",
+      "institution": "Birkbeck College [University of London]",
+      "is_presenter": true,
+      "papers": [
+        "Environmental Innovation and Market Valuation: Implications for Managerial Incentive Design"
+      ],
+      "institution_raw": "Birkbeck College [University of London]",
+      "institutions": [
+        "Birkbeck College [University of London]"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_59371a152907cdf7d000"
+    },
+    {
+      "name": "Eric Girardin",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_43de81b71438e51dc455"
+    },
+    {
+      "name": "eric girardin, Aix-Marseille Sciences Economiques, Aix Marseille school of economics, Aix-Marseille university",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Dating housing bubbles in Hong Kong"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_fdaf628034cca1bb9a5d"
+    },
+    {
+      "name": "Esther Jeffers",
+      "institution": [
+        "CRIISEA",
+        "UFR d'Économie et de Gestion - Université de Picardie Jules Verne"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Banks and Shadow Banks, a Happy Marriage?"
+      ],
+      "institution_raw": [
+        "CRIISEA",
+        "UFR d'Économie et de Gestion - Université de Picardie Jules Verne"
+      ],
+      "institutions": [
+        "CRIISEA",
+        "UFR d'Économie et de Gestion - Université de Picardie Jules Verne"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_55d5976f0dd4c41372dd"
+    },
+    {
+      "name": "Etienne Farvaque",
+      "institution": "Université de Lille",
+      "is_presenter": true,
+      "papers": [
+        "Are Lame-Duck Central Bankers More Active?"
+      ],
+      "institution_raw": "Université de Lille",
+      "institutions": [
+        "Université de Lille"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_ad6b61367553122b5459"
+    },
+    {
+      "name": "Florian Kraus",
+      "institution": "Bordeaux Sciences Economiques",
+      "is_presenter": true,
+      "papers": [
+        "Under the Spell of Crypto ? Crypto-Equity Spillovers and the Role of Market Integration."
+      ],
+      "institution_raw": "Bordeaux Sciences Economiques",
+      "institutions": [
+        "Bordeaux Sciences Economiques"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_c1e5d61db93b1aa66c4b"
+    },
+    {
+      "name": "Francisco Santinelli Arenillas",
+      "institution": "Universidad Carlos III de Madrid = University of Carlos III of Madrid",
+      "is_presenter": true,
+      "papers": [
+        "The demand for shadow banks"
+      ],
+      "institution_raw": "Universidad Carlos III de Madrid = University of Carlos III of Madrid",
+      "institutions": [
+        "Universidad Carlos III de Madrid = University of Carlos III of Madrid"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_de8619e24ec8acf5af7a"
+    },
+    {
+      "name": "Franck Martin",
+      "institution": "Centre de recherche en économie et management",
+      "is_presenter": true,
+      "papers": [
+        "Pulse of the Cryptomarkets: Revisiting Systematic and Idiosyncratic Risks through High-Frequency Connectedness"
+      ],
+      "institution_raw": "Centre de recherche en économie et management",
+      "institutions": [
+        "Centre de recherche en économie et management"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_760d6a7f24afc60c3bb7"
+    },
+    {
+      "name": "Giovanni Caggiano",
+      "institution": "Università degli Studi di Padova = University of Padua",
+      "is_presenter": true,
+      "papers": [
+        "The Inflationary Impact of Government Spending Shocks: Do Funding Choices Matter?"
+      ],
+      "institution_raw": "Università degli Studi di Padova = University of Padua",
+      "institutions": [
+        "Università degli Studi di Padova = University of Padua"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_7202fde65733325a4033"
+    },
+    {
+      "name": "Gregory Donnat",
+      "institution": "Université Côte d'Azur",
+      "is_presenter": true,
+      "papers": [
+        "External Public Debt and Real Exchange Rate: A Nonlinear Relationship across Developing Countries"
+      ],
+      "institution_raw": "Université Côte d'Azur",
+      "institutions": [
+        "Université Côte d'Azur"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_220b1f9323c9458a7a63"
+    },
+    {
+      "name": "Groshenny Nicolas",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_6c470ab9783f603129fd"
+    },
+    {
+      "name": "Guglielmo Maria Caporale",
+      "institution": "Brunel University",
+      "is_presenter": true,
+      "papers": [
+        "GEOPOLITICAL RISK AND CROSS-BORDER PORTFOLIO FLOWS: TRANSMISSION CHANNELS AND EFFECTS"
+      ],
+      "institution_raw": "Brunel University",
+      "institutions": [
+        "Brunel University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_478ecf954c58c352cb6b"
+    },
+    {
+      "name": "guillaume L'oeillet, Centre de Recherche en Economie et Management",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "The New Keynesian 3-Equations Model: A Revisited History. An inquiry into its origins in the works of Jeffrey Fuhrer and George Moore."
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d41a1d2a84fd8f147b8e"
+    },
+    {
+      "name": "Guizani Asma",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Les déterminants de la littératie financière étudiante : au-delà des connaissances, le rôle des variables psychologiques"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_03bd324a4a4a4cca63d2"
+    },
+    {
+      "name": "Ines Chaari",
+      "institution": "INES CHAARI",
+      "is_presenter": true,
+      "papers": [
+        "Évaluation multifactorielle du Bitcoin : un actif hybride entre fonctions monétaire et financière"
+      ],
+      "institution_raw": "INES CHAARI",
+      "institutions": [
+        "INES CHAARI"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_7b2292ca90705c9c3f0b"
+    },
+    {
+      "name": "Jacques Aganze Bisimwa",
+      "institution": [
+        "Laboratoire d'Analyse et de Prospective Economiques",
+        "Université Evangélique en Afrique"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Synergizing green monetary and transparency policies: impacts on corporate lending"
+      ],
+      "institution_raw": [
+        "Laboratoire d'Analyse et de Prospective Economiques",
+        "Université Evangélique en Afrique"
+      ],
+      "institutions": [
+        "Laboratoire d'Analyse et de Prospective Economiques",
+        "Université Evangélique en Afrique"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d83fd8688f2e6b86f07b"
+    },
+    {
+      "name": "Jean Cartelier",
+      "institution": "Université Paris-Ouest",
+      "is_presenter": true,
+      "papers": [
+        "Money coordination in a payment economy"
+      ],
+      "institution_raw": "Université Paris-Ouest",
+      "institutions": [
+        "Université Paris-Ouest"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_07e7c1ad3652ef8dac4e"
+    },
+    {
+      "name": "Jean-Bernard Chatelain",
+      "institution": "Paris School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "A Closed-Form Linear-Quadratic Approximation for the Stochastic Growth Model"
+      ],
+      "institution_raw": "Paris School of Economics",
+      "institutions": [
+        "Paris School of Economics"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_e58bac1fef4eda123293"
+    },
+    {
+      "name": "Jean-Christophe Poutineau",
+      "institution": "Doyen de la Faculté des Sciences Économiques de l'Université de Rennes",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Doyen de la Faculté des Sciences Économiques de l'Université de Rennes",
+      "institutions": [
+        "Doyen de la Faculté des Sciences Économiques de l'Université de Rennes"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "panelist"
+      ],
+      "person_id": "person_7d36200591868db18402"
+    },
+    {
+      "name": "Jerome Coffinet",
+      "institution": "Banque de France",
+      "is_presenter": true,
+      "papers": [
+        "The risky portfolio of French households after the 2017 tax reform"
+      ],
+      "institution_raw": "Banque de France",
+      "institutions": [
+        "Banque de France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_c79467c7a2934bf24f70"
+    },
+    {
+      "name": "Johanna Gilbert",
+      "institution": [
+        "Centre d'économie de la Sorbonne",
+        "Banque de France - DEMFI"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Heterogeneity in the Transmission of the U.S. Monetary Policy: A Minimum Wage Matter"
+      ],
+      "institution_raw": [
+        "Centre d'économie de la Sorbonne",
+        "Banque de France - DEMFI"
+      ],
+      "institutions": [
+        "Centre d'économie de la Sorbonne",
+        "Banque de France - DEMFI"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ab0f95ebe485d4bfaa42"
+    },
+    {
+      "name": "Josué Thélissaint",
+      "institution": "University of Rennes",
+      "is_presenter": true,
+      "papers": [
+        "On Risk Pricing and Arbitrage in the Cryptomarket: Risk Exposure"
+      ],
+      "institution_raw": "University of Rennes",
+      "institutions": [
+        "University of Rennes"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d402bdafd95828fa3c5a"
+    },
+    {
+      "name": "Kakoum Eudes Somda",
+      "institution": [
+        "Equipe de Recherche sur l'Utilisation des Données Individuelles en lien avec la Théorie Economique",
+        "UNIVERSITE PARIS EST CRETEIL"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Can fiscal rules stringency curb corruption in developing countries ?"
+      ],
+      "institution_raw": [
+        "Equipe de Recherche sur l'Utilisation des Données Individuelles en lien avec la Théorie Economique",
+        "UNIVERSITE PARIS EST CRETEIL"
+      ],
+      "institutions": [
+        "Equipe de Recherche sur l'Utilisation des Données Individuelles en lien avec la Théorie Economique",
+        "UNIVERSITE PARIS EST CRETEIL"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f69a2b9446bd857b98b1"
+    },
+    {
+      "name": "Laurent Weill",
+      "institution": "Laboratoire de Recherche en Gestion et Economie",
+      "is_presenter": true,
+      "papers": [
+        "Does finance change the taste for redistribution?"
+      ],
+      "institution_raw": "Laboratoire de Recherche en Gestion et Economie",
+      "institutions": [
+        "Laboratoire de Recherche en Gestion et Economie"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f7e6d144e49f5be0e63c"
+    },
+    {
+      "name": "Lorette Danilo",
+      "institution": "Centre de recherche en économie et management",
+      "is_presenter": true,
+      "papers": [
+        "Replicating Bitcoin Performance: A Connectedness Analysis of Equity Portfolios"
+      ],
+      "institution_raw": "Centre de recherche en économie et management",
+      "institutions": [
+        "Centre de recherche en économie et management"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_45c12dc73ac73a5e1031"
+    },
+    {
+      "name": "Louise Narbonne",
+      "institution": "Université de Rennes",
+      "is_presenter": true,
+      "papers": [
+        "Non-linear Monetary Shocks in the Euro Area: The Role of Liquidity Constraints and Labor Market Frictions"
+      ],
+      "institution_raw": "Université de Rennes",
+      "institutions": [
+        "Université de Rennes"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_20927ff7f07322a620bd"
+    },
+    {
+      "name": "Lucas Marchand",
+      "institution": "Laboratoire d'Analyse et de Prospective Economiques",
+      "is_presenter": true,
+      "papers": [
+        "Relationship Banking and Corporate Green Investments"
+      ],
+      "institution_raw": "Laboratoire d'Analyse et de Prospective Economiques",
+      "institutions": [
+        "Laboratoire d'Analyse et de Prospective Economiques"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_a4ee7da5c2ce568bcf04"
+    },
+    {
+      "name": "Lé Mathias",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Scoping Out Borrowers: The Role of Bank Scope in Small Business Lending"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_4102504c428956eaa291"
+    },
+    {
+      "name": "Maraoui Skander",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_605589e601a7c210fb72"
+    },
+    {
+      "name": "Margot Bailliet",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "How Interest Rate Evolutions Impact the SCR of Insurance Companies: Portfolio Construction and Hedging Strategies under Solvency II"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_dae6db9be983fbffe7d4"
+    },
+    {
+      "name": "Mariana Rojas-breu",
+      "institution": "Professeure de Sciences Économiques à l'Université Paris-Panthéon-Assas",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Professeure de Sciences Économiques à l'Université Paris-Panthéon-Assas",
+      "institutions": [
+        "Professeure de Sciences Économiques à l'Université Paris-Panthéon-Assas"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "panelist"
+      ],
+      "person_id": "person_5c629b4df794ec8a8afd"
+    },
+    {
+      "name": "Marie Bidan",
+      "institution": "Montpellier Recherche en Economie",
+      "is_presenter": true,
+      "papers": [
+        "Measuring Inflation as a Multi-Scale Phenomenon: Frequency-Hybrid Inflation Indicators"
+      ],
+      "institution_raw": "Montpellier Recherche en Economie",
+      "institutions": [
+        "Montpellier Recherche en Economie"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_40aea8c661e820d0f2e2"
+    },
+    {
+      "name": "Mathias Lé",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_899a6bddf530d6367f12"
+    },
+    {
+      "name": "Maxime Fajeau",
+      "institution": "Lille économie management - UMR 9221",
+      "is_presenter": true,
+      "papers": [
+        "Flash Droughts and Bank Stability in the United States"
+      ],
+      "institution_raw": "Lille économie management - UMR 9221",
+      "institutions": [
+        "Lille économie management - UMR 9221"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_be358b7c9f27f2198f8c"
+    },
+    {
+      "name": "Natasha Abou Rjaily",
+      "institution": [
+        "Centre for Economics at Paris-Saclay",
+        "AMUNDI Asset Management"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Geopolitical Risk and Asset Pricing Across Market Regimes"
+      ],
+      "institution_raw": [
+        "Centre for Economics at Paris-Saclay",
+        "AMUNDI Asset Management"
+      ],
+      "institutions": [
+        "Centre for Economics at Paris-Saclay",
+        "AMUNDI Asset Management"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_02e0eced63bc75d54698"
+    },
+    {
+      "name": "Nguyet Anh Truong",
+      "institution": "ESCP Business School",
+      "is_presenter": true,
+      "papers": [
+        "Enforcing individual claims against firms: How are bank account garnishments used?"
+      ],
+      "institution_raw": "ESCP Business School",
+      "institutions": [
+        "ESCP Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_0d183e94005bc84ccbd3"
+    },
+    {
+      "name": "Nicolas Groshenny",
+      "institution": "Groupe dÁnalyse des Itinéraires et des Niveaux Salariaux",
+      "is_presenter": true,
+      "papers": [
+        "UIP holds conditional on monetary policy shocks"
+      ],
+      "institution_raw": "Groupe dÁnalyse des Itinéraires et des Niveaux Salariaux",
+      "institutions": [
+        "Groupe dÁnalyse des Itinéraires et des Niveaux Salariaux"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ba6cdd18081698c762b3"
+    },
+    {
+      "name": "Oscar Lange",
+      "institution": "Stratégie et Dynamiques Financières",
+      "is_presenter": true,
+      "papers": [
+        "Imperfect Supervision, Regulatory Penalties, and Banks' Disclosing Culture"
+      ],
+      "institution_raw": "Stratégie et Dynamiques Financières",
+      "institutions": [
+        "Stratégie et Dynamiques Financières"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_655377bc0697ad16abbc"
+    },
+    {
+      "name": "Patrick Villieu",
+      "institution": "Laboratoire d'économie d'Orleans",
+      "is_presenter": true,
+      "papers": [
+        "À la recherche d'une monnaie idéale : La querelle des macutes et le statut de l'unité de compte dans la pensée monétaire"
+      ],
+      "institution_raw": "Laboratoire d'économie d'Orleans",
+      "institutions": [
+        "Laboratoire d'économie d'Orleans"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_c0f516ff25f912d9db7c"
+    },
+    {
+      "name": "Paul Tournierou",
+      "institution": "Bordeaux sciences économiques",
+      "is_presenter": true,
+      "papers": [
+        "Greenium and Bond Spreads: An Empirical Study of Green Bonds"
+      ],
+      "institution_raw": "Bordeaux sciences économiques",
+      "institutions": [
+        "Bordeaux sciences économiques"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_4d8f1f83955a501f17fb"
+    },
+    {
+      "name": "Roland Bouillot",
+      "institution": [
+        "Maastricht University",
+        "UCLouvain"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "European Firms' Investments Fragmentation The Role of Monetary Policy and Credit Structure"
+      ],
+      "institution_raw": [
+        "Maastricht University",
+        "UCLouvain"
+      ],
+      "institutions": [
+        "Maastricht University",
+        "UCLouvain"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_93b7315d69605c7b3d67"
+    },
+    {
+      "name": "Rose Portier",
+      "institution": "Centre d'économie de la Sorbonne",
+      "is_presenter": true,
+      "papers": [
+        "The Phase-Dependent Effects of Monetary Policy: Plateau vs Cycle"
+      ],
+      "institution_raw": "Centre d'économie de la Sorbonne",
+      "institutions": [
+        "Centre d'économie de la Sorbonne"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_00af5ebe0993551ced55"
+    },
+    {
+      "name": "Samuel Ligonnière",
+      "institution": "Centre d'Etudes des Politiques Economiques",
+      "is_presenter": true,
+      "papers": [
+        "The Political Economy of Green Transition: Evidence from EU Allocation to French Municipalities"
+      ],
+      "institution_raw": "Centre d'Etudes des Politiques Economiques",
+      "institutions": [
+        "Centre d'Etudes des Politiques Economiques"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e85a7e36730f7b513c64"
+    },
+    {
+      "name": "Sarah Desaivres",
+      "institution": "Université Paris 1 Panthéon-Sorbonne",
+      "is_presenter": true,
+      "papers": [
+        "Disentangling Epistemic Uncertainty in Fluvial Flood Risk Assessment for Financial Decision-Making"
+      ],
+      "institution_raw": "Université Paris 1 Panthéon-Sorbonne",
+      "institutions": [
+        "Université Paris 1 Panthéon-Sorbonne"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_b013d3f3219e9a269c01"
+    },
+    {
+      "name": "Simon Cornée",
+      "institution": "Université de Rennes",
+      "is_presenter": true,
+      "papers": [
+        "ESG Equity Funds Beyond Rhetoric"
+      ],
+      "institution_raw": "Université de Rennes",
+      "institutions": [
+        "Université de Rennes"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_534a5d806cdff4bc843a"
+    },
+    {
+      "name": "Skander Maraoui",
+      "institution": [
+        "Université Paris-Est Créteil Val-de-Marne - Paris 12 - Olivier De bandt",
+        "Banque de France"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "The Credit Channel of Acute vs Chronic Climate Change-Related Risk"
+      ],
+      "institution_raw": [
+        "Université Paris-Est Créteil Val-de-Marne - Paris 12 - Olivier De bandt",
+        "Banque de France"
+      ],
+      "institutions": [
+        "Université Paris-Est Créteil Val-de-Marne - Paris 12 - Olivier De bandt",
+        "Banque de France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_7acc97fd61215346f525"
+    },
+    {
+      "name": "Stilianos Fountas",
+      "institution": "University of Macedonia [Thessaloniki]",
+      "is_presenter": true,
+      "papers": [
+        "Scarring vs Cleansing: A Historical Perspective"
+      ],
+      "institution_raw": "University of Macedonia [Thessaloniki]",
+      "institutions": [
+        "University of Macedonia [Thessaloniki]"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ab986e2bcbe91bc7ec6f"
+    },
+    {
+      "name": "Syrine Ayachi",
+      "institution": [
+        "University of Namur",
+        "CeReFiM",
+        "naXys"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Administrative and Market Frictions in the Choice Between Green and Conventional Bonds"
+      ],
+      "institution_raw": [
+        "University of Namur",
+        "CeReFiM",
+        "naXys"
+      ],
+      "institutions": [
+        "University of Namur",
+        "CeReFiM",
+        "naXys"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ef56e8e929af8515a6f5"
+    },
+    {
+      "name": "Ulrike Neyer",
+      "institution": "Heinrich Heine University Duesseldorf",
+      "is_presenter": true,
+      "papers": [
+        "Subsistence Consumption and Inflation Heterogeneity: Implications for Monetary Policy Transmission in a HANK Model"
+      ],
+      "institution_raw": "Heinrich Heine University Duesseldorf",
+      "institutions": [
+        "Heinrich Heine University Duesseldorf"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_eef535f3426efa942dae"
+    },
+    {
+      "name": "Vincent Bignon",
+      "institution": "Banque de France",
+      "is_presenter": true,
+      "papers": [
+        "The Trafalgar Squeeze of Global Liquidity"
+      ],
+      "institution_raw": "Banque de France",
+      "institutions": [
+        "Banque de France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_333e6a37440ae2018a1a"
+    },
+    {
+      "name": "Virginie Gautier",
+      "institution": [
+        "Centre de recherche en économie et management",
+        "TAC Economics"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Decoding Central Bank Communication: A Transformer-Based Analysis of Monetary Policy Stance and Internal Dissent"
+      ],
+      "institution_raw": [
+        "Centre de recherche en économie et management",
+        "TAC Economics"
+      ],
+      "institutions": [
+        "Centre de recherche en économie et management",
+        "TAC Economics"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_719f44cc49de442c8ed6"
+    },
+    {
+      "name": "Xavier Goenaga",
+      "institution": "Université Paris-Panthéon-Assas",
+      "is_presenter": true,
+      "papers": [
+        "Euro Adoption and Sovereign Borrowing Costs: Asymmetric Effects and Risk Redistribution"
+      ],
+      "institution_raw": "Université Paris-Panthéon-Assas",
+      "institutions": [
+        "Université Paris-Panthéon-Assas"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_538ff2a9353ce8ee468c"
+    },
+    {
+      "name": "Yossri Dribek",
+      "institution": "Laboratoire d'économie de Poitiers LéP",
+      "is_presenter": true,
+      "papers": [
+        "The aftermath of the economic impact of natural disasters on the current account: The case of emerging economies"
+      ],
+      "institution_raw": "Laboratoire d'économie de Poitiers LéP",
+      "institutions": [
+        "Laboratoire d'économie de Poitiers LéP"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_95efbb66aa8aec9f4ecc"
+    },
+    {
+      "name": "Yu Ellen Pei-Yi Yu",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_703da6e2bc3400bafa34"
+    }
+  ]
+}

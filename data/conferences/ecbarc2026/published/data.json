@@ -1,0 +1,810 @@
+{
+  "conference": {
+    "name": "ECB Annual Research Conference",
+    "short_name": "ECBARC",
+    "year": 2026,
+    "start_date": "2026-09-16",
+    "end_date": "2026-09-17",
+    "location": "Frankfurt am Main, Germany",
+    "conference_id": "ecbarc-2026"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-05T16:43:23.493559+00:00",
+    "source_url": "https://www.ecb.europa.eu/press/conferences/html/20260916_11th_ecb_annual_research_conference.en.html",
+    "program_available": true,
+    "program_type": "ecb_html",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.ecb_html",
+      "extractor_version": "0.1.0",
+      "sessions": 5,
+      "papers": 8,
+      "participants": 28,
+      "affiliation_coverage": 1.0
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "Plenary",
+      "papers": [
+        {
+          "title": "Welcome address",
+          "authors": [
+            "Luc Laeven"
+          ],
+          "author_ids": [
+            "person_2eda50ba207309583034"
+          ],
+          "author_institutions": {
+            "Luc Laeven": [
+              "Director General Research, European Central Bank"
+            ]
+          },
+          "presenter": "Luc Laeven",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_c158d7bcd981b1986c14",
+          "time": "09:15 - None"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-09-16",
+      "time": "09:15 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_18f3ea07c65bd825b2f9"
+    },
+    {
+      "session_title": "Session 1 Geopolitics and Globalisation",
+      "papers": [
+        {
+          "title": "A Network Approach to Geopolitics",
+          "authors": [
+            "Ernest Liu",
+            "Stephen Redding",
+            "Bennett Smith-Worthington",
+            "David Yang"
+          ],
+          "author_ids": [
+            "person_0f163fbe2ea5a24729d1",
+            "person_b3b1cb49be4edb086b73",
+            "person_97e44eec8644d2f926d7",
+            "person_9a260b57806dcf53d940"
+          ],
+          "author_institutions": {
+            "Ernest Liu": [
+              "Princeton University"
+            ],
+            "Stephen Redding": [
+              "Stanford University"
+            ],
+            "Bennett Smith-Worthington": [
+              "Princeton University"
+            ],
+            "David Yang": [
+              "Harvard University"
+            ]
+          },
+          "presenter": "Stephen Redding",
+          "discussant": "Isabelle Mejean",
+          "discussant_institutions": [
+            "Sciences Po"
+          ],
+          "paper_id": "paper_da96b7a1e7bab97d16ea",
+          "time": "09:30 - None"
+        },
+        {
+          "title": "Hegemonic Globalisation",
+          "authors": [
+            "Fernando Broner",
+            "Alberto Martin",
+            "Josefin Meyer",
+            "Christoph Trebesch"
+          ],
+          "author_ids": [
+            "person_9b8a7129af2ba32e2ca8",
+            "person_c3865849f0cb5c3c6f46",
+            "person_28f62391413f03727058",
+            "person_18dddd25d27b75ca4fe3"
+          ],
+          "author_institutions": {
+            "Fernando Broner": [
+              "Centre de Recerca en Economia Internacional"
+            ],
+            "Alberto Martin": [
+              "Centre de Recerca en Economia Internacional"
+            ],
+            "Josefin Meyer": [
+              "Deutsches Institut für Wirtschaftsforschung Berlin"
+            ],
+            "Christoph Trebesch": [
+              "Kiel Institute for the World Economy"
+            ]
+          },
+          "presenter": "Alberto Martin",
+          "discussant": "Dmitry Mukhin",
+          "discussant_institutions": [
+            "London School of Economics"
+          ],
+          "paper_id": "paper_083eabd59b888a2bda78",
+          "time": "11:00 - None"
+        }
+      ],
+      "chair": "Luc Laeven",
+      "chair_institutions": [
+        "Director General Research, European Central Bank"
+      ],
+      "date": "2026-09-16",
+      "time": "09:30 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_b26e5c8fe7d2d5ec477d"
+    },
+    {
+      "session_title": "Policy panel Geoeconomics and Trade: Risks, Resilience and Policy Responses",
+      "papers": [
+        {
+          "title": "Policy panel Geoeconomics and Trade: Risks, Resilience and Policy Responses",
+          "authors": [
+            "Beatrice Weder di Mauro",
+            "Kevin O'Rourke",
+            "Linda Tesar"
+          ],
+          "author_ids": [
+            "person_5f81d281da553d46626a",
+            "person_6fc1479c4defef9e728e",
+            "person_bd4f1933b6da57770748"
+          ],
+          "author_institutions": {
+            "Beatrice Weder di Mauro": [
+              "Geneva Graduate Institute"
+            ],
+            "Kevin O'Rourke": [
+              "Sciences Po"
+            ],
+            "Linda Tesar": [
+              "University of Michigan"
+            ]
+          },
+          "presenter": "Beatrice Weder di Mauro",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_4859f5f13d8e91bb52b2",
+          "time": "14:15 - None"
+        }
+      ],
+      "chair": "Boris Vujčić",
+      "chair_institutions": [
+        "Vice-President, European Central Bank"
+      ],
+      "date": "2026-09-16",
+      "time": "14:15 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_9ef95a4257b17ad94f00"
+    },
+    {
+      "session_title": "Session 2 Critical Dependencies, Industrial Policy, and Geoeconomic Power",
+      "papers": [
+        {
+          "title": "International Power",
+          "authors": [
+            "David Yang",
+            "Ernest Liu"
+          ],
+          "author_ids": [
+            "person_9a260b57806dcf53d940",
+            "person_0f163fbe2ea5a24729d1"
+          ],
+          "author_institutions": {
+            "David Yang": [
+              "Harvard University"
+            ],
+            "Ernest Liu": [
+              "Princeton University"
+            ]
+          },
+          "presenter": "David Yang",
+          "discussant": "Massimo Morelli",
+          "discussant_institutions": [
+            "Bocconi University"
+          ],
+          "paper_id": "paper_03fdf8f1d57a794f1571",
+          "time": "16:00 - None"
+        },
+        {
+          "title": "Trade and Industrial Policy in Supply Chains: Directed Technological Change in Rare Earths",
+          "authors": [
+            "Laura Alfaro",
+            "Harald Fadinger",
+            "Jan Schymik",
+            "Gede Virananda"
+          ],
+          "author_ids": [
+            "person_c3c7f4dab02d5105fe87",
+            "person_1c84d72d7832bb6ca351",
+            "person_c626c89ed8dcf2ee0608",
+            "person_7554d677752cb982b279"
+          ],
+          "author_institutions": {
+            "Laura Alfaro": [
+              "Inter-American Development Bank"
+            ],
+            "Harald Fadinger": [
+              "University of Vienna"
+            ],
+            "Jan Schymik": [
+              "University of Mannheim"
+            ],
+            "Gede Virananda": [
+              "New York University Stern School of Business"
+            ]
+          },
+          "presenter": "Laura Alfaro",
+          "discussant": "Kalina Manova",
+          "discussant_institutions": [
+            "University College London"
+          ],
+          "paper_id": "paper_5d67bb0fd8c9eb0ba01c",
+          "time": "17:15 - None"
+        },
+        {
+          "title": "Jean Monnet lecture “Economic Size and Economic Power”",
+          "authors": [
+            "Paul Krugman"
+          ],
+          "author_ids": [
+            "person_c51c3479b9984fa18c06"
+          ],
+          "author_institutions": {
+            "Paul Krugman": [
+              "City University of New York"
+            ]
+          },
+          "presenter": "Paul Krugman",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_5a30f1b1ae5fb64c249a",
+          "time": "09:00 - None"
+        }
+      ],
+      "chair": "Roland Straub",
+      "chair_institutions": [
+        "Director General Monetary Policy, European Central Bank"
+      ],
+      "date": "2026-09-16",
+      "time": "16:00 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_b11a3a70396667be2036"
+    },
+    {
+      "session_title": "Session 3 The Welfare Effects of Sanctions and Tariffs",
+      "papers": [
+        {
+          "title": "A World Trading System for Whom? Evidence from Global Tariffs",
+          "authors": [
+            "Rodrigo Adão",
+            "John Sturm Becko",
+            "Arnaud Costinot",
+            "Dave Donaldson"
+          ],
+          "author_ids": [
+            "person_b5fb19c801c3a688531b",
+            "person_08cfe9fd37d995d9a9c3",
+            "person_837145f15b51850fc3bb",
+            "person_d7d1921dcc2d53699e53"
+          ],
+          "author_institutions": {
+            "Rodrigo Adão": [
+              "University of Chicago Booth School of Business"
+            ],
+            "John Sturm Becko": [
+              "Princeton University"
+            ],
+            "Arnaud Costinot": [
+              "Massachusetts Institute of Technology"
+            ],
+            "Dave Donaldson": [
+              "Massachusetts Institute of Technology"
+            ]
+          },
+          "presenter": "Arnaud Costinot",
+          "discussant": "Meredith Crowley",
+          "discussant_institutions": [
+            "University of Cambridge"
+          ],
+          "paper_id": "paper_17a685580fe41640df58",
+          "time": null
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-09-17",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_2800b2ad25c010a8bb30"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Alberto Martin",
+      "institution": "Centre de Recerca en Economia Internacional",
+      "is_presenter": true,
+      "papers": [
+        "Hegemonic Globalisation"
+      ],
+      "institution_raw": "Centre de Recerca en Economia Internacional",
+      "institutions": [
+        "Centre de Recerca en Economia Internacional"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_c3865849f0cb5c3c6f46"
+    },
+    {
+      "name": "Arnaud Costinot",
+      "institution": "Massachusetts Institute of Technology",
+      "is_presenter": true,
+      "papers": [
+        "A World Trading System for Whom? Evidence from Global Tariffs"
+      ],
+      "institution_raw": "Massachusetts Institute of Technology",
+      "institutions": [
+        "Massachusetts Institute of Technology"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_837145f15b51850fc3bb"
+    },
+    {
+      "name": "Beatrice Weder di Mauro",
+      "institution": "Geneva Graduate Institute",
+      "is_presenter": true,
+      "papers": [
+        "Policy panel Geoeconomics and Trade: Risks, Resilience and Policy Responses"
+      ],
+      "institution_raw": "Geneva Graduate Institute",
+      "institutions": [
+        "Geneva Graduate Institute"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_5f81d281da553d46626a"
+    },
+    {
+      "name": "Bennett Smith-Worthington",
+      "institution": "Princeton University",
+      "is_presenter": false,
+      "papers": [
+        "A Network Approach to Geopolitics"
+      ],
+      "institution_raw": "Princeton University",
+      "institutions": [
+        "Princeton University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_97e44eec8644d2f926d7"
+    },
+    {
+      "name": "Boris Vujčić",
+      "institution": "Vice-President, European Central Bank",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Vice-President, European Central Bank",
+      "institutions": [
+        "Vice-President, European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_0155cb1ef7036e30bb4a"
+    },
+    {
+      "name": "Christoph Trebesch",
+      "institution": "Kiel Institute for the World Economy",
+      "is_presenter": false,
+      "papers": [
+        "Hegemonic Globalisation"
+      ],
+      "institution_raw": "Kiel Institute for the World Economy",
+      "institutions": [
+        "Kiel Institute for the World Economy"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_18dddd25d27b75ca4fe3"
+    },
+    {
+      "name": "Dave Donaldson",
+      "institution": "Massachusetts Institute of Technology",
+      "is_presenter": false,
+      "papers": [
+        "A World Trading System for Whom? Evidence from Global Tariffs"
+      ],
+      "institution_raw": "Massachusetts Institute of Technology",
+      "institutions": [
+        "Massachusetts Institute of Technology"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_d7d1921dcc2d53699e53"
+    },
+    {
+      "name": "David Yang",
+      "institution": "Harvard University",
+      "is_presenter": true,
+      "papers": [
+        "A Network Approach to Geopolitics",
+        "International Power"
+      ],
+      "institution_raw": "Harvard University",
+      "institutions": [
+        "Harvard University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author",
+        "presenter"
+      ],
+      "person_id": "person_9a260b57806dcf53d940"
+    },
+    {
+      "name": "Dmitry Mukhin",
+      "institution": "London School of Economics",
+      "is_presenter": false,
+      "papers": [
+        "Hegemonic Globalisation"
+      ],
+      "institution_raw": "London School of Economics",
+      "institutions": [
+        "London School of Economics"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_ca2342e81ea9780d11cb"
+    },
+    {
+      "name": "Ernest Liu",
+      "institution": "Princeton University",
+      "is_presenter": false,
+      "papers": [
+        "A Network Approach to Geopolitics",
+        "International Power"
+      ],
+      "institution_raw": "Princeton University",
+      "institutions": [
+        "Princeton University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_0f163fbe2ea5a24729d1"
+    },
+    {
+      "name": "Fernando Broner",
+      "institution": "Centre de Recerca en Economia Internacional",
+      "is_presenter": false,
+      "papers": [
+        "Hegemonic Globalisation"
+      ],
+      "institution_raw": "Centre de Recerca en Economia Internacional",
+      "institutions": [
+        "Centre de Recerca en Economia Internacional"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_9b8a7129af2ba32e2ca8"
+    },
+    {
+      "name": "Gede Virananda",
+      "institution": "New York University Stern School of Business",
+      "is_presenter": false,
+      "papers": [
+        "Trade and Industrial Policy in Supply Chains: Directed Technological Change in Rare Earths"
+      ],
+      "institution_raw": "New York University Stern School of Business",
+      "institutions": [
+        "New York University Stern School of Business"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_7554d677752cb982b279"
+    },
+    {
+      "name": "Harald Fadinger",
+      "institution": "University of Vienna",
+      "is_presenter": false,
+      "papers": [
+        "Trade and Industrial Policy in Supply Chains: Directed Technological Change in Rare Earths"
+      ],
+      "institution_raw": "University of Vienna",
+      "institutions": [
+        "University of Vienna"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_1c84d72d7832bb6ca351"
+    },
+    {
+      "name": "Isabelle Mejean",
+      "institution": "Sciences Po",
+      "is_presenter": false,
+      "papers": [
+        "A Network Approach to Geopolitics"
+      ],
+      "institution_raw": "Sciences Po",
+      "institutions": [
+        "Sciences Po"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_1e8523c415189adab443"
+    },
+    {
+      "name": "Jan Schymik",
+      "institution": "University of Mannheim",
+      "is_presenter": false,
+      "papers": [
+        "Trade and Industrial Policy in Supply Chains: Directed Technological Change in Rare Earths"
+      ],
+      "institution_raw": "University of Mannheim",
+      "institutions": [
+        "University of Mannheim"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_c626c89ed8dcf2ee0608"
+    },
+    {
+      "name": "John Sturm Becko",
+      "institution": "Princeton University",
+      "is_presenter": false,
+      "papers": [
+        "A World Trading System for Whom? Evidence from Global Tariffs"
+      ],
+      "institution_raw": "Princeton University",
+      "institutions": [
+        "Princeton University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_08cfe9fd37d995d9a9c3"
+    },
+    {
+      "name": "Josefin Meyer",
+      "institution": "Deutsches Institut für Wirtschaftsforschung Berlin",
+      "is_presenter": false,
+      "papers": [
+        "Hegemonic Globalisation"
+      ],
+      "institution_raw": "Deutsches Institut für Wirtschaftsforschung Berlin",
+      "institutions": [
+        "Deutsches Institut für Wirtschaftsforschung Berlin"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_28f62391413f03727058"
+    },
+    {
+      "name": "Kalina Manova",
+      "institution": "University College London",
+      "is_presenter": false,
+      "papers": [
+        "Trade and Industrial Policy in Supply Chains: Directed Technological Change in Rare Earths"
+      ],
+      "institution_raw": "University College London",
+      "institutions": [
+        "University College London"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_6b80e870861a88853a3b"
+    },
+    {
+      "name": "Kevin O'Rourke",
+      "institution": "Sciences Po",
+      "is_presenter": false,
+      "papers": [
+        "Policy panel Geoeconomics and Trade: Risks, Resilience and Policy Responses"
+      ],
+      "institution_raw": "Sciences Po",
+      "institutions": [
+        "Sciences Po"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_6fc1479c4defef9e728e"
+    },
+    {
+      "name": "Laura Alfaro",
+      "institution": "Inter-American Development Bank",
+      "is_presenter": true,
+      "papers": [
+        "Trade and Industrial Policy in Supply Chains: Directed Technological Change in Rare Earths"
+      ],
+      "institution_raw": "Inter-American Development Bank",
+      "institutions": [
+        "Inter-American Development Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_c3c7f4dab02d5105fe87"
+    },
+    {
+      "name": "Linda Tesar",
+      "institution": "University of Michigan",
+      "is_presenter": false,
+      "papers": [
+        "Policy panel Geoeconomics and Trade: Risks, Resilience and Policy Responses"
+      ],
+      "institution_raw": "University of Michigan",
+      "institutions": [
+        "University of Michigan"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_bd4f1933b6da57770748"
+    },
+    {
+      "name": "Luc Laeven",
+      "institution": "Director General Research, European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Welcome address"
+      ],
+      "institution_raw": "Director General Research, European Central Bank",
+      "institutions": [
+        "Director General Research, European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "chair"
+      ],
+      "person_id": "person_2eda50ba207309583034"
+    },
+    {
+      "name": "Massimo Morelli",
+      "institution": "Bocconi University",
+      "is_presenter": false,
+      "papers": [
+        "International Power"
+      ],
+      "institution_raw": "Bocconi University",
+      "institutions": [
+        "Bocconi University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_8369d7a7ef56435bae02"
+    },
+    {
+      "name": "Meredith Crowley",
+      "institution": "University of Cambridge",
+      "is_presenter": false,
+      "papers": [
+        "A World Trading System for Whom? Evidence from Global Tariffs"
+      ],
+      "institution_raw": "University of Cambridge",
+      "institutions": [
+        "University of Cambridge"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_27574dd12935be1400c1"
+    },
+    {
+      "name": "Paul Krugman",
+      "institution": "City University of New York",
+      "is_presenter": true,
+      "papers": [
+        "Jean Monnet lecture “Economic Size and Economic Power”"
+      ],
+      "institution_raw": "City University of New York",
+      "institutions": [
+        "City University of New York"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_c51c3479b9984fa18c06"
+    },
+    {
+      "name": "Rodrigo Adão",
+      "institution": "University of Chicago Booth School of Business",
+      "is_presenter": false,
+      "papers": [
+        "A World Trading System for Whom? Evidence from Global Tariffs"
+      ],
+      "institution_raw": "University of Chicago Booth School of Business",
+      "institutions": [
+        "University of Chicago Booth School of Business"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_b5fb19c801c3a688531b"
+    },
+    {
+      "name": "Roland Straub",
+      "institution": "Director General Monetary Policy, European Central Bank",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Director General Monetary Policy, European Central Bank",
+      "institutions": [
+        "Director General Monetary Policy, European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_d9615a0a724c3d61f436"
+    },
+    {
+      "name": "Stephen Redding",
+      "institution": "Stanford University",
+      "is_presenter": true,
+      "papers": [
+        "A Network Approach to Geopolitics"
+      ],
+      "institution_raw": "Stanford University",
+      "institutions": [
+        "Stanford University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_b3b1cb49be4edb086b73"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "run_id": "2026-09-14T221627.310454Z",
+  "conference": "CMFR",
+  "source_url": "https://www.sec.gov/dera/announcement",
+  "retrieved_at": "2026-09-14T22:16:27.310454+00:00",
+  "scraper_succeeded": true,
+  "status": "published",
+  "quality_score": 41,
+  "reasons": [],
+  "sha256": "9c054fd36416e16bef335e396c1c74bcf7fa4bb1273386973d09cefb83f59269",
+  "files": [],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/cmfr2026/raw/2026-09-14T221627.310454Z/source.json",
+    "parsed": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/cmfr2026/parsed/2026-09-14T221627.310454Z/data.json",
+    "normalized": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/cmfr2026/normalized/data.json",
+    "published": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/cmfr2026/published/data.json"
+  }
+}

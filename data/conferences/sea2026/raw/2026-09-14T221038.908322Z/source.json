@@ -1,0 +1,38 @@
+{
+  "conference": {
+    "name": "Southern Economic Association Annual Meeting",
+    "short_name": "SEA 2026",
+    "year": 2026,
+    "edition": "96th Annual Meeting",
+    "start_date": "2026-11-21",
+    "end_date": "2026-11-23",
+    "location": "Houston, USA",
+    "venue": "Marriott Marquis Houston",
+    "city": "Houston",
+    "country": "USA",
+    "website": "https://www.southerneconomic.org/",
+    "program_url": "",
+    "organizer": "Southern Economic Association",
+    "description": "The 96th Annual Meeting of the Southern Economic Association.",
+    "extras": {
+      "program_status": "General info available (dates, location). Detailed program not yet published (conference in November 2026)."
+    }
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-09-15T00:10:38Z",
+    "source_url": "https://www.southerneconomic.org/",
+    "program_url": "",
+    "script_name": "scrape_sea.py",
+    "program_available": false,
+    "program_type": "web",
+    "notes": "Website shows dates and location for 96th Annual Meeting (Nov 21-23, 2026, Houston). Program not yet available.",
+    "errors": [
+      "Detailed program not yet available"
+    ]
+  },
+  "sessions": [],
+  "participants": [],
+  "total_sessions": 0,
+  "total_papers": 0,
+  "total_participants": 0
+}

@@ -1,0 +1,5 @@
+{
+  "error": [
+    "scraper failed, produced invalid JSON, or did not update the configured export"
+  ]
+}

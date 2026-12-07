@@ -1,0 +1,1591 @@
+{
+  "conference": {
+    "name": "Financial Risks International Forum (RFILB)",
+    "short_name": "RFILB",
+    "year": 2026,
+    "start_date": "2026-03-30",
+    "end_date": "2026-03-31",
+    "location": "Paris, France",
+    "conference_id": "conf_fedccb8240c551ba1a40"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-06-13T17:00:00",
+    "source_url": "https://www.risks-forum.org/PROGRAM",
+    "program_available": true,
+    "program_type": "web",
+    "errors": [],
+    "pipeline": "raw->parsed->normalized->published"
+  },
+  "sessions": [
+    {
+      "session_title": "Plenary Session I - Measuring Geopolitical Risk using AI",
+      "papers": [
+        {
+          "title": "Measuring Geopolitical Risk using Artificial Intelligence",
+          "authors": [
+            "Matteo IACOVIELLO"
+          ],
+          "presenter": "Matteo IACOVIELLO",
+          "paper_id": "paper_8504e7c6377ec1a990f0",
+          "author_ids": [
+            "person_427c25426886352e7102"
+          ]
+        }
+      ],
+      "chair": "Dorothée ROUZET, French Treasury",
+      "date": "2026-03-30",
+      "session_id": "session_47e86104c9eb7ca95a91"
+    },
+    {
+      "session_title": "Welcome Address",
+      "papers": [],
+      "chair": "Marie BRIERE, Institut Louis Bachelier",
+      "date": "2026-03-30",
+      "session_id": "session_a90ee368dd62e7f51d12"
+    },
+    {
+      "session_title": "Session 1: SYSTEMIC RISK, GEOPOLITICAL RISK AND STRESS TEST",
+      "papers": [
+        {
+          "title": "Complex Organizations, Leverage and Interest Rates",
+          "authors": [
+            "Giovanna NICODANO",
+            "Luca REGIS"
+          ],
+          "presenter": "Giovanna NICODANO",
+          "paper_id": "paper_37e3d4fb6d805cdee92e",
+          "author_ids": [
+            "person_88fbff022cbd835e6444",
+            "person_8669661408f5f00e6fa9"
+          ]
+        },
+        {
+          "title": "Joint Backtesting Procedure for Systemic Risk Measures",
+          "authors": [
+            "Yujian CHEN",
+            "Jérémy LEYMARIE"
+          ],
+          "presenter": "Yujian CHEN",
+          "paper_id": "paper_097f5504dad9ab20569c",
+          "author_ids": [
+            "person_a8410815a3b1140d4c49",
+            "person_24ae6a40c2b47c2a867f"
+          ]
+        },
+        {
+          "title": "Vulnerability and Contagion in the US Equity Mutual Funds",
+          "authors": [
+            "Huyen NGUYEN"
+          ],
+          "presenter": "Huyen NGUYEN",
+          "paper_id": "paper_ef5fa253b5f9241401ee",
+          "author_ids": [
+            "person_db1aaf1b6d39edd2b007"
+          ]
+        },
+        {
+          "title": "Stress Testing Credit Portfolios under Geopolitical Risk",
+          "authors": [
+            "Yoann PULL",
+            "Quentin LAJAUNIE"
+          ],
+          "presenter": "Yoann PULL",
+          "paper_id": "paper_cfa50e079ad4a99d9134",
+          "author_ids": [
+            "person_4ecffd22e967529ba459",
+            "person_8835dcfebe2c7e792ac5"
+          ]
+        }
+      ],
+      "chair": "Christophe HURLIN, Université d'Orléans",
+      "date": "2026-03-30",
+      "session_id": "session_19fd04cdbb370f1a1010"
+    },
+    {
+      "session_title": "Session 2: CLIMATE RISK",
+      "papers": [
+        {
+          "title": "Beyond Green Claims: The Market Value of Credibility in Sustainability-Linked Bonds",
+          "authors": [
+            "Suwan (Cheng) LONG",
+            "Imtiaz UL HAQC"
+          ],
+          "presenter": "Suwan (Cheng) LONG",
+          "paper_id": "paper_e8d0d8c89d1bd0f8d0ba",
+          "author_ids": [
+            "person_df454a6a47ef9f9e0b2d",
+            "person_2c6d4e962e5ff1d2e447"
+          ]
+        },
+        {
+          "title": "Sovereign Green Bonds: a Catalyst for Sustainable Debt Market Development?",
+          "authors": [
+            "Gong CHENG"
+          ],
+          "presenter": "Gong CHENG",
+          "paper_id": "paper_0a24ce1a18ffab54b79b",
+          "author_ids": [
+            "person_88dfa105552e9b423107"
+          ]
+        },
+        {
+          "title": "Quantifying Climate Risk Premia",
+          "authors": [
+            "Fangyuan ZHANG",
+            "Lionel MELIN"
+          ],
+          "presenter": "Fangyuan ZHANG",
+          "paper_id": "paper_f859a4c04912686f5812",
+          "author_ids": [
+            "person_c437b2fb1e45cb45be51",
+            "person_54fe513271cc36837e47"
+          ]
+        }
+      ],
+      "chair": "Bertrand VILLENEUVE, Université Paris-Dauphine PSL",
+      "date": "2026-03-30",
+      "session_id": "session_b2c3dcbc88ce94a4d81d"
+    },
+    {
+      "session_title": "Session 3: LIQUIDITY RISK AND ORDER EXECUTION- AMPHITEATHRE DES ENGRENAGES",
+      "papers": [
+        {
+          "title": "A Unified Theory for Volume, Impact, and Volatility",
+          "authors": [
+            "Youssef OUAZZANI CHAHDI"
+          ],
+          "presenter": "Youssef OUAZZANI CHAHDI",
+          "paper_id": "paper_333cb370e7d68e2eaf72",
+          "author_ids": [
+            "person_48e907142b377f6037fa"
+          ]
+        },
+        {
+          "title": "Optimal Execution on Uniswap v2/v3 Under Transient Price Impact",
+          "authors": [
+            "Bastien BAUDE",
+            "Ioane MUNI TOKE"
+          ],
+          "presenter": "Bastien BAUDE",
+          "paper_id": "paper_065bb258b9bd06c0b7dc",
+          "author_ids": [
+            "person_b64e53871eef86a845bc",
+            "person_4638509e041e3bb6f11c"
+          ]
+        },
+        {
+          "title": "Trading with Market Resistance and Concave Price Impact",
+          "authors": [
+            "Nathan DE CARVALHO",
+            "Grégoire SZYMANSKI"
+          ],
+          "presenter": "Nathan DE CARVALHO",
+          "paper_id": "paper_f5300b1af10443ee88a2",
+          "author_ids": [
+            "person_8257a26cf43461682919",
+            "person_2a0859a53227f66f63d2"
+          ]
+        },
+        {
+          "title": "Optimal Execution under Liquidity Uncertainty",
+          "authors": [
+            "Yadh HAFSI",
+            "Sergio PULIDO"
+          ],
+          "presenter": "Yadh HAFSI",
+          "paper_id": "paper_d0ed68eb342603597ef4",
+          "author_ids": [
+            "person_bf9d11413d87524ec3b7",
+            "person_cd71c9554ff2b2c672ad"
+          ]
+        }
+      ],
+      "chair": "Mathieu ROSENBAUM, Université Paris Dauphine- PSL",
+      "date": "2026-03-30",
+      "session_id": "session_a01e7310fe612a5d4664"
+    },
+    {
+      "session_title": "Session 4: BUBBLES AND SYSTEMIC RISKS",
+      "papers": [
+        {
+          "title": "Prediction of Bubbles in Presence of Stable Aggregates Moving Averages",
+          "authors": [
+            "Arthur THOMAS",
+            "Sébastien FRIES"
+          ],
+          "presenter": "Arthur THOMAS",
+          "paper_id": "paper_7323d47168cc77f19372",
+          "author_ids": [
+            "person_67a3e6021c17842547c3",
+            "person_99b61dd4790bae5974d0"
+          ]
+        },
+        {
+          "title": "Tail-Aware Density Forecasting of Locally Explosive Time Series: A Neural Network Approach",
+          "authors": [
+            "Elena DUMITRESCU",
+            "Arthur THOMAS"
+          ],
+          "presenter": "Elena DUMITRESCU",
+          "paper_id": "paper_36abd502b258e68b9c54",
+          "author_ids": [
+            "person_c76bdffcf77d7e1a2bc3",
+            "person_67a3e6021c17842547c3"
+          ]
+        },
+        {
+          "title": "Systemic Robustness: a Mean-Field Particle System Approach",
+          "authors": [
+            "Gaoyue GUO",
+            "Yuming Paul ZHANG"
+          ],
+          "presenter": "Gaoyue GUO",
+          "paper_id": "paper_57553acb73030b6a7a36",
+          "author_ids": [
+            "person_83982db218b75e1c7688",
+            "person_582082b1450275edbd4f"
+          ]
+        }
+      ],
+      "chair": "Jean, Michel ZAKOIAN,CREST",
+      "date": "2026-03-30",
+      "session_id": "session_b1ae71be36bd7c4b06d9"
+    },
+    {
+      "session_title": "Session 5: DEFI/FINTECH-  LE LOUNGE",
+      "papers": [
+        {
+          "title": "Leveraged Positions on Decentralised Lending Platforms",
+          "authors": [
+            "Vincent DANOS",
+            "Hamza EL KHALLOUFI"
+          ],
+          "presenter": "Vincent DANOS",
+          "paper_id": "paper_d6e47884e9e67840c465",
+          "author_ids": [
+            "person_0d6e93b49faf26746fed",
+            "person_4be85c093b572e77a523"
+          ]
+        },
+        {
+          "title": "Delegated Control, Agency Conflicts and Endogenous Governance Cycles in Token-Based Platforms",
+          "authors": [
+            "Michel FABI",
+            "Romain ROSSELLO"
+          ],
+          "presenter": "Michel FABI",
+          "paper_id": "paper_1cffff6b37f279a0da88",
+          "author_ids": [
+            "person_6ffb00ce69ed492f2cbc",
+            "person_51104023306ddc6e3857"
+          ]
+        },
+        {
+          "title": "Cross-Exchange Liquidity Dynamics: Decentralized and Centralized Crypto Platforms During the US Banking Crisis",
+          "authors": [
+            "Daniel FINNAN",
+            "Iryna VERYZHENKO"
+          ],
+          "presenter": "Daniel FINNAN",
+          "paper_id": "paper_3c7faedefc4ffbec47f9",
+          "author_ids": [
+            "person_9c9236929aceecfb3a6f",
+            "person_f10b77da724cbc1ad891"
+          ]
+        }
+      ],
+      "chair": "Olivier GUEANT, Université Paris Cité",
+      "date": "2026-03-30",
+      "session_id": "session_6473aecd9f9324ea7aed"
+    },
+    {
+      "session_title": "Session 6: CYBER RISK AND FRAUD",
+      "papers": [
+        {
+          "title": "A Stochastic SIR Model for Cyber Contagion: Application to Granular Growth of Firms and to Insurance Portfolio",
+          "authors": [
+            "Lionel SOPGOUI"
+          ],
+          "presenter": "Lionel SOPGOUI",
+          "paper_id": "paper_83bd8cc81d2f523f06fd",
+          "author_ids": [
+            "person_f9e66ecd9fee471b2647"
+          ]
+        },
+        {
+          "title": "Forecast Relative Error Decomposition with an Application to Cyber Risk",
+          "authors": [
+            "Quinlan LEE",
+            "Christian GOURIEROUX"
+          ],
+          "presenter": "Quinlan LEE",
+          "paper_id": "paper_af9cdae2a2b0227926b9",
+          "author_ids": [
+            "person_424b01f9fd224153ae5a",
+            "person_98ec6c7a408b92161d7f"
+          ]
+        },
+        {
+          "title": "Leveraging Self-Supervised Learning for Fraud Detection in Tabular Data",
+          "authors": [
+            "José Lucas DE MELO COSTA",
+            "Bich-Liên DOAN"
+          ],
+          "presenter": "José Lucas DE MELO COSTA",
+          "paper_id": "paper_dfe401bc4e323b204e08",
+          "author_ids": [
+            "person_209d585003268f00c5b4",
+            "person_a20bd2c348b955e58126"
+          ]
+        }
+      ],
+      "chair": "Olivier FLICHE, ACPR",
+      "date": "2026-03-30",
+      "session_id": "session_fc7523b99263d4e380de"
+    },
+    {
+      "session_title": "Session 7: ROBO-ADVICE- SALON D'HONNEUR",
+      "papers": [
+        {
+          "title": "Algorithmic Transparency and Portfolio Choices: Field Evidence",
+          "authors": [
+            "Béatrice BOULU-RESHEF",
+            "Alexis DIRER"
+          ],
+          "presenter": "Béatrice BOULU-RESHEF",
+          "paper_id": "paper_b05e50365b1b6059dfd9",
+          "author_ids": [
+            "person_9c2a5aabee6baf117cc7",
+            "person_32d4cbe42f823d211bc2"
+          ]
+        },
+        {
+          "title": "Financial Advice Behavior: Humans versus AI",
+          "authors": [
+            "Roman MATKOVSKYY",
+            "Ylva BAECKSTRÖM"
+          ],
+          "presenter": "Roman MATKOVSKYY",
+          "paper_id": "paper_9d24b9aa3c5f7bf5a642",
+          "author_ids": [
+            "person_125bf0ab25c55baa1530",
+            "person_4255202e8cdca64284f6"
+          ]
+        },
+        {
+          "title": "Multi-Asset Portfolios with Active and Passive Funds - a Robust Optimization Framework",
+          "authors": [
+            "Romain PERCHET"
+          ],
+          "presenter": "Romain PERCHET",
+          "paper_id": "paper_72bd8d58d67168bc19da",
+          "author_ids": [
+            "person_9c0bb706038e5405c9f4"
+          ]
+        }
+      ],
+      "chair": "Catherine CASAMATTA, Toulouse School of Management and Toulouse School of Economics",
+      "date": "2026-03-31",
+      "session_id": "session_d563456c83ee2c655492"
+    },
+    {
+      "session_title": "Session 8: CLIMATE RISK",
+      "papers": [
+        {
+          "title": "The Anatomy of Decarbonizing firms",
+          "authors": [
+            "Thomas GIROUX",
+            "Borui QIU"
+          ],
+          "presenter": "Thomas GIROUX",
+          "paper_id": "paper_8f10e67e49ea4bd15e17",
+          "author_ids": [
+            "person_015251b66b6be48ee42d",
+            "person_c3ba13ea9a643c97377c"
+          ]
+        },
+        {
+          "title": "Credit Worthiness and Portfolio Stress Testing in a Hotter World Transitioning to Net Zero",
+          "authors": [
+            "Gabriel OREGGIONI,Toivo MILLER",
+            ",David STYLE"
+          ],
+          "presenter": "Gabriel OREGGIONI,Toivo MILLER",
+          "paper_id": "paper_32dd03f67f0f639fd53b",
+          "author_ids": [
+            "person_98fb54d045bdee154da5",
+            "person_662b3b4f7082fad6e758"
+          ]
+        },
+        {
+          "title": "Strategic Asset Allocation Under Global Warming",
+          "authors": [
+            "Yujun HUANG"
+          ],
+          "presenter": "Yujun HUANG",
+          "paper_id": "paper_c04bee28fc5421ba206d",
+          "author_ids": [
+            "person_61197ad9be5798e43f39"
+          ]
+        },
+        {
+          "title": "A Framework for Structuring a Blended Finance Fund",
+          "authors": [
+            "Thierry RONCALLI"
+          ],
+          "presenter": "Thierry RONCALLI",
+          "paper_id": "paper_eba1d42a75fc4a4f6ba0",
+          "author_ids": [
+            "person_e0a4f6c568567fc266fa"
+          ]
+        }
+      ],
+      "chair": "Peter TANKOV, CREST",
+      "date": "2026-03-31",
+      "session_id": "session_d2128240c0c2a01a6875"
+    },
+    {
+      "session_title": "Session 9: ASSET PRICING",
+      "papers": [
+        {
+          "title": "In Search of Seasonality in Intraday and Overnight Option Returns",
+          "authors": [
+            "Mathis MOERKE",
+            "Florian WEIGERT"
+          ],
+          "presenter": "Mathis MOERKE",
+          "paper_id": "paper_3eba71d999cd2291a0bc",
+          "author_ids": [
+            "person_4e75bd7e0eb9eebe4449",
+            "person_5daf2e7c4bcfb1a4adae"
+          ]
+        },
+        {
+          "title": "Belief Skewness in the Stock Market",
+          "authors": [
+            "Paul KAREHNKE",
+            "Arthur BEDDOCK"
+          ],
+          "presenter": "Paul KAREHNKE",
+          "paper_id": "paper_19d52d1d19dd974ea170",
+          "author_ids": [
+            "person_c9c4a23561828c00114b",
+            "person_1204274912db1f978f8a"
+          ]
+        },
+        {
+          "title": "A Causal Approach To Forecasting Central Bank Decisions",
+          "authors": [
+            "Mathis GUENET"
+          ],
+          "presenter": "Mathis GUENET",
+          "paper_id": "paper_6d86c39ae7ec48869b4a",
+          "author_ids": [
+            "person_870366e7053a800aa0ca"
+          ]
+        },
+        {
+          "title": "Traded-Coordinate Diagnostics for Hedging Feedback",
+          "authors": [
+            "Mohammed AHNOUCH",
+            "Erwan LESAOUT"
+          ],
+          "presenter": "Mohammed AHNOUCH",
+          "paper_id": "paper_2305aee9e11ca52ac972",
+          "author_ids": [
+            "person_1546a34679d0b773ddfb",
+            "person_a7d411f32a956f664742"
+          ]
+        }
+      ],
+      "chair": "Elise GOURIER, ESSEC",
+      "date": "2026-03-31",
+      "session_id": "session_397aa2a622dddaf32f38"
+    },
+    {
+      "session_title": "Session 10: LIQUIDITY RISK",
+      "papers": [
+        {
+          "title": "Instant Liquidity, Latent Risk",
+          "authors": [
+            "Lionel MELIN",
+            "Florent ROUXELIN"
+          ],
+          "presenter": "Lionel MELIN",
+          "paper_id": "paper_ae824f6276992d2c0d70",
+          "author_ids": [
+            "person_54fe513271cc36837e47",
+            "person_3d0864a298ff8c1cbb79"
+          ]
+        },
+        {
+          "title": "LRISK: Systemic Liquidity Risk in Mutual Funds",
+          "authors": [
+            "Tristan JOURDE,Martin SAILLARD and Floris VAN DIJK"
+          ],
+          "presenter": "Tristan JOURDE,Martin SAILLARD and Floris VAN DIJK",
+          "paper_id": "paper_85516ab19941b5bf6b69",
+          "author_ids": [
+            "person_1e1ff747272c409cf7b4"
+          ]
+        },
+        {
+          "title": "Liquid Factor Models",
+          "authors": [
+            "Dale ROSENTHAL"
+          ],
+          "presenter": "Dale ROSENTHAL",
+          "paper_id": "paper_7a8eaefeb1ee5008c39a",
+          "author_ids": [
+            "person_c578f5b2f8702a042421"
+          ]
+        }
+      ],
+      "chair": "Olivier David ZERBIB, CREST",
+      "date": "2026-03-31",
+      "session_id": "session_f99e487c3d5b6a937e6b"
+    },
+    {
+      "session_title": "Session 11: HIGH DIMENSIONAL RISKS",
+      "papers": [
+        {
+          "title": "Higher-Order Moment Shrinkage for Risk Assessment",
+          "authors": [
+            "Paul RUELLOUX",
+            "Damien CHALLET"
+          ],
+          "presenter": "Paul RUELLOUX",
+          "paper_id": "paper_3c468638367e8d5f588b",
+          "author_ids": [
+            "person_d0bbf050c4484eb2f7c9",
+            "person_bc9b70ffc4b9d1cb07f8"
+          ]
+        },
+        {
+          "title": "Physics-Informed Singular-Value Learning for Cross-Covariances Forecasting in Financial Markets",
+          "authors": [
+            "Efstratios MANOLAKIS",
+            "Rosario N. MANTEGNA"
+          ],
+          "presenter": "Efstratios MANOLAKIS",
+          "paper_id": "paper_0c5b0a97154328252780",
+          "author_ids": [
+            "person_500cfbb07d066ee6e25b",
+            "person_d0f223f17e3f97a9b1a8"
+          ]
+        },
+        {
+          "title": "The Recalibration Conundrum: Hedging Valuation Adjustment for Callable Claims",
+          "authors": [
+            "Stéphane CREPEY",
+            "Dounia ESSAKET"
+          ],
+          "presenter": "Stéphane CREPEY",
+          "paper_id": "paper_fdc0ec87cf82396cbc17",
+          "author_ids": [
+            "person_74c449e380e054dacb03",
+            "person_035cff57688473956947"
+          ]
+        }
+      ],
+      "chair": "Stéphane CREPEY, Université Paris Cité",
+      "date": "2026-03-31",
+      "session_id": "session_ed4a94b5652b81836126"
+    },
+    {
+      "session_title": "Session 12: PORTFOLIO OPTIMIZATION-  AMPHITEATRE DES ENGRENAGES",
+      "papers": [
+        {
+          "title": "End-to-End Large Portfolio Optimization for Variance Minimization with Neural Networks through Covariance Cleaning",
+          "authors": [
+            "Christian BONGIORNO",
+            "Rosario NUNZIO MANTEGNA"
+          ],
+          "presenter": "Christian BONGIORNO",
+          "paper_id": "paper_6a82f823b89fb4453e49",
+          "author_ids": [
+            "person_16b0ecb029e45b8acf0e",
+            "person_011ab91068c3020b8b24"
+          ]
+        },
+        {
+          "title": "Risk Factor, Risk Premium and Black-Litterman Model",
+          "authors": [
+            "Natasha ABOU RJAILY",
+            "Jiali XU"
+          ],
+          "presenter": "Natasha ABOU RJAILY",
+          "paper_id": "paper_a812c354a03b1e0c500e",
+          "author_ids": [
+            "person_a0de0bbae663bf686c1f",
+            "person_6d36a50ac57d8647c7e7"
+          ]
+        }
+      ],
+      "chair": "Eric BOUYE, World Bank",
+      "date": "2026-03-31",
+      "session_id": "session_7ee9b46686f6edfa0bf0"
+    },
+    {
+      "session_title": "Poster Session",
+      "papers": [
+        {
+          "title": "E-TRENDS: Enhanced LSTM Trend Forecasting for Equities",
+          "authors": [
+            "Harris BUCHANAN"
+          ],
+          "presenter": "Harris BUCHANAN",
+          "paper_id": "paper_12b30d8f23346bbe240a",
+          "author_ids": [
+            "person_90f13f0fa1b79b8f1253"
+          ]
+        },
+        {
+          "title": "Revisiting the Structure of Trend Premia: When Diversification Hides Redundancy",
+          "authors": [
+            "Alban ETIENNE"
+          ],
+          "presenter": "Alban ETIENNE",
+          "paper_id": "paper_b405c87e7d80d7c6d29c",
+          "author_ids": [
+            "person_5c71c150dcc0454e716d"
+          ]
+        },
+        {
+          "title": "Industry-Level Sentiment and Stock Returns",
+          "authors": [
+            "Thi Thuy Trang TRUONG"
+          ],
+          "presenter": "Thi Thuy Trang TRUONG",
+          "paper_id": "paper_14b260c8ff3a8e3291d1",
+          "author_ids": [
+            "person_f01f30001ec9652161cc"
+          ]
+        },
+        {
+          "title": "Retirement Accumulation Strategies with Real Assets and Inflation Risk",
+          "authors": [
+            "Thierry RONCALLI"
+          ],
+          "presenter": "Thierry RONCALLI",
+          "paper_id": "paper_5c3472ff54c59c2c9ce3",
+          "author_ids": [
+            "person_e0a4f6c568567fc266fa"
+          ]
+        },
+        {
+          "title": "Lifting the Double Hidden Risk: Toward a Self-Organizing Review of Climate Physical Risks Financial Impact Models",
+          "authors": [
+            "Paul VIGNERON"
+          ],
+          "presenter": "Paul VIGNERON",
+          "paper_id": "paper_7b34e5492bc7c2f4dd36",
+          "author_ids": [
+            "person_c1b280708e2e98c699c0"
+          ]
+        }
+      ],
+      "date": "2026-03-30",
+      "session_id": "session_b5c9c3d16180aba429a0"
+    },
+    {
+      "session_title": "Plenary Session II - Climate Risk and US Systemic Stability",
+      "papers": [
+        {
+          "title": "How Climate Risk Shapes US Systemic Stability Through Syndicated Lendings",
+          "authors": [
+            "Monica BILLIO"
+          ],
+          "presenter": "Monica BILLIO",
+          "paper_id": "paper_548e7efd3673fe5d53b3",
+          "author_ids": [
+            "person_2e2a5c44795768079f4e"
+          ]
+        }
+      ],
+      "chair": "Laurent CLERC, Banque de France",
+      "date": "2026-03-31",
+      "session_id": "session_e51b0215d7cc21ef5f4e"
+    },
+    {
+      "session_title": "Plenary Session III - AI and the Integrity of Knowledge",
+      "papers": [
+        {
+          "title": "AI and the Integrity of Knowledge",
+          "authors": [
+            "Markus LEIPPOLD"
+          ],
+          "presenter": "Markus LEIPPOLD",
+          "paper_id": "paper_edef78d807632445901a",
+          "author_ids": [
+            "person_b43da9b3d8f2cfa24ce5"
+          ]
+        }
+      ],
+      "chair": "Marie-Anne BARBAT LAYANI, AMF",
+      "date": "2026-03-31",
+      "session_id": "session_c3897e2b5517792cac8b"
+    }
+  ],
+  "participants": [
+    {
+      "name": ",David STYLE",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Credit Worthiness and Portfolio Stress Testing in a Hotter World Transitioning to Net Zero"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_662b3b4f7082fad6e758"
+    },
+    {
+      "name": "Alban ETIENNE",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Revisiting the Structure of Trend Premia: When Diversification Hides Redundancy"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_5c71c150dcc0454e716d"
+    },
+    {
+      "name": "Alexis DIRER",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Algorithmic Transparency and Portfolio Choices: Field Evidence"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_32d4cbe42f823d211bc2"
+    },
+    {
+      "name": "Arthur BEDDOCK",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Belief Skewness in the Stock Market"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_1204274912db1f978f8a"
+    },
+    {
+      "name": "Arthur THOMAS",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Prediction of Bubbles in Presence of Stable Aggregates Moving Averages",
+        "Tail-Aware Density Forecasting of Locally Explosive Time Series: A Neural Network Approach"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_67a3e6021c17842547c3"
+    },
+    {
+      "name": "Bastien BAUDE",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Optimal Execution on Uniswap v2/v3 Under Transient Price Impact"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_b64e53871eef86a845bc"
+    },
+    {
+      "name": "Bich-Liên DOAN",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Leveraging Self-Supervised Learning for Fraud Detection in Tabular Data"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_a20bd2c348b955e58126"
+    },
+    {
+      "name": "Borui QIU",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Anatomy of Decarbonizing firms"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_c3ba13ea9a643c97377c"
+    },
+    {
+      "name": "Béatrice BOULU-RESHEF",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Algorithmic Transparency and Portfolio Choices: Field Evidence"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_9c2a5aabee6baf117cc7"
+    },
+    {
+      "name": "Christian BONGIORNO",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "End-to-End Large Portfolio Optimization for Variance Minimization with Neural Networks through Covariance Cleaning"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_16b0ecb029e45b8acf0e"
+    },
+    {
+      "name": "Christian GOURIEROUX",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Forecast Relative Error Decomposition with an Application to Cyber Risk"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_98ec6c7a408b92161d7f"
+    },
+    {
+      "name": "Dale ROSENTHAL",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Liquid Factor Models"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_c578f5b2f8702a042421"
+    },
+    {
+      "name": "Damien CHALLET",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Higher-Order Moment Shrinkage for Risk Assessment"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_bc9b70ffc4b9d1cb07f8"
+    },
+    {
+      "name": "Daniel FINNAN",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Cross-Exchange Liquidity Dynamics: Decentralized and Centralized Crypto Platforms During the US Banking Crisis"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_9c9236929aceecfb3a6f"
+    },
+    {
+      "name": "Dounia ESSAKET",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Recalibration Conundrum: Hedging Valuation Adjustment for Callable Claims"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_035cff57688473956947"
+    },
+    {
+      "name": "Efstratios MANOLAKIS",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Physics-Informed Singular-Value Learning for Cross-Covariances Forecasting in Financial Markets"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_500cfbb07d066ee6e25b"
+    },
+    {
+      "name": "Elena DUMITRESCU",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Tail-Aware Density Forecasting of Locally Explosive Time Series: A Neural Network Approach"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_c76bdffcf77d7e1a2bc3"
+    },
+    {
+      "name": "Erwan LESAOUT",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Traded-Coordinate Diagnostics for Hedging Feedback"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_a7d411f32a956f664742"
+    },
+    {
+      "name": "Fangyuan ZHANG",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Quantifying Climate Risk Premia"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_c437b2fb1e45cb45be51"
+    },
+    {
+      "name": "Florent ROUXELIN",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Instant Liquidity, Latent Risk"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_3d0864a298ff8c1cbb79"
+    },
+    {
+      "name": "Florian WEIGERT",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "In Search of Seasonality in Intraday and Overnight Option Returns"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_5daf2e7c4bcfb1a4adae"
+    },
+    {
+      "name": "Gabriel OREGGIONI,Toivo MILLER",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Credit Worthiness and Portfolio Stress Testing in a Hotter World Transitioning to Net Zero"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_98fb54d045bdee154da5"
+    },
+    {
+      "name": "Gaoyue GUO",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Systemic Robustness: a Mean-Field Particle System Approach"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_83982db218b75e1c7688"
+    },
+    {
+      "name": "Giovanna NICODANO",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Complex Organizations, Leverage and Interest Rates"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_88fbff022cbd835e6444"
+    },
+    {
+      "name": "Gong CHENG",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Sovereign Green Bonds: a Catalyst for Sustainable Debt Market Development?"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_88dfa105552e9b423107"
+    },
+    {
+      "name": "Grégoire SZYMANSKI",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Trading with Market Resistance and Concave Price Impact"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_2a0859a53227f66f63d2"
+    },
+    {
+      "name": "Hamza EL KHALLOUFI",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Leveraged Positions on Decentralised Lending Platforms"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_4be85c093b572e77a523"
+    },
+    {
+      "name": "Harris BUCHANAN",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "E-TRENDS: Enhanced LSTM Trend Forecasting for Equities"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_90f13f0fa1b79b8f1253"
+    },
+    {
+      "name": "Huyen NGUYEN",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Vulnerability and Contagion in the US Equity Mutual Funds"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_db1aaf1b6d39edd2b007"
+    },
+    {
+      "name": "Imtiaz UL HAQC",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Beyond Green Claims: The Market Value of Credibility in Sustainability-Linked Bonds"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_2c6d4e962e5ff1d2e447"
+    },
+    {
+      "name": "Ioane MUNI TOKE",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Optimal Execution on Uniswap v2/v3 Under Transient Price Impact"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_4638509e041e3bb6f11c"
+    },
+    {
+      "name": "Iryna VERYZHENKO",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Cross-Exchange Liquidity Dynamics: Decentralized and Centralized Crypto Platforms During the US Banking Crisis"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_f10b77da724cbc1ad891"
+    },
+    {
+      "name": "Jiali XU",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Risk Factor, Risk Premium and Black-Litterman Model"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_6d36a50ac57d8647c7e7"
+    },
+    {
+      "name": "José Lucas DE MELO COSTA",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Leveraging Self-Supervised Learning for Fraud Detection in Tabular Data"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_209d585003268f00c5b4"
+    },
+    {
+      "name": "Jérémy LEYMARIE",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Joint Backtesting Procedure for Systemic Risk Measures"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_24ae6a40c2b47c2a867f"
+    },
+    {
+      "name": "Lionel MELIN",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Quantifying Climate Risk Premia",
+        "Instant Liquidity, Latent Risk"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_54fe513271cc36837e47"
+    },
+    {
+      "name": "Lionel SOPGOUI",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "A Stochastic SIR Model for Cyber Contagion: Application to Granular Growth of Firms and to Insurance Portfolio"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_f9e66ecd9fee471b2647"
+    },
+    {
+      "name": "Luca REGIS",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Complex Organizations, Leverage and Interest Rates"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_8669661408f5f00e6fa9"
+    },
+    {
+      "name": "Mathis GUENET",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "A Causal Approach To Forecasting Central Bank Decisions"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_870366e7053a800aa0ca"
+    },
+    {
+      "name": "Mathis MOERKE",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "In Search of Seasonality in Intraday and Overnight Option Returns"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_4e75bd7e0eb9eebe4449"
+    },
+    {
+      "name": "Michel FABI",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Delegated Control, Agency Conflicts and Endogenous Governance Cycles in Token-Based Platforms"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_6ffb00ce69ed492f2cbc"
+    },
+    {
+      "name": "Mohammed AHNOUCH",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Traded-Coordinate Diagnostics for Hedging Feedback"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_1546a34679d0b773ddfb"
+    },
+    {
+      "name": "Natasha ABOU RJAILY",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Risk Factor, Risk Premium and Black-Litterman Model"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_a0de0bbae663bf686c1f"
+    },
+    {
+      "name": "Nathan DE CARVALHO",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Trading with Market Resistance and Concave Price Impact"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_8257a26cf43461682919"
+    },
+    {
+      "name": "Paul KAREHNKE",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Belief Skewness in the Stock Market"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_c9c4a23561828c00114b"
+    },
+    {
+      "name": "Paul RUELLOUX",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Higher-Order Moment Shrinkage for Risk Assessment"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_d0bbf050c4484eb2f7c9"
+    },
+    {
+      "name": "Paul VIGNERON",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Lifting the Double Hidden Risk: Toward a Self-Organizing Review of Climate Physical Risks Financial Impact Models"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_c1b280708e2e98c699c0"
+    },
+    {
+      "name": "Quentin LAJAUNIE",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Stress Testing Credit Portfolios under Geopolitical Risk"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_8835dcfebe2c7e792ac5"
+    },
+    {
+      "name": "Quinlan LEE",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Forecast Relative Error Decomposition with an Application to Cyber Risk"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_424b01f9fd224153ae5a"
+    },
+    {
+      "name": "Romain PERCHET",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Multi-Asset Portfolios with Active and Passive Funds - a Robust Optimization Framework"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_9c0bb706038e5405c9f4"
+    },
+    {
+      "name": "Romain ROSSELLO",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Delegated Control, Agency Conflicts and Endogenous Governance Cycles in Token-Based Platforms"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_51104023306ddc6e3857"
+    },
+    {
+      "name": "Roman MATKOVSKYY",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Financial Advice Behavior: Humans versus AI"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_125bf0ab25c55baa1530"
+    },
+    {
+      "name": "Rosario N. MANTEGNA",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Physics-Informed Singular-Value Learning for Cross-Covariances Forecasting in Financial Markets"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_d0f223f17e3f97a9b1a8"
+    },
+    {
+      "name": "Rosario NUNZIO MANTEGNA",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "End-to-End Large Portfolio Optimization for Variance Minimization with Neural Networks through Covariance Cleaning"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_011ab91068c3020b8b24"
+    },
+    {
+      "name": "Sergio PULIDO",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Optimal Execution under Liquidity Uncertainty"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_cd71c9554ff2b2c672ad"
+    },
+    {
+      "name": "Stéphane CREPEY",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "The Recalibration Conundrum: Hedging Valuation Adjustment for Callable Claims"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_74c449e380e054dacb03"
+    },
+    {
+      "name": "Suwan (Cheng) LONG",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Beyond Green Claims: The Market Value of Credibility in Sustainability-Linked Bonds"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_df454a6a47ef9f9e0b2d"
+    },
+    {
+      "name": "Sébastien FRIES",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Prediction of Bubbles in Presence of Stable Aggregates Moving Averages"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_99b61dd4790bae5974d0"
+    },
+    {
+      "name": "Thi Thuy Trang TRUONG",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Industry-Level Sentiment and Stock Returns"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_f01f30001ec9652161cc"
+    },
+    {
+      "name": "Thierry RONCALLI",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "A Framework for Structuring a Blended Finance Fund",
+        "Retirement Accumulation Strategies with Real Assets and Inflation Risk"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_e0a4f6c568567fc266fa"
+    },
+    {
+      "name": "Thomas GIROUX",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "The Anatomy of Decarbonizing firms"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_015251b66b6be48ee42d"
+    },
+    {
+      "name": "Tristan JOURDE,Martin SAILLARD and Floris VAN DIJK",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "LRISK: Systemic Liquidity Risk in Mutual Funds"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_1e1ff747272c409cf7b4"
+    },
+    {
+      "name": "Vincent DANOS",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Leveraged Positions on Decentralised Lending Platforms"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_0d6e93b49faf26746fed"
+    },
+    {
+      "name": "Yadh HAFSI",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Optimal Execution under Liquidity Uncertainty"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_bf9d11413d87524ec3b7"
+    },
+    {
+      "name": "Ylva BAECKSTRÖM",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Financial Advice Behavior: Humans versus AI"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_4255202e8cdca64284f6"
+    },
+    {
+      "name": "Yoann PULL",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Stress Testing Credit Portfolios under Geopolitical Risk"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_4ecffd22e967529ba459"
+    },
+    {
+      "name": "Youssef OUAZZANI CHAHDI",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "A Unified Theory for Volume, Impact, and Volatility"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_48e907142b377f6037fa"
+    },
+    {
+      "name": "Yujian CHEN",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Joint Backtesting Procedure for Systemic Risk Measures"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_a8410815a3b1140d4c49"
+    },
+    {
+      "name": "Yujun HUANG",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Strategic Asset Allocation Under Global Warming"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_61197ad9be5798e43f39"
+    },
+    {
+      "name": "Yuming Paul ZHANG",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Systemic Robustness: a Mean-Field Particle System Approach"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_582082b1450275edbd4f"
+    },
+    {
+      "name": "Matteo IACOVIELLO",
+      "institution": "Federal Reserve Bank",
+      "is_presenter": true,
+      "papers": [
+        "Measuring Geopolitical Risk using Artificial Intelligence"
+      ],
+      "institution_raw": "Federal Reserve Bank",
+      "institutions": [
+        "Federal Reserve Bank"
+      ],
+      "institution_ids": [
+        "inst_81d03f2c6b8e10ea4ce6"
+      ],
+      "person_id": "person_427c25426886352e7102"
+    }
+  ]
+}

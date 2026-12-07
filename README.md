@@ -1,104 +1,121 @@
-# Economics Conference Data Pipeline
+# econ-conf — economics conference presentation tracker
 
-Scrape, normalize, and build a structured dataset of 44+ economics and finance conferences worldwide.
+**Role of this file:** project overview, quick start and documentation map. The
+detailed target and acceptance model are in `PROJECT_GOAL.md`; live task status is in
+`TODO.md`; technical design and schema are in `docs/spec.md`.
 
-## Dataset: `ALL_CONFERENCES_2026.json`
+## What it does
 
-```json
-{
-  "ECB": {
-    "conference_name": "European Central Bank Annual Research Conference",
-    "year": 2026,
-    "participants": [
-      {
-        "name": "Christine Lagarde",
-        "institutions": ["European Central Bank"],
-        "papers": ["Monetary Policy in a Changing World"],
-        "sessions": ["Keynote Address"]
-      }
-    ]
-  }
-}
-```
+Answer, for an institution and a year:
 
-- **34 conferences** with participant data (44 tracked, 10 pending scrape)
-- **~11,800 participant entries** grouped by conference
-- **Multi-affiliation support**: `["Harvard University", "NBER"]`
-- **Homonym-safe**: each `(name, conference)` is a separate entry
-- **~2,600 normalized institution names**
+> Which papers did researchers affiliated with institution X present at tracked
+> economics conferences, and where?
 
-## Project Structure
+The read-only app returns conference edition, session, paper, authors and
+affiliations. The engineering value is the pipeline behind it: every record is
+traceable to captured source bytes, rebuilds are replayable, and heterogeneous
+program formats are normalised into one append-only schema.
 
-```
-econ-conf/
-├── econ_conf/             # Python package
-│   ├── normalize/         # Institution name normalization
-│   │   ├── institutions.py    # normalize_institution(), split_affiliations()
-│   │   ├── canonical_map.py   # 150+ manual institution mappings
-│   │   └── abbreviations.py   # ECB → European Central Bank, etc.
-│   ├── build/             # Dataset builders
-│   │   └── json_builder.py    # Build ALL_CONFERENCES_2026.json
-│   ├── pipeline/          # Scraping orchestration
-│   │   ├── master.py          # Master pipeline (single or --all)
-│   │   └── newsletter.py      # ECB Central Bank Research Pulse
-│   ├── scrapers/          # Platform-specific scrapers
-│   │   ├── conftool.py, sciencesconf.py, drupal.py, ...
-│   ├── utils/             # Google Drive/Sheets API, schema validation
-│   └── config.py          # Conference registry (44 conferences)
-├── data/
-│   ├── conferences/       # Per-conference folders (data.json + scraper)
-│   └── outputs/           # Built JSON files
-├── scripts/               # Convenience scripts
-├── Makefile
-└── pyproject.toml
-```
+Primary users are academic and institutional economists; the first pilot users are
+the owner's colleagues.
 
-## Quick Start
+## Status at a glance (2026-12-07)
+
+- **54 registered editions:** 52 `extracted`, 0 `collected`, 2 `gone`.
+- **9,125 papers**, 2,673 sessions and 18,624 author rows in SQLite.
+- **17,081 non-empty affiliation occurrences**, all resolved to a current match;
+  1,543 author rows have no affiliation in the source.
+- **19,264 current matches:** 18,945 `auto` and 319 `review` (122 distinct strings);
+  1,584 ROR-matched and 1,168 local-unmatched institutions are kept rather than
+  guessed.
+- **8 CSV tables + `manifest.json`** exported (incl. `paper_jel.csv`); the current
+  manifest contains 72,414 rows and matches the final database.
+- **All 9,125 papers are JEL-classified by the model** (9,007 `typesafe-ai/jev`,
+  118 `pplx-decider-v1.3`); no rule-based placeholder codes remain.
+- **Production bundle in `data/serve/`:** Supabase PostgreSQL schema + COPY data,
+  pre-computed JSON and static HTML for the CDN (`make serve-build`, ADR-030).
+- Remaining work and owner inputs are listed in `TODO.md`.
+
+The database is the authority for edition status, not the status column in
+`registry/conferences.yaml`; use `make status-report` to reconcile.
+
+## Quick start
 
 ```bash
-# Install
-pip install -e .
-
-# Build the full JSON from the CSV
-make build
-
-# Or directly
-python -m econ_conf.build.json_builder
-
-# Normalize a single institution name
-python -c "
-from econ_conf.normalize.institutions import normalize_institution
-print(normalize_institution('Federal Reserve Board, USA'))
-# → Federal Reserve Bank
-"
+make install     # create .venv and install dev extras
+make verify      # full project gate (lint, tests, build, coverage, all stage checks)
+make app         # optional: launch the read-only Streamlit app
 ```
 
-## Adding a New Conference
+The app expects a populated `data/conferences.sqlite`. A fresh clone is checked with
+`make install && make verify`; the test suite is offline and does not require network
+access.
 
-1. Add entry to `econ_conf/config.py` (`CONFERENCES_2026` dict)
-2. Create `data/conferences/<folder>/` with scraper script + data.json
-3. Run `python -m econ_conf.pipeline.master <SHORT_KEY>`
-4. Rebuild: `make build`
+## Documentation map
 
-## Normalization Pipeline
+| File | Use it for |
+|---|---|
+| `README.md` | This entry point: what the project is, quick start, where everything lives. |
+| `PROJECT_GOAL.md` | The vision, scope, delivery phases, acceptance model and definition of done. |
+| `TODO.md` | The only live progress list: what is done, active, blocked and next. |
+| `CLAUDE.md` | Working card for coding agents: commands, boundaries, conventions, pitfalls. |
+| `docs/spec.md` | Technical contract: architecture, schema, storage, stage interfaces. |
+| `docs/serve.md` | Production serving: Supabase PostgreSQL, pre-computed JSON/HTML. |
+| `docs/decisions.md` | Architecture decision log (ADR-001…ADR-025) and owner decisions. |
+| `docs/ror-validation-2026-12-06.md` | Random ROR matching audit and corrected cases. |
+| `<package>/README.md` | Short contract for `schema/`, `collect/`, `extract/`, `normalize/`, `app/`. |
+| `legacy/README.md` | What the frozen pre-refactor code contains and why it is read-only. |
 
-Institution names go through:
-1. **Diacritic stripping**: é → e, ü → u
-2. **Abbreviation expansion**: ECB → European Central Bank, MIT → MIT
-3. **Pattern cleaning**: trailing punctuation, double spaces, country suffixes
-4. **Canonical mapping**: 150+ hand-curated rules (Fed Board → Federal Reserve Bank; Università Bocconi → Bocconi University)
-5. **Affiliation splitting**: "Harvard University and NBER" → ["Harvard University", "NBER"]; "MIT; NBER" → ["MIT", "NBER"]
+Read order for a new session: `PROJECT_GOAL.md` → `TODO.md` → `CLAUDE.md` → the
+package README for the code you will touch.
 
-## Coverage
+## Repository layout
 
-| Status | Count |
-|--------|-------|
-| Complete (participants + sessions) | 30 |
-| Participants only | 2 |
-| Sessions only | 2 |
-| Not yet scraped | 10 |
-| **Total tracked** | **44** |
+```
+registry/   conferences.yaml: the sole human-editable conference list
+schema/     data model, migrations, views, CSV export
+collect/    download and archive raw sources (network boundary)
+extract/    raw files -> sessions, papers and authors (offline)
+normalize/  raw affiliations -> ROR or flagged local institutions (offline)
+app/        read-only Streamlit interface and query layer
+serve/      production build: PostgreSQL schema, pre-computed JSON and static HTML
+data/       raw archive, SQLite DB, program copies, exports (not versioned)
+tests/      unit/integration tests and frozen baseline fixtures
+docs/       spec, decision log and focused reports
+legacy/     frozen pre-refactor implementation (read-only reference)
+```
 
-## Related
+## Why are there several `README.md` files?
 
-- [econ-conf-search](https://github.com/clawbot-chaumont/econ-conf-search) — React frontend for browsing the data
+There is only **one top-level project README** (this file). The other
+`README.md` files are intentionally local:
+
+- `schema/`, `collect/`, `extract/`, `normalize/` and `app/` each document that
+  package's contract, acceptance criteria and commands;
+- `registry/README.md` documents how to edit conference metadata;
+- `legacy/README.md` explains the frozen snapshot and what not to run.
+
+Generated cache files such as `.pytest_cache/README.md` are not project
+documentation; they are gitignored and safe to delete.
+
+They are not alternative project plans and must not restate the roadmap. Project-level
+direction belongs in `PROJECT_GOAL.md`, live status in `TODO.md`, and agent procedure
+in `CLAUDE.md`.
+
+## Data and outputs
+
+- `data/raw/<edition>/` — immutable, content-addressed source bytes plus metadata.
+- `data/programs/<edition>/` — readable program PDFs and sidecars.
+- `data/conferences.sqlite` — the local database (WAL mode; read-only for the app).
+- `data/exports/` — seven CSV tables and a hashed `manifest.json`.
+- `data/conferences/` — frozen legacy per-conference output, used as reference only.
+
+All generated data is local and gitignored. The versioned sources of truth are
+`registry/conferences.yaml`, `schema/migrations/`, the code and the tests.
+
+## Scope boundary
+
+V0 is local-only and single-user-friendly: SQLite, CSV export and a minimal Streamlit
+page with an optional shared password. Accounts, payments, scheduled crawls, cloud
+sync, LLM-dependent matching and a production front end are out of scope until the
+owner asks for V1. See `PROJECT_GOAL.md` for the current delivery phases.

@@ -1,0 +1,18 @@
+{
+  "run_id": "2026-09-14T221222.997658Z",
+  "conference": "SSFMR",
+  "source_url": "https://www.fmpm.ch/sgf-conference/",
+  "retrieved_at": "2026-09-14T22:12:22.997658+00:00",
+  "scraper_succeeded": true,
+  "status": "published",
+  "quality_score": 85,
+  "reasons": [],
+  "sha256": "cee6a412d5b2b0e5748cd23f968fa7378725e80ca421f5cd998e09afd5671e61",
+  "files": [],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/ssfmr2026/raw/2026-09-14T221222.997658Z/source.json",
+    "parsed": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/ssfmr2026/parsed/2026-09-14T221222.997658Z/data.json",
+    "normalized": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/ssfmr2026/normalized/data.json",
+    "published": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/ssfmr2026/published/data.json"
+  }
+}

@@ -1,0 +1,1009 @@
+{
+  "conference": {
+    "name": "National Bank of Belgium Biennial International Research Conference",
+    "short_name": "NBB",
+    "year": 2026,
+    "start_date": "2026-10-08",
+    "end_date": "2026-10-09",
+    "location": "Brussels, Belgium",
+    "conference_id": "nbb-2026"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-06T01:30:18.225646+00:00",
+    "source_url": "https://www.nbb.be/doc/ts/enterprise/conferences/colloquium-2026/conference_2026_programme.pdf",
+    "program_available": true,
+    "program_type": "pdf_programme",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.program_suite",
+      "extractor_version": "0.1.0",
+      "sessions": 5,
+      "papers": 13,
+      "participants": 35,
+      "affiliation_coverage": 0.9143
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "Public debt dynamics",
+      "papers": [
+        {
+          "title": "The fiscal-monetary consequences of the U.S. war on COVID and its aftermath",
+          "authors": [
+            "George Hall"
+          ],
+          "author_ids": [
+            "person_5568b12bb0286c5c0287"
+          ],
+          "author_institutions": {
+            "George Hall": [
+              "Brandeis University"
+            ]
+          },
+          "presenter": "George Hall",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_ccfddd428e9f4b598948",
+          "time": "10:00 - None"
+        },
+        {
+          "title": "A new decomposition of public debt dynamics in the euro area",
+          "authors": [
+            "Leonardo Iania",
+            "Jef Boeckx",
+            "Joris Wauters"
+          ],
+          "author_ids": [
+            "person_a0ee2180f3c22dfc8384",
+            "person_c9a3a0475de492cd5ad2",
+            "person_be30902a3ee436562187"
+          ],
+          "author_institutions": {
+            "Leonardo Iania": [
+              "UCLouvain"
+            ],
+            "Jef Boeckx": [],
+            "Joris Wauters": [
+              "National Bank of Belgium"
+            ]
+          },
+          "presenter": "Leonardo Iania",
+          "discussant": "Andreea Liliana Vladu",
+          "discussant_institutions": [
+            "European Central Bank"
+          ],
+          "paper_id": "paper_3592ace908f340be5b45",
+          "time": "11:30 - None"
+        },
+        {
+          "title": "Debt maturity, term premia, and fiscal inflation",
+          "authors": [
+            "Artur Doshchyn",
+            "Martin Ellison",
+            "Rigas Oikonomou"
+          ],
+          "author_ids": [
+            "person_d6a59bbfe7aee2a046e5",
+            "person_daf90b3e0cb3b5e6dd92",
+            "person_a749105f4e8ff0ecd64c"
+          ],
+          "author_institutions": {
+            "Artur Doshchyn": [
+              "University of Bristol"
+            ],
+            "Martin Ellison": [
+              "University of Oxford"
+            ],
+            "Rigas Oikonomou": [
+              "UCLouvain & University of Surrey"
+            ]
+          },
+          "presenter": "Artur Doshchyn",
+          "discussant": "Stéphane Dupraz",
+          "discussant_institutions": [
+            "Banque de France"
+          ],
+          "paper_id": "paper_4a3a1558f390a31e9871",
+          "time": "12:15 - None"
+        }
+      ],
+      "chair": "Hans Dewachter",
+      "chair_institutions": [
+        "National Bank of Belgium"
+      ],
+      "date": "2026-10-08",
+      "time": "10:00 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_723d6264336049dd6a86"
+    },
+    {
+      "session_title": "Monetary Union",
+      "papers": [
+        {
+          "title": "Taking monetary models to the single market",
+          "authors": [
+            "Giancarlo Corsetti"
+          ],
+          "author_ids": [
+            "person_b44e8361072ef6ca9d0e"
+          ],
+          "author_institutions": {
+            "Giancarlo Corsetti": [
+              "European University Institute"
+            ]
+          },
+          "presenter": "Giancarlo Corsetti",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_37a3461c70a868f3246f",
+          "time": "14:15 - None"
+        },
+        {
+          "title": "More than average – designing monetary policy in a currency union with downward nominal wage rigidity",
+          "authors": [
+            "Michal Kobielarz",
+            "Christian Pröbsting"
+          ],
+          "author_ids": [
+            "person_ec61bf56c468ce1c3e24",
+            "person_a932365426d9cbc3b7d9"
+          ],
+          "author_institutions": {
+            "Michal Kobielarz": [],
+            "Christian Pröbsting": [
+              "KU Leuven"
+            ]
+          },
+          "presenter": "Michal Kobielarz",
+          "discussant": "Benjamin Born",
+          "discussant_institutions": [
+            "University of Bonn"
+          ],
+          "paper_id": "paper_b358c96b222274972135",
+          "time": "15:15 - None"
+        },
+        {
+          "title": "Protecting households from energy shocks: wage indexation and fiscal policy",
+          "authors": [
+            "Charles de Beauffort",
+            "Gregory de Walque",
+            "Thomas Lejeune",
+            "Jolan Mohimont",
+            "Ansgar Rannenberg"
+          ],
+          "author_ids": [
+            "person_7847b30a58bc70a9bc87",
+            "person_f9349e9844c922cf47cc",
+            "person_4e86cddb327029641d34",
+            "person_0199ce10747d145697b3",
+            "person_2ac6669c91f5e6305bd8"
+          ],
+          "author_institutions": {
+            "Charles de Beauffort": [],
+            "Gregory de Walque": [],
+            "Thomas Lejeune": [],
+            "Jolan Mohimont": [
+              "National Bank of Belgium"
+            ],
+            "Ansgar Rannenberg": [
+              "European Central Bank"
+            ]
+          },
+          "presenter": "Charles de Beauffort",
+          "discussant": "Matija Lozej",
+          "discussant_institutions": [
+            "Central Bank of Ireland"
+          ],
+          "paper_id": "paper_0aeb5c90d124066d08a6",
+          "time": "16:30 - None"
+        }
+      ],
+      "chair": "Catherine Fuss",
+      "chair_institutions": [
+        "National Bank of Belgium"
+      ],
+      "date": "2026-10-08",
+      "time": "14:15 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_e004de08bb392cac2e0d"
+    },
+    {
+      "session_title": "Policy Speech",
+      "papers": [
+        {
+          "title": "Policy Speech",
+          "authors": [
+            "Agnès Bénassy-Quéré"
+          ],
+          "author_ids": [
+            "person_cf9644b63699db22fec1"
+          ],
+          "author_institutions": {
+            "Agnès Bénassy-Quéré": [
+              "Deputy governor of the Banque de France"
+            ]
+          },
+          "presenter": "Agnès Bénassy-Quéré",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_98453c81736acf200ceb",
+          "time": "09:00 - None"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-10-09",
+      "time": "09:00 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_6701e6bfbe9695f62fa1"
+    },
+    {
+      "session_title": "Climate change and macroeconomic policies",
+      "papers": [
+        {
+          "title": "The EU carbon border adjustment mechanism: the hope for carbon pricing worldwide?",
+          "authors": [
+            "Catherine Wolfram"
+          ],
+          "author_ids": [
+            "person_a1cb4fe2d833ba1e855d"
+          ],
+          "author_institutions": {
+            "Catherine Wolfram": [
+              "MIT Sloan School of Management"
+            ]
+          },
+          "presenter": "Catherine Wolfram",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_6e3f6b00768a165402e5",
+          "time": "09:30 - None"
+        },
+        {
+          "title": "Energy shocks and the green adoption channel according to E-HANK",
+          "authors": [
+            "Boris Chafwehé",
+            "Francesca Diluiso"
+          ],
+          "author_ids": [
+            "person_f5be8e2f32bf8818fd56",
+            "person_6cc81bca633b008f508c"
+          ],
+          "author_institutions": {
+            "Boris Chafwehé": [
+              "European Commission, DG ECFIN"
+            ],
+            "Francesca Diluiso": [
+              "Bank of England"
+            ]
+          },
+          "presenter": "Boris Chafwehé",
+          "discussant": "Lennard Schlattmann",
+          "discussant_institutions": [
+            "De Nederlandsche Bank"
+          ],
+          "paper_id": "paper_dab5ada3561924bb0fc1",
+          "time": "11:00 - None"
+        },
+        {
+          "title": "The macroeconomics of energy-transition metal bottlenecks",
+          "authors": [
+            "Romain Houssa",
+            "Jolan Mohimont"
+          ],
+          "author_ids": [
+            "person_9efdf1dffbfa80029b58",
+            "person_0199ce10747d145697b3"
+          ],
+          "author_institutions": {
+            "Romain Houssa": [
+              "Université de Namur"
+            ],
+            "Jolan Mohimont": [
+              "National Bank of Belgium"
+            ]
+          },
+          "presenter": "Romain Houssa",
+          "discussant": "Romanos Priftis",
+          "discussant_institutions": [
+            "European Central Bank"
+          ],
+          "paper_id": "paper_33d39731f53a6728f4c5",
+          "time": "11:45 - None"
+        }
+      ],
+      "chair": "Luc Dresse",
+      "chair_institutions": [
+        "National Bank of Belgium"
+      ],
+      "date": "2026-10-09",
+      "time": "09:30 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_2c5e18e1fcb85613e1eb"
+    },
+    {
+      "session_title": "Agent heterogeneity and macroeconomic policies",
+      "papers": [
+        {
+          "title": "Fiscal policy and households’ expectations",
+          "authors": [
+            "Michael Weber"
+          ],
+          "author_ids": [
+            "person_68f7655a00f8ffb70d6c"
+          ],
+          "author_institutions": {
+            "Michael Weber": [
+              "Purdue University & ESMT Berlin"
+            ]
+          },
+          "presenter": "Michael Weber",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_fbb53bd2eb31c39e7953",
+          "time": "14:00 - None"
+        },
+        {
+          "title": "Trade frictions and the small open-economy fiscal multiplier",
+          "authors": [
+            "Charles de Beauffort",
+            "Ansgar Rannenberg"
+          ],
+          "author_ids": [
+            "person_7847b30a58bc70a9bc87",
+            "person_2ac6669c91f5e6305bd8"
+          ],
+          "author_institutions": {
+            "Charles de Beauffort": [
+              "National Bank of Belgium"
+            ],
+            "Ansgar Rannenberg": [
+              "European Central Bank"
+            ]
+          },
+          "presenter": "Charles de Beauffort",
+          "discussant": "Edouard Challe",
+          "discussant_institutions": [
+            "Paris School of Economics"
+          ],
+          "paper_id": "paper_2ccad577250950bb78a7",
+          "time": "15:00 - None"
+        },
+        {
+          "title": "Different unconventional monetary policies, different stories? A HANK perspective",
+          "authors": [
+            "Martin Arazi",
+            "Michael Dobrew",
+            "Antzelos Kyriazis"
+          ],
+          "author_ids": [
+            "person_c73365bd1a5782ae948d",
+            "person_a6a96a7ad7739b66ff6f",
+            "person_acfc7b9659ccf20456fa"
+          ],
+          "author_institutions": {
+            "Martin Arazi": [
+              "Bank of England"
+            ],
+            "Michael Dobrew": [
+              "European Central Bank"
+            ],
+            "Antzelos Kyriazis": [
+              "Franklin Templeton, Yale University"
+            ]
+          },
+          "presenter": "Martin Arazi",
+          "discussant": "Giovanni Lombardo",
+          "discussant_institutions": [
+            "Bank for International Settlements"
+          ],
+          "paper_id": "paper_83960e172ddbed569f6f",
+          "time": "16:15 - None"
+        }
+      ],
+      "chair": "Jef Boeckx",
+      "chair_institutions": [
+        "National Bank of Belgium"
+      ],
+      "date": "2026-10-09",
+      "time": "14:00 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_183fcd025cdf309263ad"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Agnès Bénassy-Quéré",
+      "institution": "Deputy governor of the Banque de France",
+      "is_presenter": true,
+      "papers": [
+        "Policy Speech"
+      ],
+      "institution_raw": "Deputy governor of the Banque de France",
+      "institutions": [
+        "Deputy governor of the Banque de France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_cf9644b63699db22fec1"
+    },
+    {
+      "name": "Andreea Liliana Vladu",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "A new decomposition of public debt dynamics in the euro area"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_69910d4597b649a44e75"
+    },
+    {
+      "name": "Ansgar Rannenberg",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "Protecting households from energy shocks: wage indexation and fiscal policy",
+        "Trade frictions and the small open-economy fiscal multiplier"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_2ac6669c91f5e6305bd8"
+    },
+    {
+      "name": "Antzelos Kyriazis",
+      "institution": "Franklin Templeton, Yale University",
+      "is_presenter": false,
+      "papers": [
+        "Different unconventional monetary policies, different stories? A HANK perspective"
+      ],
+      "institution_raw": "Franklin Templeton, Yale University",
+      "institutions": [
+        "Franklin Templeton, Yale University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_acfc7b9659ccf20456fa"
+    },
+    {
+      "name": "Artur Doshchyn",
+      "institution": "University of Bristol",
+      "is_presenter": true,
+      "papers": [
+        "Debt maturity, term premia, and fiscal inflation"
+      ],
+      "institution_raw": "University of Bristol",
+      "institutions": [
+        "University of Bristol"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d6a59bbfe7aee2a046e5"
+    },
+    {
+      "name": "Benjamin Born",
+      "institution": "University of Bonn",
+      "is_presenter": true,
+      "papers": [
+        "More than average – designing monetary policy in a currency union with downward nominal wage rigidity"
+      ],
+      "institution_raw": "University of Bonn",
+      "institutions": [
+        "University of Bonn"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_f6552eadd44bc3378e8f"
+    },
+    {
+      "name": "Boris Chafwehé",
+      "institution": "European Commission, DG ECFIN",
+      "is_presenter": true,
+      "papers": [
+        "Energy shocks and the green adoption channel according to E-HANK"
+      ],
+      "institution_raw": "European Commission, DG ECFIN",
+      "institutions": [
+        "European Commission, DG ECFIN"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f5be8e2f32bf8818fd56"
+    },
+    {
+      "name": "Catherine Fuss",
+      "institution": "National Bank of Belgium",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "National Bank of Belgium",
+      "institutions": [
+        "National Bank of Belgium"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_85f660ac57ddbbc1f7b9"
+    },
+    {
+      "name": "Catherine Wolfram",
+      "institution": "MIT Sloan School of Management",
+      "is_presenter": true,
+      "papers": [
+        "The EU carbon border adjustment mechanism: the hope for carbon pricing worldwide?"
+      ],
+      "institution_raw": "MIT Sloan School of Management",
+      "institutions": [
+        "MIT Sloan School of Management"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_a1cb4fe2d833ba1e855d"
+    },
+    {
+      "name": "Charles de Beauffort",
+      "institution": "National Bank of Belgium",
+      "is_presenter": true,
+      "papers": [
+        "Protecting households from energy shocks: wage indexation and fiscal policy",
+        "Trade frictions and the small open-economy fiscal multiplier"
+      ],
+      "institution_raw": "National Bank of Belgium",
+      "institutions": [
+        "National Bank of Belgium"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_7847b30a58bc70a9bc87"
+    },
+    {
+      "name": "Christian Pröbsting",
+      "institution": "KU Leuven",
+      "is_presenter": false,
+      "papers": [
+        "More than average – designing monetary policy in a currency union with downward nominal wage rigidity"
+      ],
+      "institution_raw": "KU Leuven",
+      "institutions": [
+        "KU Leuven"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_a932365426d9cbc3b7d9"
+    },
+    {
+      "name": "Edouard Challe",
+      "institution": "Paris School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Trade frictions and the small open-economy fiscal multiplier"
+      ],
+      "institution_raw": "Paris School of Economics",
+      "institutions": [
+        "Paris School of Economics"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_dc950ed3f1d37a07d03c"
+    },
+    {
+      "name": "Francesca Diluiso",
+      "institution": "Bank of England",
+      "is_presenter": false,
+      "papers": [
+        "Energy shocks and the green adoption channel according to E-HANK"
+      ],
+      "institution_raw": "Bank of England",
+      "institutions": [
+        "Bank of England"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_6cc81bca633b008f508c"
+    },
+    {
+      "name": "George Hall",
+      "institution": "Brandeis University",
+      "is_presenter": true,
+      "papers": [
+        "The fiscal-monetary consequences of the U.S. war on COVID and its aftermath"
+      ],
+      "institution_raw": "Brandeis University",
+      "institutions": [
+        "Brandeis University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_5568b12bb0286c5c0287"
+    },
+    {
+      "name": "Giancarlo Corsetti",
+      "institution": "European University Institute",
+      "is_presenter": true,
+      "papers": [
+        "Taking monetary models to the single market"
+      ],
+      "institution_raw": "European University Institute",
+      "institutions": [
+        "European University Institute"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_b44e8361072ef6ca9d0e"
+    },
+    {
+      "name": "Giovanni Lombardo",
+      "institution": "Bank for International Settlements",
+      "is_presenter": true,
+      "papers": [
+        "Different unconventional monetary policies, different stories? A HANK perspective"
+      ],
+      "institution_raw": "Bank for International Settlements",
+      "institutions": [
+        "Bank for International Settlements"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_f503cb873b10eaba7bc9"
+    },
+    {
+      "name": "Gregory de Walque",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Protecting households from energy shocks: wage indexation and fiscal policy"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_f9349e9844c922cf47cc"
+    },
+    {
+      "name": "Hans Dewachter",
+      "institution": "National Bank of Belgium",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "National Bank of Belgium",
+      "institutions": [
+        "National Bank of Belgium"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_239b1694291d552b3408"
+    },
+    {
+      "name": "Jef Boeckx",
+      "institution": "National Bank of Belgium",
+      "is_presenter": true,
+      "papers": [
+        "A new decomposition of public debt dynamics in the euro area"
+      ],
+      "institution_raw": "National Bank of Belgium",
+      "institutions": [
+        "National Bank of Belgium"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author",
+        "chair"
+      ],
+      "person_id": "person_c9a3a0475de492cd5ad2"
+    },
+    {
+      "name": "Jolan Mohimont",
+      "institution": "National Bank of Belgium",
+      "is_presenter": false,
+      "papers": [
+        "Protecting households from energy shocks: wage indexation and fiscal policy",
+        "The macroeconomics of energy-transition metal bottlenecks"
+      ],
+      "institution_raw": "National Bank of Belgium",
+      "institutions": [
+        "National Bank of Belgium"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_0199ce10747d145697b3"
+    },
+    {
+      "name": "Joris Wauters",
+      "institution": "National Bank of Belgium",
+      "is_presenter": false,
+      "papers": [
+        "A new decomposition of public debt dynamics in the euro area"
+      ],
+      "institution_raw": "National Bank of Belgium",
+      "institutions": [
+        "National Bank of Belgium"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_be30902a3ee436562187"
+    },
+    {
+      "name": "Lennard Schlattmann",
+      "institution": "De Nederlandsche Bank",
+      "is_presenter": true,
+      "papers": [
+        "Energy shocks and the green adoption channel according to E-HANK"
+      ],
+      "institution_raw": "De Nederlandsche Bank",
+      "institutions": [
+        "De Nederlandsche Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_c3284a443e6983fb4c69"
+    },
+    {
+      "name": "Leonardo Iania",
+      "institution": "UCLouvain",
+      "is_presenter": true,
+      "papers": [
+        "A new decomposition of public debt dynamics in the euro area"
+      ],
+      "institution_raw": "UCLouvain",
+      "institutions": [
+        "UCLouvain"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_a0ee2180f3c22dfc8384"
+    },
+    {
+      "name": "Luc Dresse",
+      "institution": "National Bank of Belgium",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "National Bank of Belgium",
+      "institutions": [
+        "National Bank of Belgium"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_040ce88ee07546dad739"
+    },
+    {
+      "name": "Martin Arazi",
+      "institution": "Bank of England",
+      "is_presenter": true,
+      "papers": [
+        "Different unconventional monetary policies, different stories? A HANK perspective"
+      ],
+      "institution_raw": "Bank of England",
+      "institutions": [
+        "Bank of England"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_c73365bd1a5782ae948d"
+    },
+    {
+      "name": "Martin Ellison",
+      "institution": "University of Oxford",
+      "is_presenter": false,
+      "papers": [
+        "Debt maturity, term premia, and fiscal inflation"
+      ],
+      "institution_raw": "University of Oxford",
+      "institutions": [
+        "University of Oxford"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_daf90b3e0cb3b5e6dd92"
+    },
+    {
+      "name": "Matija Lozej",
+      "institution": "Central Bank of Ireland",
+      "is_presenter": true,
+      "papers": [
+        "Protecting households from energy shocks: wage indexation and fiscal policy"
+      ],
+      "institution_raw": "Central Bank of Ireland",
+      "institutions": [
+        "Central Bank of Ireland"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_40ab264488c327ea1776"
+    },
+    {
+      "name": "Michael Dobrew",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "Different unconventional monetary policies, different stories? A HANK perspective"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_a6a96a7ad7739b66ff6f"
+    },
+    {
+      "name": "Michael Weber",
+      "institution": "Purdue University & ESMT Berlin",
+      "is_presenter": true,
+      "papers": [
+        "Fiscal policy and households’ expectations"
+      ],
+      "institution_raw": "Purdue University & ESMT Berlin",
+      "institutions": [
+        "Purdue University & ESMT Berlin"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_68f7655a00f8ffb70d6c"
+    },
+    {
+      "name": "Michal Kobielarz",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "More than average – designing monetary policy in a currency union with downward nominal wage rigidity"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ec61bf56c468ce1c3e24"
+    },
+    {
+      "name": "Rigas Oikonomou",
+      "institution": "UCLouvain & University of Surrey",
+      "is_presenter": false,
+      "papers": [
+        "Debt maturity, term premia, and fiscal inflation"
+      ],
+      "institution_raw": "UCLouvain & University of Surrey",
+      "institutions": [
+        "UCLouvain & University of Surrey"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_a749105f4e8ff0ecd64c"
+    },
+    {
+      "name": "Romain Houssa",
+      "institution": "Université de Namur",
+      "is_presenter": true,
+      "papers": [
+        "The macroeconomics of energy-transition metal bottlenecks"
+      ],
+      "institution_raw": "Université de Namur",
+      "institutions": [
+        "Université de Namur"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_9efdf1dffbfa80029b58"
+    },
+    {
+      "name": "Romanos Priftis",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "The macroeconomics of energy-transition metal bottlenecks"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_8cf2356c1b563d00dc41"
+    },
+    {
+      "name": "Stéphane Dupraz",
+      "institution": "Banque de France",
+      "is_presenter": true,
+      "papers": [
+        "Debt maturity, term premia, and fiscal inflation"
+      ],
+      "institution_raw": "Banque de France",
+      "institutions": [
+        "Banque de France"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_14f2f5563371a45e4c1a"
+    },
+    {
+      "name": "Thomas Lejeune",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Protecting households from energy shocks: wage indexation and fiscal policy"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_4e86cddb327029641d34"
+    }
+  ]
+}

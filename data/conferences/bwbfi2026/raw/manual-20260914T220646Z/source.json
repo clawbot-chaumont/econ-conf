@@ -1,0 +1,710 @@
+{
+  "conference": {
+    "name": "9th Bristol Workshop on Banking and Financial Intermediation (BWBFI 2026)",
+    "short_name": "BWBFI",
+    "year": 2026,
+    "start_date": "2026-06-11",
+    "end_date": "2026-06-12",
+    "location": "Bristol, United Kingdom",
+    "conference_id": "conf_68ebcf91ea0ddaa8353e"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-06-13T07:46:33.663460",
+    "source_url": "https://sites.google.com/view/banking-workshop",
+    "program_available": true,
+    "program_type": "web",
+    "errors": [],
+    "notes": "4 sessions, 8 papers, 37 participants",
+    "pipeline": "raw->parsed->normalized->published"
+  },
+  "sessions": [
+    {
+      "session_title": "Session 1",
+      "papers": [
+        {
+          "title": "The Value of Bank Examiners: Evidence from the Great Depression",
+          "authors": [
+            "Haelim Anderson",
+            "Edward T. Kim"
+          ],
+          "paper_id": "paper_70c9262b1d319956febb",
+          "author_ids": [
+            "person_51637de8819dee9c4718",
+            "person_ff435ff048f1ccfe8f20"
+          ]
+        },
+        {
+          "title": "Mortgage Liquidity Shocks and Corporate Lending: Evidence from Household-Initiated Bank Balance Sheet Adjustment",
+          "authors": [
+            "Sumit Agarwal",
+            "Sergio Mayordomo",
+            "Maria Rodriguez-Moreno"
+          ],
+          "paper_id": "paper_42c466296bd63ee781c2",
+          "author_ids": [
+            "person_3004b93d0b24c1be97b2",
+            "person_1ad07c7883d5323784f9",
+            "person_949d468b9d4a4d91254a"
+          ]
+        }
+      ],
+      "chair": "Klaus Schaeck",
+      "session_id": "session_135bde15acc760b36a37"
+    },
+    {
+      "session_title": "Session 2",
+      "papers": [
+        {
+          "title": "Bailout bifurcation",
+          "authors": [
+            "Wolf Wagner",
+            "Jing Zeng"
+          ],
+          "paper_id": "paper_79944f8ba57410707a53",
+          "author_ids": [
+            "person_f1a3ee236959f7dae52c",
+            "person_cae39f5c1e263f98753b"
+          ]
+        },
+        {
+          "title": "Banking deregulation and credit, revisited",
+          "authors": [
+            "Toni Ahnert",
+            "Anne Beck",
+            "Sebastian Doeer"
+          ],
+          "paper_id": "paper_8f246ac665a2e57d3ae4",
+          "author_ids": [
+            "person_37e508b7040f8827e0a6",
+            "person_a219bc4d8db4d4c493e2",
+            "person_1991562dcb9c3e2ff9c9"
+          ]
+        }
+      ],
+      "chair": "Tobias Dieler",
+      "session_id": "session_aab0ef46e402ed8aa242"
+    },
+    {
+      "session_title": "Session 3",
+      "papers": [
+        {
+          "title": "Hand-to-Mouth Banks: Deposit Inflows and the Marginal Propensity to Lend",
+          "authors": [
+            "Felix Corell"
+          ],
+          "paper_id": "paper_cd400686d3da4bdf22ea",
+          "author_ids": [
+            "person_71314a4ec3421573f2fc"
+          ]
+        },
+        {
+          "title": "Information Sharing Regimes and Financial Inclusion",
+          "authors": [
+            "Fritz Foley",
+            "Agustin Hurtado",
+            "Andres Liberman",
+            "Alberto Sepulveda"
+          ],
+          "paper_id": "paper_1e34d42f937582a2fc6c",
+          "author_ids": [
+            "person_b3b5e92d3234b95297b8",
+            "person_19f72621a9c192ad83db",
+            "person_394a23a1adc8a689e7d1",
+            "person_204fd59ce29af7e2130e"
+          ]
+        }
+      ],
+      "chair": "Karen Khachatryan",
+      "session_id": "session_c770fed3e0b188f4e4e2"
+    },
+    {
+      "session_title": "Session 4",
+      "papers": [
+        {
+          "title": "How to stop a bank run: The 2023 banking turmoil and the Bank Term Funding Program",
+          "authors": [
+            "David Glancy",
+            "Felicia Ionescu",
+            "Elizabeth Klee",
+            "Antonis Kotidis",
+            "Michael Siemer",
+            "Andrei Zlate"
+          ],
+          "paper_id": "paper_5cbf7a47f7d65f6087cc",
+          "author_ids": [
+            "person_9f61fcb3fb4316a14a14",
+            "person_0b344fee9ad24357fd8f",
+            "person_302d97bc6be9d8d137f8",
+            "person_81ad7771d6f64e7313f0",
+            "person_b20cf6a060a30dca2be3",
+            "person_e71f399dc2f28fe152ab"
+          ]
+        },
+        {
+          "title": "Trust in Banks and Borrower Behavior",
+          "authors": [
+            "Samuel Chang",
+            "Rimmy E. Tomy",
+            "Jizhou Wang"
+          ],
+          "paper_id": "paper_69ede217ead3b2f85dcc",
+          "author_ids": [
+            "person_54128b2a4ce034b05a23",
+            "person_041ffca08ac97e9bc0af",
+            "person_9b2fd41aae4081dcbf7d"
+          ]
+        }
+      ],
+      "chair": "Min Park",
+      "session_id": "session_f3b3f6ad7ad6a5f6934a"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Klaus Schaeck",
+      "institution": "University of Bristol Business School",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "University of Bristol Business School",
+      "institutions": [
+        "University of Bristol Business School"
+      ],
+      "institution_ids": [
+        "inst_d0aa8a954aaa336c5945"
+      ],
+      "person_id": "person_41e9a7e348973574ceae"
+    },
+    {
+      "name": "Trang Nguyen",
+      "institution": "University of Bristol Business School",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "University of Bristol Business School",
+      "institutions": [
+        "University of Bristol Business School"
+      ],
+      "institution_ids": [
+        "inst_d0aa8a954aaa336c5945"
+      ],
+      "person_id": "person_043b1defbab919e94048"
+    },
+    {
+      "name": "Tobias Dieler",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_c3e9efc9f202c3fe8486"
+    },
+    {
+      "name": "Karen Khachatryan",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_8ce2e151cc9a9f8a24ad"
+    },
+    {
+      "name": "Min Park",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_309da79dde4aa6b82ea0"
+    },
+    {
+      "name": "Haelim Anderson",
+      "institution": [
+        "Andersen Institute for Finance",
+        "Economics"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "The Value of Bank Examiners: Evidence from the Great Depression"
+      ],
+      "institution_raw": "Andersen Institute for Finance and Economics",
+      "institutions": [
+        "Andersen Institute for Finance",
+        "Economics"
+      ],
+      "institution_ids": [
+        "inst_6e421c4f9a9949d72f72",
+        "inst_5e9ad751b5e6102bb17b"
+      ],
+      "person_id": "person_51637de8819dee9c4718"
+    },
+    {
+      "name": "Edward T. Kim",
+      "institution": "University of Michigan",
+      "is_presenter": true,
+      "papers": [
+        "The Value of Bank Examiners: Evidence from the Great Depression"
+      ],
+      "institution_raw": "University of Michigan",
+      "institutions": [
+        "University of Michigan"
+      ],
+      "institution_ids": [
+        "inst_89b9b3962b3327c86a1c"
+      ],
+      "person_id": "person_ff435ff048f1ccfe8f20"
+    },
+    {
+      "name": "Sumit Agarwal",
+      "institution": "National University of Singapore",
+      "is_presenter": true,
+      "papers": [
+        "Mortgage Liquidity Shocks and Corporate Lending: Evidence from Household-Initiated Bank Balance Sheet Adjustment"
+      ],
+      "institution_raw": "NUS",
+      "institutions": [
+        "National University of Singapore"
+      ],
+      "institution_ids": [
+        "inst_70ccb485197bbb6c89fd"
+      ],
+      "person_id": "person_3004b93d0b24c1be97b2"
+    },
+    {
+      "name": "Sergio Mayordomo",
+      "institution": "Banco de Espana",
+      "is_presenter": true,
+      "papers": [
+        "Mortgage Liquidity Shocks and Corporate Lending: Evidence from Household-Initiated Bank Balance Sheet Adjustment"
+      ],
+      "institution_raw": "Banco de Espana",
+      "institutions": [
+        "Banco de Espana"
+      ],
+      "institution_ids": [
+        "inst_7b52fdba340d84653ffd"
+      ],
+      "person_id": "person_1ad07c7883d5323784f9"
+    },
+    {
+      "name": "Maria Rodriguez-Moreno",
+      "institution": "Banco de Espana",
+      "is_presenter": true,
+      "papers": [
+        "Mortgage Liquidity Shocks and Corporate Lending: Evidence from Household-Initiated Bank Balance Sheet Adjustment"
+      ],
+      "institution_raw": "Banco de Espana",
+      "institutions": [
+        "Banco de Espana"
+      ],
+      "institution_ids": [
+        "inst_7b52fdba340d84653ffd"
+      ],
+      "person_id": "person_949d468b9d4a4d91254a"
+    },
+    {
+      "name": "Wolf Wagner",
+      "institution": [
+        "Erasmus University",
+        "CEPR"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Bailout bifurcation"
+      ],
+      "institution_raw": "Erasmus University and CEPR",
+      "institutions": [
+        "Erasmus University",
+        "CEPR"
+      ],
+      "institution_ids": [
+        "inst_03ec906f2fca379eadba",
+        "inst_f68c7eb7671737de1a0c"
+      ],
+      "person_id": "person_f1a3ee236959f7dae52c"
+    },
+    {
+      "name": "Jing Zeng",
+      "institution": [
+        "University of Bonn",
+        "CEPR"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Bailout bifurcation"
+      ],
+      "institution_raw": "University of Bonn and CEPR",
+      "institutions": [
+        "University of Bonn",
+        "CEPR"
+      ],
+      "institution_ids": [
+        "inst_610848049e237294fd24",
+        "inst_f68c7eb7671737de1a0c"
+      ],
+      "person_id": "person_cae39f5c1e263f98753b"
+    },
+    {
+      "name": "Toni Ahnert",
+      "institution": [
+        "European Central Bank",
+        "CEPR"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Banking deregulation and credit, revisited"
+      ],
+      "institution_raw": "ECB & CEPR",
+      "institutions": [
+        "European Central Bank",
+        "CEPR"
+      ],
+      "institution_ids": [
+        "inst_f7157a064063d81988d7",
+        "inst_f68c7eb7671737de1a0c"
+      ],
+      "person_id": "person_37e508b7040f8827e0a6"
+    },
+    {
+      "name": "Anne Beck",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Banking deregulation and credit, revisited"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_a219bc4d8db4d4c493e2"
+    },
+    {
+      "name": "Sebastian Doeer",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Banking deregulation and credit, revisited"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_1991562dcb9c3e2ff9c9"
+    },
+    {
+      "name": "Felix Corell",
+      "institution": "VU Amsterdam",
+      "is_presenter": true,
+      "papers": [
+        "Hand-to-Mouth Banks: Deposit Inflows and the Marginal Propensity to Lend"
+      ],
+      "institution_raw": "VU Amsterdam",
+      "institutions": [
+        "VU Amsterdam"
+      ],
+      "institution_ids": [
+        "inst_3bb8e01d02ead44ad2a4"
+      ],
+      "person_id": "person_71314a4ec3421573f2fc"
+    },
+    {
+      "name": "Fritz Foley",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Information Sharing Regimes and Financial Inclusion"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_b3b5e92d3234b95297b8"
+    },
+    {
+      "name": "Agustin Hurtado",
+      "institution": "University of Maryland",
+      "is_presenter": true,
+      "papers": [
+        "Information Sharing Regimes and Financial Inclusion"
+      ],
+      "institution_raw": "University of Maryland",
+      "institutions": [
+        "University of Maryland"
+      ],
+      "institution_ids": [
+        "inst_13f7c73ae8019e756ce4"
+      ],
+      "person_id": "person_19f72621a9c192ad83db"
+    },
+    {
+      "name": "Andres Liberman",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Information Sharing Regimes and Financial Inclusion"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_394a23a1adc8a689e7d1"
+    },
+    {
+      "name": "Alberto Sepulveda",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Information Sharing Regimes and Financial Inclusion"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_204fd59ce29af7e2130e"
+    },
+    {
+      "name": "David Glancy",
+      "institution": "Federal Reserve Bank",
+      "is_presenter": true,
+      "papers": [
+        "How to stop a bank run: The 2023 banking turmoil and the Bank Term Funding Program"
+      ],
+      "institution_raw": "Federal Reserve Board",
+      "institutions": [
+        "Federal Reserve Bank"
+      ],
+      "institution_ids": [
+        "inst_81d03f2c6b8e10ea4ce6"
+      ],
+      "person_id": "person_9f61fcb3fb4316a14a14"
+    },
+    {
+      "name": "Felicia Ionescu",
+      "institution": "Federal Reserve Bank",
+      "is_presenter": true,
+      "papers": [
+        "How to stop a bank run: The 2023 banking turmoil and the Bank Term Funding Program"
+      ],
+      "institution_raw": "Federal Reserve Board",
+      "institutions": [
+        "Federal Reserve Bank"
+      ],
+      "institution_ids": [
+        "inst_81d03f2c6b8e10ea4ce6"
+      ],
+      "person_id": "person_0b344fee9ad24357fd8f"
+    },
+    {
+      "name": "Elizabeth Klee",
+      "institution": "Federal Reserve Bank",
+      "is_presenter": true,
+      "papers": [
+        "How to stop a bank run: The 2023 banking turmoil and the Bank Term Funding Program"
+      ],
+      "institution_raw": "Federal Reserve Board",
+      "institutions": [
+        "Federal Reserve Bank"
+      ],
+      "institution_ids": [
+        "inst_81d03f2c6b8e10ea4ce6"
+      ],
+      "person_id": "person_302d97bc6be9d8d137f8"
+    },
+    {
+      "name": "Antonis Kotidis",
+      "institution": "Federal Reserve Bank",
+      "is_presenter": true,
+      "papers": [
+        "How to stop a bank run: The 2023 banking turmoil and the Bank Term Funding Program"
+      ],
+      "institution_raw": "Federal Reserve Board",
+      "institutions": [
+        "Federal Reserve Bank"
+      ],
+      "institution_ids": [
+        "inst_81d03f2c6b8e10ea4ce6"
+      ],
+      "person_id": "person_81ad7771d6f64e7313f0"
+    },
+    {
+      "name": "Michael Siemer",
+      "institution": "Federal Reserve Bank",
+      "is_presenter": true,
+      "papers": [
+        "How to stop a bank run: The 2023 banking turmoil and the Bank Term Funding Program"
+      ],
+      "institution_raw": "Federal Reserve Board",
+      "institutions": [
+        "Federal Reserve Bank"
+      ],
+      "institution_ids": [
+        "inst_81d03f2c6b8e10ea4ce6"
+      ],
+      "person_id": "person_b20cf6a060a30dca2be3"
+    },
+    {
+      "name": "Andrei Zlate",
+      "institution": "Federal Reserve Bank",
+      "is_presenter": true,
+      "papers": [
+        "How to stop a bank run: The 2023 banking turmoil and the Bank Term Funding Program"
+      ],
+      "institution_raw": "Federal Reserve Board",
+      "institutions": [
+        "Federal Reserve Bank"
+      ],
+      "institution_ids": [
+        "inst_81d03f2c6b8e10ea4ce6"
+      ],
+      "person_id": "person_e71f399dc2f28fe152ab"
+    },
+    {
+      "name": "Samuel Chang",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Trust in Banks and Borrower Behavior"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_54128b2a4ce034b05a23"
+    },
+    {
+      "name": "Rimmy E. Tomy",
+      "institution": "University of Chicago",
+      "is_presenter": true,
+      "papers": [
+        "Trust in Banks and Borrower Behavior"
+      ],
+      "institution_raw": "University of Chicago",
+      "institutions": [
+        "University of Chicago"
+      ],
+      "institution_ids": [
+        "inst_7d7f56dced000a0989a3"
+      ],
+      "person_id": "person_041ffca08ac97e9bc0af"
+    },
+    {
+      "name": "Jizhou Wang",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Trust in Banks and Borrower Behavior"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_9b2fd41aae4081dcbf7d"
+    },
+    {
+      "name": "Aakriti Mathur",
+      "institution": "Bank of England",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Bank of England",
+      "institutions": [
+        "Bank of England"
+      ],
+      "institution_ids": [
+        "inst_a47af3e4356631ef3fa0"
+      ],
+      "person_id": "person_9cdf79375475c5867c5f"
+    },
+    {
+      "name": "Seongjin Park",
+      "institution": "Nanyang Technological University",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "NTU",
+      "institutions": [
+        "Nanyang Technological University"
+      ],
+      "institution_ids": [
+        "inst_c111feb812f1a7ed9465"
+      ],
+      "person_id": "person_6e851839255db715a065"
+    },
+    {
+      "name": "Tamas Vadasz",
+      "institution": "KU Leuven",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "KU Leuven",
+      "institutions": [
+        "KU Leuven"
+      ],
+      "institution_ids": [
+        "inst_cf1c67afebae55480450"
+      ],
+      "person_id": "person_7dc9719159cf3a617afb"
+    },
+    {
+      "name": "Elizaveta Sizova",
+      "institution": "NHH Norwegian School of Economics",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "NHH",
+      "institutions": [
+        "NHH Norwegian School of Economics"
+      ],
+      "institution_ids": [
+        "inst_91e3ed94ee5dcdd00082"
+      ],
+      "person_id": "person_f256d9db0c6cba6611be"
+    },
+    {
+      "name": "Carola Mueller",
+      "institution": "Banco de Espana",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Banco de Espana",
+      "institutions": [
+        "Banco de Espana"
+      ],
+      "institution_ids": [
+        "inst_7b52fdba340d84653ffd"
+      ],
+      "person_id": "person_8375708d92415474dc8c"
+    },
+    {
+      "name": "Vahid Saadi",
+      "institution": "University of Liverpool",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "University of Liverpool",
+      "institutions": [
+        "University of Liverpool"
+      ],
+      "institution_ids": [
+        "inst_6897907a26009a77d34e"
+      ],
+      "person_id": "person_f6dda5453945ee963d47"
+    },
+    {
+      "name": "Clement Mazet-Sonilhac",
+      "institution": "Bocconi University",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Bocconi University",
+      "institutions": [
+        "Bocconi University"
+      ],
+      "institution_ids": [
+        "inst_fad91a71ed4583c32263"
+      ],
+      "person_id": "person_df5807e8661b79fa0a45"
+    },
+    {
+      "name": "Oana Peia",
+      "institution": "UCD",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "UCD",
+      "institutions": [
+        "UCD"
+      ],
+      "institution_ids": [
+        "inst_a3e29663225d04bd3d83"
+      ],
+      "person_id": "person_9ba4e682770f53f7797f"
+    }
+  ]
+}

@@ -1,0 +1,746 @@
+{
+  "conference": {
+    "name": "BSE Summer Forum Workshop on Financial Intermediation and Risk",
+    "short_name": "SFWFIR",
+    "year": 2026,
+    "start_date": "2026-06-04",
+    "end_date": "2026-06-05",
+    "location": "Barcelona, Spain",
+    "conference_id": "conf_f4209076c4e36f7eadb4"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-06-13T21:26:49",
+    "source_url": "https://events.bse.eu/live/files/6394-sf2026-program-financial-intermediation-and-risk",
+    "program_available": true,
+    "program_type": "pdf",
+    "errors": [],
+    "pipeline": "raw->parsed->normalized->published"
+  },
+  "sessions": [
+    {
+      "session_title": "Session 1",
+      "papers": [
+        {
+          "title": "Multilateral Contracting in Stage Financing",
+          "authors": [
+            "Paolo Fulghieri",
+            "Yunzhi Hu",
+            "Felipe Varas"
+          ],
+          "presenter": "Paolo Fulghieri",
+          "paper_id": "paper_35bbfe0e6d0635dc70e2",
+          "author_ids": [
+            "person_374e40bd773d1cf94a83",
+            "person_a96d150e459fc605c975",
+            "person_ab09c7ec29119e2908cb"
+          ]
+        },
+        {
+          "title": "Regulation and Intermediation in Over-the-Counter Markets",
+          "authors": [
+            "Nicole Fleskes"
+          ],
+          "presenter": "Nicole Fleskes",
+          "paper_id": "paper_7000afe76d6650eccd7d",
+          "author_ids": [
+            "person_1d2a7a56311f63c13c66"
+          ]
+        }
+      ],
+      "date": "2026-06-04",
+      "time": "14:30 - 16:00",
+      "session_id": "session_81446553d8b66bc96b95"
+    },
+    {
+      "session_title": "Session 2",
+      "papers": [
+        {
+          "title": "The Fed Put and Bank Risk-Taking: Evidence from the Loan Book",
+          "authors": [
+            "Mete Kilic",
+            "Xudong An",
+            "Jan Harren",
+            "Saket Hegde",
+            "Rodney Ramcharan"
+          ],
+          "presenter": "Mete Kilic",
+          "paper_id": "paper_7f0eccac7df0dabb2c7b",
+          "author_ids": [
+            "person_8136ce6e430ab5c33cfb",
+            "person_82dfb22f02f843330431",
+            "person_4c30785ffe685da92cef",
+            "person_c40739285134f054f1aa",
+            "person_e91c9f132e3777e177ee"
+          ]
+        },
+        {
+          "title": "Common Lenders and Borrower Return Comovement",
+          "authors": [
+            "Christian Eufinger",
+            "Luca Lin",
+            "Valentina Raponi",
+            "Haorui Wang"
+          ],
+          "presenter": "Christian Eufinger",
+          "paper_id": "paper_2f28305396efa09dbb05",
+          "author_ids": [
+            "person_ddc50186159d87f26c84",
+            "person_ed37e27902c2e1e2e30b",
+            "person_e37c1baf48dba63aa3fa",
+            "person_87c59569d1a80f6b2d5f"
+          ]
+        }
+      ],
+      "date": "2026-06-04",
+      "time": "16:30 - 18:00",
+      "session_id": "session_eae2f3faf3ca36c326bf"
+    },
+    {
+      "session_title": "Session 3",
+      "papers": [
+        {
+          "title": "Who Moves the Long End? The Dynamics of Bond Market Segmentation",
+          "authors": [
+            "Sitong Ding",
+            "Robert Czech"
+          ],
+          "presenter": "Sitong Ding",
+          "paper_id": "paper_e6f3e0c80d2b4d19b0b9",
+          "author_ids": [
+            "person_6bb24b111e3baf71363a",
+            "person_172b61041ca28f4c936e"
+          ]
+        },
+        {
+          "title": "Household Portfolio and Deposit Insurance: implications for the Supply of Safe Assets",
+          "authors": [
+            "Nicola Limodio",
+            "Pulak Ghosh",
+            "Nishant Vats"
+          ],
+          "presenter": "Nicola Limodio",
+          "paper_id": "paper_f0ca2c7b50519967598a",
+          "author_ids": [
+            "person_cd996a2d086861a08e0d",
+            "person_585c6ff86891e7747129",
+            "person_ac5372b582398f115b17"
+          ]
+        }
+      ],
+      "date": "2026-06-05",
+      "time": "09:30 - 11:00",
+      "session_id": "session_8ff2c3ecaab45afc5d44"
+    },
+    {
+      "session_title": "Session 4",
+      "papers": [
+        {
+          "title": "Financial Regulation and AI: A Faustian Bargain?",
+          "authors": [
+            "Antonio Coppola",
+            "Christopher Clayton"
+          ],
+          "presenter": "Antonio Coppola",
+          "paper_id": "paper_53239df2a753640f00fc",
+          "author_ids": [
+            "person_9d446829ba4edca7a961",
+            "person_d1c1fd3ab6f3dba26c11"
+          ]
+        },
+        {
+          "title": "Liquidity Support Effects of the U.S. Treasury Buyback Program",
+          "authors": [
+            "Jing Zhou"
+          ],
+          "presenter": "Jing Zhou",
+          "paper_id": "paper_26bb915d57c5b5bd8095",
+          "author_ids": [
+            "person_a35dfd2e18a55b1492ca"
+          ]
+        }
+      ],
+      "date": "2026-06-05",
+      "time": "11:30 - 13:00",
+      "session_id": "session_8f0009240fd560bce6d6"
+    },
+    {
+      "session_title": "Session 5",
+      "papers": [
+        {
+          "title": "Uniform Pricing and Capital Allocation",
+          "authors": [
+            "Deniz Aydin",
+            "Ernest Liu",
+            "Janis Skrastins"
+          ],
+          "presenter": "Deniz Aydin",
+          "paper_id": "paper_1e69d0b9492da86735da",
+          "author_ids": [
+            "person_3969fcc68ff54e7f777e",
+            "person_631f60910a18fc4815fe",
+            "person_615cfaad3a00dddd4211"
+          ]
+        },
+        {
+          "title": "Bills of Exchange in a Supply Chain",
+          "authors": [
+            "Piero Gottardi",
+            "Shengxing Zhang"
+          ],
+          "presenter": "Piero Gottardi",
+          "paper_id": "paper_813cfc9cbe9db5eee88c",
+          "author_ids": [
+            "person_63053cbb80b2c86688a5",
+            "person_db7091c786c22d07cfea"
+          ]
+        }
+      ],
+      "date": "2026-06-05",
+      "time": "14:30 - 16:00",
+      "session_id": "session_14f678699253eb05a6a2"
+    },
+    {
+      "session_title": "Session 6",
+      "papers": [
+        {
+          "title": "Do Institutional Investors Trade on Covenant Violations?",
+          "authors": [
+            "Paulina Verhoff",
+            "Anthony Saunders",
+            "Sascha Steffen"
+          ],
+          "presenter": "Paulina Verhoff",
+          "paper_id": "paper_2f9399fb6ebad0ef82c8",
+          "author_ids": [
+            "person_41cd4ea6060463319d9f",
+            "person_4bb711d472440fa50768",
+            "person_a1365f2a185d1efa96a8"
+          ]
+        },
+        {
+          "title": "Whose Asset Sales Matter?",
+          "authors": [
+            "Jamie Coen",
+            "Rhys Bidder",
+            "Caterina Lepore",
+            "Laura Silvestri"
+          ],
+          "presenter": "Jamie Coen",
+          "paper_id": "paper_c3192487641b9f2e8c88",
+          "author_ids": [
+            "person_bd0f0c1d1a73d92d26e8",
+            "person_4336fba665c796a023d7",
+            "person_9d3f51eb7854c72cdf58",
+            "person_bb14ac271a21efba1c8e"
+          ]
+        }
+      ],
+      "date": "2026-06-05",
+      "time": "16:30 - 18:00",
+      "session_id": "session_14c15bcac6c64a8d80eb"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Anthony Saunders",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Do Institutional Investors Trade on Covenant Violations?"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_4bb711d472440fa50768"
+    },
+    {
+      "name": "Antonio Coppola",
+      "institution": "Stanford Graduate School of Business",
+      "is_presenter": true,
+      "papers": [
+        "Financial Regulation and AI: A Faustian Bargain?"
+      ],
+      "institution_raw": "Stanford Graduate School of Business",
+      "institutions": [
+        "Stanford Graduate School of Business"
+      ],
+      "institution_ids": [
+        "inst_36d24e14289189d7d1e5"
+      ],
+      "person_id": "person_9d446829ba4edca7a961"
+    },
+    {
+      "name": "Björn Richter",
+      "institution": "Nova SBE, UPF and BSE",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Nova SBE, UPF and BSE",
+      "institutions": [
+        "Nova SBE, UPF and BSE"
+      ],
+      "institution_ids": [
+        "inst_5e814fed0fc1b38f0dd0"
+      ],
+      "person_id": "person_067820b3b76035d97a30"
+    },
+    {
+      "name": "Caterina Lepore",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Whose Asset Sales Matter?"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_9d3f51eb7854c72cdf58"
+    },
+    {
+      "name": "Christian Eufinger",
+      "institution": "IESE Business School",
+      "is_presenter": true,
+      "papers": [
+        "Common Lenders and Borrower Return Comovement"
+      ],
+      "institution_raw": "IESE Business School",
+      "institutions": [
+        "IESE Business School"
+      ],
+      "institution_ids": [
+        "inst_27c8ffac8f7f06f2bd50"
+      ],
+      "person_id": "person_ddc50186159d87f26c84"
+    },
+    {
+      "name": "Christopher Clayton",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Financial Regulation and AI: A Faustian Bargain?"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_d1c1fd3ab6f3dba26c11"
+    },
+    {
+      "name": "Deniz Aydin",
+      "institution": "Massachusetts Institute of Technology",
+      "is_presenter": true,
+      "papers": [
+        "Uniform Pricing and Capital Allocation"
+      ],
+      "institution_raw": "MIT",
+      "institutions": [
+        "Massachusetts Institute of Technology"
+      ],
+      "institution_ids": [
+        "inst_366058c27e3438744ac0"
+      ],
+      "person_id": "person_3969fcc68ff54e7f777e"
+    },
+    {
+      "name": "Ernest Liu",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Uniform Pricing and Capital Allocation"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_631f60910a18fc4815fe"
+    },
+    {
+      "name": "Felipe Varas",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Multilateral Contracting in Stage Financing"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_ab09c7ec29119e2908cb"
+    },
+    {
+      "name": "Fred Malherbe",
+      "institution": [
+        "University College London",
+        "CEPR"
+      ],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "UCL and CEPR",
+      "institutions": [
+        "University College London",
+        "CEPR"
+      ],
+      "institution_ids": [
+        "inst_fa3c75d12710670b8e96",
+        "inst_f68c7eb7671737de1a0c"
+      ],
+      "person_id": "person_a3983883204e2a38eb9a"
+    },
+    {
+      "name": "Gabriela Stockler",
+      "institution": [
+        "UPF",
+        "BSE"
+      ],
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "UPF and BSE",
+      "institutions": [
+        "UPF",
+        "BSE"
+      ],
+      "institution_ids": [
+        "inst_c0ae80ec6e29695c47ab",
+        "inst_d08b56117bbe0438a060"
+      ],
+      "person_id": "person_e5955362f3772a5e5528"
+    },
+    {
+      "name": "Haorui Wang",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Common Lenders and Borrower Return Comovement"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_87c59569d1a80f6b2d5f"
+    },
+    {
+      "name": "Jamie Coen",
+      "institution": "Imperial College London",
+      "is_presenter": true,
+      "papers": [
+        "Whose Asset Sales Matter?"
+      ],
+      "institution_raw": "Imperial College London",
+      "institutions": [
+        "Imperial College London"
+      ],
+      "institution_ids": [
+        "inst_1ba4ddc6758a80c04442"
+      ],
+      "person_id": "person_bd0f0c1d1a73d92d26e8"
+    },
+    {
+      "name": "Jan Harren",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Fed Put and Bank Risk-Taking: Evidence from the Loan Book"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_4c30785ffe685da92cef"
+    },
+    {
+      "name": "Janis Skrastins",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Uniform Pricing and Capital Allocation"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_615cfaad3a00dddd4211"
+    },
+    {
+      "name": "Jing Zhou",
+      "institution": "International Monetary Fund",
+      "is_presenter": true,
+      "papers": [
+        "Liquidity Support Effects of the U.S. Treasury Buyback Program"
+      ],
+      "institution_raw": "IMF",
+      "institutions": [
+        "International Monetary Fund"
+      ],
+      "institution_ids": [
+        "inst_292cb926b7b05748774f"
+      ],
+      "person_id": "person_a35dfd2e18a55b1492ca"
+    },
+    {
+      "name": "Laura Silvestri",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Whose Asset Sales Matter?"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_bb14ac271a21efba1c8e"
+    },
+    {
+      "name": "Luca Lin",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Common Lenders and Borrower Return Comovement"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_ed37e27902c2e1e2e30b"
+    },
+    {
+      "name": "Mete Kilic",
+      "institution": "USC Marshall",
+      "is_presenter": true,
+      "papers": [
+        "The Fed Put and Bank Risk-Taking: Evidence from the Loan Book"
+      ],
+      "institution_raw": "USC Marshall",
+      "institutions": [
+        "USC Marshall"
+      ],
+      "institution_ids": [
+        "inst_e3e45a8095297febb058"
+      ],
+      "person_id": "person_8136ce6e430ab5c33cfb"
+    },
+    {
+      "name": "Nicola Limodio",
+      "institution": "Bocconi University",
+      "is_presenter": true,
+      "papers": [
+        "Household Portfolio and Deposit Insurance: implications for the Supply of Safe Assets"
+      ],
+      "institution_raw": "Bocconi University",
+      "institutions": [
+        "Bocconi University"
+      ],
+      "institution_ids": [
+        "inst_fad91a71ed4583c32263"
+      ],
+      "person_id": "person_cd996a2d086861a08e0d"
+    },
+    {
+      "name": "Nicole Fleskes",
+      "institution": "Rice University",
+      "is_presenter": true,
+      "papers": [
+        "Regulation and Intermediation in Over-the-Counter Markets"
+      ],
+      "institution_raw": "Rice University",
+      "institutions": [
+        "Rice University"
+      ],
+      "institution_ids": [
+        "inst_072bb9d713f7530c9a32"
+      ],
+      "person_id": "person_1d2a7a56311f63c13c66"
+    },
+    {
+      "name": "Nishant Vats",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Household Portfolio and Deposit Insurance: implications for the Supply of Safe Assets"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_ac5372b582398f115b17"
+    },
+    {
+      "name": "Paolo Fulghieri",
+      "institution": "University of North Carolina Kenan-Flagler Business School",
+      "is_presenter": true,
+      "papers": [
+        "Multilateral Contracting in Stage Financing"
+      ],
+      "institution_raw": "UNC Kenan-Flagler Business School",
+      "institutions": [
+        "University of North Carolina Kenan-Flagler Business School"
+      ],
+      "institution_ids": [
+        "inst_33f633d5871dbbf8eb98"
+      ],
+      "person_id": "person_374e40bd773d1cf94a83"
+    },
+    {
+      "name": "Paulina Verhoff",
+      "institution": [
+        "Frankfurt School of Finance",
+        "Management"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Do Institutional Investors Trade on Covenant Violations?"
+      ],
+      "institution_raw": "Frankfurt School of Finance & Management",
+      "institutions": [
+        "Frankfurt School of Finance",
+        "Management"
+      ],
+      "institution_ids": [
+        "inst_3967e98a526bbcee5235",
+        "inst_288965a1f2c883c71bff"
+      ],
+      "person_id": "person_41cd4ea6060463319d9f"
+    },
+    {
+      "name": "Piero Gottardi",
+      "institution": "University of Essex",
+      "is_presenter": true,
+      "papers": [
+        "Bills of Exchange in a Supply Chain"
+      ],
+      "institution_raw": "University of Essex",
+      "institutions": [
+        "University of Essex"
+      ],
+      "institution_ids": [
+        "inst_b3dad45023816231e0ac"
+      ],
+      "person_id": "person_63053cbb80b2c86688a5"
+    },
+    {
+      "name": "Pulak Ghosh",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Household Portfolio and Deposit Insurance: implications for the Supply of Safe Assets"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_585c6ff86891e7747129"
+    },
+    {
+      "name": "Rhys Bidder",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Whose Asset Sales Matter?"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_4336fba665c796a023d7"
+    },
+    {
+      "name": "Robert Czech",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Who Moves the Long End? The Dynamics of Bond Market Segmentation"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_172b61041ca28f4c936e"
+    },
+    {
+      "name": "Rodney Ramcharan",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Fed Put and Bank Risk-Taking: Evidence from the Loan Book"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_e91c9f132e3777e177ee"
+    },
+    {
+      "name": "Saket Hegde",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Fed Put and Bank Risk-Taking: Evidence from the Loan Book"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_c40739285134f054f1aa"
+    },
+    {
+      "name": "Sascha Steffen",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Do Institutional Investors Trade on Covenant Violations?"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_a1365f2a185d1efa96a8"
+    },
+    {
+      "name": "Shengxing Zhang",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Bills of Exchange in a Supply Chain"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_db7091c786c22d07cfea"
+    },
+    {
+      "name": "Sitong Ding",
+      "institution": "London School of Economics and Political Science (LSE)",
+      "is_presenter": true,
+      "papers": [
+        "Who Moves the Long End? The Dynamics of Bond Market Segmentation"
+      ],
+      "institution_raw": "London School of Economics",
+      "institutions": [
+        "London School of Economics and Political Science (LSE)"
+      ],
+      "institution_ids": [
+        "inst_bd8f3e2f174b645d19fe"
+      ],
+      "person_id": "person_6bb24b111e3baf71363a"
+    },
+    {
+      "name": "Valentina Raponi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Common Lenders and Borrower Return Comovement"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_e37c1baf48dba63aa3fa"
+    },
+    {
+      "name": "Xudong An",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Fed Put and Bank Risk-Taking: Evidence from the Loan Book"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_82dfb22f02f843330431"
+    },
+    {
+      "name": "Yunzhi Hu",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Multilateral Contracting in Stage Financing"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_a96d150e459fc605c975"
+    }
+  ]
+}

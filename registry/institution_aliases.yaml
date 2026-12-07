@@ -1,0 +1,416 @@
+# Curated ROR alias overrides for high-frequency abbreviations whose ROR acronym is
+# shared by several institutions. Every target is an existing ROR id; these only
+# disambiguate, they do not invent institutions.
+#
+# Add a row only when the acronym is unambiguous in this conference corpus and the
+# target was checked in the ROR snapshot. Otherwise leave it to review.
+version: 1
+aliases:
+  # AFSE 2026 owner-confirmed mappings (2026-12-06).
+  "ENGIE": https://ror.org/02ybv7q93
+  "ESSEC Business School": https://ror.org/04be2h179
+  ECB: https://ror.org/00ajckn66          # European Central Bank
+  MIT: https://ror.org/042nb2s44          # Massachusetts Institute of Technology
+  SSE: https://ror.org/01s5jzh92          # Stockholm School of Economics
+  Sciences Po: https://ror.org/05fe7ax82  # Institut d'Etudes Politiques de Paris
+  LSE: https://ror.org/0090zs177           # London School of Economics and Political Science
+  BIS: https://ror.org/00d062t77           # Bank for International Settlements
+  IMF: https://ror.org/05m4rmw09           # International Monetary Fund
+  UCL: https://ror.org/02jx3x895           # University College London
+  LBS: https://ror.org/001c2sn75           # London Business School
+  HEC: https://ror.org/0423jsj19           # HEC Paris
+  CEPR: https://ror.org/04jzmdh37          # Centre for Economic Policy Research (London)
+  INSEAD: https://ror.org/00ghzk478        # INSEAD (France)
+
+  # Common programme variants and school/unit names, all mapped to their ROR parent.
+  "Columbia Business School": https://ror.org/00hj8s172
+  "Columbia University": https://ror.org/00hj8s172
+  "Harvard Business School": https://ror.org/03vek6s52
+  "Harvard University": https://ror.org/03vek6s52
+  "Bayes Business School": https://ror.org/047ybhc09
+  "Federal Reserve Board": https://ror.org/00v448643
+  "Board of Governors of the Federal Reserve": https://ror.org/00v448643
+  # Owner-confirmed 2026-12-06: the generic programme label maps to the ROR system
+  # record; individual regional banks keep their own ROR ids.
+  "Federal Reserve Bank": https://ror.org/05fk5tr28
+  # Malformed duplicated-department string seen in several programme suites; both
+  # segments refer to LSE (owner-confirmed 2026-12-06).
+  "London School of Economics and Political Science (LSE); Political Science (London School of Economics and Political Science (LSE))": https://ror.org/0090zs177
+  # Owner-confirmed 2026-12-06: programme spellings/translations not listed as ROR
+  # names, plus a unit-with-parent string where the parent is the ROR record.
+  "Oesterreichische Nationalbank": https://ror.org/00nkcmy90
+  "FAU Erlangen -Nurnberg": https://ror.org/00f7hpc57
+  "Central Bank of Hungary": https://ror.org/02awmn551
+  "Institute for International Economic Studies; Stockholm University": https://ror.org/05f0yaq80
+  # Owner-confirmed 2026-12-06: semicolon-decomposed affiliations and role phrases.
+  "Member of the European Central Bank's Executive Board": https://ror.org/00ajckn66
+  "and Management Board Member at the European Stability Mechanism": https://ror.org/002ejcv64
+  "Management Board Member at the European Stability Mechanism": https://ror.org/002ejcv64
+  "WU Wien": https://ror.org/03yn8s215
+  "WU Vienna": https://ror.org/03yn8s215
+  "CREST": https://ror.org/0449khs19
+  "IP Paris": https://ror.org/042tfbd02
+  "JRC": https://ror.org/02ef88m96
+  "Joint Research Centre": https://ror.org/02ef88m96
+  "Erasmus School of Economics": https://ror.org/057w15z03
+  "Leibniz Centre for European Economic Research": https://ror.org/02qnsw591
+  "ZEW": https://ror.org/02qnsw591
+  "Bundesbank": https://ror.org/03jvfq589
+  "Deutsche Bundesbank": https://ror.org/03jvfq589
+  "Kiel University": https://ror.org/04v76ef78
+  "NYU Stern": https://ror.org/0190ak572
+  "NYU Stern School of Business": https://ror.org/0190ak572
+  "Stern School of Business": https://ror.org/0190ak572
+  "Shanghai Advanced Institute of Finance": https://ror.org/0220qvk04
+  "Shanghai Advanced Institute of Finance, Shanghai Jiao Tong University": https://ror.org/0220qvk04
+  "The Wharton School, University of Pennsylvania": https://ror.org/00b30xv10
+  "Wharton": https://ror.org/00b30xv10
+  "Wharton School": https://ror.org/00b30xv10
+  "Wharton School of Business": https://ror.org/00b30xv10
+  "UC Berkeley": https://ror.org/01an7q238
+  "UC Berkeley Haas": https://ror.org/01an7q238
+  "UCLA": https://ror.org/046rm7j60
+  "UCLA Anderson": https://ror.org/046rm7j60
+  "UCSD": https://ror.org/0168r3w48
+  "UBC": https://ror.org/03rmrcq20
+  "University of Maryland": https://ror.org/047s2c258
+  "University of Melbourne": https://ror.org/01ej9dk98
+  "Purdue University": https://ror.org/02dqehb95
+  "RWTH Aachen": https://ror.org/04xfq0f34
+  "Scheller College of Business": https://ror.org/01zkghx44
+  "UNC Kenan-Flagler Business School": https://ror.org/0130frc33
+  "USC Marshall School of Business": https://ror.org/03taz7m60
+  "Universidade Nova de Lisboa Nova SBE": https://ror.org/02xankh89
+  "Nova SBE": https://ror.org/02xankh89
+  "Warwick Business School": https://ror.org/01a77tt86
+  "Alliance Manchester Business School": https://ror.org/027m9bs27
+  "Chicago Booth": https://ror.org/024mw5h28
+  "Chicago Booth School of Business": https://ror.org/024mw5h28
+  "USI Lugano": https://ror.org/03c4atk17
+  "USI Università della Svizzera italiana": https://ror.org/03c4atk17
+  "Swiss Finance Institute": https://ror.org/02cgn2a44
+  "SFI": https://ror.org/02cgn2a44
+  "LIUC University": https://ror.org/045x2ah69
+  "Leibniz Institute for Financial Research SAFE": https://ror.org/05wxywg93
+  "SAFE": https://ror.org/05wxywg93
+  "Frankfurt School": https://ror.org/05gxyna29
+  "Frankfurt School of Finance & Management": https://ror.org/05gxyna29
+  "Goethe University Frankfurt": https://ror.org/04cvxnb49
+  "University of Mannheim": https://ror.org/031bsb921
+  "University of Münster": https://ror.org/00pd74e08
+  "University of Osnabrück": https://ror.org/04qmmjx98
+  "University of Bielefeld": https://ror.org/02hpadn98
+  "University of Marburg": https://ror.org/01rdrb571
+  "University of Ulm": https://ror.org/032000t02
+  "University of Trier": https://ror.org/02778hg05
+  "University of Hagen": https://ror.org/04tkkr536
+  "University of Witten/Herdecke": https://ror.org/00yq55g44
+  "Bank of Finland": https://ror.org/04j3r8z61
+  "De Nederlandsche Bank": https://ror.org/02fabx761
+  "Baruch College": https://ror.org/023qavy03
+  "City University of New York": https://ror.org/00453a208
+  "Georgia Institute of Technology": https://ror.org/01zkghx44
+  "University of Georgia": https://ror.org/00te3t702
+  "University of Nottingham Ningbo China": https://ror.org/03y4dt428
+  "University of Zurich": https://ror.org/02crff812
+  "University of Lausanne": https://ror.org/019whta54
+  "University of Neuchâtel": https://ror.org/00vasag41
+  "University of Fribourg": https://ror.org/022fs9h90
+  "University of Bonn": https://ror.org/041nas322
+  "University of Cologne": https://ror.org/00rcxh774
+  "University of Göttingen": https://ror.org/01y9bpm73
+  "University of Konstanz": https://ror.org/0546hnb39
+  "University of Potsdam": https://ror.org/03bnmw459
+  "University of Stuttgart": https://ror.org/04vnq7t77
+  "University of Hohenheim": https://ror.org/00b1c9541
+  "University of Augsburg": https://ror.org/03p14d497
+  "University of Graz": https://ror.org/01faaaf77
+  "University of Duisburg-Essen": https://ror.org/04mz5ra38
+  "University of St.Gallen": https://ror.org/0561a3s31
+  "University of Manchester": https://ror.org/027m9bs27
+  "University of Warwick": https://ror.org/01a77tt86
+  "University of Edinburgh": https://ror.org/01nrxwf90
+  "American University": https://ror.org/052w4zt36
+  "Newcastle University": https://ror.org/01kj2bm70
+  "Northeastern University": https://ror.org/04t5xt781
+  "CREI": https://ror.org/0241avf06
+
+  # More common programme spellings/units (all ROR-backed).
+  "Goethe University": https://ror.org/04cvxnb49
+  "Scheller College of Business, Georgia Institute of Technology": https://ror.org/01zkghx44
+  "University of Nottingham Ningbo China, China, People's Republic of": https://ror.org/03y4dt428
+  "Universität Augsburg": https://ror.org/03p14d497
+  "Universität Münster": https://ror.org/00pd74e08
+  "Universität Osnabrück": https://ror.org/04qmmjx98
+  "Universität Frankfurt": https://ror.org/04cvxnb49
+  "Goethe-Universität Frankfurt": https://ror.org/04cvxnb49
+  "Air University Multan Campus": https://ror.org/03yfe9v83
+  "Alliance Manchester Business School, The University of Manchester": https://ror.org/027m9bs27
+  "Baruch College, City University of New York": https://ror.org/023qavy03
+  "Bayes Business School, City St George’s University of London (UK)": https://ror.org/047ybhc09
+  "Department of Financial and Actuarial Mathematics, School of Mathematics and Physics, Xi’an Jiaotong-Liverpool University, Suzhou, 215123": https://ror.org/03zmrmn05
+  "Esslingen University": https://ror.org/056cezx90
+  "Foster School of Business, University of Washington": https://ror.org/00cvxb145
+  "Groningen University": https://ror.org/012p63287
+  "Heidelberg University": https://ror.org/038t36y30
+  "Northwestern University": https://ror.org/000e0be47
+  "NUS": https://ror.org/01tgyzw49
+  "LMU Munich": https://ror.org/05591te55
+  "Ludwig Maximilian University of Munich": https://ror.org/05591te55
+  "Ludwig-Maximilians-Universität München": https://ror.org/05591te55
+  "ISEG": https://ror.org/03k2k6011
+  "ISCTE-IUL": https://ror.org/014837179
+  "Rotterdam School of Management, Erasmus University": https://ror.org/057w15z03
+  "Kellogg School of Business, Northwestern University": https://ror.org/000e0be47
+  "Leeds University Business School": https://ror.org/024mrxd33
+
+  "Yale": https://ror.org/03v76x132
+  "Stanford": https://ror.org/00f54p054
+  "Cambridge University": https://ror.org/013meh722
+  "Amsterdam University": https://ror.org/04dkp9463
+  "Nottingham University": https://ror.org/01ee9ar58
+  "KIT": https://ror.org/04t3en479
+  "SNB": https://ror.org/031x4qe27
+  "GEM": https://ror.org/01h4fxd96
+
+  # Université Paris-Dauphine PSL (owner-confirmed ROR id, 2026-12-06).
+  "Dauphine": https://ror.org/052bz7812
+  "Paris Dauphine": https://ror.org/052bz7812
+  "Paris Dauphine University": https://ror.org/052bz7812
+  "Université Paris Dauphine": https://ror.org/052bz7812
+  "Université Paris-Dauphine PSL": https://ror.org/052bz7812
+  "Université Paris Dauphine-PSL": https://ror.org/052bz7812
+  "Dauphine-PSL": https://ror.org/052bz7812
+  "Paris Dauphine - PSL": https://ror.org/052bz7812
+
+# Strings that must not be auto-matched to a ROR record. They are kept in the review
+# queue (hidden from the app) until a human chooses an institution.
+  "US Department of the Treasury": https://ror.org/028t43p77
+  "King's College": https://ror.org/0220mzb33          # King's College London
+  "KCL": https://ror.org/0220mzb33                     # King's College London
+  "David Eccles School of Business": https://ror.org/03r0ha626  # University of Utah
+  "ACPR": https://ror.org/0088v6m32                     # Banque de France
+  "University of Torino": https://ror.org/048tbm396     # University of Turin
+  "Universita degli studi di Torino": https://ror.org/048tbm396
+  "Stockholm School of Economics": https://ror.org/01s5jzh92
+  "VU Amsterdam": https://ror.org/008xxew50
+  "Innsbruck": https://ror.org/054pv6659                # Universität Innsbruck
+  "Innsbruck University": https://ror.org/054pv6659
+  "University of Innsbruck": https://ror.org/054pv6659
+  "Sloan School of Management": https://ror.org/042nb2s44
+  "MIT Sloan School of Management": https://ror.org/042nb2s44
+  "MIT- Sloan School of Management": https://ror.org/042nb2s44
+  "Massachusetts Institute of Technology Sloan School of Management": https://ror.org/042nb2s44
+  "King's Business School": https://ror.org/0220mzb33
+  "HSE University": https://ror.org/055f7t516
+  "ISED": https://ror.org/03zp01h17
+  "Icahn School of Medicine": https://ror.org/04a9tmd77
+  "Vanguard": https://ror.org/032kzxf45
+  "President; European Central Bank": https://ror.org/00ajckn66
+  "President, De Nederlandsche Bank": https://ror.org/02fabx761
+  # Unmatched-sample audit (2026-12-06): clear spelling/format variants and parent
+  # school names confirmed against the local ROR snapshot.
+  "Auckland University of Technology New Zeland": https://ror.org/01zvqw119
+  "Banco de la Republica (The Central Bank of Colombia)": https://ror.org/01shra089
+  "Baruch College of the City University of New York": https://ror.org/023qavy03
+  "Bristol Medical School": https://ror.org/0524sp257
+  "Deustche Deutsche Bundesbank": https://ror.org/03jvfq589
+  "European Comission": https://ror.org/00k4n6c32
+  "Joint Research Centre": https://ror.org/02ptz5951
+  "Getulio Vargas Foundation": https://ror.org/01evzkn27
+  "HSE": https://ror.org/055f7t516
+  "Higher School of Economics": https://ror.org/055f7t516
+  "National Research University Higher School of Economics": https://ror.org/055f7t516
+  "MIT Sloan": https://ror.org/042nb2s44
+  "Massachusetts Institute of Technology Sloan": https://ror.org/042nb2s44
+  "New Mexico Tech": https://ror.org/005p9kw61
+  "New School for Social Research": https://ror.org/02tvcev59
+  "Nova School of Business": https://ror.org/03nr2fs68
+  "Nova School of Business and Economics": https://ror.org/03nr2fs68
+  "SDA Bocconi": https://ror.org/05crjpb27
+  "Saïd Business School": https://ror.org/052gg0110
+  "University of Bergamo": https://ror.org/02mbd5571
+  "Universita Degli Studi di Bergamo": https://ror.org/02mbd5571
+  "University of Bergamo: Universita degli Studi di Bergamo": https://ror.org/02mbd5571
+  "Universita di Bologna": https://ror.org/01111rn36
+  "Universita di Torino": https://ror.org/048tbm396
+  "University of Technology Chemnitz": https://ror.org/00a208s56
+  "University of Texas-Austin": https://ror.org/00hj54h04
+  "University Tuebingen": https://ror.org/03a1kwz48
+  "Università degli Studi di Padova = University of Padua": https://ror.org/00240q980
+  "Università della Svizzera italiana Lugano": https://ror.org/03c4atk17
+  "Università di Parma": https://ror.org/02k7wn190
+  "Universität Graz": https://ror.org/01faaaf77
+  "Universität Graz, Österreich": https://ror.org/01faaaf77
+  "Universität Potsdam": https://ror.org/03bnmw459
+  "Česká Národní Banka": https://ror.org/05n31vd29
+  "University of Massachussets": https://ror.org/0072zz521
+  "The University of Waikato, New Zealand": https://ror.org/013fsnh78
+  "Islamic University of Madinah, Saudi Arabia": https://ror.org/03rcp1y74
+  "City University of London": https://ror.org/047ybhc09
+  "University of North Carolina-Charlotte": https://ror.org/04dawnj30
+  "Oslo Metropolitan University": https://ror.org/04q12yn84
+  "Ramapo College of New Jersey": https://ror.org/03s2x9d90
+  "Universidade de Santiago de Compostela": https://ror.org/030eybx10
+  "University of Santiago de Compostela": https://ror.org/030eybx10
+  "Católica Lisbon School of Business and Economics": https://ror.org/03b9snr86
+  "Central Bank of the Russian Federation": https://ror.org/04qwk9b58
+  "Bank of Russia": https://ror.org/04qwk9b58
+  "Toulouse 1 Capitole University": https://ror.org/027ankh97
+  "Universite de Toulouse 1 Capitole": https://ror.org/027ankh97
+  "Kristiania University College": https://ror.org/03gss5916
+  "University of Galway": https://ror.org/03bea9k73
+  "University of Barcelona": https://ror.org/021018s57
+
+  # Unmatched-sample audit, second pass: abbreviations, parent/school names and
+  # programme spellings with unambiguous ROR targets.
+  "EPFL": https://ror.org/02s376052
+  "EPFL Lausanne": https://ror.org/02s376052
+  "IFS": https://ror.org/04r1cjx59
+  "UPF": https://ror.org/04n0g0b29
+  "Universitat Pompeu Fabra": https://ror.org/04n0g0b29
+  "Pompeu Fabra": https://ror.org/04n0g0b29
+  "BSE": https://ror.org/02k09n368
+  "Barcelona School of Economics": https://ror.org/02k09n368
+  "RFF": https://ror.org/04qpegs24
+  "Resources for the Future": https://ror.org/04qpegs24
+  "ESMT": https://ror.org/024xejm70
+  "European School of Management and Technology": https://ror.org/024xejm70
+  "University of Munich": https://ror.org/05591te55
+  "CCA": https://ror.org/0397knh37
+  "Collegio Carlo Alberto": https://ror.org/0397knh37
+  "UNSW Business School": https://ror.org/03r8z3t63
+  "City University of New York-Graduate Center": https://ror.org/00awd9g61
+  "CUNY Graduate Center": https://ror.org/00awd9g61
+  "The Graduate Center, CUNY": https://ror.org/00awd9g61
+  "University of Namur": https://ror.org/03d1maw17
+  "Université de Namur": https://ror.org/03d1maw17
+  "CeReFiM": https://ror.org/03d1maw17
+  "DIW Berlin": https://ror.org/0050vmv35
+  "DIW Berlin, Berlin": https://ror.org/0050vmv35
+  "German Institute for Economic Research": https://ror.org/0050vmv35
+  "CNRS": https://ror.org/02feahw73
+  "CREST (Paris)": https://ror.org/0449khs19
+  "University of Paraiba": https://ror.org/00p9vpz11
+  "European University Viadrina": https://ror.org/02msan859
+  "European University Viadrina Frankfurt (Oder), Germany.": https://ror.org/02msan859
+  "Sauder School of Business": https://ror.org/03rmrcq20
+  "R.H. Smith School of Business": https://ror.org/047s2c258
+  "McCombs School of Business": https://ror.org/00hj54h04
+  "The Wharton School": https://ror.org/00b30xv10
+  "Wharton School at University of Pennsylvania": https://ror.org/00b30xv10
+  "Wharton School, University of Pennsylvania, USA": https://ror.org/00b30xv10
+  "Insper": https://ror.org/02nmavx05
+  "Lancaster University Management School": https://ror.org/04f2nsd36
+  "Leicester University": https://ror.org/04h699437
+  "Maastricht University, Netherland": https://ror.org/02jz4aj89
+  "University of California, Los Angeles Anderson School of Management": https://ror.org/046rm7j60
+  "University of California; Berkeley; USA": https://ror.org/01an7q238
+  "Graduate school of Business": https://ror.org/00hj8s172
+  "Carnfield University": https://ror.org/05cncd958
+  "ISEG-ULisboa": https://ror.org/04gvzsd39
+  "Insper Institute of Education": https://ror.org/02nmavx05
+  "Mount Royal": https://ror.org/04evsam41
+  "UIUC": https://ror.org/047426m28
+  "UIUC Gies": https://ror.org/047426m28
+  "Bank of Finland Institute for Emerging Economies": https://ror.org/04j3r8z61
+  "Centre for Applied Research at NHH Norwegian School of Economics": https://ror.org/04v53s997
+  "Global Affairs Canada, Office of the Chief Economist": https://ror.org/0427vvt16
+  "Council on Foreign Relations": https://ror.org/05s96xm34
+  "CFR": https://ror.org/05s96xm34
+  "Martin Luther University Halle": https://ror.org/05gqaka33
+  "Martin Luther University Halle-Wittenberg": https://ror.org/05gqaka33
+  "CEIS": https://ror.org/02p77k626
+  "BRAC Institute of Governance and Development": https://ror.org/00sge8677
+  "Univesität Bielefeld": https://ror.org/02hpadn98
+  "Universita' della Svizzera italiana": https://ror.org/03c4atk17
+  "Université Paris 1 Panthéon-Sorbonne, 12 place du Panthéon, 75005 Paris": https://ror.org/002t25c44
+
+  # EFA 2026 unmatched audit (2026-12-06): 62 hand-checked programme spellings
+  # and school/unit names. Compound strings are decomposed by the matcher on
+  # ``;``, ``, and``, ``and``/``&`` and no-space ``/``; these aliases only cover
+  # the individual fragments. Non-ROR fragments (AQR, ABFER) remain local.
+  "Bank of Finland, Research Unit": https://ror.org/04j3r8z61
+  "Penn State University": https://ror.org/04p491231
+  "Tuck School of Business at Dartmouth": https://ror.org/049s0rh22
+  "USC Marshall": https://ror.org/03taz7m60
+  "Haslam College of Business at the University of Tennessee": https://ror.org/020f3ap87
+  "SABANCI UNIVERSITY": https://ror.org/049asqa32
+  "WashU Olin": https://ror.org/01yc7t268
+  "Washington University Olin": https://ror.org/01yc7t268
+  "Wisconsin School of Business, University of Wisconsin-Madison": https://ror.org/01y2jtd41
+  "BI Norwegian School of Business": https://ror.org/03ez40v33
+  "Banco de la Republica": https://ror.org/01shra089
+  "Barclays Bank International": https://ror.org/01few5909
+  "Booth School of Business, University of Chicago": https://ror.org/024mw5h28
+  "City Univeristy of Hong Kong, Hong Kong S.A.R. (China)": https://ror.org/03q8dnn23
+  "Columbia GSB": https://ror.org/00hj8s172
+  "Cornell SC Johnson College of Business": https://ror.org/05bnh6r87
+  "EM Lyon": https://ror.org/009gmrj52
+  "Fisher College of Business, Ohio State University": https://ror.org/00rs6vg23
+  "Frankfurt School of Finance": https://ror.org/05gxyna29
+  "INSEAD Singapore": https://ror.org/05ynf4333
+  "Imperial College Business School": https://ror.org/041kmwe10
+  "International College of Economics and Finance": https://ror.org/055f7t516
+  "Johns Hopkins Carey": https://ror.org/00za53h95
+  "Kelley School of Business, Indiana University": https://ror.org/02k40bc56
+  "Kenan-Flagler Business School, University of North Carolina at Chapel Hill": https://ror.org/0130frc33
+  "Liverpool Business School": https://ror.org/04zfme737
+  "Marshall School of Business, USC": https://ror.org/03taz7m60
+  "Ohio State": https://ror.org/00rs6vg23
+  "School of Economics and Finance, Queen Mary, University of London": https://ror.org/026zzn846
+  "Securities and Exchange Commission": https://ror.org/01xqwbk25
+  "Seoul National University, Korea, Republic of (South Korea)": https://ror.org/04h9pn542
+  "Simon Business School": https://ror.org/022kthw22
+  "Stanford GSB": https://ror.org/00f54p054
+  "Texas A&M University, Mays Business School": https://ror.org/01f5ytq51
+  "The Hong Kong University of Science and Technology, Hong Kong S.A.R. (China)": https://ror.org/00q4vv597
+  "Tsinghua PBCSF": https://ror.org/03cve4549
+  "Tsinghua University, School of Economics and Management": https://ror.org/03cve4549
+  "UCL, Great Britain": https://ror.org/02jx3x895
+  "USC Marchall": https://ror.org/03taz7m60
+  "UVA Darden": https://ror.org/0153tk833
+  "University of Chicago Booth School of Business": https://ror.org/024mw5h28
+  "University of Houston, Bauer": https://ror.org/048sx0r50
+  "University of Notredame": https://ror.org/00mkhxb43
+  "University of Washington in St. Louis": https://ror.org/01yc7t268
+  "VU University Amsterdam": https://ror.org/008xxew50
+
+  # Individual fragments used by decomposed EFA compound affiliations.
+  "Yale School of Management": https://ror.org/03v76x132
+  "Católica Lisbon": https://ror.org/03wcn8b34
+  "CATÓLICA-LISBON Research Unit in Business and Economics": https://ror.org/03wcn8b34
+  "Northwestern Kellogg": https://ror.org/000e0be47
+  "Kellogg School of Management": https://ror.org/000e0be47
+  "Fuqua School of Business at Duke": https://ror.org/00py81415
+  "ESMT-Berlin": https://ror.org/024xejm70
+  "Leibniz Institute SAFE": https://ror.org/05wxywg93
+  "NBB": https://ror.org/054jfj847
+  "IZA": https://ror.org/029s44460
+  "CEPR Affiliate": https://ror.org/04jzmdh37
+  "Canadian Derivatives Institute": https://ror.org/05ww3wq27
+
+  # Deliberate whole-string exception: the addressee/role and programme labels
+  # ("Fellow", "Wharton Impact") make clean decomposition unsafe.
+  "University of Texas at Dallas and Fellow, Wharton Impact, Wharton School, University of Pennsylvania": https://ror.org/049emcs32
+
+  # No ROR record found for these standalone/non-academic strings; they stay
+  # unmatched: "AI for Good Foundation", "Counterfactual Consulting", "EIOPA",
+  # "Study Center Gerzensee". AQR Capital Management and ABFER also have no ROR
+  # record, so they remain local fragments inside their decomposed strings.
+
+  # The English ROR name "University of Los Andes" resolves to the Colombian ROR
+  # record, which avoids a duplicate suffix-based `inst_...` local fragment. The
+  # bare "Universidad de (los|Los) Andes" stays in review: the name is shared by
+  # Bolivia, Colombia, Chile and Venezuela, so it cannot be auto-matched. The
+  # French and German "Saarland" spellings resolve to the existing German record.
+  "University of Los Andes": https://ror.org/02mhbdp94
+  "University of the Andes": https://ror.org/02mhbdp94
+  "Saarland University": https://ror.org/01jdpyv68
+  "Universite de la Sarre": https://ror.org/01jdpyv68
+
+review_overrides:
+  - Cornerstone
+  - Vasile Lucaciu National College
+  - Denmark
+  - President

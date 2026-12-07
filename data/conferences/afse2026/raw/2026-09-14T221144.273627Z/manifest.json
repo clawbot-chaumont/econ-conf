@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-09-14T221144.273627Z",
+  "conference": "AFSE",
+  "source_url": "https://afse2026.sciencesconf.org/",
+  "retrieved_at": "2026-09-14T22:11:44.273627+00:00",
+  "scraper_succeeded": true,
+  "status": "published",
+  "quality_score": 296,
+  "reasons": [],
+  "sha256": "6e43d9e9e7171eb152ff5548dc83568beba5f3b1cce0ee4a671c3e5294f0dd14",
+  "files": [
+    "program.pdf"
+  ],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/afse2026/raw/2026-09-14T221144.273627Z/source.json",
+    "parsed": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/afse2026/parsed/2026-09-14T221144.273627Z/data.json",
+    "normalized": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/afse2026/normalized/data.json",
+    "published": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/afse2026/published/data.json"
+  }
+}

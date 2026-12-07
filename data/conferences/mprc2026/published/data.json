@@ -1,0 +1,1593 @@
+{
+  "conference": {
+    "name": "ECB/IMF Conference on Financial Stability and Macroprudential Policy",
+    "short_name": "MPRC",
+    "year": 2026,
+    "start_date": "2026-12-02",
+    "end_date": "2026-12-03",
+    "location": "Frankfurt am Main, Germany",
+    "conference_id": "mprc-2026"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-05T16:43:24.401082+00:00",
+    "source_url": "https://www.ecb.europa.eu/press/conferences/html/20261202_financial_stability.en.html",
+    "program_available": true,
+    "program_type": "ecb_html",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.ecb_html",
+      "extractor_version": "0.1.0",
+      "sessions": 6,
+      "papers": 17,
+      "participants": 58,
+      "affiliation_coverage": 1.0
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "Plenary",
+      "papers": [
+        {
+          "title": "Welcome address / opening remarks",
+          "authors": [
+            "Livio Stracca"
+          ],
+          "author_ids": [
+            "person_e1721d6a4ec521ae4e45"
+          ],
+          "author_institutions": {
+            "Livio Stracca": [
+              "European Central Bank"
+            ]
+          },
+          "presenter": "Livio Stracca",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_8a54379073b34f5e7f31",
+          "time": "13:30 - None"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-02",
+      "time": "13:30 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_5843da1c11d1749e3881"
+    },
+    {
+      "session_title": "Session I: Regulation, Supervision, and Regulatory Arbitrage",
+      "papers": [
+        {
+          "title": "Regulatory Arbitrage within the Firm",
+          "authors": [
+            "Nicola Cetorelli",
+            "Shohini Kundu"
+          ],
+          "author_ids": [
+            "person_8e626b8d15cd5ae55315",
+            "person_b900e434dbf93ed0a08b"
+          ],
+          "author_institutions": {
+            "Nicola Cetorelli": [
+              "Federal Reserve Bank of New York and CEPR"
+            ],
+            "Shohini Kundu": [
+              "UCLA Anderson School of Management and CEPR"
+            ]
+          },
+          "presenter": "Shohini Kundu",
+          "discussant": "José‑Luis Peydró",
+          "discussant_institutions": [
+            "LUISS University"
+          ],
+          "paper_id": "paper_da0e46b8f1849e2cc38e",
+          "time": "13:40 - None"
+        },
+        {
+          "title": "Mitigating deregulation: The role of supervision",
+          "authors": [
+            "Elena Carletti",
+            "Filippo De Marco",
+            "Alberto Manconi",
+            "Isabella Wolfskeil"
+          ],
+          "author_ids": [
+            "person_cd56fe7c1d18a95e6259",
+            "person_ab3056d494d7def35687",
+            "person_d5709d2220d2605b4ef5",
+            "person_9da6c8f8a35e94684922"
+          ],
+          "author_institutions": {
+            "Elena Carletti": [
+              "Bocconi University and CEPR"
+            ],
+            "Filippo De Marco": [
+              "Bocconi University and CEPR"
+            ],
+            "Alberto Manconi": [
+              "Bocconi University and CEPR"
+            ],
+            "Isabella Wolfskeil": [
+              "Federal Reserve Board of Governors"
+            ]
+          },
+          "presenter": "Isabella Wolfskeil",
+          "discussant": "Diana Bonfim",
+          "discussant_institutions": [
+            "European Central Bank"
+          ],
+          "paper_id": "paper_13776d12ba974a91df7e",
+          "time": "14:25 - None"
+        },
+        {
+          "title": "Bargain Haircuts: How Competitive Pressure Affects Banks’ Lending Practices with Hedge Funds",
+          "authors": [
+            "Christian Bittner",
+            "Stephan Jank"
+          ],
+          "author_ids": [
+            "person_56bb772029d918aa0b23",
+            "person_d9231d792c824c3072b2"
+          ],
+          "author_institutions": {
+            "Christian Bittner": [
+              "Deutsche Bundesbank"
+            ],
+            "Stephan Jank": [
+              "Deutsche Bundesbank"
+            ]
+          },
+          "presenter": "Christian Bittner",
+          "discussant": "Federico Maria Signoretti",
+          "discussant_institutions": [
+            "Banca d'Italia"
+          ],
+          "paper_id": "paper_fde86cbde0b7a876ad8d",
+          "time": "15:10 - None"
+        }
+      ],
+      "chair": "João Sousa",
+      "chair_institutions": [
+        "European Central Bank"
+      ],
+      "date": "2026-12-02",
+      "time": "13:40 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_bf7f3ac8553c48150ac7"
+    },
+    {
+      "session_title": "Panel discussion",
+      "papers": [
+        {
+          "title": "Panel discussion",
+          "authors": [
+            "Anat Admati",
+            "Claudio Borio",
+            "Vicky Saporta",
+            "Mónica López-Monís"
+          ],
+          "author_ids": [
+            "person_f2a86c5f1d6f47b8d73a",
+            "person_6de515a46eab7885ec53",
+            "person_76d513c41d727e65a75e",
+            "person_0569d2479fff0264b19a"
+          ],
+          "author_institutions": {
+            "Anat Admati": [
+              "Stanford University"
+            ],
+            "Claudio Borio": [
+              "formerly Bank for International Settlements"
+            ],
+            "Vicky Saporta": [
+              "Bank of England"
+            ],
+            "Mónica López-Monís": [
+              "Santander Group"
+            ]
+          },
+          "presenter": "Anat Admati",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_57eb1d692f87187d92f4",
+          "time": "16:30 - None"
+        }
+      ],
+      "chair": "Sharon Donnery",
+      "chair_institutions": [
+        "European Central Bank"
+      ],
+      "date": "2026-12-02",
+      "time": "16:30 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_9fae0fb15688d2653b30"
+    },
+    {
+      "session_title": "Session II: Banks, Non-Banks, and Financial Intermediation",
+      "papers": [
+        {
+          "title": "Asymmetric Information and Capital Regulation in SME Lending: A Structural Model of Bank and Non-Bank Competition",
+          "authors": [
+            "Negar Mohammadi Jazi",
+            "Felipe Netto"
+          ],
+          "author_ids": [
+            "person_3e8b4cfecab710a11b39",
+            "person_20dd0251d99acfc3efb6"
+          ],
+          "author_institutions": {
+            "Negar Mohammadi Jazi": [
+              "London School of Economics"
+            ],
+            "Felipe Netto": [
+              "Bank of England"
+            ]
+          },
+          "presenter": "Felipe Netto",
+          "discussant": "Rafael Repullo",
+          "discussant_institutions": [
+            "Centre for Monetary and Financial Studies"
+          ],
+          "paper_id": "paper_774cf6d79547f3dade69",
+          "time": "09:00 - None"
+        },
+        {
+          "title": "Banks, non-banks and the macroeconomy",
+          "authors": [
+            "Marie Hoerova",
+            "Alejandro Van der Ghote"
+          ],
+          "author_ids": [
+            "person_c97bc531c3c07fb30619",
+            "person_82b598ab722f086333cd"
+          ],
+          "author_institutions": {
+            "Marie Hoerova": [
+              "European Central Bank"
+            ],
+            "Alejandro Van der Ghote": [
+              "European Central Bank"
+            ]
+          },
+          "presenter": "Alejandro Van der Ghote",
+          "discussant": "Natalia Martynova",
+          "discussant_institutions": [
+            "Deutsche Bundesbank"
+          ],
+          "paper_id": "paper_daa8a18b3d79adc03b64",
+          "time": "09:45 - None"
+        },
+        {
+          "title": "Shock Transmission Through Bank–Nonbank Linkages: Evidence from Private Credit",
+          "authors": [
+            "Manasa Gopal",
+            "Camelia Minoiu",
+            "Veronika Penciakova"
+          ],
+          "author_ids": [
+            "person_7d2142991f9d2f585b47",
+            "person_17a42e73a8fcde096f96",
+            "person_909c89fd8678809b519c"
+          ],
+          "author_institutions": {
+            "Manasa Gopal": [
+              "Georgia Institute of Technology"
+            ],
+            "Camelia Minoiu": [
+              "Federal Reserve Bank of Atlanta"
+            ],
+            "Veronika Penciakova": [
+              "Federal Reserve Bank of Atlanta"
+            ]
+          },
+          "presenter": "Veronika Penciakova",
+          "discussant": "Sebastian Doerr",
+          "discussant_institutions": [
+            "Bank for International Settlements"
+          ],
+          "paper_id": "paper_c8a4d7a93451c2d7fa6d",
+          "time": "10:30 - None"
+        }
+      ],
+      "chair": "Livio Stracca",
+      "chair_institutions": [
+        "European Central Bank"
+      ],
+      "date": "2026-12-03",
+      "time": "09:00 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_7fda93cafe4bf3696112"
+    },
+    {
+      "session_title": "Lightning session",
+      "papers": [
+        {
+          "title": "Stablecoins and the Erosion of Bank Payment Rents",
+          "authors": [
+            "Falko Fecht",
+            "Björn Imbierowicz",
+            "Mahmoud Metwally"
+          ],
+          "author_ids": [
+            "person_73ec1decc0f0a3c97453",
+            "person_9bfca3f13a469ec0a14e",
+            "person_1b3acf7eb54070512b94"
+          ],
+          "author_institutions": {
+            "Falko Fecht": [
+              "Deutsche Bundesbank"
+            ],
+            "Björn Imbierowicz": [
+              "Deutsche Bundesbank"
+            ],
+            "Mahmoud Metwally": [
+              "Deutsche Bundesbank"
+            ]
+          },
+          "presenter": "Björn Imbierowicz",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_a4add75f81132a35dc46",
+          "time": "11:45 - None"
+        },
+        {
+          "title": "The Macroeconomics of Stablecoins",
+          "authors": [
+            "Boris Hofmann",
+            "Matthias Kaldorf",
+            "Matthias Rottner"
+          ],
+          "author_ids": [
+            "person_25580e30904a7f1d7368",
+            "person_0d8e45805a189e1d9bb2",
+            "person_303ca43316eace970823"
+          ],
+          "author_institutions": {
+            "Boris Hofmann": [
+              "Bank for International Settlements"
+            ],
+            "Matthias Kaldorf": [
+              "Deutsche Bundesbank"
+            ],
+            "Matthias Rottner": [
+              "Bank for International Settlements & Deutsche Bundesbank"
+            ]
+          },
+          "presenter": "Matthias Kaldorf",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_faa810c05ad7e990dfef",
+          "time": "11:45 - None"
+        },
+        {
+          "title": "A SPOT in the dark: Using AI to assess financial stability risks",
+          "authors": [
+            "Domenic Kellner",
+            "Jan Hannes Lang",
+            "Lukas Joseph Nagy",
+            "Marek Rusnák"
+          ],
+          "author_ids": [
+            "person_fd2a93f8d4fe84cba272",
+            "person_6112bda98434a4910d59",
+            "person_05e54977582b1bb6d307",
+            "person_835a59ffb20ae1f1b270"
+          ],
+          "author_institutions": {
+            "Domenic Kellner": [
+              "European Central Bank"
+            ],
+            "Jan Hannes Lang": [
+              "European Central Bank"
+            ],
+            "Lukas Joseph Nagy": [
+              "University of Marburg"
+            ],
+            "Marek Rusnák": [
+              "European Central Bank"
+            ]
+          },
+          "presenter": "Marek Rusnák",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_56180b02f5f73c20e1cb",
+          "time": "11:45 - None"
+        },
+        {
+          "title": "Artificial Intelligence and Financial Tail Risks",
+          "authors": [
+            "Javier Ojea-Ferreiro",
+            "Andrea Ugolini",
+            "Juan C. Reboredo"
+          ],
+          "author_ids": [
+            "person_1f3f453d26116d720764",
+            "person_b6eb21d7e7370f80522c",
+            "person_214fdfeb619f34420984"
+          ],
+          "author_institutions": {
+            "Javier Ojea-Ferreiro": [
+              "Bank of Canada"
+            ],
+            "Andrea Ugolini": [
+              "University of Milano-Bicocca"
+            ],
+            "Juan C. Reboredo": [
+              "University of Santiago de Compostela"
+            ]
+          },
+          "presenter": "Andrea Ugolini",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_e08c29b94d714c25078e",
+          "time": "11:45 - None"
+        },
+        {
+          "title": "Keynote speech",
+          "authors": [
+            "Anil Kashyap"
+          ],
+          "author_ids": [
+            "person_d3a060dc05d79757ff2f"
+          ],
+          "author_institutions": {
+            "Anil Kashyap": [
+              "Chicago Booth"
+            ]
+          },
+          "presenter": "Anil Kashyap",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_b3f4ca7d007fd5c6ca49",
+          "time": "14:00 - None"
+        }
+      ],
+      "chair": "Katrin Assenmacher",
+      "chair_institutions": [
+        "European Central Bank"
+      ],
+      "date": "2026-12-03",
+      "time": "11:45 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_6ce8320f8b3df2da93dd"
+    },
+    {
+      "session_title": "Session III: Macroprudential Policy and Financial Stability",
+      "papers": [
+        {
+          "title": "Do Macroprudential Policies Stabilize Consumption in a Downturn? Evidence on Household Resilience and Monetary Policy Transmission",
+          "authors": [
+            "Knut Are Aastveit",
+            "Ragnar Enger Juelsrud",
+            "Karolis Liaudinskas",
+            "José‑Luis Peydró",
+            "Ella Getz Wold"
+          ],
+          "author_ids": [
+            "person_0707b92beced082af772",
+            "person_eb30541c9bb61ff5f9ee",
+            "person_3aff462319af54528885",
+            "person_cb1a1d662488b92c7ff2",
+            "person_dbfc92059e47051d37d7"
+          ],
+          "author_institutions": {
+            "Knut Are Aastveit": [
+              "Norges Bank; BI Norwegian Business School"
+            ],
+            "Ragnar Enger Juelsrud": [
+              "University of Oslo; CEPR"
+            ],
+            "Karolis Liaudinskas": [
+              "Norges Bank"
+            ],
+            "José‑Luis Peydró": [
+              "LUISS University; EIEF; CEPR"
+            ],
+            "Ella Getz Wold": [
+              "BI Norwegian Business School"
+            ]
+          },
+          "presenter": "Karolis Liaudinskas",
+          "discussant": "Stijn Claessens",
+          "discussant_institutions": [
+            "Yale University"
+          ],
+          "paper_id": "paper_76a428ff059244b6b3e9",
+          "time": "15:30 - None"
+        },
+        {
+          "title": "Macroprudential Policy in European Banking: Evidence on Collateral Inflation and Risk-Shifting",
+          "authors": [
+            "Michael Koetter",
+            "Felix Noth",
+            "Fabian Woebbeking"
+          ],
+          "author_ids": [
+            "person_ef2302537b4e67591eb7",
+            "person_1bdc2743b398c03df8e8",
+            "person_09559e3652356d3dceb5"
+          ],
+          "author_institutions": {
+            "Michael Koetter": [
+              "IWH and Otto‑von‑Guericke University Magdeburg"
+            ],
+            "Felix Noth": [
+              "IWH and Otto‑von‑Guericke University Magdeburg"
+            ],
+            "Fabian Woebbeking": [
+              "IWH and Martin Luther University Halle"
+            ]
+          },
+          "presenter": "Michael Koetter",
+          "discussant": "Emilia Garcia-Appendini",
+          "discussant_institutions": [
+            "University of St Gallen"
+          ],
+          "paper_id": "paper_cf7f08a0a386a9821836",
+          "time": "16:15 - None"
+        },
+        {
+          "title": "Bank Capital Regulation and Financial Integration",
+          "authors": [
+            "Luigi Falasconi",
+            "Caterina Mendicino",
+            "Kalin Nikolov",
+            "Dominik Supera"
+          ],
+          "author_ids": [
+            "person_95b4cf0d8a5e832d6300",
+            "person_fe7f67eefaabd3819672",
+            "person_2e4eb00a90ee695b32a7",
+            "person_b0551e28721903017971"
+          ],
+          "author_institutions": {
+            "Luigi Falasconi": [
+              "Federal Reserve Bank of Minneapolis and University of Wisconsin-Madison"
+            ],
+            "Caterina Mendicino": [
+              "European Central Bank"
+            ],
+            "Kalin Nikolov": [
+              "European Central Bank"
+            ],
+            "Dominik Supera": [
+              "Columbia Business School"
+            ]
+          },
+          "presenter": "Caterina Mendicino",
+          "discussant": "David Martinez-Miera",
+          "discussant_institutions": [
+            "Universidad Carlos III de Madrid"
+          ],
+          "paper_id": "paper_ae9c37dc749652054d69",
+          "time": "17:00 - None"
+        },
+        {
+          "title": "Closing remarks and end of conference",
+          "authors": [
+            "Livio Stracca"
+          ],
+          "author_ids": [
+            "person_e1721d6a4ec521ae4e45"
+          ],
+          "author_institutions": {
+            "Livio Stracca": [
+              "European Central Bank"
+            ]
+          },
+          "presenter": "Livio Stracca",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_70dda5cdb6f83a261b25",
+          "time": "17:45 - None"
+        }
+      ],
+      "chair": "Carsten Detken",
+      "chair_institutions": [
+        "European Central Bank"
+      ],
+      "date": "2026-12-03",
+      "time": "15:30 - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_791bf767d3ecfd54518b"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Alberto Manconi",
+      "institution": "Bocconi University and CEPR",
+      "is_presenter": false,
+      "papers": [
+        "Mitigating deregulation: The role of supervision"
+      ],
+      "institution_raw": "Bocconi University and CEPR",
+      "institutions": [
+        "Bocconi University and CEPR"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_d5709d2220d2605b4ef5"
+    },
+    {
+      "name": "Alejandro Van der Ghote",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Banks, non-banks and the macroeconomy"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_82b598ab722f086333cd"
+    },
+    {
+      "name": "Anat Admati",
+      "institution": "Stanford University",
+      "is_presenter": true,
+      "papers": [
+        "Panel discussion"
+      ],
+      "institution_raw": "Stanford University",
+      "institutions": [
+        "Stanford University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f2a86c5f1d6f47b8d73a"
+    },
+    {
+      "name": "Andrea Ugolini",
+      "institution": "University of Milano-Bicocca",
+      "is_presenter": true,
+      "papers": [
+        "Artificial Intelligence and Financial Tail Risks"
+      ],
+      "institution_raw": "University of Milano-Bicocca",
+      "institutions": [
+        "University of Milano-Bicocca"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_b6eb21d7e7370f80522c"
+    },
+    {
+      "name": "Anil Kashyap",
+      "institution": "Chicago Booth",
+      "is_presenter": true,
+      "papers": [
+        "Keynote speech"
+      ],
+      "institution_raw": "Chicago Booth",
+      "institutions": [
+        "Chicago Booth"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d3a060dc05d79757ff2f"
+    },
+    {
+      "name": "Björn Imbierowicz",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": true,
+      "papers": [
+        "Stablecoins and the Erosion of Bank Payment Rents"
+      ],
+      "institution_raw": "Deutsche Bundesbank",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_9bfca3f13a469ec0a14e"
+    },
+    {
+      "name": "Boris Hofmann",
+      "institution": "Bank for International Settlements",
+      "is_presenter": false,
+      "papers": [
+        "The Macroeconomics of Stablecoins"
+      ],
+      "institution_raw": "Bank for International Settlements",
+      "institutions": [
+        "Bank for International Settlements"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_25580e30904a7f1d7368"
+    },
+    {
+      "name": "Camelia Minoiu",
+      "institution": "Federal Reserve Bank of Atlanta",
+      "is_presenter": false,
+      "papers": [
+        "Shock Transmission Through Bank–Nonbank Linkages: Evidence from Private Credit"
+      ],
+      "institution_raw": "Federal Reserve Bank of Atlanta",
+      "institutions": [
+        "Federal Reserve Bank of Atlanta"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_17a42e73a8fcde096f96"
+    },
+    {
+      "name": "Carsten Detken",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_71a218b7000b2e53acec"
+    },
+    {
+      "name": "Caterina Mendicino",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Bank Capital Regulation and Financial Integration"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_fe7f67eefaabd3819672"
+    },
+    {
+      "name": "Christian Bittner",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": true,
+      "papers": [
+        "Bargain Haircuts: How Competitive Pressure Affects Banks’ Lending Practices with Hedge Funds"
+      ],
+      "institution_raw": "Deutsche Bundesbank",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_56bb772029d918aa0b23"
+    },
+    {
+      "name": "Claudio Borio",
+      "institution": "formerly Bank for International Settlements",
+      "is_presenter": false,
+      "papers": [
+        "Panel discussion"
+      ],
+      "institution_raw": "formerly Bank for International Settlements",
+      "institutions": [
+        "formerly Bank for International Settlements"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_6de515a46eab7885ec53"
+    },
+    {
+      "name": "David Martinez-Miera",
+      "institution": "Universidad Carlos III de Madrid",
+      "is_presenter": false,
+      "papers": [
+        "Bank Capital Regulation and Financial Integration"
+      ],
+      "institution_raw": "Universidad Carlos III de Madrid",
+      "institutions": [
+        "Universidad Carlos III de Madrid"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_df952a646e7b14831d2b"
+    },
+    {
+      "name": "Diana Bonfim",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "Mitigating deregulation: The role of supervision"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_a80fa688c4660bbb5117"
+    },
+    {
+      "name": "Domenic Kellner",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "A SPOT in the dark: Using AI to assess financial stability risks"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_fd2a93f8d4fe84cba272"
+    },
+    {
+      "name": "Dominik Supera",
+      "institution": "Columbia Business School",
+      "is_presenter": false,
+      "papers": [
+        "Bank Capital Regulation and Financial Integration"
+      ],
+      "institution_raw": "Columbia Business School",
+      "institutions": [
+        "Columbia Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_b0551e28721903017971"
+    },
+    {
+      "name": "Elena Carletti",
+      "institution": "Bocconi University and CEPR",
+      "is_presenter": false,
+      "papers": [
+        "Mitigating deregulation: The role of supervision"
+      ],
+      "institution_raw": "Bocconi University and CEPR",
+      "institutions": [
+        "Bocconi University and CEPR"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_cd56fe7c1d18a95e6259"
+    },
+    {
+      "name": "Ella Getz Wold",
+      "institution": "BI Norwegian Business School",
+      "is_presenter": false,
+      "papers": [
+        "Do Macroprudential Policies Stabilize Consumption in a Downturn? Evidence on Household Resilience and Monetary Policy Transmission"
+      ],
+      "institution_raw": "BI Norwegian Business School",
+      "institutions": [
+        "BI Norwegian Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_dbfc92059e47051d37d7"
+    },
+    {
+      "name": "Emilia Garcia-Appendini",
+      "institution": "University of St Gallen",
+      "is_presenter": false,
+      "papers": [
+        "Macroprudential Policy in European Banking: Evidence on Collateral Inflation and Risk-Shifting"
+      ],
+      "institution_raw": "University of St Gallen",
+      "institutions": [
+        "University of St Gallen"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_8b167bdcf20c43d9d777"
+    },
+    {
+      "name": "Fabian Woebbeking",
+      "institution": "IWH and Martin Luther University Halle",
+      "is_presenter": false,
+      "papers": [
+        "Macroprudential Policy in European Banking: Evidence on Collateral Inflation and Risk-Shifting"
+      ],
+      "institution_raw": "IWH and Martin Luther University Halle",
+      "institutions": [
+        "IWH and Martin Luther University Halle"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_09559e3652356d3dceb5"
+    },
+    {
+      "name": "Falko Fecht",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": false,
+      "papers": [
+        "Stablecoins and the Erosion of Bank Payment Rents"
+      ],
+      "institution_raw": "Deutsche Bundesbank",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_73ec1decc0f0a3c97453"
+    },
+    {
+      "name": "Federico Maria Signoretti",
+      "institution": "Banca d'Italia",
+      "is_presenter": false,
+      "papers": [
+        "Bargain Haircuts: How Competitive Pressure Affects Banks’ Lending Practices with Hedge Funds"
+      ],
+      "institution_raw": "Banca d'Italia",
+      "institutions": [
+        "Banca d'Italia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_306ad335871b2db434ae"
+    },
+    {
+      "name": "Felipe Netto",
+      "institution": "Bank of England",
+      "is_presenter": true,
+      "papers": [
+        "Asymmetric Information and Capital Regulation in SME Lending: A Structural Model of Bank and Non-Bank Competition"
+      ],
+      "institution_raw": "Bank of England",
+      "institutions": [
+        "Bank of England"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_20dd0251d99acfc3efb6"
+    },
+    {
+      "name": "Felix Noth",
+      "institution": "IWH and Otto‑von‑Guericke University Magdeburg",
+      "is_presenter": false,
+      "papers": [
+        "Macroprudential Policy in European Banking: Evidence on Collateral Inflation and Risk-Shifting"
+      ],
+      "institution_raw": "IWH and Otto‑von‑Guericke University Magdeburg",
+      "institutions": [
+        "IWH and Otto‑von‑Guericke University Magdeburg"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_1bdc2743b398c03df8e8"
+    },
+    {
+      "name": "Filippo De Marco",
+      "institution": "Bocconi University and CEPR",
+      "is_presenter": false,
+      "papers": [
+        "Mitigating deregulation: The role of supervision"
+      ],
+      "institution_raw": "Bocconi University and CEPR",
+      "institutions": [
+        "Bocconi University and CEPR"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_ab3056d494d7def35687"
+    },
+    {
+      "name": "Isabella Wolfskeil",
+      "institution": "Federal Reserve Board of Governors",
+      "is_presenter": true,
+      "papers": [
+        "Mitigating deregulation: The role of supervision"
+      ],
+      "institution_raw": "Federal Reserve Board of Governors",
+      "institutions": [
+        "Federal Reserve Board of Governors"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_9da6c8f8a35e94684922"
+    },
+    {
+      "name": "Jan Hannes Lang",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "A SPOT in the dark: Using AI to assess financial stability risks"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_6112bda98434a4910d59"
+    },
+    {
+      "name": "Javier Ojea-Ferreiro",
+      "institution": "Bank of Canada",
+      "is_presenter": false,
+      "papers": [
+        "Artificial Intelligence and Financial Tail Risks"
+      ],
+      "institution_raw": "Bank of Canada",
+      "institutions": [
+        "Bank of Canada"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_1f3f453d26116d720764"
+    },
+    {
+      "name": "José‑Luis Peydró",
+      "institution": [
+        "LUISS University",
+        "LUISS University; EIEF; CEPR"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Regulatory Arbitrage within the Firm",
+        "Do Macroprudential Policies Stabilize Consumption in a Downturn? Evidence on Household Resilience and Monetary Policy Transmission"
+      ],
+      "institution_raw": [
+        "LUISS University",
+        "LUISS University; EIEF; CEPR"
+      ],
+      "institutions": [
+        "LUISS University",
+        "LUISS University; EIEF; CEPR"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "co-author"
+      ],
+      "person_id": "person_cb1a1d662488b92c7ff2"
+    },
+    {
+      "name": "João Sousa",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_a7aee9f1213304bc418a"
+    },
+    {
+      "name": "Juan C. Reboredo",
+      "institution": "University of Santiago de Compostela",
+      "is_presenter": false,
+      "papers": [
+        "Artificial Intelligence and Financial Tail Risks"
+      ],
+      "institution_raw": "University of Santiago de Compostela",
+      "institutions": [
+        "University of Santiago de Compostela"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_214fdfeb619f34420984"
+    },
+    {
+      "name": "Kalin Nikolov",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "Bank Capital Regulation and Financial Integration"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_2e4eb00a90ee695b32a7"
+    },
+    {
+      "name": "Karolis Liaudinskas",
+      "institution": "Norges Bank",
+      "is_presenter": true,
+      "papers": [
+        "Do Macroprudential Policies Stabilize Consumption in a Downturn? Evidence on Household Resilience and Monetary Policy Transmission"
+      ],
+      "institution_raw": "Norges Bank",
+      "institutions": [
+        "Norges Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_3aff462319af54528885"
+    },
+    {
+      "name": "Katrin Assenmacher",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_a3b04a7cc4536d172575"
+    },
+    {
+      "name": "Knut Are Aastveit",
+      "institution": "Norges Bank; BI Norwegian Business School",
+      "is_presenter": false,
+      "papers": [
+        "Do Macroprudential Policies Stabilize Consumption in a Downturn? Evidence on Household Resilience and Monetary Policy Transmission"
+      ],
+      "institution_raw": "Norges Bank; BI Norwegian Business School",
+      "institutions": [
+        "Norges Bank; BI Norwegian Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_0707b92beced082af772"
+    },
+    {
+      "name": "Livio Stracca",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Welcome address / opening remarks",
+        "Closing remarks and end of conference"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "chair"
+      ],
+      "person_id": "person_e1721d6a4ec521ae4e45"
+    },
+    {
+      "name": "Luigi Falasconi",
+      "institution": "Federal Reserve Bank of Minneapolis and University of Wisconsin-Madison",
+      "is_presenter": false,
+      "papers": [
+        "Bank Capital Regulation and Financial Integration"
+      ],
+      "institution_raw": "Federal Reserve Bank of Minneapolis and University of Wisconsin-Madison",
+      "institutions": [
+        "Federal Reserve Bank of Minneapolis and University of Wisconsin-Madison"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_95b4cf0d8a5e832d6300"
+    },
+    {
+      "name": "Lukas Joseph Nagy",
+      "institution": "University of Marburg",
+      "is_presenter": false,
+      "papers": [
+        "A SPOT in the dark: Using AI to assess financial stability risks"
+      ],
+      "institution_raw": "University of Marburg",
+      "institutions": [
+        "University of Marburg"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_05e54977582b1bb6d307"
+    },
+    {
+      "name": "Mahmoud Metwally",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": false,
+      "papers": [
+        "Stablecoins and the Erosion of Bank Payment Rents"
+      ],
+      "institution_raw": "Deutsche Bundesbank",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_1b3acf7eb54070512b94"
+    },
+    {
+      "name": "Manasa Gopal",
+      "institution": "Georgia Institute of Technology",
+      "is_presenter": false,
+      "papers": [
+        "Shock Transmission Through Bank–Nonbank Linkages: Evidence from Private Credit"
+      ],
+      "institution_raw": "Georgia Institute of Technology",
+      "institutions": [
+        "Georgia Institute of Technology"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_7d2142991f9d2f585b47"
+    },
+    {
+      "name": "Marek Rusnák",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "A SPOT in the dark: Using AI to assess financial stability risks"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_835a59ffb20ae1f1b270"
+    },
+    {
+      "name": "Marie Hoerova",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "Banks, non-banks and the macroeconomy"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_c97bc531c3c07fb30619"
+    },
+    {
+      "name": "Matthias Kaldorf",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": true,
+      "papers": [
+        "The Macroeconomics of Stablecoins"
+      ],
+      "institution_raw": "Deutsche Bundesbank",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_0d8e45805a189e1d9bb2"
+    },
+    {
+      "name": "Matthias Rottner",
+      "institution": "Bank for International Settlements & Deutsche Bundesbank",
+      "is_presenter": false,
+      "papers": [
+        "The Macroeconomics of Stablecoins"
+      ],
+      "institution_raw": "Bank for International Settlements & Deutsche Bundesbank",
+      "institutions": [
+        "Bank for International Settlements & Deutsche Bundesbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_303ca43316eace970823"
+    },
+    {
+      "name": "Michael Koetter",
+      "institution": "IWH and Otto‑von‑Guericke University Magdeburg",
+      "is_presenter": true,
+      "papers": [
+        "Macroprudential Policy in European Banking: Evidence on Collateral Inflation and Risk-Shifting"
+      ],
+      "institution_raw": "IWH and Otto‑von‑Guericke University Magdeburg",
+      "institutions": [
+        "IWH and Otto‑von‑Guericke University Magdeburg"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ef2302537b4e67591eb7"
+    },
+    {
+      "name": "Mónica López-Monís",
+      "institution": "Santander Group",
+      "is_presenter": false,
+      "papers": [
+        "Panel discussion"
+      ],
+      "institution_raw": "Santander Group",
+      "institutions": [
+        "Santander Group"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_0569d2479fff0264b19a"
+    },
+    {
+      "name": "Natalia Martynova",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": false,
+      "papers": [
+        "Banks, non-banks and the macroeconomy"
+      ],
+      "institution_raw": "Deutsche Bundesbank",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_a116d0c6f430b7f9e299"
+    },
+    {
+      "name": "Negar Mohammadi Jazi",
+      "institution": "London School of Economics",
+      "is_presenter": false,
+      "papers": [
+        "Asymmetric Information and Capital Regulation in SME Lending: A Structural Model of Bank and Non-Bank Competition"
+      ],
+      "institution_raw": "London School of Economics",
+      "institutions": [
+        "London School of Economics"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_3e8b4cfecab710a11b39"
+    },
+    {
+      "name": "Nicola Cetorelli",
+      "institution": "Federal Reserve Bank of New York and CEPR",
+      "is_presenter": false,
+      "papers": [
+        "Regulatory Arbitrage within the Firm"
+      ],
+      "institution_raw": "Federal Reserve Bank of New York and CEPR",
+      "institutions": [
+        "Federal Reserve Bank of New York and CEPR"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_8e626b8d15cd5ae55315"
+    },
+    {
+      "name": "Rafael Repullo",
+      "institution": "Centre for Monetary and Financial Studies",
+      "is_presenter": false,
+      "papers": [
+        "Asymmetric Information and Capital Regulation in SME Lending: A Structural Model of Bank and Non-Bank Competition"
+      ],
+      "institution_raw": "Centre for Monetary and Financial Studies",
+      "institutions": [
+        "Centre for Monetary and Financial Studies"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_abc4a17d49f691f7c996"
+    },
+    {
+      "name": "Ragnar Enger Juelsrud",
+      "institution": "University of Oslo; CEPR",
+      "is_presenter": false,
+      "papers": [
+        "Do Macroprudential Policies Stabilize Consumption in a Downturn? Evidence on Household Resilience and Monetary Policy Transmission"
+      ],
+      "institution_raw": "University of Oslo; CEPR",
+      "institutions": [
+        "University of Oslo; CEPR"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_eb30541c9bb61ff5f9ee"
+    },
+    {
+      "name": "Sebastian Doerr",
+      "institution": "Bank for International Settlements",
+      "is_presenter": false,
+      "papers": [
+        "Shock Transmission Through Bank–Nonbank Linkages: Evidence from Private Credit"
+      ],
+      "institution_raw": "Bank for International Settlements",
+      "institutions": [
+        "Bank for International Settlements"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_80f06f01420239acaa0b"
+    },
+    {
+      "name": "Sharon Donnery",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_2a57b927ab250c468036"
+    },
+    {
+      "name": "Shohini Kundu",
+      "institution": "UCLA Anderson School of Management and CEPR",
+      "is_presenter": true,
+      "papers": [
+        "Regulatory Arbitrage within the Firm"
+      ],
+      "institution_raw": "UCLA Anderson School of Management and CEPR",
+      "institutions": [
+        "UCLA Anderson School of Management and CEPR"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_b900e434dbf93ed0a08b"
+    },
+    {
+      "name": "Stephan Jank",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": false,
+      "papers": [
+        "Bargain Haircuts: How Competitive Pressure Affects Banks’ Lending Practices with Hedge Funds"
+      ],
+      "institution_raw": "Deutsche Bundesbank",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_d9231d792c824c3072b2"
+    },
+    {
+      "name": "Stijn Claessens",
+      "institution": "Yale University",
+      "is_presenter": false,
+      "papers": [
+        "Do Macroprudential Policies Stabilize Consumption in a Downturn? Evidence on Household Resilience and Monetary Policy Transmission"
+      ],
+      "institution_raw": "Yale University",
+      "institutions": [
+        "Yale University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_36a9275e00cc9f40c08c"
+    },
+    {
+      "name": "Veronika Penciakova",
+      "institution": "Federal Reserve Bank of Atlanta",
+      "is_presenter": true,
+      "papers": [
+        "Shock Transmission Through Bank–Nonbank Linkages: Evidence from Private Credit"
+      ],
+      "institution_raw": "Federal Reserve Bank of Atlanta",
+      "institutions": [
+        "Federal Reserve Bank of Atlanta"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_909c89fd8678809b519c"
+    },
+    {
+      "name": "Vicky Saporta",
+      "institution": "Bank of England",
+      "is_presenter": false,
+      "papers": [
+        "Panel discussion"
+      ],
+      "institution_raw": "Bank of England",
+      "institutions": [
+        "Bank of England"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_76d513c41d727e65a75e"
+    }
+  ]
+}

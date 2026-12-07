@@ -1,0 +1,1062 @@
+{
+  "conference": {
+    "name": "Royal Economic Society Annual Conference",
+    "short_name": "RES",
+    "year": 2026,
+    "start_date": "2026-07-06",
+    "end_date": "2026-07-08",
+    "location": "Newcastle, United Kingdom",
+    "extras": {
+      "extras": {
+        "edition": "RES Annual Conference",
+        "venue": "Newcastle University",
+        "city": "Newcastle",
+        "country": "United Kingdom",
+        "website": "https://res.org.uk/event-listing/res-2026-annual-conference/",
+        "program_url": "https://virtual.oxfordabstracts.com/event/76093/program",
+        "organizer": "Royal Economic Society",
+        "description": "Annual conference of the Royal Economic Society.",
+        "extras": {
+          "keynote_speakers": [
+            "Sir Chris Pissarides (LSE) - Presidential Address",
+            "Patrick Kline (UC Berkeley) - Sargan Lecture",
+            "Ekaterina Zhuravskaya (PSE) - Economic Journal Lecture",
+            "Manasi Deshpande (University of Chicago) - Hahn Lecture",
+            "John Van Reenen (LSE/MIT) - Headline Lecture"
+          ]
+        }
+      }
+    },
+    "conference_id": "conf_45eb150170a6bd5d1780"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-06-13T07:56:28.597291+00:00",
+    "source_url": "https://res.org.uk/event-listing/res-2026-annual-conference/",
+    "program_url": "https://virtual.oxfordabstracts.com/event/76093/program",
+    "script_name": "scrape_all_v2.py",
+    "program_available": true,
+    "program_type": "web",
+    "notes": "Converted from RES archive: 123 sessions (keynotes + special sessions + general sessions). Paper titles within sessions require JS interaction on Oxford Abstracts.",
+    "errors": [],
+    "pipeline": "raw->parsed->normalized->published"
+  },
+  "sessions": [
+    {
+      "session_title": "Welcome to Conference: Professor Imran Rasul, RES Past-President",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "10:45-11:00",
+      "session_id": "session_3c326dc3e3d6dda27f28"
+    },
+    {
+      "session_title": "Presidential Address: Professor Sir Chris Pissarides",
+      "papers": [],
+      "chair": "Professor Imran Rasul",
+      "date": "2026-07-06",
+      "time": "11:00-12:00",
+      "room": "Frederick Douglass Centre - Main Lecture Theatre (0.41)",
+      "session_id": "session_1495f99cf6a25f6faf55"
+    },
+    {
+      "session_title": "RES Sargan Lecture: Repairing Locally Misspecified GMM: An Empirical Bayes Approach",
+      "papers": [],
+      "chair": "Professor Dennis Kristensen",
+      "date": "2026-07-07",
+      "time": "09:15-10:15",
+      "room": "Frederick Douglass Centre - Main Lecture Theatre (0.41)",
+      "session_id": "session_aacf082452ee3b28b2f2"
+    },
+    {
+      "session_title": "The Economic Journal Lecture: Internet and political outcomes",
+      "papers": [],
+      "chair": "Associate Professor Damian Clarke",
+      "date": "2026-07-07",
+      "time": "16:15-17:15",
+      "room": "Frederick Douglass Centre - Main Lecture Theatre (0.41)",
+      "session_id": "session_7831fc3830aa0f629772"
+    },
+    {
+      "session_title": "The challenges and opportunities of leadership in Economics and the wider Economy",
+      "papers": [],
+      "chair": "Professor Jo Swaffield",
+      "date": "2026-07-07",
+      "time": "17:15-18:15",
+      "room": "Frederick Douglass Centre - Main Lecture Theatre (0.41)",
+      "session_id": "session_f333bcaf1a7dddcf0ebe"
+    },
+    {
+      "session_title": "RES Hahn Lecture: Designing the Social Safety Net",
+      "papers": [],
+      "chair": "Professor Imran Rasul",
+      "date": "2026-07-08",
+      "time": "09:15-10:15",
+      "room": "Frederick Douglass Centre - Main Lecture Theatre (0.41)",
+      "session_id": "session_b120ac3520d1271db66a"
+    },
+    {
+      "session_title": "Productivity, Innovation, and the Future of Growth (RES Headline Lecture 2026)",
+      "papers": [],
+      "chair": "Ms Frances Haque",
+      "date": "2026-07-08",
+      "time": "16:15-17:15",
+      "room": "Frederick Douglass Centre - Main Lecture Theatre (0.41)",
+      "session_id": "session_3697cd8152c95ea70cea"
+    },
+    {
+      "session_title": "Special Session 1: How Norms, Transparency, and Infrastructure Shape Economic Behaviour",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "14:30-15:45",
+      "session_id": "session_eb2ae2b9a3d2fb90fdba"
+    },
+    {
+      "session_title": "Special Session 2: Global Inequality",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "14:30-15:45",
+      "session_id": "session_bcc62f1f2d2a0996634f"
+    },
+    {
+      "session_title": "Special Session 3: Monetary Policy: New Tools in an Evolving Financial Landscape",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "14:30-15:45",
+      "session_id": "session_000bfa86a690da2f420c"
+    },
+    {
+      "session_title": "Special Session 4: Pedagogy Review",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "14:30-15:45",
+      "session_id": "session_bcc9354b156b03b473ea"
+    },
+    {
+      "session_title": "Special Session 5: Transforming Working Lives — Evidence from Two ESRC Projects",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "14:30-15:45",
+      "session_id": "session_97c6406e3da25b92790f"
+    },
+    {
+      "session_title": "Special Session 6: Econometrics Journal - Bayesian Econometrics",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "10:30-11:45",
+      "session_id": "session_98d79d7f31a14d9f0084"
+    },
+    {
+      "session_title": "Special Session 7: The growth mission 12 months on: a research hackathon",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "10:30-11:45",
+      "session_id": "session_03e50b8de028964f49bd"
+    },
+    {
+      "session_title": "Special Session 8: Behavioural and Experimental Economists UK (BEE-UK): Building a UK-wide Experimental Community",
+      "papers": [],
+      "chair": "Dr Matteo Gallizzi; Dr Fabio Tufano",
+      "date": "2026-07-07",
+      "time": "10:30-11:45",
+      "session_id": "session_55d62d38b0093e6604bb"
+    },
+    {
+      "session_title": "Special Session 9: A Conversation About Diversity: Priorities, Tools and the Economics Pipeline",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "10:30-11:45",
+      "session_id": "session_5c7fc45950620e50e698"
+    },
+    {
+      "session_title": "Special Session 10: Economics of Football Regulation",
+      "papers": [],
+      "chair": "Dr Luke Garrod",
+      "date": "2026-07-07",
+      "time": "10:30-11:45",
+      "session_id": "session_10458f4f1d82d127b650"
+    },
+    {
+      "session_title": "Special Session 11: The Economic Journal Special Session — Replicability in Economics – Experiences of Past and Current RES Data Editors",
+      "papers": [],
+      "chair": "Associate Professor Damian Clarke",
+      "date": "2026-07-08",
+      "time": "10:30-11:45",
+      "session_id": "session_f867856cb25a8b114121"
+    },
+    {
+      "session_title": "Special Session 12: Fiscal sustainability in the UK",
+      "papers": [],
+      "chair": "Professor David Miles OBE",
+      "date": "2026-07-08",
+      "time": "10:30-11:45",
+      "session_id": "session_653d8f194b8425a35295"
+    },
+    {
+      "session_title": "Special Session 13: The impact of migration on the UK economy",
+      "papers": [],
+      "chair": "Dr John Morrow",
+      "date": "2026-07-08",
+      "time": "10:30-11:45",
+      "session_id": "session_a7bbdc82b118ebda6f28"
+    },
+    {
+      "session_title": "Special Session 14: Expanding possibilities for economic research with linked administrative data",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "10:30-11:45",
+      "session_id": "session_6418239796064ebffd87"
+    },
+    {
+      "session_title": "Special Session 15: Contributions to the Economics of Creativity. The origin of creatives and creative ideas: peer effects, family background, and the impact of Artificial Intelligence",
+      "papers": [],
+      "chair": "Professor Giorgio Fazio",
+      "date": "2026-07-08",
+      "time": "10:30-11:45",
+      "session_id": "session_c8a002e454d3a0ec07e4"
+    },
+    {
+      "session_title": "G09: General Economics",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "12:15-13:30",
+      "room": "Frederick Douglass Centre: 1.18",
+      "session_id": "session_82d8fe6575e500717745"
+    },
+    {
+      "session_title": "G13: Labour Economics 1",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "12:15-13:30",
+      "room": "Urban Sciences Building: G.003",
+      "session_id": "session_de5402ea86671241c8b5"
+    },
+    {
+      "session_title": "G02: Development Economics 1",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "12:15-13:30",
+      "room": "Frederick Douglass Centre: G.06",
+      "session_id": "session_736857a63661017c5133"
+    },
+    {
+      "session_title": "S03: Econometrics (Speed Session)",
+      "papers": [],
+      "chair": "Professor Mary S. Morgan",
+      "date": "2026-07-06",
+      "time": "12:15-13:30",
+      "room": "Business School (NUBS) 4.25",
+      "session_id": "session_1dd2cab1f49b8d9a2261"
+    },
+    {
+      "session_title": "S02: Development (Speed Session)",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "12:15-13:30",
+      "room": "Business School (NUBS) 4.20",
+      "session_id": "session_df079941c0426918f4fc"
+    },
+    {
+      "session_title": "G12: International Economics 1",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "12:15-13:30",
+      "room": "Frederick Douglass Centre: 2.16",
+      "session_id": "session_bf46b02f3325f92b84b0"
+    },
+    {
+      "session_title": "G11: Industrial Organisation 1",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "12:15-13:30",
+      "room": "Frederick Douglass Centre: 1.16",
+      "session_id": "session_24e1a14e5f2012a0ff26"
+    },
+    {
+      "session_title": "G10: Health, Education, and Welfare 1",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "12:15-13:30",
+      "room": "Frederick Douglass Centre: 1.17",
+      "session_id": "session_c4c666b4499745947564"
+    },
+    {
+      "session_title": "S01: Behavioural / Experimental / Culture (Speed Session)",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "12:15-13:30",
+      "room": "Business School (NUBS): 4.06",
+      "session_id": "session_f35c44b88ae2ef6d1fcc"
+    },
+    {
+      "session_title": "G03: Development Economics: Macro / Growth 1",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "12:15-13:30",
+      "room": "Boardroom 3.41 (3rd floor) FDC Building",
+      "session_id": "session_187a278c04d85abc4596"
+    },
+    {
+      "session_title": "G14: Macroeconomics 1",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "12:15-13:30",
+      "room": "Frederick Douglass Centre: 2.14",
+      "session_id": "session_bf384392e30a10714a5f"
+    },
+    {
+      "session_title": "G05: Economic History",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "12:15-13:30",
+      "room": "Frederick Douglass Centre: G.56",
+      "session_id": "session_32fd5405981642143586"
+    },
+    {
+      "session_title": "G04: Econometrics 1",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "12:15-13:30",
+      "room": "Business School (NUBS): 2.03",
+      "session_id": "session_bf9fe5c04f2298011e66"
+    },
+    {
+      "session_title": "G06: Economic Theory 1",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "12:15-13:30",
+      "room": "Frederick Douglass Centre: 1.15",
+      "session_id": "session_b1df93096d0e77617fd3"
+    },
+    {
+      "session_title": "G07: Environmental Economics 1",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "12:15-13:30",
+      "room": "Frederick Douglass Centre: G.07",
+      "session_id": "session_ae77e66ffbba19420753"
+    },
+    {
+      "session_title": "G01: Behavioural / Experimental Economics 1",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "12:15-13:30",
+      "room": "Urban Sciences Building: G.002",
+      "session_id": "session_e5d55038aea47c2b31eb"
+    },
+    {
+      "session_title": "G08: Finance 1",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "12:15-13:30",
+      "room": "Urban Sciences Building: G.004",
+      "session_id": "session_1af461dbf432828eb454"
+    },
+    {
+      "session_title": "Session 40",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "12:15-13:30",
+      "room": "Frederick Douglass Centre: 2.14",
+      "session_id": "session_3184454da4941ad67c05"
+    },
+    {
+      "session_title": "G25: Labour Economics 2",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "16:15-17:30",
+      "room": "Frederick Douglass Centre: 1.18",
+      "session_id": "session_159d9bb33aad3c6de4eb"
+    },
+    {
+      "session_title": "G26: Macroeconomics 2",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "16:15-17:30",
+      "room": "Urban Sciences Building: G.003",
+      "session_id": "session_a4a339cddba3ecd78d6f"
+    },
+    {
+      "session_title": "G16: Development Economics 2",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "16:15-17:30",
+      "session_id": "session_5fea2fba0923dc8168ed"
+    },
+    {
+      "session_title": "G18: Econometrics 2",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "16:15-17:30",
+      "session_id": "session_7ab0416eeaa3d243256f"
+    },
+    {
+      "session_title": "G19: Economic Theory 2",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "16:15-17:30",
+      "session_id": "session_cb6ce086a4c56b5254bc"
+    },
+    {
+      "session_title": "G20: Environmental Economics 2",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "16:15-17:30",
+      "session_id": "session_a60a0040e780d30b60c3"
+    },
+    {
+      "session_title": "G21: Finance 2",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "16:15-17:30",
+      "session_id": "session_5c49b721d3373c29fad6"
+    },
+    {
+      "session_title": "G22: Health, Education, and Welfare 2",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "16:15-17:30",
+      "session_id": "session_d9368f83571079e6b916"
+    },
+    {
+      "session_title": "G23: Industrial Organisation 2",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "16:15-17:30",
+      "session_id": "session_37f7d06fac824a8faa83"
+    },
+    {
+      "session_title": "G24: International Economics 2",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "16:15-17:30",
+      "session_id": "session_9638bf1209531f56166a"
+    },
+    {
+      "session_title": "S04: Economic Theory (Speed Session)",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "16:15-17:30",
+      "session_id": "session_edcde26e0fd37f1d7091"
+    },
+    {
+      "session_title": "G27: Macroeconomics: Inflation and Macro Finance",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "16:15-17:30",
+      "session_id": "session_7494590bf15fd96b7f75"
+    },
+    {
+      "session_title": "G17: Development Economics: Macro / Growth 2",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "16:15-17:30",
+      "session_id": "session_46e6fa75ffbcef3f48b4"
+    },
+    {
+      "session_title": "G28: Political Economy 1",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "16:15-17:30",
+      "session_id": "session_e21d2433613ab4dcd116"
+    },
+    {
+      "session_title": "S05: Finance (Speed Session)",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "16:15-17:30",
+      "session_id": "session_603008076adec340a032"
+    },
+    {
+      "session_title": "S06: Health (Speed Session)",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "16:15-17:30",
+      "session_id": "session_eb5271fe025657b4400c"
+    },
+    {
+      "session_title": "G15: Behavioural / Experimental Economics 2",
+      "papers": [],
+      "date": "2026-07-06",
+      "time": "16:15-17:30",
+      "session_id": "session_9bd21c9b4bd4e3a7e196"
+    },
+    {
+      "session_title": "G33: Financial Economics 1",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "12:15-13:30",
+      "session_id": "session_41d9918505ce4d6a695b"
+    },
+    {
+      "session_title": "S08: International Economics (Speed Session)",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "12:15-13:30",
+      "session_id": "session_57140e5837ce413e7680"
+    },
+    {
+      "session_title": "G32: Economic Theory 3",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "12:15-13:30",
+      "session_id": "session_be5a6e2a4cae3c1c8cbb"
+    },
+    {
+      "session_title": "G37: Labour Economics 3",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "12:15-13:30",
+      "session_id": "session_ab60f03c5f8b83b0459c"
+    },
+    {
+      "session_title": "G39: Labour Economics: Wages and job search",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "12:15-13:30",
+      "session_id": "session_4109a4bcc0fdfc0faeb0"
+    },
+    {
+      "session_title": "G38: Labour Economics: Macro",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "12:15-13:30",
+      "session_id": "session_fcc456863f9ede8cc6c7"
+    },
+    {
+      "session_title": "G41: Macroeconomics: Business Cycles",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "12:15-13:30",
+      "session_id": "session_466d4d7be51e5079d31b"
+    },
+    {
+      "session_title": "G42: Political Economy 2",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "12:15-13:30",
+      "session_id": "session_060e9714c2c169e3d74b"
+    },
+    {
+      "session_title": "G29: Behavioural / Experimental Economics 3",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "12:15-13:30",
+      "session_id": "session_2ea8a61d6d057c1368c4"
+    },
+    {
+      "session_title": "G30: Development Economics 3",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "12:15-13:30",
+      "session_id": "session_ff4fc3067c9139d8cd3a"
+    },
+    {
+      "session_title": "G34: Health, Education, and Welfare 3",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "12:15-13:30",
+      "session_id": "session_b47eeac808cca9048238"
+    },
+    {
+      "session_title": "G31: Development Economics: Gender 1",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "12:15-13:30",
+      "session_id": "session_be78ac19c1d302cbc1da"
+    },
+    {
+      "session_title": "G35: Industrial Organisation 3",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "12:15-13:30",
+      "session_id": "session_60b3427196a9b15f116a"
+    },
+    {
+      "session_title": "G40: Macroeconomics 3",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "12:15-13:30",
+      "session_id": "session_d7062dbba1248955aac2"
+    },
+    {
+      "session_title": "S09: Labour Economics (Speed Session)",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "12:15-13:30",
+      "session_id": "session_30c6fbb40927ae5a299f"
+    },
+    {
+      "session_title": "G36: International Economics 3",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "12:15-13:30",
+      "session_id": "session_fdd4fd4948e63f395202"
+    },
+    {
+      "session_title": "S07: Industrial Organisation / Public Economics (Speed Session)",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "12:15-13:30",
+      "session_id": "session_5ded3a87fd679157ea3a"
+    },
+    {
+      "session_title": "G46: Financial Economics 2",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "14:30-15:45",
+      "session_id": "session_c08389e76e1650c94390"
+    },
+    {
+      "session_title": "G54: Political Economy 3",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "14:30-15:45",
+      "session_id": "session_0d536cef1ba8eb873337"
+    },
+    {
+      "session_title": "G53: Macroeconomics: Fiscal Policy and Heterogenous Agents",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "14:30-15:45",
+      "session_id": "session_7802624af8cdb4e632de"
+    },
+    {
+      "session_title": "G52: Macroeconomics and Monetary Economics 1",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "14:30-15:45",
+      "session_id": "session_4ef5e3cc39e222d5ccdd"
+    },
+    {
+      "session_title": "G51: Macroeconomics 4",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "14:30-15:45",
+      "session_id": "session_769e55803bf8b307d28d"
+    },
+    {
+      "session_title": "G49: Labour Economics 4",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "14:30-15:45",
+      "session_id": "session_681d80a942b5798e183d"
+    },
+    {
+      "session_title": "G48: Industrial Organisation 4",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "14:30-15:45",
+      "session_id": "session_6ae6e5dd9f4675c8d544"
+    },
+    {
+      "session_title": "G50: Labour Economics: Migration",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "14:30-15:45",
+      "session_id": "session_dffea8094113f07388ed"
+    },
+    {
+      "session_title": "G47: Health, Education, and Welfare 4",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "14:30-15:45",
+      "session_id": "session_72cb6e34bd6c568b5d2d"
+    },
+    {
+      "session_title": "G45: Development Economics: Gender 2",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "14:30-15:45",
+      "session_id": "session_23db4390ab011a93c4b1"
+    },
+    {
+      "session_title": "G43: Behavioural / Experimental Economics 4",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "14:30-15:45",
+      "session_id": "session_578a9f010970ddf2d169"
+    },
+    {
+      "session_title": "G56: Urban, Rural, Regional, Real Estate 1",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "14:30-15:45",
+      "session_id": "session_d719ff63249959337a72"
+    },
+    {
+      "session_title": "S10: Macroeconomics (Speed Session)",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "14:30-15:45",
+      "session_id": "session_baf4c2705043fcfbff61"
+    },
+    {
+      "session_title": "S11: Political Economics / Law (Speed Session)",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "14:30-15:45",
+      "session_id": "session_be82f5310aec1b731145"
+    },
+    {
+      "session_title": "G55: Public Economics 1",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "14:30-15:45",
+      "session_id": "session_68f991993ece902778c3"
+    },
+    {
+      "session_title": "G44: Development Economics 4",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "14:30-15:45",
+      "session_id": "session_533e0229923b08504bc5"
+    },
+    {
+      "session_title": "S12: Public Economics (Speed Session)",
+      "papers": [],
+      "date": "2026-07-07",
+      "time": "14:30-15:45",
+      "session_id": "session_357f041f54b4e92cfc63"
+    },
+    {
+      "session_title": "G58: Development Economics 5",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "12:15-13:30",
+      "session_id": "session_8b0c74fd19f243afe0e8"
+    },
+    {
+      "session_title": "G57: Behavioural / Experimental Economics 5",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "12:15-13:30",
+      "session_id": "session_c3646ed38e34606bd0cf"
+    },
+    {
+      "session_title": "G68: Political Economy: Voting and Institutions",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "12:15-13:30",
+      "session_id": "session_5d738fc08206a1ac0806"
+    },
+    {
+      "session_title": "G66: Public Economics: Pensions and Savings",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "12:15-13:30",
+      "session_id": "session_ff55821af48628c32eb7"
+    },
+    {
+      "session_title": "S13: Development 2 (Speed Session)",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "12:15-13:30",
+      "session_id": "session_3a54419a23802417ae21"
+    },
+    {
+      "session_title": "G65: Macroeconomics and Monetary Economics 2",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "12:15-13:30",
+      "session_id": "session_18d91daebd32eb3032e4"
+    },
+    {
+      "session_title": "G70: Public Economics: Education",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "12:15-13:30",
+      "session_id": "session_579a49ec7359bfd78781"
+    },
+    {
+      "session_title": "G69: Public Economics 2",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "12:15-13:30",
+      "session_id": "session_00cb83a16665cb85bd76"
+    },
+    {
+      "session_title": "G64: Labour Economics: Gender",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "12:15-13:30",
+      "session_id": "session_51d46fff543731d9eb4a"
+    },
+    {
+      "session_title": "G61: Financial Economics 3",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "12:15-13:30",
+      "session_id": "session_89e0b18a09203604f493"
+    },
+    {
+      "session_title": "G60: Economic Development 1",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "12:15-13:30",
+      "session_id": "session_86e0df1f7c0d0d4a93e6"
+    },
+    {
+      "session_title": "G59: Development Economics: Political Economy 1",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "12:15-13:30",
+      "session_id": "session_f25114e9db4662a24305"
+    },
+    {
+      "session_title": "S14: Financial Economics (Speed Session)",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "12:15-13:30",
+      "session_id": "session_8063d814389742ee43e7"
+    },
+    {
+      "session_title": "G63: Labour Economics: Family and Household Economics 1",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "12:15-13:30",
+      "session_id": "session_11dd9668b80ba0a1e3a1"
+    },
+    {
+      "session_title": "G67: Macroeconomics: Growth",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "12:15-13:30",
+      "session_id": "session_0fc3b916ab98f3799306"
+    },
+    {
+      "session_title": "G62: Labour Economics 5",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "12:15-13:30",
+      "session_id": "session_03869aa25c887bfae1ef"
+    },
+    {
+      "session_title": "G75: Labour Economics: Income Distribution, Inequality and Labour Supply",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "14:30-15:45",
+      "session_id": "session_999e9e237590fe84d915"
+    },
+    {
+      "session_title": "G77: Law and Economics",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "14:30-15:45",
+      "session_id": "session_e69a43e35aeba7a49aee"
+    },
+    {
+      "session_title": "G71: Development Economics: Political Economy 2",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "14:30-15:45",
+      "session_id": "session_51a556914cb5590061d0"
+    },
+    {
+      "session_title": "S15: Labour Economics 2 (Speed Session)",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "14:30-15:45",
+      "session_id": "session_db64ceb16f7a4a05d793"
+    },
+    {
+      "session_title": "G82: Effort, Subsidies, Beliefs and AI",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "14:30-15:45",
+      "session_id": "session_7b2618f92fadeb518d26"
+    },
+    {
+      "session_title": "G81: Public Economics: Health",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "14:30-15:45",
+      "session_id": "session_6c97ccaa05c4c2d30a9b"
+    },
+    {
+      "session_title": "G79: Macroeconomics and Monetary Economics 3",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "14:30-15:45",
+      "session_id": "session_d9ec0241020b119304b4"
+    },
+    {
+      "session_title": "G76: Labour Economics, Returns to Education, Unemployment and Gender",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "14:30-15:45",
+      "session_id": "session_73bc3300b24c40c4a126"
+    },
+    {
+      "session_title": "G74: Labour Economics: Programme Evaluation",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "14:30-15:45",
+      "session_id": "session_069cd718a1bfd9684704"
+    },
+    {
+      "session_title": "S16: Macroeconomics 2 (Speed Session)",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "14:30-15:45",
+      "session_id": "session_e7f0ea12275fdb828199"
+    },
+    {
+      "session_title": "G78: Macroeconomics and Monetary Economics: Monetary Policy, Central Banking, and the Supply of Money and Credit",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "14:30-15:45",
+      "session_id": "session_69b8c42d287f4861b408"
+    },
+    {
+      "session_title": "G80: Microeconomics",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "14:30-15:45",
+      "session_id": "session_60bd3470263a9288d72a"
+    },
+    {
+      "session_title": "G72: Economic Development 2",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "14:30-15:45",
+      "session_id": "session_5d30ac57a5d79ff711a8"
+    },
+    {
+      "session_title": "G73: Labour Economics: Family and Household Economics 2",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "14:30-15:45",
+      "session_id": "session_e723cf43fb3b576e3703"
+    },
+    {
+      "session_title": "G83: Political Economics: Institutions and Lobbying",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "14:30-15:45",
+      "session_id": "session_c84b9ddc14d8448c3c9e"
+    },
+    {
+      "session_title": "G84: Urban, Rural, Regional, Real Estate 2",
+      "papers": [],
+      "date": "2026-07-08",
+      "time": "14:30-15:45",
+      "session_id": "session_d5d3c11314707a4b5ec6"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Christopher Pissarides",
+      "institution": "Regius Professor of Economics at the London School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "Presidential Address: Professor Sir Chris Pissarides"
+      ],
+      "institution_raw": "Regius Professor of Economics at the London School of Economics",
+      "institutions": [
+        "Regius Professor of Economics at the London School of Economics"
+      ],
+      "institution_ids": [
+        "inst_f367985c32d45a77f510"
+      ],
+      "person_id": "person_d6f48bbafb4c07bd57f1"
+    },
+    {
+      "name": "Patrick Kline",
+      "institution": [
+        "Professor of Economics at UC Berkeley",
+        "National Bureau of Economic Research"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "RES Sargan Lecture: Repairing Locally Misspecified GMM: An Empirical Bayes Approach"
+      ],
+      "institution_raw": "Professor of Economics at UC Berkeley, National Bureau of Economic Research",
+      "institutions": [
+        "Professor of Economics at UC Berkeley",
+        "National Bureau of Economic Research"
+      ],
+      "institution_ids": [
+        "inst_60cd77f0dab6cf2072ba",
+        "inst_40cc8dc2007ea8a9b504"
+      ],
+      "person_id": "person_c51602e45ad27ed9fb21"
+    },
+    {
+      "name": "Ekaterina Zhuravskaya",
+      "institution": [
+        "Professor of Economics at the Paris School of Economics",
+        "EHESS"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "The Economic Journal Lecture: Internet and political outcomes"
+      ],
+      "institution_raw": "Professor of Economics at the Paris School of Economics, EHESS",
+      "institutions": [
+        "Professor of Economics at the Paris School of Economics",
+        "EHESS"
+      ],
+      "institution_ids": [
+        "inst_1e2f0feee555b99fe93c",
+        "inst_2b6ff552ac855e945488"
+      ],
+      "person_id": "person_e56ce41a72705feea3a0"
+    },
+    {
+      "name": "Sarah Davidson (Carnegie UK); Professor Rachel Griffith (University of Manchester/IFS); Catherine L Mann (Bank of England); Jo Swaffield (University of Southampton)",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "The challenges and opportunities of leadership in Economics and the wider Economy"
+      ],
+      "institution_raw": "",
+      "institutions": [],
+      "institution_ids": [],
+      "person_id": "person_65738fbc592080fa0620"
+    },
+    {
+      "name": "Manasi Deshpande",
+      "institution": [
+        "Associate Professor of Economics",
+        "University of Chicago",
+        "National Bureau of Economic Research"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "RES Hahn Lecture: Designing the Social Safety Net"
+      ],
+      "institution_raw": "Associate Professor of Economics, University of Chicago, National Bureau of Economic Research",
+      "institutions": [
+        "Associate Professor of Economics",
+        "University of Chicago",
+        "National Bureau of Economic Research"
+      ],
+      "institution_ids": [
+        "inst_34ac26573b7b17e1634f",
+        "inst_7d7f56dced000a0989a3",
+        "inst_40cc8dc2007ea8a9b504"
+      ],
+      "person_id": "person_73236d1cf5c6491a2783"
+    },
+    {
+      "name": "John Van Reenen",
+      "institution": [
+        "London School of Economics and Political Science (LSE)",
+        "Massachusetts Institute for Technology (Massachusetts Institute of Technology)"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Productivity, Innovation, and the Future of Growth (RES Headline Lecture 2026)"
+      ],
+      "institution_raw": "London School of Economics, Massachusetts Institute for Technology (MIT)",
+      "institutions": [
+        "London School of Economics and Political Science (LSE)",
+        "Massachusetts Institute for Technology (Massachusetts Institute of Technology)"
+      ],
+      "institution_ids": [
+        "inst_bd8f3e2f174b645d19fe",
+        "inst_db1b18950d9e20e7d20c"
+      ],
+      "person_id": "person_8d84b5fed8343425439b"
+    }
+  ]
+}

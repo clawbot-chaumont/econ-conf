@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-09-14T221009.579196Z",
+  "conference": "BDPCEPR",
+  "source_url": "https://cepr.org/events/banco-de-portugal-and-cepr-conference-financial-intermediation-2026",
+  "retrieved_at": "2026-09-14T22:10:09.579196+00:00",
+  "scraper_succeeded": false,
+  "status": "rejected",
+  "quality_score": 0,
+  "reasons": [
+    "scraper failed, produced invalid JSON, or did not update the configured export"
+  ],
+  "sha256": null,
+  "files": [],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/bdpcepr2026/raw/2026-09-14T221009.579196Z/source.json",
+    "parsed": null,
+    "normalized": null,
+    "published": null
+  }
+}

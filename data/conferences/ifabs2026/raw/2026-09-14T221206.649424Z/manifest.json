@@ -1,0 +1,23 @@
+{
+  "run_id": "2026-09-14T221206.649424Z",
+  "conference": "IFABS",
+  "source_url": "https://www.ifabs.org/london2026",
+  "retrieved_at": "2026-09-14T22:12:06.649424+00:00",
+  "scraper_succeeded": true,
+  "status": "rejected",
+  "quality_score": 0,
+  "reasons": [
+    "no program records",
+    "sessions collapsed from 63 to zero",
+    "participants collapsed from 560 to zero",
+    "papers collapsed from 206 to zero"
+  ],
+  "sha256": "f57475167bf75b0cd169cca260818c664abfa3fe97b121341cfef632324c4c90",
+  "files": [],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/ifabs2026/raw/2026-09-14T221206.649424Z/source.json",
+    "parsed": null,
+    "normalized": null,
+    "published": null
+  }
+}

@@ -5,14 +5,16 @@
     "year": 2026,
     "start_date": "2026-12-08",
     "end_date": "2026-12-10",
-    "location": "Paris, France"
+    "location": "Paris, France",
+    "conference_id": "conf_aa61427d4957e6bab346"
   },
   "scrape_metadata": {
     "scraped_at": "2026-06-13T17:47:19.576940",
     "source_url": "https://cepr.org/paris-symposium-2026",
     "program_available": false,
     "program_type": "web",
-    "errors": []
+    "errors": [],
+    "pipeline": "raw->parsed->normalized->published"
   },
   "sessions": [],
   "participants": []

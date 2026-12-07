@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-09-14T221038.908322Z",
+  "conference": "SEA",
+  "source_url": "https://www.southerneconomics.org/meetings",
+  "retrieved_at": "2026-09-14T22:10:38.908322+00:00",
+  "scraper_succeeded": true,
+  "status": "rejected",
+  "quality_score": 0,
+  "reasons": [
+    "no program records"
+  ],
+  "sha256": "b882fb9b3808efce9c432684dd7ad2d934506ecc7d60af7e614ffce02401f5b4",
+  "files": [],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/sea2026/raw/2026-09-14T221038.908322Z/source.json",
+    "parsed": null,
+    "normalized": null,
+    "published": null
+  }
+}

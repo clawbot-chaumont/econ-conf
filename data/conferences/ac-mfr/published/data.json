@@ -1,0 +1,623 @@
+{
+  "conference": {
+    "name": "Annual Conference on Macro-Finance Research",
+    "short_name": "ACMFR",
+    "year": 2026,
+    "start_date": "2026-10-09",
+    "end_date": "2026-10-09",
+    "location": "San Francisco, CA, USA",
+    "conference_id": "acmfr-2026"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-05T16:43:22.652700+00:00",
+    "source_url": "https://www.frbsf.org/news-and-media/events/conferences/2026/10/conference-on-macro-finance-research-2026/",
+    "program_available": true,
+    "program_type": "frbsf_html",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.frbsf",
+      "extractor_version": "0.1.0",
+      "sessions": 3,
+      "papers": 7,
+      "participants": 22,
+      "affiliation_coverage": 1.0
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "Session 1: Financial Markets",
+      "papers": [
+        {
+          "title": "Sticky Discount Rates",
+          "authors": [
+            "Masao Fukui",
+            "Niels Joachim Gormsen",
+            "Kilian Huber"
+          ],
+          "author_ids": [
+            "person_27c265a81cb50d180ef7",
+            "person_05be853659c8613be0ac",
+            "person_d45a105b62ea633db0a0"
+          ],
+          "author_institutions": {
+            "Masao Fukui": [
+              "Boston University"
+            ],
+            "Niels Joachim Gormsen": [
+              "The University of Chicago and Copenhagen Business School"
+            ],
+            "Kilian Huber": [
+              "The University of Chicago"
+            ]
+          },
+          "presenter": "Kilian Huber",
+          "discussant": "Amir Kermani",
+          "discussant_institutions": [
+            "University of California, Berkeley"
+          ],
+          "paper_id": "paper_6987015c6058687b1410",
+          "time": null
+        },
+        {
+          "title": "A Demand-Side Account of Market Macrostructure and Shock Transmission",
+          "authors": [
+            "Greg Buchak",
+            "Erica Jiang"
+          ],
+          "author_ids": [
+            "person_0e6686d6e84d0b264f72",
+            "person_abb0e7d43988f8f5e59f"
+          ],
+          "author_institutions": {
+            "Greg Buchak": [
+              "Stanford Graduate School of Business"
+            ],
+            "Erica Jiang": [
+              "University of California, Los Angeles Anderson School of Management"
+            ]
+          },
+          "presenter": "Erica Jiang",
+          "discussant": "Dominik Supera",
+          "discussant_institutions": [
+            "Columbia Business School"
+          ],
+          "paper_id": "paper_431dac3a9508df39ba91",
+          "time": null
+        }
+      ],
+      "chair": "Thomas Mertens",
+      "chair_institutions": [
+        "Federal Reserve Bank of San Francisco"
+      ],
+      "date": "2026-10-09",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_8b1416be48be6b5c11f9"
+    },
+    {
+      "session_title": "Session 2: Banks and Deposits",
+      "papers": [
+        {
+          "title": "The Declining Role of Deposits in Credit Creation",
+          "authors": [
+            "Naz Koont",
+            "Stefan Walz"
+          ],
+          "author_ids": [
+            "person_d3d78936b72d19daa272",
+            "person_8c73925b5b1fade0a9f3"
+          ],
+          "author_institutions": {
+            "Naz Koont": [
+              "Stanford University"
+            ],
+            "Stefan Walz": [
+              "Boston College"
+            ]
+          },
+          "presenter": "Naz Koont",
+          "discussant": "Matteo Crosignani",
+          "discussant_institutions": [
+            "Federal Reserve Bank of New York"
+          ],
+          "paper_id": "paper_cc8bcf25f21a46d491ff",
+          "time": null
+        },
+        {
+          "title": "Bank Runs, Fragility, and Regulation",
+          "authors": [
+            "Manuel Amador",
+            "Javier Bianchi"
+          ],
+          "author_ids": [
+            "person_2aab2d6a5e1c2985cd68",
+            "person_b2e334309e6dbaf0271d"
+          ],
+          "author_institutions": {
+            "Manuel Amador": [
+              "University of Minnesota"
+            ],
+            "Javier Bianchi": [
+              "Federal Reserve Bank of Minneapolis"
+            ]
+          },
+          "presenter": "Javier Bianchi",
+          "discussant": "Amit Seru",
+          "discussant_institutions": [
+            "Stanford University"
+          ],
+          "paper_id": "paper_7191912b36dc85bcfed3",
+          "time": null
+        }
+      ],
+      "chair": "Pascal Paul",
+      "chair_institutions": [
+        "Federal Reserve Bank of San Francisco"
+      ],
+      "date": "2026-10-09",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_74205b9f10f9e8e91213"
+    },
+    {
+      "session_title": "Session 3: Treasury Market",
+      "papers": [
+        {
+          "title": "Dissecting Treasury Market Resilience",
+          "authors": [
+            "Kristy Jansen",
+            "Wenhao Li",
+            "Lukas Schmid"
+          ],
+          "author_ids": [
+            "person_773ccf3c0bd4461fce16",
+            "person_9b0d6a9fe73d1a584ada",
+            "person_db0b648238b1dc3141d1"
+          ],
+          "author_institutions": {
+            "Kristy Jansen": [
+              "USC Marshall School of Business"
+            ],
+            "Wenhao Li": [
+              "USC Marshall School of Business"
+            ],
+            "Lukas Schmid": [
+              "USC Marshall School of Business"
+            ]
+          },
+          "presenter": "Wenhao Li",
+          "discussant": "Andres Schneider",
+          "discussant_institutions": [
+            "Miami Business School"
+          ],
+          "paper_id": "paper_359672083654137eb212",
+          "time": null
+        },
+        {
+          "title": "How Did Government Bonds Become Safe?",
+          "authors": [
+            "Juan Antolin-Diaz"
+          ],
+          "author_ids": [
+            "person_bcf2cc879b5e8adafada"
+          ],
+          "author_institutions": {
+            "Juan Antolin-Diaz": [
+              "MIT"
+            ]
+          },
+          "presenter": "Juan Antolin-Diaz",
+          "discussant": "Matteo Leombroni",
+          "discussant_institutions": [
+            "Boston College"
+          ],
+          "paper_id": "paper_318c0935a021f351ecaa",
+          "time": null
+        },
+        {
+          "title": "Policy Keynote Speech",
+          "authors": [
+            "Amir Yaron"
+          ],
+          "author_ids": [
+            "person_21a99a9750b309576849"
+          ],
+          "author_institutions": {
+            "Amir Yaron": [
+              "Governor, Bank of Israel"
+            ]
+          },
+          "presenter": "Amir Yaron",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_e42f6f60ccca7ec14ea6",
+          "time": null
+        }
+      ],
+      "chair": "Thomas Mertens",
+      "chair_institutions": [
+        "Federal Reserve Bank of San Francisco"
+      ],
+      "date": "2026-10-09",
+      "time": "None - None",
+      "room": null,
+      "venue": null,
+      "session_id": "session_b62eb09a600233b62c66"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Amir Kermani",
+      "institution": "University of California, Berkeley",
+      "is_presenter": false,
+      "papers": [
+        "Sticky Discount Rates"
+      ],
+      "institution_raw": "University of California, Berkeley",
+      "institutions": [
+        "University of California, Berkeley"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_b2d099b19ab0bd0fd4ec"
+    },
+    {
+      "name": "Amir Yaron",
+      "institution": "Governor, Bank of Israel",
+      "is_presenter": true,
+      "papers": [
+        "Policy Keynote Speech"
+      ],
+      "institution_raw": "Governor, Bank of Israel",
+      "institutions": [
+        "Governor, Bank of Israel"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_21a99a9750b309576849"
+    },
+    {
+      "name": "Amit Seru",
+      "institution": "Stanford University",
+      "is_presenter": false,
+      "papers": [
+        "Bank Runs, Fragility, and Regulation"
+      ],
+      "institution_raw": "Stanford University",
+      "institutions": [
+        "Stanford University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_3b87040623c1a6e3393e"
+    },
+    {
+      "name": "Andres Schneider",
+      "institution": "Miami Business School",
+      "is_presenter": false,
+      "papers": [
+        "Dissecting Treasury Market Resilience"
+      ],
+      "institution_raw": "Miami Business School",
+      "institutions": [
+        "Miami Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_93248aa5abc218745b77"
+    },
+    {
+      "name": "Dominik Supera",
+      "institution": "Columbia Business School",
+      "is_presenter": false,
+      "papers": [
+        "A Demand-Side Account of Market Macrostructure and Shock Transmission"
+      ],
+      "institution_raw": "Columbia Business School",
+      "institutions": [
+        "Columbia Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_b0551e28721903017971"
+    },
+    {
+      "name": "Erica Jiang",
+      "institution": "University of California, Los Angeles Anderson School of Management",
+      "is_presenter": true,
+      "papers": [
+        "A Demand-Side Account of Market Macrostructure and Shock Transmission"
+      ],
+      "institution_raw": "University of California, Los Angeles Anderson School of Management",
+      "institutions": [
+        "University of California, Los Angeles Anderson School of Management"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_abb0e7d43988f8f5e59f"
+    },
+    {
+      "name": "Greg Buchak",
+      "institution": "Stanford Graduate School of Business",
+      "is_presenter": false,
+      "papers": [
+        "A Demand-Side Account of Market Macrostructure and Shock Transmission"
+      ],
+      "institution_raw": "Stanford Graduate School of Business",
+      "institutions": [
+        "Stanford Graduate School of Business"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_0e6686d6e84d0b264f72"
+    },
+    {
+      "name": "Javier Bianchi",
+      "institution": "Federal Reserve Bank of Minneapolis",
+      "is_presenter": true,
+      "papers": [
+        "Bank Runs, Fragility, and Regulation"
+      ],
+      "institution_raw": "Federal Reserve Bank of Minneapolis",
+      "institutions": [
+        "Federal Reserve Bank of Minneapolis"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_b2e334309e6dbaf0271d"
+    },
+    {
+      "name": "Juan Antolin-Diaz",
+      "institution": "MIT",
+      "is_presenter": true,
+      "papers": [
+        "How Did Government Bonds Become Safe?"
+      ],
+      "institution_raw": "MIT",
+      "institutions": [
+        "MIT"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_bcf2cc879b5e8adafada"
+    },
+    {
+      "name": "Kilian Huber",
+      "institution": "The University of Chicago",
+      "is_presenter": true,
+      "papers": [
+        "Sticky Discount Rates"
+      ],
+      "institution_raw": "The University of Chicago",
+      "institutions": [
+        "The University of Chicago"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d45a105b62ea633db0a0"
+    },
+    {
+      "name": "Kristy Jansen",
+      "institution": "USC Marshall School of Business",
+      "is_presenter": false,
+      "papers": [
+        "Dissecting Treasury Market Resilience"
+      ],
+      "institution_raw": "USC Marshall School of Business",
+      "institutions": [
+        "USC Marshall School of Business"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_773ccf3c0bd4461fce16"
+    },
+    {
+      "name": "Lukas Schmid",
+      "institution": "USC Marshall School of Business",
+      "is_presenter": false,
+      "papers": [
+        "Dissecting Treasury Market Resilience"
+      ],
+      "institution_raw": "USC Marshall School of Business",
+      "institutions": [
+        "USC Marshall School of Business"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_db0b648238b1dc3141d1"
+    },
+    {
+      "name": "Manuel Amador",
+      "institution": "University of Minnesota",
+      "is_presenter": false,
+      "papers": [
+        "Bank Runs, Fragility, and Regulation"
+      ],
+      "institution_raw": "University of Minnesota",
+      "institutions": [
+        "University of Minnesota"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_2aab2d6a5e1c2985cd68"
+    },
+    {
+      "name": "Masao Fukui",
+      "institution": "Boston University",
+      "is_presenter": false,
+      "papers": [
+        "Sticky Discount Rates"
+      ],
+      "institution_raw": "Boston University",
+      "institutions": [
+        "Boston University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_27c265a81cb50d180ef7"
+    },
+    {
+      "name": "Matteo Crosignani",
+      "institution": "Federal Reserve Bank of New York",
+      "is_presenter": false,
+      "papers": [
+        "The Declining Role of Deposits in Credit Creation"
+      ],
+      "institution_raw": "Federal Reserve Bank of New York",
+      "institutions": [
+        "Federal Reserve Bank of New York"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_5e3b3f4f051b87c1806d"
+    },
+    {
+      "name": "Matteo Leombroni",
+      "institution": "Boston College",
+      "is_presenter": false,
+      "papers": [
+        "How Did Government Bonds Become Safe?"
+      ],
+      "institution_raw": "Boston College",
+      "institutions": [
+        "Boston College"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_c0c46b334aa789f72be2"
+    },
+    {
+      "name": "Naz Koont",
+      "institution": "Stanford University",
+      "is_presenter": true,
+      "papers": [
+        "The Declining Role of Deposits in Credit Creation"
+      ],
+      "institution_raw": "Stanford University",
+      "institutions": [
+        "Stanford University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d3d78936b72d19daa272"
+    },
+    {
+      "name": "Niels Joachim Gormsen",
+      "institution": "The University of Chicago and Copenhagen Business School",
+      "is_presenter": false,
+      "papers": [
+        "Sticky Discount Rates"
+      ],
+      "institution_raw": "The University of Chicago and Copenhagen Business School",
+      "institutions": [
+        "The University of Chicago and Copenhagen Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_05be853659c8613be0ac"
+    },
+    {
+      "name": "Pascal Paul",
+      "institution": "Federal Reserve Bank of San Francisco",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Federal Reserve Bank of San Francisco",
+      "institutions": [
+        "Federal Reserve Bank of San Francisco"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_d6a373e1904916b223f5"
+    },
+    {
+      "name": "Stefan Walz",
+      "institution": "Boston College",
+      "is_presenter": false,
+      "papers": [
+        "The Declining Role of Deposits in Credit Creation"
+      ],
+      "institution_raw": "Boston College",
+      "institutions": [
+        "Boston College"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_8c73925b5b1fade0a9f3"
+    },
+    {
+      "name": "Thomas Mertens",
+      "institution": "Federal Reserve Bank of San Francisco",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Federal Reserve Bank of San Francisco",
+      "institutions": [
+        "Federal Reserve Bank of San Francisco"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_e23e91625bf5d23d451c"
+    },
+    {
+      "name": "Wenhao Li",
+      "institution": "USC Marshall School of Business",
+      "is_presenter": true,
+      "papers": [
+        "Dissecting Treasury Market Resilience"
+      ],
+      "institution_raw": "USC Marshall School of Business",
+      "institutions": [
+        "USC Marshall School of Business"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_9b0d6a9fe73d1a584ada"
+    }
+  ]
+}

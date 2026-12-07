@@ -5,14 +5,16 @@
     "year": 2026,
     "start_date": "2026-06-24",
     "end_date": "2026-06-25",
-    "location": "Frankfurt, Germany"
+    "location": "Frankfurt, Germany",
+    "conference_id": "conf_eb62a85940230c2f029b"
   },
   "scrape_metadata": {
     "scraped_at": "2026-06-13T17:48:40.952073",
     "source_url": "https://www.ecb.europa.eu/pub/conferences/html/index.en.html",
     "program_available": false,
     "program_type": "web",
-    "errors": []
+    "errors": [],
+    "pipeline": "raw->parsed->normalized->published"
   },
   "sessions": [],
   "participants": []

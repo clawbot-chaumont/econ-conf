@@ -1,0 +1,65 @@
+# Affiliation quality audit of the frozen legacy published output (measured 2026-12-04).
+# Updated 2026-12-06 with the 11 new programme_suite editions and EC2 2025.
+#
+# `false_split_records` counts multi-affiliation records that are actually ONE
+# institution wrongly split by the legacy `split_affiliations` heuristic. Examples:
+#   "London School of Economics and Political Science" -> LSE + "Political Science (LSE)"
+#   "Shanghai University of Finance and Economics"     -> "...Finance" + "Economics"
+#
+# These counts are a defect inventory, NOT a target: Stage 3 must produce zero false
+# splits (docs/decisions.md ADR-014). `clean_*` = records that survive the heuristic.
+
+afse:
+  participants: 128
+  single_affiliation: 0
+  two_affiliation_records: 0
+  clean_two_affiliation_records: 0
+  multi_affiliation_records: 0
+  false_split_records: 0
+  clean_multi_affiliation_records: 0
+aea:
+  participants: 4527
+  single_affiliation: 4257
+  two_affiliation_records: 241
+  clean_two_affiliation_records: 148
+  multi_affiliation_records: 270
+  false_split_records: 95
+  clean_multi_affiliation_records: 175
+eea:
+  participants: 778
+  single_affiliation: 572
+  two_affiliation_records: 63
+  clean_two_affiliation_records: 48
+  multi_affiliation_records: 69
+  false_split_records: 16
+  clean_multi_affiliation_records: 53
+# Updated 2026-12-06 after RES 2026 authors were recovered from Oxford Abstracts
+# (ADR-012 baseline update).
+dataset:
+  participants: 18747
+  single_affiliation: 13897
+  two_affiliation_records: 2269
+  clean_two_affiliation_records: 1948
+  multi_affiliation_records: 3121
+  false_split_records: 463
+  clean_multi_affiliation_records: 2658
+examples:
+- name: Abhijit Tagade
+  edition: aea
+  raw: London School of Economics and Political Science (LSE), Political Science
+  split:
+  - London School of Economics and Political Science (LSE)
+  - Political Science (London School of Economics and Political Science (LSE))
+- name: Bao Xiaohua
+  edition: aea
+  raw: Shanghai University of Finance and Economics
+  split:
+  - Shanghai University of Finance
+  - Economics
+- name: Benjamin Jansen
+  edition: eea
+  raw: Faculty of Business and Economics, University of Basel
+  split:
+  - Faculty of Business
+  - Economics
+  - University of Basel

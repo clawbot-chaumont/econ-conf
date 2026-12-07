@@ -5,13 +5,14 @@ EEA-ESEM 2026 Full Scraper v3
 """
 
 import json, re, os, time, sys
+from pathlib import Path
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.request import urlopen, Request
 from urllib.error import HTTPError, URLError
 
 BASE_URL = "https://eea-esem-congresses.org"
-DATA_DIR = os.path.expanduser("~/economics-conferences/eea2026")
+DATA_DIR = str(Path(__file__).resolve().parent)
 NOW_ISO = datetime.now(timezone.utc).isoformat()
 
 HEADERS = {

@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-09-14T220931.096473Z",
+  "conference": "ACMFR",
+  "source_url": "https://www.frbsf.org/news-and-media/events/conferences/2026/10/conference-on-macro-finance-research-2026/",
+  "retrieved_at": "2026-09-14T22:09:31.096473+00:00",
+  "scraper_succeeded": true,
+  "status": "rejected",
+  "quality_score": 0,
+  "reasons": [
+    "no program records"
+  ],
+  "sha256": "d3510d1db5c606bdf0ba0273828a881663a4cb57c04add477681c18f650da3f0",
+  "files": [],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/ac-mfr/raw/2026-09-14T220931.096473Z/source.json",
+    "parsed": null,
+    "normalized": null,
+    "published": null
+  }
+}

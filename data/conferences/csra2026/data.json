@@ -5,111 +5,148 @@
     "year": 2026,
     "start_date": "2026-06-03",
     "end_date": "2026-06-04",
-    "location": "Helsinki, Finland"
+    "location": "Helsinki, Finland",
+    "conference_id": "conf_517a6c733107bfae1428"
   },
   "scrape_metadata": {
     "scraped_at": "2026-06-13T00:00:00Z",
     "source_url": "https://www.suomenpankki.fi/en/money-and-banking/events/2026/ai-and-systemic-risk-analytics/",
     "program_available": true,
     "program_type": "web",
-    "errors": []
+    "errors": [],
+    "pipeline": "raw->parsed->normalized->published"
   },
   "sessions": [
     {
       "session_title": "Day 1 Opening & Welcome",
-      "date": "2026-06-03",
-      "time": "09:00",
       "papers": [
         {
           "title": "Opening remarks",
           "authors": [
             "Olli Rehn (Governor, Bank of Finland)"
           ],
-          "presenter": "Olli Rehn"
+          "presenter": "Olli Rehn",
+          "paper_id": "paper_e1c0f5c9ebb01621b5d1",
+          "author_ids": [
+            "person_eb1574ba042659da89ce"
+          ]
         }
-      ]
+      ],
+      "date": "2026-06-03",
+      "time": "09:00",
+      "session_id": "session_30e55db881c5adc625fd"
     },
     {
       "session_title": "Keynote 1: Generative AI for Economics and Finance",
-      "date": "2026-06-03",
-      "time": "09:30",
       "papers": [
         {
           "title": "Generative AI for Economics and Finance Research",
           "authors": [
             "Anton Korinek (University of Virginia)"
           ],
-          "presenter": "Anton Korinek"
+          "presenter": "Anton Korinek",
+          "paper_id": "paper_997e37f700e922b9a5aa",
+          "author_ids": [
+            "person_2e402f9bfa5e0b3eb53f"
+          ]
         }
-      ]
+      ],
+      "date": "2026-06-03",
+      "time": "09:30",
+      "session_id": "session_e2da870b0d3ed2ed2172"
     },
     {
       "session_title": "Session 1: AI and Financial Markets",
-      "date": "2026-06-03",
-      "time": "10:45",
       "papers": [
         {
           "title": "When ChatGPT Stops Talking: Generative AI and Retail Herding",
           "authors": [
             "Xiaoxue He (Lancaster University)"
           ],
-          "presenter": "Xiaoxue He"
+          "presenter": "Xiaoxue He",
+          "paper_id": "paper_ed4f12dbcfa1a90c3da9",
+          "author_ids": [
+            "person_22eda1410d18828c7fb6"
+          ]
         },
         {
           "title": "Corporate AI Adoption and Employment: Evidence from Earnings Calls",
           "authors": [
             "Rice (Central Bank of Ireland)"
           ],
-          "presenter": "Rice"
+          "presenter": "Rice",
+          "paper_id": "paper_dc01962e5b04e67b6f6a",
+          "author_ids": [
+            "person_20dba970933f5c6036bb"
+          ]
         }
-      ]
+      ],
+      "date": "2026-06-03",
+      "time": "10:45",
+      "session_id": "session_6e12243cfe87b3deb291"
     },
     {
       "session_title": "Session 2: Financial Stability and AI",
-      "date": "2026-06-03",
-      "time": "13:30",
       "papers": [
         {
           "title": "Financial Stability Implications of Generative AI",
           "authors": [
             "S.J. Lee (Federal Reserve Board)"
           ],
-          "presenter": "S.J. Lee"
+          "presenter": "S.J. Lee",
+          "paper_id": "paper_143e1c889bbcbf3f8e59",
+          "author_ids": [
+            "person_454c4f889cac208e166d"
+          ]
         },
         {
           "title": "A SPOT in the dark: Using AI to assess financial stability risks",
           "authors": [
             "Kellner (ECB)"
           ],
-          "presenter": "Kellner"
+          "presenter": "Kellner",
+          "paper_id": "paper_8bf70e0d929c81a970b6",
+          "author_ids": [
+            "person_976d02adaec01164e53d"
+          ]
         }
-      ]
+      ],
+      "date": "2026-06-03",
+      "time": "13:30",
+      "session_id": "session_e467f9165a7b2f06d818"
     },
     {
       "session_title": "Expert Talk",
-      "date": "2026-06-03",
-      "time": "15:00",
       "papers": [
         {
           "title": "AI and financial system interdependencies",
           "authors": [
             "Paul Hiebert (Director, FSB)"
           ],
-          "presenter": "Paul Hiebert"
+          "presenter": "Paul Hiebert",
+          "paper_id": "paper_a083d43fc7e607576bde",
+          "author_ids": [
+            "person_011c24ae7bc21c704b35"
+          ]
         }
-      ]
+      ],
+      "date": "2026-06-03",
+      "time": "15:00",
+      "session_id": "session_c4877bc7fe675e602f15"
     },
     {
       "session_title": "Session 3: Digital Finance and Crypto",
-      "date": "2026-06-04",
-      "time": "09:00",
       "papers": [
         {
           "title": "Banking with Stablecoins",
           "authors": [
             "Agur (IMF)"
           ],
-          "presenter": "Agur"
+          "presenter": "Agur",
+          "paper_id": "paper_8cb4bf70a489ee96f8f3",
+          "author_ids": [
+            "person_ab28f2bc96d2a7a6ae22"
+          ]
         },
         {
           "title": "Tokenized Stocks",
@@ -117,77 +154,102 @@
             "Rabetti",
             "Zhang"
           ],
-          "presenter": "Rabetti"
+          "presenter": "Rabetti",
+          "paper_id": "paper_e218aeeca2078cfbd4eb",
+          "author_ids": [
+            "person_bd925f7a938f962269ce",
+            "person_c8f1634f330c858b0163"
+          ]
         }
-      ]
+      ],
+      "date": "2026-06-04",
+      "time": "09:00",
+      "session_id": "session_e0b45a8b9c38fe319825"
     },
     {
       "session_title": "Keynote 2: Systemic Risk in an Age of Uncertainty",
-      "date": "2026-06-04",
-      "time": "10:30",
       "papers": [
         {
           "title": "Systemic risk in an age of uncertainty",
           "authors": [
             "Marja Nykänen (Deputy Governor, Bank of Finland)"
           ],
-          "presenter": "Marja Nykänen"
+          "presenter": "Marja Nykänen",
+          "paper_id": "paper_2f1b33831734b0187448",
+          "author_ids": [
+            "person_9d922553ca1f7b7d4d06"
+          ]
         }
-      ]
+      ],
+      "date": "2026-06-04",
+      "time": "10:30",
+      "session_id": "session_a8f184028acebbfb6c41"
     },
     {
       "session_title": "Session 4: AI and Banking",
-      "date": "2026-06-04",
-      "time": "11:30",
       "papers": [
         {
           "title": "Artificial Intelligence and Risk-Taking in Banking",
           "authors": [
             "Nistor"
           ],
-          "presenter": "Nistor"
+          "presenter": "Nistor",
+          "paper_id": "paper_add82e53a0d87ab8e681",
+          "author_ids": [
+            "person_3b372cadb13f4ea943af"
+          ]
         }
-      ]
+      ],
+      "date": "2026-06-04",
+      "time": "11:30",
+      "session_id": "session_c5f430a954cc9856efbe"
     },
     {
       "session_title": "Panel: The Future of AI in Financial Regulation",
+      "papers": [],
       "date": "2026-06-04",
       "time": "13:30",
-      "papers": []
+      "session_id": "session_e72ca85c7bd73d4cb478"
     },
     {
       "session_title": "Poster Session",
-      "date": "2026-06-04",
-      "time": "14:30",
       "papers": [
         {
           "title": "AI and Climate Risk Assessment",
           "authors": [],
-          "presenter": ""
+          "paper_id": "paper_dd76241c301cab6b14b5",
+          "author_ids": []
         },
         {
           "title": "Machine Learning for Macroprudential Policy",
           "authors": [],
-          "presenter": ""
+          "paper_id": "paper_8d1153bc1a3d78ef02a6",
+          "author_ids": []
         },
         {
           "title": "NLP for Financial Stability Monitoring",
           "authors": [],
-          "presenter": ""
+          "paper_id": "paper_0568c28978e87aa22466",
+          "author_ids": []
         }
-      ]
+      ],
+      "date": "2026-06-04",
+      "time": "14:30",
+      "session_id": "session_8a4328cbe1d0c9c8696a"
     },
     {
       "session_title": "Closing Keynote",
-      "date": "2026-06-04",
-      "time": "15:30",
       "papers": [
         {
           "title": "Closing remarks and future directions",
           "authors": [],
-          "presenter": ""
+          "paper_id": "paper_5728e569a3b5ad4ff573",
+          "author_ids": []
         }
-      ]
+      ],
+      "date": "2026-06-04",
+      "time": "15:30",
+      "session_id": "session_71fccfda6b6bd522e152"
     }
   ],
   "participants": []

@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "google-sheets": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@google/sheets-mcp-server"]
+    }
+  }
+}

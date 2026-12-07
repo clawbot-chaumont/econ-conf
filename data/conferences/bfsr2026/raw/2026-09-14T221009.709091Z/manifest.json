@@ -1,0 +1,18 @@
+{
+  "run_id": "2026-09-14T221009.709091Z",
+  "conference": "BFSR",
+  "source_url": "https://www.bancaditalia.it/pubblicazioni/altri-convegni/2026-bocconi/index.html",
+  "retrieved_at": "2026-09-14T22:10:09.709091+00:00",
+  "scraper_succeeded": true,
+  "status": "published",
+  "quality_score": 58,
+  "reasons": [],
+  "sha256": "90604d79af606145b15e54b4a4cd0d1471b5e972b3c14c993c0a1d8acf080cfc",
+  "files": [],
+  "stages": {
+    "raw": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/bfsr2026/raw/2026-09-14T221009.709091Z/source.json",
+    "parsed": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/bfsr2026/parsed/2026-09-14T221009.709091Z/data.json",
+    "normalized": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/bfsr2026/normalized/data.json",
+    "published": "/Users/antoine/Projects/conferences2/econ-conf/data/conferences/bfsr2026/published/data.json"
+  }
+}
