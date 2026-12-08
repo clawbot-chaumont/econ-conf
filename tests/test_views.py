@@ -22,6 +22,25 @@ def db(tmp_path: Path):
     connection.close()
 
 
+def add_non_authors(connection):
+    """Attach a discussant and a session chair to the seeded paper (not authors)."""
+    connection.execute(
+        "INSERT INTO paper_author (paper_author_id, paper_id, raw_file_id, "
+        "author_name_raw, affiliation_raw, position, is_presenter, role, extractor_name, "
+        "extractor_version, extracted_at) VALUES ('pa3', 'paper', 'raw', 'Jean', "
+        "'NBER', 3, 0, 'discussant', 'x', '1', ?)",
+        (NOW,),
+    )
+    connection.execute(
+        "INSERT INTO paper_author (paper_author_id, paper_id, raw_file_id, "
+        "author_name_raw, affiliation_raw, position, role, extractor_name, "
+        "extractor_version, extracted_at) VALUES ('pa4', 'paper', 'raw', 'Chair One', "
+        "'MIT', 4, 'chair', 'x', '1', ?)",
+        (NOW,),
+    )
+    connection.commit()
+
+
 def seed(connection):
     connection.execute(
         "INSERT INTO series (series_id, name, short_name, created_at) VALUES (?, ?, ?, ?)",
@@ -153,3 +172,45 @@ def test_institution_papers_and_aliases(db):
     alias = db.execute("SELECT * FROM v_institution_aliases").fetchone()
     assert alias["alias"] == "MIT"
     assert alias["canonical_name"] == "MIT"
+
+
+def test_non_author_roles_excluded_from_author_views(db):
+    add_non_authors(db)
+    names = {
+        row["author_name_raw"]
+        for row in db.execute("SELECT author_name_raw FROM v_paper_authors")
+    }
+    assert names == {"Ada", "Grace"}
+    inst_authors = {
+        row["paper_author_id"]
+        for row in db.execute("SELECT paper_author_id FROM v_paper_author_institutions")
+    }
+    assert inst_authors == {"pa1", "pa2"}
+    uploaders = {
+        row["paper_author_id"]
+        for row in db.execute("SELECT paper_author_id FROM v_institution_papers")
+    }
+    assert uploaders == {"pa1", "pa2"}
+
+
+def test_non_author_roles_not_counted_as_authorships(db):
+    add_non_authors(db)
+    row = db.execute(
+        "SELECT authorships, approved_matches FROM v_edition_summaries"
+    ).fetchone()
+    assert row["authorships"] == 2  # Ada and Grace only, not the discussant/chair
+    assert row["approved_matches"] == 3
+
+
+def test_non_author_roles_excluded_from_jel_author_list(db):
+    add_non_authors(db)
+    db.execute(
+        "INSERT INTO paper_jel (paper_jel_id, paper_id, letter, code, "
+        "code_description, confidence, letter_confidence, model, classified_at) "
+        "VALUES ('pj1', 'paper', 'G', 'G10', 'General', 0.9, 0.9, 'm', ?)",
+        (NOW,),
+    )
+    db.commit()
+    authors = db.execute("SELECT authors FROM v_paper_jel WHERE paper_id = 'paper'").fetchone()
+    assert authors["authors"] == "Ada; Grace"
+

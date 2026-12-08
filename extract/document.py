@@ -16,6 +16,17 @@ from dataclasses import dataclass, field
 
 ROLES = ("author", "presenter", "discussant", "chair", "organizer", "other")
 
+#: Roles that are not research-paper authors. People carrying one of these roles are
+#: attached to a paper as discussants/chairs/organizers, but they must never appear
+#: in paper author lists, the author index, authorship counts or institution paper
+#: counts. ``NULL`` role means "the source did not state it" and is kept as an author.
+NON_AUTHOR_ROLES = ("discussant", "chair", "organizer")
+
+
+def is_author_role(role: str | None) -> bool:
+    """Return True when a paper_author row is a real author (NULL role included)."""
+    return role is None or role not in NON_AUTHOR_ROLES
+
 _PLACEHOLDER = re.compile(
     r"^(author\s*\d+|tba|n/?a|unknown|none|todo|paper\s*\d+)$", re.IGNORECASE
 )

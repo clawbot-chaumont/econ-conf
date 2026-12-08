@@ -231,7 +231,9 @@ All extractors converge on `extract.document.Document`:
 - required: edition, session name, paper title, author name, author position;
 - optional: abstract, room, time, paper URL, DOI, external paper id, affiliation raw,
   `is_presenter` (tri-state: `NULL` = source did not state it) and `role` (only when
-  the source labels author/presenter/discussant/chair/organizer/other);
+  the source labels author/presenter/discussant/chair/organizer/other). Discussants,
+  chairs and organizers are kept as `paper_author` rows but are excluded from paper
+  author lists, the author index, authorship counts and institution paper counts;
 - every session/paper/author carries the exact `raw_file_id` it came from; the
   document seed is only the single-file fallback;
 - ids are content-derived (`stable_id`); paper ids use session + normalized title,

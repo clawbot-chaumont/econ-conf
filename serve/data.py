@@ -131,6 +131,7 @@ def load_papers(connection: sqlite3.Connection) -> list[Paper]:
             paper.jel_description = row["code_description"]
     for row in connection.execute(
         "SELECT pa.paper_id, pa.author_name_raw FROM paper_author pa "
+        "WHERE pa.role IS NULL OR pa.role NOT IN ('discussant', 'chair', 'organizer') "
         "ORDER BY pa.paper_id, pa.position"
     ):
         paper = papers.get(row["paper_id"])
@@ -139,7 +140,8 @@ def load_papers(connection: sqlite3.Connection) -> list[Paper]:
     for row in connection.execute(
         "SELECT DISTINCT pa.paper_id, am.institution_id FROM v_approved_match am "
         "JOIN paper_author pa ON pa.paper_author_id = am.paper_author_id "
-        "WHERE am.institution_id IS NOT NULL"
+        "WHERE am.institution_id IS NOT NULL "
+        "  AND (pa.role IS NULL OR pa.role NOT IN ('discussant', 'chair', 'organizer'))"
     ):
         paper = papers.get(row["paper_id"])
         if paper is not None:

@@ -1,0 +1,455 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { supabase } from "@/lib/supabase";
+import { pct } from "@/lib/format";
+import { createJelNamer, isJelCode, normalizeJel } from "@/lib/jel";
+import { getJelDescriptions } from "@/lib/data";
+import type {
+  JelConferenceRow,
+  JelInstitutionRow,
+  JelSubcodeRow,
+  PaperSearchRow,
+} from "@/lib/types";
+import type { RankedBarItem } from "@/components/RankedBarList";
+import { FocusGrid, RankedBarList } from "@/components/RankedBarList";
+import type { ActiveFilter } from "@/components/PaperList";
+import { PaperFilterForm, type PaperFilterFacet } from "@/components/PaperFilterForm";
+import { ProgrammeSheet } from "@/components/ProgrammeSheet";
+import {
+  Breadcrumb,
+  Chip,
+  Kicker,
+  PageFooter,
+  SectionHead,
+  Segmented,
+} from "@/components/ui";
+import { ogImage } from "@/lib/og";
+
+export const revalidate = 600;
+
+type SearchParams = {
+  sub?: string;
+  metric?: string;
+  conference?: string;
+  institution?: string;
+  q?: string;
+  offset?: string;
+  small?: string;
+};
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ code: string }>;
+}): Promise<Metadata> {
+  const { code } = await params;
+  const value = normalizeJel(decodeURIComponent(code));
+  const title = `JEL ${value}`;
+  return {
+    title,
+    description: `${title} papers across the conference landscape.`,
+    openGraph: { title, images: [{ url: ogImage("jel", value), width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image", title },
+  };
+}
+
+export default async function JelPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ code: string }>;
+  searchParams: Promise<SearchParams>;
+}) {
+  const { code } = await params;
+  const sp = await searchParams;
+  const sb = supabase();
+
+  const pathCode = normalizeJel(decodeURIComponent(code));
+  if (!isJelCode(pathCode)) notFound();
+
+  const rawSub = sp.sub ? normalizeJel(sp.sub) : null;
+  const sub = rawSub && rawSub.length > pathCode.length && rawSub.startsWith(pathCode) ? rawSub : null;
+  const selected = sub ?? pathCode;
+  const metric = sp.metric === "share" ? "share" : "count";
+  const includeSmall = sp.small === "1";
+  const conference = sp.conference?.trim() || null;
+  const institutionFilter = sp.institution?.trim() || null;
+  const paperQuery = sp.q?.trim() || null;
+  const paperOffset = Math.max(0, Number(sp.offset) || 0);
+  const PAPER_PAGE = 40;
+
+  const [descriptions, subcodeResult, conferenceResult, institutionResult, institutionAllResult, paperResult] =
+    await Promise.all([
+      getJelDescriptions(),
+      sb.rpc("get_jel_subcodes", { p_code: selected }),
+      sb.rpc("get_jel_conferences", { p_code: selected, p_limit: 100 }),
+      sb.rpc("get_jel_institutions", { p_code: selected, p_limit: 15 }),
+      // Full institution list for the papers filter dropdown (not just top 15).
+      sb.rpc("get_jel_institutions", { p_code: selected, p_limit: 500 }),
+      sb.rpc("search_papers", {
+        p_jel_codes: [selected],
+        p_edition_id: conference,
+        p_institution_id: institutionFilter,
+        p_q: paperQuery,
+        p_offset: paperOffset,
+        p_limit: PAPER_PAGE,
+      }),
+    ]);
+
+  const nameFor = createJelNamer(descriptions);
+
+  const level1 = pathCode.slice(0, 1);
+  const level1Name = nameFor(level1);
+  const selectedName = nameFor(selected);
+
+  const subcodes = (subcodeResult.data ?? []) as JelSubcodeRow[];
+  const allConferences = ((conferenceResult.data ?? []) as JelConferenceRow[]).filter(
+    (row) => row.papers > 0,
+  );
+  const papers = (paperResult.data ?? []) as PaperSearchRow[];
+  const totalPapers = papers.length ? Number(papers[0].total) : 0;
+
+  const jelInstitutions = (institutionResult.data ?? []) as JelInstitutionRow[];
+  const institutionItems: RankedBarItem[] = jelInstitutions.map((row) => ({
+    id: row.institution_id,
+    label: row.canonical_name,
+    value: row.papers,
+    formattedValue: `${row.papers.toLocaleString()} papers${row.country ? ` · ${row.country}` : ""}`,
+    href: `/institution/${row.institution_id}`,
+    tooltip: `${row.canonical_name}${row.country ? ` (${row.country})` : ""} · ${row.papers.toLocaleString()} ${selected} papers`,
+  }));
+
+  const known = Boolean(selectedName) || totalPapers > 0 || allConferences.length > 0;
+  if (!known) notFound();
+
+  const ranked = [...allConferences]
+    .filter((row) => includeSmall || row.papers >= 5)
+    .sort((a, b) =>
+      metric === "share" ? (b.share ?? 0) - (a.share ?? 0) : b.papers - a.papers,
+    )
+    .slice(0, 15);
+
+  const topByCount = allConferences[0] ?? null;
+  const topByShare = [...allConferences].sort((a, b) => (b.share ?? 0) - (a.share ?? 0))[0] ?? null;
+
+  const selectedConference = conference
+    ? allConferences.find((row) => row.edition_id === conference) ?? null
+    : null;
+
+  function pageHref(next: Partial<SearchParams>): string {
+    const values: SearchParams = {
+      sub: sub ?? undefined,
+      metric: metric === "share" ? "share" : undefined,
+      conference: conference ?? undefined,
+      institution: institutionFilter ?? undefined,
+      q: paperQuery ?? undefined,
+      offset: paperOffset ? String(paperOffset) : undefined,
+      small: includeSmall ? "1" : undefined,
+      ...next,
+    };
+    const query = new URLSearchParams();
+    for (const [key, value] of Object.entries(values)) {
+      if (value) query.set(key, value);
+    }
+    const qs = query.toString();
+    return `/jel/${pathCode}${qs ? `?${qs}` : ""}`;
+  }
+
+  const conferenceItems: RankedBarItem[] = ranked.map((row) => ({
+    id: row.edition_id,
+    label: `${row.name} ${row.year}`,
+    value: metric === "share" ? row.share ?? 0 : row.papers,
+    formattedValue: `${row.papers.toLocaleString()} / ${row.program_papers.toLocaleString()} (${pct(row.share)})`,
+    href: pageHref({ conference: row.edition_id }),
+    tooltip: `${row.name} ${row.year} · ${row.papers.toLocaleString()} of ${row.program_papers.toLocaleString()} papers (${pct(row.share)})`,
+  }));
+
+  const activeFilters: ActiveFilter[] = selectedConference
+    ? [
+        {
+          label: `${selectedConference.name} ${selectedConference.year}`,
+          href: pageHref({ conference: undefined }),
+        },
+      ]
+    : [];
+
+  // Server-driven facets for the papers ledger. Options come from the FULL set
+  // for this JEL code (every edition, every institution), not the current page.
+  const allInstitutions = (institutionAllResult.data ?? []) as JelInstitutionRow[];
+  const institutionOptions = [...allInstitutions]
+    .sort((a, b) => a.canonical_name.localeCompare(b.canonical_name))
+    .map((row) => ({ value: row.institution_id, label: row.canonical_name }));
+  const conferenceOptions = [...allConferences]
+    .sort((a, b) => (b.year ?? 0) - (a.year ?? 0))
+    .map((row) => ({ value: row.edition_id, label: `${row.name} ${row.year}` }));
+  const paperFacets: PaperFilterFacet[] = [
+    {
+      key: "institution",
+      label: "Filter by institution",
+      placeholder: "All institutions",
+      options: institutionOptions,
+    },
+    {
+      key: "conference",
+      label: "Filter by conference",
+      placeholder: "All conferences",
+      options: conferenceOptions,
+    },
+  ];
+
+  const levelLabel = pathCode.length === 1 ? "Field" : pathCode.length === 2 ? "Sub-field" : "Code";
+  const canDrill = subcodes.length > 0;
+
+  return (
+    <div className="space-y-8">
+      <header className="space-y-4">
+        <Breadcrumb
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Research fields", href: "/jel" },
+            ...(() => {
+              const hierarchy =
+                selected.length === 1
+                  ? [selected]
+                  : selected.length === 2
+                    ? [selected.slice(0, 1), selected]
+                    : [selected.slice(0, 1), selected.slice(0, 2), selected];
+              return hierarchy.map((crumb, index) => {
+                const crumbName = nameFor(crumb);
+                return {
+                  label: `${crumb}${crumbName ? ` · ${crumbName}` : ""}`,
+                  href: index === hierarchy.length - 1 ? undefined : `/jel/${crumb}`,
+                };
+              });
+            })(),
+          ]}
+        />
+
+        <div className="flex flex-wrap items-center gap-2">
+          {pathCode !== selected ? (
+            <Chip href={pageHref({ sub: undefined, conference: undefined })} title={`Back to ${pathCode}`}>
+              {pathCode} <span aria-hidden>×</span>
+            </Chip>
+          ) : null}
+        </div>
+
+        <div>
+          <Kicker>{levelLabel}</Kicker>
+          <h1 className="mt-1 font-serif text-4xl leading-tight text-ink sm:text-5xl">
+            <span className="rounded-sm border border-stone-line px-2 py-0.5 align-middle font-mono text-2xl text-navy">
+              {selected}
+            </span>
+            {selectedName ? <span className="ml-3 text-ink">{selectedName}</span> : null}
+          </h1>
+        </div>
+
+        <dl className="grid grid-cols-2 border-y border-stone-line sm:grid-cols-3 sm:divide-x sm:divide-stone-line">
+          {[
+            { label: "Papers", value: totalPapers, unit: "tagged" },
+            { label: "Conferences", value: allConferences.length, unit: "editions" },
+            { label: "Institutions", value: jelInstitutions.length, unit: "presenting" },
+          ].map((cell) => (
+            <div key={cell.label} className="px-4 py-4 sm:px-5">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">{cell.label}</dt>
+              <dd className="metric mt-1 text-3xl leading-none text-ink tabular-nums">
+                {cell.value.toLocaleString()}
+                <span className="ml-1.5 align-baseline text-xs font-normal text-muted">{cell.unit}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </header>
+
+      {canDrill ? (
+        <section>
+          <SectionHead
+            title={selected.length === 1 ? "Sub-fields" : "Sub-sub fields"}
+            meta="click to narrow the view"
+          />
+          <div className="flex flex-wrap gap-1.5">
+            {subcodes.map((row) => {
+              const active = row.code === selected;
+              const subName = nameFor(row.code);
+              const href = active
+                ? pageHref({ sub: undefined, conference: undefined })
+                : pageHref({ sub: row.code, conference: undefined });
+              return (
+                <Chip
+                  key={row.code}
+                  href={href}
+                  active={active}
+                  scroll
+                  title={`${subName ?? "JEL"} (${row.code})`}
+                >
+                  <span className="text-ink">{subName ?? "JEL"}</span>
+                  <span className={`font-mono ${active ? "text-white/80" : "text-muted"}`}>({row.code})</span>
+                  <span className={`metric ${active ? "text-white/80" : "text-muted"}`}>
+                    {row.papers.toLocaleString()}
+                  </span>
+                </Chip>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
+
+      <FocusGrid
+        left={
+          <RankedBarList
+            title={`Conferences ranked by ${selected}`}
+            subtitle="Closest matches by papers"
+            metricLabel={metric === "share" ? "papers / program · share" : "papers / program"}
+            items={conferenceItems}
+            scaleMode={metric === "share" ? "percent" : "max"}
+            maxItems={15}
+            empty={
+              includeSmall
+                ? `No conferences list ${selected} papers yet.`
+                : `No conferences with 5 or more ${selected} papers. Include small samples to see all.`
+            }
+            headerAction={
+              <Segmented
+                options={[
+                  { value: "count", label: "Count" },
+                  { value: "share", label: "% of program" },
+                ]}
+                value={metric}
+                renderHref={(next) => pageHref({ metric: next === "share" ? "share" : undefined })}
+              />
+            }
+          />
+        }
+        right={
+          <RankedBarList
+            title={`Institutions ranked by ${selected}`}
+            subtitle="Most active institutions"
+            metricLabel="papers"
+            items={institutionItems}
+            scaleMode="max"
+            maxItems={10}
+            empty={`No institutions have ${selected} papers yet.`}
+          />
+        }
+      />
+
+      <div className="flex flex-wrap items-center gap-3 text-xs text-muted">
+        <Chip
+          href={pageHref({ small: includeSmall ? undefined : "1", conference: undefined })}
+          scroll
+        >
+          {includeSmall ? "Hide small samples (<5 papers)" : "Include small samples (<5 papers)"}
+        </Chip>
+        <span>Bars show {metric === "share" ? "share of each conference program" : "paper counts"}.</span>
+      </div>
+
+      {activeFilters.length ? (
+        <div className="flex flex-wrap gap-2">
+          {activeFilters.map((filter) => (
+            <Link
+              key={filter.label}
+              href={filter.href}
+              className="inline-flex items-center gap-1 rounded-full border border-stone-line bg-paper px-2.5 py-1 text-xs text-ink hover:border-navy hover:text-navy"
+            >
+              {filter.label} <span aria-hidden>×</span>
+            </Link>
+          ))}
+        </div>
+      ) : null}
+
+      <section id="papers" className="scroll-mt-24">
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-serif text-2xl text-ink">
+            Papers{selectedConference ? ` at ${selectedConference.name} ${selectedConference.year}` : ""}
+          </h2>
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            {totalPapers.toLocaleString()} matching
+          </span>
+        </div>
+
+        {activeFilters.length ? (
+          <div className="mb-3 flex flex-wrap gap-2">
+            {activeFilters.map((filter) => (
+              <Link
+                key={filter.label}
+                href={filter.href}
+                className="inline-flex items-center gap-1 rounded-full border border-stone-line bg-paper px-2.5 py-1 text-xs text-ink hover:border-navy hover:text-navy"
+              >
+                {filter.label} <span aria-hidden>×</span>
+              </Link>
+            ))}
+          </div>
+        ) : null}
+
+        <PaperFilterForm
+          action={`/jel/${pathCode}`}
+          values={{
+            q: paperQuery ?? undefined,
+            institution: institutionFilter ?? undefined,
+            conference: conference ?? undefined,
+          }}
+          facets={paperFacets}
+          preserve={{
+            sub: sub ?? undefined,
+            metric: metric === "share" ? "share" : undefined,
+            small: includeSmall ? "1" : undefined,
+          }}
+          resetHref={`/jel/${pathCode}`}
+        />
+
+        <ProgrammeSheet
+          papers={papers}
+          sessions={[]}
+          view="papers"
+          filter={null}
+          onClear={`/jel/${pathCode}`}
+          total={totalPapers}
+          descriptions={descriptions}
+          emptyMessage={
+            conference
+              ? "No papers match this conference filter."
+              : `No ${selected} papers to show.`
+          }
+        />
+
+        {totalPapers > PAPER_PAGE ? (
+          <nav className="mt-3 flex items-center justify-between text-sm" aria-label="Papers pagination">
+            {paperOffset > 0 ? (
+              <Link
+                href={pageHref({ offset: paperOffset - PAPER_PAGE > 0 ? String(paperOffset - PAPER_PAGE) : undefined })}
+                className="text-navy hover:underline"
+              >
+                ← Previous
+              </Link>
+            ) : (
+              <span />
+            )}
+            <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
+              {Math.min(paperOffset + papers.length, totalPapers).toLocaleString()} of{" "}
+              {totalPapers.toLocaleString()}
+            </span>
+            {paperOffset + PAPER_PAGE < totalPapers ? (
+              <Link
+                href={pageHref({ offset: String(paperOffset + PAPER_PAGE) })}
+                className="text-navy hover:underline"
+              >
+                Next →
+              </Link>
+            ) : (
+              <span />
+            )}
+          </nav>
+        ) : null}
+      </section>
+
+      <PageFooter
+        back={{ href: `/jel/${level1}`, label: `← ${level1}${level1Name ? ` · ${level1Name}` : ""}` }}
+        trailing={
+          <Link href="/jel" className="text-navy hover:underline">
+            All JEL codes
+          </Link>
+        }
+      />
+    </div>
+  );
+}

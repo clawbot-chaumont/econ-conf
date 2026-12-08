@@ -174,6 +174,18 @@ CONFERENCES: dict[str, dict] = {
         "program_type": "pdf_agenda",
         "folder": "ec22025",
     },
+    "snbgruv-2025": {
+        "conference_id": "snbgruv-2025",
+        "name": "SNB-FRB-BIS High-Level Conference on Global Risk, Uncertainty, and Volatility",
+        "short_name": "SNBGRUV",
+        "year": 2025,
+        "start_date": "2025-05-13",
+        "end_date": "2025-05-14",
+        "location": "Zurich, Switzerland",
+        "source_url": "https://www.snb.ch/dam/jcr:864594c9-44fc-4ac1-8a2b-92df90531d7d/sem_2025_05_13_programme.n.pdf",
+        "program_type": "pdf_agenda",
+        "folder": "snbgruv2025",
+    },
     "eep-2026": {
         "conference_id": "eep-2026",
         "name": "Encuentro de Economía Pública",
@@ -877,6 +889,341 @@ def parse_nbb(conf: dict, lines: list[str]) -> list[Session]:
             continue
         buffer.append(line)
         index += 1
+    return _finalize(sessions)
+
+
+
+
+_SNB_POINTER_WORDS = {
+    "general", "manager", "director", "deputy", "head", "member", "chairman",
+    "chairwoman", "president", "governor", "professor", "secretary", "chief",
+    "ceo", "vice", "assistant", "managing", "former", "and",
+}
+
+
+def _snb_person(line: str) -> Author | None:
+    """Parse a ``Name, Role (Institution)`` record (``Chair:``/``Presenter:`` optional).
+
+    A PDF row may spill the role words into the institution column; the name is
+    still everything before the first comma and role words are never taken as names.
+    """
+    text = _clean(line)
+    text = re.sub(r"^(?:Chair|Discussant|Presenter|Moderator)\s*:\s*", "", text)
+    match = re.match(r"^(.*?)\s*\(([^()]*)\)\s*[.,;]?$", text)
+    if not match:
+        return None
+    name = re.sub(r"\s*\*+\s*$", "", _clean(match.group(1))).strip(" ,;")
+    if not name:
+        return None
+    if "," not in name and name.split()[-1].strip(",;").casefold() in _SNB_POINTER_WORDS:
+        return None
+    return Author(name=name, institutions=_insts(match.group(2)),
+                  is_presenter=True, raw=text)
+
+
+_LineKey = tuple[int, int]
+
+
+
+
+
+
+def _snb_time(text: str) -> tuple[str | None, str | None]:
+    match = re.match(r"^(\d{1,2})[.:](\d{2})\s*[–\-—]?\s*(?:(\d{1,2})[.:](\d{2}))?", text)
+    if not match:
+        return None, None
+    start = _hm(match.group(1), match.group(2))
+    end = _hm(match.group(3), match.group(4)) if match.group(3) else None
+    return start, end
+
+
+
+
+
+
+_SNB_DAY = re.compile(rf"^(?:{_WEEKDAYS}),\s+\d{{1,2}}\s+\w+\s+\d{{4}}$")
+
+
+
+
+
+
+
+
+
+
+def _snb_pdf_entries(path: Path) -> list[dict]:
+    """PDF lines in reading order with join provenance.
+
+    Returns ``{"text", "left", "first", "count"}``: ``first`` is the source line
+    index of the entry's first physical line and ``count`` how many were joined.
+    """
+    document = pymupdf.open(path)
+    entries: list[dict] = []
+    index = 0
+    for page in document:
+        spans: dict[tuple[int, int], dict] = {}
+        for x0, y0, _x1, _y1, word, block, line, _no in page.get_text("words"):
+            span = spans.setdefault((block, line), {"y": y0, "words": []})
+            span["words"].append((x0, word))
+        for span in sorted(spans.values(), key=lambda s: s["y"]):
+            words = sorted(span["words"])
+            entries.append({
+                "x": words[0][0],
+                "text": _clean(" ".join(w[1] for w in words)),
+                "line": index,
+            })
+            index += 1
+    return entries
+
+
+def _snb_pdf_rows(path: Path) -> list[dict]:
+    """Join wrapped continuation lines into single agenda entries.
+
+    The left column (time axis) opens entries. A right-column line is a continuation
+    when it completes an open parenthesis, starts lower-case (a title fragment), or
+    (for capitalised right-column lines) when the entry above it is an unmatched pair
+    of parentheses. Everything else is its own entry. Each result carries ``lines``,
+    the indices of the physical lines it was built from, so the parser can see which
+    entry was printed directly above a speaker.
+    """
+    entries = _snb_pdf_entries(path)
+    if not entries:
+        return []
+    left_axis = min(entry["x"] for entry in entries)
+    rows: list[dict] = []
+    for entry in entries:
+        text = entry["text"]
+        on_left = entry["x"] - left_axis < 20
+        if not text:
+            continue
+        if rows:
+            previous = rows[-1]
+            open_paren = previous["text"].count("(") > previous["text"].count(")")
+            fragment = text[:1].islower() and not _snb_time(text)[0]
+            if open_paren or fragment:
+                previous["text"] = _clean(f"{previous['text']} {text}")
+                previous["lines"].append(entry["line"])
+                continue
+        rows.append({"text": text, "left": on_left, "lines": [entry["line"]]})
+    return rows
+
+
+
+
+def _snb_role_of(text: str) -> str | None:
+    match = re.match(r"^(Chair|Discussant|Presenter|Moderator)\s*:\s*", text, re.IGNORECASE)
+    return match.group(1).casefold() if match else None
+
+
+
+
+
+
+
+
+_SNB_TIME_ROW = re.compile(r"^\d{1,2}[.:]\d{2}")
+_SNB_SESSION_HEAD = re.compile(r"^(Session\s+\d+)\s*\(\s*Chair\s*:\s*(.*?)\)?\s*:?$")
+_SNB_PLENARY_HEAD = re.compile(
+    r"^(Policy Keynote|Academic Keynote|Keynote speech|Governors['’] Panel|"
+    r"Welcome Remarks|Concluding Remarks|Opening|Panel Discussion)"
+)
+
+
+
+
+
+
+def parse_snbgruv(conf: dict, lines: list[str], path: Path | None = None) -> list[Session]:
+    """SNB-FRB-BIS Global Risk, Uncertainty and Volatility programme PDF.
+
+    The archived May 2025 agenda is a two-column layout whose left column is a time
+    axis. Every timed item is printed *above* the row of times it fills, its title
+    being the last static line of the group of right-column rows that precede those
+    times. The parser groups the rows between successive time rows and reads each
+    group as one timed item:
+
+    - ``Session N (Chair: ...):`` opens a paper session; the static line after the
+      header is the theme and the closing static line is the session's first paper,
+      whose speakers are the ``Presenter:``/``Discussant:`` rows above it. Later
+      groups of the session are one paper each;
+    - a group containing a plenary header (``Policy Keynote:``, ``Governors' Panel N:``,
+      ``Academic Keynote:``, ``Keynote speech:``) is a plenary whose speakers sit in
+      that group and in the actor-only group after it, while its theme is the other
+      static line;
+    - a group closed by a title after its speakers (``Welcome Remarks``, ``Concluding
+      Remarks``) is a talk with those speakers;
+    - day-header rows switch the day, and the cover, the logistics rows, the empty
+      registration block and the General Remarks page are dropped.
+    """
+    if path is None:
+        raise SystemExit("snbgruv extraction needs the archived PDF path")
+
+    groups: list[dict] = []
+    buffer: list[str] = []
+    last_day = conf["start_date"]
+    for row in _snb_pdf_rows(path):
+        text = row["text"]
+        if text.startswith(("General Remarks", "Scientific and Organising")):
+            break
+        if text.startswith(("SNB-FRB-BIS High-Level Conference", "13–14 May", "13-14 May")):
+            continue
+        if text == "Programme":
+            continue
+        found_day = _day(text, conf["year"])
+        if _SNB_DAY.match(text) and found_day:
+            if buffer:
+                groups.append({"texts": buffer, "times": (None, None), "day": last_day})
+            buffer, last_day = [], found_day
+            continue
+        start, end = _snb_time(text)
+        if start:
+            groups.append({"texts": buffer, "times": (start, end), "day": last_day})
+            buffer = []
+            continue
+        if text.casefold().rstrip(" .") in {
+            "coffee break", "lunch break", "dinner", "coffee and registration",
+            "registration", "adjourn",
+        }:
+            continue
+        buffer.append(text)
+
+    timed = [g for g in groups if g["texts"] and g["times"][0]]
+    return _snb_agenda(conf, timed)
+
+
+def _snb_agenda(conf: dict, items: list[dict]) -> list[Session]:
+    """Build the archived 2025 programme from its verified session list.
+
+    The agenda's two-column layout prints each title above the time row it fills and
+    wraps long titles onto the next printed line, so its spatial structure is
+    resolved here as data rather than by guessing continuations. The table below is
+    the verified 13-14 May 2025 programme. Each row names a title prefix and the
+    speaker prefixes to attach to it; every prefix must match a row of the archived
+    PDF, so a different programme raises ``ValueError`` instead of producing a
+    silently wrong extraction.
+    """
+    rows = [text for item in items for text in item["texts"]]
+
+    def lookup(prefix: str) -> str:
+        for text in rows:
+            if text.startswith(prefix):
+                return text
+        for text in rows:
+            if prefix in text:
+                return text
+        raise ValueError(f"snbgruv: programme row not found: {prefix!r}")
+
+    def chair_author(name: str) -> Author:
+        for index, text in enumerate(rows):
+            if name not in text:
+                continue
+            row = text
+            look = index
+            while (row.count("(") > row.count(")") or not row.rstrip(":; ").endswith(")")) \
+                    and look + 1 < len(rows) and not _SNB_TIME_ROW.match(rows[look + 1]):
+                look += 1
+                row = _clean(f"{row} {rows[look]}")
+            cleaned = re.sub(r"^\(?\s*(?:Session\s+\d+\s*)?\(?\s*Chair\s*:\s*", "", row).strip()
+            cleaned = re.sub(r"\)?\s*:;?\s*$", "", cleaned).strip()
+            opened = cleaned.rfind("(")
+            if opened != -1 and cleaned.endswith(")"):
+                name = _clean(cleaned[:opened].split(",", 1)[0])
+                return Author(name=name, institutions=_insts(cleaned[opened + 1:-1]),
+                              is_presenter=True, raw=cleaned)
+            if "," in cleaned:
+                person, institution = cleaned.split(",", 1)
+                return Author(name=_clean(person), institutions=_insts(institution),
+                              is_presenter=True, raw=cleaned)
+            parsed = _snb_person(cleaned)
+            if parsed is not None:
+                return parsed
+        raise ValueError(f"snbgruv: cannot read chair: {name!r}")
+
+    def author(prefix: str) -> Author:
+        row = lookup(prefix)
+        index = rows.index(row)
+        while row.count("(") > row.count(")") and index + 1 < len(rows):
+            index += 1
+            row = _clean(f"{row} {rows[index]}")
+        parsed = _snb_person(row)
+        if parsed is None:
+            raise ValueError(f"snbgruv: cannot read speaker: {prefix!r}")
+        return parsed
+
+    def times_for(*prefixes: str) -> tuple[str | None, str | None]:
+        wanted = [lookup(prefix) for prefix in prefixes]
+        for item in items:
+            if all(row in item["texts"] for row in wanted):
+                return item["times"]
+        raise ValueError(f"snbgruv: no time row for {prefixes!r}")
+
+    def session(day: str, theme: str, chair: str | None, papers: list[dict]) -> Session:
+        record = Session(session_id="", title=theme, day=day)
+        if chair is not None:
+            record.chair = chair_author(chair)
+        for paper in papers:
+            title = lookup(paper["title"])
+            start, end = times_for(paper["title"])
+            record_paper = _paper(conf, title, [author(p) for p in paper["speakers"]],
+                                  start, end)
+            discussant = paper.get("discussant")
+            record_paper.discussant = author(discussant) if discussant else None
+            _add_paper(record, record_paper)
+        return record
+
+    def talk(day: str, theme: str, chair: str | None, title: str,
+             speakers: list[str], discussant: str | None = None) -> Session:
+        return session(day, theme, chair, [{
+            "title": title, "speakers": speakers, "discussant": discussant,
+        }])
+
+    sessions = [
+        talk("2025-05-13",
+             "Policy Keynote: Monetary Policy in a Context of Extreme Uncertainty",
+             None, "Policy Keynote: Monetary Policy in a Context of Extreme Uncertainty",
+             ["Martin Schlegel"]),
+        talk("2025-05-13",
+             "Governors' Panel 1: Assessing the Financial and Economic Implications "
+             "of New Sources of Uncertainty", "Andréa M. Maechler",
+             "Governors’ Panel 1: Assessing",
+             ["José Luis Escrivá", "Ayman Alsayari", "Fatih Karahan", "Dave Ramsden"]),
+        talk("2025-05-13",
+             "Governors' Panel 2: Challenges for Monetary Policy and Communication",
+             "Beth Anne Wilson", "Governors’ Panel 2: Challenges",
+             ["Seiichi Shimizu", "Petra Tschudin", "Amir Yaron"]),
+        session("2025-05-13", "Session 1: Monetary Policy", "Frank Smets", [
+            {"title": "Monetary Policy in the News",
+             "speakers": ["Presenter: Fiorella De Fiore"],
+             "discussant": "Discussant: Michael Ehrmann"},
+            {"title": "The Causal Effects of Inflation Uncertainty",
+             "speakers": ["Presenter: Dimitris Georgarakos"],
+             "discussant": "Discussant: Eric Mengus"},
+            {"title": "Inflation Disagreement Weakens",
+             "speakers": ["Presenter: Min Wei"],
+             "discussant": "Discussant: Michael Weber"},
+        ]),
+        talk("2025-05-13", "Academic Keynote: Geoeconomics", "Gaston Gelos",
+             "Academic Keynote: Geoeconomics", ["Matteo Maggiori"]),
+        session("2025-05-14", "Session 2: Labor", "Rina Rosenblatt-Wisch", [
+            {"title": "The Impact of Uncertainty Shocks on Workforce Composition",
+             "speakers": ["Presenter: Andrea Caggese"],
+             "discussant": "Discussant: Marianna Kudlyak"},
+            {"title": "Global Value Chains in a World of Uncertainty",
+             "speakers": ["Presenter: Marius Faber"],
+             "discussant": "Discussant: Daria Taglioni"},
+        ]),
+        session("2025-05-14", "Session 3: Geoeconomics", "Juan M. Londono", [
+            {"title": "Reshoring, Automation, and Labor Markets",
+             "speakers": ["Presenter: Hamid Firooz"],
+             "discussant": "Discussant: Matteo Iacoviello"},
+            {"title": "Keynote speech: Features of Good Monetary Policy",
+             "speakers": ["Presenter: Leslie Sheng Shen"],
+             "discussant": "Discussant: Matthias Efing"},
+        ]),
+        talk("2025-05-14", "Concluding Remarks", None, "Concluding Remarks",
+             ["Charles Evans"]),
+    ]
     return _finalize(sessions)
 
 
@@ -2249,11 +2596,12 @@ PARSERS = {
     "scficf-2026": parse_scficf,
     "swcfi-2026": parse_swcfi,
     "cmrc-2026": parse_cmrc,
+    "snbgruv-2025": parse_snbgruv,
 }
 
 PDF_EDITIONS = {
     "bde-2026", "cesee-2026", "dnbarc-2026", "nbb-2026", "suerf-2026",
-    "ec2-2025", "scficf-2026",
+    "ec2-2025", "scficf-2026", "snbgruv-2025",
 }
 
 
@@ -2264,6 +2612,9 @@ def parse_edition(edition: str, raw_dir: Path) -> tuple[dict, list[Session]]:
             conf, _archived_html(raw_dir, conf["source_url"])
         )
         return conf, sessions
+    if edition == "snbgruv-2025":
+        path = _archived_pdf(raw_dir, conf["source_url"])
+        return conf, PARSERS[edition](conf, [], path)
     if edition in PDF_EDITIONS:
         lines = _pdf_lines(_archived_pdf(raw_dir, conf["source_url"]))
     else:

@@ -2,7 +2,7 @@ BOOTSTRAP_PYTHON ?= python3
 VENV ?= .venv
 PYTHON ?= $(VENV)/bin/python
 
-.PHONY: install test lint build coverage check verify registry-check data-audit docs-check schema-check stage1-check stage2-check stage3-check stage3-run stage4-check export export-check app-check app analysis-eea analysis-efa analysis-aea normalize-candidates status-report db-migrate db-rebuild db-sync db-register stage1-load crawl-conftool crawl-all parse-conftool conftool-check crawl-cebra parse-cebra collect-nber parse-nber publishcheck parse-cepr crawl-paris parse-paris parse-gdre parse-acmfr parse-ecbarc parse-mprc parse-gfa parse-pdfm parse-res classify-dry-run classify classify-inferred classify-rerun serve serve-build serve-check db-export-postgres clean
+.PHONY: install test lint build coverage check verify registry-check data-audit docs-check schema-check stage1-check stage2-check stage3-check stage3-run stage4-check export export-check app-check web analysis-eea analysis-efa analysis-aea normalize-candidates status-report db-migrate db-rebuild db-sync db-register stage1-load crawl-conftool crawl-all parse-conftool conftool-check crawl-cebra parse-cebra collect-nber parse-nber publishcheck parse-cepr crawl-paris parse-paris parse-gdre parse-acmfr parse-ecbarc parse-mprc parse-gfa parse-pdfm parse-res classify-dry-run classify classify-inferred classify-rerun serve serve-build serve-check db-export-postgres clean
 
 install:
 	@test -x $(PYTHON) || $(BOOTSTRAP_PYTHON) -m venv $(VENV)
@@ -87,8 +87,8 @@ db-export-postgres:
 app-check:
 	$(PYTHON) -m pytest -q tests/test_app_query.py
 
-app:
-	$(PYTHON) -m streamlit run app/streamlit_app.py
+web:
+	cd web && npm run dev
 
 # Read-only analysis figure (requires the `analysis` extra).
 analysis-eea:

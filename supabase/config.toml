@@ -1,0 +1,19 @@
+project_id = "weyuadbzizjiqolgzprc"
+
+# Public forms and email links must be reachable without a user JWT; each
+# function validates its own inputs/secrets instead.
+[functions.subscribe-alert]
+verify_jwt = false
+
+[functions.manage-alert]
+verify_jwt = false
+
+[functions.send-deadline-reminders]
+verify_jwt = false
+
+[functions.submit-correction]
+verify_jwt = false
+
+[functions.og-image]
+verify_jwt = false
+entrypoint = "./functions/og-image/index.tsx"

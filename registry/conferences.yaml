@@ -74,6 +74,25 @@ series:
       program_json_url: https://drive.google.com/file/d/1F_aQiMzT5hyU_WpM9J0ohyO79Qebz0-A/view
       program_scraped: true
       published_json: data/conferences/3cmfi2026/published/data.json
+  - id: 3cmfi-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://editorialexpress.com/conference/4CMFI/
+    host_institution: Erasmus University Rotterdam / RCEA-Europe
+    location:
+      city: Rotterdam
+      country: Netherlands
+    dates:
+      start: '2027-02-22'
+      end: '2027-02-23'
+    administrative:
+      submission_deadline: '2026-12-22'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: editorial_express
+    last_scanned_at: null
 - id: acmfr
   name: Annual Conference on Macro-Finance Research
   short_name: ACMFR
@@ -142,6 +161,25 @@ series:
       program_scraped: true
       published_json: data/conferences/aea2026/published/data.json
     pilot: true
+  - id: aea-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://www.aeaweb.org/conference/2027-assa-spotlight
+    host_institution: American Economic Association (ASSA)
+    location:
+      city: Washington, D.C.
+      country: USA
+    dates:
+      start: '2027-01-03'
+      end: '2027-01-05'
+    administrative:
+      submission_deadline: '2026-04-01'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: afa
   name: American Finance Association Annual Meeting
   short_name: AFA
@@ -174,6 +212,25 @@ series:
       program_json_url: https://drive.google.com/file/d/1oTQYMT2qCO_-GKGPRKnKHr3wWpLcR8-f/view
       program_scraped: true
       published_json: data/conferences/afa2026/published/data.json
+  - id: afa-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://afajof.org/annual-meeting/
+    host_institution: American Finance Association (ASSA)
+    location:
+      city: Washington, D.C.
+      country: USA
+    dates:
+      start: '2027-01-03'
+      end: '2027-01-05'
+    administrative:
+      submission_deadline: '2026-03-15'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: affi
   name: International Conference of the French Finance Association
   short_name: AFFI
@@ -206,8 +263,27 @@ series:
       program_json_url: https://drive.google.com/file/d/11qp5ksmqwntjwqyqSWqzHfcugrdVm12r/view
       program_scraped: true
       published_json: data/conferences/affi2026/published/data.json
+  - id: affi-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://affi-2027.sciencesconf.org/
+    host_institution: Association Francaise de Finance (AFFI)
+    location:
+      city: Strasbourg
+      country: France
+    dates:
+      start: '2027-06-01'
+      end: '2027-06-02'
+    administrative:
+      submission_deadline: '2027-01-15'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: sciencesconf
+    last_scanned_at: null
 - id: afse
-  name: Association Francaise de Sciences Economiques (AFSE) - 74e Congres
+  name: Association Francaise de Sciences Economiques (AFSE)
   short_name: AFSE
   aliases:
   - Association Francaise de Sciences Economiques
@@ -240,8 +316,27 @@ series:
       program_scraped: true
       published_json: data/conferences/afse2026/published/data.json
     pilot: true
+  - id: afse-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://afse2027.sciencesconf.org/
+    host_institution: Association Francaise de Science Economique (AFSE) / BETA
+    location:
+      city: Strasbourg
+      country: France
+    dates:
+      start: '2027-06-23'
+      end: '2027-06-25'
+    administrative:
+      submission_deadline: '2027-02-15'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: sciencesconf
+    last_scanned_at: null
 - id: bdpcepr
-  name: Banco de Portugal and CEPR Conference on Financial Intermediation
+  name: CEPR Conference on Financial Intermediation
   short_name: BDPCEPR
   aliases: []
   editions:
@@ -368,6 +463,25 @@ series:
       program_json_url: https://drive.google.com/file/d/1GYGFXWsDvD50DQ_CX3oeVV4qt-70jZqL/view
       program_scraped: true
       published_json: data/conferences/cea2026/published/data.json
+  - id: cea-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://www.economics.ca/cea-2027
+    host_institution: Canadian Economics Association / Wilfrid Laurier University
+    location:
+      city: Waterloo, ON
+      country: Canada
+    dates:
+      start: '2027-05-27'
+      end: '2027-05-29'
+    administrative:
+      submission_deadline: '2027-02-13'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: cebra
   name: Central Bank Research Association Annual Meeting
   short_name: CEBRA
@@ -400,6 +514,25 @@ series:
       program_json_url: https://drive.google.com/file/d/12zq_yqmS_-7U6_6HEy2oyuUNSJAOZ__g/view
       program_scraped: true
       published_json: data/conferences/cebra2026/published/data.json
+  - id: cebra-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://www.cebra-events.org/
+    host_institution: Central Bank Research Association (CEBRA) / OeNB / TU Wien
+    location:
+      city: Vienna
+      country: Austria
+    dates:
+      start: '2027-07-07'
+      end: '2027-07-09'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: ceprps
   name: CEPR Paris Symposium
   short_name: CEPRPS
@@ -465,6 +598,25 @@ series:
       program_json_url: https://drive.google.com/file/d/1CUfWIuXSowL-i5ihAvhYonMOxGSRS_at/view
       program_scraped: true
       published_json: data/conferences/cmfr2026/published/data.json
+  - id: cmfr-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://www.sec.gov/dera/announcement
+    host_institution: U.S. Securities and Exchange Commission (DERA)
+    location:
+      city: Washington, D.C.
+      country: USA
+    dates:
+      start: '2027-05-06'
+      end: '2027-05-07'
+    administrative:
+      submission_deadline: '2026-11-18'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: cmrc
   name: Community Banking Research Conference
   short_name: CMRC
@@ -630,6 +782,25 @@ series:
       program_scraped: true
       published_json: data/conferences/eea2026/published/data.json
     pilot: true
+  - id: eea-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://eeassoc.org/events/eea-esem-prague-2027
+    host_institution: European Economic Association / Prague University of Economics and Business (VSE)
+    location:
+      city: Prague
+      country: Czechia
+    dates:
+      start: '2027-08-23'
+      end: '2027-08-27'
+    administrative:
+      submission_deadline: '2027-02-23'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: efa
   name: European Finance Association Annual Meeting
   short_name: EFA
@@ -663,6 +834,25 @@ series:
       program_json_url: https://drive.google.com/file/d/1GUlY9RUN-8UXzrbzRwf91zM3H21NnwUj/view
       program_scraped: true
       published_json: data/conferences/efa2026/published/data.json
+  - id: efa-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://efa2027.efa-finance.org/
+    host_institution: European Finance Association / Aarhus University
+    location:
+      city: Aarhus
+      country: Denmark
+    dates:
+      start: '2027-08-18'
+      end: '2027-08-21'
+    administrative:
+      submission_deadline: '2027-02-01'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: gdre
   name: Symposium on Money Banking and Finance (GDR Economie Monetaire)
   short_name: GDRE
@@ -695,6 +885,25 @@ series:
       program_json_url: https://drive.google.com/file/d/1AAYRKLsi3ACIN4OXfWL6WnpZez5LRCIl/view
       program_scraped: false
       published_json: data/conferences/gdre2026/published/data.json
+  - id: gdre-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://gdre2027.sciencesconf.org/
+    host_institution: GDR Economie Monetaire / GRANEM
+    location:
+      city: Angers
+      country: France
+    dates:
+      start: '2027-06-01'
+      end: '2027-06-01'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: sciencesconf
+    last_scanned_at: null
 - id: gfa
   name: German Finance Association / DGF Jahrestagung
   short_name: GFA
@@ -727,6 +936,25 @@ series:
       program_json_url: https://drive.google.com/file/d/1h3MpflLsaHcABDQR0Xlauj4sWesdF8wC/view
       program_scraped: false
       published_json: data/conferences/gfa2026/published/data.json
+  - id: gfa-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://dgf2027.events.unibz.it/
+    host_institution: German Finance Association (DGF) / Free University of Bozen-Bolzano
+    location:
+      city: Bozen-Bolzano
+      country: Italy
+    dates:
+      start: '2027-09-30'
+      end: '2027-10-02'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: iaae
   name: International Association for Applied Econometrics Annual Conference
   short_name: IAAE
@@ -759,6 +987,25 @@ series:
       program_json_url: https://drive.google.com/file/d/18-98BNSxWOj3gCWz1NDIsxEg2s4Gjv-w/view
       program_scraped: true
       published_json: data/conferences/iaae2026/published/data.json
+  - id: iaae-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://www.appliedeconometrics.org/iaae-conferences
+    host_institution: International Association for Applied Econometrics (IAAE)
+    location:
+      city: Lille
+      country: France
+    dates:
+      start: '2027-06-20'
+      end: '2027-06-22'
+    administrative:
+      submission_deadline: '2027-02-18'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: icmaif
   name: International Conference on Macroeconomic Analysis and International Finance
   short_name: ICMAIF
@@ -791,6 +1038,25 @@ series:
       program_json_url: https://drive.google.com/file/d/1s_kYIaUBl1xcIxAdAU68o3gew8161u6e/view
       program_scraped: true
       published_json: data/conferences/icmaif2026/published/data.json
+  - id: icmaif-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://icmaif.soc.uoc.gr/
+    host_institution: University of Crete
+    location:
+      city: Rethymno
+      country: Greece
+    dates:
+      start: '2027-05-26'
+      end: '2027-05-29'
+    administrative:
+      submission_deadline: '2026-12-31'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: ifabs
   name: International Finance and Banking Society (IFABS) Annual Conference
   short_name: IFABS
@@ -823,6 +1089,49 @@ series:
       program_json_url: https://drive.google.com/file/d/1JDASRHhlTnztTSCm8owLbnsYN5ARc5Bo/view
       program_scraped: true
       published_json: data/conferences/ifabs2026/published/data.json
+- id: snbgruv
+  name: SNB-FRB-BIS High-Level Conference on Global Risk, Uncertainty, and Volatility
+  short_name: SNBGRUV
+  aliases: [GRUV, SNB-FRB-BIS, Global Risk Uncertainty Volatility]
+  editions:
+  - id: snbgruv-2025
+    year: 2025
+    status: discovered
+    program_url: https://www.snb.ch/dam/jcr:864594c9-44fc-4ac1-8a2b-92df90531d7d/sem_2025_05_13_programme.n.pdf
+    website_url: https://www.snb.ch/en/services-events/events/scientific-conferences/snb_frb_bis_high_level_conference_on_gruv/sem_2025_05_13
+    host_institution: Swiss National Bank / Federal Reserve Board / Bank for International Settlements
+    location:
+      city: Zurich
+      country: Switzerland
+    dates:
+      start: '2025-05-13'
+      end: '2025-05-14'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: null
+  - id: snbgruv-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://www.snb.ch/en/services-events/events/scientific-conferences/snb_frb_bis_high_level_conference_on_gruv/sem_2027_05_11
+    host_institution: Swiss National Bank / Federal Reserve Board / Bank for International Settlements
+    location:
+      city: Zurich
+      country: Switzerland
+    dates:
+      start: '2027-05-11'
+      end: '2027-05-12'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: null
 - id: irmc
   name: International Risk Management Conference
   short_name: IRMC
@@ -855,6 +1164,25 @@ series:
       program_json_url: https://drive.google.com/file/d/1ad2T2zOy_d1rcwu8SonALp3m-QrMuSLe/view
       program_scraped: true
       published_json: data/conferences/irmc2026/published/data.json
+  - id: irmc-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://www.therisksociety.com/irmc/call-for-papers/
+    host_institution: International Risk Management Conference / University of Florence
+    location:
+      city: Florence
+      country: Italy
+    dates:
+      start: '2027-06-14'
+      end: '2027-06-16'
+    administrative:
+      submission_deadline: '2027-03-31'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: jma
   name: Journees de Microeconomie Appliquee
   short_name: JMA
@@ -887,6 +1215,25 @@ series:
       program_json_url: https://drive.google.com/file/d/1X1arlYskwHAN6vCnyI1QcLjaPAA2LeRe/view
       program_scraped: true
       published_json: data/conferences/jma2026/published/data.json
+  - id: jma-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://jma2027.sciencesconf.org/
+    host_institution: Journees de Microeconomie Appliquee (JMA)
+    location:
+      city: Caen
+      country: France
+    dates:
+      start: '2027-06-03'
+      end: '2027-06-04'
+    administrative:
+      submission_deadline: '2027-02-01'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: sciencesconf
+    last_scanned_at: null
 - id: mofir
   name: Money and Finance Research Group - 15th MoFiR Workshop on Banking
   short_name: MOFIR
@@ -983,6 +1330,25 @@ series:
       program_json_url: https://drive.google.com/file/d/10pkCHkCrBTJ5YmTKeGCUlwonW-kLj1n-/view
       program_scraped: true
       published_json: data/conferences/mye2026/published/data.json
+  - id: mye-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://eaye.info/eayeam/2027-edition/call-for-papers-2027
+    host_institution: European Association of Young Economists (EAYE) / IMT
+    location:
+      city: Lucca
+      country: Italy
+    dates:
+      start: '2027-05-22'
+      end: '2027-05-24'
+    administrative:
+      submission_deadline: '2026-11-30'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: pdfm
   name: Paris December Finance Meeting (EUROFIDAI-ESSEC)
   short_name: PDFM
@@ -1079,6 +1445,25 @@ series:
       program_json_url: https://drive.google.com/file/d/1X596nUcqigXETd0ZzeGbWtZp6WdR-52N/view
       program_scraped: true
       published_json: data/conferences/res2026/published/data.json
+  - id: res-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://res.org.uk/event-listing/res-2027/
+    host_institution: Royal Economic Society / University of Reading
+    location:
+      city: Reading
+      country: United Kingdom
+    dates:
+      start: '2027-06-28'
+      end: '2027-06-30'
+    administrative:
+      submission_deadline: '2027-01-18'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: rfilb
   name: Financial Risks International Forum (RFILB)
   short_name: RFILB
@@ -1111,6 +1496,25 @@ series:
       program_json_url: https://drive.google.com/file/d/11mdrCtHzzUrBQVogpN9LmaD7YXr_Ta7S/view
       program_scraped: true
       published_json: data/conferences/rfilb2026/published/data.json
+  - id: rfilb-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://risks-forum.org/
+    host_institution: Institut Louis Bachelier
+    location:
+      city: Paris
+      country: France
+    dates:
+      start: '2027-03-25'
+      end: '2027-03-26'
+    administrative:
+      submission_deadline: '2027-01-06'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: scficf
   name: 8th Summer Conference on Financial Intermediation and Corporate Finance
   short_name: SCFICF
@@ -1143,6 +1547,25 @@ series:
       program_json_url: https://drive.google.com/file/d/1OYym61oviDGkL97G0no05YYsDkYpaOJA/view
       program_scraped: true
       published_json: data/conferences/scficf/published/data.json
+  - id: scficf-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://summerfinconf.wixsite.com/mysite
+    host_institution: Summer Conference on Financial Intermediation and Corporate Finance
+    location:
+      city: Athens
+      country: Greece
+    dates:
+      start: '2027-06-29'
+      end: '2027-07-01'
+    administrative:
+      submission_deadline: '2027-02-15'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: sfs
   name: Society for Financial Studies Cavalcade North America 2026
   short_name: SFS
@@ -1175,6 +1598,25 @@ series:
       program_json_url: https://drive.google.com/file/d/1zBfcCi6guVJ1A8f_uNavXe1TNe38hxlf/view
       program_scraped: true
       published_json: data/conferences/sfs2026/published/data.json
+  - id: sfs-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://sfs.org/sfs-cavalcade-north-america-2027
+    host_institution: Society for Financial Studies / University of Notre Dame (Mendoza)
+    location:
+      city: Notre Dame, IN
+      country: USA
+    dates:
+      start: '2027-05-18'
+      end: '2027-05-21'
+    administrative:
+      submission_deadline: '2026-12-10'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: sfwfir
   name: BSE Summer Forum - Financial Intermediation and Risk
   short_name: SFWFIR
@@ -1207,6 +1649,25 @@ series:
       program_json_url: https://drive.google.com/file/d/1tVDR6-cvsPDOLE2I1IWTcouKNvLfSpAy/view
       program_scraped: true
       published_json: data/conferences/sfwfir2026/published/data.json
+  - id: sfwfir-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://bse.eu/summer-forum/
+    host_institution: Barcelona School of Economics (Summer Forum)
+    location:
+      city: Barcelona
+      country: Spain
+    dates:
+      start: '2027-06-01'
+      end: '2027-06-18'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: sic
   name: NBER Summer Institute 2026
   short_name: SIC
@@ -1240,6 +1701,25 @@ series:
       program_json_url: https://drive.google.com/file/d/1jkngN7LwZndWMOGT-UW-CPVMFwoYSSRG/view
       program_scraped: true
       published_json: data/conferences/sic2026/published/data.json
+  - id: sic-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://www.nber.org/conferences/summer-institute-2027
+    host_institution: National Bureau of Economic Research (NBER)
+    location:
+      city: Cambridge, MA
+      country: USA
+    dates:
+      start: '2027-07-12'
+      end: '2027-07-30'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: ssfmr
   name: Annual Meeting of the Swiss Society for Financial Market Research (SGF)
   short_name: SSFMR
@@ -1272,6 +1752,25 @@ series:
       program_json_url: https://drive.google.com/file/d/1oNEZE5uho5BDw3USbY5R2bOqyx9hD0Mo/view
       program_scraped: true
       published_json: data/conferences/ssfmr2026/published/data.json
+  - id: ssfmr-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://www.df.uzh.ch/en/news-events/events/2027/2027-SGF-conference.html
+    host_institution: Swiss Society for Financial Market Research (SGF)
+    location:
+      city: Zurich
+      country: Switzerland
+    dates:
+      start: '2027-04-09'
+      end: '2027-04-09'
+    administrative:
+      submission_deadline: '2026-10-31'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: swcfi
   name: BIS-CEPR Conference on Financial Intermediation
   short_name: SWCFI
@@ -1304,6 +1803,25 @@ series:
       program_json_url: https://drive.google.com/file/d/1LH_TV8gPqN-0kujAHlJnhtxgY37tPjUs/view
       program_scraped: true
       published_json: data/conferences/swcfi2026/published/data.json
+  - id: swcfi-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://www.szgerzensee.ch/programs/conferences-events/detail/conference-on-financial-intermediation-2027
+    host_institution: Study Center Gerzensee / Swiss Finance Institute / BIS / CEPR
+    location:
+      city: Gerzensee
+      country: Switzerland
+    dates:
+      start: '2027-05-02'
+      end: '2027-05-05'
+    administrative:
+      submission_deadline: '2026-11-20'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: wciea
   name: World Congress of the International Economic Association
   short_name: WCIEA
@@ -1368,6 +1886,25 @@ series:
       program_json_url: https://drive.google.com/file/d/1BCm2CXNAwBLk_2-935-gWQH7LZGzZlV4/view
       program_scraped: true
       published_json: data/conferences/weai2026/published/data.json
+  - id: weai-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://www.weai.org/events/102nd-annual-conference
+    host_institution: Western Economic Association International
+    location:
+      city: Honolulu, HI
+      country: USA
+    dates:
+      start: '2027-06-27'
+      end: '2027-07-01'
+    administrative:
+      submission_deadline: '2026-12-15'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: wfa
   name: Western Finance Association Annual Meeting
   short_name: WFA
@@ -1400,7 +1937,25 @@ series:
       program_json_url: https://drive.google.com/file/d/1WTB26nBHmaD657wJalaeB76ROG9pVYRY/view
       program_scraped: false
       published_json: data/conferences/wfa2026/published/data.json
-
+  - id: wfa-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://westernfinance.org/conference/
+    host_institution: Western Finance Association
+    location:
+      city: Indian Wells, CA
+      country: USA
+    dates:
+      start: '2027-06-27'
+      end: '2027-06-30'
+    administrative:
+      submission_deadline: '2026-11-18'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: wfa_portal
+    last_scanned_at: null
 - id: eep
   name: Encuentro de Economía Pública (Public Economics Meeting)
   short_name: EEP
@@ -1433,7 +1988,25 @@ series:
       program_json_url: null
       program_scraped: true
       published_json: data/conferences/eep2026/published/data.json
-
+  - id: eep-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://editorialexpress.com/conference/34EEP/
+    host_institution: Encuentro de Economia Publica / EU Joint Research Centre
+    location:
+      city: Seville
+      country: Spain
+    dates:
+      start: '2027-05-20'
+      end: '2027-05-21'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: bde
   name: Banco de España Annual Research Conference
   short_name: BDE
@@ -1467,7 +2040,6 @@ series:
       program_json_url: null
       program_scraped: true
       published_json: data/conferences/bde2026/published/data.json
-
 - id: cesee
   name: CESEE.net Workshop
   short_name: CESEE
@@ -1501,7 +2073,25 @@ series:
       program_json_url: null
       program_scraped: true
       published_json: data/conferences/cesee2026/published/data.json
-
+  - id: cesee-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://www.cnb.cz/en/economic-research/conferences-seminars-and-workshops/the-5th-ceseenet-workshop-2027/
+    host_institution: Czech National Bank (CESEE.net)
+    location:
+      city: Prague
+      country: Czechia
+    dates:
+      start: '2027-02-18'
+      end: '2027-02-19'
+    administrative:
+      submission_deadline: '2026-11-15'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: cnbw
   name: Czech National Bank Workshop on Financial Stability and Macroprudential Policy
   short_name: CNBW
@@ -1535,7 +2125,6 @@ series:
       program_json_url: null
       program_scraped: true
       published_json: data/conferences/cnbw2026/published/data.json
-
 - id: dnbarc
   name: DNB Annual Research Conference
   short_name: DNBARC
@@ -1569,7 +2158,6 @@ series:
       program_json_url: null
       program_scraped: true
       published_json: data/conferences/dnbarc2026/published/data.json
-
 - id: ecbforum
   name: ECB Forum on Central Banking
   short_name: ECBFORUM
@@ -1602,7 +2190,6 @@ series:
       program_json_url: null
       program_scraped: true
       published_json: data/conferences/ecbforum2026/published/data.json
-
 - id: freda
   name: Federal Reserve Day-After Conference on Financial Markets and Institutions
   short_name: FREDA
@@ -1636,7 +2223,6 @@ series:
       program_json_url: null
       program_scraped: true
       published_json: data/conferences/freda2027/published/data.json
-
 - id: sbm
   name: International Conference on Sovereign Bond Markets
   short_name: SBM
@@ -1670,7 +2256,25 @@ series:
       program_json_url: null
       program_scraped: true
       published_json: data/conferences/sbm2026/published/data.json
-
+  - id: sbm-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://www.greta.it/index.php/en/sbm-2027
+    host_institution: IE University / GRETA
+    location:
+      city: Madrid
+      country: Spain
+    dates:
+      start: '2027-06-07'
+      end: '2027-06-08'
+    administrative:
+      submission_deadline: '2027-01-15'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: gfra
   name: Green Finance Research Advances
   short_name: GFRA
@@ -1704,7 +2308,6 @@ series:
       program_json_url: null
       program_scraped: true
       published_json: data/conferences/gfra2026/published/data.json
-
 - id: nbb
   name: National Bank of Belgium Biennial International Research Conference
   short_name: NBB
@@ -1738,7 +2341,6 @@ series:
       program_json_url: null
       program_scraped: true
       published_json: data/conferences/nbb2026/published/data.json
-
 - id: suerf
   name: SUERF Colloquium
   short_name: SUERF
@@ -1772,7 +2374,25 @@ series:
       program_json_url: null
       program_scraped: true
       published_json: data/conferences/suerf2026/published/data.json
-
+  - id: suerf-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://www.suerf.org/events/
+    host_institution: SUERF / Baffi Centre (Bocconi) / EJPE
+    location:
+      city: Milan
+      country: Italy
+    dates:
+      start: '2027-06-17'
+      end: '2027-06-18'
+    administrative:
+      submission_deadline: '2026-12-04'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: ec2
   name: '(EC)^2 Conference'
   short_name: EC2
@@ -1807,3 +2427,22 @@ series:
       program_json_url: null
       program_scraped: true
       published_json: data/conferences/ec22025/published/data.json
+  - id: ec2-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://sites.google.com/site/ecpower2/
+    host_institution: European Conferences of the Econometrics Community / LMU Munich
+    location:
+      city: Munich
+      country: Germany
+    dates:
+      start: '2027-12-10'
+      end: '2027-12-11'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null

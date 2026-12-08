@@ -44,7 +44,7 @@ The database is the authority for edition status, not the status column in
 ```bash
 make install     # create .venv and install dev extras
 make verify      # full project gate (lint, tests, build, coverage, all stage checks)
-make app         # optional: launch the read-only Streamlit app
+make web         # launch the Next.js site (web/) on localhost:3000
 ```
 
 The app expects a populated `data/conferences.sqlite`. A fresh clone is checked with

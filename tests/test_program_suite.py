@@ -7,6 +7,7 @@ import pytest
 
 from extract.program_suite import (
     CONFERENCES,
+    _archived_pdf,
     _author_line,
     _authors,
     _person_line,
@@ -16,6 +17,7 @@ from extract.program_suite import (
     parse_edition,
     parse_eep,
     parse_scficf,
+    parse_snbgruv,
     parse_swcfi,
     validate_sessions,
 )
@@ -268,6 +270,37 @@ def test_cmrc_timeline_keeps_research_papers_and_posters(tmp_path: Path):
     assert sessions[0].papers[0].authors[0].name == "Ada Author"
     assert sessions[0].papers[0].authors[0].institutions == ["University of X"]
     assert sessions[1].papers[0].authors[0].name == "Grace Poster"
+    assert validate_sessions(sessions) == []
+
+
+def test_snbgruv_reads_panels_sessions_and_keynotes():
+    conf = CONFERENCES["snbgruv-2025"]
+    path = _archived_pdf(Path("data/raw/snbgruv-2025"), conf["source_url"])
+    sessions = parse_snbgruv(conf, [], path)
+    assert [session.title for session in sessions] == [
+        "Policy Keynote: Monetary Policy in a Context of Extreme Uncertainty",
+        (
+            "Governors' Panel 1: Assessing the Financial and Economic Implications of "
+            "New Sources of Uncertainty"
+        ),
+        "Governors' Panel 2: Challenges for Monetary Policy and Communication",
+        "Session 1: Monetary Policy",
+        "Academic Keynote: Geoeconomics",
+        "Session 2: Labor",
+        "Session 3: Geoeconomics",
+        "Concluding Remarks",
+    ]
+    assert sum(len(session.papers) for session in sessions) == 12
+    papers = {paper.title: paper for session in sessions for paper in session.papers}
+    news = papers["Monetary Policy in the News: Communication Pass-Through and Inflation"]
+    assert news.authors[0].name == "Fiorella De Fiore"
+    assert news.authors[0].institutions == ["Bank for International Settlements"]
+    assert news.discussant.name == "Michael Ehrmann"
+    assert (news.start, news.end) == ("13:45", "14:30")
+    panel = sessions[1]
+    assert panel.chair.name == "Andréa M. Maechler"
+    assert len(panel.papers[0].authors) == 4
+    assert sessions[3].chair.name == "Frank Smets"
     assert validate_sessions(sessions) == []
 
 

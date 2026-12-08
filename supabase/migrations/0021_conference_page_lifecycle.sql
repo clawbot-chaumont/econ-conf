@@ -1,0 +1,74 @@
+-- ---------------------------------------------------------------------------
+-- 0021_conference_page_lifecycle — surface the full CFP lifecycle
+-- (submission → acceptance → registration → program → event) plus the
+-- previous-edition record so the conference page can draw a timeline that
+-- distinguishes "this edition announced" from "estimated from last edition".
+-- ---------------------------------------------------------------------------
+
+CREATE OR REPLACE FUNCTION get_conference_page(p_edition_id text)
+RETURNS jsonb
+LANGUAGE plpgsql
+STABLE
+SECURITY INVOKER
+SET search_path = public, extensions, pg_temp
+AS $$
+DECLARE
+    e edition%ROWTYPE;
+    se series%ROWTYPE;
+    prev edition%ROWTYPE;
+BEGIN
+    SELECT * INTO e FROM edition WHERE edition_id = p_edition_id;
+    IF NOT FOUND THEN RETURN NULL; END IF;
+    SELECT * INTO se FROM series WHERE series_id = e.series_id;
+
+    -- Most recent earlier edition of the same series, if one exists.
+    SELECT * INTO prev FROM edition
+    WHERE series_id = e.series_id AND year < e.year AND status <> 'gone'
+    ORDER BY year DESC LIMIT 1;
+    IF NOT FOUND THEN prev := NULL; END IF;
+
+    RETURN jsonb_build_object(
+        'edition', jsonb_build_object(
+            'edition_id', e.edition_id, 'series_id', e.series_id, 'year', e.year,
+            'status', e.status, 'city', e.city, 'country', e.country,
+            'start_date', e.start_date, 'end_date', e.end_date,
+            'cfp_deadline', e.cfp_deadline, 'cfp_status', e.cfp_status,
+            'cfp_verified_at', e.cfp_verified_at,
+            'acceptance_date', e.acceptance_date,
+            'registration_deadline', e.registration_deadline,
+            'program_publication', e.program_publication,
+            'program_url', e.program_url, 'website_url', e.website_url,
+            'host_institution', e.host_institution),
+        'previous_edition', CASE WHEN prev IS NULL THEN NULL ELSE jsonb_build_object(
+            'edition_id', prev.edition_id, 'year', prev.year,
+            'start_date', prev.start_date, 'end_date', prev.end_date,
+            'cfp_deadline', prev.cfp_deadline, 'cfp_status', prev.cfp_status,
+            'acceptance_date', prev.acceptance_date,
+            'registration_deadline', prev.registration_deadline,
+            'program_publication', prev.program_publication) END,
+        'series', jsonb_build_object(
+            'series_id', se.series_id, 'name', se.name,
+            'short_name', se.short_name, 'notes', se.notes),
+        'summary', (SELECT to_jsonb(cs) FROM mv_conference_summary cs
+                    WHERE cs.edition_id = p_edition_id),
+        'top_institutions', COALESCE((
+            SELECT jsonb_agg(to_jsonb(t) ORDER BY t.papers DESC)
+            FROM mv_conference_top_institutions t
+            WHERE t.edition_id = p_edition_id), '[]'::jsonb),
+        'jel_profile', COALESCE((
+            SELECT jsonb_agg(to_jsonb(j) ORDER BY j.papers DESC)
+            FROM mv_conference_jel_profile j
+            WHERE j.edition_id = p_edition_id), '[]'::jsonb),
+        'sessions', COALESCE((
+            SELECT jsonb_agg(jsonb_build_object(
+                'session_id', s.session_id, 'name', s.name,
+                'starts_at', s.starts_at, 'room', s.room,
+                'papers', (SELECT count(*) FROM paper p WHERE p.session_id = s.session_id))
+                ORDER BY s.ordinal NULLS LAST, s.name)
+            FROM session s WHERE s.edition_id = p_edition_id), '[]'::jsonb)
+    );
+END;
+$$;
+GRANT EXECUTE ON FUNCTION get_conference_page(text) TO anon, authenticated;
+
+NOTIFY pgrst, 'reload schema';

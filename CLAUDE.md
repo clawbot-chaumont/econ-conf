@@ -74,7 +74,7 @@ make serve-check    # serving-build tests
 make db-migrate     # apply migrations
 make db-rebuild     # wipe and rebuild the DB schema
 make status-report  # reconcile extracted statuses with DB evidence
-make app            # launch the read-only Streamlit page
+make web            # launch the Next.js site (web/) on localhost:3000
 make serve-build    # production bundle: PostgreSQL DDL/COPY + JSON + static HTML
 ```
 

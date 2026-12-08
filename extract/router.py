@@ -19,6 +19,7 @@ from extract.adapters import (
 )
 from extract.afse_pdf import build_document as build_afse_document
 from extract.document import Document
+from extract.eea_html import build_document as build_eea_document
 from extract.nber import build_document as build_nber_document
 
 SOURCE_FAMILIES = (
@@ -33,6 +34,7 @@ SOURCE_FAMILIES = (
 
 EDITION_ADAPTERS: dict[str, Callable[..., Document]] = {
     "afse-2026": build_afse_document,
+    "eea-2026": build_eea_document,
     "sic-2026": build_nber_document,
 }
 

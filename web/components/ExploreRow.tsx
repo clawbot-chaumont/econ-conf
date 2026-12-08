@@ -1,0 +1,97 @@
+import Link from "next/link";
+
+type Chip = { label: string; href: string };
+
+type ExploreItem = {
+  href: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  chips: Chip[];
+};
+
+const items: ExploreItem[] = [
+  {
+    href: "/jel",
+    eyebrow: "Research fields",
+    title: "Map the field",
+    description: "Browse 20 JEL categories and their sub-fields to see where the papers cluster.",
+    chips: [
+      { label: "E5 · Monetary", href: "/jel/E5" },
+      { label: "J2 · Labor", href: "/jel/J2" },
+      { label: "G2 · Finance", href: "/jel/G2" },
+      { label: "H2 · Tax", href: "/jel/H2" },
+    ],
+  },
+  {
+    href: "/institutions",
+    eyebrow: "Institutions",
+    title: "Who is doing the work",
+    description: "Compare universities, central banks and think tanks by output and topic mix.",
+    chips: [
+      { label: "LSE", href: "/institutions?q=LSE" },
+      { label: "MIT", href: "/institutions?q=MIT" },
+      { label: "ECB", href: "/institutions?q=European Central Bank" },
+      { label: "NBER", href: "/institutions?q=National Bureau" },
+    ],
+  },
+  {
+    href: "/conferences",
+    eyebrow: "Conferences",
+    title: "Every edition",
+    description: "All conference series in the corpus with dates, deadlines and programme sizes.",
+    chips: [
+      { label: "EEA", href: "/conferences?q=EEA" },
+      { label: "ASSA", href: "/conferences?q=ASSA" },
+      { label: "NBER SI", href: "/conferences?q=Summer Institute" },
+      { label: "CEPR", href: "/conferences?q=CEPR" },
+    ],
+  },
+];
+
+/** End-of-page signposts so the home page has a destination beyond the board. */
+export function ExploreRow() {
+  return (
+    <section aria-labelledby="explore-heading" className="space-y-4">
+      <div>
+        <p className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-terracotta-strong">Explore</p>
+        <h2 id="explore-heading" className="mt-1.5 text-2xl text-ink">
+          Go deeper
+        </h2>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-3">
+        {items.map((item) => (
+          <div
+            key={item.href}
+            className="group flex h-full flex-col rounded-lg border border-stone-line bg-paper p-4 transition hover:border-navy hover:shadow-sm"
+          >
+            <span className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-slate-600">
+              {item.eyebrow}
+            </span>
+            <Link
+              href={item.href}
+              className="mt-1.5 font-serif text-lg text-ink group-hover:text-navy"
+            >
+              {item.title}
+            </Link>
+            <p className="mt-1 flex-1 text-sm leading-relaxed text-muted">{item.description}</p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {item.chips.map((chip) => (
+                <Link
+                  key={chip.label}
+                  href={chip.href}
+                  className="rounded-full border border-stone-line bg-canvas px-2.5 py-1 text-[11px] text-muted hover:border-navy hover:text-navy"
+                >
+                  {chip.label}
+                </Link>
+              ))}
+            </div>
+            <Link href={item.href} className="mt-3 text-xs text-navy hover:underline">
+              Open →
+            </Link>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

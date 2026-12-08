@@ -18,24 +18,27 @@
 #   longer an empty edition and the SCFICF/SWCFI placeholder outputs are replaced.
 # Updated 2026-12-06: RES 2026 paper titles and authors recovered from the
 #   Oxford Abstracts GraphQL program (137 sessions, 364 paper links, 734 participants).
+# Updated 2026-12-07: SNB-FRB-BIS GRUV 2025 added as a new series and extracted by
+#   extract/program_suite.py (8 sessions, 12 papers, 30 participants); this is the
+#   deliberate addition of a new edition, not an accidental dataset change.
 # See docs/decisions.md ADR-012: this detects accidental dataset changes; it is
 # not a quality target and must never be edited to make a test pass.
-published_editions: 57
+published_editions: 58
 empty_editions:
 - efa2026
 - essfm2026
 - sea2026
 totals:
-  sessions: 2653
-  papers: 9721
-  participants: 18747
+  sessions: 2661
+  papers: 9733
+  participants: 18777
   empty_sessions: 190
   papers_without_authors: 478
   papers_without_title: 0
   participants_without_name: 0
   participants_without_institution: 1729
-  participants_two_affiliations: 2269
-  participants_multi_affiliation: 3121
+  participants_two_affiliations: 2270
+  participants_multi_affiliation: 3122
   duplicate_person_ids: 5
 pilots:
   authors_in_at_least_two_conferences: 59

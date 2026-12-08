@@ -11,7 +11,7 @@ from schema import migrate as migrate_mod
 from schema.db import connect
 from serve import build as build_mod
 from serve import postgres, postgres_ddl
-from tests.test_views import seed
+from tests.test_views import add_non_authors, seed
 
 
 @pytest.fixture
@@ -60,6 +60,18 @@ def test_build_writes_json_and_html(tmp_path: Path, db_path: Path):
     assert manifest["counts"]["search_entities"] == len(search)
 
 
+def test_search_index_excludes_non_author_roles(tmp_path: Path, db_path: Path):
+    out = tmp_path / "serve"
+    build_mod.build(db_path, out)
+    search = json.loads(gzip.decompress((out / "json" / "search_index.json.gz").read_bytes()))
+    author_labels = {
+        entity["label"] for entity in search if entity["type"] == "author"
+    }
+    assert "Ada" in author_labels and "Grace" in author_labels
+    assert "Jean" not in author_labels  # discussant
+    assert "Chair One" not in author_labels  # chair
+
+
 def test_build_is_deterministic(tmp_path: Path, db_path: Path):
     first = tmp_path / "a"
     second = tmp_path / "b"
@@ -70,6 +82,38 @@ def test_build_is_deterministic(tmp_path: Path, db_path: Path):
             continue
         other = second / path.relative_to(first)
         assert path.read_bytes() == other.read_bytes(), path
+
+
+def test_postgres_bundle_strips_non_author_roles(tmp_path: Path, db_path: Path):
+    # Give the discussant (pa3) an approved affiliation so it also has an
+    # affiliation_match that must be dropped from the bundle.
+    connection = connect(db_path)
+    add_non_authors(connection)
+    connection.execute(
+        "INSERT INTO affiliation_match (affiliation_match_id, paper_author_id, "
+        "raw_file_id, affiliation_raw, institution_id, method, confidence, status, "
+        "evidence_json, created_at) VALUES ('m9', 'pa3', 'raw', 'NBER', 'nber', "
+        "'manual', 1.0, 'auto', '{}', ?)",
+        ("2026-12-05T00:00:00+00:00",),
+    )
+    connection.commit()
+    connection.close()
+
+    out = tmp_path / "serve"
+    build_mod.build(db_path, out)
+    data = out / "postgres" / "data"
+
+    import csv
+
+    with (data / "paper_author.csv").open(newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert {row["paper_author_id"] for row in rows} == {"pa1", "pa2"}
+    assert all(row["role"] in ("", "\\N") for row in rows)
+
+    with (data / "affiliation_match.csv").open(newline="") as handle:
+        matches = list(csv.DictReader(handle))
+    assert "pa3" not in {row["paper_author_id"] for row in matches}
+    assert "m9" not in {row["affiliation_match_id"] for row in matches}
 
 
 def test_postgres_types_map_sqlite_conventions():

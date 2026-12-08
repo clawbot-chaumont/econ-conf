@@ -1,0 +1,193 @@
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
+import { supabase } from "@/lib/supabase";
+import type {
+  ConferencePageData,
+  InstitutionPageData,
+  InstitutionOption,
+  InstitutionSeriesCount,
+  JelBaselineRow,
+  JelOption,
+} from "@/lib/types";
+import { createJelNamer } from "@/lib/jel";
+
+const REVALIDATE_SECONDS = 600;
+
+const conferencePageData = unstable_cache(
+  async (editionId: string): Promise<ConferencePageData | null> => {
+    const { data } = await supabase().rpc("get_conference_page", {
+      p_edition_id: editionId,
+    });
+    return (data as ConferencePageData | null) ?? null;
+  },
+  ["conference-page"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+
+/**
+ * Request-scoped cached data access. `generateMetadata` and the page render in
+ * the same request, so these wrappers prevent the same RPC from running twice.
+ */
+export const getConferencePage = cache(conferencePageData);
+
+export const getInstitutionPage = cache(
+  async (id: string): Promise<InstitutionPageData | null> => {
+    const { data } = await supabase().rpc("get_institution_page", { p_id: id });
+    return (data as InstitutionPageData | null) ?? null;
+  },
+);
+
+/** Read-only taxonomy lookups, reused across requests for a short window. */
+const jelDescriptionsData = unstable_cache(
+  async (): Promise<{ code: string; description: string }[]> => {
+    const { data } = await supabase().rpc("get_jel_descriptions");
+    return (data ?? []) as { code: string; description: string }[];
+  },
+  ["jel-descriptions"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["jel"] },
+);
+
+const jelBaselineData = unstable_cache(
+  async (): Promise<JelBaselineRow[]> => {
+    const { data } = await supabase()
+      .from("mv_global_jel_baseline")
+      .select("level, code, level2, papers, share");
+    return (data ?? []) as unknown as JelBaselineRow[];
+  },
+  ["jel-baseline"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["jel"] },
+);
+
+const seriesIndexData = unstable_cache(
+  async (): Promise<{ series_id: string; name: string; short_name: string }[]> => {
+    const { data } = await supabase()
+      .from("series")
+      .select("series_id, name, short_name");
+    return (data ?? []) as { series_id: string; name: string; short_name: string }[];
+  },
+  ["series-index"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["series"] },
+);
+
+export const getJelDescriptions = cache(jelDescriptionsData);
+export const getJelBaseline = cache(jelBaselineData);
+export const getSeriesIndex = cache(seriesIndexData);
+
+const jelLevel2OptionsData = unstable_cache(
+  async (): Promise<JelOption[]> => {
+    const [baseline, descriptions] = await Promise.all([
+      jelBaselineData(),
+      jelDescriptionsData(),
+    ]);
+    const nameFor = createJelNamer(descriptions);
+    const seen = new Set<string>();
+    const options: JelOption[] = [];
+    for (const row of baseline) {
+      if (row.level !== "level2" || !row.level2 || seen.has(row.level2)) continue;
+      seen.add(row.level2);
+      const level1Code = row.level2.slice(0, 1);
+      options.push({
+        code: row.level2,
+        name: nameFor(row.level2) ?? row.level2,
+        level1Code,
+        level1Name: nameFor(level1Code),
+        level2Name: nameFor(row.level2),
+      });
+    }
+    return options.sort((a, b) => a.code.localeCompare(b.code));
+  },
+  ["jel-level2-options"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["jel"] },
+);
+
+const institutionOptionsData = unstable_cache(
+  async (): Promise<InstitutionOption[]> => {
+    const { data } = await supabase()
+      .from("mv_institution_summary")
+      .select("institution_id, canonical_name")
+      .order("papers", { ascending: false })
+      .limit(200);
+    return ((data ?? []) as { institution_id: string; canonical_name: string }[]).map(
+      (row) => ({ id: row.institution_id, name: row.canonical_name }),
+    );
+  },
+  ["institution-options"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["institutions"] },
+);
+
+export const getJelLevel2Options = cache(jelLevel2OptionsData);
+export const getInstitutionOptions = cache(institutionOptionsData);
+
+export async function getInstitutionSeriesCounts(
+  institutionIds: string[],
+  seriesIds: string[],
+): Promise<InstitutionSeriesCount[]> {
+  if (!institutionIds.length || !seriesIds.length) return [];
+  const { data } = await supabase().rpc("get_institution_series_counts", {
+    p_institution_ids: institutionIds,
+    p_series_ids: seriesIds,
+  });
+  return (data ?? []) as InstitutionSeriesCount[];
+}
+
+/**
+ * Per-edition supplementary queries for the conference page. Persisted across
+ * requests (unstable_cache) so a client-side navigation resolves from the ISR
+ * cache instead of blocking on live Supabase round-trips.
+ */
+const seriesEditionsData = unstable_cache(
+  async (seriesId: string) => {
+    const { data } = await supabase()
+      .from("edition")
+      .select(
+        "edition_id, year, status, city, country, start_date, end_date, host_institution, website_url, program_url",
+      )
+      .eq("series_id", seriesId)
+      .neq("status", "gone")
+      .order("year");
+    return (data ?? []) as unknown as ConferencePageData["series_editions"];
+  },
+  ["series-editions"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+export const getSeriesEditions = cache(seriesEditionsData);
+
+const conferencePapersData = unstable_cache(
+  async (editionId: string) => {
+    const { data } = await supabase().rpc("search_papers", {
+      p_edition_id: editionId,
+      p_limit: 100,
+    });
+    return data ?? [];
+  },
+  ["conference-papers"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+export const getConferencePapers = cache(conferencePapersData);
+
+const similarConferencesData = unstable_cache(
+  async (editionId: string) => {
+    const { data } = await supabase().rpc("similar_conferences", {
+      p_edition_id: editionId,
+      p_limit: 3,
+    });
+    return data ?? [];
+  },
+  ["similar-conferences"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+export const getSimilarConferences = cache(similarConferencesData);
+
+const editionPapersCountsData = unstable_cache(
+  async (editionIds: string[]) => {
+    if (!editionIds.length) return [] as { edition_id: string; papers: number }[];
+    const { data } = await supabase()
+      .from("mv_conference_summary")
+      .select("edition_id, papers")
+      .in("edition_id", editionIds);
+    return (data ?? []) as { edition_id: string; papers: number }[];
+  },
+  ["edition-paper-counts"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+export const getEditionPapersCounts = cache(editionPapersCountsData);

@@ -335,7 +335,8 @@ FROM paper_author pa
 JOIN paper p ON p.paper_id = pa.paper_id
 JOIN session s ON s.session_id = p.session_id
 JOIN edition e ON e.edition_id = s.edition_id
-JOIN series se ON se.series_id = e.series_id;
+JOIN series se ON se.series_id = e.series_id
+WHERE pa.role IS NULL OR pa.role NOT IN ('discussant', 'chair', 'organizer');
 
 CREATE OR REPLACE VIEW v_paper_author_institutions AS
 SELECT
@@ -350,7 +351,8 @@ JOIN paper p ON p.paper_id = pa.paper_id
 JOIN session s ON s.session_id = p.session_id
 JOIN edition e ON e.edition_id = s.edition_id
 JOIN series se ON se.series_id = e.series_id
-WHERE am.institution_id IS NOT NULL;
+WHERE am.institution_id IS NOT NULL
+  AND (pa.role IS NULL OR pa.role NOT IN ('discussant', 'chair', 'organizer'));
 
 CREATE OR REPLACE VIEW v_institution_papers AS
 SELECT
@@ -365,7 +367,8 @@ JOIN paper p ON p.paper_id = pa.paper_id
 JOIN session s ON s.session_id = p.session_id
 JOIN edition e ON e.edition_id = s.edition_id
 JOIN series se ON se.series_id = e.series_id
-WHERE am.institution_id IS NOT NULL;
+WHERE am.institution_id IS NOT NULL
+  AND (pa.role IS NULL OR pa.role NOT IN ('discussant', 'chair', 'organizer'));
 
 CREATE OR REPLACE VIEW v_institution_aliases AS
 SELECT ia.alias, ia.institution_id, i.canonical_name, i.ror_id, i.ror_status, ia.source
@@ -383,7 +386,8 @@ SELECT
         WHERE s.edition_id = e.edition_id) AS papers,
     (SELECT COUNT(*) FROM paper_author pa JOIN paper p ON p.paper_id = pa.paper_id
         JOIN session s ON s.session_id = p.session_id
-        WHERE s.edition_id = e.edition_id) AS authorships
+        WHERE s.edition_id = e.edition_id
+          AND (pa.role IS NULL OR pa.role NOT IN ('discussant', 'chair', 'organizer'))) AS authorships
 FROM edition e JOIN series se ON se.series_id = e.series_id;
 
 
@@ -395,7 +399,8 @@ SELECT
     p.paper_id, s.edition_id, e.series_id, e.year,
     j.letter AS jel_letter, j.code AS jel_code, left(j.code, 2) AS jel_level2,
     (SELECT string_agg(a.author_name_raw, '; ' ORDER BY a.position)
-        FROM paper_author a WHERE a.paper_id = p.paper_id) AS authors
+        FROM paper_author a WHERE a.paper_id = p.paper_id
+          AND (a.role IS NULL OR a.role NOT IN ('discussant', 'chair', 'organizer'))) AS authors
 FROM paper p
 JOIN session s ON s.session_id = p.session_id
 JOIN edition e ON e.edition_id = s.edition_id
@@ -406,7 +411,8 @@ CREATE INDEX IF NOT EXISTS mv_paper_facts_conf ON mv_paper_facts (edition_id);
 CREATE MATERIALIZED VIEW IF NOT EXISTS mv_paper_institutions AS
 SELECT DISTINCT pa.paper_id, am.institution_id
 FROM v_approved_match am JOIN paper_author pa ON pa.paper_author_id = am.paper_author_id
-WHERE am.institution_id IS NOT NULL;
+WHERE am.institution_id IS NOT NULL
+  AND (pa.role IS NULL OR pa.role NOT IN ('discussant', 'chair', 'organizer'));
 CREATE UNIQUE INDEX IF NOT EXISTS mv_paper_institutions_pk
     ON mv_paper_institutions (paper_id, institution_id);
 

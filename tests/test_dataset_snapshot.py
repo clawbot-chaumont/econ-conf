@@ -10,7 +10,7 @@ from tests.support.dataset import (
     iter_sessions,
 )
 
-EXPECTED_PUBLISHED = 57
+EXPECTED_PUBLISHED = 58
 REQUIRED_TOP_LEVEL = {"conference", "scrape_metadata", "sessions", "participants"}
 REQUIRED_CONFERENCE = {
     "name",
@@ -112,11 +112,11 @@ def test_participant_institution_field_is_polymorphic(all_published):
 def test_dataset_totals_are_explicit(all_published):
     snapshot = dataset_snapshot(all_published)
     totals = snapshot["totals"]
-    assert totals["sessions"] == 2653
-    assert totals["papers"] == 9721
-    assert totals["participants"] == 18747
-    assert totals["participants_multi_affiliation"] == 3121
-    assert totals["participants_two_affiliations"] == 2269
+    assert totals["sessions"] == 2661
+    assert totals["papers"] == 9733
+    assert totals["participants"] == 18777
+    assert totals["participants_multi_affiliation"] == 3122
+    assert totals["participants_two_affiliations"] == 2270
     assert totals["participants_without_institution"] == 1729
     assert totals["duplicate_person_ids"] == 5
     assert totals["papers_without_authors"] == 478

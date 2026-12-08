@@ -20,6 +20,7 @@ import csv
 import sqlite3
 from pathlib import Path
 
+from extract.document import NON_AUTHOR_ROLES
 from serve.data import level2  # noqa: F401  (kept for parity/documentation)
 
 # Column name -> PostgreSQL type override for columns declared differently.
@@ -160,22 +161,56 @@ def _write_data(connection: sqlite3.Connection, out_dir: Path) -> dict[str, list
     data_dir = out_dir / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
     columns_by_table: dict[str, list[str]] = {}
+    # Discussants, chairs and organizers are attached to papers but are not authors;
+    # they are stripped before the bundle is sent to Supabase, together with any
+    # affiliation_match that pointed at them (else the load would violate its FK).
+    excluded_author_ids = _non_author_ids(connection)
     for table in _copy_tables(connection):
         info = connection.execute(f"PRAGMA table_info({table})").fetchall()
         columns = [column["name"] for column in info]
         columns_by_table[table] = columns
         path = data_dir / f"{table}.csv"
+        where, params = _keep_clause(table, excluded_author_ids)
         with path.open("w", newline="", encoding="utf-8") as stream:
             writer = csv.writer(stream)
             writer.writerow(columns)
             select = "SELECT " + ", ".join(columns) + f" FROM {table}"
+            if where:
+                select += f" WHERE {where}"
             if table in {"paper", "session", "paper_author"} or table not in {"audit_event", "sqlite_sequence"}:
                 select += " ORDER BY 1"
-            for row in connection.execute(select):
+            for row in connection.execute(select, params):
                 writer.writerow(
                     ["\\N" if value is None else value for value in row]
                 )
     return columns_by_table
+
+
+def _non_author_ids(connection: sqlite3.Connection) -> set[str]:
+    marks = ",".join("?" for _ in NON_AUTHOR_ROLES)
+    rows = connection.execute(
+        f"SELECT paper_author_id FROM paper_author WHERE role IN ({marks})",
+        NON_AUTHOR_ROLES,
+    ).fetchall()
+    return {row["paper_author_id"] for row in rows}
+
+
+def _author_role_sql() -> str:
+    """SQL keeping real authors: NULL role (source silent) or a non-authoring role."""
+    marks = ", ".join(f"'{role}'" for role in NON_AUTHOR_ROLES)
+    return f"role IS NULL OR role NOT IN ({marks})"
+
+
+def _keep_clause(table: str, excluded: set[str]) -> tuple[str, list[str]]:
+    """Return the WHERE that keeps every row except the excluded non-authors."""
+    if not excluded:
+        return "", []
+    if table == "paper_author":
+        return _author_role_sql(), []
+    if table == "affiliation_match":
+        marks = ",".join("?" for _ in excluded)
+        return f"NOT (paper_author_id IN ({marks}))", sorted(excluded)
+    return "", []
 
 
 def _load_sql(columns_by_table: dict[str, list[str]]) -> str:

@@ -1,0 +1,185 @@
+import { supabase } from "@/lib/supabase";
+import { getInstitutionOptions, getJelLevel2Options } from "@/lib/data";
+import type { DeadlineRow, TopInstitution } from "@/lib/types";
+import { SearchBar } from "@/components/SearchBar";
+import { DeadlineBoard } from "@/components/DeadlineBoard";
+import { LatestFromCorpus, type CorpusCard } from "@/components/LatestFromCorpus";
+import { ExploreRow } from "@/components/ExploreRow";
+
+export const revalidate = 300;
+
+type SummaryRow = {
+  edition_id: string;
+  papers: number;
+  institutions: number;
+};
+type EditionRow = {
+  edition_id: string;
+  series_id: string;
+  year: number;
+  city: string | null;
+  country: string | null;
+  start_date: string | null;
+  series: { name: string; short_name: string } | null;
+};
+
+/** One place decides how every headline number is formatted. */
+const num = (value: number | null | undefined) => (value ?? 0).toLocaleString("en");
+
+async function counts() {
+  const sb = supabase();
+  const [papers, editions, institutions, jel] = await Promise.all([
+    sb.from("mv_paper_facts").select("*", { count: "exact", head: true }),
+    sb.from("edition").select("*", { count: "exact", head: true }),
+    sb.from("mv_institution_summary").select("*", { count: "exact", head: true }),
+    sb.from("mv_global_jel_baseline").select("*", { count: "exact", head: true }).eq("level", "level2"),
+  ]);
+  return {
+    papers: papers.count ?? 0,
+    editions: editions.count ?? 0,
+    institutions: institutions.count ?? 0,
+    jelFields: jel.count ?? 0,
+  };
+}
+
+/**
+ * The most recent editions that actually carried papers, with their top
+ * institutions, so the home page can show what economists *presented*, not
+ * only what's due.
+ */
+async function corpusCards(limit = 3): Promise<CorpusCard[]> {
+  const sb = supabase();
+  const editionsResult = await sb
+    .from("edition")
+    .select("edition_id, series_id, year, city, country, start_date, series(name, short_name)")
+    .not("start_date", "is", null)
+    .order("start_date", { ascending: false })
+    .limit(60);
+  const editions = (editionsResult.data ?? []) as unknown as EditionRow[];
+  if (!editions.length) return [];
+
+  const [summariesResult, instResult] = await Promise.all([
+    sb
+      .from("mv_conference_summary")
+      .select("edition_id, papers, institutions")
+      .in("edition_id", editions.map((row) => row.edition_id)),
+    sb
+      .from("mv_conference_top_institutions")
+      .select("edition_id, institution_id, canonical_name, papers, share")
+      .in("edition_id", editions.map((row) => row.edition_id))
+      .order("papers", { ascending: false }),
+  ]);
+  const summaries = new Map(
+    ((summariesResult.data ?? []) as SummaryRow[]).map((row) => [row.edition_id, row]),
+  );
+
+  const topInstitutions = new Map<string, TopInstitution[]>();
+  for (const row of (instResult.data ?? []) as (TopInstitution & { edition_id: string })[]) {
+    const list = topInstitutions.get(row.edition_id) ?? [];
+    list.push(row);
+    topInstitutions.set(row.edition_id, list);
+  }
+
+  const cards: CorpusCard[] = [];
+  for (const edition of editions) {
+    const summary = summaries.get(edition.edition_id);
+    if (!summary || summary.papers < 5) continue; // skip editions whose programme isn't in the corpus
+    cards.push({
+      edition_id: edition.edition_id,
+      name: edition.series?.name ?? edition.edition_id,
+      short_name: edition.series?.name ?? edition.edition_id,
+      year: edition.year,
+      city: edition.city,
+      country: edition.country,
+      start_date: edition.start_date,
+      papers: summary.papers,
+      institutions: summary.institutions,
+      top_institutions: topInstitutions.get(edition.edition_id) ?? [],
+    });
+    if (cards.length >= limit) break;
+  }
+  return cards;
+}
+
+/** Attach a human-readable display label (used by the alerts form) to each row. */
+function annotateDeadlines(rows: DeadlineRow[]): DeadlineRow[] {
+  return rows.map((row) => ({
+    ...row,
+    alert_label: `${row.name || row.short_name} ${row.year}`,
+  }));
+}
+
+export default async function HomePage() {
+  const sb = supabase();
+  const [stats, deadlinesResult, jelOptions, institutionOptions, cards] = await Promise.all([
+    counts(),
+    sb.rpc("get_home_deadlines", { p_limit: 6 }),
+    getJelLevel2Options(),
+    getInstitutionOptions(),
+    corpusCards(3),
+  ]);
+
+  const deadlines = annotateDeadlines((deadlinesResult.data ?? []) as DeadlineRow[]);
+  const upcomingTotal = Number(deadlines[0]?.total_count ?? deadlines.length);
+
+  // Derive the corpus year range from the data instead of hard-coding "last year".
+  const years = deadlines.map((row) => row.year).filter((year) => Number.isFinite(year));
+  const yearRange = years.length
+    ? Math.min(...years) === Math.max(...years)
+      ? String(Math.max(...years))
+      : `${Math.min(...years)}–${Math.max(...years)}`
+    : String(new Date().getFullYear() - 1);
+
+  return (
+    <div className="space-y-12">
+      <section className="mx-auto max-w-3xl pt-2 text-center sm:pt-6">
+        <h1 className="mt-4 text-balance font-serif text-4xl leading-[1.08] text-ink sm:text-[3.1rem]">
+          See what economists are working on right now, years before publication.
+        </h1>
+        <p className="mx-auto mt-4 max-w-xl text-[1.02rem] leading-relaxed text-muted">
+          Scan the new research landscape, identify the leading institutions, and
+          track upcoming submission deadlines to present your own work.
+        </p>
+        <div className="mx-auto mt-8 max-w-2xl">
+          <SearchBar />
+        </div>
+        <dl
+          className="mx-auto mt-9 grid max-w-2xl grid-cols-2 border-y border-stone-line sm:grid-cols-4 sm:divide-x sm:divide-stone-line"
+          aria-label="Corpus at a glance"
+        >
+          {[
+            { label: "Papers", value: stats.papers },
+            { label: "Institutions", value: stats.institutions },
+            { label: "Conference editions", value: stats.editions },
+            { label: "Fields", value: stats.jelFields },
+          ].map((cell) => (
+            <div key={cell.label} className="px-2 py-3 text-center">
+              <dd className="metric text-2xl leading-none text-ink tabular-nums">{num(cell.value)}</dd>
+              <dt className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-600">
+                {cell.label}
+              </dt>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <div>
+        <LatestFromCorpus cards={cards} />
+      </div>
+
+      <div>
+        <DeadlineBoard
+          rows={deadlines}
+          jelOptions={jelOptions}
+          institutionOptions={institutionOptions}
+          totalCount={upcomingTotal}
+          limit={6}
+        />
+      </div>
+
+      <div>
+        <ExploreRow />
+      </div>
+    </div>
+  );
+}

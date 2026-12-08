@@ -36,13 +36,13 @@ eea:
 # Updated 2026-12-06 after RES 2026 authors were recovered from Oxford Abstracts
 # (ADR-012 baseline update).
 dataset:
-  participants: 18747
-  single_affiliation: 13897
-  two_affiliation_records: 2269
-  clean_two_affiliation_records: 1948
-  multi_affiliation_records: 3121
+  participants: 18777
+  single_affiliation: 13926
+  two_affiliation_records: 2270
+  clean_two_affiliation_records: 1949
+  multi_affiliation_records: 3122
   false_split_records: 463
-  clean_multi_affiliation_records: 2658
+  clean_multi_affiliation_records: 2659
 examples:
 - name: Abhijit Tagade
   edition: aea

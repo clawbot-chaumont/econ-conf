@@ -158,4 +158,4 @@ def test_data_and_registry_layout(repo_root):
         for path in (repo_root / "data" / "conferences").iterdir()
         if path.is_dir()
     ]
-    assert len(folders) == 57
+    assert len(folders) == 58

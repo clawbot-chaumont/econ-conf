@@ -1,0 +1,98 @@
+-- ---------------------------------------------------------------------------
+-- Optimise search_papers: page before computing per-paper aggregates.
+--
+-- The previous definition computed author/institution/JEL subqueries and
+-- count(*) OVER () for every matched row before LIMIT. For a large conference
+-- (AEA 2026: 2,192 papers) that made the RPC take ~2s even though the caller
+-- only renders 40 rows. Paginating first limits the aggregates to the page;
+-- the total is counted separately in a small CTE.
+-- ---------------------------------------------------------------------------
+DROP FUNCTION IF EXISTS search_papers(text, text, text, int, text[], text, int, int);
+CREATE FUNCTION search_papers(
+    p_q text DEFAULT NULL,
+    p_edition_id text DEFAULT NULL,
+    p_series_id text DEFAULT NULL,
+    p_year int DEFAULT NULL,
+    p_jel_codes text[] DEFAULT NULL,
+    p_institution_id text DEFAULT NULL,
+    p_limit int DEFAULT 50,
+    p_offset int DEFAULT 0
+)
+RETURNS TABLE (
+    paper_id text,
+    title text,
+    edition_id text,
+    series_id text,
+    year int,
+    session_name text,
+    authors text,
+    institutions text,
+    institution_ids text[],
+    jel_codes text[],
+    total bigint
+)
+LANGUAGE sql
+STABLE
+SECURITY INVOKER
+SET search_path = public, extensions, pg_temp
+AS $$
+    WITH matched AS (
+        SELECT DISTINCT f.paper_id, f.edition_id, f.series_id, f.year
+        FROM mv_paper_facts f
+        WHERE (p_edition_id IS NULL OR f.edition_id = p_edition_id)
+          AND (p_series_id  IS NULL OR f.series_id  = p_series_id)
+          AND (p_year        IS NULL OR f.year        = p_year)
+          AND (p_jel_codes   IS NULL OR EXISTS (
+                  SELECT 1 FROM v_current_paper_jel j
+                  WHERE j.paper_id = f.paper_id
+                    AND EXISTS (
+                        SELECT 1 FROM unnest(p_jel_codes) c
+                        WHERE j.code = c
+                           OR (length(c) = 2 AND left(j.code, 2) = c)
+                           OR (length(c) = 1 AND left(j.code, 1) = c))))
+          AND (p_institution_id IS NULL OR EXISTS (
+                  SELECT 1 FROM mv_paper_institutions mi
+                  WHERE mi.paper_id = f.paper_id AND mi.institution_id = p_institution_id))
+          AND (p_q IS NULL OR trim(p_q) = '' OR EXISTS (
+                  SELECT 1 FROM paper p
+                  WHERE p.paper_id = f.paper_id AND p.title ILIKE '%' || p_q || '%')
+               OR EXISTS (
+                  SELECT 1 FROM paper_author a
+                  WHERE a.paper_id = f.paper_id AND a.author_name_raw ILIKE '%' || p_q || '%'))
+    ),
+    total AS (
+        SELECT count(*)::bigint AS n FROM matched
+    ),
+    page AS (
+        SELECT m.paper_id, m.edition_id, m.series_id, m.year, p.title,
+               s.name AS session_name
+        FROM matched m
+        JOIN paper p ON p.paper_id = m.paper_id
+        JOIN session s ON s.session_id = p.session_id
+        ORDER BY m.year DESC, m.edition_id, p.title
+        LIMIT greatest(1, least(coalesce(p_limit, 50), 500))
+        OFFSET greatest(0, coalesce(p_offset, 0))
+    )
+    SELECT
+        pg.paper_id,
+        pg.title,
+        pg.edition_id,
+        pg.series_id,
+        pg.year,
+        pg.session_name,
+        (SELECT string_agg(a.author_name_raw, '; ' ORDER BY a.position)
+           FROM paper_author a WHERE a.paper_id = pg.paper_id) AS authors,
+        (SELECT string_agg(DISTINCT i.canonical_name, '; ')
+           FROM mv_paper_institutions mi JOIN institution i ON i.institution_id = mi.institution_id
+           WHERE mi.paper_id = pg.paper_id) AS institutions,
+        (SELECT array_agg(DISTINCT mi.institution_id)
+           FROM mv_paper_institutions mi WHERE mi.paper_id = pg.paper_id) AS institution_ids,
+        (SELECT array_agg(DISTINCT j.code)
+           FROM v_current_paper_jel j WHERE j.paper_id = pg.paper_id) AS jel_codes,
+        t.n AS total
+    FROM page pg
+    CROSS JOIN total t
+    ORDER BY pg.year DESC, pg.edition_id, pg.title;
+$$;
+GRANT EXECUTE ON FUNCTION search_papers(text, text, text, int, text[], text, int, int)
+    TO anon, authenticated;

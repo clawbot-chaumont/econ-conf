@@ -81,7 +81,7 @@ def test_migrate_flags_existing_ror_rows(db_path: Path, tmp_path: Path):
     finally:
         connection.close()
 
-    assert migrate_mod.migrate(db_path) == ["0003", "0004", "0005", "0006"]
+    assert migrate_mod.migrate(db_path) == ["0003", "0004", "0005", "0006", "0007"]
     connection = connect(db_path)
     try:
         rows = {

@@ -1,0 +1,912 @@
+{
+  "conference": {
+    "name": "SNB-FRB-BIS High-Level Conference on Global Risk, Uncertainty, and Volatility",
+    "short_name": "SNBGRUV",
+    "year": 2025,
+    "start_date": "2025-05-13",
+    "end_date": "2025-05-14",
+    "location": "Zurich, Switzerland",
+    "conference_id": "snbgruv-2025"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-07T19:29:16.842394+00:00",
+    "source_url": "https://www.snb.ch/dam/jcr:864594c9-44fc-4ac1-8a2b-92df90531d7d/sem_2025_05_13_programme.n.pdf",
+    "program_available": true,
+    "program_type": "pdf_agenda",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.program_suite",
+      "extractor_version": "0.1.0",
+      "sessions": 8,
+      "papers": 12,
+      "participants": 30,
+      "affiliation_coverage": 1.0
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "Policy Keynote: Monetary Policy in a Context of Extreme Uncertainty",
+      "papers": [
+        {
+          "title": "Policy Keynote: Monetary Policy in a Context of Extreme Uncertainty",
+          "authors": [
+            "Martin Schlegel, Chairman of the Governing Board"
+          ],
+          "author_ids": [
+            "person_7b3eef21165a98c8c4c8"
+          ],
+          "author_institutions": {
+            "Martin Schlegel, Chairman of the Governing Board": [
+              "Swiss National Bank"
+            ]
+          },
+          "presenter": "Martin Schlegel, Chairman of the Governing Board",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_2dfb7fc0a5e192bb3a2a",
+          "time": "09:00 - 09:30"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2025-05-13",
+      "time": "09:00 - 09:30",
+      "room": null,
+      "venue": null,
+      "session_id": ""
+    },
+    {
+      "session_title": "Governors' Panel 1: Assessing the Financial and Economic Implications of New Sources of Uncertainty",
+      "papers": [
+        {
+          "title": "Governors’ Panel 1: Assessing the Financial and Economic Implications of",
+          "authors": [
+            "José Luis Escrivá, Governor",
+            "Ayman Alsayari, Governor",
+            "Fatih Karahan, Governor",
+            "Dave Ramsden, Deputy Governor"
+          ],
+          "author_ids": [
+            "person_5d16e04151e258eec908",
+            "person_d66ace61b1069f1eb145",
+            "person_360273106d7a57dbb4ce",
+            "person_541453592eaa587ed924"
+          ],
+          "author_institutions": {
+            "José Luis Escrivá, Governor": [
+              "Bank of Spain"
+            ],
+            "Ayman Alsayari, Governor": [
+              "Saudi Central Bank"
+            ],
+            "Fatih Karahan, Governor": [
+              "Central Bank of the Republic of Türkiye"
+            ],
+            "Dave Ramsden, Deputy Governor": [
+              "Bank of England"
+            ]
+          },
+          "presenter": "José Luis Escrivá, Governor",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_8245e9d38b4c298bb5a9",
+          "time": "09:30 - 10:30"
+        }
+      ],
+      "chair": "Andréa M. Maechler",
+      "chair_institutions": [
+        "Bank for International Settlements"
+      ],
+      "date": "2025-05-13",
+      "time": "09:30 - 10:30",
+      "room": null,
+      "venue": null,
+      "session_id": ""
+    },
+    {
+      "session_title": "Governors' Panel 2: Challenges for Monetary Policy and Communication",
+      "papers": [
+        {
+          "title": "Governors’ Panel 2: Challenges for Monetary Policy and Communication",
+          "authors": [
+            "Seiichi Shimizu, Assistant Governor",
+            "Petra Tschudin, Member of the Governing Board",
+            "Amir Yaron, Governor"
+          ],
+          "author_ids": [
+            "person_14604bcb56cf76ff1a82",
+            "person_a080f4acee56be347209",
+            "person_61b1ebd383334bc52abb"
+          ],
+          "author_institutions": {
+            "Seiichi Shimizu, Assistant Governor": [
+              "Bank of Japan"
+            ],
+            "Petra Tschudin, Member of the Governing Board": [
+              "Swiss National Bank"
+            ],
+            "Amir Yaron, Governor": [
+              "Bank of Israel"
+            ]
+          },
+          "presenter": "Seiichi Shimizu, Assistant Governor",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_847e4452093250666933",
+          "time": "11:15 - 12:15"
+        }
+      ],
+      "chair": "Beth Anne Wilson",
+      "chair_institutions": [
+        "Federal Reserve Board"
+      ],
+      "date": "2025-05-13",
+      "time": "11:15 - 12:15",
+      "room": null,
+      "venue": null,
+      "session_id": ""
+    },
+    {
+      "session_title": "Session 1: Monetary Policy",
+      "papers": [
+        {
+          "title": "Monetary Policy in the News: Communication Pass-Through and Inflation",
+          "authors": [
+            "Fiorella De Fiore"
+          ],
+          "author_ids": [
+            "person_fa3aafc4800f5b8d3cc5"
+          ],
+          "author_institutions": {
+            "Fiorella De Fiore": [
+              "Bank for International Settlements"
+            ]
+          },
+          "presenter": "Fiorella De Fiore",
+          "discussant": "Michael Ehrmann",
+          "discussant_institutions": [
+            "European Central Bank"
+          ],
+          "paper_id": "paper_24e98e816e40ebbc550c",
+          "time": "13:45 - 14:30"
+        },
+        {
+          "title": "The Causal Effects of Inflation Uncertainty on Households’ Beliefs and",
+          "authors": [
+            "Dimitris Georgarakos"
+          ],
+          "author_ids": [
+            "person_e612f2f49a992cfcd5eb"
+          ],
+          "author_institutions": {
+            "Dimitris Georgarakos": [
+              "European Central Bank"
+            ]
+          },
+          "presenter": "Dimitris Georgarakos",
+          "discussant": "Eric Mengus",
+          "discussant_institutions": [
+            "HEC Paris"
+          ],
+          "paper_id": "paper_61e8269895b8585e3ffa",
+          "time": "14:30 - 15:15"
+        },
+        {
+          "title": "Inflation Disagreement Weakens the Power of Monetary Policy",
+          "authors": [
+            "Min Wei"
+          ],
+          "author_ids": [
+            "person_aacc325f83fd3f0333bc"
+          ],
+          "author_institutions": {
+            "Min Wei": [
+              "Federal Reserve Board"
+            ]
+          },
+          "presenter": "Min Wei",
+          "discussant": "Michael Weber",
+          "discussant_institutions": [
+            "Chicago Booth"
+          ],
+          "paper_id": "paper_b6abddd5fa9f66b30abc",
+          "time": "16:00 - 16:45"
+        }
+      ],
+      "chair": "Frank Smets",
+      "chair_institutions": [
+        "Bank for International Settlements"
+      ],
+      "date": "2025-05-13",
+      "time": "13:45 - 16:45",
+      "room": null,
+      "venue": null,
+      "session_id": ""
+    },
+    {
+      "session_title": "Academic Keynote: Geoeconomics",
+      "papers": [
+        {
+          "title": "Academic Keynote: Geoeconomics",
+          "authors": [
+            "Matteo Maggiori, Professor"
+          ],
+          "author_ids": [
+            "person_924fd1c6dd1ba29988fe"
+          ],
+          "author_institutions": {
+            "Matteo Maggiori, Professor": [
+              "Stanford University"
+            ]
+          },
+          "presenter": "Matteo Maggiori, Professor",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_bbede5b0c0831424fe3f",
+          "time": "17:00 - 18:00"
+        }
+      ],
+      "chair": "Gaston Gelos",
+      "chair_institutions": [
+        "Bank for International Settlements"
+      ],
+      "date": "2025-05-13",
+      "time": "17:00 - 18:00",
+      "room": null,
+      "venue": null,
+      "session_id": ""
+    },
+    {
+      "session_title": "Session 2: Labor",
+      "papers": [
+        {
+          "title": "The Impact of Uncertainty Shocks on Workforce Composition",
+          "authors": [
+            "Andrea Caggese"
+          ],
+          "author_ids": [
+            "person_f235ef1c45849c6c660b"
+          ],
+          "author_institutions": {
+            "Andrea Caggese": [
+              "Universitat Pompeu Fabra",
+              "BSE & CREI"
+            ]
+          },
+          "presenter": "Andrea Caggese",
+          "discussant": "Marianna Kudlyak",
+          "discussant_institutions": [
+            "Federal Reserve Bank of San Francisco"
+          ],
+          "paper_id": "paper_6ded1b8123d3e223d7d4",
+          "time": "08:45 - 09:30"
+        },
+        {
+          "title": "Global Value Chains in a World of Uncertainty and Automation",
+          "authors": [
+            "Marius Faber"
+          ],
+          "author_ids": [
+            "person_d5f7188e91ecba290baa"
+          ],
+          "author_institutions": {
+            "Marius Faber": [
+              "Swiss National Bank"
+            ]
+          },
+          "presenter": "Marius Faber",
+          "discussant": "Daria Taglioni",
+          "discussant_institutions": [
+            "World Bank"
+          ],
+          "paper_id": "paper_5276f0a94d33fdd52ed3",
+          "time": "09:30 - 10:15"
+        }
+      ],
+      "chair": "Rina Rosenblatt-Wisch",
+      "chair_institutions": [
+        "Swiss National Bank"
+      ],
+      "date": "2025-05-14",
+      "time": "08:45 - 10:15",
+      "room": null,
+      "venue": null,
+      "session_id": ""
+    },
+    {
+      "session_title": "Session 3: Geoeconomics",
+      "papers": [
+        {
+          "title": "Reshoring, Automation, and Labor Markets under Trade Uncertainty",
+          "authors": [
+            "Hamid Firooz"
+          ],
+          "author_ids": [
+            "person_52324020f3a1cdb573c2"
+          ],
+          "author_institutions": {
+            "Hamid Firooz": [
+              "Federal Reserve Bank of San Francisco"
+            ]
+          },
+          "presenter": "Hamid Firooz",
+          "discussant": "Matteo Iacoviello",
+          "discussant_institutions": [
+            "Federal Reserve Board"
+          ],
+          "paper_id": "paper_d05b20e926678662c7dd",
+          "time": "10:45 - 11:30"
+        },
+        {
+          "title": "Keynote speech: Features of Good Monetary Policy",
+          "authors": [
+            "Leslie Sheng Shen"
+          ],
+          "author_ids": [
+            "person_fbc866065f3fe238cc11"
+          ],
+          "author_institutions": {
+            "Leslie Sheng Shen": [
+              "Federal Reserve Bank of Boston"
+            ]
+          },
+          "presenter": "Leslie Sheng Shen",
+          "discussant": "Matthias Efing",
+          "discussant_institutions": [
+            "HEC Paris"
+          ],
+          "paper_id": "paper_05fff0a8e87b45923d80",
+          "time": "12:15 - 13:00"
+        }
+      ],
+      "chair": "Juan M. Londono",
+      "chair_institutions": [
+        "Federal Reserve Board"
+      ],
+      "date": "2025-05-14",
+      "time": "10:45 - 13:00",
+      "room": null,
+      "venue": null,
+      "session_id": ""
+    },
+    {
+      "session_title": "Concluding Remarks",
+      "papers": [
+        {
+          "title": "Concluding Remarks",
+          "authors": [
+            "Charles Evans, former President and CEO"
+          ],
+          "author_ids": [
+            "person_6a63f03a5b062701e793"
+          ],
+          "author_institutions": {
+            "Charles Evans, former President and CEO": [
+              "Federal Reserve Bank of Chicago"
+            ]
+          },
+          "presenter": "Charles Evans, former President and CEO",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_8bf9deef0d6b75e85a40",
+          "time": "13:00 - 13:15"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2025-05-14",
+      "time": "13:00 - 13:15",
+      "room": null,
+      "venue": null,
+      "session_id": ""
+    }
+  ],
+  "participants": [
+    {
+      "name": "Amir Yaron, Governor",
+      "institution": "Bank of Israel",
+      "is_presenter": true,
+      "papers": [
+        "Governors’ Panel 2: Challenges for Monetary Policy and Communication"
+      ],
+      "institution_raw": "Bank of Israel",
+      "institutions": [
+        "Bank of Israel"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_61b1ebd383334bc52abb"
+    },
+    {
+      "name": "Andrea Caggese",
+      "institution": [
+        "Universitat Pompeu Fabra",
+        "BSE & CREI"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "The Impact of Uncertainty Shocks on Workforce Composition"
+      ],
+      "institution_raw": [
+        "Universitat Pompeu Fabra",
+        "BSE & CREI"
+      ],
+      "institutions": [
+        "Universitat Pompeu Fabra",
+        "BSE & CREI"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f235ef1c45849c6c660b"
+    },
+    {
+      "name": "Andréa M. Maechler",
+      "institution": "Bank for International Settlements",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Bank for International Settlements",
+      "institutions": [
+        "Bank for International Settlements"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_b552a98c5a6f4b84732c"
+    },
+    {
+      "name": "Ayman Alsayari, Governor",
+      "institution": "Saudi Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Governors’ Panel 1: Assessing the Financial and Economic Implications of"
+      ],
+      "institution_raw": "Saudi Central Bank",
+      "institutions": [
+        "Saudi Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d66ace61b1069f1eb145"
+    },
+    {
+      "name": "Beth Anne Wilson",
+      "institution": "Federal Reserve Board",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Federal Reserve Board",
+      "institutions": [
+        "Federal Reserve Board"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_51d267a9572c5e10a397"
+    },
+    {
+      "name": "Charles Evans, former President and CEO",
+      "institution": "Federal Reserve Bank of Chicago",
+      "is_presenter": true,
+      "papers": [
+        "Concluding Remarks"
+      ],
+      "institution_raw": "Federal Reserve Bank of Chicago",
+      "institutions": [
+        "Federal Reserve Bank of Chicago"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_6a63f03a5b062701e793"
+    },
+    {
+      "name": "Daria Taglioni",
+      "institution": "World Bank",
+      "is_presenter": true,
+      "papers": [
+        "Global Value Chains in a World of Uncertainty and Automation"
+      ],
+      "institution_raw": "World Bank",
+      "institutions": [
+        "World Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_e4f7fa1917422689bf8d"
+    },
+    {
+      "name": "Dave Ramsden, Deputy Governor",
+      "institution": "Bank of England",
+      "is_presenter": true,
+      "papers": [
+        "Governors’ Panel 1: Assessing the Financial and Economic Implications of"
+      ],
+      "institution_raw": "Bank of England",
+      "institutions": [
+        "Bank of England"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_541453592eaa587ed924"
+    },
+    {
+      "name": "Dimitris Georgarakos",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "The Causal Effects of Inflation Uncertainty on Households’ Beliefs and"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e612f2f49a992cfcd5eb"
+    },
+    {
+      "name": "Eric Mengus",
+      "institution": "HEC Paris",
+      "is_presenter": true,
+      "papers": [
+        "The Causal Effects of Inflation Uncertainty on Households’ Beliefs and"
+      ],
+      "institution_raw": "HEC Paris",
+      "institutions": [
+        "HEC Paris"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_5e9d7d3c19904c8cf62e"
+    },
+    {
+      "name": "Fatih Karahan, Governor",
+      "institution": "Central Bank of the Republic of Türkiye",
+      "is_presenter": true,
+      "papers": [
+        "Governors’ Panel 1: Assessing the Financial and Economic Implications of"
+      ],
+      "institution_raw": "Central Bank of the Republic of Türkiye",
+      "institutions": [
+        "Central Bank of the Republic of Türkiye"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_360273106d7a57dbb4ce"
+    },
+    {
+      "name": "Fiorella De Fiore",
+      "institution": "Bank for International Settlements",
+      "is_presenter": true,
+      "papers": [
+        "Monetary Policy in the News: Communication Pass-Through and Inflation"
+      ],
+      "institution_raw": "Bank for International Settlements",
+      "institutions": [
+        "Bank for International Settlements"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_fa3aafc4800f5b8d3cc5"
+    },
+    {
+      "name": "Frank Smets",
+      "institution": "Bank for International Settlements",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Bank for International Settlements",
+      "institutions": [
+        "Bank for International Settlements"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_05c268950da862f2b04b"
+    },
+    {
+      "name": "Gaston Gelos",
+      "institution": "Bank for International Settlements",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Bank for International Settlements",
+      "institutions": [
+        "Bank for International Settlements"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_b5f879193324736cd9a8"
+    },
+    {
+      "name": "Hamid Firooz",
+      "institution": "Federal Reserve Bank of San Francisco",
+      "is_presenter": true,
+      "papers": [
+        "Reshoring, Automation, and Labor Markets under Trade Uncertainty"
+      ],
+      "institution_raw": "Federal Reserve Bank of San Francisco",
+      "institutions": [
+        "Federal Reserve Bank of San Francisco"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_52324020f3a1cdb573c2"
+    },
+    {
+      "name": "José Luis Escrivá, Governor",
+      "institution": "Bank of Spain",
+      "is_presenter": true,
+      "papers": [
+        "Governors’ Panel 1: Assessing the Financial and Economic Implications of"
+      ],
+      "institution_raw": "Bank of Spain",
+      "institutions": [
+        "Bank of Spain"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_5d16e04151e258eec908"
+    },
+    {
+      "name": "Juan M. Londono",
+      "institution": "Federal Reserve Board",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Federal Reserve Board",
+      "institutions": [
+        "Federal Reserve Board"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_ac98f025b19c73bd708e"
+    },
+    {
+      "name": "Leslie Sheng Shen",
+      "institution": "Federal Reserve Bank of Boston",
+      "is_presenter": true,
+      "papers": [
+        "Keynote speech: Features of Good Monetary Policy"
+      ],
+      "institution_raw": "Federal Reserve Bank of Boston",
+      "institutions": [
+        "Federal Reserve Bank of Boston"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_fbc866065f3fe238cc11"
+    },
+    {
+      "name": "Marianna Kudlyak",
+      "institution": "Federal Reserve Bank of San Francisco",
+      "is_presenter": true,
+      "papers": [
+        "The Impact of Uncertainty Shocks on Workforce Composition"
+      ],
+      "institution_raw": "Federal Reserve Bank of San Francisco",
+      "institutions": [
+        "Federal Reserve Bank of San Francisco"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_14a5f9ee3152f30068a1"
+    },
+    {
+      "name": "Marius Faber",
+      "institution": "Swiss National Bank",
+      "is_presenter": true,
+      "papers": [
+        "Global Value Chains in a World of Uncertainty and Automation"
+      ],
+      "institution_raw": "Swiss National Bank",
+      "institutions": [
+        "Swiss National Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d5f7188e91ecba290baa"
+    },
+    {
+      "name": "Martin Schlegel, Chairman of the Governing Board",
+      "institution": "Swiss National Bank",
+      "is_presenter": true,
+      "papers": [
+        "Policy Keynote: Monetary Policy in a Context of Extreme Uncertainty"
+      ],
+      "institution_raw": "Swiss National Bank",
+      "institutions": [
+        "Swiss National Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_7b3eef21165a98c8c4c8"
+    },
+    {
+      "name": "Matteo Iacoviello",
+      "institution": "Federal Reserve Board",
+      "is_presenter": true,
+      "papers": [
+        "Reshoring, Automation, and Labor Markets under Trade Uncertainty"
+      ],
+      "institution_raw": "Federal Reserve Board",
+      "institutions": [
+        "Federal Reserve Board"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_14d2f4ac1ab19337ee8f"
+    },
+    {
+      "name": "Matteo Maggiori, Professor",
+      "institution": "Stanford University",
+      "is_presenter": true,
+      "papers": [
+        "Academic Keynote: Geoeconomics"
+      ],
+      "institution_raw": "Stanford University",
+      "institutions": [
+        "Stanford University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_924fd1c6dd1ba29988fe"
+    },
+    {
+      "name": "Matthias Efing",
+      "institution": "HEC Paris",
+      "is_presenter": true,
+      "papers": [
+        "Keynote speech: Features of Good Monetary Policy"
+      ],
+      "institution_raw": "HEC Paris",
+      "institutions": [
+        "HEC Paris"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_6f3dbad9cd15905ac8ca"
+    },
+    {
+      "name": "Michael Ehrmann",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Monetary Policy in the News: Communication Pass-Through and Inflation"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_9a4f3f0da601c8d7b301"
+    },
+    {
+      "name": "Michael Weber",
+      "institution": "Chicago Booth",
+      "is_presenter": true,
+      "papers": [
+        "Inflation Disagreement Weakens the Power of Monetary Policy"
+      ],
+      "institution_raw": "Chicago Booth",
+      "institutions": [
+        "Chicago Booth"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_68f7655a00f8ffb70d6c"
+    },
+    {
+      "name": "Min Wei",
+      "institution": "Federal Reserve Board",
+      "is_presenter": true,
+      "papers": [
+        "Inflation Disagreement Weakens the Power of Monetary Policy"
+      ],
+      "institution_raw": "Federal Reserve Board",
+      "institutions": [
+        "Federal Reserve Board"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_aacc325f83fd3f0333bc"
+    },
+    {
+      "name": "Petra Tschudin, Member of the Governing Board",
+      "institution": "Swiss National Bank",
+      "is_presenter": true,
+      "papers": [
+        "Governors’ Panel 2: Challenges for Monetary Policy and Communication"
+      ],
+      "institution_raw": "Swiss National Bank",
+      "institutions": [
+        "Swiss National Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_a080f4acee56be347209"
+    },
+    {
+      "name": "Rina Rosenblatt-Wisch",
+      "institution": "Swiss National Bank",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Swiss National Bank",
+      "institutions": [
+        "Swiss National Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_5b0900f74aae0f7c58ac"
+    },
+    {
+      "name": "Seiichi Shimizu, Assistant Governor",
+      "institution": "Bank of Japan",
+      "is_presenter": true,
+      "papers": [
+        "Governors’ Panel 2: Challenges for Monetary Policy and Communication"
+      ],
+      "institution_raw": "Bank of Japan",
+      "institutions": [
+        "Bank of Japan"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_14604bcb56cf76ff1a82"
+    }
+  ]
+}

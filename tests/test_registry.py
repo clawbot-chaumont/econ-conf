@@ -26,7 +26,8 @@ PILOTS = {
     "eea-2026": {"folder": "eea2026", "family": "static_html"},
 }
 KNOWN_MISSING_FOLDERS: set[str] = set()
-EXPECTED_EDITIONS = 54
+EXPECTED_SERIES = 55
+EXPECTED_EDITIONS = 88
 EXPECTED_FOLDERS_ON_DISK = 54
 
 EDITION_REQUIRED = {
@@ -44,6 +45,7 @@ EDITION_REQUIRED = {
     "legacy",
 }
 EDITION_OPTIONAL = {"pilot", "series_id", "series_name", "short_name", "aliases"}
+# Editions registered ahead of collection (e.g. a future year) have no legacy capture yet.
 SERIES_REQUIRED = {"id", "name", "short_name", "aliases", "editions"}
 SERIES_OPTIONAL = {"notes"}
 TOP_LEVEL = {"schema_version", "generated_from", "settings", "vocabulary", "series"}
@@ -88,8 +90,22 @@ def test_vocabulary_is_documented(registry):
 
 
 def test_series_and_edition_counts(series, editions):
-    assert len(series) == EXPECTED_EDITIONS
+    assert len(series) == EXPECTED_SERIES
     assert len(editions) == EXPECTED_EDITIONS
+
+
+def test_future_editions_are_unique_years_without_legacy(editions):
+    # Editions without a legacy block are the ones added from research. They are
+    # future editions (2027), except series whose first collected edition is 2025.
+    for edition in editions:
+        if "legacy" not in edition and edition["year"] >= 2027:
+            assert edition["status"] == "discovered", edition["id"]
+
+
+def test_editions_are_ordered_by_year_per_series(series):
+    for item in series:
+        years = [edition["year"] for edition in item["editions"]]
+        assert years == sorted(years), item["id"]
 
 
 def test_series_ids_are_unique_slugs(series):
@@ -116,13 +132,14 @@ def test_series_and_edition_identifiers_are_unique(series, editions):
     assert len(short_names) == len(set(short_names))
     edition_ids = [e["id"] for e in editions]
     assert len(edition_ids) == len(set(edition_ids))
-    folders = [e["legacy"]["folder"] for e in editions]
+    folders = [e["legacy"]["folder"] for e in editions if "legacy" in e]
     assert len(folders) == len(set(folders))
 
 
 def test_edition_fields_and_id_convention(editions):
     for edition in editions:
-        assert EDITION_REQUIRED <= set(edition), edition["id"]
+        required = EDITION_REQUIRED - {"legacy"} if "legacy" not in edition else EDITION_REQUIRED
+        assert required <= set(edition), edition["id"]
         assert set(edition) <= EDITION_REQUIRED | EDITION_OPTIONAL, edition["id"]
         assert edition["id"] == f"{edition['series_id']}-{edition['year']}"
         assert isinstance(edition["year"], int)
@@ -236,7 +253,8 @@ def test_conftool_collector_loads_its_edition_from_the_registry(editions):
 
 
 def test_legacy_references_and_folders(editions, repo_root):
-    for edition in editions:
+    collected = [e for e in editions if "legacy" in e]
+    for edition in collected:
         legacy = edition["legacy"]
         assert LEGACY_REQUIRED <= set(legacy), edition["id"]
         assert legacy["folder"]
@@ -246,7 +264,7 @@ def test_legacy_references_and_folders(editions, repo_root):
         if legacy["program_json_url"] is not None:
             assert str(legacy["program_json_url"]).startswith(("http://", "https://"))
 
-    folders = {e["legacy"]["folder"] for e in editions}
+    folders = {e["legacy"]["folder"] for e in collected}
     on_disk = {
         path.name
         for path in (repo_root / "data" / "conferences").iterdir()
@@ -257,9 +275,10 @@ def test_legacy_references_and_folders(editions, repo_root):
 
 
 def test_registry_short_names_and_folders_are_one_to_one(editions):
-    assert len(editions) == EXPECTED_EDITIONS
-    short_names = [e["short_name"] for e in editions]
-    folders = [e["legacy"]["folder"] for e in editions]
+    collected = [e for e in editions if "legacy" in e]
+    assert len(collected) == EXPECTED_FOLDERS_ON_DISK
+    short_names = [e["short_name"] for e in collected]
+    folders = [e["legacy"]["folder"] for e in collected]
     assert len(short_names) == len(set(short_names))
     assert len(folders) == len(set(folders))
 

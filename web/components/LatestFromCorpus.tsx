@@ -1,0 +1,111 @@
+import Link from "next/link";
+import { fmtDate, pct } from "@/lib/format";
+import type { TopInstitution } from "@/lib/types";
+import type { RankedBarRow } from "@/components/RankedBars";
+import { RankedList } from "@/components/RankedList";
+
+export type CorpusCard = {
+  edition_id: string;
+  name: string;
+  short_name: string;
+  year: number;
+  city: string | null;
+  country: string | null;
+  start_date: string | null;
+  papers: number;
+  institutions: number;
+  top_institutions: TopInstitution[];
+};
+
+/**
+ * "Latest from the corpus" — the section that delivers the hero's promise:
+ * a look at what economists actually presented, not only what's due.
+ * Uses the shared RankedList ledger from the conference pages so the visual
+ * language is consistent, showing each edition's top institutions.
+ */
+export function LatestFromCorpus({ cards }: { cards: CorpusCard[] }) {
+  if (!cards.length) {
+    return (
+      <section className="rounded-lg border border-dashed border-stone-line bg-paper px-5 py-8 text-sm text-muted">
+        Corpus summaries are loading. Meanwhile,{" "}
+        <Link href="/conferences" className="text-navy hover:underline">
+          browse every conference edition
+        </Link>
+        .
+      </section>
+    );
+  }
+
+
+  return (
+    <section aria-labelledby="corpus-heading" className="space-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-terracotta-strong">
+            From the field
+          </p>
+          <h2 id="corpus-heading" className="mt-1.5 text-2xl text-ink">
+            Latest from the corpus
+          </h2>
+        </div>
+        <Link
+          href="/conferences"
+          className="text-sm text-navy hover:underline"
+        >
+          All conference editions →
+        </Link>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {cards.map((card) => {
+          const barRows: RankedBarRow[] = card.top_institutions.slice(0, 4).map((row) => ({
+            key: row.institution_id,
+            label: row.canonical_name,
+            href: `/institution/${row.institution_id}`,
+            barValue: row.papers,
+            rightLabel: `${row.papers.toLocaleString()} (${pct(row.share, 0)})`,
+          }));
+
+          return (
+            <article
+              key={card.edition_id}
+              className="flex h-full flex-col border-t-2 border-navy bg-paper/40 pt-4 transition hover:bg-paper"
+            >
+              <div className="min-h-[4.25rem]">
+                <div className="flex items-baseline justify-between gap-2">
+                  <Link
+                    href={`/conference/${card.edition_id}`}
+                    title={`${card.name || card.short_name} ${card.year}`}
+                    className="line-clamp-2 font-serif text-[1.05rem] text-ink hover:text-navy hover:underline"
+                  >
+                    {card.name || card.short_name} {card.year}
+                  </Link>
+                  <span className="metric shrink-0 text-xs text-muted">
+                    {card.papers.toLocaleString()} papers
+                  </span>
+                </div>
+                <div className="mt-0.5 text-xs text-muted">
+                  {[card.city, card.country].filter(Boolean).join(", ") || "Location TBA"}
+                  {card.start_date ? ` · ${fmtDate(card.start_date)}` : ""}
+                  {card.institutions ? ` · ${card.institutions.toLocaleString()} inst.` : ""}
+                </div>
+              </div>
+              <div className="mt-3 flex-1">
+                <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-600">
+                  Top presenting institutions
+                </p>
+                <RankedList rows={barRows} />
+              </div>
+              <Link
+                href={`/conference/${card.edition_id}`}
+                className="mt-3 text-xs text-navy hover:underline"
+              >
+                Open the programme →
+              </Link>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
