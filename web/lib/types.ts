@@ -215,6 +215,8 @@ export type PaperSearchRow = {
   title: string;
   edition_id: string;
   series_id: string;
+  /** Conference (series) name; used to label papers outside a conference page. */
+  series_name?: string | null;
   year: number;
   session_name: string;
   authors: string | null;
@@ -230,6 +232,7 @@ export type AuthorAppearance = {
   title: string;
   edition_id: string;
   series_id: string;
+  series_name: string | null;
   year: number;
   session_name: string;
   author_name_raw: string;

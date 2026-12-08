@@ -44,6 +44,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ name: s
     title: row.title,
     edition_id: row.edition_id,
     series_id: row.series_id,
+    series_name: row.series_name,
     year: row.year,
     session_name: row.session_name,
     authors: row.author_name_raw,
@@ -95,6 +96,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ name: s
           papers={papers}
           descriptions={descriptions}
           showJel={false}
+          showConference
           emptyMessage="No appearances recorded."
         />
       </section>

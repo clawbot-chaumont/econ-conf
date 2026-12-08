@@ -83,16 +83,34 @@ function AuthorLine({ paper }: { paper: PaperSearchRow }) {
   );
 }
 
+/** Where a paper was presented, as a clickable link to its conference edition. */
+function ConferenceLabel({ paper }: { paper: PaperSearchRow }) {
+  if (!paper.series_name && !paper.edition_id) return null;
+  return (
+    <Link
+      href={`/conference/${paper.edition_id}`}
+      className="font-mono text-[10px] uppercase tracking-[0.1em] text-terracotta hover:text-navy hover:underline"
+      title="View the conference programme"
+    >
+      {[paper.series_name, paper.year].filter(Boolean).join(" ")}
+    </Link>
+  );
+}
+
 function PaperRow({
   paper,
   nameFor,
+  showConference,
 }: {
   paper: PaperSearchRow;
   nameFor: (code: string) => string | null;
+  showConference: boolean;
 }) {
-  // Paper-specific context only — the conference/series is implied by the page,
-  // so it's deliberately omitted from the metadata line to keep rows scannable.
+  // Session is paper-specific context. The conference name is only shown when
+  // the list mixes editions (author/JEL/institution pages); on a conference
+  // page it would be redundant.
   const context = paper.session_name ?? null;
+  const hasConference = showConference && Boolean(paper.series_name ?? paper.edition_id);
 
   return (
     <li className="cv-auto px-4 py-3 sm:px-5">
@@ -104,7 +122,16 @@ function PaperRow({
           <div className="mt-1">
             <AuthorLine paper={paper} />
           </div>
-          {context ? (
+          {hasConference ? (
+            <p className="mt-1 truncate">
+              <ConferenceLabel paper={paper} />
+              {context ? (
+                <span className="ml-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
+                  · {context}
+                </span>
+              ) : null}
+            </p>
+          ) : context ? (
             <p className="mt-1 truncate font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
               {context}
             </p>
@@ -183,6 +210,7 @@ export function ProgrammeSheet({
   resetKey,
   title = "Papers",
   meta,
+  showConference = false,
 }: {
   descriptions: { code: string; description: string }[];
   papers: PaperSearchRow[];
@@ -199,6 +227,8 @@ export function ProgrammeSheet({
   title?: string;
   /** Right-aligned mono meta shown in the header's second row. */
   meta?: string;
+  /** Show each paper's conference as a link; disable on a conference page. */
+  showConference?: boolean;
 }) {
   const [expandState, setExpandState] = useState<{ key: string | undefined; expanded: boolean }>({
     key: resetKey,
@@ -261,7 +291,7 @@ export function ProgrammeSheet({
         <>
           <ol className="divide-y divide-stone-100">
             {flatVisible.map((paper) => (
-              <PaperRow key={paper.paper_id} paper={paper} nameFor={nameFor} />
+              <PaperRow key={paper.paper_id} paper={paper} nameFor={nameFor} showConference={showConference} />
             ))}
           </ol>
           <ShowToggle
@@ -287,7 +317,7 @@ export function ProgrammeSheet({
                 {rows.length ? (
                   <ol className="divide-y divide-stone-100">
                     {rows.map((paper) => (
-                      <PaperRow key={paper.paper_id} paper={paper} nameFor={nameFor} />
+                      <PaperRow key={paper.paper_id} paper={paper} nameFor={nameFor} showConference={showConference} />
                     ))}
                   </ol>
                 ) : (

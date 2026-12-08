@@ -410,6 +410,7 @@ export default async function InstitutionPage({
           onClear={papersPath}
           total={paperTotal}
           descriptions={descriptions}
+          showConference
           emptyMessage="No papers match these filters."
         />
 

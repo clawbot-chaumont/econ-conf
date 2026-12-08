@@ -405,6 +405,7 @@ export default async function JelPage({
           onClear={`/jel/${pathCode}`}
           total={totalPapers}
           descriptions={descriptions}
+          showConference
           emptyMessage={
             conference
               ? "No papers match this conference filter."

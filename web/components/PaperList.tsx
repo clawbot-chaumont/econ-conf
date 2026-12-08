@@ -19,6 +19,7 @@ export function PaperList({
   total,
   title = "Papers",
   meta,
+  showConference = false,
 }: {
   papers: PaperSearchRow[];
   descriptions: { code: string; description: string }[];
@@ -31,6 +32,8 @@ export function PaperList({
   title?: string;
   /** Right-aligned mono meta shown in the sheet header. */
   meta?: string;
+  /** Label each paper with its conference link (off on a conference page). */
+  showConference?: boolean;
 }) {
   return (
     <div className="space-y-3">
@@ -59,6 +62,7 @@ export function PaperList({
         title={title}
         meta={meta}
         emptyMessage={emptyMessage}
+        showConference={showConference}
       />
     </div>
   );
