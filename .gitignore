@@ -36,3 +36,5 @@ web/.env*.local
 
 # Supabase CLI local state
 supabase/.temp/
+.vercel
+.env*
