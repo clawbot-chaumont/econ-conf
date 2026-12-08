@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import posthog from "posthog-js";
 import type { PaperSearchRow } from "@/lib/types";
 import { ProgrammeSheet, type ProgrammeSession } from "@/components/ProgrammeSheet";
 
@@ -55,6 +56,24 @@ export function ProgrammeExplorer({
   // no session name simply belong to no group and surface in the flat view.
   const visibleSessions = sessions;
 
+  // Report programme filtering once the user stops typing (or changes a filter).
+  const filterReportSent = useRef("");
+  useEffect(() => {
+    if (!query.trim() && !filter) return;
+    if (filterReportSent.current === `${query}|${filter?.kind}|${filter?.value}`) return;
+    const timer = setTimeout(() => {
+      filterReportSent.current = `${query}|${filter?.kind}|${filter?.value}`;
+      posthog.capture("programme_filtered", {
+        query_length: query.trim().length,
+        filter_kind: filter?.kind ?? null,
+        filter_value: filter?.value ?? null,
+        results: filtered.length,
+        total,
+      });
+    }, 800);
+    return () => clearTimeout(timer);
+  }, [query, filter, filtered.length, total]);
+
   const filterLabel = filter
     ? filter.kind === "institution"
       ? institutions.find((row) => row.id === filter.value)?.name ?? filter.value
@@ -68,7 +87,10 @@ export function ProgrammeExplorer({
         <div className="inline-flex shrink-0 self-start rounded-md border border-stone-line bg-paper p-0.5 text-xs">
           <button
             type="button"
-            onClick={() => setView("papers")}
+            onClick={() => {
+              setView("papers");
+              posthog.capture("programme_view_changed", { view: "papers" });
+            }}
             aria-pressed={view === "papers"}
             className={`rounded px-3 py-1.5 ${view === "papers" ? "bg-navy text-white" : "text-muted hover:text-navy"}`}
           >
@@ -77,7 +99,10 @@ export function ProgrammeExplorer({
           {sessions.length ? (
             <button
               type="button"
-              onClick={() => setView("sessions")}
+              onClick={() => {
+                setView("sessions");
+                posthog.capture("programme_view_changed", { view: "sessions" });
+              }}
               aria-pressed={view === "sessions"}
               className={`rounded px-3 py-1.5 ${view === "sessions" ? "bg-navy text-white" : "text-muted hover:text-navy"}`}
             >

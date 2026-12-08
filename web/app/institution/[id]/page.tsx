@@ -7,9 +7,11 @@ import { countryFlag } from "@/lib/country";
 import { createJelNamer } from "@/lib/jel";
 import {
   getInstitutionPage,
+  getInstitutionPageBundle,
   getInstitutionSeriesCounts,
   getJelDescriptions,
   getSeriesIndex,
+  getSeriesLatestEditions,
 } from "@/lib/data";
 import { institutionKind, kindLabel } from "@/lib/institution";
 import type { JelProfileRow, PaperSearchRow } from "@/lib/types";
@@ -81,38 +83,22 @@ export default async function InstitutionPage({
   const paperOffset = Math.max(0, Number(sp.offset) || 0);
   const PAPER_PAGE = 40;
 
-  // Start the paper query immediately when the path id is already an
-  // institution id; ROR URLs need the page lookup to resolve first.
-  const earlyPaper = /^(inst_|ror_)/.test(id)
-    ? sb.rpc("search_papers", {
-        p_institution_id: id,
-        p_jel_codes: jelFilter ? [jelFilter] : null,
-        p_series_id: seriesFilter,
-        p_q: paperQuery,
-        p_offset: paperOffset,
-        p_limit: PAPER_PAGE,
-      })
-    : Promise.resolve(null);
+  const [bundle, comparePage, seriesRows, descriptions, pickerResult] = await Promise.all([
+    getInstitutionPageBundle(id, jelFilter, seriesFilter, paperQuery, paperOffset, PAPER_PAGE),
+    compareId && compareId !== id ? getInstitutionPage(compareId) : Promise.resolve(null),
+    getSeriesIndex(),
+    getJelDescriptions(),
+    sb
+      .from("mv_institution_summary")
+      .select("institution_id, canonical_name")
+      .order("papers", { ascending: false })
+      .limit(25),
+  ]);
 
-  const [
-    page,
-    comparePage,
-    seriesRows,
-    descriptions,
-    pickerResult,
-    earlyPaperResult,
-  ] = await Promise.all([
-      getInstitutionPage(id),
-      compareId && compareId !== id ? getInstitutionPage(compareId) : Promise.resolve(null),
-      getSeriesIndex(),
-      getJelDescriptions(),
-      sb
-        .from("mv_institution_summary")
-        .select("institution_id, canonical_name")
-        .order("papers", { ascending: false })
-        .limit(25),
-      earlyPaper,
-    ]);
+  const page = bundle?.page ?? null;
+  const papers = bundle?.papers ?? [];
+  const universeSeries = bundle?.series ?? [];
+  const paperTotal = papers.length ? Number(papers[0].total) : 0;
 
   if (!page?.institution) notFound();
 
@@ -123,14 +109,8 @@ export default async function InstitutionPage({
 
   // Resolve each series to its latest edition with a published programme so the
   // breakdown lists conferences (not editions) and links land on a programme.
-  const targetResult = primarySeriesIds.length
-    ? await supabase().rpc("series_latest_edition").in("series_id", primarySeriesIds)
-    : { data: [] };
   const seriesTarget = new Map<string, string>(
-    ((targetResult.data ?? []) as { series_id: string; edition_id: string }[]).map((row) => [
-      row.series_id,
-      row.edition_id,
-    ]),
+    (await getSeriesLatestEditions(primarySeriesIds)).map((row) => [row.series_id, row.edition_id]),
   );
 
   const compareCountRowsPromise =
@@ -160,29 +140,10 @@ export default async function InstitutionPage({
   );
   const compareTotalPapers = compareInst?.papers ?? 0;
 
-  const paperResult =
-    earlyPaperResult ??
-    (await sb.rpc("search_papers", {
-      p_institution_id: inst.institution_id,
-      p_jel_codes: jelFilter ? [jelFilter] : null,
-      p_series_id: seriesFilter,
-      p_q: paperQuery,
-      p_offset: paperOffset,
-      p_limit: PAPER_PAGE,
-    }));
-  const papers = (paperResult.data ?? []) as PaperSearchRow[];
-  const paperTotal = papers.length ? Number(papers[0].total) : 0;
-
-  // The materialised "top conferences" view is capped at 10 series, so it can't
-  // drive a complete "All conferences" filter. Pull every paper once (unfiltered
-  // by series/JEL) to enumerate the institution's full set of series.
-  const universeResult = await sb.rpc("search_papers", {
-    p_institution_id: inst.institution_id,
-    p_limit: 500,
-  });
-  const universeSeriesIds = [
-    ...new Set(((universeResult.data ?? []) as PaperSearchRow[]).map((paper) => paper.series_id)),
-  ];
+  // The materialised "top conferences" view is capped at 10 series, so the
+  // filter facets use every series the institution publishes in (returned with
+  // the page bundle) rather than just the visible page.
+  const universeSeriesIds = [...new Set(universeSeries.map((row) => row.series_id))];
 
   // Dropdown facets built from the institution's FULL profile — every series
   // in which it publishes and every JEL code across all its papers — so the

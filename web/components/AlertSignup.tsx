@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import posthog from "posthog-js";
 import { functionsHeaders, functionsUrl } from "@/lib/urls";
 import type { InstitutionOption, JelOption } from "@/lib/types";
 
@@ -148,7 +149,17 @@ export function AlertSignup({
         throw new Error(body.error ?? `Request failed (${response.status})`);
       }
       setStatus({ kind: "ok", message: "Check your inbox and click the confirmation link." });
+      posthog.capture("alert_signup_submitted", {
+        variant: strip ? "strip" : "card",
+        jels: selectedJels.length,
+        conferences: confs.split(/[,;\s]+/).filter(Boolean).length,
+        has_institution: Boolean(institutionId),
+      });
     } catch (error) {
+      posthog.capture("alert_signup_failed", {
+        variant: strip ? "strip" : "card",
+        error: error instanceof Error ? error.message : "unknown",
+      });
       setStatus({
         kind: "error",
         message: error instanceof Error ? error.message : "Something went wrong.",

@@ -33,3 +33,6 @@ web/.next/
 web/node_modules/
 web/.env*.local
 .next/
+
+# Supabase CLI local state
+supabase/.temp/

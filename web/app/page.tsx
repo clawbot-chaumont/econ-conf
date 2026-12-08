@@ -151,7 +151,7 @@ export default async function HomePage() {
             { label: "Papers", value: stats.papers },
             { label: "Institutions", value: stats.institutions },
             { label: "Conference editions", value: stats.editions },
-            { label: "Fields", value: stats.jelFields },
+            { label: "Research fields", value: stats.jelFields },
           ].map((cell) => (
             <div key={cell.label} className="px-2 py-3 text-center">
               <dd className="metric text-2xl leading-none text-ink tabular-nums">{num(cell.value)}</dd>

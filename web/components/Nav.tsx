@@ -5,6 +5,7 @@ const links = [
   { href: "/institutions", label: "Institutions" },
   { href: "/conferences", label: "Conferences" },
   { href: "/#deadlines", label: "Deadlines" },
+  { href: "/submit", label: "Submit a conference" },
 ];
 
 export function Nav() {

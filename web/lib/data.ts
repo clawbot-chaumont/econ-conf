@@ -3,6 +3,7 @@ import { unstable_cache } from "next/cache";
 import { supabase } from "@/lib/supabase";
 import type {
   ConferencePageData,
+  InstitutionPageBundle,
   InstitutionPageData,
   InstitutionOption,
   InstitutionSeriesCount,
@@ -38,6 +39,12 @@ export const getInstitutionPage = cache(
 );
 
 /** Read-only taxonomy lookups, reused across requests for a short window. */
+/**
+ * Taxonomy lookups are wrapped in `unstable_cache` but NOT in the request-level
+ * `cache`, so client navigations stream them to the client once and reuse the
+ * stable reference afterwards instead of re-sending the whole taxonomy with
+ * every page payload.
+ */
 const jelDescriptionsData = unstable_cache(
   async (): Promise<{ code: string; description: string }[]> => {
     const { data } = await supabase().rpc("get_jel_descriptions");
@@ -69,9 +76,9 @@ const seriesIndexData = unstable_cache(
   { revalidate: REVALIDATE_SECONDS, tags: ["series"] },
 );
 
-export const getJelDescriptions = cache(jelDescriptionsData);
-export const getJelBaseline = cache(jelBaselineData);
-export const getSeriesIndex = cache(seriesIndexData);
+export const getJelDescriptions = jelDescriptionsData;
+export const getJelBaseline = jelBaselineData;
+export const getSeriesIndex = seriesIndexData;
 
 const jelLevel2OptionsData = unstable_cache(
   async (): Promise<JelOption[]> => {
@@ -129,6 +136,47 @@ export async function getInstitutionSeriesCounts(
   });
   return (data ?? []) as InstitutionSeriesCount[];
 }
+
+/**
+ * Full institution page payload (profile + current paper page + every series
+ * the institution publishes in) in one round-trip, so a navigation does not
+ * chain three sequential Supabase calls.
+ */
+const institutionPageBundleData = unstable_cache(
+  async (
+    id: string,
+    jel: string | null,
+    series: string | null,
+    q: string | null,
+    offset: number,
+    limit: number,
+  ): Promise<InstitutionPageBundle | null> => {
+    const { data } = await supabase().rpc("get_institution_page_parallel", {
+      p_id: id,
+      p_jel_codes: jel ? [jel] : null,
+      p_series_id: series,
+      p_q: q,
+      p_offset: offset,
+      p_limit: limit,
+    });
+    return (data as InstitutionPageBundle | null) ?? null;
+  },
+  ["institution-page-bundle"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["institutions"] },
+);
+export const getInstitutionPageBundle = cache(institutionPageBundleData);
+
+/** Series -> latest edition with a published programme, for programme links. */
+const seriesLatestEditions = unstable_cache(
+  async (seriesIds: string[]): Promise<{ series_id: string; edition_id: string }[]> => {
+    if (!seriesIds.length) return [];
+    const { data } = await supabase().rpc("series_latest_edition").in("series_id", seriesIds);
+    return (data ?? []) as { series_id: string; edition_id: string }[];
+  },
+  ["series-latest-editions"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+export const getSeriesLatestEditions = cache(seriesLatestEditions);
 
 /**
  * Per-edition supplementary queries for the conference page. Persisted across

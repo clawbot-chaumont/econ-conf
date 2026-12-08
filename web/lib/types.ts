@@ -151,6 +151,13 @@ export type InstitutionPageData = {
   }[];
 };
 
+/** One round-trip payload for the institution page. */
+export type InstitutionPageBundle = {
+  page: InstitutionPageData | null;
+  papers: PaperSearchRow[];
+  series: InstitutionSeriesCount[];
+};
+
 export type JelBaselineRow = {
   level: "level1" | "level2";
   code: string;

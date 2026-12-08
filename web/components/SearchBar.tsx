@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { isJelCode, normalizeJel } from "@/lib/jel";
+import posthog from "posthog-js";
 import type { Suggestion } from "@/lib/types";
 
 type Mode = "all" | "jel" | "institution" | "conference" | "author";
@@ -87,11 +88,20 @@ const TYPE_LABEL: Record<Suggestion["type"], string> = {
 function goFor(router: ReturnType<typeof useRouter>, query: string, mode: Mode) {
   const q = query.trim();
   if (!q) return;
-  if (mode === "institution") {
+  const destination =
+    mode === "institution"
+      ? "institutions"
+      : mode === "conference"
+        ? "conferences"
+        : mode === "jel" && isJelCode(q)
+          ? "jel"
+          : "search";
+  posthog.capture("search_submitted", { mode, query: q, destination });
+  if (destination === "institutions") {
     router.push(`/institutions?q=${encodeURIComponent(q)}`);
-  } else if (mode === "conference") {
+  } else if (destination === "conferences") {
     router.push(`/conferences?q=${encodeURIComponent(q)}`);
-  } else if (mode === "jel" && isJelCode(q)) {
+  } else if (destination === "jel") {
     router.push(`/jel/${normalizeJel(q)}`);
   } else {
     router.push(`/search?q=${encodeURIComponent(q)}`);
@@ -203,9 +213,15 @@ export function SearchBar() {
     (suggestion: Suggestion) => {
       setOpen(false);
       setValue(suggestion.label);
+      posthog.capture("search_suggestion_selected", {
+        mode,
+        suggestion_type: suggestion.type,
+        label: suggestion.label,
+        href: suggestion.href,
+      });
       router.push(suggestion.href);
     },
-    [router],
+    [router, mode],
   );
 
   function onKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
@@ -249,6 +265,7 @@ export function SearchBar() {
               aria-selected={activeTab}
               onClick={() => {
                 setMode(item.id);
+                posthog.capture("search_mode_changed", { mode: item.id });
                 setValue("");
                 setSuggestions([]);
               }}
@@ -378,7 +395,10 @@ export function SearchBar() {
             ) : null}
             <button
               type="button"
-              onClick={() => starter.run(router)}
+              onClick={() => {
+                posthog.capture("search_example_clicked", { label: starter.label });
+                starter.run(router);
+              }}
               className="group inline-flex items-baseline gap-1 text-muted underline decoration-stone-300 decoration-1 underline-offset-4 transition hover:text-navy hover:decoration-navy"
             >
               {starter.label}

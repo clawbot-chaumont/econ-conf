@@ -297,8 +297,13 @@ export type StatItem = { label: string; value: string; hint?: string; href?: str
 
 /** Compact inline stat ribbon (kicker + big tabular numeral), centered like the JEL metric strip. */
 export function StatRibbon({ items }: { items: StatItem[] }) {
+  const columns = Math.min(items.length, 4);
+  const columnClass =
+    columns === 2 ? "grid-cols-2" : columns === 3 ? "sm:grid-cols-3" : "sm:grid-cols-4";
   return (
-    <dl className="grid grid-cols-2 border-y border-stone-line sm:grid-cols-4 sm:divide-x sm:divide-stone-line">
+    <dl
+      className={`grid grid-cols-2 border-y border-stone-line ${columnClass} sm:divide-x sm:divide-stone-line`}
+    >
       {items.map((item) => {
         const body = (
           <>
