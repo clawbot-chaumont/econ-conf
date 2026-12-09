@@ -83,7 +83,7 @@ export function ScoreInfo({
         <span
           role="tooltip"
           id={id}
-          className="absolute bottom-full left-0 z-50 mb-2 w-72 max-w-[80vw] rounded-lg border border-stone-line bg-paper p-3 text-left shadow-lg"
+          className="absolute bottom-full left-0 z-50 mb-2 w-72 max-w-[calc(100vw-2rem)] rounded-lg border border-stone-line bg-paper p-3 text-left shadow-lg"
         >
           <span className="block font-serif text-sm text-ink">{explanation.title}</span>
           <span className="mt-1.5 block text-[11px] leading-relaxed text-muted">{explanation.method}</span>

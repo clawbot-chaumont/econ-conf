@@ -4,7 +4,16 @@ import { createJelNamer } from "@/lib/jel";
 import { getJelDescriptions } from "@/lib/data";
 import type { Suggestion } from "@/lib/types";
 
-export const dynamic = "force-dynamic";
+// Keep the handler cacheable so the CDN (and Next's relative revalidation) can
+// answer repeated identical queries without reaching Supabase. Dropping
+// `force-dynamic` lets the response-level Cache-Control below take effect; the
+// query string is part of the cache key, so each distinct search is cached
+// separately.
+export const revalidate = 600;
+
+// Autocomplete is read-only and deterministic per query; let the CDN answer
+// repeated identical requests so they never reach Supabase (logging/egress).
+const SUGGEST_CACHE = "public, s-maxage=600, stale-while-revalidate=86400";
 
 type Mode = "all" | "jel" | "institution" | "conference" | "author";
 
@@ -52,7 +61,10 @@ export async function GET(request: Request) {
   const mode = (url.searchParams.get("mode") ?? "all") as Mode;
 
   if (q.length < 2) {
-    return NextResponse.json({ suggestions: [] as Suggestion[] });
+    return NextResponse.json(
+      { suggestions: [] as Suggestion[] },
+      { headers: { "Cache-Control": SUGGEST_CACHE } },
+    );
   }
 
   const allowed = mode === "all" ? null : new Set(MODE_TYPES[mode] ?? []);
@@ -80,7 +92,7 @@ export async function GET(request: Request) {
     console.error("search_entities failed", entitiesResult.error.message);
     return NextResponse.json(
       { suggestions: [] as Suggestion[], error: entitiesResult.error.message },
-      { status: 502 },
+      { status: 502, headers: { "Cache-Control": "no-store" } },
     );
   }
 
@@ -191,5 +203,5 @@ export async function GET(request: Request) {
     suggestions.splice(limit);
   }
 
-  return NextResponse.json({ suggestions });
+  return NextResponse.json({ suggestions }, { headers: { "Cache-Control": SUGGEST_CACHE } });
 }

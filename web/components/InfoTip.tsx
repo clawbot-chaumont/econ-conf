@@ -5,6 +5,11 @@ import type { ReactNode } from "react";
  * accessible (the trigger is a button, so focus shows the same panel as hover).
  * Positioned above the trigger because the metric strip sits near the top of
  * the page; flips to the right on narrow screens where the strip is 2 columns.
+ *
+ * The panel is placed against the nearest positioned ancestor, so callers whose
+ * trigger sits far from the cell edge (e.g. a label that did not wrap) should
+ * wrap the trigger in a `relative` container that spans the cell — the panel
+ * then stays inside the viewport regardless of where the icon lands.
  */
 export function InfoTip({
   label,
@@ -16,7 +21,7 @@ export function InfoTip({
   align?: "left" | "right";
 }) {
   return (
-    <span className="group relative inline-flex align-middle">
+    <span className="group inline-block align-middle">
       <button
         type="button"
         aria-label={label}
@@ -26,7 +31,7 @@ export function InfoTip({
       </button>
       <span
         role="tooltip"
-        className={`pointer-events-none invisible absolute bottom-full z-30 mb-2 w-64 rounded-md border border-stone-line bg-paper p-3 text-left opacity-0 shadow-sm transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 ${
+        className={`pointer-events-none invisible absolute bottom-full z-30 mb-2 w-64 max-w-[calc(100vw-2rem)] rounded-md border border-stone-line bg-paper p-3 text-left opacity-0 shadow-sm transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 ${
           align === "right" ? "right-0" : "left-0"
         }`}
       >

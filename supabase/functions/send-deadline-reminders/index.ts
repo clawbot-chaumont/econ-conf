@@ -4,7 +4,7 @@
 // reminder at most once per (subscriber, conference, year).
 //
 // Protect with x-cron-secret: CRON_SECRET.
-import { corsHeaders, json, preflight } from "../_shared/cors.ts";
+import { forbidden, json, preflight } from "../_shared/cors.ts";
 import { adminClient, publicSiteUrl } from "../_shared/supabase.ts";
 import { sendEmailBatch } from "../_shared/email.ts";
 
@@ -39,10 +39,13 @@ function authorised(req: Request): boolean {
 }
 
 Deno.serve(async (req) => {
+  const blocked = forbidden(req);
+  if (blocked) return blocked;
   const early = preflight(req);
   if (early) return early;
-  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  if (!authorised(req)) return json({ error: "unauthorized" }, 401);
+  const origin = req.headers.get("Origin");
+  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, origin);
+  if (!authorised(req)) return json({ error: "unauthorized" }, 401, origin);
 
   const sb = adminClient();
   const target = new Date(Date.now() + DAYS_AHEAD * 86_400_000)
@@ -55,16 +58,16 @@ Deno.serve(async (req) => {
       "edition_id, series_id, year, city, country, cfp_deadline, start_date, series(name, short_name)",
     )
     .eq("cfp_deadline", target);
-  if (editionError) return json({ error: "editions_failed" }, 500);
+  if (editionError) return json({ error: "editions_failed" }, 500, origin);
 
   const { data: subscribers, error: subscriberError } = await sb
     .from("subscribers")
     .select("id, email, token, subscribed_confs, subscribed_jels")
     .eq("status", "confirmed")
     .limit(50_000);
-  if (subscriberError) return json({ error: "subscribers_failed" }, 500);
+  if (subscriberError) return json({ error: "subscribers_failed" }, 500, origin);
   if (!editions?.length || !subscribers?.length) {
-    return json({ ok: true, target, editions: editions?.length ?? 0, sent: 0 });
+    return json({ ok: true, target, editions: editions?.length ?? 0, sent: 0 }, 200, origin);
   }
 
   const site = publicSiteUrl();
@@ -141,7 +144,7 @@ Deno.serve(async (req) => {
     console.error("batch send failed; releasing claims", error);
     const ids = claimed.map((row) => row.id);
     if (ids.length) await sb.from("alert_logs").delete().in("id", ids);
-    return json({ error: "email_failed" }, 502);
+    return json({ error: "email_failed" }, 502, origin);
   }
 
   return json({
@@ -151,5 +154,5 @@ Deno.serve(async (req) => {
     matched: emailsToSend.length,
     sent: claimed.length,
     skipped_duplicates: emailsToSend.length - claimed.length,
-  });
+  }, 200, origin);
 });

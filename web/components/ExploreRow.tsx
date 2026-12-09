@@ -13,7 +13,7 @@ type ExploreItem = {
 const items: ExploreItem[] = [
   {
     href: "/jel",
-    eyebrow: "Research fields",
+    eyebrow: "Topics",
     title: "Map the field",
     description: "Browse 20 JEL categories and their sub-fields to see where the papers cluster.",
     chips: [
@@ -59,7 +59,7 @@ export function ExploreRow() {
           Go deeper
         </h2>
       </div>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {items.map((item) => (
           <div
             key={item.href}

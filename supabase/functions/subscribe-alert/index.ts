@@ -1,7 +1,8 @@
 // POST /functions/v1/subscribe-alert
 // Double opt-in signup. Verifies Turnstile, stores the subscriber as `pending`
 // with an unguessable token, then sends the confirmation email via Resend.
-import { corsHeaders, json, preflight } from "../_shared/cors.ts";
+import { forbidden, json, preflight } from "../_shared/cors.ts";
+import { allowRequest, clientIp } from "../_shared/rate_limit.ts";
 import { adminClient, functionUrl, publicSiteUrl } from "../_shared/supabase.ts";
 import { escapeHtml, sendEmail, verifyTurnstile } from "../_shared/email.ts";
 
@@ -34,34 +35,48 @@ function stringList(value: unknown, max = 50): string[] {
 }
 
 Deno.serve(async (req) => {
+  const blocked = forbidden(req);
+  if (blocked) return blocked;
   const early = preflight(req);
   if (early) return early;
-  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const origin = req.headers.get("Origin");
+  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, origin);
 
   let body: Body;
   try {
     body = await req.json();
   } catch {
-    return json({ error: "invalid_json" }, 400);
+    return json({ error: "invalid_json" }, 400, origin);
   }
 
   // Honeypot: silently accept but do nothing.
-  if (body.website) return json({ ok: true });
+  if (body.website) return json({ ok: true }, 200, origin);
 
   const email = (body.email ?? "").trim().toLowerCase();
   if (!EMAIL_RE.test(email) || email.length > 320) {
-    return json({ error: "invalid_email" }, 400);
+    return json({ error: "invalid_email" }, 400, origin);
   }
 
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const ip = clientIp(req);
   if (!(await verifyTurnstile(body.turnstile_token, ip))) {
-    return json({ error: "turnstile_failed" }, 403);
+    return json({ error: "turnstile_failed" }, 403, origin);
+  }
+
+  const sb = adminClient();
+
+  // Server-side throttle: 5 signups/min per IP and 3/min per email address.
+  // Caps a solver farm or a leaked Turnstile token; fails open on DB errors.
+  const [ipOk, emailOk] = await Promise.all([
+    allowRequest(sb, `subscribe:ip:${ip}`, 5),
+    allowRequest(sb, `subscribe:email:${email}`, 3),
+  ]);
+  if (!ipOk || !emailOk) {
+    return json({ error: "rate_limited", retry_after: 60 }, 429, origin);
   }
 
   const confs = stringList(body.confs);
   const jels = stringList(body.jels, 3).map((code) => code.trim().toUpperCase().slice(0, 2));
   const token = newToken();
-  const sb = adminClient();
 
   // Validate an optional institution against the public institution table.
   let institutionId: string | null = null;
@@ -84,7 +99,7 @@ Deno.serve(async (req) => {
     .select("id, status")
     .ilike("email", email)
     .maybeSingle();
-  if (lookupError) return json({ error: "lookup_failed" }, 500);
+  if (lookupError) return json({ error: "lookup_failed" }, 500, origin);
 
   if (existing) {
     const { error } = await sb
@@ -101,7 +116,7 @@ Deno.serve(async (req) => {
         token_expires_at: new Date(Date.now() + 30 * 86400000).toISOString(),
       })
       .eq("id", existing.id);
-    if (error) return json({ error: "update_failed" }, 500);
+    if (error) return json({ error: "update_failed" }, 500, origin);
   } else {
     const { error } = await sb.from("subscribers").insert({
       email,
@@ -112,7 +127,7 @@ Deno.serve(async (req) => {
       institution_id: institutionId,
       institution_name: institutionName,
     });
-    if (error) return json({ error: "insert_failed" }, 500);
+    if (error) return json({ error: "insert_failed" }, 500, origin);
   }
 
   const confirmUrl =
@@ -142,8 +157,8 @@ Deno.serve(async (req) => {
     });
   } catch (error) {
     console.error("confirmation email failed", error);
-    return json({ error: "email_failed" }, 502);
+    return json({ error: "email_failed" }, 502, origin);
   }
 
-  return json({ ok: true });
+  return json({ ok: true }, 200, origin);
 });

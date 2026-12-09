@@ -126,13 +126,13 @@ export default async function ConferencesPage({
         title="Conferences"
         description={`${rows.length} conference series, ${upcoming} with an open call. Each row links to the latest edition with a published programme.`}
       >
-        <form action="/conferences" className="flex max-w-xl gap-2">
+        <form action="/conferences" className="flex max-w-xl flex-wrap gap-2">
           <input
             name="q"
             defaultValue={q ?? ""}
             aria-label="Filter conferences"
             placeholder="Filter by name, acronym, city, or country"
-            className={inputClass}
+            className={`${inputClass} min-w-0 flex-1 basis-full sm:basis-auto`}
           />
           <Button>Filter</Button>
           {term ? (

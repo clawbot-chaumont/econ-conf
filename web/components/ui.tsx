@@ -307,7 +307,7 @@ export function StatRibbon({ items }: { items: StatItem[] }) {
       {items.map((item) => {
         const body = (
           <>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">{item.label}</dt>
+            <dt className="font-mono text-[10px] uppercase leading-tight tracking-[0.1em] text-muted sm:tracking-[0.16em]">{item.label}</dt>
             <dd className="metric mt-1 text-3xl leading-none text-ink tabular-nums">
               {item.value}
               {item.hint ? (

@@ -23,9 +23,9 @@ export default async function JelIndexPage() {
   return (
     <div className="space-y-8">
       <PageHeader
-        kicker="Research fields"
-        title="JEL fields"
-        description={`${total.toLocaleString()} classified papers across ${rows.length} top-level JEL categories. Open a field to see its conferences, sub-codes and papers.`}
+        kicker="Topics"
+        title="Topics"
+        description={`${total.toLocaleString()} classified papers across ${rows.length} top-level JEL categories. Open a topic to see its conferences, sub-codes and papers.`}
       />
 
       <section>

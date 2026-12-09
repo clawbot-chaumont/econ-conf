@@ -1,38 +1,41 @@
 // GET/POST /functions/v1/manage-alert?action=confirm|unsubscribe&token=...
 // Handles double opt-in confirmation and one-click unsubscribe (GDPR +
 // List-Unsubscribe-Post). Tokens are validated against the private table.
-import { corsHeaders } from "../_shared/cors.ts";
+import { corsHeadersFor, forbidden } from "../_shared/cors.ts";
 import { adminClient, publicSiteUrl } from "../_shared/supabase.ts";
 import { sendEmail } from "../_shared/email.ts";
 
-function redirect(path: string, status = 302): Response {
+function redirect(path: string, origin: string | null, status = 302): Response {
   const site = publicSiteUrl();
   const location = site ? `${site}${path}` : path;
   return new Response(null, {
     status,
-    headers: { ...corsHeaders, Location: location },
+    headers: { ...corsHeadersFor(origin), Location: location },
   });
 }
 
-function errorPage(message: string, status = 400): Response {
+function errorPage(message: string, origin: string | null, status = 400): Response {
   return new Response(
     `<!doctype html><meta charset="utf-8"><title>EconConf alerts</title>
      <body style="font-family:system-ui;max-width:40rem;margin:4rem auto">
      <h1>${message}</h1><p>If this keeps happening, reply to any EconConf email.</p></body>`,
-    { status, headers: { ...corsHeaders, "Content-Type": "text/html; charset=utf-8" } },
+    { status, headers: { ...corsHeadersFor(origin), "Content-Type": "text/html; charset=utf-8" } },
   );
 }
 
 Deno.serve(async (req) => {
+  const blocked = forbidden(req);
+  if (blocked) return blocked;
+  const origin = req.headers.get("Origin");
   if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: corsHeaders });
+    return new Response("ok", { headers: corsHeadersFor(origin) });
   }
   const url = new URL(req.url);
   const action = url.searchParams.get("action");
   const token = url.searchParams.get("token");
-  if (!token) return errorPage("Missing token");
+  if (!token) return errorPage("Missing token", origin);
   if (action !== "confirm" && action !== "unsubscribe") {
-    return errorPage("Unknown action");
+    return errorPage("Unknown action", origin);
   }
 
   const sb = adminClient();
@@ -41,10 +44,10 @@ Deno.serve(async (req) => {
     .select("id, email, status, token_expires_at")
     .eq("token", token)
     .maybeSingle();
-  if (error) return errorPage("Lookup failed", 500);
-  if (!subscriber) return errorPage("This link is invalid or has expired");
+  if (error) return errorPage("Lookup failed", origin, 500);
+  if (!subscriber) return errorPage("This link is invalid or has expired", origin);
   if (subscriber.token_expires_at && new Date(subscriber.token_expires_at) < new Date()) {
-    return errorPage("This link has expired. Please sign up again.");
+    return errorPage("This link has expired. Please sign up again.", origin);
   }
 
   if (action === "unsubscribe") {
@@ -52,8 +55,8 @@ Deno.serve(async (req) => {
       .from("subscribers")
       .update({ status: "unsubscribed", unsubscribed_at: new Date().toISOString() })
       .eq("id", subscriber.id);
-    if (updateError) return errorPage("Could not unsubscribe", 500);
-    return redirect("/unsubscribed");
+    if (updateError) return errorPage("Could not unsubscribe", origin, 500);
+    return redirect("/unsubscribed", origin);
   }
 
   const wasConfirmed = subscriber.status === "confirmed";
@@ -65,7 +68,7 @@ Deno.serve(async (req) => {
       unsubscribed_at: null,
     })
     .eq("id", subscriber.id);
-  if (updateError) return errorPage("Could not confirm", 500);
+  if (updateError) return errorPage("Could not confirm", origin, 500);
 
   if (!wasConfirmed) {
     const site = publicSiteUrl();
@@ -92,5 +95,5 @@ Deno.serve(async (req) => {
     }
   }
 
-  return redirect("/confirmed");
+  return redirect("/confirmed", origin);
 });

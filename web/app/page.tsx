@@ -155,7 +155,7 @@ export default async function HomePage() {
           ].map((cell) => (
             <div key={cell.label} className="px-2 py-3 text-center">
               <dd className="metric text-2xl leading-none text-ink tabular-nums">{num(cell.value)}</dd>
-              <dt className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-600">
+              <dt className="mt-1 font-mono text-[10px] uppercase tracking-[0.08em] text-slate-600 sm:tracking-[0.14em]">
                 {cell.label}
               </dt>
             </div>

@@ -35,12 +35,37 @@
 
 html {
   color-scheme: light;
+  /* Clip stray horizontal overflow (e.g. hidden tooltip panels) at the root so
+     phones never get a sideways scrollbar. `clip` keeps sticky headers working. */
+  overflow-x: clip;
 }
 
 body {
   background: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  /* iOS Safari: keep body text from resizing when the phone turns landscape. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Safe-area helpers for iOS notch/home indicator and Android gesture bar. */
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* iOS zooms the page when a focused control has text < 16px. Keep form fields
+   at 16px on touch-sized screens so focusing the search or filters does not
+   shift the whole layout. */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
 
 h1, h2, h3, h4 {

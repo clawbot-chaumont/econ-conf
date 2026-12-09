@@ -123,10 +123,10 @@ function PaperRow({
             <AuthorLine paper={paper} />
           </div>
           {hasConference ? (
-            <p className="mt-1 truncate">
+            <p className="mt-1 min-w-0 overflow-hidden">
               <ConferenceLabel paper={paper} />
               {context ? (
-                <span className="ml-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
+                <span className="ml-1.5 hidden font-mono text-[10px] uppercase tracking-[0.1em] text-muted sm:inline">
                   · {context}
                 </span>
               ) : null}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { unstable_cache } from "next/cache";
 import { supabase } from "@/lib/supabase";
 import { getJelDescriptions } from "@/lib/data";
 import { isJelCode, normalizeJel } from "@/lib/jel";
@@ -12,7 +13,44 @@ export const metadata: Metadata = {
   description: "Search economics conference papers by title, author, JEL, institution and conference.",
 };
 
-export const dynamic = "force-dynamic";
+// Search is cached per distinct filter tuple (not per session) so repeated and
+// revalidated loads do not re-hit Supabase. Every filter below goes into the key.
+export const revalidate = 600;
+
+const searchPapersCached = unstable_cache(
+  async (
+    q: string | null,
+    year: number | null,
+    edition: string | null,
+    jelCodes: string[] | null,
+    institutionId: string | null,
+    offset: number,
+    limit: number,
+  ) => {
+    const { data } = await supabase().rpc("search_papers", {
+      p_q: q,
+      p_year: year,
+      p_jel_codes: jelCodes && jelCodes.length ? jelCodes : null,
+      p_institution_id: institutionId,
+      p_edition_id: edition,
+      p_limit: limit,
+      p_offset: offset,
+    });
+    return (data ?? []) as PaperSearchRow[];
+  },
+  ["search-papers"],
+  { revalidate: 600, tags: ["search"] },
+);
+
+const searchEntitiesCached = unstable_cache(
+  async (q: string, limit: number) => {
+    const { data } = await supabase().rpc("search_entities", { p_q: q, p_limit: limit });
+    return (data ?? []) as SearchEntity[];
+  },
+  ["search-entities"],
+  { revalidate: 600, tags: ["search"] },
+);
+
 
 const PAGE_SIZE = 40;
 
@@ -60,8 +98,8 @@ export default async function SearchPage({
 
   const yearsPromise = sb.from("edition").select("year");
   const entitiesPromise = q
-    ? sb.rpc("search_entities", { p_q: q, p_limit: 10 })
-    : Promise.resolve({ data: [] });
+    ? searchEntitiesCached(q, 10)
+    : Promise.resolve([] as SearchEntity[]);
   const editionPromise = edition
     ? sb
         .from("edition")
@@ -88,11 +126,8 @@ export default async function SearchPage({
           (data as { canonical_name?: string } | null)?.canonical_name ?? requestedInstitution,
       };
     }
-    const { data: entities } = await sb.rpc("search_entities", {
-      p_q: requestedInstitution,
-      p_limit: 20,
-    });
-    const candidateIds = ((entities ?? []) as SearchEntity[])
+    const entities = await searchEntitiesCached(requestedInstitution, 20);
+    const candidateIds = entities
       .filter((entity) => entity.entity_type === "institution")
       .slice(0, 10)
       .map((entity) => entity.entity_id);
@@ -113,18 +148,18 @@ export default async function SearchPage({
   })();
 
   const papersPromise = institutionPromise.then((resolved) =>
-    sb.rpc("search_papers", {
-      p_q: q,
-      p_year: year && Number.isFinite(year) ? year : null,
-      p_jel_codes: jelCodes && jelCodes.length ? jelCodes : null,
-      p_institution_id: resolved.id,
-      p_edition_id: edition,
-      p_limit: PAGE_SIZE,
-      p_offset: offset,
-    }),
+    searchPapersCached(
+      q,
+      year && Number.isFinite(year) ? year : null,
+      edition,
+      jelCodes && jelCodes.length ? jelCodes : null,
+      resolved.id,
+      offset,
+      PAGE_SIZE,
+    ),
   );
 
-  const [papersResult, yearsResult, entitiesResult, editionResult, resolvedInstitution, descriptions] =
+  const [papers, yearsResult, entitiesRaw, editionResult, resolvedInstitution, descriptions] =
     await Promise.all([
       papersPromise,
       yearsPromise,
@@ -136,12 +171,11 @@ export default async function SearchPage({
 
   const institutionLabel = resolvedInstitution.label;
 
-  const papers = (papersResult.data ?? []) as PaperSearchRow[];
-  const total = papers.length ? Number(papers[0].total) : 0;
+  const total = papers.length ? Number((papers[0] as PaperSearchRow).total) : 0;
   const years = [...new Set(((yearsResult.data ?? []) as { year: number }[]).map((row) => row.year))].sort(
     (a, b) => b - a,
   );
-  const entities = ((entitiesResult.data ?? []) as SearchEntity[]).filter(
+  const entities = entitiesRaw.filter(
     (entity) => entity.entity_type !== "jel" || (isJelCode(entity.entity_id) && entity.entity_id.length <= 2),
   );
 

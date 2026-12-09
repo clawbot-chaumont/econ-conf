@@ -14,6 +14,8 @@ export type RankedBarItem = {
   tooltip?: string;
   /** Optional link target; renders the row as a clickable block. */
   href?: string;
+  /** Optional peer-institution value drawn as a second terracotta bar. */
+  compare?: { value: number; formattedValue: string };
 };
 
 export type RankedBarListScale = "max" | "percent";
@@ -36,6 +38,8 @@ export function RankedBarList({
   maxItems = 10,
   empty = "No data.",
   headerAction,
+  compareLabel,
+  primaryLabel,
 }: {
   title: string;
   subtitle: string;
@@ -46,9 +50,17 @@ export function RankedBarList({
   empty?: string;
   /** Optional control placed in the title row (e.g. a filter chip). */
   headerAction?: ReactNode;
+  /** Name of the peer institution; enables the compare legend + second bars. */
+  compareLabel?: string;
+  /** Name of this institution, shown beside the navy swatch in the legend. */
+  primaryLabel?: string;
 }) {
   const visible = items.slice(0, maxItems);
-  const maxValue = Math.max(1, ...visible.map((item) => Math.abs(item.value)));
+  const hasCompare = Boolean(compareLabel) && visible.some((item) => item.compare);
+  const maxValue = Math.max(
+    1,
+    ...visible.map((item) => Math.max(Math.abs(item.value), Math.abs(item.compare?.value ?? 0))),
+  );
 
   const width = (value: number): string => {
     const magnitude = Math.abs(value);
@@ -78,11 +90,32 @@ export function RankedBarList({
         ) : null}
       </div>
 
+      {/* Row 3 — compare legend (only when a peer institution is supplied). */}
+      {hasCompare ? (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="inline-block h-2 w-3 rounded-sm bg-navy" aria-hidden />
+            <span className="truncate">{primaryLabel ?? "This institution"}</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="inline-block h-2 w-3 rounded-sm bg-terracotta" aria-hidden />
+            <span className="truncate">{compareLabel}</span>
+          </span>
+        </div>
+      ) : null}
+
       {visible.length ? (
         <ol className="pt-1">
           {visible.map((item) => {
             const numeric = (
-              <span className="metric shrink-0 text-right text-xs text-muted">{item.formattedValue}</span>
+              <span className="metric shrink-0 text-right text-xs text-muted">
+                {item.formattedValue}
+                {hasCompare ? (
+                  <span className="mt-0.5 block text-[10px] text-terracotta">
+                    {item.compare?.formattedValue ?? "0"}
+                  </span>
+                ) : null}
+              </span>
             );
             const content = (
               <>
@@ -106,6 +139,17 @@ export function RankedBarList({
                     style={{ width: width(item.value) }}
                   />
                 </div>
+                {hasCompare ? (
+                  <div
+                    className="mt-[3px] h-[4px] w-full overflow-hidden rounded-[1px] bg-track"
+                    aria-hidden
+                  >
+                    <div
+                      className="h-full bg-terracotta transition-colors group-hover:bg-terracotta-strong"
+                      style={{ width: width(item.compare?.value ?? 0) }}
+                    />
+                  </div>
+                ) : null}
               </>
             );
             const tooltip = item.tooltip ?? item.label;
@@ -152,7 +196,7 @@ export function FocusGrid({
 }) {
   return (
     <section
-      className={`grid gap-x-10 gap-y-8 border-t border-stone-line pt-8 lg:grid-cols-2 lg:gap-y-0 lg:divide-x lg:divide-stone-line ${className}`}
+      className={`grid grid-cols-1 gap-x-10 gap-y-8 border-t border-stone-line pt-8 lg:grid-cols-2 lg:gap-y-0 lg:divide-x lg:divide-stone-line ${className}`}
     >
       <div className="lg:pr-8">{left}</div>
       <div className="border-t border-stone-line pt-8 lg:border-t-0 lg:pl-8 lg:pt-0">{right}</div>

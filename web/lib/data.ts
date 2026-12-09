@@ -125,17 +125,23 @@ const institutionOptionsData = unstable_cache(
 export const getJelLevel2Options = cache(jelLevel2OptionsData);
 export const getInstitutionOptions = cache(institutionOptionsData);
 
-export async function getInstitutionSeriesCounts(
-  institutionIds: string[],
-  seriesIds: string[],
-): Promise<InstitutionSeriesCount[]> {
-  if (!institutionIds.length || !seriesIds.length) return [];
-  const { data } = await supabase().rpc("get_institution_series_counts", {
-    p_institution_ids: institutionIds,
-    p_series_ids: seriesIds,
-  });
-  return (data ?? []) as InstitutionSeriesCount[];
-}
+const institutionSeriesCountsData = unstable_cache(
+  async (
+    institutionIds: string[],
+    seriesIds: string[],
+  ): Promise<InstitutionSeriesCount[]> => {
+    if (!institutionIds.length || !seriesIds.length) return [];
+    const { data } = await supabase().rpc("get_institution_series_counts", {
+      p_institution_ids: institutionIds,
+      p_series_ids: seriesIds,
+    });
+    return (data ?? []) as InstitutionSeriesCount[];
+  },
+  ["institution-series-counts"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["institutions"] },
+);
+
+export const getInstitutionSeriesCounts = cache(institutionSeriesCountsData);
 
 /**
  * Full institution page payload (profile + current paper page + every series

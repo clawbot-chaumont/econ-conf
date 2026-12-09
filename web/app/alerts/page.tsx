@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
 import { getInstitutionOptions, getJelLevel2Options } from "@/lib/data";
 import { AlertSignup } from "@/components/AlertSignup";
+import { ALERTS_ENABLED } from "@/lib/features";
 
 export const metadata: Metadata = {
   title: "Deadline alerts",
@@ -22,6 +23,27 @@ export default async function AlertsPage({
 }: {
   searchParams: Promise<SearchParams>;
 }) {
+  // Feature gated: while alerts are not live, the page must be inert even if a
+  // visitor navigates to /alerts directly. Nothing is fetched or submitted.
+  if (!ALERTS_ENABLED) {
+    return (
+      <div className="mx-auto max-w-2xl space-y-4 py-16 text-center">
+        <h1 className="text-2xl text-ink">Deadline alerts aren&apos;t available yet</h1>
+        <p className="text-muted">
+          This feature is not live. In the meantime, browse{" "}
+          <Link href="/#deadlines" className="text-navy hover:underline">
+            upcoming deadlines
+          </Link>{" "}
+          or{" "}
+          <Link href="/jel" className="text-navy hover:underline">
+            explore JEL topics
+          </Link>
+          .
+        </p>
+      </div>
+    );
+  }
+
   const sp = await searchParams;
   const jels = splitList(sp.jels ?? sp.q).map((code) => code.toUpperCase());
   const series = splitList(sp.series ?? sp.confs).map((code) => code.trim());
@@ -95,7 +117,7 @@ export default async function AlertsPage({
           </Link>{" "}
           or{" "}
           <Link href="/jel" className="text-navy hover:underline">
-            explore JEL fields
+            explore JEL topics
           </Link>
           .
         </p>

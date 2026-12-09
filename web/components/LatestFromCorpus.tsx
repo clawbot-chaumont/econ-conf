@@ -56,7 +56,7 @@ export function LatestFromCorpus({ cards }: { cards: CorpusCard[] }) {
         </Link>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {cards.map((card) => {
           const barRows: RankedBarRow[] = card.top_institutions.slice(0, 4).map((row) => ({
             key: row.institution_id,

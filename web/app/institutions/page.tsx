@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
 import type { InstitutionSummary, SearchEntity } from "@/lib/types";
 import { institutionKind, kindLabel } from "@/lib/institution";
-import { countryFlag } from "@/lib/country";
+import { CountryFlag } from "@/components/CountryFlag";
 import {
   Button,
   HairlineBar,
@@ -68,13 +68,13 @@ export default async function InstitutionsPage({
         title="Who is doing the research"
         description={`Affiliations across ${institutions.length} institutions`}
       >
-        <form action="/institutions" className="flex max-w-xl gap-2">
+        <form action="/institutions" className="flex max-w-xl flex-wrap gap-2">
           <input
             name="q"
             defaultValue={q ?? ""}
             aria-label="Search institutions"
             placeholder="e.g. London School of Economics, Federal Reserve, IMF"
-            className={inputClass}
+            className={`${inputClass} min-w-0 flex-1 basis-full sm:basis-auto`}
           />
           <Button>Search</Button>
           {term ? (
@@ -122,11 +122,7 @@ export default async function InstitutionsPage({
                   <td className="hidden px-4 py-3 text-muted md:table-cell">
                     {row.country ? (
                       <span className="inline-flex items-center gap-1.5">
-                        {countryFlag(row.country) ? (
-                          <span aria-hidden className="text-base leading-none">
-                            {countryFlag(row.country)}
-                          </span>
-                        ) : null}
+                        <CountryFlag country={row.country} width={18} />
                         {row.country}
                       </span>
                     ) : (

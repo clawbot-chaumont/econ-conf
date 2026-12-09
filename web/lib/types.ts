@@ -140,7 +140,9 @@ export type InstitutionPageData = {
     share_of_institution: number;
   }[];
   jel_profile: JelProfileRow[];
-  recent_papers: {
+  // No longer returned by get_institution_page (the list comes from `papers`);
+  // kept optional so older cached payloads still type-check.
+  recent_papers?: {
     paper_id: string;
     paper_title: string;
     edition_id: string;

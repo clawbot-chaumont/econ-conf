@@ -3,7 +3,7 @@ import React from "https://esm.sh/react@18.3.1";
 // Renders a 1200x630 social card on demand and lets the CDN cache it for 7
 // days, so we never pre-generate thousands of static PNGs.
 import { ImageResponse } from "https://deno.land/x/og_edge@0.0.4/mod.ts";
-import { corsHeaders } from "../_shared/cors.ts";
+import { corsHeadersFor, forbidden } from "../_shared/cors.ts";
 import { adminClient } from "../_shared/supabase.ts";
 
 const CACHE = "public, max-age=604800, s-maxage=604800, immutable";
@@ -76,6 +76,10 @@ async function buildCard(type: string, id: string): Promise<Card | null> {
 }
 
 Deno.serve(async (req) => {
+  const blocked = forbidden(req);
+  if (blocked) return blocked;
+  const origin = req.headers.get("Origin");
+  const corsHeaders = corsHeadersFor(origin);
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   const url = new URL(req.url);
   const type = url.searchParams.get("type") ?? "";

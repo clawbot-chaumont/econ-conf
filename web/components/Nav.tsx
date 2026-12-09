@@ -1,26 +1,31 @@
 import Link from "next/link";
 
-const links = [
-  { href: "/jel", label: "Research fields" },
+/** Primary sections. Shared with `BottomNav` so labels never drift apart. */
+export const PRIMARY_LINKS = [
+  { href: "/jel", label: "Topics" },
   { href: "/institutions", label: "Institutions" },
   { href: "/conferences", label: "Conferences" },
   { href: "/#deadlines", label: "Deadlines" },
-  { href: "/submit", label: "Submit a conference" },
-];
+] as const;
 
+/**
+ * Top bar with the primary sections. On phones the section links move to the
+ * fixed `BottomNav` (thumb reach, platform convention) and only the wordmark
+ * stays here, so the header never wraps or overflows a narrow screen.
+ */
 export function Nav() {
   return (
-    <header className="sticky top-0 z-20 border-b border-stone-line bg-canvas/90 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-baseline justify-between gap-y-2 px-5 py-4">
-        <Link href="/" className="flex items-baseline gap-2">
+    <header className="sticky top-0 z-20 border-b border-stone-line bg-canvas/90 pt-safe backdrop-blur">
+      <div className="mx-auto flex w-full max-w-6xl items-baseline justify-between gap-y-2 px-4 py-3 sm:px-5 md:flex-wrap md:py-4">
+        <Link href="/" className="flex min-w-0 items-baseline gap-2">
           <span className="font-serif text-xl font-semibold tracking-tight text-ink">EconWIP</span>
-          <span className="hidden font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:inline">
+          <span className="hidden truncate font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:inline">
             Economics Work in Progress
           </span>
         </Link>
-        <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
-          {links.map((link) => (
-            <Link key={link.href} href={link.href} className="hover:text-navy">
+        <nav aria-label="Primary" className="hidden items-center gap-x-5 text-sm text-muted md:flex">
+          {PRIMARY_LINKS.map((link) => (
+            <Link key={link.href} href={link.href} className="whitespace-nowrap hover:text-navy">
               {link.label}
             </Link>
           ))}

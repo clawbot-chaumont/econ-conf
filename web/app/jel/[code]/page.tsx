@@ -79,13 +79,13 @@ export default async function JelPage({
   const paperOffset = Math.max(0, Number(sp.offset) || 0);
   const PAPER_PAGE = 40;
 
-  const [descriptions, subcodeResult, conferenceResult, institutionResult, institutionAllResult, paperResult] =
+  const [descriptions, subcodeResult, conferenceResult, institutionResult, paperResult] =
     await Promise.all([
       getJelDescriptions(),
       sb.rpc("get_jel_subcodes", { p_code: selected }),
       sb.rpc("get_jel_conferences", { p_code: selected, p_limit: 100 }),
-      sb.rpc("get_jel_institutions", { p_code: selected, p_limit: 15 }),
-      // Full institution list for the papers filter dropdown (not just top 15).
+      // One call at the larger limit; the top-15 ranking is sliced from it below.
+      // Fetching it twice (15 and 500) doubled the heaviest JEL query per load.
       sb.rpc("get_jel_institutions", { p_code: selected, p_limit: 500 }),
       sb.rpc("search_papers", {
         p_jel_codes: [selected],
@@ -110,7 +110,8 @@ export default async function JelPage({
   const papers = (paperResult.data ?? []) as PaperSearchRow[];
   const totalPapers = papers.length ? Number(papers[0].total) : 0;
 
-  const jelInstitutions = (institutionResult.data ?? []) as JelInstitutionRow[];
+  const allInstitutions = (institutionResult.data ?? []) as JelInstitutionRow[];
+  const jelInstitutions = allInstitutions.slice(0, 15);
   const institutionItems: RankedBarItem[] = jelInstitutions.map((row) => ({
     id: row.institution_id,
     label: row.canonical_name,
@@ -176,7 +177,6 @@ export default async function JelPage({
 
   // Server-driven facets for the papers ledger. Options come from the FULL set
   // for this JEL code (every edition, every institution), not the current page.
-  const allInstitutions = (institutionAllResult.data ?? []) as JelInstitutionRow[];
   const institutionOptions = [...allInstitutions]
     .sort((a, b) => a.canonical_name.localeCompare(b.canonical_name))
     .map((row) => ({ value: row.institution_id, label: row.canonical_name }));
@@ -207,7 +207,7 @@ export default async function JelPage({
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },
-            { label: "Research fields", href: "/jel" },
+            { label: "Topics", href: "/jel" },
             ...(() => {
               const hierarchy =
                 selected.length === 1
@@ -249,9 +249,14 @@ export default async function JelPage({
             { label: "Papers", value: totalPapers, unit: "tagged" },
             { label: "Conferences", value: allConferences.length, unit: "editions" },
             { label: "Institutions", value: jelInstitutions.length, unit: "presenting" },
-          ].map((cell) => (
-            <div key={cell.label} className="px-4 py-4 sm:px-5">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">{cell.label}</dt>
+          ].map((cell, index) => (
+            <div
+              key={cell.label}
+              className={`min-w-0 px-4 py-4 sm:px-5 ${
+                index === 2 ? "col-span-2 border-t border-stone-line sm:col-span-1 sm:border-t-0" : ""
+              }`}
+            >
+              <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted sm:tracking-[0.16em]">{cell.label}</dt>
               <dd className="metric mt-1 text-3xl leading-none text-ink tabular-nums">
                 {cell.value.toLocaleString()}
                 <span className="ml-1.5 align-baseline text-xs font-normal text-muted">{cell.unit}</span>

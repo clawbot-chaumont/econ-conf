@@ -51,5 +51,21 @@ npm start
 
 - RPCs are `SECURITY INVOKER`; they rely on `anon` having `SELECT` on the
   academic tables. Do not revoke those grants.
+- **Read API:** the academic dataset is public; `anon` can read the base tables
+  and RPCs from any client (the anon key is public). Direct reads of the `mv_*`
+  aggregates are also open. This is intentional: the data is public and there is
+  no write path exposed to `anon`.
+- **Write surface:** the public write endpoints (`subscribe-alert`,
+  `submit-correction`) enforce origin CORS (`supabase/functions/_shared/cors.ts`,
+  allowing `econwip.eu`, localhost and the `*-fkjdhks-projects.vercel.app`
+  preview origins), Cloudflare Turnstile, a honeypot, and a server-side
+  per-IP/per-email rate limit (`rate_limits` / `bump_rate_limit`, migration
+  `0040`). Only `service_role` can insert into `subscribers` /
+  `correction_requests`.
+- `0033` (origin-gating the READ API via RLS) is written but **not applied**: it
+  would break the `SECURITY INVOKER` RPCs and direct `mv_*` reads. Apply it only
+  together with converting those RPCs to `SECURITY DEFINER`.
+- Vercel SSR requests carry no `Origin` and are treated as server-to-server;
+  server-side functions may add extra origins with `ALLOWED_ORIGINS`.
 - Rebuild the `mv_*` views (and `mv_search_entities`) after a data reload:
   `REFRESH MATERIALIZED VIEW <name>;`

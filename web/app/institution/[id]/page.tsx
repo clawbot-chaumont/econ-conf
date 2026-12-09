@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
 import { pct } from "@/lib/format";
-import { countryFlag } from "@/lib/country";
+import { CountryFlag } from "@/components/CountryFlag";
 import { createJelNamer } from "@/lib/jel";
 import {
   getInstitutionPage,
@@ -204,10 +204,11 @@ export default async function InstitutionPage({
     const comparePapers = compareCounts.get(`${compareInst?.institution_id}:${row.series_id}`) ?? 0;
     const fullName = seriesName(row.series_id);
     const valueLabel = `${row.papers.toLocaleString()} (${pct(row.share_of_institution)})`;
+    const compareValueLabel = compareTotalPapers
+      ? `${comparePapers.toLocaleString()} (${pct(comparePapers / compareTotalPapers)})`
+      : comparePapers.toLocaleString();
     const compareLabel = compareInst
-      ? `vs ${compareInst.canonical_name}: ${comparePapers.toLocaleString()}${
-          compareTotalPapers ? ` (${pct(comparePapers / compareTotalPapers)})` : ""
-        }`
+      ? `vs ${compareInst.canonical_name}: ${compareValueLabel}`
       : undefined;
     return {
       id: row.series_id,
@@ -216,6 +217,7 @@ export default async function InstitutionPage({
       formattedValue: valueLabel,
       href: `/conference/${seriesTarget.get(row.series_id) ?? row.series_id}`,
       tooltip: compareLabel ? `${fullName} · ${valueLabel} · ${compareLabel}` : `${fullName} · ${valueLabel}`,
+      compare: compareInst ? { value: comparePapers, formattedValue: compareValueLabel } : undefined,
     };
   });
 
@@ -223,7 +225,8 @@ export default async function InstitutionPage({
     const compareShare = compareLetters?.get(row.letter)?.share;
     const letterName = nameFor(row.letter);
     const valueLabel = pct(row.share);
-    const compareLabel = compareInst ? `vs ${compareInst.canonical_name}: ${pct(compareShare ?? 0)}` : undefined;
+    const compareValueLabel = pct(compareShare ?? 0);
+    const compareLabel = compareInst ? `vs ${compareInst.canonical_name}: ${compareValueLabel}` : undefined;
     return {
       id: row.letter,
       code: row.letter,
@@ -232,6 +235,7 @@ export default async function InstitutionPage({
       formattedValue: valueLabel,
       href: pageHref({ jel: row.letter === jelFilter ? undefined : row.letter }),
       tooltip: `${letterName ?? `JEL ${row.letter}`} · ${valueLabel}${compareLabel ? ` · ${compareLabel}` : ""}`,
+      compare: compareInst ? { value: compareShare ?? 0, formattedValue: compareValueLabel } : undefined,
     };
   });
 
@@ -251,7 +255,6 @@ export default async function InstitutionPage({
   }
 
   const kind = institutionKind(inst.canonical_name);
-  const flag = countryFlag(inst.country);
   const compareOptions = ((pickerResult.data ?? []) as { institution_id: string; canonical_name: string }[])
     .filter((row) => row.institution_id !== inst.institution_id);
 
@@ -268,15 +271,11 @@ export default async function InstitutionPage({
 
         <div>
           <Kicker>{kindLabel(kind)}</Kicker>
-          <h1 className="mt-1 font-serif text-4xl leading-tight text-ink sm:text-5xl">
+          <h1 className="mt-1 text-balance font-serif text-4xl leading-tight text-ink sm:text-5xl">
             {inst.canonical_name}
           </h1>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">
-            {flag ? (
-              <span aria-hidden className="text-base leading-none">
-                {flag}
-              </span>
-            ) : null}
+            <CountryFlag country={inst.country} width={20} />
             {inst.country ?? "Country unknown"}
           </p>
         </div>
@@ -316,14 +315,14 @@ export default async function InstitutionPage({
               vs {compareInst.canonical_name} <span aria-hidden>×</span>
             </Link>
           ) : null}
-          <form method="get" action={`/institution/${inst.institution_id}`} className="flex items-center gap-1.5">
+          <form method="get" action={`/institution/${inst.institution_id}`} className="flex max-w-full flex-wrap items-center gap-1.5">
             {jelFilter ? <input type="hidden" name="jel" value={jelFilter} /> : null}
             {seriesFilter ? <input type="hidden" name="series" value={seriesFilter} /> : null}
             <select
               name="compare"
               aria-label="Compare with another institution"
               defaultValue={compareId ?? ""}
-              className={selectClass}
+              className={`${selectClass} min-w-0 max-w-full flex-1 sm:flex-none`}
             >
               <option value="">Compare with another institution…</option>
               {compareOptions.map((row) => (
@@ -347,6 +346,8 @@ export default async function InstitutionPage({
             scaleMode="max"
             maxItems={10}
             empty="No conference appearances recorded."
+            compareLabel={compareInst?.canonical_name}
+            primaryLabel={inst.canonical_name}
           />
         }
         right={
@@ -359,6 +360,8 @@ export default async function InstitutionPage({
               scaleMode="max"
               maxItems={10}
               empty="No classified papers yet."
+              compareLabel={compareInst?.canonical_name}
+              primaryLabel={inst.canonical_name}
             />
             {inst.papers < 15 ? (
               <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">

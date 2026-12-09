@@ -1,7 +1,10 @@
 /**
  * Country flag helpers. Institution countries come from ROR as plain English
  * names (e.g. "The Netherlands", "DR Congo", "Türkiye"), so we map them to
- * ISO 3166-1 alpha-2 codes and render the emoji regional-indicator flag.
+ * ISO 3166-1 alpha-2 codes and render a flag image from a CDN. Images are used
+ * instead of Unicode regional-indicator emoji because Windows/Edge cannot
+ * compose emoji flags (no color flag glyph font), so they would show as stray
+ * letters or tofu boxes.
  */
 
 const COUNTRY_ISO: Record<string, string> = {
@@ -116,9 +119,18 @@ const COUNTRY_ISO: Record<string, string> = {
   zambia: "ZM",
 };
 
-export function countryFlag(country: string | null | undefined): string | null {
+export function countryIso(country: string | null | undefined): string | null {
   if (!country) return null;
-  const iso = COUNTRY_ISO[country.trim().toLowerCase()];
+  return COUNTRY_ISO[country.trim().toLowerCase()] ?? null;
+}
+
+/**
+ * Small, cacheable flag image for a country name (e.g. "germany" -> DE).
+ * Returns `null` when the country has no ISO mapping so callers can skip it.
+ * flagcdn serves lightweight SVGs that render identically on every platform.
+ */
+export function countryFlagUrl(country: string | null | undefined, width = 40): string | null {
+  const iso = countryIso(country);
   if (!iso) return null;
-  return iso.replace(/./g, (char) => String.fromCodePoint(0x1f1e6 + char.charCodeAt(0) - 65));
+  return `https://flagcdn.com/w${width}/${iso.toLowerCase()}.png`;
 }

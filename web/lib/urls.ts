@@ -7,9 +7,13 @@ export const functionsUrl = (name: string) =>
   `${(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/$/, "")}/functions/v1/${name}`;
 
 /**
- * Headers required to invoke an Edge Function from the browser. The anon key
- * is public (already shipped to the client) and satisfies the gateway JWT
- * check; each function still validates its own inputs and secrets.
+ * Headers required to invoke an Edge Function from the browser.
+ *
+ * This is the ONLY place the public anon key is still used client-side. The
+ * Supabase gateway requires a JWT `apikey` header even to reach Edge Functions.
+ * The anon role has ALL table/view/RPC grants revoked (migration 0041), so this
+ * key is "powerless" for the database — it can only reach the Edge Functions,
+ * which validate their own inputs/secrets server-side. Reads never use it.
  */
 export const functionsHeaders = (): Record<string, string> => {
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";

@@ -48,18 +48,18 @@ function MetricCell({
   const explainer = score?.info ?? info;
   const barInfo = score?.info ?? bar?.info;
   return (
-    <div className="flex flex-col px-4 py-4 sm:px-5">
-      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">{kicker}</p>
+    <div className="flex min-w-0 flex-col px-4 py-4 sm:px-5">
+      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted sm:tracking-[0.16em]">{kicker}</p>
       <div className="mt-1.5 flex items-baseline gap-2">
         <span className="metric text-3xl leading-none text-ink tabular-nums">
           {primary === null ? "–" : primary.toLocaleString()}
         </span>
-        <span className="text-xs text-muted">{unit}</span>
+        <span className="min-w-0 truncate text-xs text-muted">{unit}</span>
       </div>
       {barLabel ? (
         <>
-          <div className="mt-2 flex items-baseline justify-between gap-1.5">
-            <span className="flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+          <div className="relative mt-2 flex flex-wrap items-baseline justify-between gap-x-1.5 gap-y-0.5">
+            <span className="flex min-w-0 items-center gap-1 font-mono text-[11px] uppercase leading-tight tracking-[0.1em] text-muted">
               {barLabel}
               {barInfo ? (
                 <InfoTip label={`How ${barLabel} is measured`} align={infoAlign}>
@@ -139,6 +139,9 @@ export function MetricStrip({
         kicker="Institutions"
         primary={openness.inst_n}
         unit={openness.inst_n === 1 ? "institution" : "institutions"}
+        // Right-hand column: anchor the explainer to the right so it never
+        // overflows the viewport on phones (the 2×2 grid puts it at the edge).
+        infoAlign="right"
         score={{
           label: "Openness",
           value: openness.institutional_openness,
@@ -161,6 +164,7 @@ export function MetricStrip({
         kicker="Research fields"
         primary={openness.jel_n}
         unit="JEL sub-fields"
+        infoAlign="right"
         score={{
           label: "Diversity",
           value: openness.jel_diversity,

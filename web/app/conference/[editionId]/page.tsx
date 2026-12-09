@@ -293,7 +293,7 @@ export default async function ConferencePage({
         </>
       )}
 
-      <div className="grid gap-8 border-t border-stone-line pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:divide-x lg:divide-stone-line">
+      <div className="grid grid-cols-1 gap-8 border-t border-stone-line pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:divide-x lg:divide-stone-line">
         <div className="lg:pr-8">
           <CfpTimeline edition={edition} previous={page.previous_edition} />
         </div>
@@ -396,7 +396,7 @@ function EditionStatus({
       <h2 id="edition-status" className="font-serif text-2xl text-ink">
         Edition status
       </h2>
-      <div className="mt-3 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-3">
+      <div className="mt-3 grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-3">
         {facts.map((fact) => (
           <div key={fact.label}>
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">{fact.label}</p>
