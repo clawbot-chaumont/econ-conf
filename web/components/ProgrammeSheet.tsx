@@ -211,6 +211,7 @@ export function ProgrammeSheet({
   title = "Papers",
   meta,
   showConference = false,
+  pending = false,
 }: {
   descriptions: { code: string; description: string }[];
   papers: PaperSearchRow[];
@@ -229,6 +230,8 @@ export function ProgrammeSheet({
   meta?: string;
   /** Show each paper's conference as a link; disable on a conference page. */
   showConference?: boolean;
+  /** Dim the rows while a new filter result is loading. */
+  pending?: boolean;
 }) {
   const [expandState, setExpandState] = useState<{ key: string | undefined; expanded: boolean }>({
     key: resetKey,
@@ -272,7 +275,7 @@ export function ProgrammeSheet({
         </div>
         {/* Research bar: proportion of the on-record papers visible in this list. */}
         <div
-          className="mt-2 h-[3px] w-full rounded-[1px] bg-track"
+          className={`mt-2 h-[3px] w-full rounded-[1px] bg-track transition-opacity ${pending ? "animate-pulse" : ""}`}
           role="img"
           aria-label={`${papers.length.toLocaleString()} of ${total.toLocaleString()} papers shown`}
         >
@@ -288,7 +291,7 @@ export function ProgrammeSheet({
           {emptyMessage ?? (filter ? "No papers match this filter." : "No papers recorded for this edition.")}
         </p>
       ) : showFlat ? (
-        <>
+        <div className={`transition-opacity ${pending ? "pointer-events-none opacity-50" : ""}`}>
           <ol className="divide-y divide-stone-100">
             {flatVisible.map((paper) => (
               <PaperRow key={paper.paper_id} paper={paper} nameFor={nameFor} showConference={showConference} />
@@ -300,9 +303,9 @@ export function ProgrammeSheet({
             expanded={expanded}
             onToggle={toggleExpanded}
           />
-        </>
+        </div>
       ) : (
-        <div className="divide-y divide-stone-line">
+        <div className={`divide-y divide-stone-line transition-opacity ${pending ? "pointer-events-none opacity-50" : ""}`}>
           {sessions.map((session) => {
             const rows = papers.filter((paper) => (paper.session_name || "") === session.name);
             return (

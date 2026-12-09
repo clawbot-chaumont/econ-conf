@@ -15,8 +15,8 @@ import type {
 import type { RankedBarItem } from "@/components/RankedBarList";
 import { FocusGrid, RankedBarList } from "@/components/RankedBarList";
 import type { ActiveFilter } from "@/components/PaperList";
-import { PaperFilterForm, type PaperFilterFacet } from "@/components/PaperFilterForm";
-import { ProgrammeSheet } from "@/components/ProgrammeSheet";
+import type { PaperFilterFacet } from "@/components/PaperFilterForm";
+import { PaperFilters } from "@/components/PaperFilters";
 import {
   Breadcrumb,
   Chip,
@@ -394,30 +394,18 @@ export default async function JelPage({
           </div>
         ) : null}
 
-        <PaperFilterForm
-          action={`/jel/${pathCode}`}
+        <PaperFilters
+          scope={{ kind: "jel", code: pathCode }}
+          initialPapers={papers}
+          initialTitle={selectedName ? `${pathCode} · ${selectedName}` : pathCode}
+          descriptions={descriptions}
+          facets={paperFacets}
           values={{
             q: paperQuery ?? undefined,
             institution: institutionFilter ?? undefined,
             conference: conference ?? undefined,
           }}
-          facets={paperFacets}
-          preserve={{
-            sub: sub ?? undefined,
-            metric: metric === "share" ? "share" : undefined,
-            small: includeSmall ? "1" : undefined,
-          }}
-          resetHref={`/jel/${pathCode}`}
-        />
-
-        <ProgrammeSheet
-          papers={papers}
-          sessions={[]}
-          view="papers"
-          filter={null}
-          onClear={`/jel/${pathCode}`}
-          total={totalPapers}
-          descriptions={descriptions}
+          basePath={`/jel/${pathCode}`}
           showConference
           emptyMessage={
             conference

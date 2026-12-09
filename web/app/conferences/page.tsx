@@ -25,7 +25,7 @@ type EditionRow = {
   cfp_deadline: string | null;
   cfp_status: string | null;
   cfp_verified_at: string | null;
-  series: { name: string; short_name: string }[] | null;
+  series: { name: string; short_name: string } | null;
 };
 
 /**
@@ -76,7 +76,7 @@ export default async function ConferencesPage({
 
   const groups = new Map<string, SeriesGroup>();
   for (const edition of editions as unknown as EditionRow[]) {
-    const series = edition.series?.[0] ?? null;
+    const series = edition.series ?? null;
     const group =
       groups.get(edition.series_id) ??
       ({

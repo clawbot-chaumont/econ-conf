@@ -49,6 +49,9 @@ export function Footer() {
               <Link href="/#deadlines" className="hover:text-navy">
                 Deadlines
               </Link>
+              <Link href="/methodology" className="hover:text-navy">
+                Methodology
+              </Link>
             </nav>
           </div>
         </div>

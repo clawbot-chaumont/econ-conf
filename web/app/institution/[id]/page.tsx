@@ -18,8 +18,8 @@ import type { JelProfileRow, PaperSearchRow } from "@/lib/types";
 import type { RankedBarItem } from "@/components/RankedBarList";
 import { FocusGrid, RankedBarList } from "@/components/RankedBarList";
 import type { ActiveFilter } from "@/components/PaperList";
-import { PaperFilterForm, type PaperFilterFacet } from "@/components/PaperFilterForm";
-import { ProgrammeSheet } from "@/components/ProgrammeSheet";
+import type { PaperFilterFacet } from "@/components/PaperFilterForm";
+import { PaperFilters } from "@/components/PaperFilters";
 import {
   Breadcrumb,
   Button,
@@ -397,22 +397,14 @@ export default async function InstitutionPage({
           </div>
         ) : null}
 
-        <PaperFilterForm
-          action={papersPath}
-          values={{ q: paperQuery ?? undefined, series: seriesFilter ?? undefined, jel: jelFilter ?? undefined }}
-          facets={paperFacets}
-          preserve={{ compare: compareInst ? compareId ?? undefined : undefined }}
-          resetHref={papersPath}
-        />
-
-        <ProgrammeSheet
-          papers={papers}
-          sessions={[]}
-          view="papers"
-          filter={null}
-          onClear={papersPath}
-          total={paperTotal}
+        <PaperFilters
+          scope={{ kind: "institution", id: inst.institution_id }}
+          initialPapers={papers}
+          initialTitle="Papers"
           descriptions={descriptions}
+          facets={paperFacets}
+          values={{ q: paperQuery ?? undefined, series: seriesFilter ?? undefined, jel: jelFilter ?? undefined }}
+          basePath={papersPath}
           showConference
           emptyMessage="No papers match these filters."
         />

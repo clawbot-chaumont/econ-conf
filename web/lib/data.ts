@@ -10,6 +10,7 @@ import type {
   InstitutionSeriesCount,
   JelBaselineRow,
   JelOption,
+  PaperSearchRow,
 } from "@/lib/types";
 import { createJelNamer } from "@/lib/jel";
 
@@ -180,6 +181,61 @@ const institutionPageBundleData = unstable_cache(
   { revalidate: REVALIDATE_SECONDS, tags: ["institutions"] },
 );
 export const getInstitutionPageBundle = cache(institutionPageBundleData);
+
+/**
+ * The institution's paper rows for one filter tuple. Shared by the page render
+ * and the server action that re-renders only the ProgrammeSheet on Apply/Reset,
+ * so both paths read the same cached result.
+ */
+const institutionPapersData = unstable_cache(
+  async (
+    id: string,
+    jel: string | null,
+    series: string | null,
+    q: string | null,
+    offset: number,
+    limit: number,
+  ): Promise<PaperSearchRow[]> => {
+    const { data } = await supabase().rpc("get_institution_page_parallel", {
+      p_id: id,
+      p_jel_codes: jel ? [jel] : null,
+      p_series_id: series,
+      p_q: q,
+      p_offset: offset,
+      p_limit: limit,
+    });
+    const bundle = (data as InstitutionPageBundle | null) ?? null;
+    return bundle?.papers ?? [];
+  },
+  ["institution-papers"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["institutions"] },
+);
+export const getInstitutionPapers = cache(institutionPapersData);
+
+/** Paper rows for a JEL code and filter tuple; see {@link getInstitutionPapers}. */
+const jelPapersData = unstable_cache(
+  async (
+    code: string,
+    editionId: string | null,
+    institutionId: string | null,
+    q: string | null,
+    offset: number,
+    limit: number,
+  ): Promise<PaperSearchRow[]> => {
+    const { data } = await supabase().rpc("search_papers", {
+      p_jel_codes: [code],
+      p_edition_id: editionId,
+      p_institution_id: institutionId,
+      p_q: q,
+      p_offset: offset,
+      p_limit: limit,
+    });
+    return (data ?? []) as PaperSearchRow[];
+  },
+  ["jel-papers"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+export const getJelPapers = cache(jelPapersData);
 
 /** Series -> latest edition with a published programme, for programme links. */
 const seriesLatestEditions = unstable_cache(
