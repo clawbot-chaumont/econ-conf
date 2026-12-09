@@ -171,10 +171,10 @@ def test_sync_real_registry_loads_all_registered_editions(db_path: Path, repo_ro
         )
         series_count = connection.execute("SELECT COUNT(*) FROM series").fetchone()[0]
         edition_count = connection.execute("SELECT COUNT(*) FROM edition").fetchone()[0]
-        assert series_count == 55
-        assert edition_count == 88
-        assert stats["series_inserted"] == 55
-        assert stats["editions_inserted"] == 88
+        assert series_count == 56
+        assert edition_count == 89
+        assert stats["series_inserted"] == 56
+        assert stats["editions_inserted"] == 89
         assert (
             connection.execute("PRAGMA foreign_key_check").fetchall() == []
         )

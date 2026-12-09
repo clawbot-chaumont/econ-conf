@@ -232,6 +232,12 @@ CREATE INDEX IF NOT EXISTS session_edition_idx ON session (edition_id);
 CREATE INDEX IF NOT EXISTS paper_jel_paper_idx ON paper_jel (paper_id);
 CREATE INDEX IF NOT EXISTS paper_jel_code_idx ON paper_jel (code);
 CREATE INDEX IF NOT EXISTS paper_jel_supersedes_idx ON paper_jel (supersedes);
+-- Text search: trigram indexes so `ILIKE '%q%'` / similarity() use the index
+-- instead of scanning paper / paper_author on every search (free-tier budget).
+CREATE INDEX IF NOT EXISTS paper_title_trgm
+    ON paper USING gin (title gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS paper_author_name_trgm
+    ON paper_author USING gin (author_name_raw gin_trgm_ops);
 -- Extra link needed by the live drill-down queries (author drawer, compare).
 CREATE INDEX IF NOT EXISTS paper_session_edition_idx ON session (edition_id, session_id);
 
@@ -394,6 +400,21 @@ FROM edition e JOIN series se ON se.series_id = e.series_id;
 -- Pre-computed aggregates (ADR-030). Refresh with REFRESH MATERIALIZED VIEW.
 -- JEL level-1 is the letter, level-2 is letter || first digit.
 
+-- "Current" (not superseded) JEL rows, materialised and indexed so the hot
+-- drill-down RPCs (search_papers, get_jel_subcodes) do index lookups instead of
+-- re-running the anti-join per row. Same definition as v_current_paper_jel.
+CREATE MATERIALIZED VIEW IF NOT EXISTS mv_current_paper_jel AS
+SELECT pj.* FROM paper_jel pj
+WHERE NOT EXISTS (
+    SELECT 1 FROM paper_jel newer WHERE newer.supersedes = pj.paper_jel_id
+);
+CREATE UNIQUE INDEX IF NOT EXISTS mv_current_paper_jel_pk
+    ON mv_current_paper_jel (paper_jel_id);
+CREATE INDEX IF NOT EXISTS mv_current_paper_jel_paper_idx
+    ON mv_current_paper_jel (paper_id);
+CREATE INDEX IF NOT EXISTS mv_current_paper_jel_code_idx
+    ON mv_current_paper_jel (code);
+
 CREATE MATERIALIZED VIEW IF NOT EXISTS mv_paper_facts AS
 SELECT
     p.paper_id, s.edition_id, e.series_id, e.year,
@@ -407,6 +428,11 @@ JOIN edition e ON e.edition_id = s.edition_id
 LEFT JOIN v_current_paper_jel j ON j.paper_id = p.paper_id;
 CREATE UNIQUE INDEX IF NOT EXISTS mv_paper_facts_pk ON mv_paper_facts (paper_id);
 CREATE INDEX IF NOT EXISTS mv_paper_facts_conf ON mv_paper_facts (edition_id);
+-- JEL dimensions: let the JEL ranking RPCs range-scan instead of seq-scanning.
+CREATE INDEX IF NOT EXISTS mv_paper_facts_jel_letter ON mv_paper_facts (jel_letter);
+CREATE INDEX IF NOT EXISTS mv_paper_facts_jel_level2 ON mv_paper_facts (jel_level2);
+CREATE INDEX IF NOT EXISTS mv_paper_facts_jel_code ON mv_paper_facts (jel_code);
+CREATE INDEX IF NOT EXISTS mv_paper_facts_year ON mv_paper_facts (year);
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS mv_paper_institutions AS
 SELECT DISTINCT pa.paper_id, am.institution_id
@@ -525,7 +551,7 @@ GRANT SELECT ON v_approved_match, v_institution_papers, v_institution_aliases,
 GRANT SELECT ON mv_global_jel_baseline, mv_institution_summary,
     mv_institution_top_conferences, mv_institution_jel_profile, mv_conference_summary,
     mv_conference_top_institutions, mv_conference_jel_profile, mv_jel_by_conference,
-    mv_paper_facts, mv_paper_institutions TO econconf_readonly;
+    mv_paper_facts, mv_paper_institutions, mv_current_paper_jel TO econconf_readonly;
 
 
 -- Materialised aggregates are rebuilt by the pipeline, not the website.

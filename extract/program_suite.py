@@ -235,6 +235,21 @@ CONFERENCES: dict[str, dict] = {
         "program_type": "html_dom",
         "folder": "cmrc2026",
     },
+    "iwhw-2026": {
+        "conference_id": "iwhw-2026",
+        "name": "IWH-CIREQ-GW Macroeconometric Workshop",
+        "short_name": "IWHGW",
+        "year": 2026,
+        "start_date": "2026-12-08",
+        "end_date": "2026-12-09",
+        "location": "Halle (Saale), Germany",
+        "source_url": (
+            "https://www.iwh-halle.de/fileadmin/user_upload/events/workshops/2026/"
+            "IWH-CIREQ-GW/Programm.pdf"
+        ),
+        "program_type": "pdf_programme",
+        "folder": "iwhw2026",
+    },
 }
 
 _MONTHS = {
@@ -2580,6 +2595,184 @@ def parse_cmrc(conf: dict, path: Path) -> list[Session]:
     return sessions
 
 
+_IWH_DAY = re.compile(
+    rf"^(?:{_WEEKDAYS}),?\s+([A-Za-z]+)\s+(\d{{1,2}}),?\s+(\d{{4}})$"
+)
+_IWH_HEADER = re.compile(r"^\d+(?:st|nd|rd|th)\s+IWH-CIREQ-GW\b", re.IGNORECASE)
+_IWH_SESSION = re.compile(r"^Session\s+[A-Z]\d+:")
+_IWH_CELL = re.compile(r"^(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})$")
+_IWH_LOGISTICS = {
+    "registration and snacks", "coffee break", "lunch", "dinner", "reception",
+}
+
+
+def _iwh_person(text: str) -> Author:
+    text = _clean(text).strip(" ,;")
+    text = text.rstrip(",").strip()
+    text = re.sub(r"\s*\([^)]*\)\s*$", "", text)
+    return Author(name=text, institutions=[], is_presenter=False, raw=text)
+
+
+def _iwh_affiliations(text: str) -> list[str]:
+    text = _clean(text).strip()
+    text = re.sub(r"^(?:Discussant|Chair)\s*:\s*", "", text, flags=re.IGNORECASE)
+    match = re.match(r"^(.*?)\s*\(([^()]*)\)\s*$", text)
+    if match:
+        name = _clean(match.group(1))
+        institutions = _insts(match.group(2))
+    elif "," in text:
+        name, _, rest = text.partition(",")
+        name = _clean(name)
+        institutions = [_clean(rest.strip(" .;,"))] if rest.strip(" .;,") else []
+    else:
+        name, institutions = _clean(text), []
+    return [name, *institutions]
+
+
+_IWH_NAME_LINE = re.compile(
+    r"^(?:[A-ZÀ-Ý][^(),]*?\s*\([^()]+\)\s*,?\s*)+$"
+)
+_IWH_NOISE = re.compile(
+    r"^(?:Halle Institute for Economic Research|Member of the Leibniz Association|"
+    r"Kleine Maerkerstrasse|Conference venue:|Conference language:|Contact:|Tel\b|"
+    r"Macro-Workshop@|Scientific committee:|Registration:|You can register|"
+    r"Information for participants|Please note:)"
+)
+_IWH_PERSON = re.compile(r"([^(),]*?)\s*\(([^()]+)\)")
+
+
+def _iwh_name_line(line: str) -> bool:
+    line = _clean(line)
+    if not _IWH_NAME_LINE.match(line) or re.search(r"\d", line):
+        return False
+    return all(
+        _is_name_text(name.strip(" ,;"))
+        for name, _inst in _IWH_PERSON.findall(line)
+    )
+
+
+def _iwh_join(fragments: list[str]) -> str:
+    text = ""
+    for fragment in fragments:
+        if not text:
+            text = fragment
+        elif text.endswith("-"):
+            if fragment[:1].islower():
+                text = f"{text[:-1]}{fragment}"
+            else:
+                text = f"{text}{fragment}"
+        else:
+            text = f"{text} {fragment}"
+    return _clean(text)
+
+
+def _iwh_presenters(line: str) -> list[Author]:
+    authors: list[Author] = []
+    for chunk in _split_top_level(_clean(line)):
+        chunk = chunk.strip(" ,;")
+        if not chunk:
+            continue
+        parsed = _iwh_affiliations(chunk)
+        name, *institutions = parsed
+        authors.append(
+            Author(name=name, institutions=institutions, is_presenter=True, raw=chunk)
+        )
+    return authors
+
+
+def parse_iwhw(conf: dict, lines: list[str]) -> list[Session]:
+    sessions: list[Session] = []
+    day: str | None = conf["start_date"]
+    current: Session | None = None
+    mode: str | None = None
+    buffer: list[str] = []
+    times: tuple[str | None, str | None] = (None, None)
+
+    def flush_all() -> None:
+        nonlocal mode
+        buffer.clear()
+        mode = None
+
+    for line in lines:
+        if _IWH_NOISE.match(line):
+            continue
+        if _IWH_HEADER.match(line):
+            flush_all()
+            current = None
+            continue
+        day_match = _IWH_DAY.match(line)
+        if day_match:
+            flush_all()
+            month = _MONTHS.get(day_match.group(1).casefold())
+            if month:
+                day = (
+                    f"{int(day_match.group(3)):04d}-{month:02d}-"
+                    f"{int(day_match.group(2)):02d}"
+                )
+            current = None
+            continue
+        cell = _IWH_CELL.match(line)
+        if cell:
+            flush_all()
+            times = (cell.group(1), cell.group(2))
+            continue
+        if _IWH_SESSION.match(line):
+            flush_all()
+            current = _session(conf, sessions, line, day)
+            mode = "title"
+            continue
+        if line.casefold().startswith("chair:"):
+            flush_all()
+            if current is not None:
+                parsed = _iwh_affiliations(line)
+                if parsed:
+                    name, *institutions = parsed
+                    current.chair = Author(
+                        name=name, institutions=institutions, is_presenter=False, raw=line
+                    )
+            continue
+        if line.casefold().startswith("discussant:"):
+            buffer.clear()
+            mode = None
+            raw = _clean(line.split(":", 1)[1])
+            if current is not None and current.papers and raw:
+                parsed = _iwh_affiliations(raw)
+                name, *institutions = parsed
+                current.papers[-1].discussant = Author(
+                    name=name, institutions=institutions, is_presenter=False, raw=raw
+                )
+            continue
+        if line.casefold() in _IWH_LOGISTICS:
+            flush_all()
+            current = None
+            continue
+        if line.casefold().startswith("poster session"):
+            flush_all()
+            title = _clean(re.sub(r":\s*$", "", line))
+            current = _session(conf, sessions, title, day)
+            mode = "paper"
+            continue
+        if current is None:
+            if mode is None and times[0] is not None:
+                current = _session(conf, sessions, line, day)
+                mode = "paper"
+            continue
+        if mode == "title":
+            current.title = _iwh_join([current.title, line])
+            continue
+        if mode is None:
+            mode = "paper"
+        if _iwh_name_line(line):
+            title = _iwh_join(buffer)
+            buffer.clear()
+            if title:
+                _add_paper(current, _paper(conf, title, _iwh_presenters(line), *times))
+            continue
+        buffer.append(line)
+    flush_all()
+    return _finalize(sessions)
+
+
 PARSERS = {
     "bde-2026": parse_bde,
     "cesee-2026": parse_cesee,
@@ -2597,11 +2790,12 @@ PARSERS = {
     "swcfi-2026": parse_swcfi,
     "cmrc-2026": parse_cmrc,
     "snbgruv-2025": parse_snbgruv,
+    "iwhw-2026": parse_iwhw,
 }
 
 PDF_EDITIONS = {
     "bde-2026", "cesee-2026", "dnbarc-2026", "nbb-2026", "suerf-2026",
-    "ec2-2025", "scficf-2026", "snbgruv-2025",
+    "ec2-2025", "scficf-2026", "snbgruv-2025", "iwhw-2026",
 }
 
 

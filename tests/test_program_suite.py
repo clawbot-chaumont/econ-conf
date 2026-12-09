@@ -10,12 +10,15 @@ from extract.program_suite import (
     _archived_pdf,
     _author_line,
     _authors,
+    _merge_wrapped,
+    _pdf_lines,
     _person_line,
     _range,
     parse_cmrc,
     parse_ec2,
     parse_edition,
     parse_eep,
+    parse_iwhw,
     parse_scficf,
     parse_snbgruv,
     parse_swcfi,
@@ -301,6 +304,43 @@ def test_snbgruv_reads_panels_sessions_and_keynotes():
     assert panel.chair.name == "Andréa M. Maechler"
     assert len(panel.papers[0].authors) == 4
     assert sessions[3].chair.name == "Frank Smets"
+    assert validate_sessions(sessions) == []
+
+
+def test_iwhw_reads_sessions_keynotes_posters_and_discussants():
+    conf = CONFERENCES["iwhw-2026"]
+    path = _archived_pdf(Path("data/raw/iwhw-2026"), conf["source_url"])
+    lines = _merge_wrapped(_pdf_lines(path))
+    sessions = parse_iwhw(conf, lines)
+    titles = [session.title for session in sessions]
+    assert titles == [
+        "Session A1: Production Networks and Sectoral Dynamics in the Euro Area",
+        "Keynote Lecture",
+        "Session A2: Monetary Policy Shocks: External Instruments and Macroeconomic Effects",
+        "Keynote Lecture",
+        "Session B1: Inflation Drivers: Sectoral Shocks and Expectations",
+        "Session B2: Global Risks: Climate and Geopolitics",
+        (
+            "Session B3: Advances in Structural VARs: Identification Restrictions and "
+            "Transmission Channels"
+        ),
+        "Poster Session I",
+        "Poster Session II",
+    ]
+    assert sum(len(session.papers) for session in sessions) == 36
+    papers = [paper for session in sessions for paper in session.papers]
+    news = next(p for p in papers if p.title.startswith("Between Weak and Contaminated"))
+    assert news.title.endswith("Imperfect Instruments")
+    assert news.authors[0].name == "Étienne Latulippe"
+    assert news.authors[0].institutions == ["University of British Columbia"]
+    assert news.discussant.name == "Kenneth M. Rich"
+    assert (news.start, news.end) == ("17:00", "18:45")
+    assert sessions[0].chair.name == "Katja Heinisch"
+    poster_two = sessions[8].papers[7]
+    assert [author.name for author in poster_two.authors] == [
+        "Julius Ferenczffy",
+        "Katja Heinisch",
+    ]
     assert validate_sessions(sessions) == []
 
 

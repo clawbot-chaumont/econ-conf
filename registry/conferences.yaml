@@ -42,7 +42,7 @@ vocabulary:
   - unknown
 series:
 - id: 3cmfi
-  name: Third International Conference on the Climate-Macro-Finance Interface
+  name: International Conference on the Climate-Macro-Finance Interface
   short_name: 3CMFI
   aliases: []
   editions:
@@ -255,12 +255,13 @@ series:
       program_publication: null
     source_family: sciencesconf
     last_scanned_at: null
+    program_pdf_url: https://drive.uca.fr/f/af1e47423c0f4c42a1ca/
     legacy:
       folder: affi2026
       scraper_type: sciencesconf
-      scraper_script: null
+      scraper_script: data/conferences/affi2026/parser_affi.py
       scraper_url: https://affi2026.sciencesconf.org/
-      program_json_url: https://drive.google.com/file/d/11qp5ksmqwntjwqyqSWqzHfcugrdVm12r/view
+      program_json_url: https://drive.uca.fr/f/af1e47423c0f4c42a1ca/
       program_scraped: true
       published_json: data/conferences/affi2026/published/data.json
   - id: affi-2027
@@ -1056,6 +1057,31 @@ series:
       registration_deadline: null
       program_publication: null
     source_family: static_html
+    last_scanned_at: null
+- id: iwhw
+  name: IWH-CIREQ-GW Macroeconometric Workshop
+  short_name: IWHGW
+  aliases: []
+  notes: "27th edition: 'Identifying Macroeconomic Dynamics: Advances in VAR Methods and Applications'. Organised by the Halle Institute for Economic Research (IWH), CIREQ (Universite de Montreal) and the German Economic Association (GW)."
+  editions:
+  - id: iwhw-2026
+    year: 2026
+    status: discovered
+    program_url: https://www.iwh-halle.de/fileadmin/user_upload/events/workshops/2026/IWH-CIREQ-GW/Programm.pdf
+    website_url: https://www.iwh-halle.de/ueber-das-iwh/veranstaltungen/detail/27th-iwh-cireq-gw-macroeconometric-workshop-identifying-macroeconomic-dynamics-advances-in-var-methods-and-applications
+    host_institution: Halle Institute for Economic Research (IWH) / CIREQ / German Economic Association (GW)
+    location:
+      city: Halle (Saale)
+      country: Germany
+    dates:
+      start: '2026-12-08'
+      end: '2026-12-09'
+    administrative:
+      submission_deadline: '2026-09-30'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: pdf
     last_scanned_at: null
 - id: ifabs
   name: International Finance and Banking Society (IFABS) Annual Conference

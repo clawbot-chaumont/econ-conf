@@ -23,6 +23,8 @@ export type Edition = {
   program_url: string | null;
   website_url: string | null;
   host_institution: string | null;
+  /** Most recent refresh of this edition's data (scan, capture or extraction). */
+  last_updated: string | null;
 };
 
 /** Lightweight record of a prior edition, used to estimate unannounced dates. */

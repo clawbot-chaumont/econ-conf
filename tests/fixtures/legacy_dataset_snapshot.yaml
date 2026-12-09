@@ -21,24 +21,28 @@
 # Updated 2026-12-07: SNB-FRB-BIS GRUV 2025 added as a new series and extracted by
 #   extract/program_suite.py (8 sessions, 12 papers, 30 participants); this is the
 #   deliberate addition of a new edition, not an accidental dataset change.
+# Updated 2026-12-09: RFILB 2026 republished from the archived 2026 programme with
+#   per-author affiliations (16 sessions, 49 papers, 119 participants, up from
+#   71 with only one matched institution); IWHW 2026 extracted by
+#   extract/program_suite.py and added as a new series.
 # See docs/decisions.md ADR-012: this detects accidental dataset changes; it is
 # not a quality target and must never be edited to make a test pass.
-published_editions: 58
+published_editions: 59
 empty_editions:
 - efa2026
 - essfm2026
 - sea2026
 totals:
-  sessions: 2661
-  papers: 9733
-  participants: 18777
-  empty_sessions: 190
+  sessions: 2669
+  papers: 9771
+  participants: 18869
+  empty_sessions: 189
   papers_without_authors: 478
   papers_without_title: 0
   participants_without_name: 0
-  participants_without_institution: 1729
-  participants_two_affiliations: 2270
-  participants_multi_affiliation: 3122
+  participants_without_institution: 1676
+  participants_two_affiliations: 2278
+  participants_multi_affiliation: 3131
   duplicate_person_ids: 5
 pilots:
   authors_in_at_least_two_conferences: 59

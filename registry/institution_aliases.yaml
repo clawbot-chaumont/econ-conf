@@ -21,6 +21,7 @@ aliases:
   HEC: https://ror.org/0423jsj19           # HEC Paris
   CEPR: https://ror.org/04jzmdh37          # Centre for Economic Policy Research (London)
   INSEAD: https://ror.org/00ghzk478        # INSEAD (France)
+  IAB: https://ror.org/02qcqwf93           # Institut für Arbeitsmarkt- und Berufsforschung
 
   # Common programme variants and school/unit names, all mapped to their ROR parent.
   "Columbia Business School": https://ror.org/00hj8s172

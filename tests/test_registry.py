@@ -26,8 +26,8 @@ PILOTS = {
     "eea-2026": {"folder": "eea2026", "family": "static_html"},
 }
 KNOWN_MISSING_FOLDERS: set[str] = set()
-EXPECTED_SERIES = 55
-EXPECTED_EDITIONS = 88
+EXPECTED_SERIES = 56
+EXPECTED_EDITIONS = 89
 EXPECTED_FOLDERS_ON_DISK = 54
 
 EDITION_REQUIRED = {
@@ -44,7 +44,7 @@ EDITION_REQUIRED = {
     "last_scanned_at",
     "legacy",
 }
-EDITION_OPTIONAL = {"pilot", "series_id", "series_name", "short_name", "aliases"}
+EDITION_OPTIONAL = {"pilot", "series_id", "series_name", "short_name", "aliases", "program_pdf_url"}
 # Editions registered ahead of collection (e.g. a future year) have no legacy capture yet.
 SERIES_REQUIRED = {"id", "name", "short_name", "aliases", "editions"}
 SERIES_OPTIONAL = {"notes"}

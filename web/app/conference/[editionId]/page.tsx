@@ -249,6 +249,14 @@ export default async function ConferencePage({
                 </a>
               </>
             ) : null}
+            {edition.last_updated ? (
+              <>
+                <span className="text-stone-400">·</span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+                  Data last updated {fmtDate(edition.last_updated)}
+                </span>
+              </>
+            ) : null}
           </p>
         </div>
       </header>

@@ -35,14 +35,16 @@ eea:
   clean_multi_affiliation_records: 53
 # Updated 2026-12-06 after RES 2026 authors were recovered from Oxford Abstracts
 # (ADR-012 baseline update).
+# Updated 2026-12-09: RFILB 2026 republished with per-author affiliations and
+# IWHW 2026 added (ADR-012 baseline update).
 dataset:
-  participants: 18777
-  single_affiliation: 13926
-  two_affiliation_records: 2270
-  clean_two_affiliation_records: 1949
-  multi_affiliation_records: 3122
-  false_split_records: 463
-  clean_multi_affiliation_records: 2659
+  participants: 18869
+  single_affiliation: 14062
+  two_affiliation_records: 2278
+  clean_two_affiliation_records: 1955
+  multi_affiliation_records: 3131
+  false_split_records: 465
+  clean_multi_affiliation_records: 2666
 examples:
 - name: Abhijit Tagade
   edition: aea

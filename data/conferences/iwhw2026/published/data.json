@@ -1,0 +1,1670 @@
+{
+  "conference": {
+    "name": "IWH-CIREQ-GW Macroeconometric Workshop",
+    "short_name": "IWHGW",
+    "year": 2026,
+    "start_date": "2026-12-08",
+    "end_date": "2026-12-09",
+    "location": "Halle (Saale), Germany",
+    "conference_id": "iwhw-2026"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-09T21:22:29.341318+00:00",
+    "source_url": "https://www.iwh-halle.de/fileadmin/user_upload/events/workshops/2026/IWH-CIREQ-GW/Programm.pdf",
+    "program_available": true,
+    "program_type": "pdf_programme",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.program_suite",
+      "extractor_version": "0.1.0",
+      "sessions": 9,
+      "papers": 36,
+      "participants": 44,
+      "affiliation_coverage": 1.0
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "Session A1: Production Networks and Sectoral Dynamics in the Euro Area",
+      "papers": [
+        {
+          "title": "Supply Chain Disruptions and Sectoral Cycles in the Euro Area",
+          "authors": [
+            "Robert Lehmann"
+          ],
+          "author_ids": [
+            "person_c50797fd656cea065047"
+          ],
+          "author_institutions": {
+            "Robert Lehmann": [
+              "ifo Institute Munich"
+            ]
+          },
+          "presenter": "Robert Lehmann",
+          "discussant": "Boreum Kwak",
+          "discussant_institutions": [
+            "Soongsil University"
+          ],
+          "paper_id": "paper_8f61d814f6a3792b219a",
+          "time": "13:40 - 14:50"
+        },
+        {
+          "title": "Sectoral Employment Dynamics in the Euro Area: A Labour-IO-BVAR Approach",
+          "authors": [
+            "Claudio Lissona"
+          ],
+          "author_ids": [
+            "person_d4d6090e560388d1440c"
+          ],
+          "author_institutions": {
+            "Claudio Lissona": [
+              "European Central Bank"
+            ]
+          },
+          "presenter": "Claudio Lissona",
+          "discussant": "Robert Lehmann",
+          "discussant_institutions": [
+            "ifo Institute Munich"
+          ],
+          "paper_id": "paper_2df7c25be5554ab416e5",
+          "time": "13:40 - 14:50"
+        }
+      ],
+      "chair": "Katja Heinisch",
+      "chair_institutions": [
+        "IWH"
+      ],
+      "date": "2026-12-08",
+      "time": "13:40 - 14:50",
+      "room": null,
+      "venue": null,
+      "session_id": "session_1d40d71745e30e7429bb"
+    },
+    {
+      "session_title": "Keynote Lecture",
+      "papers": [
+        {
+          "title": "Reassessing Proxy-based Identification of Multiple Monetary Policy Shocks for the Euro Area, the US, and the UK",
+          "authors": [
+            "Martin Bruns"
+          ],
+          "author_ids": [
+            "person_842eca934e64c31cd765"
+          ],
+          "author_institutions": {
+            "Martin Bruns": [
+              "University of St Andrews"
+            ]
+          },
+          "presenter": "Martin Bruns",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_ed02776291e8bec9e553",
+          "time": "15:10 - 16:10"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "15:10 - 16:10",
+      "room": null,
+      "venue": null,
+      "session_id": "session_e5c9ff09a6ee7ee32898"
+    },
+    {
+      "session_title": "Session A2: Monetary Policy Shocks: External Instruments and Macroeconomic Effects",
+      "papers": [
+        {
+          "title": "Between Weak and Contaminated: Identifying Monetary Policy Shocks with Imperfect Instruments",
+          "authors": [
+            "Étienne Latulippe"
+          ],
+          "author_ids": [
+            "person_6c4e10201728a43622d7"
+          ],
+          "author_institutions": {
+            "Étienne Latulippe": [
+              "University of British Columbia"
+            ]
+          },
+          "presenter": "Étienne Latulippe",
+          "discussant": "Kenneth M. Rich",
+          "discussant_institutions": [
+            "University of Mississippi"
+          ],
+          "paper_id": "paper_cf1a64f1a4487931e16b",
+          "time": "17:00 - 18:45"
+        },
+        {
+          "title": "Monetary Policy and Financial Uncertainty: LP-IV versus Proxy-SVAR with High-Dimensional Data",
+          "authors": [
+            "Alessia Paccagnini"
+          ],
+          "author_ids": [
+            "person_d0892008c749f0e7bed0"
+          ],
+          "author_institutions": {
+            "Alessia Paccagnini": [
+              "University College Dublin"
+            ]
+          },
+          "presenter": "Alessia Paccagnini",
+          "discussant": "Gregor von Schweinitz",
+          "discussant_institutions": [
+            "Corvinus University of Budapest",
+            "IWH"
+          ],
+          "paper_id": "paper_d5d1cf66e855c11a0711",
+          "time": "17:00 - 18:45"
+        },
+        {
+          "title": "Do Monetary Policy Shocks Affect the Neutral Rate of Interest?",
+          "authors": [
+            "Luis Uzeda"
+          ],
+          "author_ids": [
+            "person_aab872fc878e6668f72c"
+          ],
+          "author_institutions": {
+            "Luis Uzeda": [
+              "Bank of Canada"
+            ]
+          },
+          "presenter": "Luis Uzeda",
+          "discussant": "Alessia Paccagnini",
+          "discussant_institutions": [
+            "University College Dublin"
+          ],
+          "paper_id": "paper_2f7730e75deed60f0eb9",
+          "time": "17:00 - 18:45"
+        }
+      ],
+      "chair": "Boreum Kwak",
+      "chair_institutions": [
+        "Soongsil University"
+      ],
+      "date": "2026-12-08",
+      "time": "17:00 - 18:45",
+      "room": null,
+      "venue": null,
+      "session_id": "session_0079616e8283edb11495"
+    },
+    {
+      "session_title": "Keynote Lecture",
+      "papers": [
+        {
+          "title": "Weak Instrument Bias in Impulse Response Estimators",
+          "authors": [
+            "Daniel J. Lewis"
+          ],
+          "author_ids": [
+            "person_7e6e56f39f194759caea"
+          ],
+          "author_institutions": {
+            "Daniel J. Lewis": [
+              "University College London"
+            ]
+          },
+          "presenter": "Daniel J. Lewis",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_f68405010b7abbcbeeeb",
+          "time": "09:00 - 10:00"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-09",
+      "time": "09:00 - 10:00",
+      "room": null,
+      "venue": null,
+      "session_id": "session_81f1497e37670af6e4a4"
+    },
+    {
+      "session_title": "Session B1: Inflation Drivers: Sectoral Shocks and Expectations",
+      "papers": [
+        {
+          "title": "Shocks from the Media and the Effect on Macroeconomic Expectations",
+          "authors": [
+            "Konstantin Boss"
+          ],
+          "author_ids": [
+            "person_782e6b66bbd5decf1d04"
+          ],
+          "author_institutions": {
+            "Konstantin Boss": [
+              "Joint Research Centre",
+              "European Commission"
+            ]
+          },
+          "presenter": "Konstantin Boss",
+          "discussant": "Julius Ferenczffy",
+          "discussant_institutions": [
+            "University of Bonn"
+          ],
+          "paper_id": "paper_58fbd7649abe0d1fc913",
+          "time": "10:20 - 11:30"
+        },
+        {
+          "title": "The Sectoral Origins of Post-Pandemic Inflation",
+          "authors": [
+            "Jan David Schneider"
+          ],
+          "author_ids": [
+            "person_1cc6deb0b1c12138439f"
+          ],
+          "author_institutions": {
+            "Jan David Schneider": [
+              "Bank of Canada"
+            ]
+          },
+          "presenter": "Jan David Schneider",
+          "discussant": "Christoph Schult",
+          "discussant_institutions": [
+            "IWH"
+          ],
+          "paper_id": "paper_f51bbf92f3c755fa0cd1",
+          "time": "10:20 - 11:30"
+        }
+      ],
+      "chair": "Christoph Schult",
+      "chair_institutions": [
+        "IWH"
+      ],
+      "date": "2026-12-09",
+      "time": "10:20 - 11:30",
+      "room": null,
+      "venue": null,
+      "session_id": "session_2963d511a0f7ebcb1b7f"
+    },
+    {
+      "session_title": "Session B2: Global Risks: Climate and Geopolitics",
+      "papers": [
+        {
+          "title": "The Climate Frequency Puzzle: Temporal Aggregation and Heterogeneity in Climate-Output Responses",
+          "authors": [
+            "Dario Alfredo De Falco"
+          ],
+          "author_ids": [
+            "person_105778b30fbae2437829"
+          ],
+          "author_institutions": {
+            "Dario Alfredo De Falco": [
+              "European University Institute"
+            ]
+          },
+          "presenter": "Dario Alfredo De Falco",
+          "discussant": "Marius Fourné",
+          "discussant_institutions": [
+            "IWH"
+          ],
+          "paper_id": "paper_53ca536c7083c41e2d87",
+          "time": "13:00 - 14:10"
+        },
+        {
+          "title": "Fool’s Gold? How the US Dollar Lost its Shine",
+          "authors": [
+            "Kai Arvai"
+          ],
+          "author_ids": [
+            "person_097907c2804cc37a599f"
+          ],
+          "author_institutions": {
+            "Kai Arvai": [
+              "European Central Bank"
+            ]
+          },
+          "presenter": "Kai Arvai",
+          "discussant": "Xiang Li",
+          "discussant_institutions": [
+            "Leipzig University",
+            "IWH"
+          ],
+          "paper_id": "paper_1e305ed1b21b1ac1271f",
+          "time": "13:00 - 14:10"
+        }
+      ],
+      "chair": "Xiang Li",
+      "chair_institutions": [
+        "Leipzig University",
+        "IWH"
+      ],
+      "date": "2026-12-09",
+      "time": "13:00 - 14:10",
+      "room": null,
+      "venue": null,
+      "session_id": "session_b9f9589bb7282db7e9b4"
+    },
+    {
+      "session_title": "Session B3: Advances in Structural VARs: Identification Restrictions and Transmission Channels",
+      "papers": [
+        {
+          "title": "Zero Restrictions on Linear Combinations of Impulse Response Functions or Structural Coefficients in SVARs – Approach and Applications",
+          "authors": [
+            "Martin Mandler"
+          ],
+          "author_ids": [
+            "person_69e4847443ec6714353b"
+          ],
+          "author_institutions": {
+            "Martin Mandler": [
+              "Deutsche Bundesbank"
+            ]
+          },
+          "presenter": "Martin Mandler",
+          "discussant": "Lukas Buhmann",
+          "discussant_institutions": [
+            "Martin Luther University Halle-Wittenberg"
+          ],
+          "paper_id": "paper_d49b8b1e046efeb6f973",
+          "time": "14:30 - 16:15"
+        },
+        {
+          "title": "Sharpening Identification in Large Structural VARs Using Narrative Restrictions",
+          "authors": [
+            "Lukas Berend"
+          ],
+          "author_ids": [
+            "person_3cdfef962cc5a8dd6398"
+          ],
+          "author_institutions": {
+            "Lukas Berend": [
+              "FernUniversität in Hagen"
+            ]
+          },
+          "presenter": "Lukas Berend",
+          "discussant": "Martin Mandler",
+          "discussant_institutions": [
+            "Deutsche Bundesbank"
+          ],
+          "paper_id": "paper_6467e71ed1096b1b5cb8",
+          "time": "14:30 - 16:15"
+        },
+        {
+          "title": "Transmission Channels, Dynamic Mediation, and Higher-Order Impulse Responses",
+          "authors": [
+            "Endong Wang"
+          ],
+          "author_ids": [
+            "person_4536e4c063a77d6e46a2"
+          ],
+          "author_institutions": {
+            "Endong Wang": [
+              "University of Mannheim"
+            ]
+          },
+          "presenter": "Endong Wang",
+          "discussant": "Michael Scharnagl",
+          "discussant_institutions": [
+            "Deutsche Bundesbank"
+          ],
+          "paper_id": "paper_97f083321369fedb3760",
+          "time": "14:30 - 16:15"
+        },
+        {
+          "title": "Concluding Remarks",
+          "authors": [
+            "Jean-Marie Dufour"
+          ],
+          "author_ids": [
+            "person_709511d360d690f06b3b"
+          ],
+          "author_institutions": {
+            "Jean-Marie Dufour": [
+              "McGill University",
+              "CIREQ",
+              "IWH"
+            ]
+          },
+          "presenter": "Jean-Marie Dufour",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_317d37842133d180094f",
+          "time": "16:15 - 16:30"
+        }
+      ],
+      "chair": "Boris Kozyrev",
+      "chair_institutions": [
+        "IWH"
+      ],
+      "date": "2026-12-09",
+      "time": "14:30 - 16:30",
+      "room": null,
+      "venue": null,
+      "session_id": "session_acec5fef753f5a507e58"
+    },
+    {
+      "session_title": "Poster Session I",
+      "papers": [
+        {
+          "title": "Measuring Monetary Policy Shocks",
+          "authors": [
+            "Daniel Kaufmann"
+          ],
+          "author_ids": [
+            "person_f8c92718972786af45f0"
+          ],
+          "author_institutions": {
+            "Daniel Kaufmann": [
+              "University of Neuchâtel"
+            ]
+          },
+          "presenter": "Daniel Kaufmann",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_3965fd25961c46c5f80b",
+          "time": "16:15 - 16:30"
+        },
+        {
+          "title": "The Asymmetric Effects of Monetary Policy in the Euro Area",
+          "authors": [
+            "Arianna Antezza"
+          ],
+          "author_ids": [
+            "person_dbaf1d9a11c7899c72fd"
+          ],
+          "author_institutions": {
+            "Arianna Antezza": [
+              "DIW Berlin & Berlin School of Economics"
+            ]
+          },
+          "presenter": "Arianna Antezza",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_b3ac9261d604446f33c5",
+          "time": "16:15 - 16:30"
+        },
+        {
+          "title": "Policy Rules and Macro Stabilization: Measuring the Effectiveness of Systematic Monetary Policy",
+          "authors": [
+            "David Worms"
+          ],
+          "author_ids": [
+            "person_2cb12a6bc261cceef209"
+          ],
+          "author_institutions": {
+            "David Worms": [
+              "Goethe University Frankfurt"
+            ]
+          },
+          "presenter": "David Worms",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_c3702260ec43ce3d7119",
+          "time": "16:15 - 16:30"
+        },
+        {
+          "title": "Monetary Policy Transmission: Sectoral Evidence from Canada",
+          "authors": [
+            "Rudolf Faininger"
+          ],
+          "author_ids": [
+            "person_8b3d1937d6eb3b925e57"
+          ],
+          "author_institutions": {
+            "Rudolf Faininger": [
+              "Chemnitz University of Technology"
+            ]
+          },
+          "presenter": "Rudolf Faininger",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_1966647d8240705e80f4",
+          "time": "16:15 - 16:30"
+        },
+        {
+          "title": "Made, Not Bought: Capital Formation When Investment Falls",
+          "authors": [
+            "Lukas Buhmann"
+          ],
+          "author_ids": [
+            "person_3265a364a4493fcc9bec"
+          ],
+          "author_institutions": {
+            "Lukas Buhmann": [
+              "Martin Luther University Halle-Wittenberg"
+            ]
+          },
+          "presenter": "Lukas Buhmann",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_7c36c533c5556fa9cfff",
+          "time": "16:15 - 16:30"
+        },
+        {
+          "title": "How to Conduct Joint Bayesian Inference in VAR Models?",
+          "authors": [
+            "Andrian Yambolov"
+          ],
+          "author_ids": [
+            "person_ef2e9870da28df43b49c"
+          ],
+          "author_institutions": {
+            "Andrian Yambolov": [
+              "National Bank of Slovakia"
+            ]
+          },
+          "presenter": "Andrian Yambolov",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_01859104e4a8b7b1622e",
+          "time": "16:15 - 16:30"
+        },
+        {
+          "title": "The Output Cost of the War in Ukraine and Russia: A Bayesian Counterfactual Assessment",
+          "authors": [
+            "Pavel Kapinos"
+          ],
+          "author_ids": [
+            "person_0c176b1d6c42a77f3476"
+          ],
+          "author_institutions": {
+            "Pavel Kapinos": [
+              "USAA"
+            ]
+          },
+          "presenter": "Pavel Kapinos",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_af617b945aec54c4b22f",
+          "time": "16:15 - 16:30"
+        },
+        {
+          "title": "Identification Verification for Structural Vector Autoregressions with Sparse Heterogeneous Markov Switching Heteroskedasticity",
+          "authors": [
+            "Tomasz Woźniak"
+          ],
+          "author_ids": [
+            "person_7f30405476254761fc7f"
+          ],
+          "author_institutions": {
+            "Tomasz Woźniak": [
+              "University of Melbourne"
+            ]
+          },
+          "presenter": "Tomasz Woźniak",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_c4ae14c9793b4537e272",
+          "time": "16:15 - 16:30"
+        },
+        {
+          "title": "Estimation of Continuous-time Linear DSGE Models from Discrete-time Mixed-frequency Measurements",
+          "authors": [
+            "Juan Carlos Parra-Alvarez"
+          ],
+          "author_ids": [
+            "person_66d8041cc4e02f43ded0"
+          ],
+          "author_institutions": {
+            "Juan Carlos Parra-Alvarez": [
+              "Aarhus University"
+            ]
+          },
+          "presenter": "Juan Carlos Parra-Alvarez",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_0580784b05e20af5d23d",
+          "time": "16:15 - 16:30"
+        },
+        {
+          "title": "The Different Effects of Oil and Gas Supply Shocks on Euro Area Inflation",
+          "authors": [
+            "Andrea Foschi"
+          ],
+          "author_ids": [
+            "person_637de931b2e523296b18"
+          ],
+          "author_institutions": {
+            "Andrea Foschi": [
+              "Banca d'Italia"
+            ]
+          },
+          "presenter": "Andrea Foschi",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_2bdfa969d63bddf4b38a",
+          "time": "16:15 - 16:30"
+        },
+        {
+          "title": "Where the Money Goes: The Effect of Different Types of Public Spending on Sovereign Yields",
+          "authors": [
+            "Ekaterina Jürgens"
+          ],
+          "author_ids": [
+            "person_606083765f5d6fe9adf4"
+          ],
+          "author_institutions": {
+            "Ekaterina Jürgens": [
+              "University of Mannheim"
+            ]
+          },
+          "presenter": "Ekaterina Jürgens",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_8e66531f6e6c63198145",
+          "time": "16:15 - 16:30"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-08",
+      "time": "16:15 - 16:30",
+      "room": null,
+      "venue": null,
+      "session_id": "session_b658ed5c1075b9a1f858"
+    },
+    {
+      "session_title": "Poster Session II",
+      "papers": [
+        {
+          "title": "Every Day Counts: Dense EUA Supply Shocks from Asset Prices",
+          "authors": [
+            "Javier Pena"
+          ],
+          "author_ids": [
+            "person_1e72c2ab7bd614b62a78"
+          ],
+          "author_institutions": {
+            "Javier Pena": [
+              "University of Hohenheim"
+            ]
+          },
+          "presenter": "Javier Pena",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_96b9f922d2ff567c1bdf",
+          "time": "16:15 - 16:30"
+        },
+        {
+          "title": "Unexpected Expectations",
+          "authors": [
+            "José-Elías Gallegos"
+          ],
+          "author_ids": [
+            "person_2b35c60ceae37fd70452"
+          ],
+          "author_institutions": {
+            "José-Elías Gallegos": [
+              "Banco de España"
+            ]
+          },
+          "presenter": "José-Elías Gallegos",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_70a940318e6938c20957",
+          "time": "16:15 - 16:30"
+        },
+        {
+          "title": "Renewables in Space: Regional Heterogeneity in the Industrial Transmission of Feed-In Tariff Shocks",
+          "authors": [
+            "Anna Solms"
+          ],
+          "author_ids": [
+            "person_fbf13493cb168cc1c9f6"
+          ],
+          "author_institutions": {
+            "Anna Solms": [
+              "IWH"
+            ]
+          },
+          "presenter": "Anna Solms",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_90be49c82b7b25a2e863",
+          "time": "16:15 - 16:30"
+        },
+        {
+          "title": "The Impact of Oil Price Shocks at the Firm-Level",
+          "authors": [
+            "Tim Kovalenko"
+          ],
+          "author_ids": [
+            "person_5ef0c27ec99a23f91b46"
+          ],
+          "author_institutions": {
+            "Tim Kovalenko": [
+              "Institute for Employment Research",
+              "IAB"
+            ]
+          },
+          "presenter": "Tim Kovalenko",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_38b50ba1fbd0b3fcb6cd",
+          "time": "16:15 - 16:30"
+        },
+        {
+          "title": "(Mis-)Identification of the Drivers of Inflation: Supply, Demand, or Both?",
+          "authors": [
+            "Leonard Mühlenweg"
+          ],
+          "author_ids": [
+            "person_31354cfe38e21e81b178"
+          ],
+          "author_institutions": {
+            "Leonard Mühlenweg": [
+              "University of Salzburg"
+            ]
+          },
+          "presenter": "Leonard Mühlenweg",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_d57111256f6d43120054",
+          "time": "16:15 - 16:30"
+        },
+        {
+          "title": "Global Risk Shocks and Inflation in Small Open Economies",
+          "authors": [
+            "Maria Kagkeli"
+          ],
+          "author_ids": [
+            "person_bc861f902039c9216034"
+          ],
+          "author_institutions": {
+            "Maria Kagkeli": [
+              "Freie Universität Berlin"
+            ]
+          },
+          "presenter": "Maria Kagkeli",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_ea8faff19c6751961bbd",
+          "time": "16:15 - 16:30"
+        },
+        {
+          "title": "Monetary Integration and Dimensions of Structural Convergence in a Small Open Economy: Evidence from Slovakia",
+          "authors": [
+            "Gregor von Schweinitz"
+          ],
+          "author_ids": [
+            "person_5380a651b510e9c46f22"
+          ],
+          "author_institutions": {
+            "Gregor von Schweinitz": [
+              "Corvinus University of Budapest",
+              "IWH"
+            ]
+          },
+          "presenter": "Gregor von Schweinitz",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_65feb008e76d363cacc4",
+          "time": "16:15 - 16:30"
+        },
+        {
+          "title": "Using Large Language Models for Private Consumption Nowcasting from Consumer Survey Narratives",
+          "authors": [
+            "Julius Ferenczffy",
+            "Katja Heinisch"
+          ],
+          "author_ids": [
+            "person_7b5368f89d7d8424a96e",
+            "person_319e806e74c83a6815ff"
+          ],
+          "author_institutions": {
+            "Julius Ferenczffy": [
+              "University of Bonn"
+            ],
+            "Katja Heinisch": [
+              "IWH"
+            ]
+          },
+          "presenter": "Julius Ferenczffy",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_15d6e5a78b099eae427c",
+          "time": "16:15 - 16:30"
+        },
+        {
+          "title": "Not All Uncertainty Is Alike: Growth, Inflation, and Interest-Rate Uncertainty in the Business Cycle",
+          "authors": [
+            "Benjamin Beckers"
+          ],
+          "author_ids": [
+            "person_def399d1ef5e828dfead"
+          ],
+          "author_institutions": {
+            "Benjamin Beckers": [
+              "Tallinn University of Technology"
+            ]
+          },
+          "presenter": "Benjamin Beckers",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_de895f0381ac2bd1f916",
+          "time": "16:15 - 16:30"
+        },
+        {
+          "title": "Coherent Shocks: External Identification and Internal Validation with an Application to Geopolitical Risk",
+          "authors": [
+            "Yves Schüler"
+          ],
+          "author_ids": [
+            "person_0a49f0b60b90d218e09c"
+          ],
+          "author_institutions": {
+            "Yves Schüler": [
+              "Deutsche Bundesbank"
+            ]
+          },
+          "presenter": "Yves Schüler",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_a9f99ba21e46bd93452a",
+          "time": "16:15 - 16:30"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-09",
+      "time": "16:15 - 16:30",
+      "room": null,
+      "venue": null,
+      "session_id": "session_ffaf61045412100fb7a7"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Alessia Paccagnini",
+      "institution": "University College Dublin",
+      "is_presenter": true,
+      "papers": [
+        "Monetary Policy and Financial Uncertainty: LP-IV versus Proxy-SVAR with High-Dimensional Data",
+        "Do Monetary Policy Shocks Affect the Neutral Rate of Interest?"
+      ],
+      "institution_raw": "University College Dublin",
+      "institutions": [
+        "University College Dublin"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_d0892008c749f0e7bed0"
+    },
+    {
+      "name": "Andrea Foschi",
+      "institution": "Banca d'Italia",
+      "is_presenter": true,
+      "papers": [
+        "The Different Effects of Oil and Gas Supply Shocks on Euro Area Inflation"
+      ],
+      "institution_raw": "Banca d'Italia",
+      "institutions": [
+        "Banca d'Italia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_637de931b2e523296b18"
+    },
+    {
+      "name": "Andrian Yambolov",
+      "institution": "National Bank of Slovakia",
+      "is_presenter": true,
+      "papers": [
+        "How to Conduct Joint Bayesian Inference in VAR Models?"
+      ],
+      "institution_raw": "National Bank of Slovakia",
+      "institutions": [
+        "National Bank of Slovakia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ef2e9870da28df43b49c"
+    },
+    {
+      "name": "Anna Solms",
+      "institution": "IWH",
+      "is_presenter": true,
+      "papers": [
+        "Renewables in Space: Regional Heterogeneity in the Industrial Transmission of Feed-In Tariff Shocks"
+      ],
+      "institution_raw": "IWH",
+      "institutions": [
+        "IWH"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_fbf13493cb168cc1c9f6"
+    },
+    {
+      "name": "Arianna Antezza",
+      "institution": "DIW Berlin & Berlin School of Economics",
+      "is_presenter": true,
+      "papers": [
+        "The Asymmetric Effects of Monetary Policy in the Euro Area"
+      ],
+      "institution_raw": "DIW Berlin & Berlin School of Economics",
+      "institutions": [
+        "DIW Berlin & Berlin School of Economics"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_dbaf1d9a11c7899c72fd"
+    },
+    {
+      "name": "Benjamin Beckers",
+      "institution": "Tallinn University of Technology",
+      "is_presenter": true,
+      "papers": [
+        "Not All Uncertainty Is Alike: Growth, Inflation, and Interest-Rate Uncertainty in the Business Cycle"
+      ],
+      "institution_raw": "Tallinn University of Technology",
+      "institutions": [
+        "Tallinn University of Technology"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_def399d1ef5e828dfead"
+    },
+    {
+      "name": "Boreum Kwak",
+      "institution": "Soongsil University",
+      "is_presenter": false,
+      "papers": [
+        "Supply Chain Disruptions and Sectoral Cycles in the Euro Area"
+      ],
+      "institution_raw": "Soongsil University",
+      "institutions": [
+        "Soongsil University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "chair"
+      ],
+      "person_id": "person_76f38e32aa58e0beb4ee"
+    },
+    {
+      "name": "Boris Kozyrev",
+      "institution": "IWH",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "IWH",
+      "institutions": [
+        "IWH"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_5c3b9b6f93f4b7a009ae"
+    },
+    {
+      "name": "Christoph Schult",
+      "institution": "IWH",
+      "is_presenter": false,
+      "papers": [
+        "The Sectoral Origins of Post-Pandemic Inflation"
+      ],
+      "institution_raw": "IWH",
+      "institutions": [
+        "IWH"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "discussant"
+      ],
+      "person_id": "person_cffe0d2244f8630c84c3"
+    },
+    {
+      "name": "Claudio Lissona",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Sectoral Employment Dynamics in the Euro Area: A Labour-IO-BVAR Approach"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d4d6090e560388d1440c"
+    },
+    {
+      "name": "Daniel J. Lewis",
+      "institution": "University College London",
+      "is_presenter": true,
+      "papers": [
+        "Weak Instrument Bias in Impulse Response Estimators"
+      ],
+      "institution_raw": "University College London",
+      "institutions": [
+        "University College London"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_7e6e56f39f194759caea"
+    },
+    {
+      "name": "Daniel Kaufmann",
+      "institution": "University of Neuchâtel",
+      "is_presenter": true,
+      "papers": [
+        "Measuring Monetary Policy Shocks"
+      ],
+      "institution_raw": "University of Neuchâtel",
+      "institutions": [
+        "University of Neuchâtel"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f8c92718972786af45f0"
+    },
+    {
+      "name": "Dario Alfredo De Falco",
+      "institution": "European University Institute",
+      "is_presenter": true,
+      "papers": [
+        "The Climate Frequency Puzzle: Temporal Aggregation and Heterogeneity in Climate-Output Responses"
+      ],
+      "institution_raw": "European University Institute",
+      "institutions": [
+        "European University Institute"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_105778b30fbae2437829"
+    },
+    {
+      "name": "David Worms",
+      "institution": "Goethe University Frankfurt",
+      "is_presenter": true,
+      "papers": [
+        "Policy Rules and Macro Stabilization: Measuring the Effectiveness of Systematic Monetary Policy"
+      ],
+      "institution_raw": "Goethe University Frankfurt",
+      "institutions": [
+        "Goethe University Frankfurt"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2cb12a6bc261cceef209"
+    },
+    {
+      "name": "Ekaterina Jürgens",
+      "institution": "University of Mannheim",
+      "is_presenter": true,
+      "papers": [
+        "Where the Money Goes: The Effect of Different Types of Public Spending on Sovereign Yields"
+      ],
+      "institution_raw": "University of Mannheim",
+      "institutions": [
+        "University of Mannheim"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_606083765f5d6fe9adf4"
+    },
+    {
+      "name": "Endong Wang",
+      "institution": "University of Mannheim",
+      "is_presenter": true,
+      "papers": [
+        "Transmission Channels, Dynamic Mediation, and Higher-Order Impulse Responses"
+      ],
+      "institution_raw": "University of Mannheim",
+      "institutions": [
+        "University of Mannheim"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_4536e4c063a77d6e46a2"
+    },
+    {
+      "name": "Gregor von Schweinitz",
+      "institution": [
+        "Corvinus University of Budapest",
+        "IWH"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Monetary Policy and Financial Uncertainty: LP-IV versus Proxy-SVAR with High-Dimensional Data",
+        "Monetary Integration and Dimensions of Structural Convergence in a Small Open Economy: Evidence from Slovakia"
+      ],
+      "institution_raw": [
+        "Corvinus University of Budapest",
+        "IWH"
+      ],
+      "institutions": [
+        "Corvinus University of Budapest",
+        "IWH"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_5380a651b510e9c46f22"
+    },
+    {
+      "name": "Jan David Schneider",
+      "institution": "Bank of Canada",
+      "is_presenter": true,
+      "papers": [
+        "The Sectoral Origins of Post-Pandemic Inflation"
+      ],
+      "institution_raw": "Bank of Canada",
+      "institutions": [
+        "Bank of Canada"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_1cc6deb0b1c12138439f"
+    },
+    {
+      "name": "Javier Pena",
+      "institution": "University of Hohenheim",
+      "is_presenter": true,
+      "papers": [
+        "Every Day Counts: Dense EUA Supply Shocks from Asset Prices"
+      ],
+      "institution_raw": "University of Hohenheim",
+      "institutions": [
+        "University of Hohenheim"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_1e72c2ab7bd614b62a78"
+    },
+    {
+      "name": "Jean-Marie Dufour",
+      "institution": [
+        "McGill University",
+        "CIREQ",
+        "IWH"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Concluding Remarks"
+      ],
+      "institution_raw": [
+        "McGill University",
+        "CIREQ",
+        "IWH"
+      ],
+      "institutions": [
+        "McGill University",
+        "CIREQ",
+        "IWH"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_709511d360d690f06b3b"
+    },
+    {
+      "name": "José-Elías Gallegos",
+      "institution": "Banco de España",
+      "is_presenter": true,
+      "papers": [
+        "Unexpected Expectations"
+      ],
+      "institution_raw": "Banco de España",
+      "institutions": [
+        "Banco de España"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2b35c60ceae37fd70452"
+    },
+    {
+      "name": "Juan Carlos Parra-Alvarez",
+      "institution": "Aarhus University",
+      "is_presenter": true,
+      "papers": [
+        "Estimation of Continuous-time Linear DSGE Models from Discrete-time Mixed-frequency Measurements"
+      ],
+      "institution_raw": "Aarhus University",
+      "institutions": [
+        "Aarhus University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_66d8041cc4e02f43ded0"
+    },
+    {
+      "name": "Julius Ferenczffy",
+      "institution": "University of Bonn",
+      "is_presenter": true,
+      "papers": [
+        "Shocks from the Media and the Effect on Macroeconomic Expectations",
+        "Using Large Language Models for Private Consumption Nowcasting from Consumer Survey Narratives"
+      ],
+      "institution_raw": "University of Bonn",
+      "institutions": [
+        "University of Bonn"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_7b5368f89d7d8424a96e"
+    },
+    {
+      "name": "Kai Arvai",
+      "institution": "European Central Bank",
+      "is_presenter": true,
+      "papers": [
+        "Fool’s Gold? How the US Dollar Lost its Shine"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_097907c2804cc37a599f"
+    },
+    {
+      "name": "Katja Heinisch",
+      "institution": "IWH",
+      "is_presenter": true,
+      "papers": [
+        "Using Large Language Models for Private Consumption Nowcasting from Consumer Survey Narratives"
+      ],
+      "institution_raw": "IWH",
+      "institutions": [
+        "IWH"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_319e806e74c83a6815ff"
+    },
+    {
+      "name": "Kenneth M. Rich",
+      "institution": "University of Mississippi",
+      "is_presenter": false,
+      "papers": [
+        "Between Weak and Contaminated: Identifying Monetary Policy Shocks with Imperfect Instruments"
+      ],
+      "institution_raw": "University of Mississippi",
+      "institutions": [
+        "University of Mississippi"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_6a45e541df7b9fcfa91d"
+    },
+    {
+      "name": "Konstantin Boss",
+      "institution": [
+        "Joint Research Centre",
+        "European Commission"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "Shocks from the Media and the Effect on Macroeconomic Expectations"
+      ],
+      "institution_raw": [
+        "Joint Research Centre",
+        "European Commission"
+      ],
+      "institutions": [
+        "Joint Research Centre",
+        "European Commission"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_782e6b66bbd5decf1d04"
+    },
+    {
+      "name": "Leonard Mühlenweg",
+      "institution": "University of Salzburg",
+      "is_presenter": true,
+      "papers": [
+        "(Mis-)Identification of the Drivers of Inflation: Supply, Demand, or Both?"
+      ],
+      "institution_raw": "University of Salzburg",
+      "institutions": [
+        "University of Salzburg"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_31354cfe38e21e81b178"
+    },
+    {
+      "name": "Luis Uzeda",
+      "institution": "Bank of Canada",
+      "is_presenter": true,
+      "papers": [
+        "Do Monetary Policy Shocks Affect the Neutral Rate of Interest?"
+      ],
+      "institution_raw": "Bank of Canada",
+      "institutions": [
+        "Bank of Canada"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_aab872fc878e6668f72c"
+    },
+    {
+      "name": "Lukas Berend",
+      "institution": "FernUniversität in Hagen",
+      "is_presenter": true,
+      "papers": [
+        "Sharpening Identification in Large Structural VARs Using Narrative Restrictions"
+      ],
+      "institution_raw": "FernUniversität in Hagen",
+      "institutions": [
+        "FernUniversität in Hagen"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_3cdfef962cc5a8dd6398"
+    },
+    {
+      "name": "Lukas Buhmann",
+      "institution": "Martin Luther University Halle-Wittenberg",
+      "is_presenter": true,
+      "papers": [
+        "Zero Restrictions on Linear Combinations of Impulse Response Functions or Structural Coefficients in SVARs – Approach and Applications",
+        "Made, Not Bought: Capital Formation When Investment Falls"
+      ],
+      "institution_raw": "Martin Luther University Halle-Wittenberg",
+      "institutions": [
+        "Martin Luther University Halle-Wittenberg"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "presenter"
+      ],
+      "person_id": "person_3265a364a4493fcc9bec"
+    },
+    {
+      "name": "Maria Kagkeli",
+      "institution": "Freie Universität Berlin",
+      "is_presenter": true,
+      "papers": [
+        "Global Risk Shocks and Inflation in Small Open Economies"
+      ],
+      "institution_raw": "Freie Universität Berlin",
+      "institutions": [
+        "Freie Universität Berlin"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_bc861f902039c9216034"
+    },
+    {
+      "name": "Marius Fourné",
+      "institution": "IWH",
+      "is_presenter": false,
+      "papers": [
+        "The Climate Frequency Puzzle: Temporal Aggregation and Heterogeneity in Climate-Output Responses"
+      ],
+      "institution_raw": "IWH",
+      "institutions": [
+        "IWH"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_65fb612b354ec76243db"
+    },
+    {
+      "name": "Martin Bruns",
+      "institution": "University of St Andrews",
+      "is_presenter": true,
+      "papers": [
+        "Reassessing Proxy-based Identification of Multiple Monetary Policy Shocks for the Euro Area, the US, and the UK"
+      ],
+      "institution_raw": "University of St Andrews",
+      "institutions": [
+        "University of St Andrews"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_842eca934e64c31cd765"
+    },
+    {
+      "name": "Martin Mandler",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": true,
+      "papers": [
+        "Zero Restrictions on Linear Combinations of Impulse Response Functions or Structural Coefficients in SVARs – Approach and Applications",
+        "Sharpening Identification in Large Structural VARs Using Narrative Restrictions"
+      ],
+      "institution_raw": "Deutsche Bundesbank",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_69e4847443ec6714353b"
+    },
+    {
+      "name": "Michael Scharnagl",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": false,
+      "papers": [
+        "Transmission Channels, Dynamic Mediation, and Higher-Order Impulse Responses"
+      ],
+      "institution_raw": "Deutsche Bundesbank",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_5ad8bee3fcf1327f3cec"
+    },
+    {
+      "name": "Pavel Kapinos",
+      "institution": "USAA",
+      "is_presenter": true,
+      "papers": [
+        "The Output Cost of the War in Ukraine and Russia: A Bayesian Counterfactual Assessment"
+      ],
+      "institution_raw": "USAA",
+      "institutions": [
+        "USAA"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_0c176b1d6c42a77f3476"
+    },
+    {
+      "name": "Robert Lehmann",
+      "institution": "ifo Institute Munich",
+      "is_presenter": true,
+      "papers": [
+        "Supply Chain Disruptions and Sectoral Cycles in the Euro Area",
+        "Sectoral Employment Dynamics in the Euro Area: A Labour-IO-BVAR Approach"
+      ],
+      "institution_raw": "ifo Institute Munich",
+      "institutions": [
+        "ifo Institute Munich"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "discussant"
+      ],
+      "person_id": "person_c50797fd656cea065047"
+    },
+    {
+      "name": "Rudolf Faininger",
+      "institution": "Chemnitz University of Technology",
+      "is_presenter": true,
+      "papers": [
+        "Monetary Policy Transmission: Sectoral Evidence from Canada"
+      ],
+      "institution_raw": "Chemnitz University of Technology",
+      "institutions": [
+        "Chemnitz University of Technology"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_8b3d1937d6eb3b925e57"
+    },
+    {
+      "name": "Tim Kovalenko",
+      "institution": [
+        "Institute for Employment Research",
+        "IAB"
+      ],
+      "is_presenter": true,
+      "papers": [
+        "The Impact of Oil Price Shocks at the Firm-Level"
+      ],
+      "institution_raw": [
+        "Institute for Employment Research",
+        "IAB"
+      ],
+      "institutions": [
+        "Institute for Employment Research",
+        "IAB"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_5ef0c27ec99a23f91b46"
+    },
+    {
+      "name": "Tomasz Woźniak",
+      "institution": "University of Melbourne",
+      "is_presenter": true,
+      "papers": [
+        "Identification Verification for Structural Vector Autoregressions with Sparse Heterogeneous Markov Switching Heteroskedasticity"
+      ],
+      "institution_raw": "University of Melbourne",
+      "institutions": [
+        "University of Melbourne"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_7f30405476254761fc7f"
+    },
+    {
+      "name": "Xiang Li",
+      "institution": [
+        "Leipzig University",
+        "IWH"
+      ],
+      "is_presenter": false,
+      "papers": [
+        "Fool’s Gold? How the US Dollar Lost its Shine"
+      ],
+      "institution_raw": [
+        "Leipzig University",
+        "IWH"
+      ],
+      "institutions": [
+        "Leipzig University",
+        "IWH"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "discussant"
+      ],
+      "person_id": "person_dc72bc35a0dff830d16e"
+    },
+    {
+      "name": "Yves Schüler",
+      "institution": "Deutsche Bundesbank",
+      "is_presenter": true,
+      "papers": [
+        "Coherent Shocks: External Identification and Internal Validation with an Application to Geopolitical Risk"
+      ],
+      "institution_raw": "Deutsche Bundesbank",
+      "institutions": [
+        "Deutsche Bundesbank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_0a49f0b60b90d218e09c"
+    },
+    {
+      "name": "Étienne Latulippe",
+      "institution": "University of British Columbia",
+      "is_presenter": true,
+      "papers": [
+        "Between Weak and Contaminated: Identifying Monetary Policy Shocks with Imperfect Instruments"
+      ],
+      "institution_raw": "University of British Columbia",
+      "institutions": [
+        "University of British Columbia"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_6c4e10201728a43622d7"
+    }
+  ]
+}
