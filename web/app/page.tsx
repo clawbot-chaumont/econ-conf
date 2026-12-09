@@ -137,8 +137,7 @@ export default async function HomePage() {
           See what economists are working on right now, years before publication.
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-[1.02rem] leading-relaxed text-muted">
-          Scan the new research landscape, identify the leading institutions, and
-          track upcoming submission deadlines to present your own work.
+          Track frontier research from economics conference programs, see which institutions are driving each topic, and stay ahead of upcoming submission deadlines.
         </p>
         <div className="mx-auto mt-8 max-w-2xl">
           <SearchBar />

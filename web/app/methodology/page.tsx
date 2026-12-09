@@ -47,7 +47,8 @@ const STEPS: Step[] = [
         <a href="https://ror.org/" target="_blank" rel="noreferrer" className="text-navy underline">
           Research Organization Registry (ROR) ↗
         </a>{" "}
-        as the reference, with a deterministic cascade of exact, alias and fuzzy matching.
+        as the reference. A RapidFuzz similarity score sends strong matches through automatically,
+        borderline ones to an AI decision model, and weak or disputed ones to manual review.
       </>
     ),
   },
@@ -199,9 +200,65 @@ export default function MethodologyPage() {
           </Card>
         </div>
         <p className="text-sm leading-relaxed text-muted">
-          A name that cannot be resolved confidently is kept as a flagged local institution rather
-          than guessed, and compound lines naming several institutions are split carefully so a single
-          name is never broken in two.
+          To score each raw string against the ROR database we use the Python{" "}
+          <a
+            href="https://pypi.org/project/RapidFuzz/"
+            target="_blank"
+            rel="noreferrer"
+            className="text-navy underline"
+          >
+            RapidFuzz ↗
+          </a>{" "}
+          package, which gives a similarity score between the affiliation and each candidate ROR
+          institution. That score decides how the match is handled:
+        </p>
+        <ol className="grid gap-3 sm:grid-cols-3">
+          <li>
+            <Card className="h-full space-y-1.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="font-mono text-sm font-semibold text-emerald-flag">≥ 90%</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                  Automatic
+                </span>
+              </div>
+              <p className="text-sm leading-relaxed text-muted">
+                The match is accepted directly using the RapidFuzz similarity score alone.
+              </p>
+            </Card>
+          </li>
+          <li>
+            <Card className="h-full space-y-1.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="font-mono text-sm font-semibold text-terracotta">60% – 90%</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                  AI model
+                </span>
+              </div>
+              <p className="text-sm leading-relaxed text-muted">
+                An AI decision model picks the best match from a shortlist of credible candidate
+                institutions.
+              </p>
+            </Card>
+          </li>
+          <li>
+            <Card className="h-full space-y-1.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="font-mono text-sm font-semibold text-navy">&lt; 60%</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                  Manual
+                </span>
+              </div>
+              <p className="text-sm leading-relaxed text-muted">
+                Too weak to trust; the match is reviewed by hand.
+              </p>
+            </Card>
+          </li>
+        </ol>
+        <p className="text-sm leading-relaxed text-muted">
+          The same manual review applies whenever the AI model disagrees with the fuzzy match. A name
+          that cannot be resolved confidently is kept as a flagged local institution rather than
+          guessed, and compound lines naming several institutions are split carefully so a single name
+          is never broken in two.
         </p>
       </section>
 
