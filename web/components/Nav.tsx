@@ -10,8 +10,9 @@ export const PRIMARY_LINKS = [
 
 /**
  * Top bar with the primary sections. On phones the section links move to the
- * fixed `BottomNav` (thumb reach, platform convention) and only the wordmark
- * stays here, so the header never wraps or overflows a narrow screen.
+ * fixed `BottomNav` (thumb reach, platform convention) and the wordmark — with
+ * its subtitle on the same line — stays here. The subtitle ellipsizes on the
+ * narrowest screens so the header never wraps or overflows.
  */
 export function Nav() {
   return (
@@ -19,7 +20,7 @@ export function Nav() {
       <div className="mx-auto flex w-full max-w-6xl items-baseline justify-between gap-y-2 px-4 py-3 sm:px-5 md:flex-wrap md:py-4">
         <Link href="/" className="flex min-w-0 items-baseline gap-2">
           <span className="font-serif text-xl font-semibold tracking-tight text-ink">EconWIP</span>
-          <span className="hidden truncate font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:inline">
+          <span className="truncate font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
             Economics Work in Progress
           </span>
         </Link>
