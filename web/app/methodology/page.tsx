@@ -85,27 +85,44 @@ const ECB_MERGES = [
   "European Central Bank (DGMF)",
 ];
 
-/** Three real papers and the JEL code a language model gave them. */
+/** Three real papers and the JEL code a language model gave them, with the
+ * full AEA hierarchy (section, group, code). */
 const JEL_EXAMPLES = [
   {
     title: "The Economics of Sanctions: From Theory into Practice",
     session: "Geopolitics and the Global Economy",
-    code: "F51",
-    name: "International Economics · International Conflicts, Negotiations and Sanctions",
+    section: { code: "F", name: "International Economics" },
+    group: { code: "F5", name: "International Relations, National Security, and International Political Economy" },
+    code: { code: "F51", name: "International Conflicts • Negotiations • Sanctions" },
   },
   {
     title: "Artificial Intelligence and Mergers and Acquisitions",
     session: "Value Creation by Mergers and Acquisitions",
-    code: "G34",
-    name: "Financial Economics · Mergers, Acquisitions, Restructuring and Corporate Governance",
+    section: { code: "G", name: "Financial Economics" },
+    group: { code: "G3", name: "Corporate Finance and Governance" },
+    code: { code: "G34", name: "Mergers • Acquisitions • Restructuring • Corporate Governance" },
   },
   {
     title: "The Time-varying Impact of Risky Bond Supply on Zero-coupon Yields",
     session: "MON2-07: Bonds I",
-    code: "G12",
-    name: "Financial Economics · Asset Pricing, Trading Volume and Bond Interest Rates",
+    section: { code: "G", name: "Financial Economics" },
+    group: { code: "G1", name: "General Financial Markets" },
+    code: { code: "G12", name: "Asset Pricing • Trading Volume • Bond Interest Rates" },
   },
 ];
+
+/** Small labelled chip used for "Input" / "Output" column headers. */
+function ColumnLabel({ children, tone = "muted" }: { children: React.ReactNode; tone?: "muted" | "navy" }) {
+  const cls =
+    tone === "navy"
+      ? "bg-navy text-white"
+      : "border border-stone-line bg-canvas text-muted";
+  return (
+    <span className={`inline-block rounded px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] ${cls}`}>
+      {children}
+    </span>
+  );
+}
 
 export default function MethodologyPage() {
   return (
@@ -120,10 +137,14 @@ export default function MethodologyPage() {
 
       <section className="space-y-4">
         <SectionHead title="The pipeline" meta="Five steps" />
-        <ol className="grid gap-3 sm:grid-cols-2">
+        <ol className="relative space-y-4 border-l border-stone-line pl-6 sm:pl-8">
           {STEPS.map((step) => (
-            <li key={step.index} className={step.index === STEPS.length ? "sm:col-span-2" : undefined}>
-              <Card className="h-full space-y-2">
+            <li key={step.index} className="relative">
+              <span
+                aria-hidden
+                className="absolute -left-[calc(1.5rem+5px)] top-1.5 grid h-3 w-3 place-items-center rounded-full border-2 border-terracotta bg-canvas sm:-left-[calc(2rem+5px)]"
+              />
+              <Card className="space-y-2">
                 <div className="flex items-baseline justify-between gap-3">
                   <h3 className="flex items-baseline gap-2 font-serif text-lg text-ink">
                     <span className="font-mono text-xs text-terracotta">
@@ -146,50 +167,89 @@ export default function MethodologyPage() {
         <SectionHead
           title="Matching names to institutions"
           meta="Example"
-          description="The same institution is printed in many different ways. Matching collapses these variants to one canonical entry, taken from ROR."
+          description="The same institution is printed in many different ways on programmes. Matching maps each raw string to one canonical entity in ROR."
         />
-        <Card className="space-y-3">
-          <ul className="space-y-1.5 text-sm text-ink">
-            {ECB_MERGES.map((raw) => (
-              <li key={raw} className="flex gap-2.5">
-                <span aria-hidden className="mt-0.5 font-mono text-terracotta">→</span>
-                <span className="font-mono text-[13px]">{raw}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="border-t border-stone-line pt-3 text-sm text-muted">
-            …are all matched to <span className="text-ink">European Central Bank</span>. A name that
-            cannot be resolved confidently is kept as a flagged local institution rather than guessed,
-            and compound lines naming several institutions are split carefully so a single name is
-            never broken in two.
-          </p>
-        </Card>
+        <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr] md:items-center">
+          <Card className="space-y-2">
+            <ColumnLabel>Input — raw affiliations</ColumnLabel>
+            <ul className="space-y-1.5">
+              {ECB_MERGES.map((raw) => (
+                <li key={raw} className="font-mono text-[13px] text-ink">
+                  {raw}
+                </li>
+              ))}
+            </ul>
+          </Card>
+
+          <div aria-hidden className="text-center font-mono text-lg text-terracotta md:px-1">
+            →
+          </div>
+
+          <Card className="space-y-2 border-navy/30 bg-canvas">
+            <ColumnLabel tone="navy">Output — entity in ROR</ColumnLabel>
+            <p className="font-serif text-lg text-ink">European Central Bank</p>
+            <a
+              href="https://ror.org/00ajckn66"
+              target="_blank"
+              rel="noreferrer"
+              className="font-mono text-xs text-navy underline"
+            >
+              ROR: 00ajckn66 ↗
+            </a>
+          </Card>
+        </div>
+        <p className="text-sm leading-relaxed text-muted">
+          A name that cannot be resolved confidently is kept as a flagged local institution rather
+          than guessed, and compound lines naming several institutions are split carefully so a single
+          name is never broken in two.
+        </p>
       </section>
 
       <section className="space-y-3">
         <SectionHead
           title="Assigning a JEL code"
           meta="Example"
-          description="A language model reads each paper's title and session and assigns one JEL code from the AEA classification. Three examples from the database:"
+          description="A language model reads each paper's title and session (the input) and returns one JEL code given with its full AEA hierarchy (the output). Three examples from the database:"
         />
-        <div className="overflow-hidden rounded-lg border border-stone-line bg-paper">
-          <ul className="divide-y divide-stone-line">
-            {JEL_EXAMPLES.map((paper) => (
-              <li key={paper.title} className="space-y-1 px-4 py-3.5 sm:px-5">
-                <div className="flex items-start justify-between gap-3">
-                  <p className="text-sm font-medium text-ink">{paper.title}</p>
-                  <span className="whitespace-nowrap rounded bg-navy px-2 py-0.5 font-mono text-xs text-white">
-                    {paper.code}
-                  </span>
-                </div>
-                <p className="text-xs text-muted">Session: {paper.session}</p>
-                <p className="text-xs text-muted">{paper.name}</p>
-              </li>
-            ))}
-          </ul>
+        <div className="hidden gap-3 px-1 lg:grid lg:grid-cols-[1fr_auto_1.15fr]">
+          <ColumnLabel>Input — title & session</ColumnLabel>
+          <span />
+          <ColumnLabel tone="navy">Output — JEL code & hierarchy</ColumnLabel>
         </div>
+        <ul className="space-y-3">
+          {JEL_EXAMPLES.map((paper) => (
+            <li
+              key={paper.code.code}
+              className="grid items-center gap-3 md:grid-cols-[1fr_auto_1.15fr]"
+            >
+              <Card className="space-y-0.5">
+                <p className="text-sm font-medium text-ink">{paper.title}</p>
+                <p className="text-xs text-muted">Session: {paper.session}</p>
+              </Card>
+
+              <div aria-hidden className="text-center font-mono text-lg text-terracotta">
+                →
+              </div>
+
+              <Card className="space-y-1 border-navy/30 bg-canvas">
+                <span className="whitespace-nowrap rounded bg-navy px-2 py-0.5 font-mono text-xs text-white">
+                  {paper.code.code}
+                </span>
+                <p className="text-xs leading-relaxed text-ink">
+                  <span className="font-mono text-terracotta">{paper.section.code}.</span>{" "}
+                  {paper.section.name} <span className="text-stone-400">·</span>{" "}
+                  <span className="font-mono text-terracotta">{paper.group.code}.</span>{" "}
+                  {paper.group.name} <span className="text-stone-400">·</span>{" "}
+                  <span className="font-mono text-terracotta">{paper.code.code}.</span>{" "}
+                  {paper.code.name}
+                </p>
+              </Card>
+            </li>
+          ))}
+        </ul>
         <p className="text-xs leading-relaxed text-muted">
-          A JEL code is a best guess from the title and session, so treat topics as a guide to the
+          The hierarchy reads down from section (letter) to group (two digits) to the three-character
+          code. A JEL code is a best guess from the title and session, so treat topics as a guide to the
           field rather than a verdict on a specific paper.
         </p>
       </section>
