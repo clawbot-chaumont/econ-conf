@@ -5,6 +5,7 @@ import { supabase } from "@/lib/supabase";
 import { pct } from "@/lib/format";
 import { createJelNamer, isJelCode, normalizeJel } from "@/lib/jel";
 import { getJelDescriptions } from "@/lib/data";
+import { rpcRowsOrThrow } from "@/lib/db";
 import type {
   JelConferenceRow,
   JelInstitutionRow,
@@ -79,22 +80,34 @@ export default async function JelPage({
   const paperOffset = Math.max(0, Number(sp.offset) || 0);
   const PAPER_PAGE = 40;
 
-  const [descriptions, subcodeResult, conferenceResult, institutionResult, paperResult] =
+  const [descriptions, subcodes, allConferencesRaw, allInstitutions, papers] =
     await Promise.all([
       getJelDescriptions(),
-      sb.rpc("get_jel_subcodes", { p_code: selected }),
-      sb.rpc("get_jel_conferences", { p_code: selected, p_limit: 100 }),
+      rpcRowsOrThrow<JelSubcodeRow>(
+        "get_jel_subcodes",
+        sb.rpc("get_jel_subcodes", { p_code: selected }),
+      ),
+      rpcRowsOrThrow<JelConferenceRow>(
+        "get_jel_conferences",
+        sb.rpc("get_jel_conferences", { p_code: selected, p_limit: 100 }),
+      ),
       // One call at the larger limit; the top-15 ranking is sliced from it below.
       // Fetching it twice (15 and 500) doubled the heaviest JEL query per load.
-      sb.rpc("get_jel_institutions", { p_code: selected, p_limit: 500 }),
-      sb.rpc("search_papers", {
-        p_jel_codes: [selected],
-        p_edition_id: conference,
-        p_institution_id: institutionFilter,
-        p_q: paperQuery,
-        p_offset: paperOffset,
-        p_limit: PAPER_PAGE,
-      }),
+      rpcRowsOrThrow<JelInstitutionRow>(
+        "get_jel_institutions",
+        sb.rpc("get_jel_institutions", { p_code: selected, p_limit: 500 }),
+      ),
+      rpcRowsOrThrow<PaperSearchRow>(
+        "search_papers",
+        sb.rpc("search_papers", {
+          p_jel_codes: [selected],
+          p_edition_id: conference,
+          p_institution_id: institutionFilter,
+          p_q: paperQuery,
+          p_offset: paperOffset,
+          p_limit: PAPER_PAGE,
+        }),
+      ),
     ]);
 
   const nameFor = createJelNamer(descriptions);
@@ -103,14 +116,9 @@ export default async function JelPage({
   const level1Name = nameFor(level1);
   const selectedName = nameFor(selected);
 
-  const subcodes = (subcodeResult.data ?? []) as JelSubcodeRow[];
-  const allConferences = ((conferenceResult.data ?? []) as JelConferenceRow[]).filter(
-    (row) => row.papers > 0,
-  );
-  const papers = (paperResult.data ?? []) as PaperSearchRow[];
+  const conferencesWithPapers = allConferencesRaw.filter((row) => row.papers > 0);
   const totalPapers = papers.length ? Number(papers[0].total) : 0;
 
-  const allInstitutions = (institutionResult.data ?? []) as JelInstitutionRow[];
   const jelInstitutions = allInstitutions.slice(0, 15);
   const institutionItems: RankedBarItem[] = jelInstitutions.map((row) => ({
     id: row.institution_id,
@@ -121,21 +129,21 @@ export default async function JelPage({
     tooltip: `${row.canonical_name}${row.country ? ` (${row.country})` : ""} · ${row.papers.toLocaleString()} ${selected} papers`,
   }));
 
-  const known = Boolean(selectedName) || totalPapers > 0 || allConferences.length > 0;
+  const known = Boolean(selectedName) || totalPapers > 0 || conferencesWithPapers.length > 0;
   if (!known) notFound();
 
-  const ranked = [...allConferences]
+  const ranked = [...conferencesWithPapers]
     .filter((row) => includeSmall || row.papers >= 5)
     .sort((a, b) =>
       metric === "share" ? (b.share ?? 0) - (a.share ?? 0) : b.papers - a.papers,
     )
     .slice(0, 15);
 
-  const topByCount = allConferences[0] ?? null;
-  const topByShare = [...allConferences].sort((a, b) => (b.share ?? 0) - (a.share ?? 0))[0] ?? null;
+  const topByCount = conferencesWithPapers[0] ?? null;
+  const topByShare = [...conferencesWithPapers].sort((a, b) => (b.share ?? 0) - (a.share ?? 0))[0] ?? null;
 
   const selectedConference = conference
-    ? allConferences.find((row) => row.edition_id === conference) ?? null
+    ? conferencesWithPapers.find((row) => row.edition_id === conference) ?? null
     : null;
 
   function pageHref(next: Partial<SearchParams>): string {
@@ -180,7 +188,7 @@ export default async function JelPage({
   const institutionOptions = [...allInstitutions]
     .sort((a, b) => a.canonical_name.localeCompare(b.canonical_name))
     .map((row) => ({ value: row.institution_id, label: row.canonical_name }));
-  const conferenceOptions = [...allConferences]
+  const conferenceOptions = [...conferencesWithPapers]
     .sort((a, b) => (b.year ?? 0) - (a.year ?? 0))
     .map((row) => ({ value: row.edition_id, label: `${row.name} ${row.year}` }));
   const paperFacets: PaperFilterFacet[] = [
@@ -247,7 +255,7 @@ export default async function JelPage({
         <dl className="grid grid-cols-2 border-y border-stone-line sm:grid-cols-3 sm:divide-x sm:divide-stone-line">
           {[
             { label: "Papers", value: totalPapers, unit: "tagged" },
-            { label: "Conferences", value: allConferences.length, unit: "editions" },
+            { label: "Conferences", value: conferencesWithPapers.length, unit: "editions" },
             { label: "Institutions", value: jelInstitutions.length, unit: "presenting" },
           ].map((cell, index) => (
             <div

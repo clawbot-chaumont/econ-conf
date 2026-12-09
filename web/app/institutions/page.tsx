@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
+import { rowsOrThrow, rpcRowsOrThrow } from "@/lib/db";
 import type { InstitutionSummary, SearchEntity } from "@/lib/types";
 import { institutionKind, kindLabel } from "@/lib/institution";
 import { CountryFlag } from "@/components/CountryFlag";
@@ -33,25 +34,32 @@ export default async function InstitutionsPage({
   let institutions: InstitutionSummary[] = [];
 
   if (term) {
-    const { data: entities } = await sb.rpc("search_entities", { p_q: term, p_limit: 60 });
-    const ids = ((entities ?? []) as SearchEntity[])
+    const entities = await rpcRowsOrThrow<SearchEntity>(
+      "search_entities",
+      sb.rpc("search_entities", { p_q: term, p_limit: 60 }),
+    );
+    const ids = entities
       .filter((entity) => entity.entity_type === "institution")
       .map((entity) => entity.entity_id);
     if (ids.length) {
-      const { data } = await sb
-        .from("mv_institution_summary")
-        .select(COLUMNS)
-        .in("institution_id", ids)
-        .order("papers", { ascending: false });
-      institutions = (data ?? []) as InstitutionSummary[];
+      institutions = await rowsOrThrow<InstitutionSummary>(
+        "mv_institution_summary",
+        sb
+          .from("mv_institution_summary")
+          .select(COLUMNS)
+          .in("institution_id", ids)
+          .order("papers", { ascending: false }),
+      );
     }
   } else {
-    const { data } = await sb
-      .from("mv_institution_summary")
-      .select(COLUMNS)
-      .order("papers", { ascending: false })
-      .limit(100);
-    institutions = (data ?? []) as InstitutionSummary[];
+    institutions = await rowsOrThrow<InstitutionSummary>(
+      "mv_institution_summary",
+      sb
+        .from("mv_institution_summary")
+        .select(COLUMNS)
+        .order("papers", { ascending: false })
+        .limit(100),
+    );
   }
 
   const maxPapers = Math.max(1, ...institutions.map((row) => row.papers));

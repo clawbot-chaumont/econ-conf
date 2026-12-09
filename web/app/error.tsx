@@ -1,0 +1,47 @@
+"use client";
+
+import { useEffect } from "react";
+
+/**
+ * Route-level error boundary. A Supabase read that fails now throws (see
+ * lib/db.ts) instead of silently returning zero rows, so the whole page lands
+ * here and shows an explicit message rather than an empty "0 results" shell.
+ * `reset` retries the segment, which re-runs the server render.
+ */
+export default function Error({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  useEffect(() => {
+    // Surface the underlying message (e.g. a PostgREST permission error) so it
+    // is visible in browser devtools and real-user monitoring alongside the
+    // digest that maps to the server log.
+    console.error(error);
+  }, [error]);
+
+  return (
+    <div className="mx-auto max-w-xl space-y-4 py-16 text-center">
+      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta">
+        Something went wrong
+      </p>
+      <h1 className="font-serif text-3xl text-ink">This page could not be loaded</h1>
+      <p className="text-sm text-muted">
+        A data request failed. This is usually temporary; retry in a moment. If it persists,
+        the deployment may be missing its database credentials.
+      </p>
+      {error.digest ? (
+        <p className="font-mono text-xs text-muted">Reference: {error.digest}</p>
+      ) : null}
+      <button
+        type="button"
+        onClick={reset}
+        className="inline-flex items-center justify-center rounded-md bg-navy px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-strong"
+      >
+        Try again
+      </button>
+    </div>
+  );
+}

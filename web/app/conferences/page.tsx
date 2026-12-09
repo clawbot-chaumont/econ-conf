@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
+import { rowsOrThrow } from "@/lib/db";
 import { fmtDate } from "@/lib/format";
 import type { ConferenceSummary } from "@/lib/types";
 import { StatusBadge } from "@/components/StatusBadge";
@@ -24,7 +25,7 @@ type EditionRow = {
   cfp_deadline: string | null;
   cfp_status: string | null;
   cfp_verified_at: string | null;
-  series: { name: string; short_name: string } | null;
+  series: { name: string; short_name: string }[] | null;
 };
 
 /**
@@ -51,33 +52,37 @@ export default async function ConferencesPage({
   const term = q?.trim().toLowerCase() ?? "";
   const sb = supabase();
 
-  const [editionsResult, summariesResult] = await Promise.all([
-    sb
-      .from("edition")
-      .select(
-        "edition_id, series_id, year, city, country, start_date, end_date, cfp_deadline, cfp_status, cfp_verified_at, series(name, short_name)",
-      )
-      .neq("status", "gone")
-      .order("year", { ascending: false }),
-    sb.from("mv_conference_summary").select("edition_id, papers, institutions"),
+  const [editions, summaryRows] = await Promise.all([
+    rowsOrThrow<EditionRow>(
+      "edition",
+      sb
+        .from("edition")
+        .select(
+          "edition_id, series_id, year, city, country, start_date, end_date, cfp_deadline, cfp_status, cfp_verified_at, series(name, short_name)",
+        )
+        .neq("status", "gone")
+        .order("year", { ascending: false }),
+    ),
+    rowsOrThrow<Pick<ConferenceSummary, "edition_id" | "papers" | "institutions">>(
+      "mv_conference_summary",
+      sb.from("mv_conference_summary").select("edition_id, papers, institutions"),
+    ),
   ]);
 
   const summaries = new Map<string, Pick<ConferenceSummary, "papers" | "institutions">>();
-  for (const summary of (summariesResult.data ?? []) as Pick<
-    ConferenceSummary,
-    "edition_id" | "papers" | "institutions"
-  >[]) {
+  for (const summary of summaryRows) {
     summaries.set(summary.edition_id, summary);
   }
 
   const groups = new Map<string, SeriesGroup>();
-  for (const edition of (editionsResult.data ?? []) as unknown as EditionRow[]) {
+  for (const edition of editions as unknown as EditionRow[]) {
+    const series = edition.series?.[0] ?? null;
     const group =
       groups.get(edition.series_id) ??
       ({
         series_id: edition.series_id,
-        name: edition.series?.name ?? edition.edition_id,
-        short_name: edition.series?.short_name ?? edition.series_id,
+        name: series?.name ?? edition.edition_id,
+        short_name: series?.short_name ?? edition.series_id,
         program: null,
         latest: edition,
         papers: 0,

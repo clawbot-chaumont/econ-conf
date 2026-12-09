@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { supabase } from "@/lib/supabase";
+import { rowsOrThrow, rpcRowsOrThrow } from "@/lib/db";
 import type {
   ConferencePageData,
   InstitutionPageBundle,
@@ -16,9 +17,12 @@ const REVALIDATE_SECONDS = 600;
 
 const conferencePageData = unstable_cache(
   async (editionId: string): Promise<ConferencePageData | null> => {
-    const { data } = await supabase().rpc("get_conference_page", {
+    const { data, error } = await supabase().rpc("get_conference_page", {
       p_edition_id: editionId,
     });
+    if (error) {
+      throw new Error(`get_conference_page failed (${error.code ?? "no code"}): ${error.message}`);
+    }
     return (data as ConferencePageData | null) ?? null;
   },
   ["conference-page"],
@@ -47,8 +51,10 @@ export const getInstitutionPage = cache(
  */
 const jelDescriptionsData = unstable_cache(
   async (): Promise<{ code: string; description: string }[]> => {
-    const { data } = await supabase().rpc("get_jel_descriptions");
-    return (data ?? []) as { code: string; description: string }[];
+    return rpcRowsOrThrow<{ code: string; description: string }>(
+      "get_jel_descriptions",
+      supabase().rpc("get_jel_descriptions"),
+    );
   },
   ["jel-descriptions"],
   { revalidate: REVALIDATE_SECONDS, tags: ["jel"] },
@@ -56,10 +62,10 @@ const jelDescriptionsData = unstable_cache(
 
 const jelBaselineData = unstable_cache(
   async (): Promise<JelBaselineRow[]> => {
-    const { data } = await supabase()
-      .from("mv_global_jel_baseline")
-      .select("level, code, level2, papers, share");
-    return (data ?? []) as unknown as JelBaselineRow[];
+    return rowsOrThrow<JelBaselineRow>(
+      "mv_global_jel_baseline",
+      supabase().from("mv_global_jel_baseline").select("level, code, level2, papers, share"),
+    );
   },
   ["jel-baseline"],
   { revalidate: REVALIDATE_SECONDS, tags: ["jel"] },
@@ -67,10 +73,10 @@ const jelBaselineData = unstable_cache(
 
 const seriesIndexData = unstable_cache(
   async (): Promise<{ series_id: string; name: string; short_name: string }[]> => {
-    const { data } = await supabase()
-      .from("series")
-      .select("series_id, name, short_name");
-    return (data ?? []) as { series_id: string; name: string; short_name: string }[];
+    return rowsOrThrow<{ series_id: string; name: string; short_name: string }>(
+      "series",
+      supabase().from("series").select("series_id, name, short_name"),
+    );
   },
   ["series-index"],
   { revalidate: REVALIDATE_SECONDS, tags: ["series"] },
@@ -109,14 +115,15 @@ const jelLevel2OptionsData = unstable_cache(
 
 const institutionOptionsData = unstable_cache(
   async (): Promise<InstitutionOption[]> => {
-    const { data } = await supabase()
-      .from("mv_institution_summary")
-      .select("institution_id, canonical_name")
-      .order("papers", { ascending: false })
-      .limit(200);
-    return ((data ?? []) as { institution_id: string; canonical_name: string }[]).map(
-      (row) => ({ id: row.institution_id, name: row.canonical_name }),
+    const rows = await rowsOrThrow<{ institution_id: string; canonical_name: string }>(
+      "mv_institution_summary",
+      supabase()
+        .from("mv_institution_summary")
+        .select("institution_id, canonical_name")
+        .order("papers", { ascending: false })
+        .limit(200),
     );
+    return rows.map((row) => ({ id: row.institution_id, name: row.canonical_name }));
   },
   ["institution-options"],
   { revalidate: REVALIDATE_SECONDS, tags: ["institutions"] },
@@ -131,11 +138,13 @@ const institutionSeriesCountsData = unstable_cache(
     seriesIds: string[],
   ): Promise<InstitutionSeriesCount[]> => {
     if (!institutionIds.length || !seriesIds.length) return [];
-    const { data } = await supabase().rpc("get_institution_series_counts", {
-      p_institution_ids: institutionIds,
-      p_series_ids: seriesIds,
-    });
-    return (data ?? []) as InstitutionSeriesCount[];
+    return rpcRowsOrThrow<InstitutionSeriesCount>(
+      "get_institution_series_counts",
+      supabase().rpc("get_institution_series_counts", {
+        p_institution_ids: institutionIds,
+        p_series_ids: seriesIds,
+      }),
+    );
   },
   ["institution-series-counts"],
   { revalidate: REVALIDATE_SECONDS, tags: ["institutions"] },
