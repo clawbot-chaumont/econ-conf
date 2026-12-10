@@ -5,6 +5,8 @@ import { Nav } from "@/components/Nav";
 import { BottomNav } from "@/components/BottomNav";
 import { Footer } from "@/components/Footer";
 import { PostHogProvider } from "@/components/PostHogProvider";
+import { JsonLd, graph } from "@/components/JsonLd";
+import { siteOrganization, webSite } from "@/lib/seo";
 import { siteUrl } from "@/lib/urls";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -29,13 +31,23 @@ const FAVICON =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
+  applicationName: "Econ WIP",
   title: {
     default: "Econ WIP · Economics Work in Progress",
-    template: "%s · econWIP.com",
+    template: "%s · Econ WIP",
   },
   description:
     "See what economists are working on years before publication: conference papers, authors, institutions, JEL topics and submission deadlines.",
-  openGraph: { siteName: "Economics Work in Progress", type: "website" },
+  alternates: { canonical: "/" },
+  openGraph: {
+    siteName: "Economics Work in Progress",
+    type: "website",
+    url: siteUrl(),
+  },
+  twitter: { card: "summary_large_image" },
+  verification: {
+    google: "Yf15WawRuWDyGjg5MesrMiS8iQFIWWsPlIw2XBZz3b4",
+  },
   // Inline SVG wordmark: "eWIP" on the canvas beige (#faf9f6) in ink (#16233a),
   // matching the serif nav title. Outlined glyphs (not <text>) so it renders the
   // same regardless of the fonts available to the favicon renderer.
@@ -61,9 +73,11 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const origin = siteUrl();
   return (
     <html lang="en" className={`${inter.variable} ${serif.variable} ${mono.variable}`}>
       <body className="flex min-h-screen min-h-dvh flex-col antialiased">
+        <JsonLd data={graph([webSite(origin), siteOrganization(origin)])} />
         <PostHogProvider>
           <Nav />
           <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-8 pt-8 sm:px-5">{children}</main>

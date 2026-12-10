@@ -69,3 +69,25 @@ npm start
   server-side functions may add extra origins with `ALLOWED_ORIGINS`.
 - Rebuild the `mv_*` views (and `mv_search_entities`) after a data reload:
   `REFRESH MATERIALIZED VIEW <name>;`
+
+## SEO conventions
+
+See ADR-032 in `docs/decisions.md`. In short:
+
+- **Canonical origin** comes from `siteUrl()` (`lib/urls.ts`): `NEXT_PUBLIC_SITE_URL` →
+  `VERCEL_PROJECT_PRODUCTION_URL` → localhost. Set `NEXT_PUBLIC_SITE_URL=https://www.econwip.eu`
+  in Vercel so canonicals/sitemaps use the production host.
+- **Indexable pages** (conference, institution, JEL) set `alternates.canonical` to their
+  clean path and `robots: index, follow`; filter/query variants canonicalise to the clean
+  path (`*?*` is disallowed in `robots.txt`).
+- **Structured data** is built with the helpers in `lib/seo.ts` and rendered by
+  `<JsonLd>` (`components/JsonLd.tsx`) as an `@graph`. Only pass real values — builders
+  omit missing fields, never invent data.
+- **Crawlable prose**: keep the server-rendered summary/"at a glance" block in initial
+  HTML (not behind a client component) so non-JS crawlers and AI extractors see it.
+- **Sitemaps**: `app/sitemap.ts` (`generateSitemaps` → `static`, `conferences`,
+  `institutions`, `jel`); the `/sitemap.xml` index is `app/sitemap-index/route.ts` via the
+  rewrite in `next.config.ts`. When you add an indexable page type, add it to the matching
+  child.
+- **Authors are `noindex`** (raw-name occurrences, ADR-024) and never added to a sitemap.
+- `/llms.txt` maps the primary sections for AI crawlers.

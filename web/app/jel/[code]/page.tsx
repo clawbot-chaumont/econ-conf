@@ -26,6 +26,9 @@ import {
   Segmented,
 } from "@/components/ui";
 import { ogImage } from "@/lib/og";
+import { canonicalUrl } from "@/lib/urls";
+import { JsonLd, graph } from "@/components/JsonLd";
+import { breadcrumbList, itemList, jelDefinedTerm } from "@/lib/seo";
 
 export const revalidate = 600;
 
@@ -46,12 +49,31 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { code } = await params;
   const value = normalizeJel(decodeURIComponent(code));
-  const title = `JEL ${value}`;
+  if (!isJelCode(value)) return { title: "Topic not found", robots: { index: false } };
+
+  const descriptions = await getJelDescriptions();
+  const name = createJelNamer(descriptions)(value);
+  const url = canonicalUrl(`/jel/${value}`);
+  const title = name
+    ? `JEL ${value} · ${name} — conferences and papers`
+    : `JEL ${value} — conferences and papers`;
+  const description = name
+    ? `${name} (JEL ${value}): which economics conferences and institutions work in this field, ranked by papers presented.`
+    : `Conferences, institutions and papers classified under JEL code ${value}.`;
+
   return {
     title,
-    description: `${title} papers across the conference landscape.`,
-    openGraph: { title, images: [{ url: ogImage("jel", value), width: 1200, height: 630 }] },
-    twitter: { card: "summary_large_image", title },
+    description,
+    alternates: { canonical: url },
+    robots: { index: true, follow: true },
+    openGraph: {
+      type: "article",
+      title,
+      description,
+      url,
+      images: [{ url: ogImage("jel", value), width: 1200, height: 630 }],
+    },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -209,8 +231,35 @@ export default async function JelPage({
   const levelLabel = pathCode.length === 1 ? "Field" : pathCode.length === 2 ? "Sub-field" : "Code";
   const canDrill = subcodes.length > 0;
 
+  const canonical = canonicalUrl(`/jel/${pathCode}`);
+  const termName = selectedName ?? level1Name ?? null;
+  const summarySentence = `${
+    selectedName ? `${selectedName} (${selected})` : `JEL ${selected}`
+  } is covered by ${totalPapers.toLocaleString()} papers across ${conferencesWithPapers.length.toLocaleString()} conference editions and ${allInstitutions.length.toLocaleString()} institutions on Econ WIP.`;
+  const jsonLd = graph([
+    jelDefinedTerm({ code: pathCode, name: termName, url: canonical }),
+    breadcrumbList([
+      { name: "Home", path: "/" },
+      { name: "Topics", path: "/jel" },
+      { name: `${pathCode}${selectedName ? ` · ${selectedName}` : ""}`, path: `/jel/${pathCode}` },
+    ]),
+    ...(ranked.length
+      ? [
+          itemList({
+            name: `Conferences ranked by ${pathCode}`,
+            items: ranked.map((row) => ({
+              name: `${row.name} ${row.year}`,
+              url: canonicalUrl(`/conference/${row.edition_id}`),
+              count: row.papers,
+            })),
+          }),
+        ]
+      : []),
+  ]);
+
   return (
     <div className="space-y-8">
+      <JsonLd data={jsonLd} />
       <header className="space-y-4">
         <Breadcrumb
           items={[
@@ -250,6 +299,8 @@ export default async function JelPage({
             </span>
             {selectedName ? <span className="ml-3 text-ink">{selectedName}</span> : null}
           </h1>
+          {/* Crawlable prose summary for non-JS / AI extraction; mirrors JSON-LD. */}
+          <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted">{summarySentence}</p>
         </div>
 
         <dl className="grid grid-cols-2 border-y border-stone-line sm:grid-cols-3 sm:divide-x sm:divide-stone-line">

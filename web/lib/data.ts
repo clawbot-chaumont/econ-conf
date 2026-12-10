@@ -237,6 +237,98 @@ const jelPapersData = unstable_cache(
 );
 export const getJelPapers = cache(jelPapersData);
 
+/**
+ * Every live edition (not just the latest per series) with the per-edition
+ * `last_updated` stamp already used by the conference page. This is the sitemap
+ * source for conference URLs and lets historical editions rank for "programme
+ * <year>" queries. `status = 'gone'` editions are excluded (they 404 / are not
+ * indexable).
+ */
+const allConferenceEditionsData = unstable_cache(
+  async (): Promise<{ edition_id: string; year: number; series_id: string; last_updated: string | null }[]> => {
+    const sb = supabase();
+    const editions = await rowsOrThrow<{
+      edition_id: string;
+      year: number;
+      series_id: string;
+      last_scanned_at: string | null;
+    }>(
+      "edition",
+      sb
+        .from("edition")
+        .select("edition_id, year, series_id, last_scanned_at")
+        .neq("status", "gone")
+        .order("year", { ascending: false }),
+    );
+
+    // Per-edition freshness from raw captures and extraction runs. Both tables
+    // are small enough to scan once on the sitemap refresh; we only need the max
+    // timestamp per edition, mirroring get_conference_page's GREATEST(...).
+    const [captures, runs] = await Promise.all([
+      rowsOrThrow<{ edition_id: string; captured_at: string | null }>(
+        "raw_file",
+        sb.from("raw_file").select("edition_id, captured_at").order("captured_at", { ascending: false }),
+      ),
+      rowsOrThrow<{ edition_id: string; finished_at: string | null }>(
+        "extraction_run",
+        sb
+          .from("extraction_run")
+          .select("edition_id, finished_at")
+          .order("finished_at", { ascending: false }),
+      ),
+    ]);
+    // Rows arrive newest-first, so the first sighting per edition is the max.
+    const latest = new Map<string, string>();
+    const note = (editionId: string, value: string | null) => {
+      if (!value) return;
+      const current = latest.get(editionId);
+      if (!current || value > current) latest.set(editionId, value);
+    };
+    for (const row of captures) note(row.edition_id, row.captured_at);
+    for (const row of runs) note(row.edition_id, row.finished_at);
+    for (const row of editions) note(row.edition_id, row.last_scanned_at);
+
+    return editions.map(({ last_scanned_at: _scan, ...row }) => ({
+      ...row,
+      last_updated: latest.get(row.edition_id) ?? null,
+    }));
+  },
+  ["all-conference-editions"],
+  { revalidate: 3600, tags: ["conference-pages"] },
+);
+export const getAllConferenceEditions = cache(allConferenceEditionsData);
+
+/**
+ * Every institution with at least one paper, for the sitemap. Unlike
+ * {@link getInstitutionOptions} (capped at 200 for the homepage picker) this is
+ * not truncated, so the long tail of institution pages is discoverable.
+ */
+const allInstitutionsData = unstable_cache(
+  async (): Promise<{ institution_id: string; canonical_name: string }[]> => {
+    const sb = supabase();
+    // PostgREST caps a single response at (max_rows), so page through the
+    // matview rather than trusting one select to return every institution.
+    const PAGE = 1000;
+    const rows: { institution_id: string; canonical_name: string }[] = [];
+    for (let offset = 0; ; offset += PAGE) {
+      const page = await rowsOrThrow<{ institution_id: string; canonical_name: string }>(
+        "mv_institution_summary",
+        sb
+          .from("mv_institution_summary")
+          .select("institution_id, canonical_name")
+          .order("institution_id")
+          .range(offset, offset + PAGE - 1),
+      );
+      rows.push(...page);
+      if (page.length < PAGE) break;
+    }
+    return rows;
+  },
+  ["all-institutions"],
+  { revalidate: 3600, tags: ["institutions"] },
+);
+export const getAllInstitutions = cache(allInstitutionsData);
+
 /** Series -> latest edition with a published programme, for programme links. */
 const seriesLatestEditions = unstable_cache(
   async (seriesIds: string[]): Promise<{ series_id: string; edition_id: string }[]> => {

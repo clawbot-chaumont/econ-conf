@@ -871,3 +871,92 @@ replays from `data/raw/`.
   speaker names, short posters) are classified by `pplx-decider-v1.3`. The
   `classify.inferred` rules remain only as an offline fallback that fires when no API
   key is present (`--only-if-no-key`), never to replace a model decision.
+
+## ADR-031 — Add the International Symposium on Forecasting (ISF); presenter-only papers
+
+**Status:** accepted (2026-12-10) **[owner]**
+
+**Context.** The owner asked to track the International Symposium on Forecasting
+(https://isf.forecasters.org/). Its programme is not an agenda but a *Book of Abstracts*:
+a flat PDF where each abstract names a presenter with an institution, a list of
+co-authors, and an abstract body. The book lists an institution only for the presenter,
+not for the co-authors. The 2025 book (Beijing) prints each bold title directly above
+its presenter; the 2026 book (Montreal/UQAM) is a re-export whose title blocks were
+detached and reflowed, so a title can appear below the abstract it belongs to.
+
+**Decision.**
+- Register one `isf` series with `isf-2025` (Beijing, Jun 29–Jul 2), `isf-2026`
+  (Montreal/UQAM, Jun 28–Jul 1) and `isf-2027` (Paphos, Cyprus, Jun 20–23) from the
+  owner's research.
+- Source family `pdf`; collect the two Book-of-Abstracts PDFs with the normal
+  `collect.program` path (content-addressed archive under `data/raw/isf-2025|2026`).
+- Add `extract/isf_pdf.py`, an offline extractor. It reads the 12pt bold spans as titles
+  and the 10pt `Presenter:` lines as presenters, joins a presenter line whose institution
+  wraps onto the next line, and records **only the presenter** as each paper's author
+  (co-authors are dropped because they carry no institution). One synthetic session
+  ("Book of Abstracts") holds every abstract, since the book has no session grid.
+- On the mangled 2026 export, titles and presenters are paired by **reading order within
+  a page** (one title per presenter, verified 1:1 on every page); a title fragment that
+  wrapped onto its own line is folded back. A talk with two presenters sharing one exact
+  title keeps a single paper with both presenters (and institutions), rather than
+  dropping one.
+
+**Consequences.**
+- `isf-2025` (346 papers, 100% presenter-institution coverage) and `isf-2026`
+  (258 papers, 259 presenter rows) are `extracted`; minimums are frozen in
+  `tests/fixtures/extraction_minimums.yaml`. Two 2026 presenters have no printed
+  institution and stay empty (never invented).
+- A small number of 2026 titles lost their inter-word spaces in the source PDF and are
+  kept verbatim rather than guessed.
+
+## ADR-032 — Programmatic SEO surface: entity sitemaps, JSON-LD, authors noindex
+
+**Status:** accepted (2026-12-10) **[owner]**
+
+**Context.** Long-tail discovery ("[conference] programme 2027", "[institution] conference
+papers", "[JEL code] conferences") is the biggest discovery lever. Before this ADR the web
+app had a single dynamic sitemap with a fixed `lastModified`, listed only the latest edition
+per series and the top 200 institutions, emitted no structured data, shipped generic page
+titles, and let every `/author/<raw-name>` page be indexed — thousands of thin, un-merged
+occurrence pages (ADR-024) with no canonical or sitemap governance. Crawlers that do not run
+JavaScript saw only the server-rendered shell of the conference programme (the paper list
+streams client-side).
+
+**Decision.**
+- **Canonical host** resolves via `NEXT_PUBLIC_SITE_URL` → `VERCEL_PROJECT_PRODUCTION_URL`
+  → localhost, and never falls back to localhost in a deployed build. Canonical tags,
+  sitemaps and OpenGraph URLs all derive from `siteUrl()`/`canonicalUrl()`.
+- **Entity-split sitemaps** via `generateSitemaps` (`static`, `conferences`, `institutions`,
+  `jel`), each capped at 50k URLs. `conferences` lists **every** live edition (historical
+  editions rank for "programme <year>"); `institutions` lists **every** institution (paged
+  past the PostgREST 1000-row cap); `jel` lists level-1/level-2 codes. A real `/sitemap.xml`
+  index links the children (served through a rewrite from `/sitemap-index`, because a route
+  folder named `sitemap.xml` collides with the metadata convention).
+- **Per-page metadata**: self-canonical + `index, follow` on conference/institution/JEL;
+  filter/pagination variants canonicalise to the clean path (and `*?*` is disallowed in
+  robots). Titles carry the long-tail phrase ("<series> <year> programme", "JEL <code> ·
+  <name> — conferences and papers", "<institution> — conference papers and JEL profile").
+- **JSON-LD** `@graph` per page: `Event` (dates, location, host) + `ItemList` (sessions) +
+  `BreadcrumbList` on conferences; `ResearchOrganization` (ROR `identifier`/`sameAs`) +
+  `ItemList` + breadcrumb on institutions; `DefinedTerm` + `ItemList` + breadcrumb on JEL;
+  site-level `WebSite` (+ `SearchAction`) and `Organization` in the root layout. Builders in
+  `web/lib/seo.ts` omit any missing field — never invent data.
+- **Crawlable prose**: each page renders a server-side "at a glance"/summary sentence and
+  the key aggregates in initial HTML, so non-JS crawlers and AI extractors see the facts
+  the JSON-LD mirrors without executing the client programme.
+- **Authors stay out of search** (reinforces ADR-024): `/author/` is disallowed in
+  `robots.txt`, absent from every sitemap, and emits `robots: noindex, follow`.
+- **AI crawlers allowed** on the entity pages (GPTBot, OAI-SearchBot, PerplexityBot,
+  ClaudeBot, Google-Extended, Applebot, etc.) via `robots.txt`; a small `/llms.txt` maps the
+  primary sections.
+- **Google Search Console** ownership verified through the `verification.google` metadata
+  in the root layout.
+
+**Consequences.**
+- Conference, institution and JEL pages are eligible for indexing with rich, consistent
+  metadata; actual indexing still requires a deploy to the canonical host and submitting
+  `/sitemap.xml` in Search Console / Bing Webmaster Tools.
+- Author pages remain crawlable (link equity) but never enter the index.
+- Any future page type must set its canonical + robots and, if indexable, be added to the
+  matching sitemap child.
+

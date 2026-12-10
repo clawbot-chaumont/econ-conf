@@ -30,6 +30,9 @@ import {
 } from "@/components/ui";
 import { ogImage } from "@/lib/og";
 import { ALERTS_ENABLED } from "@/lib/features";
+import { canonicalUrl, siteUrl } from "@/lib/urls";
+import { JsonLd, graph } from "@/components/JsonLd";
+import { breadcrumbList, institutionOrganization, itemList } from "@/lib/seo";
 
 export const revalidate = 600;
 
@@ -55,13 +58,36 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const page = await getInstitutionPage(id);
-  if (!page?.institution) return { title: "Institution not found" };
-  const name = page.institution.canonical_name;
+  if (!page?.institution) return { title: "Institution not found", robots: { index: false } };
+  const inst = page.institution;
+  const name = inst.canonical_name;
+
+  // Filter/pagination variants consolidate to the clean, indexable base page.
+  const url = canonicalUrl(`/institution/${id}`);
+
+  const description = [
+    `${inst.papers.toLocaleString()} conference papers from ${name} across ${inst.editions.toLocaleString()} editions in ${inst.conferences.toLocaleString()} conference series.`,
+    ...(inst.country ? [`Based in ${inst.country}.`] : []),
+    "See where it publishes and its main JEL research topics.",
+  ].join(" ");
+
   return {
-    title: name,
-    description: `${page.institution.papers} papers across ${page.institution.conferences} conference series.`,
-    openGraph: { title: name, images: [{ url: ogImage("inst", id), width: 1200, height: 630 }] },
-    twitter: { card: "summary_large_image", title: name },
+    title: `${name} — conference papers and JEL profile`,
+    description,
+    alternates: { canonical: url },
+    robots: { index: true, follow: true },
+    openGraph: {
+      type: "profile",
+      title: `${name} — conference papers and JEL profile`,
+      description,
+      url,
+      images: [{ url: ogImage("inst", id), width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${name} — conference papers and JEL profile`,
+      description,
+    },
   };
 }
 
@@ -258,8 +284,54 @@ export default async function InstitutionPage({
   const compareOptions = ((pickerResult.data ?? []) as { institution_id: string; canonical_name: string }[])
     .filter((row) => row.institution_id !== inst.institution_id);
 
+  const canonical = canonicalUrl(`/institution/${inst.institution_id}`);
+  const knowsAbout = [...new Set(
+    page.jel_profile
+      .filter((row) => row.jel_level2)
+      .sort((a, b) => b.papers - a.papers)
+      .slice(0, 6)
+      .map((row) => nameFor(row.jel_level2 as string))
+      .filter((name): name is string => Boolean(name)),
+  )];
+  const summarySentence = [
+    `${inst.canonical_name} has presented ${inst.papers.toLocaleString()} papers across ${inst.editions.toLocaleString()} conference editions in ${inst.conferences.toLocaleString()} series recorded on Econ WIP.`,
+    topConference ? `Its strongest venue is ${seriesName(topConference.series_id)}.` : "",
+    knowsAbout.length ? `Main research topics: ${knowsAbout.slice(0, 3).join(", ")}.` : "",
+  ].join(" ");
+
+  const jsonLd = graph([
+    institutionOrganization({
+      name: inst.canonical_name,
+      url: canonical,
+      rorId: inst.ror_id,
+      country: inst.country,
+      knowsAbout,
+    }),
+    breadcrumbList([
+      { name: "Home", path: "/" },
+      { name: "Institutions", path: "/institutions" },
+      { name: inst.canonical_name },
+    ]),
+    ...(page.top_conferences.length
+      ? [
+          itemList({
+            name: `${inst.canonical_name} — top conference series`,
+            items: page.top_conferences.slice(0, 10).map((row) => {
+              const edition = seriesTarget.get(row.series_id);
+              return {
+                name: seriesName(row.series_id),
+                url: edition ? `${siteUrl()}/conference/${edition}` : undefined,
+                count: row.papers,
+              };
+            }),
+          }),
+        ]
+      : []),
+  ]);
+
   return (
     <div className="space-y-8">
+      <JsonLd data={jsonLd} />
       <header className="space-y-4">
         <Breadcrumb
           items={[
@@ -335,6 +407,9 @@ export default async function InstitutionPage({
           </form>
         </div>
       </header>
+
+      {/* Crawlable prose summary for non-JS / AI extraction; mirrors JSON-LD. */}
+      <p className="max-w-prose text-sm leading-relaxed text-muted">{summarySentence}</p>
 
       <FocusGrid
         left={

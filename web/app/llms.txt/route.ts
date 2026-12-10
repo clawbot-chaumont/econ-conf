@@ -1,0 +1,32 @@
+import { siteUrl } from "@/lib/urls";
+
+/**
+ * `/llms.txt` — a short Markdown map for AI crawlers and LLM agents that honour
+ * the emerging convention. Deliberately small and stable; it points at the
+ * canonical human pages rather than duplicating data.
+ */
+export const revalidate = 86400;
+
+export function GET() {
+  const base = siteUrl();
+  const body = `# Economics Work in Progress (Econ WIP)
+
+> A corpus of economics conference programmes: papers, authors, institutions and JEL topics, spanning years before publication. Source: official conference programmes, normalised and linked.
+
+## Primary sections
+- [Conferences](${base}/conferences): every conference series and its latest published programme.
+- [Institutions](${base}/institutions): economics institutions ranked by conference papers.
+- [Topics (JEL)](${base}/jel): conferences, institutions and papers by JEL research field.
+- [Methodology](${base}/methodology): how programmes are collected, matched to institutions (ROR) and classified (JEL).
+
+## Notes
+- Conference pages: \`${base}/conference/{edition-id}\` (e.g. \`${base}/conference/aea-2026\`).
+- Institution pages: \`${base}/institution/{institution-id}\`.
+- JEL pages: \`${base}/jel/{code}\` (e.g. \`${base}/jel/G\`).
+- Author pages are \`noindex\`: they are raw name occurrences, not merged person identities, and are not listed here.
+- Machine-readable sitemaps: ${base}/sitemap.xml.
+`;
+  return new Response(body, {
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, s-maxage=86400" },
+  });
+}

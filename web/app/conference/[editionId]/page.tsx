@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
-import { fmtDate } from "@/lib/format";
+import { fmtDate, fmtDateRange } from "@/lib/format";
 import { createJelNamer, isJelCode, normalizeJel } from "@/lib/jel";
 import {
   getConferencePage,
@@ -29,6 +29,9 @@ import { StatusBadge } from "@/components/StatusBadge";
 import { CfpTimeline } from "@/components/CfpTimeline";
 import { ogImage } from "@/lib/og";
 import { ALERTS_ENABLED } from "@/lib/features";
+import { canonicalUrl } from "@/lib/urls";
+import { JsonLd, graph } from "@/components/JsonLd";
+import { breadcrumbList, conferenceEvent, itemList } from "@/lib/seo";
 
 export const revalidate = 600;
 
@@ -80,13 +83,48 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { editionId } = await params;
   const page = await getConferencePage(editionId);
-  if (!page) return { title: "Conference not found" };
-  const title = `${page.series.name} ${page.edition.year}`;
+  if (!page) return { title: "Conference not found", robots: { index: false } };
+  const { edition, series, summary } = page;
+  const papers = summary?.papers ?? 0;
+  const institutions = summary?.institutions ?? 0;
+  const hasProgram = papers > 0;
+  const location = [edition.city, edition.country].filter(Boolean).join(", ");
+  const url = canonicalUrl(`/conference/${editionId}`);
+
+  const title = hasProgram
+    ? `${series.name} ${edition.year} programme`
+    : `${series.name} ${edition.year} dates, location and CFP`;
+
+  const descriptionParts: string[] = [];
+  if (hasProgram) {
+    descriptionParts.push(
+      `${papers.toLocaleString()} papers from ${institutions.toLocaleString()} institutions at the ${series.name} ${edition.year} conference programme.`,
+    );
+  } else {
+    descriptionParts.push(
+      `Dates, location, host and call-for-papers details for the ${series.name} ${edition.year} conference.`,
+    );
+  }
+  if (location) descriptionParts.push(`Held in ${location}.`);
+  if (edition.start_date) descriptionParts.push(`Runs ${fmtDate(edition.start_date)}.`);
+  if (edition.host_institution) descriptionParts.push(`Hosted by ${edition.host_institution}.`);
+  if (!hasProgram && page.next_open_cfp?.cfp_deadline) {
+    descriptionParts.push(`Call closes ${fmtDate(page.next_open_cfp.cfp_deadline)}.`);
+  }
+
   return {
     title,
-    description: `${page.summary?.papers ?? 0} papers from ${page.summary?.institutions ?? 0} institutions at ${title}.`,
-    openGraph: { title, images: [{ url: ogImage("conf", editionId), width: 1200, height: 630 }] },
-    twitter: { card: "summary_large_image", title },
+    description: descriptionParts.join(" "),
+    alternates: { canonical: url },
+    robots: { index: true, follow: true },
+    openGraph: {
+      type: "article",
+      title,
+      description: descriptionParts.join(" "),
+      url,
+      images: [{ url: ogImage("conf", editionId), width: 1200, height: 630 }],
+    },
+    twitter: { card: "summary_large_image", title, description: descriptionParts.join(" ") },
   };
 }
 
@@ -155,12 +193,7 @@ export default async function ConferencePage({
   }
 
   const location = [edition.city, edition.country].filter(Boolean).join(", ");
-  const dates =
-    edition.start_date && edition.end_date && edition.end_date !== edition.start_date
-      ? `${fmtDate(edition.start_date)}–${fmtDate(edition.end_date)}`
-      : edition.start_date
-        ? fmtDate(edition.start_date)
-        : "Dates TBA";
+  const dates = edition.start_date ? fmtDateRange(edition.start_date, edition.end_date) : "Dates TBA";
 
   const metadataParts: string[] = [location || "Location TBA", dates];
   if (edition.host_institution) metadataParts.push(`hosted by ${edition.host_institution}`);
@@ -180,8 +213,52 @@ export default async function ConferencePage({
     ? ({ kind: "jel", value: jelFilter } as const)
     : null;
 
+  const canonical = canonicalUrl(`/conference/${edition.edition_id}`);
+  const topInstit = page.top_institutions.slice(0, 5);
+  const topJel = [...topics].sort((a, b) => b.papers - a.papers).slice(0, 5);
+  const atAGlance = [
+    `The ${series.name} ${edition.year} conference`,
+    edition.start_date ? ` takes place ${dates}` : ` runs ${dates}`,
+    location ? ` in ${location}` : "",
+    edition.host_institution ? `, hosted by ${edition.host_institution}` : "",
+    hasProgram
+      ? `. Its programme lists ${totalPapers.toLocaleString()} papers from ${(summary?.institutions ?? 0).toLocaleString()} institutions.`
+      : `. The programme has not been published yet${page.next_open_cfp?.cfp_deadline ? `; the call for papers closes ${fmtDate(page.next_open_cfp.cfp_deadline)}` : ""}.`,
+  ].join("");
+
+  const jsonLd = graph([
+    conferenceEvent({
+      name: `${series.name} ${edition.year}`,
+      description: atAGlance,
+      startDate: edition.start_date,
+      endDate: edition.end_date ?? edition.start_date,
+      url: canonical,
+      city: edition.city,
+      country: edition.country,
+      host: edition.host_institution,
+      cancelled: edition.status === "gone",
+    }),
+    breadcrumbList([
+      { name: "Home", path: "/" },
+      { name: "Conferences", path: "/conferences" },
+      { name: series.name, path: `/conference/${edition.edition_id}` },
+    ]),
+    ...(hasProgram
+      ? [
+          itemList({
+            name: `${series.name} ${edition.year} programme sessions`,
+            items: page.sessions.slice(0, 100).map((row) => ({
+              name: row.name || "Untitled session",
+              count: row.papers,
+            })),
+          }),
+        ]
+      : []),
+  ]);
+
   return (
     <div className="space-y-8">
+      <JsonLd data={jsonLd} />
       <header className="space-y-4">
         <nav aria-label="Breadcrumb" className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
           <Link href="/" className="hover:text-navy">
@@ -262,6 +339,45 @@ export default async function ConferencePage({
       </header>
 
       <CfpNotice edition={edition} nextOpen={page.next_open_cfp} previous={page.previous_edition} />
+
+      {/* Server-rendered factual summary. Visible to visitors and to non-JS / AI
+          crawlers, which otherwise only see the streamed client programme. */}
+      <section aria-labelledby="at-a-glance" className="border-y border-stone-line py-5">
+        <h2 id="at-a-glance" className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+          At a glance
+        </h2>
+        <p className="mt-2 max-w-prose text-sm leading-relaxed text-ink">{atAGlance}</p>
+        {hasProgram && (topInstit.length || topJel.length) ? (
+          <dl className="mt-3 grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
+            {topInstit.length ? (
+              <div>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                  Most represented institutions
+                </dt>
+                <dd className="mt-0.5 text-muted">
+                  {topInstit.map((row) => row.canonical_name).join(", ")}
+                </dd>
+              </div>
+            ) : null}
+            {topJel.length ? (
+              <div>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                  Leading research topics (JEL)
+                </dt>
+                <dd className="mt-0.5 text-muted">
+                  {topJel
+                    .map((row) => {
+                      const code = row.jel_level2 as string;
+                      const name = nameFor(code);
+                      return name ? `${name} (${code})` : code;
+                    })
+                    .join(", ")}
+                </dd>
+              </div>
+            ) : null}
+          </dl>
+        ) : null}
+      </section>
 
       {hasProgram && page.openness ? (
         <MetricStrip openness={page.openness} />

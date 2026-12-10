@@ -16,9 +16,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { name } = await params;
   const decoded = decodeURIComponent(name);
+  // Author pages are occurrence-level raw-name strings, not merged identities
+  // (ADR-024): thin and prone to duplicates. Keep them out of the index and out
+  // of every sitemap, but crawlable so linked pages still get discovered.
   return {
     title: decoded,
     description: `Conference appearances and papers by ${decoded}.`,
+    robots: { index: false, follow: true },
   };
 }
 

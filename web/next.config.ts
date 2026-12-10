@@ -25,6 +25,12 @@ const EDGE_CACHED_PATHS = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   turbopack: { root: process.cwd() },
+  async rewrites() {
+    // `generateSitemaps` does not emit a parent `/sitemap.xml` index, and a route
+    // folder named `sitemap.xml` collides with the sitemap metadata convention.
+    // Serve the index from a neutral path instead.
+    return [{ source: "/sitemap.xml", destination: "/sitemap-index" }];
+  },
   async headers() {
     return [
       ...EDGE_CACHED_PATHS.map((source) => ({

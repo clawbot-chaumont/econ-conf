@@ -1,6 +1,29 @@
-/** Canonical site origin, without a trailing slash. */
-export const siteUrl = () =>
-  (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+/**
+ * Canonical site origin, without a trailing slash.
+ *
+ * Resolution order:
+ *   1. `NEXT_PUBLIC_SITE_URL` — explicit production domain (e.g. https://www.econwip.eu).
+ *   2. `VERCEL_PROJECT_PRODUCTION_URL` — Vercel-injected stable production host; so a
+ *      deployed build never falls back to localhost even if the explicit var is missing.
+ *   3. `http://localhost:3000` — local dev only.
+ *
+ * THIS MUST NEVER RESOLVE TO LOCALHOST IN PRODUCTION: sitemaps, canonical tags and
+ * OpenGraph URLs all derive from it.
+ */
+export const siteUrl = () => {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicit) return explicit.replace(/\/$/, "");
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercel) return `https://${vercel.replace(/^https?:\/\//, "").replace(/\/$/, "")}`;
+  return "http://localhost:3000";
+};
+
+/** Absolute canonical URL for a site path; the query string is always dropped. */
+export const canonicalUrl = (path: string): string => {
+  const clean = path.split("?")[0].split("#")[0];
+  const withSlash = clean.startsWith("/") ? clean : `/${clean}`;
+  return `${siteUrl()}${withSlash === "/" ? "" : withSlash.replace(/\/$/, "")}`;
+};
 
 /** Absolute URL for a deployed Supabase Edge Function. */
 export const functionsUrl = (name: string) =>
