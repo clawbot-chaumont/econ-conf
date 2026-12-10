@@ -38,6 +38,8 @@ minimums:
   eea-2026: 787
   eep-2026: 86
   efa-2026: 243
+  essim-2025: 31
+  essim-2026: 33
   freda-2027: 10
   gdre-2026: 65
   gfa-2026: 95
@@ -45,6 +47,8 @@ minimums:
   iaae-2026: 505
   icmaif-2026: 196
   ifabs-2026: 206
+  isf-2025: 346
+  isf-2026: 258
   iwhw-2026: 35
   jma-2026: 93
   mofir-2026: 20
@@ -52,6 +56,7 @@ minimums:
   mye-2026: 119
   nbb-2026: 13
   pdfm-2026: 78
+  rcfs-2026: 14
   rcea-2026: 276
   res-2026: 363
   rfilb-2026: 47

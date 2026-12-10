@@ -53,6 +53,8 @@ export type ConferenceSummary = {
 export type TopInstitution = {
   institution_id: string;
   canonical_name: string;
+  /** ROR country name (e.g. "France"), used for the flag prefix. */
+  country?: string | null;
   papers: number;
   share: number;
 };
@@ -321,4 +323,48 @@ export type Suggestion = {
   label: string;
   sublabel: string;
   href: string;
+};
+
+/** One edition inside a series hub payload. */
+export type SeriesHubEdition = {
+  edition_id: string;
+  year: number;
+  status: string;
+  city: string | null;
+  country: string | null;
+  start_date: string | null;
+  end_date: string | null;
+  cfp_deadline: string | null;
+  cfp_status: string | null;
+  cfp_verified_at: string | null;
+  days_until_cfp: number | null;
+  host_institution: string | null;
+  website_url: string | null;
+  program_url: string | null;
+  papers: number;
+  institutions: number;
+  top_jels: string[];
+};
+
+export type SeriesHubData = {
+  series: { series_id: string; name: string; short_name: string };
+  editions: SeriesHubEdition[];
+  top_institutions: { institution_id: string; canonical_name: string; papers: number }[];
+};
+
+/** Row from get_conferences_by_jel — best edition per series for a JEL code. */
+export type ConferenceByJelRow = {
+  series_id: string;
+  name: string;
+  short_name: string;
+  edition_id: string;
+  year: number;
+  city: string | null;
+  country: string | null;
+  cfp_deadline: string | null;
+  cfp_status: string | null;
+  cfp_verified_at: string | null;
+  papers: number;
+  program_papers: number;
+  share: number | null;
 };

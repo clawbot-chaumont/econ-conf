@@ -1,11 +1,32 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Breadcrumb, Button, Card, PageFooter, PageHeader, SectionHead } from "@/components/ui";
+import { canonicalUrl } from "@/lib/urls";
+import { JsonLd, graph } from "@/components/JsonLd";
+import { breadcrumbList, dataset } from "@/lib/seo";
+import { DEFAULT_OG_IMAGES, DEFAULT_OG_IMAGE_URL } from "@/lib/metadata";
+
+const METHOD_TITLE = "Methodology: conference papers and institution matching";
+const METHOD_DESCRIPTION =
+  "How EconWIP is built, at a high level: programme sources are collected and parsed, authors are matched to institutions against ROR, and every paper is assigned a JEL code by a language model.";
 
 export const metadata: Metadata = {
-  title: "Methodology",
-  description:
-    "How EconWIP is built, at a high level: programme sources are collected and parsed, authors are matched to institutions against ROR, and every paper is assigned a JEL code by a language model.",
+  title: METHOD_TITLE,
+  description: METHOD_DESCRIPTION,
+  alternates: { canonical: canonicalUrl("/methodology") },
+  openGraph: {
+    type: "article",
+    title: METHOD_TITLE,
+    description: METHOD_DESCRIPTION,
+    url: canonicalUrl("/methodology"),
+    images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: METHOD_TITLE,
+    description: METHOD_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE_URL],
+  },
 };
 
 /** One pipeline step, high level. */
@@ -128,6 +149,21 @@ function ColumnLabel({ children, tone = "muted" }: { children: React.ReactNode; 
 export default function MethodologyPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-10">
+      <JsonLd
+        data={graph([
+          dataset({
+            name: "Economics Work in Progress — conference paper corpus",
+            description:
+              "A structured corpus of economics conference programmes: papers, authors, institutions (ROR-matched) and JEL classifications, assembled from public conference programmes.",
+            url: canonicalUrl("/methodology"),
+            keywords: ["economics conferences", "conference papers", "JEL", "ROR", "dataset"],
+          }),
+          breadcrumbList([
+            { name: "Home", path: "/" },
+            { name: "Methodology", path: "/methodology" },
+          ]),
+        ])}
+      />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Methodology" }]} />
 
       <PageHeader

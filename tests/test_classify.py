@@ -369,7 +369,7 @@ def test_inferred_codes_are_in_taxonomy_and_cover_gaps(tmp_path: Path) -> None:
         assert taxonomy.has_code(row["code"])
 
 
-def test_inferred_rejects_already_classified_paper(tmp_path: Path) -> None:
+def test_inferred_skips_already_classified_paper(tmp_path: Path) -> None:
     from classify import inferred
 
     database = tmp_path / "db.sqlite"
@@ -387,7 +387,6 @@ def test_inferred_rejects_already_classified_paper(tmp_path: Path) -> None:
     finally:
         connection.close()
     assert save_rows([classification_row(paper_id=paper_id)], database) == 1
-    import pytest
 
-    with pytest.raises(SystemExit):
-        inferred._rows(database, make_taxonomy())
+    rows = inferred._rows(database, make_taxonomy())
+    assert all(row["paper_id"] != paper_id for row in rows)

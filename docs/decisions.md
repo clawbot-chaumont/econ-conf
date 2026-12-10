@@ -960,3 +960,54 @@ streams client-side).
 - Any future page type must set its canonical + robots and, if indexable, be added to the
   matching sitemap child.
 
+## ADR-033 — pSEO hub architecture: deadlines, evergreen series hubs, slug URLs, thin-content guards
+
+**Status:** accepted (2026-12-10) **[owner]**
+
+**Context.** An SEO consultant specified four high-intent page templates (field×deadline
+hubs, evergreen series hubs, "map-the-field" JEL hubs, institution radar) plus anti-thin
+guardrails, richer structured data, and an internal-linking loop. ADR-032 shipped entity
+metadata but the URL layer was edition-centric (`/conference/<editionId>`, bare `/jel/<code>`)
+with no deadline or series-hub surfaces and no indexation threshold.
+
+**Decision.**
+- **URL architecture (consultant Tier 1–3), old URLs kept via 308:**
+  - `/deadlines` (master) and `/deadlines/[code-slug]` — field deadline hubs. New
+    `get_deadlines(p_jel, include_closed)` RPC scopes live/closed CFPs to a JEL code via the
+    last programme's JEL profile; closed rows power a "recently closed / expect next around
+    <Month>" section so a hub never looks empty.
+  - `/conferences/[slug]` (evergreen series hub: active-CFP banner, programme size by
+    edition, rising JEL topics, top institutions, edition index) and
+    `/conferences/[slug]/[year]` (the edition programme/CFP). `get_series_hub(series_id)`
+    returns the whole payload in one call. `/conference/[editionId]` now **308-redirects**
+    here.
+  - `/jel/[code-slug]` — the JEL research hub (top conferences by % share, top institutions,
+    latest papers, open-deadline link, `Dataset`). A bare code (`/jel/G2`) **308-redirects**
+    to the slug. Implemented inside the single `[slug]` dynamic route (two dynamic siblings
+    are ambiguous).
+  - `/conferences?jel=<code>` filters series whose **top-3** JEL codes include the code
+    (`get_conferences_by_jel`), satisfying the "filter conferences by JEL" request while the
+    filtered view stays under the `*?*` robots disallow.
+- **Thin-content guard** (`lib/seo.ts` `isIndexable`): institutions `<5 papers and <2
+  editions`, JEL `<5 papers`, programme editions `<5 papers` emit `robots: noindex, follow`
+  and are excluded from sitemaps. Upcoming editions (no programme) and deadline hubs stay
+  indexable.
+- **Structured data:** add `Dataset` (methodology, series hub, JEL hub, deadline hub),
+  keeping `Event`/`ItemList`/`BreadcrumbList`/`ResearchOrganization`/`DefinedTerm`.
+- **GEO/readability:** deadline hubs render a semantic `<table>` with `<th scope>` and a
+  dynamic TL;DR sentence; institution radar titles are question-shaped
+  ("Where <Institution> economists present most", "Top research topics"); every page keeps a
+  server-rendered prose summary.
+- **Sitemaps** split into `static, series, editions, institutions, jel, deadlines`, with real
+  `lastmod` and below-threshold entities excluded; `/sitemap.xml` index updated.
+- **Internal-link loop:** deadline row → series hub + JEL hubs; JEL hub → open deadlines +
+  `/conferences?jel=`; institution → series hubs; series hub → editions + institutions.
+
+**Consequences.**
+- Search equity for editions/JEL consolidates on the evergreen `/conferences/[slug]/[year]`
+  and `/jel/[code-slug]` URLs; the old URLs 308 permanently (Google follows and transfers).
+- Internal links in some client components still use `/conference/<id>` and 308-hop once;
+  acceptable, and to be migrated to slug links opportunistically.
+- Slug↔id resolution is built from the existing `series`/JEL caches (`lib/slugs.ts`); no new
+  tables. Adding a new indexable page type means adding a sitemap child + a threshold.
+

@@ -91,3 +91,19 @@ See ADR-032 in `docs/decisions.md`. In short:
   child.
 - **Authors are `noindex`** (raw-name occurrences, ADR-024) and never added to a sitemap.
 - `/llms.txt` maps the primary sections for AI crawlers.
+
+### pSEO hubs (ADR-033)
+
+Four high-intent templates, all server-rendered with prose + JSON-LD:
+
+- `/deadlines` and `/deadlines/[code-slug]` — field deadline hubs (`get_deadlines` RPC).
+- `/conferences/[slug]` (evergreen series hub) and `/conferences/[slug]/[year]` (edition).
+  `/conference/[editionId]` 308-redirects to the series/year URL.
+- `/jel/[code-slug]` — JEL research hub; a bare `/jel/G2` 308-redirects to the slug.
+- `/institution/[id]` — research radar with question-style headings.
+
+Slugs are cosmetic (`lib/slug.ts`); the stable key is the id (`lib/slugs.ts` resolves both).
+`/conferences?jel=<code>` filters series by top-3 JEL. Thin-content guard: institutions
+`<5p & <2 editions`, JEL `<5p`, programme editions `<5p` are `noindex, follow` and absent
+from sitemaps (`isIndexable` in `lib/seo.ts`). Sitemap children: `static, series, editions,
+institutions, jel, deadlines`.

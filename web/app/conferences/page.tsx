@@ -2,18 +2,40 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
 import { rowsOrThrow } from "@/lib/db";
+import { getConferencesByJel, getJelDescriptions } from "@/lib/data";
+import { getSeriesSlugIndex, getJelSlugIndex } from "@/lib/slugs";
+import { createJelNamer, isJelCode, normalizeJel } from "@/lib/jel";
 import { fmtDate } from "@/lib/format";
 import type { ConferenceSummary } from "@/lib/types";
 import { StatusBadge } from "@/components/StatusBadge";
 import { Button, HairlineBar, PageHeader, Sheet, inputClass } from "@/components/ui";
+import { canonicalUrl } from "@/lib/urls";
+import { DEFAULT_OG_IMAGES } from "@/lib/metadata";
+
+const CONFERENCES_TITLE = "Economics conferences and call for papers";
+const CONFERENCES_DESCRIPTION =
+  "Browse every international economics conference series, its papers and institutions, and the latest published programme or call for papers.";
 
 export const metadata: Metadata = {
-  title: "Conferences",
-  description: "Browse every economics conference series and its latest published programme.",
+  title: CONFERENCES_TITLE,
+  description: CONFERENCES_DESCRIPTION,
+  alternates: { canonical: canonicalUrl("/conferences") },
+  openGraph: {
+    type: "website",
+    title: CONFERENCES_TITLE,
+    description: CONFERENCES_DESCRIPTION,
+    url: canonicalUrl("/conferences"),
+    images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: CONFERENCES_TITLE,
+    description: CONFERENCES_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGES[0].url],
+  },
 };
 
 export const revalidate = 300;
-
 type EditionRow = {
   edition_id: string;
   series_id: string;
@@ -46,13 +68,14 @@ type SeriesGroup = {
 export default async function ConferencesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string; jel?: string }>;
 }) {
-  const { q } = await searchParams;
+  const { q, jel } = await searchParams;
   const term = q?.trim().toLowerCase() ?? "";
+  const jelCode = jel && isJelCode(jel) ? normalizeJel(jel) : null;
   const sb = supabase();
 
-  const [editions, summaryRows] = await Promise.all([
+  const [editions, summaryRows, seriesSlugs, descriptions, jelSlugs, jelSeries] = await Promise.all([
     rowsOrThrow<EditionRow>(
       "edition",
       sb
@@ -67,7 +90,18 @@ export default async function ConferencesPage({
       "mv_conference_summary",
       sb.from("mv_conference_summary").select("edition_id, papers, institutions"),
     ),
+    getSeriesSlugIndex(),
+    getJelDescriptions(),
+    getJelSlugIndex(),
+    jelCode ? getConferencesByJel(jelCode) : Promise.resolve([]),
   ]);
+
+  const slugById = new Map(seriesSlugs.map((row) => [row.series_id, row.slug]));
+  const seriesHref = (seriesId: string) => `/conferences/${slugById.get(seriesId) ?? seriesId}`;
+  const nameFor = createJelNamer(descriptions);
+  const jelRow = jelCode ? jelSlugs.find((row) => row.code === jelCode) ?? null : null;
+  const jelName = jelCode ? nameFor(jelCode) ?? jelRow?.name ?? jelCode : null;
+  const jelSeriesIds = new Set(jelSeries.map((row) => row.series_id));
 
   const summaries = new Map<string, Pick<ConferenceSummary, "papers" | "institutions">>();
   for (const summary of summaryRows) {
@@ -100,6 +134,10 @@ export default async function ConferencesPage({
   }
 
   let rows = [...groups.values()];
+  if (jelCode) {
+    // Only series whose top JEL codes include this field (consultant §1 Tier 1).
+    rows = rows.filter((row) => jelSeriesIds.has(row.series_id));
+  }
   if (term) {
     rows = rows.filter((row) => {
       const haystack = [row.name, row.short_name, row.series_id, row.latest.city, row.latest.country]
@@ -128,10 +166,14 @@ export default async function ConferencesPage({
     <div className="space-y-8">
       <PageHeader
         kicker="Conferences"
-        title="Conferences"
-        description={`${rows.length} conference series, ${upcoming} with an open call. Each row links to the latest edition with a published programme.`}
+        title={jelCode ? `${jelName} (${jelCode}) conferences` : "Conferences"}
+        description={
+          jelCode
+            ? `${rows.length} conference series whose programmes are led by ${jelName} (${jelCode}). Ranked by series with a published programme.`
+            : `${rows.length} conference series, ${upcoming} with an open call. Each row links to the evergreen series hub.`
+        }
       >
-        <form action="/conferences" className="flex max-w-xl flex-wrap gap-2">
+        <form action="/conferences" className="flex max-w-2xl flex-wrap gap-2">
           <input
             name="q"
             defaultValue={q ?? ""}
@@ -139,8 +181,25 @@ export default async function ConferencesPage({
             placeholder="Filter by name, acronym, city, or country"
             className={`${inputClass} min-w-0 flex-1 basis-full sm:basis-auto`}
           />
+          {jelCode ? <input type="hidden" name="jel" value={jelCode} /> : null}
+          <select
+            name="jel"
+            defaultValue={jelCode ?? ""}
+            aria-label="Filter conferences by JEL field"
+            className={`${inputClass} sm:w-auto`}
+          >
+            <option value="">All JEL fields</option>
+            {jelSlugs
+              .filter((row) => row.code.length === 2)
+              .sort((a, b) => a.code.localeCompare(b.code))
+              .map((row) => (
+                <option key={row.code} value={row.code}>
+                  {row.code} · {nameFor(row.code) ?? row.name ?? ""}
+                </option>
+              ))}
+          </select>
           <Button>Filter</Button>
-          {term ? (
+          {term || jelCode ? (
             <Link
               href="/conferences"
               className="rounded-md border border-stone-line px-3.5 py-2 text-sm text-muted hover:border-navy hover:text-navy"
@@ -150,6 +209,19 @@ export default async function ConferencesPage({
           ) : null}
         </form>
       </PageHeader>
+
+      {jelCode ? (
+        <p className="text-xs text-muted">
+          Showing series whose top-3 JEL codes include{" "}
+          <Link href={`/deadlines/${jelRow?.slug ?? jelCode}`} className="text-navy hover:underline">
+            {jelCode} · {jelName}
+          </Link>{" "}
+          ·{" "}
+          <Link href={`/jel/${jelRow?.slug ?? jelCode}`} className="text-navy hover:underline">
+            open the {jelCode} research hub →
+          </Link>
+        </p>
+      ) : null}
 
       <Sheet>
         <table className="w-full text-left text-sm">
@@ -170,7 +242,7 @@ export default async function ConferencesPage({
                 <tr key={row.series_id} className="group align-top transition-colors hover:bg-row-hover">
                   <td className="px-4 py-3">
                     <a
-                      href={`/conference/${target.edition_id}`}
+                      href={seriesHref(row.series_id)}
                       className="inline-flex items-baseline gap-1 font-serif text-[1.02rem] text-ink transition-colors hover:text-navy hover:underline"
                     >
                       {row.name}
@@ -183,7 +255,7 @@ export default async function ConferencesPage({
                   <td className="hidden px-4 py-3 sm:table-cell">
                     {row.program ? (
                       <a
-                        href={`/conference/${row.program.edition_id}`}
+                        href={seriesHref(row.series_id)}
                         className="metric text-sm text-ink hover:text-navy"
                       >
                         {row.program.year}
@@ -209,7 +281,7 @@ export default async function ConferencesPage({
                     <div className="mt-1 flex flex-wrap items-center gap-1.5">
                       <StatusBadge status={cfp.cfp_status as "confirmed" | "estimated" | "tba" | null} verifiedAt={cfp.cfp_verified_at} />
                       <a
-                        href={`/conference/${cfp.edition_id}`}
+                        href={seriesHref(row.series_id)}
                         className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted hover:text-navy"
                       >
                         {cfp.year} ↗

@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
 import { pct } from "@/lib/format";
 import { createJelNamer, isJelCode, normalizeJel } from "@/lib/jel";
-import { getJelDescriptions } from "@/lib/data";
+import { getJelDescriptions, getDeadlines, getJelBaseline } from "@/lib/data";
 import { rpcRowsOrThrow } from "@/lib/db";
 import type {
   JelConferenceRow,
@@ -27,8 +27,9 @@ import {
 } from "@/components/ui";
 import { ogImage } from "@/lib/og";
 import { canonicalUrl } from "@/lib/urls";
+import { resolveJelSlug } from "@/lib/slugs";
 import { JsonLd, graph } from "@/components/JsonLd";
-import { breadcrumbList, itemList, jelDefinedTerm } from "@/lib/seo";
+import { breadcrumbList, dataset, isJelIndexable, itemList, jelDefinedTerm } from "@/lib/seo";
 
 export const revalidate = 600;
 
@@ -45,33 +46,45 @@ type SearchParams = {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ code: string }>;
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const { code } = await params;
-  const value = normalizeJel(decodeURIComponent(code));
-  if (!isJelCode(value)) return { title: "Topic not found", robots: { index: false } };
+  const { slug } = await params;
+  const row = await resolveJelSlug(slug);
+  if (!row) return { title: "Topic not found", robots: { index: false } };
 
   const descriptions = await getJelDescriptions();
-  const name = createJelNamer(descriptions)(value);
-  const url = canonicalUrl(`/jel/${value}`);
+  const name = createJelNamer(descriptions)(row.code) ?? row.name ?? null;
+  const url = canonicalUrl(`/jel/${row.slug}`);
   const title = name
-    ? `JEL ${value} · ${name} — conferences and papers`
-    : `JEL ${value} — conferences and papers`;
+    ? `JEL ${row.code} · ${name} — conferences and papers`
+    : `JEL ${row.code} — conferences and papers`;
   const description = name
-    ? `${name} (JEL ${value}): which economics conferences and institutions work in this field, ranked by papers presented.`
-    : `Conferences, institutions and papers classified under JEL code ${value}.`;
+    ? `${name} (JEL ${row.code}): which economics conferences and institutions work in this field, ranked by papers presented.`
+    : `Conferences, institutions and papers classified under JEL code ${row.code}.`;
+
+  // Thin-content guard: a JEL code with <5 papers stays crawlable but is kept
+  // out of the index (consultant §2).
+  const baseline = await getJelBaseline();
+  const l2 = row.code.length >= 2 ? row.code.slice(0, 2) : row.code;
+  const papers = baseline
+    .filter((r) =>
+      row.code.length === 1
+        ? r.level === "level1" && r.code === row.code
+        : r.level === "level2" && r.level2 === l2,
+    )
+    .reduce((sum, r) => sum + Number(r.papers), 0);
 
   return {
     title,
     description,
     alternates: { canonical: url },
-    robots: { index: true, follow: true },
+    robots: isJelIndexable(papers) ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
       type: "article",
       title,
       description,
       url,
-      images: [{ url: ogImage("jel", value), width: 1200, height: 630 }],
+      images: [{ url: ogImage("jel", row.code), width: 1200, height: 630 }],
     },
     twitter: { card: "summary_large_image", title, description },
   };
@@ -81,15 +94,24 @@ export default async function JelPage({
   params,
   searchParams,
 }: {
-  params: Promise<{ code: string }>;
+  params: Promise<{ slug: string }>;
   searchParams: Promise<SearchParams>;
 }) {
-  const { code } = await params;
+  const { slug } = await params;
   const sp = await searchParams;
   const sb = supabase();
 
-  const pathCode = normalizeJel(decodeURIComponent(code));
-  if (!isJelCode(pathCode)) notFound();
+  const resolved = await resolveJelSlug(slug);
+  if (!resolved) notFound();
+  // Legacy bare-code or non-canonical slug → 308 to the canonical slug URL.
+  const provided = decodeURIComponent(slug).toLowerCase();
+  if (provided !== resolved.slug && provided !== resolved.code.toLowerCase()) {
+    permanentRedirect(`/jel/${resolved.slug}`);
+  }
+  if (provided === resolved.code.toLowerCase()) {
+    permanentRedirect(`/jel/${resolved.slug}`);
+  }
+  const pathCode = resolved.code;
 
   const rawSub = sp.sub ? normalizeJel(sp.sub) : null;
   const sub = rawSub && rawSub.length > pathCode.length && rawSub.startsWith(pathCode) ? rawSub : null;
@@ -231,18 +253,27 @@ export default async function JelPage({
   const levelLabel = pathCode.length === 1 ? "Field" : pathCode.length === 2 ? "Sub-field" : "Code";
   const canDrill = subcodes.length > 0;
 
-  const canonical = canonicalUrl(`/jel/${pathCode}`);
+  const canonical = canonicalUrl(`/jel/${resolved.slug}`);
   const termName = selectedName ?? level1Name ?? null;
+  const openDeadlines = await getDeadlines(resolved.code, false, 500);
   const summarySentence = `${
     selectedName ? `${selectedName} (${selected})` : `JEL ${selected}`
-  } is covered by ${totalPapers.toLocaleString()} papers across ${conferencesWithPapers.length.toLocaleString()} conference editions and ${allInstitutions.length.toLocaleString()} institutions on Econ WIP.`;
+  } is covered by ${totalPapers.toLocaleString()} papers across ${conferencesWithPapers.length.toLocaleString()} conference editions and ${allInstitutions.length.toLocaleString()} institutions on Econ WIP.${
+    openDeadlines.length ? ` ${openDeadlines.length} open call${openDeadlines.length === 1 ? "" : "s"} for papers currently tag ${resolved.code}.` : ""
+  }`;
   const jsonLd = graph([
     jelDefinedTerm({ code: pathCode, name: termName, url: canonical }),
     breadcrumbList([
       { name: "Home", path: "/" },
       { name: "Topics", path: "/jel" },
-      { name: `${pathCode}${selectedName ? ` · ${selectedName}` : ""}`, path: `/jel/${pathCode}` },
+      { name: `${pathCode}${selectedName ? ` · ${selectedName}` : ""}`, path: `/jel/${resolved.slug}` },
     ]),
+    dataset({
+      name: `${termName ?? pathCode} (JEL ${pathCode}) conference research`,
+      description: summarySentence,
+      url: canonical,
+      keywords: [termName ?? pathCode, `JEL ${pathCode}`, "economics conferences", "research topics"],
+    }),
     ...(ranked.length
       ? [
           itemList({
@@ -301,6 +332,14 @@ export default async function JelPage({
           </h1>
           {/* Crawlable prose summary for non-JS / AI extraction; mirrors JSON-LD. */}
           <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted">{summarySentence}</p>
+          <div className="mt-3 flex flex-wrap gap-3 text-sm">
+            <Link href={`/deadlines/${resolved.slug}`} className="text-navy hover:underline">
+              Open {pathCode} deadlines {new Date().getUTCFullYear() + 1} →
+            </Link>
+            <Link href={`/conferences?jel=${pathCode}`} className="text-muted hover:text-navy">
+              Conferences led by {pathCode} →
+            </Link>
+          </div>
         </div>
 
         <dl className="grid grid-cols-2 border-y border-stone-line sm:grid-cols-3 sm:divide-x sm:divide-stone-line">

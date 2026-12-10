@@ -85,6 +85,8 @@ Optional extras: `pip install -e '.[collect]'`, `.[extract]`, `.[normalize]`,
 
 - `collect/` is the only package allowed to use the network. `extract/`,
   `normalize/` and `app/` must stay offline; `app/` opens SQLite with `mode=ro`.
+  `web/` (the live site) is a separate server-side consumer that reads Supabase, not
+  SQLite, and never writes to either store.
 - IDs are deterministic content hashes, never list positions or timestamps.
 - Timestamps are UTC ISO-8601; missing values are `NULL`.
 - Preserve `affiliation_raw` verbatim; store method, confidence, evidence and
@@ -100,7 +102,12 @@ Optional extras: `pip install -e '.[collect]'`, `.[extract]`, `.[normalize]`,
 
 ## Owner constraints that change implementation choices
 
-- **Local only**: SQLite and local files; cloud/Supabase is abandoned.
+- **Two stores**: SQLite (`data/conferences.sqlite`) is the canonical offline build
+  store; Supabase is the live serving store read by `web/`. The offline pipeline
+  (collect → extract → normalize → classify) writes only SQLite; publishing is a
+  separate step (`make serve-build` → `data/serve/postgres/`, then load into Supabase
+  and `REFRESH MATERIALIZED VIEW` on the `mv_*` views — see `docs/serve.md`). Do not
+  edit Supabase out of band; regenerate from the canonical build instead.
 - `settings.default_year: 2025`; registered editions are mostly 2026, plus
   `ec2-2025`.
 - Confirmed mappings: Dauphine is `https://ror.org/052bz7812`; Banque de France is

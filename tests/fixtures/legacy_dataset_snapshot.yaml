@@ -25,24 +25,29 @@
 #   per-author affiliations (16 sessions, 49 papers, 119 participants, up from
 #   71 with only one matched institution); IWHW 2026 extracted by
 #   extract/program_suite.py and added as a new series.
+# Updated 2026-12-10: International Symposium on Forecasting (ISF) added as a new
+#   series; ISF 2025 (Beijing) and ISF 2026 (Montreal) extracted by
+#   extract/isf_pdf.py from the Book of Abstracts PDF (1 session each, 346 and
+#   259 papers, presenter-only authors). Deliberate additions, not accidental
+#   changes.
 # See docs/decisions.md ADR-012: this detects accidental dataset changes; it is
 # not a quality target and must never be edited to make a test pass.
-published_editions: 59
+published_editions: 62
 empty_editions:
 - efa2026
 - essfm2026
 - sea2026
 totals:
-  sessions: 2669
-  papers: 9771
-  participants: 18869
+  sessions: 2676
+  papers: 10388
+  participants: 19531
   empty_sessions: 189
   papers_without_authors: 478
   papers_without_title: 0
   participants_without_name: 0
-  participants_without_institution: 1676
+  participants_without_institution: 1705
   participants_two_affiliations: 2278
-  participants_multi_affiliation: 3131
+  participants_multi_affiliation: 3130
   duplicate_person_ids: 5
 pilots:
   authors_in_at_least_two_conferences: 59

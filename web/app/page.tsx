@@ -1,12 +1,38 @@
+import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
 import { getInstitutionOptions, getJelLevel2Options } from "@/lib/data";
 import type { DeadlineRow, TopInstitution } from "@/lib/types";
+import { canonicalUrl } from "@/lib/urls";
+import { DEFAULT_OG_IMAGES } from "@/lib/metadata";
 import { SearchBar } from "@/components/SearchBar";
 import { DeadlineBoard } from "@/components/DeadlineBoard";
 import { LatestFromCorpus, type CorpusCard } from "@/components/LatestFromCorpus";
 import { ExploreRow } from "@/components/ExploreRow";
 
 export const revalidate = 300;
+
+const HOME_TITLE = "Economics conference papers, institutions & conferences";
+const HOME_DESCRIPTION =
+  "Explore international economics conference papers, the institutions behind them and every conference series, with JEL topics and submission deadlines, years before publication.";
+
+export const metadata: Metadata = {
+  title: { absolute: "Econ WIP · Economics conference papers, institutions & conferences" },
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: canonicalUrl("/") },
+  openGraph: {
+    type: "website",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: canonicalUrl("/"),
+    images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGES[0].url],
+  },
+};
 
 type SummaryRow = {
   edition_id: string;
@@ -65,7 +91,7 @@ async function corpusCards(limit = 3): Promise<CorpusCard[]> {
       .in("edition_id", editions.map((row) => row.edition_id)),
     sb
       .from("mv_conference_top_institutions")
-      .select("edition_id, institution_id, canonical_name, papers, share")
+      .select("edition_id, institution_id, canonical_name, country, papers, share")
       .in("edition_id", editions.map((row) => row.edition_id))
       .order("papers", { ascending: false }),
   ]);
@@ -136,9 +162,9 @@ export default async function HomePage() {
         <h1 className="mt-4 text-balance font-serif text-4xl leading-[1.08] text-ink sm:text-[3.1rem]">
           See what economists are working on right now, years before publication.
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-[1.02rem] leading-relaxed text-muted">
+        <h2 className="mx-auto mt-4 max-w-xl text-[1.02rem] font-normal leading-relaxed text-muted">
           Track frontier research from economics conference programs, see which institutions are driving each topic, and stay ahead of upcoming submission deadlines.
-        </p>
+        </h2>
         <div className="mx-auto mt-8 max-w-2xl">
           <SearchBar />
         </div>

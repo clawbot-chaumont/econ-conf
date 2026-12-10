@@ -148,3 +148,60 @@ export function jelDefinedTerm(input: { code: string; name?: string | null; url:
     url: input.url,
   };
 }
+
+/**
+ * `Dataset` node — signals to Google Dataset Search and academic crawlers that a
+ * hub is a structured corpus. Used on /methodology, series hubs and JEL hubs.
+ */
+export function dataset(input: {
+  name: string;
+  description: string;
+  url: string;
+  temporalCoverage?: string | null;
+  spatialCoverage?: string | null;
+  keywords?: string[];
+  creatorName?: string;
+}): Node {
+  return {
+    "@type": "Dataset",
+    name: input.name,
+    description: input.description,
+    url: input.url,
+    isAccessibleForFree: true,
+    ...(input.temporalCoverage ? { temporalCoverage: input.temporalCoverage } : {}),
+    ...(input.spatialCoverage
+      ? { spatialCoverage: { "@type": "Place", name: input.spatialCoverage } }
+      : {}),
+    ...(input.keywords && input.keywords.length ? { keywords: input.keywords } : {}),
+    creator: {
+      "@type": "Organization",
+      name: input.creatorName ?? "Economics Work in Progress (Econ WIP)",
+    },
+  };
+}
+
+/**
+ * Thin-content guard for programmatic pages (consultant §2). Pages below the
+ * threshold emit `noindex, follow` and are kept out of sitemaps, so the index
+ * only ever holds pages with enough real data to rank.
+ */
+export const INDEX_THRESHOLDS = {
+  institutionPapers: 5,
+  institutionEditions: 2,
+  jelPapers: 5,
+  conferencePapers: 5,
+} as const;
+
+export function isInstitutionIndexable(papers: number, editions: number): boolean {
+  return papers >= INDEX_THRESHOLDS.institutionPapers || editions >= INDEX_THRESHOLDS.institutionEditions;
+}
+
+export function isJelIndexable(papers: number): boolean {
+  return papers >= INDEX_THRESHOLDS.jelPapers;
+}
+
+export function isConferenceIndexable(papers: number, hasProgramme: boolean): boolean {
+  // A programme edition needs real papers; an upcoming edition (no programme yet)
+  // is a legitimate, useful CFP page and stays indexable.
+  return !hasProgramme || papers >= INDEX_THRESHOLDS.conferencePapers;
+}

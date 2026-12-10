@@ -109,11 +109,11 @@ def test_spec_records_the_ror_policy(spec_text):
 
 
 def test_decision_log_has_all_adrs(decisions_text):
-    for number in range(1, 31):
+    for number in range(1, 32):
         heading = f"## ADR-{number:03d} "
         assert heading in decisions_text, heading
     statuses = [line for line in decisions_text.splitlines() if line.startswith("**Status:**")]
-    assert len(statuses) == 30
+    assert len(statuses) == 31
 
 
 def test_decision_log_covers_owner_decisions(decisions_text):
@@ -143,8 +143,9 @@ def test_claude_card_matches_the_plan(claude_text):
         assert pilot in claude_text, pilot
     for command in ("make install", "make test", "make registry-check", "make data-audit"):
         assert command in claude_text, command
-    assert "Local only" in claude_text
+    assert "Two stores" in claude_text
     assert "SQLite" in claude_text
+    assert "Supabase" in claude_text
     assert "ADR-025" in claude_text
     assert "do not download" not in claude_text.lower()
 

@@ -167,6 +167,22 @@ fallback as the CEPR Paris PDF path). Break/registration/lunch rows are dropped.
 make parse-gfa
 ```
 
+## Implementation — RCFS Winter Conference (`extract/rcfs_pdf.py`)
+
+The RCFS programme is a short single-column PDF. Sessions are `Session N (...)`
+headers followed by the session title and a `Session Chair: Name, Institution`
+line; each paper is `<title> by <Name>, <Institution>` with co-authors after
+`joint with`/`with` (no affiliation in the source) and a `Discussant:` line. The
+first author is the presenter. Registered as the `rcfs-2026` edition adapter, so
+`python -m extract --edition rcfs-2026` builds the Document from the archived PDF.
+
+```bash
+python -m extract.rcfs_pdf --raw-dir data/raw/rcfs-2026 \
+    --output-dir data/outputs/rcfs-2026 \
+    --published data/conferences/rcfs2026/published/data.json --strict
+python -m extract --edition rcfs-2026
+```
+
 ## Implementation — Paris December Finance Meeting (`extract/paris_december.py`)
 
 The PDFM programme is embedded in the site homepage as the `#pills-Program` tab

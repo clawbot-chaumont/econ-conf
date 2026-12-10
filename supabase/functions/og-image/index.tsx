@@ -1,5 +1,5 @@
 import React from "https://esm.sh/react@18.3.1";
-// GET /functions/v1/og-image?type=inst|conf|jel&id=...
+// GET /functions/v1/og-image?type=inst|conf|jel&id=...  (or type=site, no id)
 // Renders a 1200x630 social card on demand and lets the CDN cache it for 7
 // days, so we never pre-generate thousands of static PNGs.
 import { ImageResponse } from "https://deno.land/x/og_edge@0.0.4/mod.ts";
@@ -75,6 +75,45 @@ async function buildCard(type: string, id: string): Promise<Card | null> {
   return null;
 }
 
+function renderCard(card: Card): ImageResponse {
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: "1200px",
+          height: "630px",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          background: "#0b1220",
+          color: "#f8fafc",
+          padding: "64px",
+          fontFamily: "sans-serif",
+          borderTop: `16px solid ${card.accent}`,
+        }}
+      >
+        <div style={{ display: "flex", fontSize: 28, letterSpacing: 4, color: card.accent }}>
+          {clamp(card.kicker, 60)}
+        </div>
+        <div style={{ display: "flex", fontSize: 76, fontWeight: 700, lineHeight: 1.1 }}>
+          {clamp(card.title, 90)}
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          {card.stats.map((stat) => (
+            <div style={{ display: "flex", fontSize: 34, color: "#cbd5e1" }}>
+              {clamp(stat, 100)}
+            </div>
+          ))}
+        </div>
+        <div style={{ display: "flex", fontSize: 26, color: "#94a3b8" }}>
+          EconWIP · economics conference paper atlas
+        </div>
+      </div>
+    ),
+    { width: 1200, height: 630 },
+  );
+}
+
 Deno.serve(async (req) => {
   const blocked = forbidden(req);
   if (blocked) return blocked;
@@ -82,8 +121,25 @@ Deno.serve(async (req) => {
   const corsHeaders = corsHeadersFor(origin);
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   const url = new URL(req.url);
+  // The site-wide card (home, listings) only needs a title, so `type=site`
+  // may omit the entity `id`.
   const type = url.searchParams.get("type") ?? "";
   const id = url.searchParams.get("id") ?? "";
+  if (type === "site" && !id) {
+    const card: Card = {
+      kicker: "ECONOMICS WORK IN PROGRESS",
+      title: "Economics conference papers & institutions, years before publication",
+      stats: [
+        "Papers, institutions, conferences and JEL topics from programme data",
+        "Track frontier research and upcoming calls for papers",
+      ],
+      accent: "#f8fafc",
+    };
+    const image = renderCard(card);
+    return new Response(image.body, {
+      headers: { ...corsHeaders, "Content-Type": "image/png", "Cache-Control": CACHE },
+    });
+  }
   if (!id) {
     return new Response("missing id", { status: 400, headers: corsHeaders });
   }
@@ -93,42 +149,7 @@ Deno.serve(async (req) => {
     if (!card) {
       return new Response("not found", { status: 404, headers: corsHeaders });
     }
-    const image = new ImageResponse(
-      (
-        <div
-          style={{
-            width: "1200px",
-            height: "630px",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-            background: "#0b1220",
-            color: "#f8fafc",
-            padding: "64px",
-            fontFamily: "sans-serif",
-            borderTop: `16px solid ${card.accent}`,
-          }}
-        >
-          <div style={{ display: "flex", fontSize: 28, letterSpacing: 4, color: card.accent }}>
-            {clamp(card.kicker, 60)}
-          </div>
-          <div style={{ display: "flex", fontSize: 76, fontWeight: 700, lineHeight: 1.1 }}>
-            {clamp(card.title, 90)}
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            {card.stats.map((stat) => (
-              <div style={{ display: "flex", fontSize: 34, color: "#cbd5e1" }}>
-                {clamp(stat, 100)}
-              </div>
-            ))}
-          </div>
-          <div style={{ display: "flex", fontSize: 26, color: "#94a3b8" }}>
-            EconConf · conference and paper atlas
-          </div>
-        </div>
-      ),
-      { width: 1200, height: 630 },
-    );
+    const image = renderCard(card);
     return new Response(image.body, {
       headers: {
         ...corsHeaders,

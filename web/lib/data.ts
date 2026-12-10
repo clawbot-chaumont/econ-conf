@@ -11,6 +11,11 @@ import type {
   JelBaselineRow,
   JelOption,
   PaperSearchRow,
+  DeadlineRow,
+  SeriesHubData,
+  ConferenceByJelRow,
+  JelConferenceRow,
+  JelInstitutionRow,
 } from "@/lib/types";
 import { createJelNamer } from "@/lib/jel";
 
@@ -304,18 +309,18 @@ export const getAllConferenceEditions = cache(allConferenceEditionsData);
  * not truncated, so the long tail of institution pages is discoverable.
  */
 const allInstitutionsData = unstable_cache(
-  async (): Promise<{ institution_id: string; canonical_name: string }[]> => {
+  async (): Promise<{ institution_id: string; canonical_name: string; papers: number; editions: number }[]> => {
     const sb = supabase();
     // PostgREST caps a single response at (max_rows), so page through the
     // matview rather than trusting one select to return every institution.
     const PAGE = 1000;
-    const rows: { institution_id: string; canonical_name: string }[] = [];
+    const rows: { institution_id: string; canonical_name: string; papers: number; editions: number }[] = [];
     for (let offset = 0; ; offset += PAGE) {
-      const page = await rowsOrThrow<{ institution_id: string; canonical_name: string }>(
+      const page = await rowsOrThrow<{ institution_id: string; canonical_name: string; papers: number; editions: number }>(
         "mv_institution_summary",
         sb
           .from("mv_institution_summary")
-          .select("institution_id, canonical_name")
+          .select("institution_id, canonical_name, papers, editions")
           .order("institution_id")
           .range(offset, offset + PAGE - 1),
       );
@@ -328,6 +333,76 @@ const allInstitutionsData = unstable_cache(
   { revalidate: 3600, tags: ["institutions"] },
 );
 export const getAllInstitutions = cache(allInstitutionsData);
+
+/**
+ * Deadline rows for the /deadlines hubs, optionally scoped to a JEL code.
+ * `includeClosed` adds past calls so a hub never looks empty and can suggest
+ * "expect the next call around <Month>". Shared with the home deadline board.
+ */
+const deadlinesData = unstable_cache(
+  async (jel: string | null, includeClosed: boolean, limit: number): Promise<DeadlineRow[]> => {
+    const rows = await rpcRowsOrThrow<DeadlineRow>(
+      "get_deadlines",
+      supabase().rpc("get_deadlines", {
+        p_jel: jel,
+        p_include_closed: includeClosed,
+        p_limit: limit,
+      }),
+    );
+    return rows;
+  },
+  ["deadlines"],
+  { revalidate: 600, tags: ["conference-pages"] },
+);
+export const getDeadlines = cache(deadlinesData);
+
+/** Series hub payload (series + editions + top institutions), cached. */
+const seriesHubData = unstable_cache(
+  async (seriesId: string): Promise<SeriesHubData | null> => {
+    const { data } = await supabase().rpc("get_series_hub", { p_series_id: seriesId });
+    return (data as SeriesHubData | null) ?? null;
+  },
+  ["series-hub"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+export const getSeriesHub = cache(seriesHubData);
+
+/** Series ranked by a JEL code's papers/share; powers /conferences?jel=<code>. */
+const conferencesByJelData = unstable_cache(
+  async (code: string): Promise<ConferenceByJelRow[]> => {
+    return rpcRowsOrThrow<ConferenceByJelRow>(
+      "get_conferences_by_jel",
+      supabase().rpc("get_conferences_by_jel", { p_code: code }),
+    );
+  },
+  ["conferences-by-jel"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+export const getConferencesByJel = cache(conferencesByJelData);
+
+/** Conferences ranked for a JEL code (with programme totals + share). */
+const jelConferencesData = unstable_cache(
+  async (code: string, limit: number): Promise<JelConferenceRow[]> =>
+    rpcRowsOrThrow<JelConferenceRow>(
+      "get_jel_conferences",
+      supabase().rpc("get_jel_conferences", { p_code: code, p_limit: limit }),
+    ),
+  ["jel-conferences"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+export const getJelConferences = cache(jelConferencesData);
+
+/** Institutions ranked for a JEL code by papers presented. */
+const jelInstitutionsData = unstable_cache(
+  async (code: string, limit: number): Promise<JelInstitutionRow[]> =>
+    rpcRowsOrThrow<JelInstitutionRow>(
+      "get_jel_institutions",
+      supabase().rpc("get_jel_institutions", { p_code: code, p_limit: limit }),
+    ),
+  ["jel-institutions"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["institutions"] },
+);
+export const getJelInstitutions = cache(jelInstitutionsData);
 
 /** Series -> latest edition with a published programme, for programme links. */
 const seriesLatestEditions = unstable_cache(

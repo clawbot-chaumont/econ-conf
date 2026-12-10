@@ -2,16 +2,43 @@ import Link from "next/link";
 import { pct } from "@/lib/format";
 import { createJelNamer } from "@/lib/jel";
 import { getJelBaseline, getJelDescriptions } from "@/lib/data";
+import { getJelSlugIndex } from "@/lib/slugs";
 import { HairlineBar, PageHeader, SectionHead } from "@/components/ui";
+import { canonicalUrl } from "@/lib/urls";
+import { DEFAULT_OG_IMAGES } from "@/lib/metadata";
 
 export const revalidate = 600;
+
+const TOPICS_TITLE = "Economics research topics (JEL) in conference papers";
+const TOPICS_DESCRIPTION =
+  "Explore economics research topics by JEL classification: the papers, institutions and international conferences behind each field.";
+
 export const metadata = {
-  title: "Topics / JEL",
-  description: "Explore the JEL classification of the conference paper corpus.",
+  title: TOPICS_TITLE,
+  description: TOPICS_DESCRIPTION,
+  alternates: { canonical: canonicalUrl("/jel") },
+  openGraph: {
+    type: "website",
+    title: TOPICS_TITLE,
+    description: TOPICS_DESCRIPTION,
+    url: canonicalUrl("/jel"),
+    images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TOPICS_TITLE,
+    description: TOPICS_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGES[0].url],
+  },
 };
 
 export default async function JelIndexPage() {
-  const [baseline, descriptions] = await Promise.all([getJelBaseline(), getJelDescriptions()]);
+  const [baseline, descriptions, jelSlugs] = await Promise.all([
+    getJelBaseline(),
+    getJelDescriptions(),
+    getJelSlugIndex(),
+  ]);
+  const slugByCode = new Map(jelSlugs.map((row) => [row.code, row.slug]));
 
   const rows = baseline
     .filter((row) => row.level === "level1")
@@ -24,7 +51,7 @@ export default async function JelIndexPage() {
     <div className="space-y-8">
       <PageHeader
         kicker="Topics"
-        title="Topics"
+        title="Economics research topics"
         description={`${total.toLocaleString()} classified papers across ${rows.length} top-level JEL categories. Open a topic to see its conferences, sub-codes and papers.`}
       />
 
@@ -34,7 +61,7 @@ export default async function JelIndexPage() {
           {rows.map((row) => (
             <li key={row.code}>
               <Link
-                href={`/jel/${row.code}`}
+                href={`/jel/${slugByCode.get(row.code) ?? row.code}`}
                 className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 py-3"
                 title={`${nameFor(row.code) ?? "JEL field"} (${row.code})`}
               >

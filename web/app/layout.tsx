@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { PostHogProvider } from "@/components/PostHogProvider";
 import { JsonLd, graph } from "@/components/JsonLd";
 import { siteOrganization, webSite } from "@/lib/seo";
+import { DEFAULT_OG_IMAGES, DEFAULT_OG_IMAGE_URL } from "@/lib/metadata";
 import { siteUrl } from "@/lib/urls";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -39,12 +40,17 @@ export const metadata: Metadata = {
   description:
     "See what economists are working on years before publication: conference papers, authors, institutions, JEL topics and submission deadlines.",
   alternates: { canonical: "/" },
+  // Every page inherits this image; pages with their own entity card override it.
   openGraph: {
     siteName: "Economics Work in Progress",
     type: "website",
     url: siteUrl(),
+    images: DEFAULT_OG_IMAGES,
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    images: [DEFAULT_OG_IMAGE_URL],
+  },
   verification: {
     google: "Yf15WawRuWDyGjg5MesrMiS8iQFIWWsPlIw2XBZz3b4",
   },

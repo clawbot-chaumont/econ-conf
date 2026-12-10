@@ -12,7 +12,7 @@ from pathlib import Path
 import yaml
 
 from extract.persist import persist_document
-from extract.router import build_document, family_for
+from extract.router import EDITION_ADAPTERS, build_document, family_for
 from schema.audit import set_edition_status
 from schema.db import DEFAULT_DB_PATH, connect
 
@@ -66,7 +66,13 @@ def main(argv: list[str] | None = None) -> int:
     legacy = edition.get("legacy") or {}
     published = args.published or legacy.get("published_json")
     conftool_dir = args.conftool_dir or f"data/outputs/{args.edition}"
-    if family != "conftool" and not published:
+    # Registered per-edition adapters read the archived raw files directly and need
+    # no published JSON envelope.
+    if (
+        args.edition not in EDITION_ADAPTERS
+        and family != "conftool"
+        and not published
+    ):
         print(f"{args.edition}: no published output to read")
         return 1
 

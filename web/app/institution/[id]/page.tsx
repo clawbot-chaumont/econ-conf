@@ -13,6 +13,7 @@ import {
   getSeriesIndex,
   getSeriesLatestEditions,
 } from "@/lib/data";
+import { getSeriesSlugIndex } from "@/lib/slugs";
 import { institutionKind, kindLabel } from "@/lib/institution";
 import type { JelProfileRow, PaperSearchRow } from "@/lib/types";
 import type { RankedBarItem } from "@/components/RankedBarList";
@@ -32,7 +33,7 @@ import { ogImage } from "@/lib/og";
 import { ALERTS_ENABLED } from "@/lib/features";
 import { canonicalUrl, siteUrl } from "@/lib/urls";
 import { JsonLd, graph } from "@/components/JsonLd";
-import { breadcrumbList, institutionOrganization, itemList } from "@/lib/seo";
+import { breadcrumbList, institutionOrganization, isInstitutionIndexable, itemList } from "@/lib/seo";
 
 export const revalidate = 600;
 
@@ -75,7 +76,11 @@ export async function generateMetadata({
     title: `${name} — conference papers and JEL profile`,
     description,
     alternates: { canonical: url },
-    robots: { index: true, follow: true },
+    // Thin-content guard: sparse institutions (<5 papers and <2 editions) stay
+    // crawlable but are kept out of the index (consultant §2).
+    robots: isInstitutionIndexable(inst.papers, inst.editions)
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
     openGraph: {
       type: "profile",
       title: `${name} — conference papers and JEL profile`,
@@ -109,7 +114,7 @@ export default async function InstitutionPage({
   const paperOffset = Math.max(0, Number(sp.offset) || 0);
   const PAPER_PAGE = 40;
 
-  const [bundle, comparePage, seriesRows, descriptions, pickerResult] = await Promise.all([
+  const [bundle, comparePage, seriesRows, descriptions, pickerResult, seriesSlugs] = await Promise.all([
     getInstitutionPageBundle(id, jelFilter, seriesFilter, paperQuery, paperOffset, PAPER_PAGE),
     compareId && compareId !== id ? getInstitutionPage(compareId) : Promise.resolve(null),
     getSeriesIndex(),
@@ -119,6 +124,7 @@ export default async function InstitutionPage({
       .select("institution_id, canonical_name")
       .order("papers", { ascending: false })
       .limit(25),
+    getSeriesSlugIndex(),
   ]);
 
   const page = bundle?.page ?? null;
@@ -135,9 +141,7 @@ export default async function InstitutionPage({
 
   // Resolve each series to its latest edition with a published programme so the
   // breakdown lists conferences (not editions) and links land on a programme.
-  const seriesTarget = new Map<string, string>(
-    (await getSeriesLatestEditions(primarySeriesIds)).map((row) => [row.series_id, row.edition_id]),
-  );
+  const seriesSlugById = new Map(seriesSlugs.map((row) => [row.series_id, row.slug]));
 
   const compareCountRowsPromise =
     compareInst && primarySeriesIds.length
@@ -241,7 +245,7 @@ export default async function InstitutionPage({
       label: fullName,
       value: row.papers,
       formattedValue: valueLabel,
-      href: `/conference/${seriesTarget.get(row.series_id) ?? row.series_id}`,
+      href: `/conferences/${seriesSlugById.get(row.series_id) ?? row.series_id}`,
       tooltip: compareLabel ? `${fullName} · ${valueLabel} · ${compareLabel}` : `${fullName} · ${valueLabel}`,
       compare: compareInst ? { value: comparePapers, formattedValue: compareValueLabel } : undefined,
     };
@@ -317,10 +321,10 @@ export default async function InstitutionPage({
           itemList({
             name: `${inst.canonical_name} — top conference series`,
             items: page.top_conferences.slice(0, 10).map((row) => {
-              const edition = seriesTarget.get(row.series_id);
+              const slug = seriesSlugById.get(row.series_id);
               return {
                 name: seriesName(row.series_id),
-                url: edition ? `${siteUrl()}/conference/${edition}` : undefined,
+                url: slug ? `${siteUrl()}/conferences/${slug}` : undefined,
                 count: row.papers,
               };
             }),
@@ -414,7 +418,7 @@ export default async function InstitutionPage({
       <FocusGrid
         left={
           <RankedBarList
-            title="Where the institution publishes"
+            title={`Where ${inst.canonical_name} economists present most`}
             subtitle="Top venues"
             metricLabel="papers · share"
             items={venues}
@@ -428,7 +432,7 @@ export default async function InstitutionPage({
         right={
           <div>
             <RankedBarList
-              title="Main research topics (JEL code)"
+              title="Top research topics (JEL code)"
               subtitle="Share of classified papers"
               metricLabel="share"
               items={fields}

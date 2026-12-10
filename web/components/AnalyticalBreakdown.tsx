@@ -1,3 +1,4 @@
+import { countryEmojiCode } from "@/lib/country";
 import { pct } from "@/lib/format";
 import type { JelProfileRow, TopInstitution } from "@/lib/types";
 import type { RankedBarItem } from "@/components/RankedBarList";
@@ -40,9 +41,11 @@ export function AnalyticalBreakdown({
 
   const instItems: RankedBarItem[] = instShown.map((row) => {
     const valueLabel = pct(row.share, 0);
+    const iso = countryEmojiCode(row.country);
+    const label = iso ? `${iso} ${row.canonical_name}` : row.canonical_name;
     return {
       id: row.institution_id,
-      label: row.canonical_name,
+      label,
       value: row.papers,
       formattedValue: `${row.papers.toLocaleString()} (${valueLabel})`,
       href: `/institution/${row.institution_id}`,

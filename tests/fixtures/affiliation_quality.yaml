@@ -37,14 +37,17 @@ eea:
 # (ADR-012 baseline update).
 # Updated 2026-12-09: RFILB 2026 republished with per-author affiliations and
 # IWHW 2026 added (ADR-012 baseline update).
+# Updated 2026-12-10: ISF 2025/2026 and RCFS 2026 published outputs are now on disk
+# (registered earlier; the frozen snapshot did not yet see them) (ADR-012 baseline
+# update).
 dataset:
-  participants: 18869
-  single_affiliation: 14062
+  participants: 19531
+  single_affiliation: 14696
   two_affiliation_records: 2278
   clean_two_affiliation_records: 1955
-  multi_affiliation_records: 3131
+  multi_affiliation_records: 3130
   false_split_records: 465
-  clean_multi_affiliation_records: 2666
+  clean_multi_affiliation_records: 2665
 examples:
 - name: Abhijit Tagade
   edition: aea

@@ -418,6 +418,28 @@ aliases:
   "Saarland University": https://ror.org/01jdpyv68
   "Universite de la Sarre": https://ror.org/01jdpyv68
 
+  # ESSIM 2025/2026 unmatched-sample audit (2026-12-10): common economics shorthand,
+  # programme spellings and hyphen/slash compounds, all checked in the ROR snapshot.
+  "PSE": https://ror.org/01qtp1053                     # Paris School of Economics
+  "Insee": https://ror.org/03v6yxf25                   # Institut National de la Statistique et des Etudes Economiques
+  "IAE-CSIC": https://ror.org/02gfc7t72                # CSIC (Consejo Superior de Investigaciones Científicas)
+  "CSIC": https://ror.org/02gfc7t72
+  "ICREA-UPF": https://ror.org/04n0g0b29               # Universitat Pompeu Fabra
+  "ICREA": https://ror.org/0371hy230                   # Institució Catalana de Recerca i Estudis Avançats
+  "U. Carlos III de Madrid": https://ror.org/03ths8210  # Universidad Carlos III de Madrid
+  "Universidad Carlos III de Madrid": https://ror.org/03ths8210
+  "FSU Jena": https://ror.org/05qpz1x62                # Friedrich Schiller University Jena
+  "SciencesPo": https://ror.org/05fe7ax82              # Institut d'Etudes Politiques de Paris
+  "Erasmus University": https://ror.org/057w15z03      # Erasmus University Rotterdam
+  "Erasmus University Rotterdam": https://ror.org/057w15z03
+  "Bonn University": https://ror.org/041nas322         # University of Bonn
+  "AU Erlangen- Nuremberg": https://ror.org/00f7hpc57  # Friedrich-Alexander-Universität Erlangen-Nürnberg
+  "AU Erlangen-Nuremberg": https://ror.org/00f7hpc57
+  "WashU": https://ror.org/01yc7t268                   # Washington University in St. Louis
+  "NYU Abu Dhabi UAB": https://ror.org/00e5k0821       # New York University Abu Dhabi
+  "Insee/PSE": https://ror.org/01qtp1053               # compound: Insee + Paris School of Economics
+  "Bank of Greece": https://ror.org/057j7ch92          # National Bank of Greece (owner-confirmed 2026-12-10)
+
 review_overrides:
   - Cornerstone
   - Vasile Lucaciu National College

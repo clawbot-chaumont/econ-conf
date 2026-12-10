@@ -12,10 +12,30 @@ import {
   Sheet,
   inputClass,
 } from "@/components/ui";
+import { canonicalUrl } from "@/lib/urls";
+import { DEFAULT_OG_IMAGES } from "@/lib/metadata";
+
+const INSTITUTIONS_TITLE = "Economics institutions presenting at conferences";
+const INSTITUTIONS_DESCRIPTION =
+  "Compare international economics institutions, universities, central banks and think tanks by conference papers, series and JEL research topics.";
 
 export const metadata: Metadata = {
-  title: "Institutions",
-  description: "Compare economics institutions by papers, conference series and JEL profile.",
+  title: INSTITUTIONS_TITLE,
+  description: INSTITUTIONS_DESCRIPTION,
+  alternates: { canonical: canonicalUrl("/institutions") },
+  openGraph: {
+    type: "website",
+    title: INSTITUTIONS_TITLE,
+    description: INSTITUTIONS_DESCRIPTION,
+    url: canonicalUrl("/institutions"),
+    images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: INSTITUTIONS_TITLE,
+    description: INSTITUTIONS_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGES[0].url],
+  },
 };
 
 export const revalidate = 300;
@@ -73,8 +93,8 @@ export default async function InstitutionsPage({
     <div className="space-y-8">
       <PageHeader
         kicker="Institutions"
-        title="Who is doing the research"
-        description={`Affiliations across ${institutions.length} institutions`}
+        title="Economics institutions doing the research"
+        description={`Conference papers and affiliations across ${institutions.length} international institutions`}
       >
         <form action="/institutions" className="flex max-w-xl flex-wrap gap-2">
           <input

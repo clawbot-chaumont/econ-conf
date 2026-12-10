@@ -13,7 +13,7 @@ import { siteUrl } from "@/lib/urls";
  */
 export const revalidate = 3600;
 
-const CHILDREN = ["static", "conferences", "institutions", "jel"];
+const CHILDREN = ["static", "series", "editions", "institutions", "jel", "deadlines"];
 
 export function GET() {
   const base = siteUrl();

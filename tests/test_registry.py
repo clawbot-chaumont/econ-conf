@@ -26,9 +26,9 @@ PILOTS = {
     "eea-2026": {"folder": "eea2026", "family": "static_html"},
 }
 KNOWN_MISSING_FOLDERS: set[str] = set()
-EXPECTED_SERIES = 56
-EXPECTED_EDITIONS = 89
-EXPECTED_FOLDERS_ON_DISK = 54
+EXPECTED_SERIES = 60
+EXPECTED_EDITIONS = 98
+EXPECTED_FOLDERS_ON_DISK = 56
 
 EDITION_REQUIRED = {
     "id",
@@ -277,8 +277,9 @@ def test_legacy_references_and_folders(editions, repo_root):
 def test_registry_short_names_and_folders_are_one_to_one(editions):
     collected = [e for e in editions if "legacy" in e]
     assert len(collected) == EXPECTED_FOLDERS_ON_DISK
-    short_names = [e["short_name"] for e in collected]
+    # A series keeps one short_name across its editions; uniqueness is per series.
+    series_short_names = {e["series_id"]: e["short_name"] for e in collected}.values()
     folders = [e["legacy"]["folder"] for e in collected]
-    assert len(short_names) == len(set(short_names))
+    assert len(list(series_short_names)) == len(set(series_short_names))
     assert len(folders) == len(set(folders))
 

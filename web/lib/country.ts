@@ -125,6 +125,16 @@ export function countryIso(country: string | null | undefined): string | null {
 }
 
 /**
+ * ISO alpha-2 code used as a short prefix for institution labels, e.g.
+ * "FR CentraleSupélec". Rendered as text (not a Unicode emoji flag) because
+ * Windows/Edge cannot compose regional-indicator flags; falls back to an empty
+ * string when the country is unknown so labels never start with a stray space.
+ */
+export function countryEmojiCode(country: string | null | undefined): string {
+  return countryIso(country) ?? "";
+}
+
+/**
  * Small, cacheable flag image for a country name (e.g. "germany" -> DE).
  * Returns `null` when the country has no ISO mapping so callers can skip it.
  * flagcdn serves lightweight SVGs that render identically on every platform.

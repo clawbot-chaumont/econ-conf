@@ -87,11 +87,136 @@ series:
       start: '2027-02-22'
       end: '2027-02-23'
     administrative:
-      submission_deadline: '2026-12-22'
+      submission_deadline: null
       acceptance_date: null
       registration_deadline: null
       program_publication: null
-    source_family: editorial_express
+    source_family: static_html
+    last_scanned_at: null
+- id: isf
+  name: International Symposium on Forecasting
+  short_name: ISF
+  aliases:
+  - International Symposium of Forecasting
+  notes: "Annual symposium of the International Institute of Forecasters. The program is the Book of Abstracts (PDF); each abstract lists a presenter with institution, so only the presenter is recorded as the paper author (co-author institutions are not published)."
+  editions:
+  - id: isf-2025
+    year: 2025
+    status: extracted
+    program_url: https://isf.forecasters.org/wp-content/uploads/BookOfAbstracts-ISF2025a_FINAL.pdf
+    website_url: https://isf.forecasters.org/
+    host_institution: International Institute of Forecasters
+    location:
+      city: Beijing
+      country: China
+    dates:
+      start: '2025-06-29'
+      end: '2025-07-02'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: null
+    legacy:
+      folder: isf2025
+      scraper_type: pdf
+      scraper_script: extract.isf_pdf
+      scraper_url: https://isf.forecasters.org/
+      program_json_url: null
+      program_scraped: true
+      published_json: data/conferences/isf2025/published/data.json
+  - id: isf-2026
+    year: 2026
+    status: extracted
+    program_url: https://isf.forecasters.org/wp-content/uploads/BookOfAbstracts-ISF-2026_updated-092526.pdf
+    website_url: https://isf.forecasters.org/
+    host_institution: International Institute of Forecasters / UQAM
+    location:
+      city: Montreal
+      country: Canada
+    dates:
+      start: '2026-06-28'
+      end: '2026-07-01'
+    administrative:
+      submission_deadline: '2026-04-05'
+      acceptance_date: '2026-05-04'
+      registration_deadline: null
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: null
+    legacy:
+      folder: isf2026
+      scraper_type: pdf
+      scraper_script: extract.isf_pdf
+      scraper_url: https://isf.forecasters.org/
+      program_json_url: null
+      program_scraped: true
+      published_json: data/conferences/isf2026/published/data.json
+  - id: isf-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://isf.forecasters.org/
+    host_institution: International Institute of Forecasters
+    location:
+      city: Paphos
+      country: Cyprus
+    dates:
+      start: '2027-06-20'
+      end: '2027-06-23'
+    administrative:
+      submission_deadline: '2027-03-07'
+      acceptance_date: null
+      registration_deadline: '2027-05-24'
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: null
+- id: essim
+  name: CEPR European Summer Symposium in International Macroeconomics
+  short_name: ESSIM
+  aliases:
+  - European Summer Symposium in International Macroeconomics
+  notes: "Annual CEPR symposium on international macroeconomics. The programme is a ruled PDF grid of parallel sessions (rooms IMF/MG/MEF) with discussants below each paper, plus plenary presentations. Only the presenter is flagged; discussants are recorded separately."
+  editions:
+  - id: essim-2025
+    year: 2025
+    status: discovered
+    program_url: https://cepr.org/system/files/2025-05/32nd%20ESSIM%20Programme.pdf
+    website_url: https://cepr.org/events/event-series/european-summer-symposium-international-macroeconomics-essim
+    host_institution: Centre for Economic Policy Research (CEPR)
+    location:
+      city: Barcelona
+      country: Spain
+    dates:
+      start: '2025-05-28'
+      end: '2025-05-30'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: null
+  - id: essim-2026
+    year: 2026
+    status: discovered
+    program_url: https://cepr.org/system/files/2026-04/33rd_ESSIM_Programme.pdf
+    website_url: https://cepr.org/events/event-series/european-summer-symposium-international-macroeconomics-essim/33rd-cepr-european
+    host_institution: Centre for Economic Policy Research (CEPR)
+    location:
+      city: null
+      country: null
+    dates:
+      start: '2026-05-20'
+      end: '2026-05-22'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: pdf
     last_scanned_at: null
 - id: acmfr
   name: Annual Conference on Macro-Finance Research
@@ -1592,6 +1717,49 @@ series:
       program_publication: null
     source_family: static_html
     last_scanned_at: null
+- id: rcfs
+  name: RCFS Winter Conference
+  short_name: RCFS
+  aliases: [RCFS Winter Conference]
+  editions:
+  - id: rcfs-2026
+    year: 2026
+    status: discovered
+    program_url: https://sfs.org/wp-content/uploads/2026/02/2026-RCFS-Winter-Conference-Prog.pdf
+    website_url: null
+    host_institution: Society for Financial Studies / Review of Corporate Finance Studies
+    location:
+      city: San Juan
+      country: Puerto Rico
+    dates:
+      start: '2026-02-13'
+      end: '2026-02-15'
+    administrative:
+      submission_deadline: '2025-11-18'
+      acceptance_date: null
+      registration_deadline: '2025-12-01'
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: null
+  - id: rcfs-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://sfs.org/rcfs-winter-conference-2027/
+    host_institution: Society for Financial Studies / Review of Corporate Finance Studies
+    location:
+      city: San Juan
+      country: Puerto Rico
+    dates:
+      start: '2027-02-12'
+      end: '2027-02-14'
+    administrative:
+      submission_deadline: '2026-11-18'
+      acceptance_date: null
+      registration_deadline: '2026-12-01'
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
 - id: sfs
   name: Society for Financial Studies Cavalcade North America 2026
   short_name: SFS
@@ -2296,6 +2464,51 @@ series:
       end: '2027-06-08'
     administrative:
       submission_deadline: '2027-01-15'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+- id: ewfs
+  name: European Winter Finance Summit
+  short_name: EWFS
+  aliases:
+  - European Winter Finance Conference
+  notes: "Annual corporate-finance and asset-pricing summit organized by CEPR, UZH, WU Vienna, VGSF and IQAM; held every March at Hotel Arlberghaus in Zürs, Austria."
+  editions:
+  - id: ewfs-2026
+    year: 2026
+    status: discovered
+    program_url: https://ewfs.org/program-2026/
+    website_url: https://ewfs.org/
+    host_institution: CEPR / University of Zurich / WU Vienna / VGSF / IQAM Research Center
+    location:
+      city: Zürs
+      country: Austria
+    dates:
+      start: '2026-03-15'
+      end: '2026-03-18'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: static_html
+    last_scanned_at: null
+  - id: ewfs-2027
+    year: 2027
+    status: discovered
+    program_url: https://ewfs.org/program-2027/
+    website_url: https://ewfs.org/
+    host_institution: CEPR / University of Zurich / WU Vienna / VGSF / IQAM Research Center
+    location:
+      city: Zürs
+      country: Austria
+    dates:
+      start: '2027-03-14'
+      end: '2027-03-17'
+    administrative:
+      submission_deadline: '2026-10-18'
       acceptance_date: null
       registration_deadline: null
       program_publication: null

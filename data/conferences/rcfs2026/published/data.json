@@ -1,0 +1,1415 @@
+{
+  "conference": {
+    "name": "RCFS Winter Conference",
+    "short_name": "RCFS",
+    "year": 2026,
+    "start_date": "2026-02-13",
+    "end_date": "2026-02-15",
+    "location": "San Juan, Puerto Rico",
+    "conference_id": "rcfs-2026"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-10T10:25:37.233536+00:00",
+    "source_url": "https://sfs.org/wp-content/uploads/2026/02/2026-RCFS-Winter-Conference-Prog.pdf",
+    "program_available": true,
+    "program_type": "rcfs_pdf",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.rcfs_pdf",
+      "extractor_version": "0.1.0",
+      "sessions": 5,
+      "papers": 14,
+      "participants": 59,
+      "affiliation_coverage": 0.5424
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "Financial Intermediation",
+      "papers": [
+        {
+          "title": "The Lending Technology of Direct Lenders in Private Credit",
+          "authors": [
+            "Amir Sufi",
+            "Young Soo Jang",
+            "Dasol Kim"
+          ],
+          "author_ids": [
+            "person_151fef48aae5ef7c5752",
+            "person_b234d822960072ece823",
+            "person_012cd9629111b4d775f3"
+          ],
+          "author_institutions": {
+            "Amir Sufi": [
+              "University of Chicago"
+            ],
+            "Young Soo Jang": [],
+            "Dasol Kim": []
+          },
+          "presenter": "Amir Sufi",
+          "discussant": "Tetiana Davydiuk",
+          "discussant_institutions": [
+            "Johns Hopkins University"
+          ],
+          "paper_id": "paper_f66114b6c0a4c62bf8f9",
+          "time": "08:00 - None"
+        },
+        {
+          "title": "Deposit Competition Beyond Rates",
+          "authors": [
+            "Matteo Benetton",
+            "Ben Hebert",
+            "Tim McQuade"
+          ],
+          "author_ids": [
+            "person_6eb1f8a562e76f58747f",
+            "person_959a3f72185588a48a69",
+            "person_f32c43c8cf55ca4469d6"
+          ],
+          "author_institutions": {
+            "Matteo Benetton": [
+              "University of Berkeley (Haas)"
+            ],
+            "Ben Hebert": [],
+            "Tim McQuade": []
+          },
+          "presenter": "Matteo Benetton",
+          "discussant": "Umit Gurun",
+          "discussant_institutions": [
+            "University of Texas Dallas"
+          ],
+          "paper_id": "paper_3f04661d115521db39b4",
+          "time": "08:00 - None"
+        }
+      ],
+      "chair": "John Graham",
+      "chair_institutions": [
+        "Duke University"
+      ],
+      "date": "2026-02-14",
+      "time": "08:00 - None",
+      "room": "Azucenas Ballroom",
+      "venue": null,
+      "session_id": "session_1229659d4cae7f6c03e9"
+    },
+    {
+      "session_title": "Investor Preferences, Ownership, and Valuation",
+      "papers": [
+        {
+          "title": "Fund Proliferation, Decentralization, and Shareholder Power",
+          "authors": [
+            "Nadya Malenko",
+            "Andrey Malenko",
+            "Anton Tsoy"
+          ],
+          "author_ids": [
+            "person_94c7ea44b0dcb7c11e30",
+            "person_040428cf8a1636393cd8",
+            "person_a8423cf910f801e5b5e6"
+          ],
+          "author_institutions": {
+            "Nadya Malenko": [
+              "Boston College"
+            ],
+            "Andrey Malenko": [],
+            "Anton Tsoy": []
+          },
+          "presenter": "Nadya Malenko",
+          "discussant": "Uday Rajan",
+          "discussant_institutions": [
+            "University of Michigan"
+          ],
+          "paper_id": "paper_79f5edd507e5fc9f6e2f",
+          "time": "09:45 - None"
+        },
+        {
+          "title": "Beyond the Fundamentals: Cross-Country Media Narrative Dispersion and Global Capital Flows",
+          "authors": [
+            "Wentong Chen",
+            "Isha Agarwal",
+            "Eswar Prasad"
+          ],
+          "author_ids": [
+            "person_92d5c47f407c50168cf4",
+            "person_852b6e935c5a29236407",
+            "person_9889cb73d42de17abc88"
+          ],
+          "author_institutions": {
+            "Wentong Chen": [
+              "Santa Clara University"
+            ],
+            "Isha Agarwal": [],
+            "Eswar Prasad": []
+          },
+          "presenter": "Wentong Chen",
+          "discussant": "Varun Sharma",
+          "discussant_institutions": [
+            "Indiana University, Kelley School of Business"
+          ],
+          "paper_id": "paper_2e9b791c9ac2a972eb34",
+          "time": "09:45 - None"
+        },
+        {
+          "title": "Valuation Models",
+          "authors": [
+            "Marius Guenzel",
+            "Francesca Bastianello",
+            "Paul Decaire"
+          ],
+          "author_ids": [
+            "person_0867c4b79ddc8447e818",
+            "person_c4211f8f7dbe31acddce",
+            "person_228e55e4046b65791453"
+          ],
+          "author_institutions": {
+            "Marius Guenzel": [
+              "University of Pennsylvania (Wharton)"
+            ],
+            "Francesca Bastianello": [],
+            "Paul Decaire": []
+          },
+          "presenter": "Marius Guenzel",
+          "discussant": "Alex Chinco",
+          "discussant_institutions": [
+            "Michigan State University"
+          ],
+          "paper_id": "paper_ecbad64ea8c9d1685333",
+          "time": "09:45 - None"
+        }
+      ],
+      "chair": "Heitor Almeida",
+      "chair_institutions": [
+        "UIUC"
+      ],
+      "date": "2026-02-14",
+      "time": "09:45 - None",
+      "room": "Azucenas Ballroom",
+      "venue": null,
+      "session_id": "session_adb65d09a71f9fd5c662"
+    },
+    {
+      "session_title": "Personal and Nonprofit Finance",
+      "papers": [
+        {
+          "title": "The Costs of Bankruptcy Misperceptions",
+          "authors": [
+            "Samuel Antill",
+            "Eleanor Jenke",
+            "Raymond Kluender"
+          ],
+          "author_ids": [
+            "person_1137d6498db1886fdad6",
+            "person_418564ec1315939439e6",
+            "person_6f8076a29f083a803676"
+          ],
+          "author_institutions": {
+            "Samuel Antill": [
+              "Harvard Business School"
+            ],
+            "Eleanor Jenke": [],
+            "Raymond Kluender": []
+          },
+          "presenter": "Samuel Antill",
+          "discussant": "Felipe Severino",
+          "discussant_institutions": [
+            "Dartmouth"
+          ],
+          "paper_id": "paper_8abb0b70b8e96094ba0b",
+          "time": "16:30 - None"
+        },
+        {
+          "title": "Financing Nonprofits",
+          "authors": [
+            "Egor Matveyev",
+            "Stefan Zeume"
+          ],
+          "author_ids": [
+            "person_820128e3839ccbe31978",
+            "person_77902b61e1c4ebbf646c"
+          ],
+          "author_institutions": {
+            "Egor Matveyev": [
+              "MIT Sloan School of Management"
+            ],
+            "Stefan Zeume": []
+          },
+          "presenter": "Egor Matveyev",
+          "discussant": "Jakub Hajda",
+          "discussant_institutions": [
+            "HEC Montreal"
+          ],
+          "paper_id": "paper_d2b2054755e6ea7f8bba",
+          "time": "16:30 - None"
+        }
+      ],
+      "chair": "Michaela Pagel",
+      "chair_institutions": [
+        "University of Washington at St. Louis"
+      ],
+      "date": "2026-02-14",
+      "time": "16:30 - None",
+      "room": "Azucenas Ballroom",
+      "venue": null,
+      "session_id": "session_70a8f9eff4b999ccb82b"
+    },
+    {
+      "session_title": "Registered Reports “Global and Emerging Markets in Finance”",
+      "papers": [
+        {
+          "title": "Access to Finance for MSMEs in Ecuador: A Firm-Level Impact Evaluation",
+          "authors": [
+            "Claudia Ruiz Ortega",
+            "Miriam Bruhn",
+            "Federico Diaz Kalan",
+            "Nicolo Fraccaroli"
+          ],
+          "author_ids": [
+            "person_69c5f607f6981f2cc686",
+            "person_52e15906ed0622b89f48",
+            "person_36eb3fd1794170f52f62",
+            "person_c14818e3075ccaa4ea7b"
+          ],
+          "author_institutions": {
+            "Claudia Ruiz Ortega": [
+              "World Bank"
+            ],
+            "Miriam Bruhn": [],
+            "Federico Diaz Kalan": [],
+            "Nicolo Fraccaroli": []
+          },
+          "presenter": "Claudia Ruiz Ortega",
+          "discussant": "Nandini Gupta",
+          "discussant_institutions": [
+            "Indiana University"
+          ],
+          "paper_id": "paper_e517b1f80e1312934fb9",
+          "time": "08:00 - None"
+        },
+        {
+          "title": "Bank and NBFI Inter-Linkages: Anatomy of a Non-Banking Liquidity Shock",
+          "authors": [
+            "Nirupama Kulkarni",
+            "K.M. Neelima",
+            "Sonalika Sinha"
+          ],
+          "author_ids": [
+            "person_5488316d63ef272b5c96",
+            "person_ce48fe040cfe22a5f421",
+            "person_c44761e58280c0911820"
+          ],
+          "author_institutions": {
+            "Nirupama Kulkarni": [
+              "CAFRAL (Reserve Bank of India)"
+            ],
+            "K.M. Neelima": [],
+            "Sonalika Sinha": []
+          },
+          "presenter": "Nirupama Kulkarni",
+          "discussant": "Manasa Gopal",
+          "discussant_institutions": [
+            "Georgia Tech"
+          ],
+          "paper_id": "paper_e892cfcf3ffc7b69f885",
+          "time": "08:00 - None"
+        },
+        {
+          "title": "The Shadow Cost of Bureaucracy: Administrative Frictions and Household Investment in Global Markets",
+          "authors": [
+            "Christoph Huber",
+            "Elias Rantapuska",
+            "Moritz Scherleitner",
+            "Ziquan Zheng"
+          ],
+          "author_ids": [
+            "person_af1488499568a3cd33fb",
+            "person_389d7ccde7b33c987f3a",
+            "person_fe14d3d8aba89d34a2fc",
+            "person_12246dd36df31ef000e9"
+          ],
+          "author_institutions": {
+            "Christoph Huber": [
+              "Aalto University"
+            ],
+            "Elias Rantapuska": [],
+            "Moritz Scherleitner": [],
+            "Ziquan Zheng": []
+          },
+          "presenter": "Christoph Huber",
+          "discussant": "Andrew Ellul",
+          "discussant_institutions": [
+            "Indiana University"
+          ],
+          "paper_id": "paper_4cf07682c5388480a690",
+          "time": "08:00 - None"
+        },
+        {
+          "title": "Trade Credit as a Shock Absorber: Evidence from India’s Demonetization",
+          "authors": [
+            "Swapnil Singh",
+            "Swarnodeep Homroy"
+          ],
+          "author_ids": [
+            "person_400662214539f63a2f0a",
+            "person_ebd11d00cdc1da864031"
+          ],
+          "author_institutions": {
+            "Swapnil Singh": [
+              "Bank of Lithuania"
+            ],
+            "Swarnodeep Homroy": []
+          },
+          "presenter": "Swapnil Singh",
+          "discussant": "Tom Meling",
+          "discussant_institutions": [
+            "Ohio State University"
+          ],
+          "paper_id": "paper_16d27bc47d21a254525a",
+          "time": "08:00 - None"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-02-16",
+      "time": "08:00 - None",
+      "room": "Azucenas Ballroom",
+      "venue": null,
+      "session_id": "session_f37db22ecaae32aacb4a"
+    },
+    {
+      "session_title": "Entrepreneurship, Employees, and Innovation",
+      "papers": [
+        {
+          "title": "Silicon Valley Everywhere? Startup Accelerators and the Geography of Entrepreneurship",
+          "authors": [
+            "Freda Fang",
+            "Mohaddeseh Heydari Nejad"
+          ],
+          "author_ids": [
+            "person_b5d3ea60401c7888a263",
+            "person_430ed594752eeb2b3389"
+          ],
+          "author_institutions": {
+            "Freda Fang": [
+              "University of Toronto"
+            ],
+            "Mohaddeseh Heydari Nejad": []
+          },
+          "presenter": "Freda Fang",
+          "discussant": "Jessica Bai",
+          "discussant_institutions": [
+            "Georgetown University"
+          ],
+          "paper_id": "paper_226dcccea3e894c64b64",
+          "time": null
+        },
+        {
+          "title": "Who Benefits from Remote Work",
+          "authors": [
+            "Arpit Gupta",
+            "Abhinav Gupta",
+            "Elena Simintzi"
+          ],
+          "author_ids": [
+            "person_6097364d6c7ffd4ae4d7",
+            "person_64a5a3f5703a2359a1d0",
+            "person_f620ec624ae28d283c78"
+          ],
+          "author_institutions": {
+            "Arpit Gupta": [
+              "NYU Stern"
+            ],
+            "Abhinav Gupta": [],
+            "Elena Simintzi": []
+          },
+          "presenter": "Arpit Gupta",
+          "discussant": "Denis Sosyura",
+          "discussant_institutions": [
+            "Arizona State University"
+          ],
+          "paper_id": "paper_d6daaccf48ca4cbcc37f",
+          "time": null
+        },
+        {
+          "title": "Small-Scale Mentoring, Large-Scale Innovation: Evidence from a Superstar Firm",
+          "authors": [
+            "Jillian Grennan",
+            "Colleen Chien",
+            "Jason Sandvik"
+          ],
+          "author_ids": [
+            "person_34f23fadf504bae69d6d",
+            "person_00233a1fb7073b66a585",
+            "person_f2bd497e867dee3ede2b"
+          ],
+          "author_institutions": {
+            "Jillian Grennan": [
+              "Emory University"
+            ],
+            "Colleen Chien": [],
+            "Jason Sandvik": []
+          },
+          "presenter": "Jillian Grennan",
+          "discussant": "Juanita Gonzalez-Uribe",
+          "discussant_institutions": [
+            "LSE"
+          ],
+          "paper_id": "paper_039c9b6683c4627314c6",
+          "time": null
+        }
+      ],
+      "chair": "Adair Morse",
+      "chair_institutions": [
+        "UC Berkeley"
+      ],
+      "date": "2026-02-16",
+      "time": "None - None",
+      "room": "Azucenas Ballroom",
+      "venue": null,
+      "session_id": "session_c09160a34e2386e70af6"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Abhinav Gupta",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Who Benefits from Remote Work"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_64a5a3f5703a2359a1d0"
+    },
+    {
+      "name": "Adair Morse",
+      "institution": "UC Berkeley",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "UC Berkeley",
+      "institutions": [
+        "UC Berkeley"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_a6954d0f2cce74463c9c"
+    },
+    {
+      "name": "Alex Chinco",
+      "institution": "Michigan State University",
+      "is_presenter": false,
+      "papers": [
+        "Valuation Models"
+      ],
+      "institution_raw": "Michigan State University",
+      "institutions": [
+        "Michigan State University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_beb4868004c903278e9d"
+    },
+    {
+      "name": "Amir Sufi",
+      "institution": "University of Chicago",
+      "is_presenter": true,
+      "papers": [
+        "The Lending Technology of Direct Lenders in Private Credit"
+      ],
+      "institution_raw": "University of Chicago",
+      "institutions": [
+        "University of Chicago"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_151fef48aae5ef7c5752"
+    },
+    {
+      "name": "Andrew Ellul",
+      "institution": "Indiana University",
+      "is_presenter": false,
+      "papers": [
+        "The Shadow Cost of Bureaucracy: Administrative Frictions and Household Investment in Global Markets"
+      ],
+      "institution_raw": "Indiana University",
+      "institutions": [
+        "Indiana University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_681cb4013334eb610278"
+    },
+    {
+      "name": "Andrey Malenko",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Fund Proliferation, Decentralization, and Shareholder Power"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_040428cf8a1636393cd8"
+    },
+    {
+      "name": "Anton Tsoy",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Fund Proliferation, Decentralization, and Shareholder Power"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_a8423cf910f801e5b5e6"
+    },
+    {
+      "name": "Arpit Gupta",
+      "institution": "NYU Stern",
+      "is_presenter": true,
+      "papers": [
+        "Who Benefits from Remote Work"
+      ],
+      "institution_raw": "NYU Stern",
+      "institutions": [
+        "NYU Stern"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_6097364d6c7ffd4ae4d7"
+    },
+    {
+      "name": "Ben Hebert",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Deposit Competition Beyond Rates"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_959a3f72185588a48a69"
+    },
+    {
+      "name": "Christoph Huber",
+      "institution": "Aalto University",
+      "is_presenter": true,
+      "papers": [
+        "The Shadow Cost of Bureaucracy: Administrative Frictions and Household Investment in Global Markets"
+      ],
+      "institution_raw": "Aalto University",
+      "institutions": [
+        "Aalto University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_af1488499568a3cd33fb"
+    },
+    {
+      "name": "Claudia Ruiz Ortega",
+      "institution": "World Bank",
+      "is_presenter": true,
+      "papers": [
+        "Access to Finance for MSMEs in Ecuador: A Firm-Level Impact Evaluation"
+      ],
+      "institution_raw": "World Bank",
+      "institutions": [
+        "World Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_69c5f607f6981f2cc686"
+    },
+    {
+      "name": "Colleen Chien",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Small-Scale Mentoring, Large-Scale Innovation: Evidence from a Superstar Firm"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_00233a1fb7073b66a585"
+    },
+    {
+      "name": "Dasol Kim",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Lending Technology of Direct Lenders in Private Credit"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_012cd9629111b4d775f3"
+    },
+    {
+      "name": "Denis Sosyura",
+      "institution": "Arizona State University",
+      "is_presenter": false,
+      "papers": [
+        "Who Benefits from Remote Work"
+      ],
+      "institution_raw": "Arizona State University",
+      "institutions": [
+        "Arizona State University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_18d677bc1a107dcbfe6e"
+    },
+    {
+      "name": "Egor Matveyev",
+      "institution": "MIT Sloan School of Management",
+      "is_presenter": true,
+      "papers": [
+        "Financing Nonprofits"
+      ],
+      "institution_raw": "MIT Sloan School of Management",
+      "institutions": [
+        "MIT Sloan School of Management"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_820128e3839ccbe31978"
+    },
+    {
+      "name": "Eleanor Jenke",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Costs of Bankruptcy Misperceptions"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_418564ec1315939439e6"
+    },
+    {
+      "name": "Elena Simintzi",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Who Benefits from Remote Work"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_f620ec624ae28d283c78"
+    },
+    {
+      "name": "Elias Rantapuska",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Shadow Cost of Bureaucracy: Administrative Frictions and Household Investment in Global Markets"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_389d7ccde7b33c987f3a"
+    },
+    {
+      "name": "Eswar Prasad",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Beyond the Fundamentals: Cross-Country Media Narrative Dispersion and Global Capital Flows"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_9889cb73d42de17abc88"
+    },
+    {
+      "name": "Federico Diaz Kalan",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Access to Finance for MSMEs in Ecuador: A Firm-Level Impact Evaluation"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_36eb3fd1794170f52f62"
+    },
+    {
+      "name": "Felipe Severino",
+      "institution": "Dartmouth",
+      "is_presenter": false,
+      "papers": [
+        "The Costs of Bankruptcy Misperceptions"
+      ],
+      "institution_raw": "Dartmouth",
+      "institutions": [
+        "Dartmouth"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_ef5a51f18c01c556ba6a"
+    },
+    {
+      "name": "Francesca Bastianello",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Valuation Models"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_c4211f8f7dbe31acddce"
+    },
+    {
+      "name": "Freda Fang",
+      "institution": "University of Toronto",
+      "is_presenter": true,
+      "papers": [
+        "Silicon Valley Everywhere? Startup Accelerators and the Geography of Entrepreneurship"
+      ],
+      "institution_raw": "University of Toronto",
+      "institutions": [
+        "University of Toronto"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_b5d3ea60401c7888a263"
+    },
+    {
+      "name": "Heitor Almeida",
+      "institution": "UIUC",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "UIUC",
+      "institutions": [
+        "UIUC"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_14892950a42d8ff739dc"
+    },
+    {
+      "name": "Isha Agarwal",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Beyond the Fundamentals: Cross-Country Media Narrative Dispersion and Global Capital Flows"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_852b6e935c5a29236407"
+    },
+    {
+      "name": "Jakub Hajda",
+      "institution": "HEC Montreal",
+      "is_presenter": false,
+      "papers": [
+        "Financing Nonprofits"
+      ],
+      "institution_raw": "HEC Montreal",
+      "institutions": [
+        "HEC Montreal"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_5a353b8bf13eacb22129"
+    },
+    {
+      "name": "Jason Sandvik",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Small-Scale Mentoring, Large-Scale Innovation: Evidence from a Superstar Firm"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_f2bd497e867dee3ede2b"
+    },
+    {
+      "name": "Jessica Bai",
+      "institution": "Georgetown University",
+      "is_presenter": false,
+      "papers": [
+        "Silicon Valley Everywhere? Startup Accelerators and the Geography of Entrepreneurship"
+      ],
+      "institution_raw": "Georgetown University",
+      "institutions": [
+        "Georgetown University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_85905b08c6762128c4db"
+    },
+    {
+      "name": "Jillian Grennan",
+      "institution": "Emory University",
+      "is_presenter": true,
+      "papers": [
+        "Small-Scale Mentoring, Large-Scale Innovation: Evidence from a Superstar Firm"
+      ],
+      "institution_raw": "Emory University",
+      "institutions": [
+        "Emory University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_34f23fadf504bae69d6d"
+    },
+    {
+      "name": "John Graham",
+      "institution": "Duke University",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "Duke University",
+      "institutions": [
+        "Duke University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_728a82e58fde7aaadd6d"
+    },
+    {
+      "name": "Juanita Gonzalez-Uribe",
+      "institution": "LSE",
+      "is_presenter": false,
+      "papers": [
+        "Small-Scale Mentoring, Large-Scale Innovation: Evidence from a Superstar Firm"
+      ],
+      "institution_raw": "LSE",
+      "institutions": [
+        "LSE"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_80f5a2ec013e986a6d54"
+    },
+    {
+      "name": "K.M. Neelima",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Bank and NBFI Inter-Linkages: Anatomy of a Non-Banking Liquidity Shock"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_ce48fe040cfe22a5f421"
+    },
+    {
+      "name": "Manasa Gopal",
+      "institution": "Georgia Tech",
+      "is_presenter": false,
+      "papers": [
+        "Bank and NBFI Inter-Linkages: Anatomy of a Non-Banking Liquidity Shock"
+      ],
+      "institution_raw": "Georgia Tech",
+      "institutions": [
+        "Georgia Tech"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_7d2142991f9d2f585b47"
+    },
+    {
+      "name": "Marius Guenzel",
+      "institution": "University of Pennsylvania (Wharton)",
+      "is_presenter": true,
+      "papers": [
+        "Valuation Models"
+      ],
+      "institution_raw": "University of Pennsylvania (Wharton)",
+      "institutions": [
+        "University of Pennsylvania (Wharton)"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_0867c4b79ddc8447e818"
+    },
+    {
+      "name": "Matteo Benetton",
+      "institution": "University of Berkeley (Haas)",
+      "is_presenter": true,
+      "papers": [
+        "Deposit Competition Beyond Rates"
+      ],
+      "institution_raw": "University of Berkeley (Haas)",
+      "institutions": [
+        "University of Berkeley (Haas)"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_6eb1f8a562e76f58747f"
+    },
+    {
+      "name": "Michaela Pagel",
+      "institution": "University of Washington at St. Louis",
+      "is_presenter": false,
+      "papers": [],
+      "institution_raw": "University of Washington at St. Louis",
+      "institutions": [
+        "University of Washington at St. Louis"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_50abbd2ea1bf3682e580"
+    },
+    {
+      "name": "Miriam Bruhn",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Access to Finance for MSMEs in Ecuador: A Firm-Level Impact Evaluation"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_52e15906ed0622b89f48"
+    },
+    {
+      "name": "Mohaddeseh Heydari Nejad",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Silicon Valley Everywhere? Startup Accelerators and the Geography of Entrepreneurship"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_430ed594752eeb2b3389"
+    },
+    {
+      "name": "Moritz Scherleitner",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Shadow Cost of Bureaucracy: Administrative Frictions and Household Investment in Global Markets"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_fe14d3d8aba89d34a2fc"
+    },
+    {
+      "name": "Nadya Malenko",
+      "institution": "Boston College",
+      "is_presenter": true,
+      "papers": [
+        "Fund Proliferation, Decentralization, and Shareholder Power"
+      ],
+      "institution_raw": "Boston College",
+      "institutions": [
+        "Boston College"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_94c7ea44b0dcb7c11e30"
+    },
+    {
+      "name": "Nandini Gupta",
+      "institution": "Indiana University",
+      "is_presenter": false,
+      "papers": [
+        "Access to Finance for MSMEs in Ecuador: A Firm-Level Impact Evaluation"
+      ],
+      "institution_raw": "Indiana University",
+      "institutions": [
+        "Indiana University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_b81820bf61e7f837a1ae"
+    },
+    {
+      "name": "Nicolo Fraccaroli",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Access to Finance for MSMEs in Ecuador: A Firm-Level Impact Evaluation"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_c14818e3075ccaa4ea7b"
+    },
+    {
+      "name": "Nirupama Kulkarni",
+      "institution": "CAFRAL (Reserve Bank of India)",
+      "is_presenter": true,
+      "papers": [
+        "Bank and NBFI Inter-Linkages: Anatomy of a Non-Banking Liquidity Shock"
+      ],
+      "institution_raw": "CAFRAL (Reserve Bank of India)",
+      "institutions": [
+        "CAFRAL (Reserve Bank of India)"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_5488316d63ef272b5c96"
+    },
+    {
+      "name": "Paul Decaire",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Valuation Models"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_228e55e4046b65791453"
+    },
+    {
+      "name": "Raymond Kluender",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Costs of Bankruptcy Misperceptions"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_6f8076a29f083a803676"
+    },
+    {
+      "name": "Samuel Antill",
+      "institution": "Harvard Business School",
+      "is_presenter": true,
+      "papers": [
+        "The Costs of Bankruptcy Misperceptions"
+      ],
+      "institution_raw": "Harvard Business School",
+      "institutions": [
+        "Harvard Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_1137d6498db1886fdad6"
+    },
+    {
+      "name": "Sonalika Sinha",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Bank and NBFI Inter-Linkages: Anatomy of a Non-Banking Liquidity Shock"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_c44761e58280c0911820"
+    },
+    {
+      "name": "Stefan Zeume",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Financing Nonprofits"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_77902b61e1c4ebbf646c"
+    },
+    {
+      "name": "Swapnil Singh",
+      "institution": "Bank of Lithuania",
+      "is_presenter": true,
+      "papers": [
+        "Trade Credit as a Shock Absorber: Evidence from India’s Demonetization"
+      ],
+      "institution_raw": "Bank of Lithuania",
+      "institutions": [
+        "Bank of Lithuania"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_400662214539f63a2f0a"
+    },
+    {
+      "name": "Swarnodeep Homroy",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Trade Credit as a Shock Absorber: Evidence from India’s Demonetization"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_ebd11d00cdc1da864031"
+    },
+    {
+      "name": "Tetiana Davydiuk",
+      "institution": "Johns Hopkins University",
+      "is_presenter": false,
+      "papers": [
+        "The Lending Technology of Direct Lenders in Private Credit"
+      ],
+      "institution_raw": "Johns Hopkins University",
+      "institutions": [
+        "Johns Hopkins University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_94627788936414e496b9"
+    },
+    {
+      "name": "Tim McQuade",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "Deposit Competition Beyond Rates"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_f32c43c8cf55ca4469d6"
+    },
+    {
+      "name": "Tom Meling",
+      "institution": "Ohio State University",
+      "is_presenter": false,
+      "papers": [
+        "Trade Credit as a Shock Absorber: Evidence from India’s Demonetization"
+      ],
+      "institution_raw": "Ohio State University",
+      "institutions": [
+        "Ohio State University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_5bc2cad1cbb42de6d141"
+    },
+    {
+      "name": "Uday Rajan",
+      "institution": "University of Michigan",
+      "is_presenter": false,
+      "papers": [
+        "Fund Proliferation, Decentralization, and Shareholder Power"
+      ],
+      "institution_raw": "University of Michigan",
+      "institutions": [
+        "University of Michigan"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_aa4cc968a976b1f675c9"
+    },
+    {
+      "name": "Umit Gurun",
+      "institution": "University of Texas Dallas",
+      "is_presenter": false,
+      "papers": [
+        "Deposit Competition Beyond Rates"
+      ],
+      "institution_raw": "University of Texas Dallas",
+      "institutions": [
+        "University of Texas Dallas"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_3408fd4d9b759c9d5fbc"
+    },
+    {
+      "name": "Varun Sharma",
+      "institution": "Indiana University, Kelley School of Business",
+      "is_presenter": false,
+      "papers": [
+        "Beyond the Fundamentals: Cross-Country Media Narrative Dispersion and Global Capital Flows"
+      ],
+      "institution_raw": "Indiana University, Kelley School of Business",
+      "institutions": [
+        "Indiana University, Kelley School of Business"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_a8cc522bb46101e78833"
+    },
+    {
+      "name": "Wentong Chen",
+      "institution": "Santa Clara University",
+      "is_presenter": true,
+      "papers": [
+        "Beyond the Fundamentals: Cross-Country Media Narrative Dispersion and Global Capital Flows"
+      ],
+      "institution_raw": "Santa Clara University",
+      "institutions": [
+        "Santa Clara University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_92d5c47f407c50168cf4"
+    },
+    {
+      "name": "Young Soo Jang",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Lending Technology of Direct Lenders in Private Credit"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_b234d822960072ece823"
+    },
+    {
+      "name": "Ziquan Zheng",
+      "institution": [],
+      "is_presenter": false,
+      "papers": [
+        "The Shadow Cost of Bureaucracy: Administrative Frictions and Household Investment in Global Markets"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "co-author"
+      ],
+      "person_id": "person_12246dd36df31ef000e9"
+    }
+  ]
+}
