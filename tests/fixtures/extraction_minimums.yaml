@@ -3,6 +3,14 @@
 # Seed values are the paper counts recovered from the archived raw programs by the
 # offline family extractors on 2026-12-06. A minimum may not be lowered without an ADR
 # and a new hand count (PROJECT_GOAL.md §5, Stage 2).
+#
+# 2026-12-10 re-count: non-paper programme slots (breaks, opening/closing remarks,
+# panels, name-only keynote slots, poster-session headers) are no longer counted as
+# papers. Each removed row was re-verified against its programme as a ceremony/logistics
+# slot. Affected editions were lowered to their post-cleanup counts:
+#   ceprps-2026 62->60, dnbarc-2026 14->13, ecbarc-2026 8->7, ecbforum-2026 11->10,
+#   gfa-2026 96->95, icmaif-2026 199->196, iwhw-2026 36->35, mofir-2026 22->20,
+#   mprc-2026 17->13, sbm-2026 11->9, snbgruv-2025 12->11, wciea-2026 21->15.
 minimums:
   3cmfi-2026: 94
   acmfr-2026: 7
@@ -17,45 +25,45 @@ minimums:
   cea-2026: 616
   # 151 unique papers; the legacy published JSON repeats one poster twice (ADR-026).
   cebra-2026: 151
-  ceprps-2026: 62
+  ceprps-2026: 60
   cesee-2026: 15
   cmfr-2026: 10
   cmrc-2026: 11
   cnbw-2026: 15
   des-2026: 45
-  dnbarc-2026: 14
+  dnbarc-2026: 13
   ec2-2025: 47
-  ecbarc-2026: 8
-  ecbforum-2026: 11
+  ecbarc-2026: 7
+  ecbforum-2026: 10
   eea-2026: 787
   eep-2026: 86
   efa-2026: 243
   freda-2027: 10
   gdre-2026: 65
-  gfa-2026: 96
+  gfa-2026: 95
   gfra-2026: 34
   iaae-2026: 505
-  icmaif-2026: 199
+  icmaif-2026: 196
   ifabs-2026: 206
-  iwhw-2026: 36
+  iwhw-2026: 35
   jma-2026: 93
-  mofir-2026: 22
-  mprc-2026: 17
+  mofir-2026: 20
+  mprc-2026: 13
   mye-2026: 119
   nbb-2026: 13
   pdfm-2026: 78
   rcea-2026: 276
   res-2026: 363
   rfilb-2026: 47
-  sbm-2026: 11
+  sbm-2026: 9
   scficf-2026: 18
   sfs-2026: 144
-  snbgruv-2025: 12
+  snbgruv-2025: 11
   sfwfir-2026: 12
   sic-2026: 639
   ssfmr-2026: 33
   suerf-2026: 16
   swcfi-2026: 25
-  wciea-2026: 21
+  wciea-2026: 15
   weai-2026: 797
   wfa-2026: 156

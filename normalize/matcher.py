@@ -494,6 +494,17 @@ def resolve(raw: str, index: RorIndex) -> Resolution:
     if normalized_key(cleaned) in index.review_overrides:
         return Resolution(cleaned, "review", "manual", 1.0, ror_status="unmatched")
 
+    curated = index.curated_record(cleaned)
+    if curated is not None:
+        # Owner-confirmed whole-string mappings are authoritative and win over
+        # ambiguity from shared normalized keys (e.g. "PSL (ENS PSL)").
+        return Resolution(
+            cleaned, "auto", "alias", 1.0,
+            institutions=[curated],
+            candidates=[curated],
+            ror_status="matched",
+        )
+
     whole = index.match(cleaned)
     if _auto(whole) and whole.method == "exact":
         # Exact ROR names and owner-confirmed whole-string aliases win over

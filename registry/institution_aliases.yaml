@@ -184,6 +184,14 @@ aliases:
   "Dauphine-PSL": https://ror.org/052bz7812
   "Paris Dauphine - PSL": https://ror.org/052bz7812
 
+  # École Normale Supérieure - PSL (Paris, France); owner-confirmed 2026-12-10.
+  # Do not use ror.org/01dp7jr64, which is a different Burundi institution.
+  "Ecole normale supérieure - PSL (ENS PSL)": https://ror.org/05a0dhs15
+  "Ecole Normale Supérieure - PSL": https://ror.org/05a0dhs15
+  "ENS PSL": https://ror.org/05a0dhs15
+  "ENS-PSL": https://ror.org/05a0dhs15
+  "The College of New Jersey": https://ror.org/02nx5r318
+
 # Strings that must not be auto-matched to a ROR record. They are kept in the review
 # queue (hidden from the app) until a human chooses an institution.
   "US Department of the Treasury": https://ror.org/028t43p77

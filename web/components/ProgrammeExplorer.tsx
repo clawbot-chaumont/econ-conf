@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import posthog from "posthog-js";
 import type { PaperSearchRow } from "@/lib/types";
 import { ProgrammeSheet, type ProgrammeSession } from "@/components/ProgrammeSheet";
@@ -9,6 +9,7 @@ import { ProgrammeSheet, type ProgrammeSession } from "@/components/ProgrammeShe
 type Filter = { kind: "institution" | "jel"; value: string } | null;
 
 export function ProgrammeExplorer({
+  editionId,
   papers,
   sessions,
   descriptions,
@@ -18,6 +19,7 @@ export function ProgrammeExplorer({
   initialFilter,
   clearHref,
 }: {
+  editionId: string;
   papers: PaperSearchRow[];
   sessions: ProgrammeSession[];
   descriptions: { code: string; description: string }[];
@@ -31,26 +33,61 @@ export function ProgrammeExplorer({
   const [filter, setFilter] = useState<Filter>(initialFilter);
   const [view, setView] = useState<"papers" | "sessions">("papers");
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return papers.filter((paper) => {
-      if (filter?.kind === "institution") {
-        if (!paper.institution_ids?.includes(filter.value)) return false;
-      }
-      if (filter?.kind === "jel") {
-        const prefix = filter.value.toUpperCase();
-        const has = paper.jel_codes?.some((code) => code.toUpperCase().startsWith(prefix));
-        if (!has) return false;
-      }
-      if (q) {
-        const haystack = `${paper.title} ${paper.authors ?? ""} ${
-          paper.authors_detail?.map((author) => author.name).join(" ") ?? ""
-        }`.toLowerCase();
-        if (!haystack.includes(q)) return false;
-      }
-      return true;
-    });
-  }, [papers, query, filter]);
+  // Rows shown when a filter or query is active. The initial `papers` prop only
+  // carries the first page of the edition, so filtering it client-side would
+  // undercount institutions on large editions; instead we ask the server for the
+  // full matching set (the same set the institution tallies are computed over).
+  const [filteredRows, setFilteredRows] = useState<PaperSearchRow[] | null>(null);
+  const [pending, setPending] = useState(false);
+  const latest = useRef(0);
+
+  const hasActive = Boolean(query.trim()) || Boolean(filter);
+
+  // The server hands us only the first page of an edition. If it is shorter than
+  // the edition total (large editions), load the full set after hydration so the
+  // unfiltered programme, counts and session grouping cover every paper.
+  const needsFullSet = papers.length < total;
+
+  useEffect(() => {
+    const q = query.trim();
+
+    // No filter/query and the initial page is already complete: nothing to load.
+    if (!hasActive && !needsFullSet) {
+      latest.current += 1;
+      setFilteredRows(null);
+      setPending(false);
+      return;
+    }
+
+    const params = new URLSearchParams({ scope: `conference:${editionId}` });
+    if (filter?.kind === "institution") params.set("institution", filter.value);
+    if (filter?.kind === "jel") params.set("jel", filter.value);
+    if (q) params.set("q", q);
+
+    const request = ++latest.current;
+    setPending(true);
+    const timer = setTimeout(() => {
+      fetch(`/api/papers?${params.toString()}`)
+        .then((response) => (response.ok ? (response.json() as Promise<{ papers: PaperSearchRow[] }>) : null))
+        .then((payload) => {
+          if (request === latest.current && payload) setFilteredRows(payload.papers);
+        })
+        .catch(() => {
+          // Keep the previous rows on failure; the controls still reflect intent.
+        })
+        .finally(() => {
+          if (request === latest.current) setPending(false);
+        });
+    }, 200);
+
+    return () => clearTimeout(timer);
+  }, [editionId, query, filter, hasActive, needsFullSet]);
+
+  // Rows to render: the server result once loaded, else the initial page. When
+  // filtered, the server result is the complete matching set; when unfiltered on
+  // a large edition it is the complete edition, otherwise the initial page.
+  const visibleRows = filteredRows ?? papers;
+  const visibleTotal = total;
 
   // Show every known session so the grouped view never goes blank; papers with
   // no session name simply belong to no group and surface in the flat view.
@@ -67,12 +104,12 @@ export function ProgrammeExplorer({
         query_length: query.trim().length,
         filter_kind: filter?.kind ?? null,
         filter_value: filter?.value ?? null,
-        results: filtered.length,
-        total,
+        results: visibleRows.length,
+        total: visibleTotal,
       });
     }, 800);
     return () => clearTimeout(timer);
-  }, [query, filter, filtered.length, total]);
+  }, [query, filter, visibleRows.length, visibleTotal]);
 
   const filterLabel = filter
     ? filter.kind === "institution"
@@ -94,7 +131,7 @@ export function ProgrammeExplorer({
             aria-pressed={view === "papers"}
             className={`rounded px-3 py-1.5 ${view === "papers" ? "bg-navy text-white" : "text-muted hover:text-navy"}`}
           >
-            Papers ({papers.length.toLocaleString()})
+            Papers ({visibleRows.length.toLocaleString()})
           </button>
           {sessions.length ? (
             <button
@@ -156,23 +193,24 @@ export function ProgrammeExplorer({
       </div>
 
       <ProgrammeSheet
-        papers={filtered}
+        papers={visibleRows}
         sessions={visibleSessions}
         view={view}
         filter={filterLabel}
         onClear={clearHref}
-        total={total}
+        total={visibleTotal}
         descriptions={descriptions}
         title="Programme"
-        meta={`${filtered.length.toLocaleString()} of ${total.toLocaleString()} papers`}
+        pending={pending}
+        meta={`${visibleRows.length.toLocaleString()} of ${visibleTotal.toLocaleString()} papers`}
         resetKey={`${view}:${query}:${filter?.kind ?? ""}:${filter?.value ?? ""}`}
       />
 
-      {filter && filtered.length < papers.length ? (
+      {hasActive && visibleRows.length < visibleTotal ? (
         <p className="mt-2 text-xs text-muted">
           Showing filtered rows only —{" "}
           <Link href={clearHref} className="text-navy hover:underline">
-            show all {papers.length} papers
+            show all {visibleTotal.toLocaleString()} papers
           </Link>
           .
         </p>

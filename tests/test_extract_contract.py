@@ -15,6 +15,7 @@ from extract.document import (
     DocumentError,
     Paper,
     Session,
+    is_non_paper_title,
     paper_identity,
     stable_id,
 )
@@ -118,6 +119,57 @@ def test_stable_id_is_content_derived():
     assert stable_id("paper", "a", "b") == stable_id("paper", "a", "b")
     assert stable_id("paper", "a", "b") != stable_id("paper", "a", "c")
     assert len(stable_id("paper", "a")) == len("paper_") + 20
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Concluding Remarks",
+        "Opening remarks",
+        "Welcome address / opening remarks",
+        "Closing remarks and end of conference",
+        "Panel Discussion",
+        "Policy panel",
+        "Keynote Address",
+        "KEYNOTE ADDRESS: TBA",
+        "Best Paper Award Celebration",
+        "Poster Session II",
+    ],
+)
+def test_ceremony_titles_are_not_papers(title):
+    assert is_non_paper_title(title, author_count=1, has_abstract=False)
+
+
+def test_name_only_keynote_slot_is_not_a_paper():
+    assert is_non_paper_title(
+        "Keynote: Esther Duflo", author_count=1, has_abstract=False
+    )
+    assert is_non_paper_title(
+        "Keynote Lecture by Jean Tirole", author_count=1, has_abstract=False
+    )
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Keynote Speech: Banking Supervision for Slow-Burning Risks",
+        "Keynote speech: Features of Good Monetary Policy",
+        "Academic Keynote: Geoeconomics",
+        "Lunch and the labour supply of mothers",
+        "Breaking the Data Chain: The Ripple Effect",
+        "Panel Data Evidence on Climate Risk",
+        "Addressing Anticipation Effects in Finance",
+    ],
+)
+def test_real_paper_titles_are_kept(title):
+    assert not is_non_paper_title(title, author_count=1, has_abstract=False)
+    assert not is_non_paper_title(title, author_count=3, has_abstract=True)
+
+
+def test_keynote_with_abstract_is_kept_even_if_name_like():
+    assert not is_non_paper_title(
+        "Keynote: Esther Duflo", author_count=1, has_abstract=True
+    )
 
 
 def test_paper_identity_ignores_position_and_whitespace():

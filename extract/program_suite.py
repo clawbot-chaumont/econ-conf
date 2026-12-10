@@ -33,6 +33,7 @@ from extract.cepr import (
     validate_sessions,
 )
 from extract.cepr import build as _shared_build
+from extract.document import is_non_paper_title
 
 EXTRACTOR = "extract.program_suite"
 EXTRACTOR_VERSION = "0.1.0"
@@ -647,7 +648,16 @@ def _attach_discussant(session: Session | None, person: Author) -> None:
 def _finalize(sessions: list[Session]) -> list[Session]:
     kept: list[Session] = []
     for session in sessions:
-        session.papers = [paper for paper in session.papers if paper.authors]
+        session.papers = [
+            paper
+            for paper in session.papers
+            if paper.authors
+            and not is_non_paper_title(
+                paper.title,
+                author_count=len(paper.authors),
+                has_abstract=bool(getattr(paper, "abstract", None)),
+            )
+        ]
         if session.papers and session.title:
             kept.append(session)
     return kept

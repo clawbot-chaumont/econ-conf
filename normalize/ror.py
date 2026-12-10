@@ -354,6 +354,17 @@ class RorIndex:
             if key:
                 self.review_overrides.add(key)
 
+    def curated_record(self, raw: str) -> RorInstitution | None:
+        """Return the curated-alias target for ``raw`` (owner-confirmed mapping)."""
+        alias = str(raw).strip()
+        ror_id = self.curated_aliases.get(alias)
+        if ror_id is None:
+            return None
+        for record in self.records:
+            if record.ror_id == ror_id:
+                return record
+        return None
+
     def match(self, raw: str) -> MatchDecision:
         normalized = normalize_name(raw)
         exact_indices: set[int] = set()

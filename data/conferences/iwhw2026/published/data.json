@@ -9,7 +9,7 @@
     "conference_id": "iwhw-2026"
   },
   "scrape_metadata": {
-    "scraped_at": "2026-12-09T21:22:29.341318+00:00",
+    "scraped_at": "2026-12-10T09:24:41.294122+00:00",
     "source_url": "https://www.iwh-halle.de/fileadmin/user_upload/events/workshops/2026/IWH-CIREQ-GW/Programm.pdf",
     "program_available": true,
     "program_type": "pdf_programme",
@@ -18,8 +18,8 @@
       "extractor": "extract.program_suite",
       "extractor_version": "0.1.0",
       "sessions": 9,
-      "papers": 36,
-      "participants": 44,
+      "papers": 35,
+      "participants": 43,
       "affiliation_coverage": 1.0
     },
     "validation_errors": []
@@ -401,27 +401,6 @@
           ],
           "paper_id": "paper_97f083321369fedb3760",
           "time": "14:30 - 16:15"
-        },
-        {
-          "title": "Concluding Remarks",
-          "authors": [
-            "Jean-Marie Dufour"
-          ],
-          "author_ids": [
-            "person_709511d360d690f06b3b"
-          ],
-          "author_institutions": {
-            "Jean-Marie Dufour": [
-              "McGill University",
-              "CIREQ",
-              "IWH"
-            ]
-          },
-          "presenter": "Jean-Marie Dufour",
-          "discussant": null,
-          "discussant_institutions": [],
-          "paper_id": "paper_317d37842133d180094f",
-          "time": "16:15 - 16:30"
         }
       ],
       "chair": "Boris Kozyrev",
@@ -429,7 +408,7 @@
         "IWH"
       ],
       "date": "2026-12-09",
-      "time": "14:30 - 16:30",
+      "time": "14:30 - 16:15",
       "room": null,
       "venue": null,
       "session_id": "session_acec5fef753f5a507e58"
@@ -1199,33 +1178,6 @@
         "presenter"
       ],
       "person_id": "person_1e72c2ab7bd614b62a78"
-    },
-    {
-      "name": "Jean-Marie Dufour",
-      "institution": [
-        "McGill University",
-        "CIREQ",
-        "IWH"
-      ],
-      "is_presenter": true,
-      "papers": [
-        "Concluding Remarks"
-      ],
-      "institution_raw": [
-        "McGill University",
-        "CIREQ",
-        "IWH"
-      ],
-      "institutions": [
-        "McGill University",
-        "CIREQ",
-        "IWH"
-      ],
-      "institution_ids": [],
-      "roles": [
-        "presenter"
-      ],
-      "person_id": "person_709511d360d690f06b3b"
     },
     {
       "name": "José-Elías Gallegos",

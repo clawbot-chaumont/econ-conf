@@ -226,3 +226,75 @@ def _clean(value: str | None) -> str:
 def _is_placeholder(value: str) -> bool:
     cleaned = _clean(value)
     return bool(_PLACEHOLDER.fullmatch(cleaned))
+
+
+#: Programme slots that are not research papers: breaks, ceremonies, opening/closing
+#: remarks, panels, name-only keynote slots, poster-session headers. These are kept out
+#: of ``paper`` rows so the app/JEL views never surface non-articles.
+_NON_PAPER_TITLE = re.compile(
+    r"^(registration(\s*(and|&)?\s*snacks?)?(\s+and\s+coffee)?|"
+    r"(coffee\s*)?break|coffee(\s+break)?|tea(\s+break)?|"
+    r"lunch(\s*break)?|light\s+lunch|dinner|conference\s+dinner|conference\s+banquet|"
+    r"gala\s+dinner|banquet|reception|welcome\s+reception|ap[eé]ritif|drinks|"
+    r"networking(\s+(break|coffee|lunch|session))?|"
+    r"welcome(\s+(and|&)\s+introduction)?|"
+    r"welcome\s+address(\s*/\s*opening\s+remarks)?|"
+    r"opening(\s+(remarks|session|ceremony|words|address))?|"
+    r"introduction(\s+session)?|opening\s+introduction|"
+    r"closing(\s+(remarks|session|ceremony|words|address|discussion))?|"
+    r"closing\s+remarks\s+and\s+end\s+of\s+conference|"
+    r"concluding\s+remarks|end\s+of\s+(the\s+)?(conference|workshop|programme)|"
+    r"remarks|final\s+remarks|"
+    r"panel(\s+discussion)?|round\s*table(\s+discussion)?|"
+    r"policy\s+panel|policy\s+roundtable|"
+    r"keynote(\s+(address|speech|lecture|session|talk|panel))?|"
+    r"best\s+paper\s+award(\s+celebration)?|awards?(\s+ceremony)?|"
+    r"prize(\s+ceremony)?|poster\s+session(\s+[ivx0-9]+)?|poster\s+pitch(es)?|"
+    r"announcements?|guided\s+tour|site\s+visit|conference\s+photo|group\s+photo)$",
+    re.IGNORECASE,
+)
+_KEYNOTE_KIND = re.compile(
+    r"^(?:keynote(?:\s+(?:address|speech|lecture|session|talk))?|policy\s+keynote|"
+    r"academic\s+keynote)\s*(?:by|:)\s*(.+)$",
+    re.IGNORECASE,
+)
+_KEYNOTE_TBA = re.compile(
+    r"^(?:keynote(?:\s+(?:address|speech|lecture))?|panel(?:\s+discussion)?)\s*[:\-]\s*"
+    r"(?:tba|tbd)$",
+    re.IGNORECASE,
+)
+_NAME_CONNECTORS = frozenset(
+    {"of", "for", "the", "and", "in", "on", "to", "a", "an", "with", "from", "at",
+     "by", "as", "into", "about", "how", "why", "what", "when"}
+)
+
+
+def _is_person_only(tail: str) -> bool:
+    tokens = [token for token in _clean(tail).split() if token]
+    if not 2 <= len(tokens) <= 4:
+        return False
+    if any(token.lower().strip(".,") in _NAME_CONNECTORS for token in tokens):
+        return False
+    return all(re.match(r"^[A-Z\u00c0-\u00dd][\w\u2019'.-]*$", token) for token in tokens)
+
+
+def is_non_paper_title(title: str | None, *, author_count: int, has_abstract: bool) -> bool:
+    """Return True for a programme slot that is not a research paper.
+
+    Pure ceremony/logistics titles (breaks, remarks, panels, poster-session headers,
+    bare ``Keynote Address``) are always non-papers. A name-only keynote slot such as
+    ``Keynote: Esther Duflo`` counts only when it has no abstract and at most one
+    author, so a real keynote talk with a topic keeps its paper row.
+    """
+    cleaned = _clean(title)
+    if not cleaned:
+        return False
+    if _NON_PAPER_TITLE.fullmatch(cleaned) or _KEYNOTE_TBA.fullmatch(cleaned):
+        return True
+    match = _KEYNOTE_KIND.fullmatch(cleaned)
+    return bool(
+        match
+        and not has_abstract
+        and author_count <= 1
+        and _is_person_only(match.group(1))
+    )

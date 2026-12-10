@@ -6,7 +6,8 @@
 
 export type PaperScope =
   | { kind: "institution"; id: string }
-  | { kind: "jel"; code: string };
+  | { kind: "jel"; code: string }
+  | { kind: "conference"; editionId: string };
 
 export type PaperScopeParams = {
   q?: string;
@@ -18,11 +19,15 @@ export type PaperScopeParams = {
 
 /** Serialise a scope into the `/api/papers` `scope` key. */
 export function scopeKey(scope: PaperScope): string {
-  return scope.kind === "institution" ? `institution:${scope.id}` : `jel:${scope.code}`;
+  if (scope.kind === "institution") return `institution:${scope.id}`;
+  if (scope.kind === "conference") return `conference:${scope.editionId}`;
+  return `jel:${scope.code}`;
 }
 
 export function parseScopeKey(key: string): PaperScope | null {
   if (key.startsWith("institution:")) return { kind: "institution", id: key.slice("institution:".length) };
+  if (key.startsWith("conference:"))
+    return { kind: "conference", editionId: key.slice("conference:".length) };
   if (key.startsWith("jel:")) return { kind: "jel", code: key.slice("jel:".length) };
   return null;
 }

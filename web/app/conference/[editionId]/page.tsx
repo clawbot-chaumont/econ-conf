@@ -277,6 +277,7 @@ export default async function ConferencePage({
           />
 
           <ProgrammeExplorer
+            editionId={edition.edition_id}
             papers={papers}
             sessions={page.sessions}
             descriptions={descriptions}

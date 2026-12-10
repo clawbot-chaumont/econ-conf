@@ -291,9 +291,8 @@ def test_snbgruv_reads_panels_sessions_and_keynotes():
         "Academic Keynote: Geoeconomics",
         "Session 2: Labor",
         "Session 3: Geoeconomics",
-        "Concluding Remarks",
     ]
-    assert sum(len(session.papers) for session in sessions) == 12
+    assert sum(len(session.papers) for session in sessions) == 11
     papers = {paper.title: paper for session in sessions for paper in session.papers}
     news = papers["Monetary Policy in the News: Communication Pass-Through and Inflation"]
     assert news.authors[0].name == "Fiorella De Fiore"
@@ -327,8 +326,9 @@ def test_iwhw_reads_sessions_keynotes_posters_and_discussants():
         "Poster Session I",
         "Poster Session II",
     ]
-    assert sum(len(session.papers) for session in sessions) == 36
+    assert sum(len(session.papers) for session in sessions) == 35
     papers = [paper for session in sessions for paper in session.papers]
+    assert all(p.title != "Concluding Remarks" for p in papers)
     news = next(p for p in papers if p.title.startswith("Between Weak and Contaminated"))
     assert news.title.endswith("Imperfect Instruments")
     assert news.authors[0].name == "Étienne Latulippe"

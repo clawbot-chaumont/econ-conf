@@ -1,7 +1,12 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import { supabase } from "@/lib/supabase";
-import { getInstitutionPapers, getJelPapers, getJelDescriptions } from "@/lib/data";
+import {
+  getInstitutionPapers,
+  getJelPapers,
+  getJelDescriptions,
+  getConferencePapersFiltered,
+} from "@/lib/data";
 import { isJelCode, normalizeJel, createJelNamer } from "@/lib/jel";
 import type { PaperScope, PaperScopeParams } from "@/lib/paperScope";
 import type { PaperSearchRow } from "@/lib/types";
@@ -66,6 +71,16 @@ export async function loadPapers(scope: PaperScope, params: PaperScopeParams): P
       institutionName(scope.id),
     ]);
     return { title: title ?? "Institution", papers };
+  }
+
+  if (scope.kind === "conference") {
+    const institution = params.institution?.trim() || null;
+    const jel = params.jel?.trim() || null;
+    const q = params.q?.trim() || null;
+    // The whole edition (filtered) is loaded by the data layer, so no page
+    // probe is needed here; one call returns every matching row.
+    const papers = await getConferencePapersFiltered(scope.editionId, institution, jel, q);
+    return { title: "Papers", papers };
   }
 
   const code = normalizeJel(scope.code);

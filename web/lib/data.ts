@@ -284,6 +284,46 @@ const conferencePapersData = unstable_cache(
 );
 export const getConferencePapers = cache(conferencePapersData);
 
+/**
+ * Every paper of an edition matching an optional institution / JEL / text
+ * filter, paged through `search_papers` in 500-row batches (the RPC clamps a
+ * single call to 500). Unlike {@link getConferencePapers}, which only loads the
+ * first 100 rows for the initial render, this covers the full edition so the
+ * programme filter counts agree with the materialised institution tallies.
+ */
+const conferencePapersFilteredData = unstable_cache(
+  async (
+    editionId: string,
+    institutionId: string | null,
+    jel: string | null,
+    q: string | null,
+  ): Promise<PaperSearchRow[]> => {
+    const batch = 500;
+    const rows: PaperSearchRow[] = [];
+    let offset = 0;
+    for (;;) {
+      const { data, error } = await supabase().rpc("search_papers", {
+        p_edition_id: editionId,
+        p_institution_id: institutionId,
+        p_jel_codes: jel ? [jel] : null,
+        p_q: q,
+        p_offset: offset,
+        p_limit: batch,
+      });
+      if (error) throw new Error(`search_papers failed (${error.code ?? "no code"}): ${error.message}`);
+      const page = (data ?? []) as PaperSearchRow[];
+      rows.push(...page);
+      const total = page.length ? Number(page[0].total) : 0;
+      if (rows.length >= total || page.length === 0) break;
+      offset += batch;
+    }
+    return rows;
+  },
+  ["conference-papers-filtered"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+export const getConferencePapersFiltered = cache(conferencePapersFilteredData);
+
 const similarConferencesData = unstable_cache(
   async (editionId: string) => {
     const { data } = await supabase().rpc("similar_conferences", {

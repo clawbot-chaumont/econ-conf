@@ -18,7 +18,7 @@ import re
 import sqlite3
 from pathlib import Path
 
-from extract.document import Author, Document, Paper, Session
+from extract.document import Author, Document, Paper, Session, is_non_paper_title
 
 _PLACEHOLDER = re.compile(
     r"^(author\s*\d+|tba|tbd|n/?a|unknown|none|todo|paper\s*\d+)$", re.IGNORECASE
@@ -130,6 +130,14 @@ def document_from_published(
                 # Malformed rows with a title but no author (e.g. a time/room
                 # line parsed as a paper) cannot satisfy the contract; skip them.
                 continue
+            if is_non_paper_title(
+                str(raw_name),
+                author_count=len(parsed_authors),
+                has_abstract=bool(raw_paper.get("abstract")),
+            ):
+                # Breaks, remarks, panels and name-only keynote slots are not
+                # research papers; keep them out of the paper table entirely.
+                continue
             presenters = _presenter_names(raw_paper)
             paper_institutions = raw_paper.get("institutions") or []
             authors: list[Author] = []
@@ -183,6 +191,7 @@ def document_from_published(
                 raw_file_id=session_raw,
             )
         )
+    sessions = [session for session in sessions if session.papers]
     return Document(
         edition_id=edition_id,
         sessions=sessions,
