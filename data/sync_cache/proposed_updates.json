@@ -1,0 +1,572 @@
+{
+  "generated_at": "2026-12-10T18:00:00+00:00",
+  "reference_date": "2026-12-10",
+  "updates": [
+    {
+      "series_id": "aea",
+      "edition_id": "aea-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "program_published",
+      "changes": {
+        "program_url": "https://www.aeaweb.org/conference/2027/preliminary"
+      },
+      "new_program_ready": true,
+      "source_url": "https://www.aeaweb.org/conference/2027/preliminary",
+      "evidence_quote": "2027 ASSA Preliminary Program",
+      "notes": "Preliminary program published; registration and housing open."
+    },
+    {
+      "series_id": "aea",
+      "edition_id": "aea-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "in_progress",
+      "changes": {
+        "website_url": "https://www.aeaweb.org/conference/2027"
+      },
+      "new_program_ready": false,
+      "source_url": "https://www.aeaweb.org/conference/2027",
+      "evidence_quote": "The 2027 Annual Meeting will be held on January 3-5, 2027",
+      "notes": ""
+    },
+    {
+      "series_id": "afa",
+      "edition_id": "afa-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "program_published",
+      "changes": {
+        "program_url": "https://afajof.org/management/conference.php",
+        "website_url": "https://afajof.org/annual-meeting/"
+      },
+      "new_program_ready": true,
+      "source_url": "https://afajof.org/management/conference.php",
+      "evidence_quote": "AFA 2027 - Washington, D.C.",
+      "notes": "Full program schedule live; AFA activities start with the Welcome Reception on 2 January 2027."
+    },
+    {
+      "series_id": "wciea",
+      "edition_id": "wciea-2026",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "completed",
+      "changes": {
+        "dates": {
+          "start": "2026-06-22",
+          "end": "2026-06-26"
+        },
+        "website_url": "https://ieawc2026.org/",
+        "program_url": "https://ieawc2026.org/programme/",
+        "program_pdf_url": "https://ieawc2026.org/wp-content/uploads/2026/06/IEA-WC-2026-Programme-v25062026v3.pdf",
+        "host_institution": "International Economic Association / Serbian Association of Economists",
+        "location": {
+          "city": "Belgrade",
+          "country": "Serbia"
+        }
+      },
+      "new_program_ready": true,
+      "source_url": "https://ieawc2026.org/",
+      "evidence_quote": "21st WORLD CONGRESS INTERNATIONAL ECONOMIC ASSOCIATION JUNE 22-26, 2026 BELGRADE, SERBIA",
+      "notes": "Dates were stale (2026-12-11..15); official congress ran 22-26 June 2026. Final programme PDF published 25/06/2026."
+    },
+    {
+      "series_id": "pdfm",
+      "edition_id": "pdfm-2026",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "program_published",
+      "changes": {
+        "program_url": "https://www.paris-december.eu/",
+        "source_family": "static_html"
+      },
+      "new_program_ready": true,
+      "source_url": "https://www.paris-december.eu/",
+      "evidence_quote": "Venue: Pullman Paris Montparnasse Hotel - PARIS, FRANCE",
+      "notes": "Full session programme now embedded on the site (List of sessions / List of authors), 24 sessions."
+    },
+    {
+      "series_id": "icmaif",
+      "edition_id": "icmaif-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "cfp_open",
+      "changes": {
+        "administrative": {
+          "submission_deadline": "2027-01-31"
+        },
+        "website_url": "https://icmaif.soc.uoc.gr/"
+      },
+      "new_program_ready": false,
+      "source_url": "https://icmaif.soc.uoc.gr/important-dates/",
+      "evidence_quote": "Paper Submission Deadline : 31 January 2027",
+      "notes": "Deadline extended from 2026-12-31 to 2027-01-31."
+    },
+    {
+      "series_id": "affi",
+      "edition_id": "affi-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "cfp_open",
+      "changes": {
+        "dates": {
+          "start": "2027-05-31",
+          "end": "2027-06-02"
+        },
+        "website_url": "https://affi-2027.sciencesconf.org/",
+        "program_url": "https://affi-2027.sciencesconf.org/program",
+        "location": {
+          "city": "Strasbourg",
+          "country": "France"
+        },
+        "host_institution": "Association Francaise de Finance (AFFI) / EM Strasbourg Business School"
+      },
+      "new_program_ready": false,
+      "source_url": "https://affi-2027.sciencesconf.org/",
+      "evidence_quote": "La 43eme conference de l'AFFI se tiendra du 31 mai au 2 juin 2027 a Strasbourg",
+      "notes": "Start moved a day earlier: doctoral workshop 31 May, main conference 1-2 June. Programme skeleton page online (sessions load once accepted)."
+    },
+    {
+      "series_id": "res",
+      "edition_id": "res-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "cfp_open",
+      "changes": {
+        "administrative": {
+          "submission_deadline": "2027-01-18"
+        },
+        "website_url": "https://res.org.uk/event-listing/res2027/"
+      },
+      "new_program_ready": false,
+      "source_url": "https://res.org.uk/event-listing/res2027/",
+      "evidence_quote": "University of Reading Monday 28 - Wednesday 30 June 2027",
+      "notes": "18 January 2027: general-session deadline (23.55 GMT); speed/poster closes 12 April 2027."
+    },
+    {
+      "series_id": "weai",
+      "edition_id": "weai-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "cfp_open",
+      "changes": {
+        "dates": {
+          "start": "2027-06-27",
+          "end": "2027-07-01"
+        },
+        "website_url": "https://www.weai.org/events/102nd-annual-conference",
+        "location": {
+          "city": "Honolulu, HI",
+          "country": "USA"
+        },
+        "host_institution": "Western Economic Association International / Hilton Hawaiian Village"
+      },
+      "new_program_ready": false,
+      "source_url": "https://www.weai.org/events/102nd-annual-conference",
+      "evidence_quote": "102nd Annual Conference Sunday, June 27, 2027 to Thursday, July 1, 2027 Hilton Hawaiian Village",
+      "notes": "Venue: Hilton Hawaiian Village, Honolulu. Abstract deadline 2026-12-15 (5 days)."
+    },
+    {
+      "series_id": "sfs",
+      "edition_id": "sfs-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "under_review",
+      "changes": {
+        "website_url": "https://sfs.org/sfs-cavalcade-north-america-2027"
+      },
+      "new_program_ready": false,
+      "source_url": "https://sfs.org/sfs-cavalcade-north-america-2027",
+      "evidence_quote": "SFS Cavalcade North America 2027",
+      "notes": "Submission window 9 Nov - 10 Dec 2026 closes today; site is a stub (nav only) with no dates/deadline text published."
+    },
+    {
+      "series_id": "sbm",
+      "edition_id": "sbm-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "cfp_open",
+      "changes": {
+        "dates": {
+          "start": "2027-06-07",
+          "end": "2027-06-08"
+        },
+        "website_url": "https://www.greta.it/index.php/en/sbm-2027",
+        "location": {
+          "city": "Madrid",
+          "country": "Spain"
+        },
+        "host_institution": "IE University / GRETA"
+      },
+      "new_program_ready": false,
+      "source_url": "https://www.greta.it/index.php/en/sbm-2027",
+      "evidence_quote": "When 07 - 08 June 2027 Where IE University , Madrid",
+      "notes": "Deadline 2027-01-15 confirmed; acceptance decisions by 2027-02-15, final papers by 2027-03-15."
+    },
+    {
+      "series_id": "rfilb",
+      "edition_id": "rfilb-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "cfp_open",
+      "changes": {
+        "location": {
+          "city": "Paris",
+          "country": "France"
+        },
+        "host_institution": "Institut Louis Bachelier / Fondation du Risque / Institut Europlace de Finance"
+      },
+      "new_program_ready": false,
+      "source_url": "https://risks-forum.org/",
+      "evidence_quote": "20th FINANCIAL RISKS INTERNATIONAL FORUM Paris, March 25-26, 2027",
+      "notes": "Venue Palais Brongniart, Paris. Programme 'coming soon'. Call for Papers PDF online."
+    },
+    {
+      "series_id": "cesee",
+      "edition_id": "cesee-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "acceptances_out",
+      "changes": {
+        "administrative": {
+          "acceptance_date": "2026-12-07"
+        }
+      },
+      "new_program_ready": false,
+      "source_url": "https://www.cnb.cz/en/economic-research/conferences-seminars-and-workshops/the-5th-ceseenet-workshop-2027/",
+      "evidence_quote": "The authors of accepted papers will be notified by December 7, 2026",
+      "notes": "Submission closed 2026-11-15; acceptance notifications due 7 Dec 2026."
+    },
+    {
+      "series_id": "cebra",
+      "edition_id": "cebra-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "announced",
+      "changes": {
+        "dates": {
+          "start": "2027-07-07",
+          "end": "2027-07-09"
+        },
+        "location": {
+          "city": "Vienna",
+          "country": "Austria"
+        },
+        "host_institution": "Oesterreichische Nationalbank (OeNB) / TU Wien",
+        "website_url": "https://www.cebra-events.org/"
+      },
+      "new_program_ready": false,
+      "source_url": "https://www.cebra-events.org/",
+      "evidence_quote": "July 7-9, 2027 Annual Meeting 2027",
+      "notes": "CFP will be published in January 2027."
+    },
+    {
+      "series_id": "cea",
+      "edition_id": "cea-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "cfp_open",
+      "changes": {
+        "dates": {
+          "start": "2027-05-27",
+          "end": "2027-05-29"
+        },
+        "location": {
+          "city": "Waterloo, ON",
+          "country": "Canada"
+        },
+        "host_institution": "Canadian Economics Association / Wilfrid Laurier University"
+      },
+      "new_program_ready": false,
+      "source_url": "https://www.economics.ca/cea-2027",
+      "evidence_quote": "Thursday, May 27 - Saturday, May 29, 2027",
+      "notes": "Abstract submissions open (from 1 Dec 2026); registration opens 2027-02-01; programme due Spring 2027."
+    },
+    {
+      "series_id": "eea",
+      "edition_id": "eea-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "cfp_open",
+      "changes": {
+        "dates": {
+          "start": "2027-08-23",
+          "end": "2027-08-27"
+        },
+        "website_url": "https://eeassoc.org/events/eea-esem-prague-2027",
+        "location": {
+          "city": "Prague",
+          "country": "Czech Republic"
+        },
+        "host_institution": "European Economic Association / Prague University of Economics and Business (VSE)"
+      },
+      "new_program_ready": false,
+      "source_url": "https://eea-esem-congresses.org/important-dates/",
+      "evidence_quote": "February 23, 2027 : Paper Submission Closes",
+      "notes": "42nd EEA / 78th ESEM. Submissions open 2026-12-15, close 2027-02-23; programme released 2027-06-15."
+    },
+    {
+      "series_id": "efa",
+      "edition_id": "efa-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "cfp_open",
+      "changes": {
+        "administrative": {
+          "submission_deadline": "2027-02-01"
+        },
+        "location": {
+          "city": "Aarhus",
+          "country": "Denmark"
+        },
+        "website_url": "https://efa2027.efa-finance.org/"
+      },
+      "new_program_ready": false,
+      "source_url": "https://efa2027.efa-finance.org/",
+      "evidence_quote": "54th Annual Meeting Aarhus, Denmark - 18-21 August 2027",
+      "notes": "Submission opened 2026-12-01, closes 2027-02-01 (midnight PST)."
+    },
+    {
+      "series_id": "afse",
+      "edition_id": "afse-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "cfp_open",
+      "changes": {
+        "administrative": {
+          "submission_deadline": "2027-02-15",
+          "acceptance_date": "2027-03-15"
+        },
+        "location": {
+          "city": "Strasbourg",
+          "country": "France"
+        },
+        "website_url": "https://afse2027.sciencesconf.org/"
+      },
+      "new_program_ready": false,
+      "source_url": "https://afse2027.sciencesconf.org/",
+      "evidence_quote": "will be held from June 23rd to 25th 2027 in Strasbourg",
+      "notes": "75th congress, hosted by BETA. Submissions 2026-12-01 to 2027-02-15; registration closes 2027-05-30."
+    },
+    {
+      "series_id": "jma",
+      "edition_id": "jma-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "cfp_open",
+      "changes": {
+        "dates": {
+          "start": "2027-06-03",
+          "end": "2027-06-04"
+        },
+        "location": {
+          "city": "Caen",
+          "country": "France"
+        },
+        "host_institution": "Universite de Caen Normandie"
+      },
+      "new_program_ready": false,
+      "source_url": "https://jma2027.sciencesconf.org/",
+      "evidence_quote": "qui auront lieu les jeudi 3 et vendredi 4 juin 2027",
+      "notes": "43rd edition, 3-4 June 2027 at Universite de Caen Normandie."
+    },
+    {
+      "series_id": "ssfmr",
+      "edition_id": "ssfmr-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "under_review",
+      "changes": {
+        "administrative": {
+          "submission_deadline": "2026-10-31"
+        },
+        "website_url": "https://www.df.uzh.ch/en/news-events/events/2027/2027-SGF-conference.html"
+      },
+      "new_program_ready": false,
+      "source_url": "https://www.df.uzh.ch/en/news-events/events/2027/2027-SGF-conference.html",
+      "evidence_quote": "09.04.2027 Conference SGF Conference 2027",
+      "notes": "Submission window closed 31 Oct 2026 (submissions 1 Sep-31 Oct). New: Review of Finance dual submission."
+    },
+    {
+      "series_id": "suerf",
+      "edition_id": "suerf-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "under_review",
+      "changes": {
+        "dates": {
+          "start": "2027-06-17",
+          "end": "2027-06-18"
+        },
+        "location": {
+          "city": "Milan",
+          "country": "Italy"
+        },
+        "host_institution": "SUERF / Baffi Centre, Bocconi University"
+      },
+      "new_program_ready": false,
+      "source_url": "https://www.suerf.org/events/",
+      "evidence_quote": "17 Jun, 2027 18 Jun, 2027 SUERF I Baffi Centre (Bocconi University) I European Journal of Political Economy Conference",
+      "notes": "Conference CFP closed 2026-12-04; notifications February 2027."
+    },
+    {
+      "series_id": "swcfi",
+      "edition_id": "swcfi-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "announced",
+      "changes": {
+        "dates": {
+          "start": "2027-05-02",
+          "end": "2027-05-05"
+        },
+        "location": {
+          "city": "Gerzensee",
+          "country": "Switzerland"
+        },
+        "host_institution": "Study Center Gerzensee (SNB) / BIS / CEPR / Swiss Finance Institute"
+      },
+      "new_program_ready": false,
+      "source_url": "https://www.szgerzensee.ch/programs/conferences-events/detail/conference-on-financial-intermediation-2027",
+      "evidence_quote": "Conference on Financial Intermediation 2027 Joint conference with BIS, CEPR and Swiss Finance Institute. 2 May - 5 May 2027",
+      "notes": "Venue Study Center Gerzensee."
+    },
+    {
+      "series_id": "snbgruv",
+      "edition_id": "snbgruv-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "announced",
+      "changes": {
+        "dates": {
+          "start": "2027-05-11",
+          "end": "2027-05-12"
+        },
+        "location": {
+          "city": "Zurich",
+          "country": "Switzerland"
+        },
+        "host_institution": "Swiss National Bank / Federal Reserve Board / BIS"
+      },
+      "new_program_ready": false,
+      "source_url": "https://www.snb.ch/en/services-events/events/scientific-conferences/snb_frb_bis_high_level_conference_on_gruv/sem_2027_05_11",
+      "evidence_quote": "SNB-FRB-BIS High-Level Conference on Global Risk, Uncertainty, and Volatility, 11-12 May 2027",
+      "notes": ""
+    },
+    {
+      "series_id": "gfa",
+      "edition_id": "gfa-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "announced",
+      "changes": {
+        "dates": {
+          "start": "2027-09-30",
+          "end": "2027-10-02"
+        },
+        "location": {
+          "city": "Bozen/Bolzano",
+          "country": "Italy"
+        },
+        "host_institution": "Deutsche Gesellschaft fuer Finanzwirtschaft (DGF) / Freie Universitaet Bozen"
+      },
+      "new_program_ready": false,
+      "source_url": "https://www.unibz.it/de/events/dgf2027-33-jahrestagung-der-deutschen-gesellschaft-fuer-finanzwirtschaft-dgf",
+      "evidence_quote": "30 Sep - 02 Okt 2027 DGF2027",
+      "notes": "33rd DGF annual meeting, first time in Italy (Bozen)."
+    },
+    {
+      "series_id": "mye",
+      "edition_id": "mye-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "under_review",
+      "changes": {
+        "administrative": {
+          "submission_deadline": "2026-11-30"
+        }
+      },
+      "new_program_ready": false,
+      "source_url": "https://eaye.info/eayeam/2027-edition/call-for-papers-2027",
+      "evidence_quote": "Extended Deadline: 30th NOVEMBER 2026",
+      "notes": "Extended deadline 30 Nov 2026 passed; review in progress."
+    },
+    {
+      "series_id": "wfa",
+      "edition_id": "wfa-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "under_review",
+      "changes": {
+        "administrative": {
+          "submission_deadline": "2026-11-18"
+        },
+        "location": {
+          "city": "Indian Wells, CA",
+          "country": "USA"
+        },
+        "host_institution": "Western Finance Association / Grand Hyatt Indian Wells Resort"
+      },
+      "new_program_ready": false,
+      "source_url": "https://westernfinance.org/conference/",
+      "evidence_quote": "Sunday, June 27 - Wednesday, June 30, 2027 Grand Hyatt Indian Wells Resort",
+      "notes": "Submission deadline 18 Nov 2026 (midnight PST) passed; reviewing."
+    },
+    {
+      "series_id": "irmc",
+      "edition_id": "irmc-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "cfp_open",
+      "changes": {
+        "administrative": {
+          "submission_deadline": "2027-03-31"
+        },
+        "location": {
+          "city": "Florence",
+          "country": "Italy"
+        }
+      },
+      "new_program_ready": false,
+      "source_url": "https://www.therisksociety.com/irmc/call-for-papers/",
+      "evidence_quote": "IRMC 2027 Call for Papers - Florence, 14-16 June 2027",
+      "notes": "20th anniversary edition; venue Florence."
+    },
+    {
+      "series_id": "freda",
+      "edition_id": "freda-2027",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00",
+      "lifecycle_stage": "program_published",
+      "changes": {
+        "program_url": "https://www.federalreserve.gov/conferences/federal-reserve-day-after-conference-on-financial-markets-and-institutions.htm"
+      },
+      "new_program_ready": true,
+      "source_url": "https://www.federalreserve.gov/conferences/federal-reserve-day-after-conference-on-financial-markets-and-institutions.htm",
+      "evidence_quote": "Agenda Wednesday, January 6, 2027 8:30 a.m. Registration and Breakfast",
+      "notes": "20th annual Day-After conference; full agenda published (last update 1 Dec 2026)."
+    }
+  ],
+  "new_editions": [
+    {
+      "series_id": "aea",
+      "year": 2028,
+      "status": "discovered",
+      "website_url": "https://www.aeaweb.org/conference/",
+      "program_url": null,
+      "program_pdf_url": null,
+      "host_institution": "American Economic Association",
+      "city": "Atlanta, GA",
+      "country": "USA",
+      "dates": {
+        "start": "2028-01-07",
+        "end": "2028-01-09"
+      },
+      "administrative": {
+        "submission_deadline": null,
+        "acceptance_date": null,
+        "registration_deadline": null,
+        "program_publication": null
+      },
+      "source_family": "static_html",
+      "source_url": "https://www.aeaweb.org/conference/future-annual-meetings",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00"
+    },
+    {
+      "series_id": "sfs",
+      "year": 2028,
+      "status": "discovered",
+      "website_url": "https://sfs.org/cavalcades/sfs-cavalcade-north-america/",
+      "program_url": null,
+      "program_pdf_url": null,
+      "host_institution": "Society for Financial Studies / Boston College (Carroll School of Management)",
+      "city": "Boston, MA",
+      "country": "USA",
+      "dates": {
+        "start": "2028-05-23",
+        "end": "2028-05-25"
+      },
+      "administrative": {
+        "submission_deadline": null,
+        "acceptance_date": null,
+        "registration_deadline": null,
+        "program_publication": null
+      },
+      "source_family": "static_html",
+      "source_url": "https://sfs.org/cavalcades/sfs-cavalcade-north-america/",
+      "last_scanned_at": "2026-12-10T18:00:00+00:00"
+    }
+  ]
+}

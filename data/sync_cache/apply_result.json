@@ -1,0 +1,305 @@
+{
+  "applied": [
+    {
+      "edition_id": "aea-2027",
+      "changes": [
+        "program_url: None -> 'https://www.aeaweb.org/conference/2027/preliminary'",
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "program_published",
+      "new_program_ready": true,
+      "source_url": "https://www.aeaweb.org/conference/2027/preliminary"
+    },
+    {
+      "edition_id": "aea-2027",
+      "changes": [
+        "website_url: 'https://www.aeaweb.org/conference/2027-assa-spotlight' -> 'https://www.aeaweb.org/conference/2027'"
+      ],
+      "lifecycle_stage": "in_progress",
+      "new_program_ready": false,
+      "source_url": "https://www.aeaweb.org/conference/2027"
+    },
+    {
+      "edition_id": "afa-2027",
+      "changes": [
+        "program_url: None -> 'https://afajof.org/management/conference.php'",
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "program_published",
+      "new_program_ready": true,
+      "source_url": "https://afajof.org/management/conference.php"
+    },
+    {
+      "edition_id": "wciea-2026",
+      "changes": [
+        "dates.start: '2026-12-11' -> '2026-06-22'",
+        "dates.end: '2026-12-15' -> '2026-06-26'",
+        "website_url: 'https://www.iea-world.org/congress' -> 'https://ieawc2026.org/'",
+        "program_url: 'https://www.iea-world.org/congress' -> 'https://ieawc2026.org/programme/'",
+        "program_pdf_url: None -> 'https://ieawc2026.org/wp-content/uploads/2026/06/IEA-WC-2026-Programme-v25062026v3.pdf'",
+        "host_institution: 'IEA / King Saud University' -> 'International Economic Association / Serbian Association of Economists'",
+        "location.city: 'Riyad' -> 'Belgrade'",
+        "location.country: 'Saudi Arabia' -> 'Serbia'",
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "completed",
+      "new_program_ready": true,
+      "source_url": "https://ieawc2026.org/"
+    },
+    {
+      "edition_id": "pdfm-2026",
+      "changes": [
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "program_published",
+      "new_program_ready": true,
+      "source_url": "https://www.paris-december.eu/"
+    },
+    {
+      "edition_id": "icmaif-2027",
+      "changes": [
+        "administrative.submission_deadline: '2026-12-31' -> '2027-01-31'",
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "cfp_open",
+      "new_program_ready": false,
+      "source_url": "https://icmaif.soc.uoc.gr/important-dates/"
+    },
+    {
+      "edition_id": "affi-2027",
+      "changes": [
+        "dates.start: '2027-06-01' -> '2027-05-31'",
+        "program_url: None -> 'https://affi-2027.sciencesconf.org/program'",
+        "host_institution: 'Association Francaise de Finance (AFFI)' -> 'Association Francaise de Finance (AFFI) / EM Strasbourg Business School'",
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "cfp_open",
+      "new_program_ready": false,
+      "source_url": "https://affi-2027.sciencesconf.org/"
+    },
+    {
+      "edition_id": "res-2027",
+      "changes": [
+        "website_url: 'https://res.org.uk/event-listing/res-2027/' -> 'https://res.org.uk/event-listing/res2027/'",
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "cfp_open",
+      "new_program_ready": false,
+      "source_url": "https://res.org.uk/event-listing/res2027/"
+    },
+    {
+      "edition_id": "weai-2027",
+      "changes": [
+        "host_institution: 'Western Economic Association International' -> 'Western Economic Association International / Hilton Hawaiian Village'",
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "cfp_open",
+      "new_program_ready": false,
+      "source_url": "https://www.weai.org/events/102nd-annual-conference"
+    },
+    {
+      "edition_id": "sfs-2027",
+      "changes": [
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "under_review",
+      "new_program_ready": false,
+      "source_url": "https://sfs.org/sfs-cavalcade-north-america-2027"
+    },
+    {
+      "edition_id": "sbm-2027",
+      "changes": [
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "cfp_open",
+      "new_program_ready": false,
+      "source_url": "https://www.greta.it/index.php/en/sbm-2027"
+    },
+    {
+      "edition_id": "rfilb-2027",
+      "changes": [
+        "host_institution: 'Institut Louis Bachelier' -> 'Institut Louis Bachelier / Fondation du Risque / Institut Europlace de Finance'",
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "cfp_open",
+      "new_program_ready": false,
+      "source_url": "https://risks-forum.org/"
+    },
+    {
+      "edition_id": "cesee-2027",
+      "changes": [
+        "administrative.acceptance_date: None -> '2026-12-07'",
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "acceptances_out",
+      "new_program_ready": false,
+      "source_url": "https://www.cnb.cz/en/economic-research/conferences-seminars-and-workshops/the-5th-ceseenet-workshop-2027/"
+    },
+    {
+      "edition_id": "cebra-2027",
+      "changes": [
+        "host_institution: 'Central Bank Research Association (CEBRA) / OeNB / TU Wien' -> 'Oesterreichische Nationalbank (OeNB) / TU Wien'",
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "announced",
+      "new_program_ready": false,
+      "source_url": "https://www.cebra-events.org/"
+    },
+    {
+      "edition_id": "cea-2027",
+      "changes": [
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "cfp_open",
+      "new_program_ready": false,
+      "source_url": "https://www.economics.ca/cea-2027"
+    },
+    {
+      "edition_id": "eea-2027",
+      "changes": [
+        "location.country: 'Czechia' -> 'Czech Republic'",
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "cfp_open",
+      "new_program_ready": false,
+      "source_url": "https://eea-esem-congresses.org/important-dates/"
+    },
+    {
+      "edition_id": "efa-2027",
+      "changes": [
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "cfp_open",
+      "new_program_ready": false,
+      "source_url": "https://efa2027.efa-finance.org/"
+    },
+    {
+      "edition_id": "afse-2027",
+      "changes": [
+        "administrative.acceptance_date: None -> '2027-03-15'",
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "cfp_open",
+      "new_program_ready": false,
+      "source_url": "https://afse2027.sciencesconf.org/"
+    },
+    {
+      "edition_id": "jma-2027",
+      "changes": [
+        "host_institution: 'Journees de Microeconomie Appliquee (JMA)' -> 'Universite de Caen Normandie'",
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "cfp_open",
+      "new_program_ready": false,
+      "source_url": "https://jma2027.sciencesconf.org/"
+    },
+    {
+      "edition_id": "ssfmr-2027",
+      "changes": [
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "under_review",
+      "new_program_ready": false,
+      "source_url": "https://www.df.uzh.ch/en/news-events/events/2027/2027-SGF-conference.html"
+    },
+    {
+      "edition_id": "suerf-2027",
+      "changes": [
+        "host_institution: 'SUERF / Baffi Centre (Bocconi) / EJPE' -> 'SUERF / Baffi Centre, Bocconi University'",
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "under_review",
+      "new_program_ready": false,
+      "source_url": "https://www.suerf.org/events/"
+    },
+    {
+      "edition_id": "swcfi-2027",
+      "changes": [
+        "host_institution: 'Study Center Gerzensee / Swiss Finance Institute / BIS / CEPR' -> 'Study Center Gerzensee (SNB) / BIS / CEPR / Swiss Finance Institute'",
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "announced",
+      "new_program_ready": false,
+      "source_url": "https://www.szgerzensee.ch/programs/conferences-events/detail/conference-on-financial-intermediation-2027"
+    },
+    {
+      "edition_id": "snbgruv-2027",
+      "changes": [
+        "host_institution: 'Swiss National Bank / Federal Reserve Board / Bank for International Settlements' -> 'Swiss National Bank / Federal Reserve Board / BIS'",
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "announced",
+      "new_program_ready": false,
+      "source_url": "https://www.snb.ch/en/services-events/events/scientific-conferences/snb_frb_bis_high_level_conference_on_gruv/sem_2027_05_11"
+    },
+    {
+      "edition_id": "gfa-2027",
+      "changes": [
+        "location.city: 'Bozen-Bolzano' -> 'Bozen/Bolzano'",
+        "host_institution: 'German Finance Association (DGF) / Free University of Bozen-Bolzano' -> 'Deutsche Gesellschaft fuer Finanzwirtschaft (DGF) / Freie Universitaet Bozen'",
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "announced",
+      "new_program_ready": false,
+      "source_url": "https://www.unibz.it/de/events/dgf2027-33-jahrestagung-der-deutschen-gesellschaft-fuer-finanzwirtschaft-dgf"
+    },
+    {
+      "edition_id": "mye-2027",
+      "changes": [
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "under_review",
+      "new_program_ready": false,
+      "source_url": "https://eaye.info/eayeam/2027-edition/call-for-papers-2027"
+    },
+    {
+      "edition_id": "wfa-2027",
+      "changes": [
+        "host_institution: 'Western Finance Association' -> 'Western Finance Association / Grand Hyatt Indian Wells Resort'",
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "under_review",
+      "new_program_ready": false,
+      "source_url": "https://westernfinance.org/conference/"
+    },
+    {
+      "edition_id": "irmc-2027",
+      "changes": [
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "cfp_open",
+      "new_program_ready": false,
+      "source_url": "https://www.therisksociety.com/irmc/call-for-papers/"
+    },
+    {
+      "edition_id": "freda-2027",
+      "changes": [
+        "last_scanned_at -> 2026-12-10T18:00:00+00:00"
+      ],
+      "lifecycle_stage": "program_published",
+      "new_program_ready": true,
+      "source_url": "https://www.federalreserve.gov/conferences/federal-reserve-day-after-conference-on-financial-markets-and-institutions.htm"
+    },
+    {
+      "edition_id": "aea-2028",
+      "changes": [
+        "new edition"
+      ],
+      "source_url": "https://www.aeaweb.org/conference/future-annual-meetings"
+    },
+    {
+      "edition_id": "sfs-2028",
+      "changes": [
+        "new edition"
+      ],
+      "source_url": "https://sfs.org/cavalcades/sfs-cavalcade-north-america/"
+    }
+  ],
+  "skipped": [],
+  "diff_lines_added": 96,
+  "diff_lines_removed": 55,
+  "legacy_blocks_touched": false,
+  "pilot_lines_touched": false,
+  "tests_pass": true,
+  "git_diff": "diff --git a/registry/conferences.yaml b/registry/conferences.yaml\nindex 1a8a05f..86198c2 100644\n--- a/registry/conferences.yaml\n+++ b/registry/conferences.yaml\n@@ -164,8 +164,8 @@ series:\n   - id: aea-2027\n     year: 2027\n     status: discovered\n-    program_url: null\n-    website_url: https://www.aeaweb.org/conference/2027-assa-spotlight\n+    program_url: https://www.aeaweb.org/conference/2027/preliminary\n+    website_url: https://www.aeaweb.org/conference/2027\n     host_institution: American Economic Association (ASSA)\n     location:\n       city: Washington, D.C.\n@@ -179,7 +179,27 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n+  - id: aea-2028\n+    year: 2028\n+    status: discovered\n+    program_url: null\n+    program_pdf_url: null\n+    website_url: https://www.aeaweb.org/conference/\n+    host_institution: American Economic Association\n+    location:\n+      city: Atlanta, GA\n+      country: USA\n+    dates:\n+      start: '2028-01-07'\n+      end: '2028-01-09'\n+    administrative:\n+      submission_deadline: null\n+      acceptance_date: null\n+      registration_deadline: null\n+      program_publication: null\n+    source_family: static_html\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: afa\n   name: American Finance Association Annual Meeting\n   short_name: AFA\n@@ -215,7 +235,7 @@ series:\n   - id: afa-2027\n     year: 2027\n     status: discovered\n-    program_url: null\n+    program_url: https://afajof.org/management/conference.php\n     website_url: https://afajof.org/annual-meeting/\n     host_institution: American Finance Association (ASSA)\n     location:\n@@ -230,7 +250,7 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: affi\n   name: International Conference of the French Finance Association\n   short_name: AFFI\n@@ -267,14 +287,14 @@ series:\n   - id: affi-2027\n     year: 2027\n     status: discovered\n-    program_url: null\n+    program_url: https://affi-2027.sciencesconf.org/program\n     website_url: https://affi-2027.sciencesconf.org/\n-    host_institution: Association Francaise de Finance (AFFI)\n+    host_institution: Association Francaise de Finance (AFFI) / EM Strasbourg Business School\n     location:\n       city: Strasbourg\n       country: France\n     dates:\n-      start: '2027-06-01'\n+      start: '2027-05-31'\n       end: '2027-06-02'\n     administrative:\n       submission_deadline: '2027-01-15'\n@@ -282,7 +302,7 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: sciencesconf\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: afse\n   name: Association Francaise de Sciences Economiques (AFSE)\n   short_name: AFSE\n@@ -331,11 +351,11 @@ series:\n       end: '2027-06-25'\n     administrative:\n       submission_deadline: '2027-02-15'\n-      acceptance_date: null\n+      acceptance_date: '2027-03-15'\n       registration_deadline: null\n       program_publication: null\n     source_family: sciencesconf\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: bdpcepr\n   name: CEPR Conference on Financial Intermediation\n   short_name: BDPCEPR\n@@ -482,7 +502,7 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: cebra\n   name: Central Bank Research Association Annual Meeting\n   short_name: CEBRA\n@@ -520,7 +540,7 @@ series:\n     status: discovered\n     program_url: null\n     website_url: https://www.cebra-events.org/\n-    host_institution: Central Bank Research Association (CEBRA) / OeNB / TU Wien\n+    host_institution: Oesterreichische Nationalbank (OeNB) / TU Wien\n     location:\n       city: Vienna\n       country: Austria\n@@ -533,7 +553,7 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: ceprps\n   name: CEPR Paris Symposium\n   short_name: CEPRPS\n@@ -791,7 +811,7 @@ series:\n     host_institution: European Economic Association / Prague University of Economics and Business (VSE)\n     location:\n       city: Prague\n-      country: Czechia\n+      country: Czech Republic\n     dates:\n       start: '2027-08-23'\n       end: '2027-08-27'\n@@ -801,7 +821,7 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: efa\n   name: European Finance Association Annual Meeting\n   short_name: EFA\n@@ -853,7 +873,7 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: gdre\n   name: Symposium on Money Banking and Finance (GDR Economie Monetaire)\n   short_name: GDRE\n@@ -942,9 +962,9 @@ series:\n     status: discovered\n     program_url: null\n     website_url: https://dgf2027.events.unibz.it/\n-    host_institution: German Finance Association (DGF) / Free University of Bozen-Bolzano\n+    host_institution: Deutsche Gesellschaft fuer Finanzwirtschaft (DGF) / Freie Universitaet Bozen\n     location:\n-      city: Bozen-Bolzano\n+      city: Bozen/Bolzano\n       country: Italy\n     dates:\n       start: '2027-09-30'\n@@ -955,7 +975,7 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: iaae\n   name: International Association for Applied Econometrics Annual Conference\n   short_name: IAAE\n@@ -1052,12 +1072,12 @@ series:\n       start: '2027-05-26'\n       end: '2027-05-29'\n     administrative:\n-      submission_deadline: '2026-12-31'\n+      submission_deadline: '2027-01-31'\n       acceptance_date: null\n       registration_deadline: null\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: iwhw\n   name: IWH-CIREQ-GW Macroeconometric Workshop\n   short_name: IWHGW\n@@ -1144,7 +1164,7 @@ series:\n     status: discovered\n     program_url: null\n     website_url: https://www.snb.ch/en/services-events/events/scientific-conferences/snb_frb_bis_high_level_conference_on_gruv/sem_2027_05_11\n-    host_institution: Swiss National Bank / Federal Reserve Board / Bank for International Settlements\n+    host_institution: Swiss National Bank / Federal Reserve Board / BIS\n     location:\n       city: Zurich\n       country: Switzerland\n@@ -1157,7 +1177,7 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: pdf\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: irmc\n   name: International Risk Management Conference\n   short_name: IRMC\n@@ -1208,7 +1228,7 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: jma\n   name: Journees de Microeconomie Appliquee\n   short_name: JMA\n@@ -1246,7 +1266,7 @@ series:\n     status: discovered\n     program_url: null\n     website_url: https://jma2027.sciencesconf.org/\n-    host_institution: Journees de Microeconomie Appliquee (JMA)\n+    host_institution: Universite de Caen Normandie\n     location:\n       city: Caen\n       country: France\n@@ -1259,7 +1279,7 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: sciencesconf\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: mofir\n   name: Money and Finance Research Group - 15th MoFiR Workshop on Banking\n   short_name: MOFIR\n@@ -1374,7 +1394,7 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: pdfm\n   name: Paris December Finance Meeting (EUROFIDAI-ESSEC)\n   short_name: PDFM\n@@ -1398,7 +1418,7 @@ series:\n       registration_deadline: '2026-11-15'\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: '2026-12-05T16:39:38+00:00'\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n     legacy:\n       folder: pdfm2026\n       scraper_type: web\n@@ -1475,7 +1495,7 @@ series:\n     year: 2027\n     status: discovered\n     program_url: null\n-    website_url: https://res.org.uk/event-listing/res-2027/\n+    website_url: https://res.org.uk/event-listing/res2027/\n     host_institution: Royal Economic Society / University of Reading\n     location:\n       city: Reading\n@@ -1489,7 +1509,7 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: rfilb\n   name: Financial Risks International Forum (RFILB)\n   short_name: RFILB\n@@ -1527,7 +1547,7 @@ series:\n     status: discovered\n     program_url: null\n     website_url: https://risks-forum.org/\n-    host_institution: Institut Louis Bachelier\n+    host_institution: Institut Louis Bachelier / Fondation du Risque / Institut Europlace de Finance\n     location:\n       city: Paris\n       country: France\n@@ -1540,7 +1560,7 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: scficf\n   name: 8th Summer Conference on Financial Intermediation and Corporate Finance\n   short_name: SCFICF\n@@ -1642,7 +1662,27 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n+  - id: sfs-2028\n+    year: 2028\n+    status: discovered\n+    program_url: null\n+    program_pdf_url: null\n+    website_url: https://sfs.org/cavalcades/sfs-cavalcade-north-america/\n+    host_institution: Society for Financial Studies / Boston College (Carroll School of Management)\n+    location:\n+      city: Boston, MA\n+      country: USA\n+    dates:\n+      start: '2028-05-23'\n+      end: '2028-05-25'\n+    administrative:\n+      submission_deadline: null\n+      acceptance_date: null\n+      registration_deadline: null\n+      program_publication: null\n+    source_family: static_html\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: sfwfir\n   name: BSE Summer Forum - Financial Intermediation and Risk\n   short_name: SFWFIR\n@@ -1796,7 +1836,7 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: swcfi\n   name: BIS-CEPR Conference on Financial Intermediation\n   short_name: SWCFI\n@@ -1834,7 +1874,7 @@ series:\n     status: discovered\n     program_url: null\n     website_url: https://www.szgerzensee.ch/programs/conferences-events/detail/conference-on-financial-intermediation-2027\n-    host_institution: Study Center Gerzensee / Swiss Finance Institute / BIS / CEPR\n+    host_institution: Study Center Gerzensee (SNB) / BIS / CEPR / Swiss Finance Institute\n     location:\n       city: Gerzensee\n       country: Switzerland\n@@ -1847,7 +1887,7 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: wciea\n   name: World Congress of the International Economic Association\n   short_name: WCIEA\n@@ -1856,22 +1896,22 @@ series:\n   - id: wciea-2026\n     year: 2026\n     status: discovered\n-    program_url: https://www.iea-world.org/congress\n-    website_url: https://www.iea-world.org/congress\n-    host_institution: IEA / King Saud University\n+    program_url: https://ieawc2026.org/programme/\n+    website_url: https://ieawc2026.org/\n+    host_institution: International Economic Association / Serbian Association of Economists\n     location:\n-      city: Riyad\n-      country: Saudi Arabia\n+      city: Belgrade\n+      country: Serbia\n     dates:\n-      start: '2026-12-11'\n-      end: '2026-12-15'\n+      start: '2026-06-22'\n+      end: '2026-06-26'\n     administrative:\n       submission_deadline: '2026-03-15'\n       acceptance_date: '2026-06-15'\n       registration_deadline: null\n       program_publication: null\n     source_family: pdf\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n     legacy:\n       folder: wciea2026\n       scraper_type: pdf\n@@ -1880,6 +1920,7 @@ series:\n       program_json_url: https://drive.google.com/file/d/1YaNEWt28cg-HdWMfwttnld4t22cLr5SZ/view\n       program_scraped: true\n       published_json: data/conferences/wciea2026/published/data.json\n+    program_pdf_url: https://ieawc2026.org/wp-content/uploads/2026/06/IEA-WC-2026-Programme-v25062026v3.pdf\n - id: weai\n   name: Western Economics Association International Annual Conference\n   short_name: WEAI\n@@ -1917,7 +1958,7 @@ series:\n     status: discovered\n     program_url: null\n     website_url: https://www.weai.org/events/102nd-annual-conference\n-    host_institution: Western Economic Association International\n+    host_institution: Western Economic Association International / Hilton Hawaiian Village\n     location:\n       city: Honolulu, HI\n       country: USA\n@@ -1930,7 +1971,7 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: wfa\n   name: Western Finance Association Annual Meeting\n   short_name: WFA\n@@ -1968,7 +2009,7 @@ series:\n     status: discovered\n     program_url: null\n     website_url: https://westernfinance.org/conference/\n-    host_institution: Western Finance Association\n+    host_institution: Western Finance Association / Grand Hyatt Indian Wells Resort\n     location:\n       city: Indian Wells, CA\n       country: USA\n@@ -1981,7 +2022,7 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: wfa_portal\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: eep\n   name: Encuentro de Economía Pública (Public Economics Meeting)\n   short_name: EEP\n@@ -2113,11 +2154,11 @@ series:\n       end: '2027-02-19'\n     administrative:\n       submission_deadline: '2026-11-15'\n-      acceptance_date: null\n+      acceptance_date: '2026-12-07'\n       registration_deadline: null\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: cnbw\n   name: Czech National Bank Workshop on Financial Stability and Macroprudential Policy\n   short_name: CNBW\n@@ -2240,7 +2281,7 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: '2026-12-06'\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n     legacy:\n       folder: freda2027\n       scraper_type: web\n@@ -2300,7 +2341,7 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: gfra\n   name: Green Finance Research Advances\n   short_name: GFRA\n@@ -2405,7 +2446,7 @@ series:\n     status: discovered\n     program_url: null\n     website_url: https://www.suerf.org/events/\n-    host_institution: SUERF / Baffi Centre (Bocconi) / EJPE\n+    host_institution: SUERF / Baffi Centre, Bocconi University\n     location:\n       city: Milan\n       country: Italy\n@@ -2418,7 +2459,7 @@ series:\n       registration_deadline: null\n       program_publication: null\n     source_family: static_html\n-    last_scanned_at: null\n+    last_scanned_at: '2026-12-10T18:00:00+00:00'\n - id: ec2\n   name: '(EC)^2 Conference'\n   short_name: EC2\n"
+}
