@@ -1,11 +1,14 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { CountryFlag } from "@/components/CountryFlag";
 
 export type RankedBarItem = {
   id: string;
   label: string;
   /** Short mono badge shown before the label (e.g. a JEL code `G`). */
   code?: string;
+  /** Country name for a leading flag image (e.g. "France"); omitted when none. */
+  country?: string | null;
   /** Numeric magnitude that drives the bar length. */
   value: number;
   /** Pre-formatted value shown on the right, e.g. "8 (15.1%)". */
@@ -120,7 +123,10 @@ export function RankedBarList({
             const content = (
               <>
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3">
-                  <div className="flex min-w-0 items-baseline gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
+                    {item.country ? (
+                      <CountryFlag country={item.country} width={16} className="self-center" />
+                    ) : null}
                     {item.code ? (
                       <span className="shrink-0 font-mono text-[10px] text-muted">{item.code}</span>
                     ) : null}

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { countryEmojiCode } from "@/lib/country";
 import { fmtDate, pct } from "@/lib/format";
 import type { TopInstitution } from "@/lib/types";
 import type { RankedBarRow } from "@/components/RankedBars";
@@ -59,16 +58,14 @@ export function LatestFromCorpus({ cards }: { cards: CorpusCard[] }) {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {cards.map((card) => {
-          const barRows: RankedBarRow[] = card.top_institutions.slice(0, 4).map((row) => {
-            const iso = countryEmojiCode(row.country);
-            return {
-              key: row.institution_id,
-              label: iso ? `${iso} ${row.canonical_name}` : row.canonical_name,
-              href: `/institution/${row.institution_id}`,
-              barValue: row.papers,
-              rightLabel: `${row.papers.toLocaleString()} (${pct(row.share, 0)})`,
-            };
-          });
+          const barRows: RankedBarRow[] = card.top_institutions.slice(0, 4).map((row) => ({
+            key: row.institution_id,
+            label: row.canonical_name,
+            country: row.country,
+            href: `/institution/${row.institution_id}`,
+            barValue: row.papers,
+            rightLabel: `${row.papers.toLocaleString()} (${pct(row.share, 0)})`,
+          }));
 
           return (
             <article

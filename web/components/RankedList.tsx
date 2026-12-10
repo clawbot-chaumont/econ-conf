@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CountryFlag } from "@/components/CountryFlag";
 import type { RankedBarRow } from "@/components/RankedBars";
 
 function Hairline({ value, max, tone }: { value: number; max: number; tone?: "navy" | "muted" }) {
@@ -42,14 +43,16 @@ export function RankedList({
               title={row.sublabel ? `${row.label} · ${row.sublabel}` : row.label}
             >
               {row.labelFirst ? (
-                <span className="flex min-w-0 items-baseline gap-1.5">
+                <span className="flex min-w-0 items-center gap-1.5">
+                  {row.country ? <CountryFlag country={row.country} width={14} className="self-center" /> : null}
                   <span className="truncate text-sm text-ink group-hover:text-navy">{row.label}</span>
                   {row.sublabel ? (
                     <span className="shrink-0 font-mono text-[10px] text-muted">({row.sublabel})</span>
                   ) : null}
                 </span>
               ) : (
-                <span className="flex min-w-0 items-baseline gap-1.5">
+                <span className="flex min-w-0 items-center gap-1.5">
+                  {row.country ? <CountryFlag country={row.country} width={14} className="self-center" /> : null}
                   <span className="truncate text-sm text-ink group-hover:text-navy">{row.label}</span>
                   {row.sublabel ? (
                     <span className="shrink-0 text-[11px] text-muted">{row.sublabel}</span>

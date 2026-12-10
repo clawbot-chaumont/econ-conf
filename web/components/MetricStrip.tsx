@@ -20,7 +20,7 @@ function ScoreBar({ score }: { score: number | null }) {
   );
 }
 
-function MetricCell({
+export function MetricCell({
   kicker,
   primary,
   unit,
@@ -94,7 +94,7 @@ const SIZE_BANDS = [
   { label: "Flagship", max: Infinity, range: "200+ papers" },
 ] as const;
 
-function sizeBand(papers: number): { label: string; ratio: number; range: string } {
+export function sizeBand(papers: number): { label: string; ratio: number; range: string } {
   const band = SIZE_BANDS.find((entry) => papers <= entry.max) ?? SIZE_BANDS[SIZE_BANDS.length - 1];
   // Bar shows the run up to the band ceiling (flagship caps at 200 for scale).
   const ceiling = band.max === Infinity ? 200 : band.max;

@@ -13,6 +13,7 @@ import type {
   PaperSearchRow,
   DeadlineRow,
   SeriesHubData,
+  SeriesAggregates,
   ConferenceByJelRow,
   JelConferenceRow,
   JelInstitutionRow,
@@ -29,7 +30,19 @@ const conferencePageData = unstable_cache(
     if (error) {
       throw new Error(`get_conference_page failed (${error.code ?? "no code"}): ${error.message}`);
     }
-    return (data as ConferencePageData | null) ?? null;
+    const page = (data as ConferencePageData | null) ?? null;
+    if (!page) return null;
+    // The live RPC predates migration 0046 and omits `country` on
+    // top_institutions; resolve it here so the bar chart can show flags.
+    const missing = page.top_institutions?.some((row) => row.country === undefined);
+    if (missing && page.top_institutions.length) {
+      const countries = await institutionCountries(page.top_institutions.map((row) => row.institution_id));
+      page.top_institutions = page.top_institutions.map((row) => ({
+        ...row,
+        country: row.country ?? countries.get(row.institution_id) ?? null,
+      }));
+    }
+    return page;
   },
   ["conference-page"],
   { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
@@ -517,3 +530,261 @@ const editionPapersCountsData = unstable_cache(
   { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
 );
 export const getEditionPapersCounts = cache(editionPapersCountsData);
+
+/** PostgREST caps URL size; resolve institution countries in batches. */
+const COUNTRY_LOOKUP_BATCH = 200;
+
+/**
+ * Country per institution for chart labels/flags. `mv_institution_summary` is
+ * the fast path, but it excludes institutions below its paper threshold (so
+ * some top-in-per-edition institutions are missing); those are filled from the
+ * `institution` base table, which carries ROR's country for every match.
+ */
+async function institutionCountries(ids: string[]): Promise<Map<string, string | null>> {
+  const unique = [...new Set(ids)];
+  const country = new Map<string, string | null>();
+  if (!unique.length) return country;
+  const sb = supabase();
+  const missing: string[] = [];
+  for (let start = 0; start < unique.length; start += COUNTRY_LOOKUP_BATCH) {
+    const batch = unique.slice(start, start + COUNTRY_LOOKUP_BATCH);
+    const rows = await rowsOrThrow<{ institution_id: string; country: string | null }>(
+      "mv_institution_summary",
+      sb.from("mv_institution_summary").select("institution_id, country").in("institution_id", batch),
+    );
+    const found = new Set<string>();
+    for (const row of rows) {
+      country.set(row.institution_id, row.country);
+      found.add(row.institution_id);
+    }
+    missing.push(...batch.filter((id) => !found.has(id)));
+  }
+  for (let start = 0; start < missing.length; start += COUNTRY_LOOKUP_BATCH) {
+    const rows = await rowsOrThrow<{ institution_id: string; country: string | null }>(
+      "institution",
+      sb
+        .from("institution")
+        .select("institution_id, country")
+        .in("institution_id", missing.slice(start, start + COUNTRY_LOOKUP_BATCH)),
+    );
+    for (const row of rows) country.set(row.institution_id, row.country);
+  }
+  return country;
+}
+
+const CHUNK = 200;
+
+/**
+ * Aggregate a series' published editions into the edition-page analytics: a
+ * four-number summary (average size; institutions, countries and JEL sub-fields
+ * summed over editions) plus the "top presenting institutions" and "main
+ * research topics" charts, summed across editions.
+ *
+ * `country` is resolved from `mv_institution_summary`, never selected on
+ * `mv_conference_top_institutions` (only present after migration 0046; a missing
+ * column rejects the whole PostgREST read). Institution / country / JEL totals
+ * are sums of the per-edition unique counts, so an institution present in two
+ * editions is counted twice.
+ */
+const seriesAggregatesData = unstable_cache(
+  async (seriesId: string): Promise<SeriesAggregates | null> => {
+    const hub = await seriesHubData(seriesId);
+    if (!hub?.series) return null;
+    const editions = hub.editions
+      .filter((row) => row.papers > 0)
+      .sort((a, b) => a.year - b.year);
+    const editionIds = editions.map((row) => row.edition_id);
+
+    const aggregates: SeriesAggregates = {
+      editionCount: editions.length,
+      papersAvg: 0,
+      papersTotal: 0,
+      institutionTotal: 0,
+      countryTotal: 0,
+      jelTotal: 0,
+      topInstitutions: [],
+      jelProfile: [],
+      classified: 0,
+      openness: null,
+    };
+    if (!editionIds.length) return aggregates;
+
+    const sb = supabase();
+    const [summaries, instRows, jelRows, opennessAll] = await Promise.all([
+      rowsOrThrow<{ edition_id: string; papers: number }>(
+        "mv_conference_summary",
+        sb.from("mv_conference_summary").select("edition_id, papers").in("edition_id", editionIds),
+      ),
+      editionIds.length
+        ? Promise.all(
+            chunk(editionIds, CHUNK).map((ids) =>
+              rowsOrThrow<{
+                edition_id: string;
+                institution_id: string;
+                canonical_name: string;
+                papers: number;
+              }>(
+                "mv_conference_top_institutions",
+                sb
+                  .from("mv_conference_top_institutions")
+                  .select("edition_id, institution_id, canonical_name, papers")
+                  .in("edition_id", ids),
+              ),
+            ),
+          ).then((pages) => pages.flat())
+        : [],
+      Promise.all(
+        chunk(editionIds, CHUNK).map((ids) =>
+          rowsOrThrow<{ edition_id: string; jel_level2: string | null; papers: number }>(
+            "mv_conference_jel_profile",
+            sb
+              .from("mv_conference_jel_profile")
+              .select("edition_id, jel_level2, papers")
+              .in("edition_id", ids),
+          ),
+        ),
+      ).then((pages) => pages.flat()),
+      Promise.all(
+        chunk(editionIds, CHUNK).map((ids) =>
+          rowsOrThrow<{
+            papers: number;
+            inst_n: number;
+            country_n: number;
+            jel_n: number;
+            inst_hhi: number | null;
+            country_hhi: number | null;
+            jel_hhi: number | null;
+            host_share: number | null;
+            country_top3_share: number | null;
+            top_jel: string | null;
+            top_jel_share: number | null;
+            host_institution: string | null;
+            edition_id: string;
+          }>(
+            "mv_conference_openness",
+            sb
+              .from("mv_conference_openness")
+              .select(
+                "edition_id, papers, inst_n, country_n, jel_n, inst_hhi, country_hhi, jel_hhi, host_share, country_top3_share, top_jel, top_jel_share, host_institution",
+              )
+              .in("edition_id", ids),
+          ),
+        ),
+      ).then((pages) => pages.flat()),
+    ]);
+
+    // Empty editions (no programme yet) carry no shares; pooling must ignore
+    // them or their null HHI would blank the score.
+    const opennessRows = opennessAll.filter((row) => Number(row.papers) > 0);
+    const papersTotal =
+      summaries.reduce((sum, row) => sum + Number(row.papers), 0) ||
+      opennessRows.reduce((sum, row) => sum + Number(row.papers), 0);
+    aggregates.papersTotal = papersTotal;
+    aggregates.papersAvg = Math.round(papersTotal / editionIds.length);
+    aggregates.institutionTotal = opennessRows.reduce((sum, row) => sum + Number(row.inst_n), 0);
+    aggregates.countryTotal = opennessRows.reduce((sum, row) => sum + Number(row.country_n), 0);
+    aggregates.jelTotal = opennessAll.reduce((sum, row) => sum + Number(row.jel_n), 0);
+
+    // Institutions summed across editions.
+    const instSum = new Map<string, { institution_id: string; canonical_name: string; papers: number }>();
+    for (const row of instRows) {
+      const entry = instSum.get(row.institution_id);
+      if (entry) entry.papers += Number(row.papers);
+      else
+        instSum.set(row.institution_id, {
+          institution_id: row.institution_id,
+          canonical_name: row.canonical_name,
+          papers: Number(row.papers),
+        });
+    }
+    const instTotalAcross = [...instSum.values()].reduce((sum, row) => sum + row.papers, 0);
+    const countries = await institutionCountries([...instSum.keys()]);
+    aggregates.topInstitutions = [...instSum.values()]
+      .sort((a, b) => b.papers - a.papers)
+      .slice(0, 15)
+      .map((row) => ({
+        institution_id: row.institution_id,
+        canonical_name: row.canonical_name,
+        country: countries.get(row.institution_id) ?? null,
+        papers: row.papers,
+        share: instTotalAcross ? row.papers / instTotalAcross : 0,
+      }));
+
+    // JEL level-2 summed across editions.
+    const jelSum = new Map<string, number>();
+    for (const row of jelRows) {
+      if (!row.jel_level2) continue;
+      jelSum.set(row.jel_level2, (jelSum.get(row.jel_level2) ?? 0) + Number(row.papers));
+    }
+    aggregates.jelProfile = [...jelSum.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 15)
+      .map(([jel_level2, papers]) => ({
+        jel_letter: jel_level2.slice(0, 1),
+        jel_level2,
+        papers,
+      }));
+    aggregates.classified = [...jelSum.values()].reduce((sum, n) => sum + n, 0);
+
+    // Pooled openness: the HHI is additive across editions weighted by each
+    // edition's papers (share_i = total_i / papersTotal), so pooling is exact.
+    // The per-edition scores (1 - HHI) cannot simply be averaged; this reuses
+    // the same HHI already materialised per edition.
+    if (papersTotal > 0) {
+      const scored = opennessRows.filter(
+        (row) => row.inst_hhi !== null && row.country_hhi !== null && row.jel_hhi !== null,
+      );
+      const scoredPapers = scored.reduce((sum, row) => sum + Number(row.papers), 0);
+      aggregates.openness = {
+        host_n: new Set(opennessRows.map((row) => row.host_institution?.trim()).filter(Boolean)).size,
+        institutional_openness:
+          scored.length && scoredPapers > 0 ? round4(1 - weightSum(scored, "inst_hhi") / scoredPapers) : null,
+        host_share: (() => {
+          const hosts = opennessRows
+            .map((row) => Number(row.host_share ?? 0) * Number(row.papers))
+            .reduce((a, b) => a + b, 0);
+          return papersTotal > 0 ? round4(hosts / papersTotal) : null;
+        })(),
+        geographic_openness:
+          scored.length && scoredPapers > 0 ? round4(1 - weightSum(scored, "country_hhi") / scoredPapers) : null,
+        country_top3_share: (() => {
+          const v = opennessRows
+            .map((row) => Number(row.country_top3_share ?? 0) * Number(row.papers))
+            .reduce((a, b) => a + b, 0);
+          return scoredPapers > 0 ? round4(v / scoredPapers) : null;
+        })(),
+        jel_diversity:
+          scored.length && scoredPapers > 0 ? round4(1 - weightSum(scored, "jel_hhi") / scoredPapers) : null,
+        top_jel: aggregates.jelProfile[0]?.jel_level2 ?? null,
+        top_jel_share:
+          aggregates.jelProfile[0] && aggregates.classified > 0
+            ? round4(aggregates.jelProfile[0].papers / aggregates.classified)
+            : null,
+      };
+    }
+
+    return aggregates;
+  },
+  ["series-aggregates"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+export const getSeriesAggregates = cache(seriesAggregatesData);
+
+function round4(value: number): number {
+  return Math.round(value * 10000) / 10000;
+}
+
+/** Σ HHI × papers over editions, for pooling a weighted HHI. */
+function weightSum<T extends object, K extends keyof T>(rows: T[], key: K): number {
+  return rows.reduce(
+    (sum, row) => sum + Number(row[key] ?? 0) * Number((row as T & { papers: number }).papers),
+    0,
+  );
+}
+
+function chunk<T>(items: T[], size: number): T[][] {
+  const out: T[][] = [];
+  for (let start = 0; start < items.length; start += size) out.push(items.slice(start, start + size));
+  return out;
+}
+

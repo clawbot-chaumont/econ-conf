@@ -1,8 +1,11 @@
 import Link from "next/link";
+import { CountryFlag } from "@/components/CountryFlag";
 
 export type RankedBarRow = {
   key: string;
   label: string;
+  /** Country name for a leading flag image (e.g. "France"); omitted when none. */
+  country?: string | null;
   /** Secondary text shown after the label (e.g. the JEL field name). */
   sublabel?: string;
   /** Render the label as the prominent name and the sublabel in parentheses. */
@@ -54,9 +57,10 @@ export function RankedBars({
             <div className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
               <div className="min-w-0">
                 <div
-                  className="flex min-w-0 items-baseline gap-1.5"
+                  className="flex min-w-0 items-center gap-1.5"
                   title={row.sublabel ? `${row.label} · ${row.sublabel}` : row.label}
                 >
+                  {row.country ? <CountryFlag country={row.country} width={14} className="self-center" /> : null}
                   {row.labelFirst ? (
                     <>
                       <span className="min-w-0 flex-1 truncate text-sm text-ink">{row.label}</span>

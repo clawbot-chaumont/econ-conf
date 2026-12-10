@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
+import { rowsOrThrow } from "@/lib/db";
 import { getInstitutionOptions, getJelLevel2Options } from "@/lib/data";
 import type { DeadlineRow, TopInstitution } from "@/lib/types";
 import { canonicalUrl } from "@/lib/urls";
@@ -68,6 +69,40 @@ async function counts() {
   };
 }
 
+type TopInstitutionRow = {
+  edition_id: string;
+  institution_id: string;
+  canonical_name: string;
+  papers: number;
+  share: number;
+};
+
+/** PostgREST caps URL size; resolve institution countries in batches. */
+const COUNTRY_LOOKUP_BATCH = 200;
+
+/**
+ * Country per institution from `mv_institution_summary`, the summary view the
+ * home cards can always read (unlike the aggregate's optional `country` after
+ * migration 0046). Missing institutions simply have no entry.
+ */
+async function countryLookup(ids: string[]): Promise<Map<string, string | null>> {
+  const unique = [...new Set(ids)];
+  const country = new Map<string, string | null>();
+  if (!unique.length) return country;
+  const sb = supabase();
+  for (let start = 0; start < unique.length; start += COUNTRY_LOOKUP_BATCH) {
+    const rows = await rowsOrThrow<{ institution_id: string; country: string | null }>(
+      "mv_institution_summary",
+      sb
+        .from("mv_institution_summary")
+        .select("institution_id, country")
+        .in("institution_id", unique.slice(start, start + COUNTRY_LOOKUP_BATCH)),
+    );
+    for (const row of rows) country.set(row.institution_id, row.country);
+  }
+  return country;
+}
+
 /**
  * The most recent editions that actually carried papers, with their top
  * institutions, so the home page can show what economists *presented*, not
@@ -84,31 +119,49 @@ async function corpusCards(limit = 3): Promise<CorpusCard[]> {
   const editions = (editionsResult.data ?? []) as unknown as EditionRow[];
   if (!editions.length) return [];
 
-  const [summariesResult, instResult] = await Promise.all([
-    sb
-      .from("mv_conference_summary")
-      .select("edition_id, papers, institutions")
-      .in("edition_id", editions.map((row) => row.edition_id)),
-    sb
-      .from("mv_conference_top_institutions")
-      .select("edition_id, institution_id, canonical_name, country, papers, share")
-      .in("edition_id", editions.map((row) => row.edition_id))
-      .order("papers", { ascending: false }),
+  const editionIds = editions.map((row) => row.edition_id);
+  // `country` is resolved from mv_institution_summary below, not selected here:
+  // the aggregate only carries it after migration 0046, and selecting a missing
+  // column makes PostgREST reject the whole read (every card then renders empty).
+  const [summaries, instRows] = await Promise.all([
+    rowsOrThrow<SummaryRow>(
+      "mv_conference_summary",
+      sb
+        .from("mv_conference_summary")
+        .select("edition_id, papers, institutions")
+        .in("edition_id", editionIds),
+    ),
+    rowsOrThrow<TopInstitutionRow>(
+      "mv_conference_top_institutions",
+      sb
+        .from("mv_conference_top_institutions")
+        .select("edition_id, institution_id, canonical_name, papers, share")
+        .in("edition_id", editionIds)
+        .order("papers", { ascending: false }),
+    ),
   ]);
-  const summaries = new Map(
-    ((summariesResult.data ?? []) as SummaryRow[]).map((row) => [row.edition_id, row]),
+  const summaryByEdition = new Map(summaries.map((row) => [row.edition_id, row]));
+
+  const institutionCountries = await countryLookup(
+    instRows.map((row) => row.institution_id),
   );
 
   const topInstitutions = new Map<string, TopInstitution[]>();
-  for (const row of (instResult.data ?? []) as (TopInstitution & { edition_id: string })[]) {
+  for (const row of instRows) {
     const list = topInstitutions.get(row.edition_id) ?? [];
-    list.push(row);
+    list.push({
+      institution_id: row.institution_id,
+      canonical_name: row.canonical_name,
+      country: institutionCountries.get(row.institution_id) ?? null,
+      papers: row.papers,
+      share: row.share,
+    });
     topInstitutions.set(row.edition_id, list);
   }
 
   const cards: CorpusCard[] = [];
   for (const edition of editions) {
-    const summary = summaries.get(edition.edition_id);
+    const summary = summaryByEdition.get(edition.edition_id);
     if (!summary || summary.papers < 5) continue; // skip editions whose programme isn't in the corpus
     cards.push({
       edition_id: edition.edition_id,

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import { rowsOrThrow } from "@/lib/db";
 import { fmtDate, fmtDateRange } from "@/lib/format";
 import { createJelNamer } from "@/lib/jel";
 import {
@@ -54,26 +55,45 @@ type EditionStats = {
 async function editionStats(editionId: string | null): Promise<EditionStats | null> {
   if (!editionId) return null;
   const sb = supabase();
-  const [{ data: editionRow }, { data: summary }, { data: openness }, { data: insts }, { data: jel }] =
+  // `country` is not selected: the aggregate only carries it after migration
+  // 0046, and a missing column makes PostgREST reject the whole read. Resolve it
+  // from mv_institution_summary, which exists today.
+  const [{ data: editionRow }, { data: summary }, { data: openness }, insts, { data: jel }] =
     await Promise.all([
       sb.from("edition").select(EDITION_SELECT).eq("edition_id", editionId).maybeSingle(),
       sb.from("mv_conference_summary").select("papers, institutions").eq("edition_id", editionId).maybeSingle(),
       sb.from("mv_conference_openness").select("*").eq("edition_id", editionId).maybeSingle(),
-      sb
-        .from("mv_conference_top_institutions")
-        .select("institution_id, canonical_name, country, papers, share")
-        .eq("edition_id", editionId)
-        .order("papers", { ascending: false })
-        .limit(12),
+      rowsOrThrow<Omit<TopInstitution, "country">>(
+        "mv_conference_top_institutions",
+        sb
+          .from("mv_conference_top_institutions")
+          .select("institution_id, canonical_name, papers, share")
+          .eq("edition_id", editionId)
+          .order("papers", { ascending: false })
+          .limit(12),
+      ),
       sb.from("mv_conference_jel_profile").select("jel_letter, jel_level2, papers").eq("edition_id", editionId),
     ]);
   if (!editionRow) return null;
+  const countries = insts.length
+    ? await rowsOrThrow<{ institution_id: string; country: string | null }>(
+        "mv_institution_summary",
+        sb
+          .from("mv_institution_summary")
+          .select("institution_id, country")
+          .in("institution_id", insts.map((row) => row.institution_id)),
+      )
+    : [];
+  const countryById = new Map(countries.map((row) => [row.institution_id, row.country]));
   return {
     edition: editionRow as unknown as ConferencePageData["edition"],
     papers: Number(summary?.papers ?? 0),
     institutions: Number(summary?.institutions ?? 0),
     openness: (openness as ConferenceOpenness | null) ?? null,
-    top_institutions: (insts ?? []) as TopInstitution[],
+    top_institutions: insts.map((row) => ({
+      ...row,
+      country: countryById.get(row.institution_id) ?? null,
+    })),
     jel_profile: (jel ?? []) as JelProfileRow[],
   };
 }
@@ -194,9 +214,9 @@ export async function renderConferenceEdition({
   ]);
 
   return (
-    <div className="space-y-8">
+    <div className="flex flex-col">
       <JsonLd data={jsonLd} />
-      <header className="space-y-4">
+      <header className="space-y-4 pb-8">
         <nav aria-label="Breadcrumb" className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
           <Link href="/" className="hover:text-navy">
             Home
@@ -261,11 +281,14 @@ export async function renderConferenceEdition({
         </div>
       </header>
 
+      {/* Every block below renders a single top rule, so adjacent sections never
+          stack two lines. The rule is suppressed when the previous visible block
+          already draws its own (the openness strip is bordered y). */}
       <CfpNotice edition={edition} nextOpen={page.next_open_cfp} previous={page.previous_edition} />
 
       {/* Server-rendered factual summary. Visible to visitors and to non-JS / AI
           crawlers, which otherwise only see the streamed client programme. */}
-      <section aria-labelledby="at-a-glance" className="border-y border-stone-line py-5">
+      <section aria-labelledby="at-a-glance" className="border-b border-stone-line py-5">
         <h2 id="at-a-glance" className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
           At a glance
         </h2>
@@ -304,35 +327,43 @@ export async function renderConferenceEdition({
 
       {hasProgram ? (
         <>
-          <AnalyticalBreakdown
-            institutions={page.top_institutions}
-            jelProfile={page.jel_profile}
-            jelNameFor={nameFor}
-            classified={classified}
-          />
+          <div className="pt-8">
+            <AnalyticalBreakdown
+              institutions={page.top_institutions}
+              jelProfile={page.jel_profile}
+              jelNameFor={nameFor}
+              classified={classified}
+            />
+          </div>
 
-          <ProgrammeExplorer
-            editionId={edition.edition_id}
-            papers={papers}
-            sessions={page.sessions}
-            descriptions={descriptions}
-            total={totalPapers}
-            institutions={institutionOptions}
-            jelOptions={jelOptions}
-            initialFilter={initialFilter}
-            clearHref={clearHref}
-          />
+          <div className="border-t border-stone-line pt-8">
+            <ProgrammeExplorer
+              editionId={edition.edition_id}
+              papers={papers}
+              sessions={page.sessions}
+              descriptions={descriptions}
+              total={totalPapers}
+              institutions={institutionOptions}
+              jelOptions={jelOptions}
+              initialFilter={initialFilter}
+              clearHref={clearHref}
+            />
+          </div>
         </>
       ) : (
         <>
-          <EditionStatus page={page} reference={reference} nextOpen={page.next_open_cfp} />
+          <div className="border-t border-stone-line">
+            <EditionStatus page={page} reference={reference} nextOpen={page.next_open_cfp} />
+          </div>
           {reference ? (
-            <ReferenceProfile
-              reference={reference}
-              jelNameFor={nameFor}
-              currentYear={edition.year}
-              hrefForEdition={hrefForEdition}
-            />
+            <div className="border-t border-stone-line pt-8">
+              <ReferenceProfile
+                reference={reference}
+                jelNameFor={nameFor}
+                currentYear={edition.year}
+                hrefForEdition={hrefForEdition}
+              />
+            </div>
           ) : null}
         </>
       )}
@@ -473,7 +504,7 @@ function EditionStatus({
     { label: "Host", value: edition.host_institution ?? "Not announced" },
   ];
   return (
-    <section aria-labelledby="edition-status" className="border-y border-stone-line py-6">
+    <section aria-labelledby="edition-status" className="py-6">
       <h2 id="edition-status" className="font-serif text-2xl text-ink">
         Edition status
       </h2>
@@ -519,7 +550,7 @@ function ReferenceProfile({
   const classified = topics.reduce((sum, row) => sum + row.papers, 0);
   return (
     <section className="space-y-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-3 border-t border-stone-line pt-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div className="flex flex-wrap items-baseline gap-3">
           <h2 className="font-serif text-2xl text-ink">Last edition profile ({reference.edition.year})</h2>
           <span className="rounded-full border border-stone-line bg-shelf px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">

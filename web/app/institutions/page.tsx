@@ -96,19 +96,22 @@ export default async function InstitutionsPage({
         title="Economics institutions doing the research"
         description={`Conference papers and affiliations across ${institutions.length} international institutions`}
       >
-        <form action="/institutions" className="flex max-w-xl flex-wrap gap-2">
+        <form
+          action="/institutions"
+          className="flex w-full max-w-xl flex-col gap-2.5 sm:flex-row sm:items-center"
+        >
           <input
             name="q"
             defaultValue={q ?? ""}
             aria-label="Search institutions"
             placeholder="e.g. London School of Economics, Federal Reserve, IMF"
-            className={`${inputClass} min-w-0 flex-1 basis-full sm:basis-auto`}
+            className={`${inputClass} box-border h-10 min-w-0 flex-1 sm:min-w-[220px] sm:max-w-md`}
           />
-          <Button>Search</Button>
+          <Button className="box-border h-10 shrink-0">Search</Button>
           {term ? (
             <Link
               href="/institutions"
-              className="rounded-md border border-stone-line px-3.5 py-2 text-sm text-muted hover:border-navy hover:text-navy"
+              className="inline-flex h-10 box-border shrink-0 items-center rounded-md border border-stone-line px-3.5 text-sm text-muted hover:border-navy hover:text-navy"
             >
               Clear
             </Link>

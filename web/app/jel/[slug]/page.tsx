@@ -167,8 +167,9 @@ export default async function JelPage({
   const institutionItems: RankedBarItem[] = jelInstitutions.map((row) => ({
     id: row.institution_id,
     label: row.canonical_name,
+    country: row.country,
     value: row.papers,
-    formattedValue: `${row.papers.toLocaleString()} papers${row.country ? ` · ${row.country}` : ""}`,
+    formattedValue: `${row.papers.toLocaleString()} papers`,
     href: `/institution/${row.institution_id}`,
     tooltip: `${row.canonical_name}${row.country ? ` (${row.country})` : ""} · ${row.papers.toLocaleString()} ${selected} papers`,
   }));

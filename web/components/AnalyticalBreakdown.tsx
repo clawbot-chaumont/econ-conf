@@ -1,4 +1,3 @@
-import { countryEmojiCode } from "@/lib/country";
 import { pct } from "@/lib/format";
 import type { JelProfileRow, TopInstitution } from "@/lib/types";
 import type { RankedBarItem } from "@/components/RankedBarList";
@@ -31,21 +30,28 @@ export function AnalyticalBreakdown({
   jelProfile,
   jelNameFor,
   classified,
+  titleInstitutions = "Top presenting institutions",
+  subtitleInstitutions = "By papers presented",
+  titleJel = "Main research topics (JEL level 2)",
+  subtitleJel = "By classified papers",
 }: {
   institutions: TopInstitution[];
   jelProfile: JelProfileRow[];
   jelNameFor?: (code: string) => string | null;
   classified: number;
+  titleInstitutions?: string;
+  subtitleInstitutions?: string;
+  titleJel?: string;
+  subtitleJel?: string;
 }) {
   const instShown = capInstitutions(institutions).shown;
 
   const instItems: RankedBarItem[] = instShown.map((row) => {
     const valueLabel = pct(row.share, 0);
-    const iso = countryEmojiCode(row.country);
-    const label = iso ? `${iso} ${row.canonical_name}` : row.canonical_name;
     return {
       id: row.institution_id,
-      label,
+      label: row.canonical_name,
+      country: row.country,
       value: row.papers,
       formattedValue: `${row.papers.toLocaleString()} (${valueLabel})`,
       href: `/institution/${row.institution_id}`,
@@ -77,8 +83,8 @@ export function AnalyticalBreakdown({
     <FocusGrid
       left={
         <RankedBarList
-          title="Top presenting institutions"
-          subtitle="By papers presented"
+          title={titleInstitutions}
+          subtitle={subtitleInstitutions}
           metricLabel="papers · share"
           items={instItems}
           scaleMode="max"
@@ -88,8 +94,8 @@ export function AnalyticalBreakdown({
       }
       right={
         <RankedBarList
-          title="Main research topics (JEL level 2)"
-          subtitle="By classified papers"
+          title={titleJel}
+          subtitle={subtitleJel}
           metricLabel="papers · share"
           items={jelItems}
           scaleMode="max"

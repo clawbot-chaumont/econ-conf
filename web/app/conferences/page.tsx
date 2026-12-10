@@ -173,20 +173,23 @@ export default async function ConferencesPage({
             : `${rows.length} conference series, ${upcoming} with an open call. Each row links to the evergreen series hub.`
         }
       >
-        <form action="/conferences" className="flex max-w-2xl flex-wrap gap-2">
+        <form
+          action="/conferences"
+          className="flex w-full max-w-2xl flex-col gap-2.5 sm:flex-row sm:items-center"
+        >
           <input
             name="q"
             defaultValue={q ?? ""}
             aria-label="Filter conferences"
             placeholder="Filter by name, acronym, city, or country"
-            className={`${inputClass} min-w-0 flex-1 basis-full sm:basis-auto`}
+            className={`${inputClass} box-border h-10 min-w-0 flex-1 sm:min-w-[220px] sm:max-w-md`}
           />
           {jelCode ? <input type="hidden" name="jel" value={jelCode} /> : null}
           <select
             name="jel"
             defaultValue={jelCode ?? ""}
             aria-label="Filter conferences by JEL field"
-            className={`${inputClass} sm:w-auto`}
+            className={`${inputClass} box-border h-10 w-full sm:w-52`}
           >
             <option value="">All JEL fields</option>
             {jelSlugs
@@ -198,11 +201,11 @@ export default async function ConferencesPage({
                 </option>
               ))}
           </select>
-          <Button>Filter</Button>
+          <Button className="box-border h-10 shrink-0">Filter</Button>
           {term || jelCode ? (
             <Link
               href="/conferences"
-              className="rounded-md border border-stone-line px-3.5 py-2 text-sm text-muted hover:border-navy hover:text-navy"
+              className="inline-flex h-10 box-border shrink-0 items-center rounded-md border border-stone-line px-3.5 text-sm text-muted hover:border-navy hover:text-navy"
             >
               Clear
             </Link>

@@ -2,7 +2,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { resolveSeriesSlug } from "@/lib/slugs";
-import { getSeriesHub, getJelDescriptions } from "@/lib/data";
+import {
+  getSeriesHub,
+  getJelDescriptions,
+  getSeriesAggregates,
+  getConferencePapersFiltered,
+  getEditionPapersCounts,
+} from "@/lib/data";
 import { createJelNamer } from "@/lib/jel";
 import { canonicalUrl } from "@/lib/urls";
 import { DEFAULT_OG_IMAGES, DEFAULT_OG_IMAGE_URL } from "@/lib/metadata";
@@ -10,7 +16,11 @@ import { breadcrumbList, dataset, itemList } from "@/lib/seo";
 import { JsonLd, graph } from "@/components/JsonLd";
 import { StatusBadge } from "@/components/StatusBadge";
 import { countdown, fmtDate, fmtDateRange } from "@/lib/format";
-import { PageFooter, SectionHead, Sheet } from "@/components/ui";
+import { PageFooter, SectionHead } from "@/components/ui";
+import { SeriesMetricStrip } from "@/components/SeriesMetricStrip";
+import { AnalyticalBreakdown } from "@/components/AnalyticalBreakdown";
+import { ProgrammeExplorer } from "@/components/ProgrammeExplorer";
+import { EditionSelector } from "@/components/EditionSelector";
 
 export const revalidate = 600;
 
@@ -57,20 +67,40 @@ export async function generateMetadata({ params }: { params: Promise<{ series: s
   };
 }
 
-export default async function SeriesHubPage({ params }: { params: Promise<{ series: string }> }) {
-  const { series: slug } = await params;
+export default async function SeriesHubPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ series: string }>;
+  searchParams: Promise<{ year?: string }>;
+}) {
+  const [{ series: slug }, sp] = await Promise.all([params, searchParams]);
   const row = await resolveSeriesSlug(slug);
   if (!row) notFound();
-  const [hub, descriptions] = await Promise.all([getSeriesHub(row.series_id), getJelDescriptions()]);
+  const [hub, descriptions, aggregates] = await Promise.all([
+    getSeriesHub(row.series_id),
+    getJelDescriptions(),
+    getSeriesAggregates(row.series_id),
+  ]);
   if (!hub?.series) notFound();
 
   const nameFor = createJelNamer(descriptions);
-  const editionsWithProgram = hub.editions.filter((e) => e.papers > 0).sort((a, b) => a.year - b.year);
   const active = hub.editions
     .filter((e) => e.cfp_deadline && new Date(e.cfp_deadline) >= new Date())
     .sort((a, b) => (a.cfp_deadline ?? "").localeCompare(b.cfp_deadline ?? ""))[0];
-  const latestProgram = [...editionsWithProgram].reverse()[0] ?? null;
   const latestEdition = [...hub.editions].sort((a, b) => b.year - a.year)[0] ?? null;
+  const stats = aggregates ?? {
+    editionCount: 0,
+    papersAvg: 0,
+    papersTotal: 0,
+    institutionTotal: 0,
+    countryTotal: 0,
+    jelTotal: 0,
+    topInstitutions: [],
+    jelProfile: [],
+    classified: 0,
+    openness: null,
+  };
 
   const editionHref = (year: number) => `/conferences/${row.slug}/${year}`;
   const selfUrl = canonicalUrl(`/conferences/${row.slug}`);
@@ -78,16 +108,47 @@ export default async function SeriesHubPage({ params }: { params: Promise<{ seri
     ? `${Math.min(...hub.editions.map((e) => e.year))}–${Math.max(...hub.editions.map((e) => e.year))}`
     : null;
 
-  // Rising JEL codes: compare the first and last programmes' top JEL sets.
-  const firstJel = new Set(editionsWithProgram[0]?.top_jels ?? []);
-  const risingJel = (latestProgram?.top_jels ?? []).filter((code) => !firstJel.has(code));
+  // Papers: all editions are selectable; default to the latest one with a
+  // published programme (falls back to the newest edition on record).
+  const editionsWithProgram = hub.editions
+    .filter((e) => e.papers > 0)
+    .sort((a, b) => b.year - a.year);
+  // Selectable editions: those with a programme, plus the newest edition on
+  // record (often an upcoming edition whose call is not open yet).
+  const selectorOptions = hub.editions
+    .filter((e) => e.papers > 0 || e.year === latestEdition?.year)
+    .sort((a, b) => b.year - a.year)
+    .map((e) => ({ year: e.year, papers: e.papers }));
+  const requestedYear = Number(sp.year);
+  const selected =
+    editionsWithProgram.find((e) => e.year === requestedYear) ??
+    editionsWithProgram[0] ??
+    latestEdition;
 
-  const maxPapers = Math.max(1, ...editionsWithProgram.map((e) => e.papers));
-  const topInstitutions = hub.top_institutions.slice(0, 10);
+  const [papers, counts] = selected
+    ? await Promise.all([
+        getConferencePapersFiltered(selected.edition_id, null, null, null),
+        getEditionPapersCounts(hub.editions.map((e) => e.edition_id)),
+      ])
+    : [[], []];
+  const paperCounts = new Map<string, number>(
+    (counts as { edition_id: string; papers: number }[]).map((r) => [r.edition_id, Number(r.papers)]),
+  );
+
+  const selectedPapersTotal = selected ? paperCounts.get(selected.edition_id) ?? selected.papers : 0;
+
+  const nameForCode = (code: string) => nameFor(code) ?? code;
+  const institutionOptions = stats.topInstitutions
+    .slice(0, 30)
+    .map((r) => ({ id: r.institution_id, name: r.canonical_name }));
+  const jelOptions = [...stats.jelProfile]
+    .sort((a, b) => b.papers - a.papers)
+    .slice(0, 40)
+    .map((r) => ({ code: r.jel_level2 as string, name: nameForCode(r.jel_level2 as string) }));
 
   const tldr = `${row.name}${editionsSpan ? ` has ${hub.editions.length} edition${hub.editions.length === 1 ? "" : "s"} on EconWIP (${editionsSpan})` : ""}.${
     active ? ` The next call${active.cfp_deadline ? ` closes ${fmtDate(active.cfp_deadline)}` : ""} for the ${active.year} edition.` : ""
-  }${latestProgram ? ` Its largest programme carried ${latestProgram.papers.toLocaleString()} papers from ${latestProgram.institutions.toLocaleString()} institutions.` : ""}`;
+  }${stats.editionCount ? ` Across its programmes, editions average ${stats.papersAvg.toLocaleString()} papers, drawing on ${stats.institutionTotal.toLocaleString()} institutions in ${stats.countryTotal.toLocaleString()} countries.` : ""}`;
 
   const jsonLd = graph([
     breadcrumbList([
@@ -128,97 +189,6 @@ export default async function SeriesHubPage({ params }: { params: Promise<{ seri
         <p className="max-w-2xl text-sm leading-relaxed text-muted">{tldr}</p>
       </header>
 
-      {active ? (
-        <section className="border-l-[3px] border-emerald-flag bg-emerald-flag-soft/60 px-4 py-3.5 sm:px-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-flag">Open call</p>
-          <p className="mt-1 text-sm text-ink">
-            {row.name} {active.year} call for papers
-            {active.cfp_deadline ? (
-              <>
-                {" "}
-                closes <span className="metric text-ink">{fmtDate(active.cfp_deadline)}</span>
-                {active.days_until_cfp !== null ? ` (${countdown(active.days_until_cfp)})` : ""}
-              </>
-            ) : (
-              " — deadline TBA"
-            )}
-            {" · "}
-            <Link href={editionHref(active.year)} className="text-navy hover:underline">
-              View {active.year} edition →
-            </Link>
-          </p>
-        </section>
-      ) : null}
-
-      {editionsWithProgram.length ? (
-        <section>
-          <SectionHead
-            title="Programme size by edition"
-            meta={`${editionsWithProgram.length} editions with a published programme`}
-            description="How many papers each programme carried — the trend behind the series."
-          />
-          <Sheet>
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-stone-line bg-shelf">
-                <tr className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-                  <th scope="col" className="px-4 py-3 font-normal">Edition</th>
-                  <th scope="col" className="px-4 py-3 text-right font-normal">Papers</th>
-                  <th scope="col" className="px-4 py-3 text-right font-normal">Institutions</th>
-                  <th scope="col" className="px-4 py-3 font-normal">Top topics (JEL)</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-stone-line">
-                {editionsWithProgram
-                  .slice()
-                  .reverse()
-                  .map((e) => (
-                    <tr key={e.edition_id} className="hover:bg-row-hover">
-                      <td className="px-4 py-3">
-                        <Link href={editionHref(e.year)} className="text-ink hover:text-navy hover:underline">
-                          {e.year}
-                        </Link>
-                      </td>
-                      <td className="px-4 py-3 text-right">
-                        <span className="metric tabular-nums text-ink">{e.papers.toLocaleString()}</span>
-                        <div className="ml-auto mt-1 h-[3px] w-24 bg-track" aria-hidden>
-                          <div className="h-full bg-navy" style={{ width: `${(e.papers / maxPapers) * 100}%` }} />
-                        </div>
-                      </td>
-                      <td className="px-4 py-3 text-right metric tabular-nums text-muted">{e.institutions.toLocaleString()}</td>
-                      <td className="px-4 py-3">
-                        <span className="text-muted">{e.top_jels.map((c) => nameFor(c) ?? c).join(", ") || "–"}</span>
-                      </td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-          </Sheet>
-          {risingJel.length ? (
-            <p className="mt-2 text-xs text-muted">
-              Rising topics in the latest programme:{" "}
-              {risingJel.map((c) => nameFor(c) ?? c).join(", ")}.
-            </p>
-          ) : null}
-        </section>
-      ) : null}
-
-      {topInstitutions.length ? (
-        <section>
-          <SectionHead title="Where presenters come from" meta="top institutions across all editions" />
-          <div className="flex flex-wrap gap-2">
-            {topInstitutions.map((inst) => (
-              <Link
-                key={inst.institution_id}
-                href={`/institution/${inst.institution_id}`}
-                className="rounded-full border border-stone-line bg-paper px-3 py-1 text-sm text-ink hover:border-navy hover:text-navy"
-              >
-                {inst.canonical_name} <span className="text-muted tabular-nums">· {inst.papers}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
       <section>
         <SectionHead title="Editions" meta={`${hub.editions.length} on record`} />
         <ul className="divide-y divide-stone-line border-y border-stone-line">
@@ -244,21 +214,68 @@ export default async function SeriesHubPage({ params }: { params: Promise<{ seri
         </ul>
       </section>
 
-      {latestProgram ? (
-        <p className="text-sm text-muted">
-          Most recent published programme:{" "}
-          <Link href={editionHref(latestProgram.year)} className="text-navy hover:underline">
-            {latestProgram.year} ({latestProgram.papers.toLocaleString()} papers)
-          </Link>
-          {latestEdition && latestEdition.year !== latestProgram.year ? (
-            <>
-              {" "}· latest edition on record:{" "}
-              <Link href={editionHref(latestEdition.year)} className="text-navy hover:underline">
-                {latestEdition.year}
-              </Link>
-            </>
-          ) : null}
-        </p>
+      {active ? (
+        <section className="border-l-[3px] border-emerald-flag bg-emerald-flag-soft/60 px-4 py-3.5 sm:px-5">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-flag">Open call</p>
+          <p className="mt-1 text-sm text-ink">
+            {row.name} {active.year} call for papers
+            {active.cfp_deadline ? (
+              <>
+                {" "}
+                closes <span className="metric text-ink">{fmtDate(active.cfp_deadline)}</span>
+                {active.days_until_cfp !== null ? ` (${countdown(active.days_until_cfp)})` : ""}
+              </>
+            ) : (
+              " — deadline TBA"
+            )}
+            {" · "}
+            <Link href={editionHref(active.year)} className="text-navy hover:underline">
+              View {active.year} edition →
+            </Link>
+          </p>
+        </section>
+      ) : null}
+
+      {stats.editionCount ? <SeriesMetricStrip aggregates={stats} /> : null}
+
+      {stats.editionCount && (stats.topInstitutions.length || stats.jelProfile.length) ? (
+        <AnalyticalBreakdown
+          institutions={stats.topInstitutions}
+          jelProfile={stats.jelProfile}
+          jelNameFor={nameFor}
+          classified={stats.classified}
+          titleInstitutions="Top presenting institutions"
+          subtitleInstitutions="Summed across all editions"
+          titleJel="Main research topics (JEL level 2)"
+          subtitleJel="Summed across all editions"
+        />
+      ) : null}
+
+      {selected ? (
+        <section className="scroll-mt-24">
+          <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-terracotta-strong">
+                Papers
+              </p>
+              <h2 className="mt-1.5 text-2xl text-ink">Papers, all editions</h2>
+            </div>
+          </div>
+          <ProgrammeExplorer
+            editionId={selected.edition_id}
+            papers={papers}
+            sessions={[]}
+            descriptions={descriptions}
+            total={selectedPapersTotal}
+            institutions={institutionOptions}
+            jelOptions={jelOptions}
+            initialFilter={null}
+            clearHref={`/conferences/${row.slug}`}
+            editionSwitcher={<EditionSelector options={selectorOptions} current={selected.year} />}
+            showSessions={false}
+            title="Papers"
+          />
+        </section>
       ) : null}
 
       <PageFooter back={{ href: "/conferences", label: "All conferences" }} />

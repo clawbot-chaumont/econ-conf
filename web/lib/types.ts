@@ -352,6 +352,44 @@ export type SeriesHubData = {
   top_institutions: { institution_id: string; canonical_name: string; papers: number }[];
 };
 
+/**
+ * Series-wide analytics for the hub page, mirroring what an edition page shows
+ * but aggregated over every published edition of the series.
+ */
+export type SeriesAggregates = {
+  /** Editions that carry a published programme. */
+  editionCount: number;
+  /** Average papers per published edition (rounded). */
+  papersAvg: number;
+  papersTotal: number;
+  /** Sum of the per-edition unique institution counts. */
+  institutionTotal: number;
+  /** Sum of the per-edition unique country counts. */
+  countryTotal: number;
+  /** Sum of the per-edition unique JEL level-2 sub-field counts. */
+  jelTotal: number;
+  topInstitutions: TopInstitution[];
+  jelProfile: JelProfileRow[];
+  /** Papers carrying a JEL classification across the series. */
+  classified: number;
+  /** Pooled openness across editions (HHI over summed shares). */
+  openness: SeriesOpenness | null;
+};
+
+/** Pooled edition-analytics for a whole series, sibling of ConferenceOpenness. */
+export type SeriesOpenness = {
+  /** Distinct host institutions across editions (distinct host names). */
+  host_n: number;
+  /** Distinct host share of all papers (summed host shares / edition count). */
+  institutional_openness: number | null;
+  host_share: number | null;
+  geographic_openness: number | null;
+  country_top3_share: number | null;
+  jel_diversity: number | null;
+  top_jel: string | null;
+  top_jel_share: number | null;
+};
+
 /** Row from get_conferences_by_jel — best edition per series for a JEL code. */
 export type ConferenceByJelRow = {
   series_id: string;
