@@ -258,6 +258,63 @@ series:
   - AEA Annual Meeting
   notes: ASSA is the Allied Social Science Associations meeting; the AEA program page is the tracked source.
   editions:
+  - id: aea-2023
+    year: 2023
+    status: discovered
+    program_url: https://www.aeaweb.org/conference/2023/program
+    website_url: https://www.aeaweb.org/conference/2023
+    host_institution: American Economic Association (ASSA)
+    location:
+      city: New Orleans, LA
+      country: USA
+    dates:
+      start: '2023-01-06'
+      end: '2023-01-08'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: custom
+    last_scanned_at: null
+  - id: aea-2024
+    year: 2024
+    status: discovered
+    program_url: https://www.aeaweb.org/conference/2024/program
+    website_url: https://www.aeaweb.org/conference/2024
+    host_institution: American Economic Association (ASSA)
+    location:
+      city: San Antonio, TX
+      country: USA
+    dates:
+      start: '2024-01-05'
+      end: '2024-01-07'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: custom
+    last_scanned_at: null
+  - id: aea-2025
+    year: 2025
+    status: discovered
+    program_url: https://www.aeaweb.org/conference/2025/program
+    website_url: https://www.aeaweb.org/conference/2025
+    host_institution: American Economic Association (ASSA)
+    location:
+      city: San Francisco, CA
+      country: USA
+    dates:
+      start: '2025-01-03'
+      end: '2025-01-05'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: custom
+    last_scanned_at: null
   - id: aea-2026
     year: 2026
     status: discovered
@@ -268,7 +325,7 @@ series:
       city: San Francisco, CA
       country: USA
     dates:
-      start: '2026-01-03'
+      start: '2026-01-02'
       end: '2026-01-05'
     administrative:
       submission_deadline: '2025-04-10'
@@ -289,21 +346,21 @@ series:
   - id: aea-2027
     year: 2027
     status: discovered
-    program_url: null
+    program_url: https://www.aeaweb.org/conference/2027/preliminary
     website_url: https://www.aeaweb.org/conference/2027-assa-spotlight
     host_institution: American Economic Association (ASSA)
     location:
       city: Washington, D.C.
       country: USA
     dates:
-      start: '2027-01-03'
+      start: '2027-01-02'
       end: '2027-01-05'
     administrative:
       submission_deadline: '2026-04-01'
       acceptance_date: null
       registration_deadline: null
       program_publication: null
-    source_family: static_html
+    source_family: custom
     last_scanned_at: null
 - id: afa
   name: American Finance Association Annual Meeting
@@ -340,7 +397,7 @@ series:
   - id: afa-2027
     year: 2027
     status: discovered
-    program_url: null
+    program_url: https://afajof.org/management/conference-link.php?p=full-schedule
     website_url: https://afajof.org/annual-meeting/
     host_institution: American Finance Association (ASSA)
     location:
@@ -1264,6 +1321,14 @@ series:
       program_publication: null
     source_family: pdf
     last_scanned_at: null
+    legacy:
+      folder: snbgruv2025
+      scraper_type: pdf
+      scraper_script: extract.program_suite
+      scraper_url: https://www.snb.ch/dam/jcr:864594c9-44fc-4ac1-8a2b-92df90531d7d/sem_2025_05_13_programme.n.pdf
+      program_json_url: null
+      program_scraped: true
+      published_json: data/conferences/snbgruv2025/published/data.json
   - id: snbgruv-2027
     year: 2027
     status: discovered
@@ -1277,7 +1342,7 @@ series:
       start: '2027-05-11'
       end: '2027-05-12'
     administrative:
-      submission_deadline: null
+      submission_deadline: '2026-12-11'
       acceptance_date: null
       registration_deadline: null
       program_publication: null
@@ -1291,8 +1356,8 @@ series:
   - id: irmc-2026
     year: 2026
     status: discovered
-    program_url: https://www.therisksociety.com/irmc/
-    website_url: https://www.therisksociety.com/irmc/
+    program_url: https://www.therisksociety.com/wp-content/uploads/2026/06/PROGRAM_IRMC2026_Plenary-and-Parallel-sessions_18062026.pdf
+    website_url: https://www.therisksociety.com/conference-program/
     host_institution: The Risk Banking and Finance Society
     location:
       city: Warsaw
@@ -1305,14 +1370,14 @@ series:
       acceptance_date: '2026-03-31'
       registration_deadline: '2026-05-01'
       program_publication: null
-    source_family: static_html
+    source_family: pdf
     last_scanned_at: null
     legacy:
       folder: irmc2026
-      scraper_type: web
-      scraper_script: null
-      scraper_url: https://www.irmc2026.org/
-      program_json_url: https://drive.google.com/file/d/1ad2T2zOy_d1rcwu8SonALp3m-QrMuSLe/view
+      scraper_type: pdf
+      scraper_script: extract.irmc_pdf
+      scraper_url: https://www.therisksociety.com/wp-content/uploads/2026/06/PROGRAM_IRMC2026_Plenary-and-Parallel-sessions_18062026.pdf
+      program_json_url: null
       program_scraped: true
       published_json: data/conferences/irmc2026/published/data.json
   - id: irmc-2027
@@ -2495,6 +2560,14 @@ series:
       program_publication: null
     source_family: static_html
     last_scanned_at: null
+    legacy:
+      folder: ewfs2026
+      scraper_type: html
+      scraper_script: extract.program_suite
+      scraper_url: https://ewfs.org/program-2026/
+      program_json_url: null
+      program_scraped: true
+      published_json: data/conferences/ewfs2026/published/data.json
   - id: ewfs-2027
     year: 2027
     status: discovered
@@ -2666,6 +2739,25 @@ series:
       program_json_url: null
       program_scraped: true
       published_json: data/conferences/ec22025/published/data.json
+  - id: ec2-2026
+    year: 2026
+    status: discovered
+    program_url: https://econ.au.dk/ace/program
+    website_url: https://econ.au.dk/ace/activities/ec2
+    host_institution: Aarhus University
+    location:
+      city: Aarhus
+      country: Denmark
+    dates:
+      start: '2026-12-11'
+      end: '2026-12-12'
+    administrative:
+      submission_deadline: '2026-09-25'
+      acceptance_date: '2026-10-07'
+      registration_deadline: '2026-11-13'
+      program_publication: '2026-12-10'
+    source_family: static_html
+    last_scanned_at: null
   - id: ec2-2027
     year: 2027
     status: discovered

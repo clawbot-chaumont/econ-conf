@@ -442,6 +442,29 @@ def _robots_verdict(fetcher, url: str) -> bool | None:
         return None
 
 
+def capture_page(edition: Edition, *, archive_root: str | Path = DEFAULT_ARCHIVE_ROOT,
+                 delay: float = 1.0) -> dict:
+    """Fetch just the registered programme page and archive it (one request).
+
+    For static single-page programmes whose extractor reads one archived file,
+    this is the minimal capture: no link discovery, robots.txt honoured.
+    """
+    url = seed_urls(edition, include_website=False)[0]
+    fetcher = PoliteFetcher(delay=delay)
+    fetched = _fetch_and_archive(fetcher, url, "program", archive_root, edition.id)
+    record = {
+        "edition": edition.id,
+        "program_url": url,
+        "robots_allows": _robots_verdict(fetcher, url),
+    }
+    if fetched["exc"] is not None:
+        record.update({"status": "error", "error": str(fetched["exc"])})
+        return record
+    record.update(_page_record(fetched["archived"], fetched["result"], fetched["kind"]))
+    record["status"] = "archived" if fetched["http_error"] is None else "http_error"
+    return record
+
+
 def _count_new_payloads(report: dict) -> int:
     created = sum(1 for day in report["dates"].values() if day["day_created"])
     created += sum(
@@ -790,6 +813,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="proceed despite robots.txt (requires explicit owner permission)",
     )
+    parser.add_argument(
+        "--page-only",
+        action="store_true",
+        help="fetch only the registered programme page (single-page programmes)",
+    )
     args = parser.parse_args(argv)
 
     if not args.all and not args.edition:
@@ -798,6 +826,18 @@ def main(argv: list[str] | None = None) -> int:
     editions = _select_editions(load_editions(args.registry), args.edition, args.exclude)
     if not editions:
         parser.error("no edition left to capture")
+
+    if args.page_only:
+        records = [
+            capture_page(edition, archive_root=args.archive_root, delay=args.delay)
+            for edition in editions
+        ]
+        for record in records:
+            print(
+                f"{record['edition']}: {record['status']} "
+                f"{record.get('sha256', '')} {record.get('error', '')}".rstrip()
+            )
+        return 0 if all(record["status"] == "archived" for record in records) else 1
 
     fetcher = PoliteFetcher(delay=args.delay, skip_robots=args.ignore_robots)
     if args.ignore_robots:

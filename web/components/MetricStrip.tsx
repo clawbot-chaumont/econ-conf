@@ -143,11 +143,15 @@ export function MetricStrip({
         // overflows the viewport on phones (the 2×2 grid puts it at the edge).
         infoAlign="right"
         score={{
-          label: "Openness",
+          label: "Institutional openness",
           value: openness.institutional_openness,
           info: <InstitutionalOpennessInfo instN={openness.inst_n} hostShare={hostShare} />,
         }}
-        note={opennessLabel(openness.institutional_openness, hostShare)}
+        note={
+          openness.institution_top3_share !== null
+            ? `Top 3 institutions: ${pct(openness.institution_top3_share, 0)}`
+            : "Institution concentration not recorded"
+        }
       />
       <MetricCell
         kicker="Countries"
@@ -297,13 +301,4 @@ export function ConferenceSizeInfo({
       </ul>
     </>
   );
-}
-
-function opennessLabel(score: number | null | undefined, hostShare: number | null): string {
-  const note = hostShare !== null && hostShare >= 0.01 ? `Host share: ${pct(hostShare, 0)} · ` : "";
-  if (score === null || score === undefined) return `${note}Not measurable`;
-  if (score >= 0.9) return `${note}Broadly open`;
-  if (score >= 0.75) return `${note}Fairly open`;
-  if (score >= 0.5) return `${note}Somewhat concentrated`;
-  return `${note}Highly concentrated`;
 }

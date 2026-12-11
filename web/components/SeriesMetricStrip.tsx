@@ -43,7 +43,7 @@ export function SeriesMetricStrip({
         score={
           openness
             ? {
-                label: "Openness",
+                label: "Institutional openness",
                 value: openness.institutional_openness,
                 info: (
                   <InstitutionalOpennessInfo
@@ -55,9 +55,9 @@ export function SeriesMetricStrip({
             : undefined
         }
         note={
-          openness
-            ? opennessLabel(openness.institutional_openness, openness.host_share)
-            : `Sum of unique institutions across ${editions}`
+          openness?.institution_top3_share != null
+            ? `Top 3 institutions: ${pct(openness.institution_top3_share, 0)}`
+            : `Unique institutions across all ${editions}`
         }
       />
       <MetricCell
@@ -81,7 +81,7 @@ export function SeriesMetricStrip({
         note={
           openness?.country_top3_share != null
             ? `Top 3 countries: ${pct(openness.country_top3_share, 0)}`
-            : `Sum of unique countries across ${editions}`
+            : `Unique countries across all ${editions}`
         }
       />
       <MetricCell
@@ -107,7 +107,7 @@ export function SeriesMetricStrip({
         note={
           openness?.top_jel
             ? `Top field: ${openness.top_jel}${openness.top_jel_share != null ? ` (${pct(openness.top_jel_share, 0)})` : ""}`
-            : `Sum of unique JEL sub-fields across ${editions}`
+            : `JEL sub-fields across all ${editions}`
         }
       />
     </section>
@@ -116,14 +116,4 @@ export function SeriesMetricStrip({
 
 function editionsWord(count: number): string {
   return count === 1 ? "edition" : "editions";
-}
-
-function opennessLabel(score: number | null | undefined, hostShare: number | null): string {
-  const note =
-    hostShare !== null && hostShare >= 0.01 ? `Host share: ${pct(hostShare, 0)} · ` : "";
-  if (score === null || score === undefined) return `${note}Not measurable`;
-  if (score >= 0.9) return `${note}Broadly open`;
-  if (score >= 0.75) return `${note}Fairly open`;
-  if (score >= 0.5) return `${note}Somewhat concentrated`;
-  return `${note}Highly concentrated`;
 }

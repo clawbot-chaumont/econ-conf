@@ -41,13 +41,13 @@ eea:
 # (registered earlier; the frozen snapshot did not yet see them) (ADR-012 baseline
 # update).
 dataset:
-  participants: 19531
-  single_affiliation: 14696
-  two_affiliation_records: 2278
-  clean_two_affiliation_records: 1955
-  multi_affiliation_records: 3130
-  false_split_records: 465
-  clean_multi_affiliation_records: 2665
+  participants: 19508
+  single_affiliation: 14888
+  two_affiliation_records: 2282
+  clean_two_affiliation_records: 1958
+  multi_affiliation_records: 3135
+  false_split_records: 466
+  clean_multi_affiliation_records: 2669
 examples:
 - name: Abhijit Tagade
   edition: aea

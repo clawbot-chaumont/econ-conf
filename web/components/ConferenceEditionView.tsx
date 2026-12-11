@@ -1,16 +1,15 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { rowsOrThrow } from "@/lib/db";
 import { fmtDate, fmtDateRange } from "@/lib/format";
+import { editionLifecycle } from "@/lib/edition-status";
 import { createJelNamer } from "@/lib/jel";
 import {
-  getConferencePage,
+  getConferenceEdition,
   getConferencePapers,
-  getEditionPapersCounts,
   getJelDescriptions,
-  getSeriesEditions,
-  getSimilarConferences,
 } from "@/lib/data";
 import type {
   ConferenceOpenness,
@@ -25,10 +24,12 @@ import { CfpNotice } from "@/components/CfpNotice";
 import { MetricStrip } from "@/components/MetricStrip";
 import { AnalyticalBreakdown } from "@/components/AnalyticalBreakdown";
 import { ProgrammeExplorer } from "@/components/ProgrammeExplorer";
-import { StatusBadge } from "@/components/StatusBadge";
+import { LifecycleChip } from "@/components/LifecycleChip";
 import { CfpTimeline } from "@/components/CfpTimeline";
+import { ShareKit } from "@/components/ShareKit";
 import { ALERTS_ENABLED } from "@/lib/features";
 import { canonicalUrl } from "@/lib/urls";
+import { wrappedCardUrl } from "@/lib/og";
 import { JsonLd, graph } from "@/components/JsonLd";
 import { breadcrumbList, conferenceEvent, isConferenceIndexable, itemList } from "@/lib/seo";
 
@@ -100,6 +101,67 @@ async function editionStats(editionId: string | null): Promise<EditionStats | nu
 
 export const editionRevalidate = 600;
 
+/**
+ * Programme section, split into its own Suspense boundary so the page header,
+ * metrics and analysis (which need only the bundle) stream before the first
+ * screenful of papers resolves. It fetches only FIRST_SCREEN_ROWS server-side;
+ * the full edition is then loaded client-side from the CDN-cached /api/papers.
+ */
+async function EditionProgramme({
+  editionId,
+  sessions,
+  descriptions,
+  total,
+  institutions,
+  jelOptions,
+  initialFilter,
+  clearHref,
+}: {
+  editionId: string;
+  sessions: ConferencePageData["sessions"];
+  descriptions: { code: string; description: string }[];
+  total: number;
+  institutions: { id: string; name: string }[];
+  jelOptions: { code: string; name: string }[];
+  initialFilter: { kind: "jel"; value: string } | null;
+  clearHref: string;
+}) {
+  const papers = (await getConferencePapers(editionId)) as PaperSearchRow[];
+  return (
+    <ProgrammeExplorer
+      editionId={editionId}
+      papers={papers}
+      sessions={sessions}
+      descriptions={descriptions}
+      total={total}
+      institutions={institutions}
+      jelOptions={jelOptions}
+      initialFilter={initialFilter}
+      clearHref={clearHref}
+    />
+  );
+}
+
+/** Cheap placeholder shown while the first screenful of papers loads. */
+function ProgrammeSkeleton() {
+  return (
+    <div aria-hidden className="rounded-lg border border-stone-line bg-paper">
+      <div className="border-b border-stone-line px-4 py-3 sm:px-5">
+        <div className="h-5 w-32 rounded bg-stone-line/60" />
+      </div>
+      <ul className="divide-y divide-stone-100">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <li key={i} className="px-4 py-3 sm:px-5">
+            <div className="h-4 w-3/4 rounded bg-stone-line/50" />
+            <div className="mt-2 h-3 w-1/2 rounded bg-stone-line/40" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+
 export async function renderConferenceEdition({
   editionId,
   jelFilter,
@@ -109,18 +171,16 @@ export async function renderConferenceEdition({
   jelFilter: string | null;
   hrefForEdition: EditionHref;
 }) {
-  const [page, descriptions] = await Promise.all([getConferencePage(editionId), getJelDescriptions()]);
-  const seriesEditions = page ? await getSeriesEditions(page.series.series_id) : [];
+  const [bundle, descriptions] = await Promise.all([
+    getConferenceEdition(editionId),
+    getJelDescriptions(),
+  ]);
 
-  const [similarResult, paperResult, counts] = page
-    ? await Promise.all([
-        getSimilarConferences(editionId),
-        getConferencePapers(editionId),
-        getEditionPapersCounts(seriesEditions.map((row) => row.edition_id)),
-      ])
-    : [[], [], []];
+  if (!bundle) notFound();
+  const { page } = bundle;
 
-  if (!page) notFound();
+  const counts = bundle.editionCounts;
+  const similarResult = bundle.similar;
 
   const paperCounts = new Map<string, number>(
     (counts as { edition_id: string; papers: number }[]).map((row) => [row.edition_id, Number(row.papers)]),
@@ -129,8 +189,15 @@ export async function renderConferenceEdition({
   const { edition, series, summary } = page;
   const nameFor = createJelNamer(descriptions);
 
+  // Reuse the series editions already returned by the consolidated RPC instead
+  // of a second getSeriesEditions query. get_conference_page includes
+  // `has_program` and `status = 'gone'` rows are already excluded.
+  const seriesEditions = page.series_editions;
+
+  const wrapped = bundle.wrapped;
+  const cardUrl = wrappedCardUrl(edition.series_id, edition.year, edition.last_updated);
+
   const totalPapers = summary?.papers ?? 0;
-  const papers = (paperResult ?? []) as PaperSearchRow[];
   const similar = (similarResult ?? []) as SimilarConferenceRow[];
 
   const topics = page.jel_profile.filter((row) => row.jel_level2);
@@ -158,6 +225,9 @@ export async function renderConferenceEdition({
 
   const selfHref = hrefForEdition(edition.edition_id);
   const clearHref = selfHref;
+  // Series hub = the edition path minus the trailing "/<year>" segment, so the
+  // breadcrumb's series crumb links back to /conferences/<slug>.
+  const seriesHref = selfHref.replace(/\/\d{4}\/?$/, "") || "/conferences";
 
   const institutionOptions = page.top_institutions.slice(0, 30).map((row) => ({
     id: row.institution_id,
@@ -226,16 +296,21 @@ export async function renderConferenceEdition({
             Conferences
           </Link>
           <span className="px-1.5 text-stone-400">/</span>
-          <span className="text-ink">{series.name}</span>
+          <Link href={seriesHref} className="hover:text-navy">
+            {series.name}
+          </Link>
         </nav>
 
         <div className="flex flex-col gap-3">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-terracotta">
             {edition.year} edition
           </p>
-          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+          <div className="flex flex-col gap-3">
             <h1 className="font-serif text-4xl leading-tight text-ink sm:text-5xl">{series.name}</h1>
-            <EditionSwitcher editions={seriesEditions} currentId={edition.edition_id} paperCounts={paperCounts} />
+            <div className="flex flex-wrap items-center gap-2">
+              {wrapped ? <ShareKit data={wrapped} cardUrl={cardUrl} /> : null}
+              <EditionSwitcher editions={seriesEditions} currentId={edition.edition_id} paperCounts={paperCounts} />
+            </div>
           </div>
           <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-muted">
             <span className="metric text-ink">{metadataParts.join(" · ")}</span>
@@ -255,12 +330,8 @@ export async function renderConferenceEdition({
                 </a>
               </>
             ) : null}
-            {edition.cfp_status ? (
-              <>
-                <span className="text-stone-400">·</span>
-                <StatusBadge status={edition.cfp_status} verifiedAt={edition.cfp_verified_at} />
-              </>
-            ) : null}
+            <span className="text-stone-400">·</span>
+            <LifecycleChip edition={edition} />
             {hasProgram ? (
               <>
                 <span className="text-stone-400">·</span>
@@ -337,17 +408,18 @@ export async function renderConferenceEdition({
           </div>
 
           <div className="border-t border-stone-line pt-8">
-            <ProgrammeExplorer
-              editionId={edition.edition_id}
-              papers={papers}
-              sessions={page.sessions}
-              descriptions={descriptions}
-              total={totalPapers}
-              institutions={institutionOptions}
-              jelOptions={jelOptions}
-              initialFilter={initialFilter}
-              clearHref={clearHref}
-            />
+            <Suspense fallback={<ProgrammeSkeleton />}>
+              <EditionProgramme
+                editionId={edition.edition_id}
+                sessions={page.sessions}
+                descriptions={descriptions}
+                total={totalPapers}
+                institutions={institutionOptions}
+                jelOptions={jelOptions}
+                initialFilter={initialFilter}
+                clearHref={clearHref}
+              />
+            </Suspense>
           </div>
         </>
       ) : (
@@ -368,7 +440,7 @@ export async function renderConferenceEdition({
         </>
       )}
 
-      <div className="grid grid-cols-1 gap-8 border-t border-stone-line pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:divide-x lg:divide-stone-line">
+      <div className="grid grid-cols-1 gap-8 border-t border-stone-line pt-8 pb-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:divide-x lg:divide-stone-line">
         <div className="lg:pr-8">
           <CfpTimeline edition={edition} previous={page.previous_edition} />
         </div>
@@ -428,7 +500,8 @@ export async function renderConferenceEdition({
 
 /** Metadata for an edition; `href` is the canonical series/year path. */
 export async function conferenceEditionMetadata(editionId: string, href: string) {
-  const page = await getConferencePage(editionId);
+  const bundle = await getConferenceEdition(editionId);
+  const page = bundle?.page ?? null;
   if (!page) return { title: "Conference not found", robots: { index: false } as const };
   const { edition, series, summary } = page;
   const papers = summary?.papers ?? 0;
@@ -456,7 +529,10 @@ export async function conferenceEditionMetadata(editionId: string, href: string)
     descriptionParts.push(`Call closes ${fmtDate(page.next_open_cfp.cfp_deadline)}.`);
   }
 
-  const { ogImage } = await import("@/lib/og");
+  const { wrappedCardUrl } = await import("@/lib/og");
+  // On-brand 900x600 "Conference Wrapped" card as the link-preview image.
+  // `last_updated` busts the CDN cache so a fresh programme index shows at once.
+  const previewImage = wrappedCardUrl(edition.series_id, edition.year, edition.last_updated);
   return {
     title,
     description: descriptionParts.join(" "),
@@ -471,9 +547,14 @@ export async function conferenceEditionMetadata(editionId: string, href: string)
       title,
       description: descriptionParts.join(" "),
       url,
-      images: [{ url: ogImage("conf", editionId), width: 1200, height: 630 }],
+      images: [{ url: previewImage, width: 1800, height: 1200 }],
     },
-    twitter: { card: "summary_large_image" as const, title, description: descriptionParts.join(" ") },
+    twitter: {
+      card: "summary_large_image" as const,
+      title,
+      description: descriptionParts.join(" "),
+      images: [previewImage],
+    },
   };
 }
 
@@ -498,6 +579,8 @@ function EditionStatus({
   nextOpen: ConferencePageData["next_open_cfp"];
 }) {
   const { edition } = page;
+  const lifecycle = editionLifecycle(edition);
+  const past = lifecycle.kind === "past";
   const facts: { label: string; value: string }[] = [
     { label: "Dates", value: edition.start_date ? `${fmtDate(edition.start_date)}` : "TBA" },
     { label: "Location", value: [edition.city, edition.country].filter(Boolean).join(", ") || "TBA" },
@@ -517,14 +600,24 @@ function EditionStatus({
         ))}
       </div>
       <p className="mt-4 max-w-prose text-sm leading-relaxed text-muted">
-        Programme not yet published — check back after the submission cycle.
-        {nextOpen && nextOpen.cfp_deadline ? (
+        {past ? (
           <>
-            {" "}
-            The call closes <span className="metric text-ink">{fmtDate(nextOpen.cfp_deadline)}</span>.
+            This edition is in the past
+            {edition.start_date ? ` (${fmtDate(edition.start_date)})` : ""}. No programme was archived for it on
+            EconWIP.
           </>
-        ) : null}
-        {!reference ? " No prior edition on record yet." : null}
+        ) : (
+          <>
+            Programme not yet published — check back after the submission cycle.
+            {nextOpen && nextOpen.cfp_deadline ? (
+              <>
+                {" "}
+                The call closes <span className="metric text-ink">{fmtDate(nextOpen.cfp_deadline)}</span>.
+              </>
+            ) : null}
+            {!reference ? " No prior edition on record yet." : null}
+          </>
+        )}
       </p>
       {edition.website_url ? (
         <a href={edition.website_url} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm text-navy hover:underline">

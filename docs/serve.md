@@ -64,6 +64,40 @@ psql "$SUPABASE_DB_URL" -f verify.sql
 - Expose only the `v_*` and `mv_*` objects to the anon key; the base tables are never
   queried directly by the website.
 
+## Edge Functions
+
+The `supabase/functions/` directory holds the Deno Edge Functions. They are not part of
+the SQLite→Postgres bundle; deploy them with the Supabase CLI after `supabase login`:
+
+```bash
+supabase functions deploy wrapped-card --project-ref weyuadbzizjiqolgzprc --yes
+```
+
+`wrapped-card` renders the 900×600 "Conference Wrapped" share card for an edition
+(`/functions/v1/wrapped-card?series=pdfm&year=2026`) with `satori` + `resvg-wasm` and
+serves `Cache-Control: public, max-age=86400, s-maxage=86400`. The edition page uses it as
+its `og:image` / `twitter:image` so link previews show the card. Each request reads
+`get_conference_wrapped(p_series, p_year)` (migration `0047`) so the card always reflects
+the current indexed programme; the page appends `?v=<last_updated>` to bust the CDN when an
+edition is re-indexed. Fonts (`.ttf`, via the Google Fonts static CDN) and flags
+(`flagcdn.com/w40/{iso2}.png`, embedded as base64 data URIs) are cached per warm isolate.
+
+**Deploying DDL to this project.** The remote database was initialised from a differently
+named, timestamped migration history, so `supabase/migrations/0001…0051` are *not* tracked
+remotely and `supabase db push` would try to re-apply all of them. Apply a single new
+migration out-of-band instead — either `psql "$SUPABASE_DB_URL" -f <file>` or, with a
+personal access token, the Management API run-query endpoint:
+
+```bash
+curl -X POST "https://api.supabase.com/v1/projects/weyuadbzizjiqolgzprc/database/query" \
+  -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" \
+  --data-binary @<(jq -Rs '{query: .}' < supabase/migrations/0047_conference_wrapped.sql)
+```
+
+Migration `0047` (the `get_conference_wrapped` RPC) and the `wrapped-card` function are
+already deployed to the project.
+
+
 ## CDN
 
 `data/serve/json/` and `data/serve/html/` are static, content-hashed and safe to cache

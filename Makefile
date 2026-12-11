@@ -2,7 +2,7 @@ BOOTSTRAP_PYTHON ?= python3
 VENV ?= .venv
 PYTHON ?= $(VENV)/bin/python
 
-.PHONY: install test lint build coverage check verify registry-check data-audit docs-check schema-check stage1-check stage2-check stage3-check stage3-run stage4-check export export-check app-check web analysis-eea analysis-efa analysis-aea normalize-candidates status-report db-migrate db-rebuild db-sync db-register stage1-load crawl-conftool crawl-all parse-conftool conftool-check crawl-cebra parse-cebra collect-nber parse-nber publishcheck parse-cepr crawl-paris parse-paris parse-gdre parse-acmfr parse-ecbarc parse-mprc parse-rcfs parse-gfa parse-pdfm parse-res classify-dry-run classify classify-inferred classify-rerun serve serve-build serve-check db-export-postgres clean
+.PHONY: install test lint build coverage check verify registry-check data-audit docs-check schema-check stage1-check stage2-check stage3-check stage3-run stage4-check export export-check app-check web analysis-eea analysis-efa analysis-aea normalize-candidates status-report db-migrate db-rebuild db-sync db-register stage1-load crawl-conftool crawl-all parse-conftool conftool-check crawl-cebra parse-cebra collect-nber parse-nber publishcheck parse-cepr crawl-paris parse-paris parse-gdre parse-acmfr parse-ecbarc parse-mprc parse-rcfs parse-gfa parse-pdfm parse-res classify-dry-run classify classify-inferred classify-rerun collect-aea parse-aea serve serve-build serve-check db-export-postgres clean
 
 install:
 	@test -x $(PYTHON) || $(BOOTSTRAP_PYTHON) -m venv $(VENV)
@@ -205,6 +205,14 @@ parse-pdfm:
 # RES: offline parse of the archived Oxford Abstracts GraphQL program.
 parse-res:
 	$(PYTHON) -m extract.oxford_abstracts --edition res-2026
+
+# AEA/ASSA 2027 preliminary program: archive the Ajax listing + every session page,
+# then parse them offline. Prelim sessions use a CSRF-protected search endpoint.
+collect-aea:
+	$(PYTHON) -m collect.aea --edition aea-2027 --delay 0.5 --workers 8
+
+parse-aea:
+	$(PYTHON) -m extract --edition aea-2027
 
 publishcheck:
 	$(PYTHON) -m pytest -q tests/test_cepr_extract.py tests/test_cepr_paris_html.py tests/test_cepr_browser_collect.py tests/test_sciencesconf_extract.py tests/test_sciencesconf_collect.py tests/test_ecb_html.py tests/test_frbsf.py tests/test_dgf_pdf.py tests/test_paris_december.py

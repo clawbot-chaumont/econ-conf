@@ -143,7 +143,7 @@ const starters: { label: string; run: (router: ReturnType<typeof useRouter>) => 
   },
   {
     label: "Who is presenting at the American Economic Association meeting?",
-    run: (router) => router.push("/conference/aea-2027"),
+    run: (router) => router.push("/conferences/aea"),
   },
   {
     label: "Which institutions present the most papers?",
@@ -194,7 +194,7 @@ export function SearchBar() {
       } finally {
         if (seq === requestSeq.current) setLoading(false);
       }
-    }, 140);
+    }, 220);
     return () => {
       controller.abort();
       clearTimeout(timer);
@@ -334,7 +334,9 @@ export function SearchBar() {
             className="absolute left-0 right-0 z-40 mt-1.5 max-h-80 overflow-auto rounded-lg border border-stone-line bg-paper py-1 shadow-xl"
           >
             {suggestions.length === 0 ? (
-              <li className="px-3 py-2.5 text-xs text-muted">No matches yet…</li>
+              <li role="status" aria-live="polite" className="px-3 py-2.5 text-xs text-muted">
+                No matches yet…
+              </li>
             ) : (
               suggestions.map((suggestion, index) => (
                 <li

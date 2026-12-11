@@ -228,6 +228,11 @@ def _is_placeholder(value: str) -> bool:
     return bool(_PLACEHOLDER.fullmatch(cleaned))
 
 
+def is_placeholder(value: str | None) -> bool:
+    """Public check for placeholder text (``TBA``, ``Author 1``, ``Unknown``…)."""
+    return _is_placeholder(value or "")
+
+
 #: Programme slots that are not research papers: breaks, ceremonies, opening/closing
 #: remarks, panels, name-only keynote slots, poster-session headers. These are kept out
 #: of ``paper`` rows so the app/JEL views never surface non-articles.

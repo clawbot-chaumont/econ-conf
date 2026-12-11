@@ -440,6 +440,47 @@ aliases:
   "Insee/PSE": https://ror.org/01qtp1053               # compound: Insee + Paris School of Economics
   "Bank of Greece": https://ror.org/057j7ch92          # National Bank of Greece (owner-confirmed 2026-12-10)
 
+  # AEA/ASSA 2027 programme: unambiguous programme variants whose ROR name differs in
+  # spelling/translation, checked in the ROR v2.16 snapshot (2026-12-11).
+  "Renmin University": https://ror.org/041pakw92             # Renmin University of China
+  "RWI - Leibniz Institute for Economic Research": https://ror.org/02pse8162   # en-dash in ROR
+  "Nazareth University": https://ror.org/0224bx186          # Nazareth College
+  "Ulster University": https://ror.org/03hab3x36            # Ulster University, Derry-Londonderry Campus
+  "Dartmouth": https://ror.org/049s0rh22                    # Dartmouth College
+  "HEC - Montréal": https://ror.org/05ww3wq27               # HEC Montréal
+  "Wellesley University": https://ror.org/01srpnj69         # Wellesley College
+  "Humboldt University": https://ror.org/01hcx6992          # Humboldt-Universität zu Berlin
+  "Chaminade University": https://ror.org/02xsgn598         # Chaminade University of Honolulu
+  "University of Albany": https://ror.org/012zs8222         # University at Albany, SUNY
+  "University of Bochum": https://ror.org/04tsk2644         # Ruhr University Bochum
+  "IDB": https://ror.org/02gjn4306                          # Inter-American Development Bank
+  "ITAM": https://ror.org/029md1766                         # Instituto Tecnológico Autónomo de México
+  "RAND": https://ror.org/00f2z7n96                         # RAND Corporation
+
+  # AEA/ASSA 2023-2025 programmes: unambiguous spellings, translations, parent
+  # colleges and single-country universities, verified against ROR v2.16 (2026-12-11).
+  "Bergen University": https://ror.org/03zga2b32            # University of Bergen
+  "Northwestern Unversity": https://ror.org/000e0be47       # Northwestern University (misspelt)
+  "Montreal University": https://ror.org/0161xgx34          # Université de Montréal
+  "Munich University": https://ror.org/05591te55            # Ludwig-Maximilians-Universität München
+  "Zurich": https://ror.org/02crff812                       # University of Zurich
+  "Jagannath University": https://ror.org/02c4z7527         # Jagannath University (Bangladesh)
+  "East West University": https://ror.org/05p0tzt32         # East West University (Bangladesh)
+  "Comenius University": https://ror.org/0587ef340          # Comenius University Bratislava
+  "WHU - Otto Beisheim School of Management": https://ror.org/01yhahq71
+  "The Hong Kong University of Science and Technology (Guangzhou)": https://ror.org/050h0vm43
+  "University of San Francisco": https://ror.org/029m7xn54
+  "University of Jena": https://ror.org/05qpz1x62           # Friedrich Schiller University Jena
+  "University of Frankfurt": https://ror.org/04cvxnb49      # Goethe University Frankfurt
+  "Wheaton College": https://ror.org/055ja0v85              # Wheaton College - Massachusetts
+  "Abt Associates": https://ror.org/0502afh35              # Abt Global (formerly Abt Associates)
+  "ABT Associates": https://ror.org/0502afh35              # Abt Global (formerly Abt Associates)
+  "Exeter University": https://ror.org/03yghzc09           # University of Exeter
+  "Imperial College": https://ror.org/041kmwe10            # Imperial College London
+  "NHH": https://ror.org/04v53s997                         # Norwegian School of Economics
+  "University of Lodz": https://ror.org/05cq64r17          # University of Łódź
+  "Warsaw University": https://ror.org/039bjqg32           # University of Warsaw
+
 review_overrides:
   - Cornerstone
   - Vasile Lucaciu National College

@@ -1,0 +1,892 @@
+{
+  "conference": {
+    "name": "European Winter Finance Summit",
+    "short_name": "EWFS",
+    "year": 2026,
+    "start_date": "2026-03-15",
+    "end_date": "2026-03-18",
+    "location": "Zürs, Austria",
+    "conference_id": "ewfs-2026"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-11T10:03:39.256488+00:00",
+    "source_url": "https://ewfs.org/program-2026/",
+    "program_available": true,
+    "program_type": "html_dom",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.program_suite",
+      "extractor_version": "0.1.0",
+      "sessions": 6,
+      "papers": 13,
+      "participants": 30,
+      "affiliation_coverage": 1.0
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "Session 1 - Corporate Finance",
+      "papers": [
+        {
+          "title": "Newspaper Closures and Trading in Local Stocks",
+          "authors": [
+            "Jasmin Gider"
+          ],
+          "author_ids": [
+            "person_6d2628905a061a19b161"
+          ],
+          "author_institutions": {
+            "Jasmin Gider": [
+              "Tilburg University"
+            ]
+          },
+          "presenter": "Jasmin Gider",
+          "discussant": "Gustavo Schwenkler",
+          "discussant_institutions": [
+            "Santa Clara University"
+          ],
+          "paper_id": "paper_7743f87dec14ad8162bc",
+          "time": "17:45 - 18:30"
+        }
+      ],
+      "chair": "Kristian Miltersen",
+      "chair_institutions": [
+        "Copenhagen Business School"
+      ],
+      "date": "2026-03-15",
+      "time": "17:45 - 18:30",
+      "room": null,
+      "venue": null,
+      "session_id": "session_e26e843c4cc3004f185e"
+    },
+    {
+      "session_title": "Session 2 - Currencies",
+      "papers": [
+        {
+          "title": "Exchange Rate Expectations and Currency Demand",
+          "authors": [
+            "Leonie Bräuer"
+          ],
+          "author_ids": [
+            "person_1b3486c481c0ca4f93ae"
+          ],
+          "author_institutions": {
+            "Leonie Bräuer": [
+              "University of Geneva"
+            ]
+          },
+          "presenter": "Leonie Bräuer",
+          "discussant": "Avi Wohl",
+          "discussant_institutions": [
+            "Tel Aviv University"
+          ],
+          "paper_id": "paper_017a0625186e6eb0d1ce",
+          "time": "16:00 - 16:45"
+        },
+        {
+          "title": "International Currency Competition",
+          "authors": [
+            "Amanda Dos Santos"
+          ],
+          "author_ids": [
+            "person_d714e485a4c128506b0f"
+          ],
+          "author_institutions": {
+            "Amanda Dos Santos": [
+              "NYU Stern"
+            ]
+          },
+          "presenter": "Amanda Dos Santos",
+          "discussant": "Ye Li",
+          "discussant_institutions": [
+            "University of Washington, Foster School of Business"
+          ],
+          "paper_id": "paper_68e162f339618ef84426",
+          "time": "16:45 - 17:30"
+        }
+      ],
+      "chair": "Philipp Lentner",
+      "chair_institutions": [
+        "WU Vienna"
+      ],
+      "date": "2026-03-16",
+      "time": "16:00 - 17:30",
+      "room": null,
+      "venue": null,
+      "session_id": "session_cc850004e31e02c08b73"
+    },
+    {
+      "session_title": "Session 3 - Markets and Intermediation",
+      "papers": [
+        {
+          "title": "Intraday Liquidity Management and the Value of Flexibility",
+          "authors": [
+            "Stefan Gissler"
+          ],
+          "author_ids": [
+            "person_4129f865a3dfda71a68e"
+          ],
+          "author_institutions": {
+            "Stefan Gissler": [
+              "Federal Reserve Board"
+            ]
+          },
+          "presenter": "Stefan Gissler",
+          "discussant": "Jiri Woschitz",
+          "discussant_institutions": [
+            "Norwegian Business School"
+          ],
+          "paper_id": "paper_ef39c096c42ab6e65612",
+          "time": "17:45 - 18:30"
+        },
+        {
+          "title": "Margins as Canaries in the Coal Mine",
+          "authors": [
+            "Martin Oehmke"
+          ],
+          "author_ids": [
+            "person_887f54fe3a4a16e4c5e4"
+          ],
+          "author_institutions": {
+            "Martin Oehmke": [
+              "LSE"
+            ]
+          },
+          "presenter": "Martin Oehmke",
+          "discussant": "Jamie Coen",
+          "discussant_institutions": [
+            "Imperial College"
+          ],
+          "paper_id": "paper_a56572fdebb2fa21236c",
+          "time": "18:30 - 19:15"
+        },
+        {
+          "title": "When Flexibility Becomes Forbearance: Payment-In-Kind in Private Credit",
+          "authors": [
+            "Paul Rintamäki"
+          ],
+          "author_ids": [
+            "person_2413c15173e85161b6dc"
+          ],
+          "author_institutions": {
+            "Paul Rintamäki": [
+              "Frankfurt School of Finance & Management"
+            ]
+          },
+          "presenter": "Paul Rintamäki",
+          "discussant": "Zexi Wang",
+          "discussant_institutions": [
+            "Lancaster University"
+          ],
+          "paper_id": "paper_2b8d8d0d4c2653da81f1",
+          "time": "19:15 - 20:00"
+        }
+      ],
+      "chair": "Jonathan Berk",
+      "chair_institutions": [
+        "Stanford"
+      ],
+      "date": "2026-03-16",
+      "time": "17:45 - 20:00",
+      "room": null,
+      "venue": null,
+      "session_id": "session_3f3c19cd63d01b4cb8e7"
+    },
+    {
+      "session_title": "Session 4 - Asset Pricing: Predictability",
+      "papers": [
+        {
+          "title": "Learning About Discount Rates",
+          "authors": [
+            "Olivier Dessaint"
+          ],
+          "author_ids": [
+            "person_76ee5e2d88f31c7b8db9"
+          ],
+          "author_institutions": {
+            "Olivier Dessaint": [
+              "INSEAD"
+            ]
+          },
+          "presenter": "Olivier Dessaint",
+          "discussant": "Jonathan Berk",
+          "discussant_institutions": [
+            "Stanford"
+          ],
+          "paper_id": "paper_1a9def618fb8f3f2cc3e",
+          "time": "07:30 - 08:15"
+        },
+        {
+          "title": "When Can Positive Return Autocorrelation Arise in Rational Expectations Models?",
+          "authors": [
+            "Wen Chen"
+          ],
+          "author_ids": [
+            "person_353fd7b2ee0aa5f0c549"
+          ],
+          "author_institutions": {
+            "Wen Chen": [
+              "Texas Tech University"
+            ]
+          },
+          "presenter": "Wen Chen",
+          "discussant": "Cameron Peng",
+          "discussant_institutions": [
+            "LSE"
+          ],
+          "paper_id": "paper_2c497c59f249ece2233f",
+          "time": "08:15 - 09:00"
+        },
+        {
+          "title": "Information Processing Efficiently, Analyst Behavior, and Predictable Returns",
+          "authors": [
+            "Hongwei Mo"
+          ],
+          "author_ids": [
+            "person_c73dff49c18bc579cda9"
+          ],
+          "author_institutions": {
+            "Hongwei Mo": [
+              "University of Oxford"
+            ]
+          },
+          "presenter": "Hongwei Mo",
+          "discussant": "Rossen Valkanov",
+          "discussant_institutions": [
+            "Rady School of Management"
+          ],
+          "paper_id": "paper_de78041f8a1ab4df229f",
+          "time": "09:00 - 09:45"
+        }
+      ],
+      "chair": "Rüdiger Weber",
+      "chair_institutions": [
+        "Goethe University Frankfurt"
+      ],
+      "date": "2026-03-17",
+      "time": "07:30 - 09:45",
+      "room": null,
+      "venue": null,
+      "session_id": "session_77f1f561cb363e2c1179"
+    },
+    {
+      "session_title": "Session 5 - Asset Pricing 2",
+      "papers": [
+        {
+          "title": "Infrastructure Capacity, Risk, and Firm Value: Evidence from U.S. Electricity Tightness",
+          "authors": [
+            "David Licher"
+          ],
+          "author_ids": [
+            "person_bed4451e1ca2c3643f53"
+          ],
+          "author_institutions": {
+            "David Licher": [
+              "Imperial College"
+            ]
+          },
+          "presenter": "David Licher",
+          "discussant": "Paul Ehling",
+          "discussant_institutions": [
+            "Norwegian Business School"
+          ],
+          "paper_id": "paper_32050a9094b9c3a0123b",
+          "time": "16:30 - 17:15"
+        },
+        {
+          "title": "A Model-Free Assessment of the Importance of Subjective Beliefs for Asset Pricing",
+          "authors": [
+            "Paymon Khorrami"
+          ],
+          "author_ids": [
+            "person_75791ba8d111ab30f837"
+          ],
+          "author_institutions": {
+            "Paymon Khorrami": [
+              "Duke University"
+            ]
+          },
+          "presenter": "Paymon Khorrami",
+          "discussant": "Bjørn Eraker",
+          "discussant_institutions": [
+            "Wisconsin School of Business"
+          ],
+          "paper_id": "paper_dfc8b54d31a121e7e9f1",
+          "time": "17:15 - 18:00"
+        }
+      ],
+      "chair": "Kjell Nyborg",
+      "chair_institutions": [
+        "University of Zurich"
+      ],
+      "date": "2026-03-17",
+      "time": "16:30 - 18:00",
+      "room": null,
+      "venue": null,
+      "session_id": "session_467b04ec026ed7b8f972"
+    },
+    {
+      "session_title": "Session 6 - Public-Private Interaction",
+      "papers": [
+        {
+          "title": "Financially Constrained Procurement",
+          "authors": [
+            "Emilio Bisetti"
+          ],
+          "author_ids": [
+            "person_ff425a406b24a00432f3"
+          ],
+          "author_institutions": {
+            "Emilio Bisetti": [
+              "Hong Kong University of Science & Technology"
+            ]
+          },
+          "presenter": "Emilio Bisetti",
+          "discussant": "Kornelia Fabisik",
+          "discussant_institutions": [
+            "University of Bern"
+          ],
+          "paper_id": "paper_2a567f260159f80fa23f",
+          "time": "08:15 - 09:00"
+        },
+        {
+          "title": "Green Waste: (Mis)Allocation of Green Investment Subsidies",
+          "authors": [
+            "Tom Meling"
+          ],
+          "author_ids": [
+            "person_5bc2cad1cbb42de6d141"
+          ],
+          "author_institutions": {
+            "Tom Meling": [
+              "Ohio State University"
+            ]
+          },
+          "presenter": "Tom Meling",
+          "discussant": "Francesca Zucchi",
+          "discussant_institutions": [
+            "European Central Bank"
+          ],
+          "paper_id": "paper_4f861d6a073e82b39692",
+          "time": "09:00 - 09:45"
+        }
+      ],
+      "chair": "Rossen Valkanov",
+      "chair_institutions": [
+        "Rady School of Management"
+      ],
+      "date": "2026-03-18",
+      "time": "08:15 - 09:45",
+      "room": null,
+      "venue": null,
+      "session_id": "session_3182bf7ab5662409e106"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Amanda Dos Santos",
+      "institution": "NYU Stern",
+      "is_presenter": true,
+      "papers": [
+        "International Currency Competition"
+      ],
+      "institution_raw": "NYU Stern",
+      "institutions": [
+        "NYU Stern"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d714e485a4c128506b0f"
+    },
+    {
+      "name": "Avi Wohl",
+      "institution": "Tel Aviv University",
+      "is_presenter": false,
+      "papers": [
+        "Exchange Rate Expectations and Currency Demand"
+      ],
+      "institution_raw": "Tel Aviv University",
+      "institutions": [
+        "Tel Aviv University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_75f9ae2fe260227d073c"
+    },
+    {
+      "name": "Bjørn Eraker",
+      "institution": "Wisconsin School of Business",
+      "is_presenter": false,
+      "papers": [
+        "A Model-Free Assessment of the Importance of Subjective Beliefs for Asset Pricing"
+      ],
+      "institution_raw": "Wisconsin School of Business",
+      "institutions": [
+        "Wisconsin School of Business"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_a78f668c3e36e3029537"
+    },
+    {
+      "name": "Cameron Peng",
+      "institution": "LSE",
+      "is_presenter": false,
+      "papers": [
+        "When Can Positive Return Autocorrelation Arise in Rational Expectations Models?"
+      ],
+      "institution_raw": "LSE",
+      "institutions": [
+        "LSE"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_7414a3e38107d53fa6fe"
+    },
+    {
+      "name": "David Licher",
+      "institution": "Imperial College",
+      "is_presenter": true,
+      "papers": [
+        "Infrastructure Capacity, Risk, and Firm Value: Evidence from U.S. Electricity Tightness"
+      ],
+      "institution_raw": "Imperial College",
+      "institutions": [
+        "Imperial College"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_bed4451e1ca2c3643f53"
+    },
+    {
+      "name": "Emilio Bisetti",
+      "institution": "Hong Kong University of Science & Technology",
+      "is_presenter": true,
+      "papers": [
+        "Financially Constrained Procurement"
+      ],
+      "institution_raw": "Hong Kong University of Science & Technology",
+      "institutions": [
+        "Hong Kong University of Science & Technology"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_ff425a406b24a00432f3"
+    },
+    {
+      "name": "Francesca Zucchi",
+      "institution": "European Central Bank",
+      "is_presenter": false,
+      "papers": [
+        "Green Waste: (Mis)Allocation of Green Investment Subsidies"
+      ],
+      "institution_raw": "European Central Bank",
+      "institutions": [
+        "European Central Bank"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_44afa8e5e5217a7df636"
+    },
+    {
+      "name": "Gustavo Schwenkler",
+      "institution": "Santa Clara University",
+      "is_presenter": false,
+      "papers": [
+        "Newspaper Closures and Trading in Local Stocks"
+      ],
+      "institution_raw": "Santa Clara University",
+      "institutions": [
+        "Santa Clara University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_161665f9d971072579a4"
+    },
+    {
+      "name": "Hongwei Mo",
+      "institution": "University of Oxford",
+      "is_presenter": true,
+      "papers": [
+        "Information Processing Efficiently, Analyst Behavior, and Predictable Returns"
+      ],
+      "institution_raw": "University of Oxford",
+      "institutions": [
+        "University of Oxford"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_c73dff49c18bc579cda9"
+    },
+    {
+      "name": "Jamie Coen",
+      "institution": "Imperial College",
+      "is_presenter": false,
+      "papers": [
+        "Margins as Canaries in the Coal Mine"
+      ],
+      "institution_raw": "Imperial College",
+      "institutions": [
+        "Imperial College"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_7b3b2e2c16d55646fd48"
+    },
+    {
+      "name": "Jasmin Gider",
+      "institution": "Tilburg University",
+      "is_presenter": true,
+      "papers": [
+        "Newspaper Closures and Trading in Local Stocks"
+      ],
+      "institution_raw": "Tilburg University",
+      "institutions": [
+        "Tilburg University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_6d2628905a061a19b161"
+    },
+    {
+      "name": "Jiri Woschitz",
+      "institution": "Norwegian Business School",
+      "is_presenter": false,
+      "papers": [
+        "Intraday Liquidity Management and the Value of Flexibility"
+      ],
+      "institution_raw": "Norwegian Business School",
+      "institutions": [
+        "Norwegian Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_9e5833026af7d72a1ee4"
+    },
+    {
+      "name": "Jonathan Berk",
+      "institution": "Stanford",
+      "is_presenter": true,
+      "papers": [
+        "Learning About Discount Rates"
+      ],
+      "institution_raw": "Stanford",
+      "institutions": [
+        "Stanford"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "discussant"
+      ],
+      "person_id": "person_d33832032fee33b1e428"
+    },
+    {
+      "name": "Kjell Nyborg",
+      "institution": "University of Zurich",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "University of Zurich",
+      "institutions": [
+        "University of Zurich"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_33dba2d3c2106db4678f"
+    },
+    {
+      "name": "Kornelia Fabisik",
+      "institution": "University of Bern",
+      "is_presenter": false,
+      "papers": [
+        "Financially Constrained Procurement"
+      ],
+      "institution_raw": "University of Bern",
+      "institutions": [
+        "University of Bern"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_75754eef842e6161a0c4"
+    },
+    {
+      "name": "Kristian Miltersen",
+      "institution": "Copenhagen Business School",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Copenhagen Business School",
+      "institutions": [
+        "Copenhagen Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_e6659faf4c3cbfc05c9f"
+    },
+    {
+      "name": "Leonie Bräuer",
+      "institution": "University of Geneva",
+      "is_presenter": true,
+      "papers": [
+        "Exchange Rate Expectations and Currency Demand"
+      ],
+      "institution_raw": "University of Geneva",
+      "institutions": [
+        "University of Geneva"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_1b3486c481c0ca4f93ae"
+    },
+    {
+      "name": "Martin Oehmke",
+      "institution": "LSE",
+      "is_presenter": true,
+      "papers": [
+        "Margins as Canaries in the Coal Mine"
+      ],
+      "institution_raw": "LSE",
+      "institutions": [
+        "LSE"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_887f54fe3a4a16e4c5e4"
+    },
+    {
+      "name": "Olivier Dessaint",
+      "institution": "INSEAD",
+      "is_presenter": true,
+      "papers": [
+        "Learning About Discount Rates"
+      ],
+      "institution_raw": "INSEAD",
+      "institutions": [
+        "INSEAD"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_76ee5e2d88f31c7b8db9"
+    },
+    {
+      "name": "Paul Ehling",
+      "institution": "Norwegian Business School",
+      "is_presenter": false,
+      "papers": [
+        "Infrastructure Capacity, Risk, and Firm Value: Evidence from U.S. Electricity Tightness"
+      ],
+      "institution_raw": "Norwegian Business School",
+      "institutions": [
+        "Norwegian Business School"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_9364fd3cb3be5850653b"
+    },
+    {
+      "name": "Paul Rintamäki",
+      "institution": "Frankfurt School of Finance & Management",
+      "is_presenter": true,
+      "papers": [
+        "When Flexibility Becomes Forbearance: Payment-In-Kind in Private Credit"
+      ],
+      "institution_raw": "Frankfurt School of Finance & Management",
+      "institutions": [
+        "Frankfurt School of Finance & Management"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2413c15173e85161b6dc"
+    },
+    {
+      "name": "Paymon Khorrami",
+      "institution": "Duke University",
+      "is_presenter": true,
+      "papers": [
+        "A Model-Free Assessment of the Importance of Subjective Beliefs for Asset Pricing"
+      ],
+      "institution_raw": "Duke University",
+      "institutions": [
+        "Duke University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_75791ba8d111ab30f837"
+    },
+    {
+      "name": "Philipp Lentner",
+      "institution": "WU Vienna",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "WU Vienna",
+      "institutions": [
+        "WU Vienna"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_20687ce99b41d7429e44"
+    },
+    {
+      "name": "Rossen Valkanov",
+      "institution": "Rady School of Management",
+      "is_presenter": true,
+      "papers": [
+        "Information Processing Efficiently, Analyst Behavior, and Predictable Returns"
+      ],
+      "institution_raw": "Rady School of Management",
+      "institutions": [
+        "Rady School of Management"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant",
+        "chair"
+      ],
+      "person_id": "person_51134d5f1c819b01999c"
+    },
+    {
+      "name": "Rüdiger Weber",
+      "institution": "Goethe University Frankfurt",
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": "Goethe University Frankfurt",
+      "institutions": [
+        "Goethe University Frankfurt"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_23f44d1b1dd04818670c"
+    },
+    {
+      "name": "Stefan Gissler",
+      "institution": "Federal Reserve Board",
+      "is_presenter": true,
+      "papers": [
+        "Intraday Liquidity Management and the Value of Flexibility"
+      ],
+      "institution_raw": "Federal Reserve Board",
+      "institutions": [
+        "Federal Reserve Board"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_4129f865a3dfda71a68e"
+    },
+    {
+      "name": "Tom Meling",
+      "institution": "Ohio State University",
+      "is_presenter": true,
+      "papers": [
+        "Green Waste: (Mis)Allocation of Green Investment Subsidies"
+      ],
+      "institution_raw": "Ohio State University",
+      "institutions": [
+        "Ohio State University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_5bc2cad1cbb42de6d141"
+    },
+    {
+      "name": "Wen Chen",
+      "institution": "Texas Tech University",
+      "is_presenter": true,
+      "papers": [
+        "When Can Positive Return Autocorrelation Arise in Rational Expectations Models?"
+      ],
+      "institution_raw": "Texas Tech University",
+      "institutions": [
+        "Texas Tech University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_353fd7b2ee0aa5f0c549"
+    },
+    {
+      "name": "Ye Li",
+      "institution": "University of Washington, Foster School of Business",
+      "is_presenter": false,
+      "papers": [
+        "International Currency Competition"
+      ],
+      "institution_raw": "University of Washington, Foster School of Business",
+      "institutions": [
+        "University of Washington, Foster School of Business"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_3ef74130524c495166ad"
+    },
+    {
+      "name": "Zexi Wang",
+      "institution": "Lancaster University",
+      "is_presenter": false,
+      "papers": [
+        "When Flexibility Becomes Forbearance: Payment-In-Kind in Private Credit"
+      ],
+      "institution_raw": "Lancaster University",
+      "institutions": [
+        "Lancaster University"
+      ],
+      "institution_ids": [],
+      "roles": [
+        "discussant"
+      ],
+      "person_id": "person_7977d077dde15f740564"
+    }
+  ]
+}

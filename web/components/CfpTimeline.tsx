@@ -113,13 +113,6 @@ export function buildTimeline(
   return { milestones, regime: "pending", referenceYear: edition.year };
 }
 
-const DOT: Record<Milestone["kind"], string> = {
-  cfp: "bg-terracotta",
-  acceptance: "bg-navy",
-  registration: "bg-teal",
-  event: "bg-ink",
-};
-
 /**
  * Keep only milestones that fall on or before the conference itself. A prior
  * cycle's CFP or a stray later date would otherwise stretch the track past the
@@ -135,6 +128,25 @@ function withinWindow(milestones: Milestone[]): Milestone[] {
   });
 }
 
+/** Local wall-clock midnight so "past" means past for the reader, not UTC. */
+function today(): number {
+  const now = new Date();
+  return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+function relative(days: number): string {
+  if (days === 0) return "Today";
+  if (days === 1) return "Tomorrow";
+  return `In ${days} days`;
+}
+
+/** Earliest known milestone still ahead of `now`; null when all have passed. */
+function nextKey(known: (Milestone & { t: number })[], now: number): string | null {
+  return known.find((m) => m.t >= now)?.key ?? null;
+}
+
+type State = "past" | "next" | "future";
+
 export function CfpTimeline({ edition, previous }: { edition: Edition; previous: PreviousEdition | null }) {
   const built = buildTimeline(edition, previous);
   const { regime, referenceYear } = built;
@@ -146,12 +158,23 @@ export function CfpTimeline({ edition, previous }: { edition: Edition; previous:
   const hasAny = known.length > 0;
 
   const isPending = regime === "pending";
+  const now = today();
+  const upcoming = nextKey(known, now);
+
+  /** How far along the track the "today" marker sits, by calendar distance. */
+  const progress =
+    known.length > 1
+      ? Math.min(1, Math.max(0, (now - known[0].t) / (known[known.length - 1].t - known[0].t)))
+      : 0;
+
+  const stateOf = (key: string, t: number): State =>
+    t < now ? "past" : key === upcoming ? "next" : "future";
 
   return (
-    <section aria-labelledby="timeline-heading" className="space-y-4">
+    <section aria-labelledby="timeline-heading">
       {/* Two-row header mirrors the "Similar conferences" column so the first
           milestone and first conference sit on the same baseline. */}
-      <div className="mb-0">
+      <div>
         <div className="flex min-h-[1.75rem] items-center">
           <h2 id="timeline-heading" className="font-serif text-lg leading-[1.5] text-ink">
             Event timeline
@@ -165,7 +188,7 @@ export function CfpTimeline({ edition, previous }: { edition: Edition; previous:
       </div>
 
       {!hasAny ? (
-        <p className="text-sm text-muted">
+        <p className="mt-4 text-sm text-muted">
           No dates on record yet.{" "}
           <a href={edition.website_url ?? edition.program_url ?? "#"} className="text-navy hover:underline">
             Check the conference site
@@ -173,28 +196,79 @@ export function CfpTimeline({ edition, previous }: { edition: Edition; previous:
           .
         </p>
       ) : (
-        <ol className="relative flex flex-col gap-0 border-l border-stone-line pl-0">
-          {known.map((m) => (
-            <li key={m.key} className="relative flex gap-4 pb-5 last:pb-0">
-              <span className="absolute -left-[5px] top-1.5 flex h-2.5 w-2.5 items-center justify-center">
-                <span
-                  className={`h-2.5 w-2.5 rounded-full ring-4 ring-paper ${DOT[m.kind]} ${m.estimated ? "opacity-60" : ""}`}
-                />
+        /* Constrained to reading width so each label and its date stay paired
+           instead of drifting to opposite ends of a wide column. Each row is a
+           two-column grid: a fixed rail gutter (dot + connector) and the content
+           column, so the track can never overlap the label text. */
+        <div className="mt-5 max-w-xl rounded-lg border border-stone-line bg-paper">
+          <ol className="py-1">
+            {known.map((m, i) => {
+              const state = stateOf(m.key, m.t);
+              const isFirst = i === 0;
+              const isLast = i === known.length - 1;
+
+              return (
+                <li
+                  key={m.key}
+                  aria-current={state === "next" ? "step" : undefined}
+                  className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] items-stretch"
+                >
+                  {/* Rail gutter: a real grid cell (column 1) so the content cell
+                      is placed in column 2 and can never overlap the track. The
+                      row gap lives in the content cell's own padding (not the
+                      <li>'s), so the rail cell spans the full pitch and the line
+                      runs cleanly from this dot to the next. */}
+                  <div aria-hidden className="relative">
+                    {!isLast ? (
+                      <span className="absolute left-1/2 top-[1.1875rem] -bottom-[1.25rem] w-px -translate-x-1/2 bg-stone-line" />
+                    ) : null}
+                    <span
+                      className={`absolute left-1/2 top-[0.9375rem] z-10 flex h-2.5 w-2.5 -translate-x-1/2 items-center justify-center rounded-full ${
+                        state === "past"
+                          ? "bg-stone-line"
+                          : state === "next"
+                            ? "bg-terracotta ring-4 ring-terracotta-soft"
+                            : "border-2 border-muted/60 bg-paper"
+                      }`}
+                    />
+                  </div>
+
+                  <div
+                    className={`flex items-baseline justify-between gap-4 py-2.5 pr-4 ${
+                      isLast ? "" : "pb-6"
+                    } ${isFirst ? "" : "border-t border-stone-line"} ${
+                      state === "past" ? "opacity-60" : ""
+                    }`}
+                  >
+                    <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className="text-sm font-medium text-ink">{m.label}</span>
+                      {m.estimated ? (
+                        <span className="rounded-full bg-terracotta-soft px-1.5 py-0.5 text-[10px] text-terracotta">
+                          est.
+                        </span>
+                      ) : null}
+                      {state === "next" ? (
+                        <span className="rounded-full bg-terracotta-soft px-1.5 py-0.5 font-mono text-[10px] uppercase leading-none tracking-[0.08em] text-terracotta-strong">
+                          {relative(Math.round((m.t - now) / DAY))}
+                        </span>
+                      ) : null}
+                    </div>
+                    <span className="metric shrink-0 whitespace-nowrap text-sm text-ink">{fmtDate(m.date)}</span>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+
+          {known.length > 1 ? (
+            <div className="flex items-center gap-1.5 border-t border-stone-line px-4 py-2">
+              <span aria-hidden className="h-2 w-px bg-terracotta" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                Today · {Math.round(progress * 100)}% through the cycle
               </span>
-              <div className="flex w-full flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 pl-3">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium text-ink">{m.label}</span>
-                  {m.estimated ? (
-                    <span className="rounded-full bg-terracotta-soft px-1.5 py-0.5 text-[10px] text-terracotta">
-                      estimated
-                    </span>
-                  ) : null}
-                </div>
-                <span className="metric text-sm text-ink">{fmtDate(m.date)}</span>
-              </div>
-            </li>
-          ))}
-        </ol>
+            </div>
+          ) : null}
+        </div>
       )}
     </section>
   );

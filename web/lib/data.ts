@@ -4,6 +4,7 @@ import { supabase } from "@/lib/supabase";
 import { rowsOrThrow, rpcRowsOrThrow } from "@/lib/db";
 import type {
   ConferencePageData,
+  ConferenceWrapped,
   InstitutionPageBundle,
   InstitutionPageData,
   InstitutionOption,
@@ -11,6 +12,7 @@ import type {
   JelBaselineRow,
   JelOption,
   PaperSearchRow,
+  PaperAuthorInstitutions,
   DeadlineRow,
   SeriesHubData,
   SeriesAggregates,
@@ -22,6 +24,28 @@ import { createJelNamer } from "@/lib/jel";
 
 const REVALIDATE_SECONDS = 600;
 
+/**
+ * Published programmes are immutable once an edition is over; only in-flight
+ * editions change. Keep the per-tuple data cache warm far longer and rely on
+ * on-demand `revalidateTag("conference-pages")` when the pipeline writes new
+ * data, instead of re-reading Supabase every 10 minutes.
+ */
+const LONG_REVALIDATE_SECONDS = 60 * 60 * 24 * 7;
+
+/** Fill `country` on top_institutions from mv_institution_summary when the
+ * deployed get_conference_page predates migration 0046. Mutates and returns. */
+async function fillTopInstitutionCountries(page: ConferencePageData): Promise<ConferencePageData> {
+  const missing = page.top_institutions?.some((row) => row.country === undefined);
+  if (missing && page.top_institutions.length) {
+    const countries = await institutionCountries(page.top_institutions.map((row) => row.institution_id));
+    page.top_institutions = page.top_institutions.map((row) => ({
+      ...row,
+      country: row.country ?? countries.get(row.institution_id) ?? null,
+    }));
+  }
+  return page;
+}
+
 const conferencePageData = unstable_cache(
   async (editionId: string): Promise<ConferencePageData | null> => {
     const { data, error } = await supabase().rpc("get_conference_page", {
@@ -32,20 +56,10 @@ const conferencePageData = unstable_cache(
     }
     const page = (data as ConferencePageData | null) ?? null;
     if (!page) return null;
-    // The live RPC predates migration 0046 and omits `country` on
-    // top_institutions; resolve it here so the bar chart can show flags.
-    const missing = page.top_institutions?.some((row) => row.country === undefined);
-    if (missing && page.top_institutions.length) {
-      const countries = await institutionCountries(page.top_institutions.map((row) => row.institution_id));
-      page.top_institutions = page.top_institutions.map((row) => ({
-        ...row,
-        country: row.country ?? countries.get(row.institution_id) ?? null,
-      }));
-    }
-    return page;
+    return fillTopInstitutionCountries(page);
   },
   ["conference-page"],
-  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+  { revalidate: LONG_REVALIDATE_SECONDS, tags: ["conference-pages"] },
 );
 
 /**
@@ -53,6 +67,53 @@ const conferencePageData = unstable_cache(
  * the same request, so these wrappers prevent the same RPC from running twice.
  */
 export const getConferencePage = cache(conferencePageData);
+
+/**
+ * Everything the edition page renders, in ONE round-trip: page + similar
+ * conferences + per-edition paper counts + share-card (wrapped) metadata.
+ * The consolidated `get_conference_edition` RPC calls the same STABLE
+ * functions server-side, removing the four sequential PostgREST awaits that
+ * used to dominate TTFB.
+ */
+export type ConferenceEditionBundle = {
+  page: ConferencePageData;
+  similar: import("@/lib/types").SimilarConferenceRow[];
+  editionCounts: { edition_id: string; papers: number }[];
+  wrapped: ConferenceWrapped | null;
+};
+
+const conferenceEditionBundleData = unstable_cache(
+  async (editionId: string): Promise<ConferenceEditionBundle | null> => {
+    const { data, error } = await supabase().rpc("get_conference_edition", {
+      p_edition_id: editionId,
+    });
+    if (error) {
+      // Fallback: the consolidated RPC may not be deployed yet. Degrade to the
+      // page-only read (country fill included) so the page still renders.
+      if (error.code === "PGRST202" || /could not find the function/i.test(error.message)) {
+        const page = await getConferencePage(editionId);
+        return page ? { page, similar: [], editionCounts: [], wrapped: null } : null;
+      }
+      throw new Error(`get_conference_edition failed (${error.code ?? "no code"}): ${error.message}`);
+    }
+    if (!data) return null;
+    const bundle = data as ConferencePageData & {
+      similar?: ConferenceEditionBundle["similar"];
+      edition_counts?: ConferenceEditionBundle["editionCounts"];
+      wrapped?: ConferenceWrapped | null;
+    };
+    await fillTopInstitutionCountries(bundle);
+    return {
+      page: bundle,
+      similar: bundle.similar ?? [],
+      editionCounts: bundle.edition_counts ?? [],
+      wrapped: bundle.wrapped ?? null,
+    };
+  },
+  ["conference-edition-bundle"],
+  { revalidate: LONG_REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+export const getConferenceEdition = cache(conferenceEditionBundleData);
 
 export const getInstitutionPage = cache(
   async (id: string): Promise<InstitutionPageData | null> => {
@@ -155,6 +216,7 @@ const institutionSeriesCountsData = unstable_cache(
   async (
     institutionIds: string[],
     seriesIds: string[],
+    editionIds: string[] | null = null,
   ): Promise<InstitutionSeriesCount[]> => {
     if (!institutionIds.length || !seriesIds.length) return [];
     return rpcRowsOrThrow<InstitutionSeriesCount>(
@@ -162,6 +224,7 @@ const institutionSeriesCountsData = unstable_cache(
       supabase().rpc("get_institution_series_counts", {
         p_institution_ids: institutionIds,
         p_series_ids: seriesIds,
+        p_edition_ids: editionIds && editionIds.length ? editionIds : null,
       }),
     );
   },
@@ -369,6 +432,33 @@ const deadlinesData = unstable_cache(
 );
 export const getDeadlines = cache(deadlinesData);
 
+/**
+ * Share Card payload for an edition (meta + summary + top 5 institutions and
+ * JEL topics). Same 10-minute ISR window as the rest of the edition page; it
+ * returns `null` when the edition is missing or not yet published.
+ */
+const conferenceWrappedData = unstable_cache(
+  async (series: string, year: number): Promise<ConferenceWrapped | null> => {
+    const { data, error } = await supabase().rpc("get_conference_wrapped", {
+      p_series: series,
+      p_year: year,
+    });
+    if (error) {
+      // The Share Kit is additive: if the RPC is not deployed yet (or the env
+      // is misconfigured) do not take the whole edition page down — the button
+      // simply stays hidden until the migration is applied.
+      if (error.code === "PGRST202" || /could not find the function/i.test(error.message)) {
+        return null;
+      }
+      throw new Error(`get_conference_wrapped failed (${error.code ?? "no code"}): ${error.message}`);
+    }
+    return (data as ConferenceWrapped | null) ?? null;
+  },
+  ["conference-wrapped"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+export const getConferenceWrapped = cache(conferenceWrappedData);
+
 /** Series hub payload (series + editions + top institutions), cached. */
 const seriesHubData = unstable_cache(
   async (seriesId: string): Promise<SeriesHubData | null> => {
@@ -451,58 +541,182 @@ const seriesEditionsData = unstable_cache(
 );
 export const getSeriesEditions = cache(seriesEditionsData);
 
+/**
+ * Drop fields the programme UI never reads. `institution_ids` is the notable
+ * one: it is replicated on every row and unused by ProgrammeSheet (author →
+ * institution links come from `authors_detail`). This is lossless for the UI.
+ */
+function stripUnusedPaperFields(rows: PaperSearchRow[]): PaperSearchRow[] {
+  return rows.map((row) => {
+    if (row.institution_ids === undefined) return row;
+    const { institution_ids: _drop, ...rest } = row;
+    return rest;
+  });
+}
+
+/**
+ * Rows server-rendered for the first paint. The rest of the (full) edition is
+ * streamed from the CDN-cached /api/papers route right after hydration, so the
+ * screen paints with real programme rows without blocking on the whole set.
+ */
+export const FIRST_SCREEN_ROWS = 48;
+
 const conferencePapersData = unstable_cache(
   async (editionId: string) => {
+    // Prefer the precomputed MV (single indexed scan, includes authors_detail
+    // for the visible first screen) so the first paint never waits on
+    // search_papers' per-row aggregates. Fall back when the edition is not yet
+    // materialized.
+    const mv = await supabase().rpc("get_edition_papers", {
+      p_edition_id: editionId,
+      p_limit: FIRST_SCREEN_ROWS,
+      p_offset: 0,
+    });
+    if (!mv.error && Array.isArray(mv.data) && mv.data.length > 0) {
+      return (mv.data as PaperSearchRow[]).slice(0, FIRST_SCREEN_ROWS);
+    }
     const { data } = await supabase().rpc("search_papers", {
       p_edition_id: editionId,
-      p_limit: 100,
+      p_limit: FIRST_SCREEN_ROWS,
     });
-    return data ?? [];
+    return stripUnusedPaperFields((data ?? []) as PaperSearchRow[]);
   },
   ["conference-papers"],
-  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+  { revalidate: LONG_REVALIDATE_SECONDS, tags: ["conference-pages"] },
 );
 export const getConferencePapers = cache(conferencePapersData);
 
 /**
- * Every paper of an edition matching an optional institution / JEL / text
- * filter, paged through `search_papers` in 500-row batches (the RPC clamps a
- * single call to 500). Unlike {@link getConferencePapers}, which only loads the
- * first 100 rows for the initial render, this covers the full edition so the
- * programme filter counts agree with the materialised institution tallies.
+ * Fallback: page through `search_papers` in 500-row batches (used only when the
+ * precomputed mv_edition_paper_rows has no rows for an edition, e.g. one the
+ * pipeline has not refreshed yet). Each batch is cached separately to stay well
+ * under Next's 2 MB per-entry Data Cache ceiling.
  */
-const conferencePapersFilteredData = unstable_cache(
+const BATCH_SIZE = 500;
+
+const conferencePapersBatch = unstable_cache(
+  async (
+    editionId: string,
+    institutionId: string | null,
+    jel: string | null,
+    q: string | null,
+    offset: number,
+  ): Promise<PaperSearchRow[]> => {
+    const { data, error } = await supabase().rpc("search_papers", {
+      p_edition_id: editionId,
+      p_institution_id: institutionId,
+      p_jel_codes: jel ? [jel] : null,
+      p_q: q,
+      p_offset: offset,
+      p_limit: BATCH_SIZE,
+    });
+    if (error) throw new Error(`search_papers failed (${error.code ?? "no code"}): ${error.message}`);
+    return (data ?? []) as PaperSearchRow[];
+  },
+  ["conference-papers-batch"],
+  { revalidate: LONG_REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+
+async function searchPapersBatched(
+  editionId: string,
+  institutionId: string | null,
+  jel: string | null,
+  q: string | null,
+): Promise<PaperSearchRow[]> {
+  const first = await conferencePapersBatch(editionId, institutionId, jel, q, 0);
+  const total = first.length ? Number(first[0].total) : 0;
+  if (first.length >= total || first.length < BATCH_SIZE) return first;
+  const offsets: number[] = [];
+  for (let o = BATCH_SIZE; o < total; o += BATCH_SIZE) offsets.push(o);
+  const rest = await Promise.all(
+    offsets.map((o) => conferencePapersBatch(editionId, institutionId, jel, q, o)),
+  );
+  return rest.reduce<PaperSearchRow[]>((acc, page) => acc.concat(page), first).slice(0, Math.max(total, first.length));
+}
+
+/**
+ * Fast path: the whole (filtered) compact programme for one edition in a single
+ * request from the precomputed mv_edition_paper_rows — no per-row aggregates,
+ * no 500-row batching, no authors_detail blob (that is lazy-loaded per visible
+ * page; see getPaperAuthorsDetail). Returns null when the MV has no rows yet so
+ * the caller falls back to search_papers.
+ */
+const editionPapersCompactData = unstable_cache(
+  async (
+    editionId: string,
+    institutionId: string | null,
+    jel: string | null,
+    q: string | null,
+  ): Promise<{ total: number; papers: PaperSearchRow[] } | null> => {
+    const { data, error } = await supabase().rpc("get_edition_papers_compact", {
+      p_edition_id: editionId,
+      p_institution_id: institutionId,
+      p_jel_codes: jel ? [jel] : null,
+      p_q: q,
+    });
+    if (error) {
+      // RPC missing (pre-migration DB) or transient: let the caller fall back.
+      if (error.code === "PGRST202" || /could not find the function/i.test(error.message)) return null;
+      throw new Error(`get_edition_papers_compact failed (${error.code ?? "no code"}): ${error.message}`);
+    }
+    const payload = data as { total: number; papers: PaperSearchRow[] } | null;
+    if (!payload) return null;
+    // No rows precomputed for this edition → fall back to search_papers.
+    if (payload.total === 0 && payload.papers.length === 0) return null;
+    return payload;
+  },
+  ["edition-papers-compact"],
+  { revalidate: LONG_REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+
+/**
+ * Every paper of an edition matching an optional institution / JEL / text
+ * filter. One cached read of the precomputed MV; falls back to batched
+ * search_papers only when the edition is not yet materialized.
+ */
+const conferencePapersFilteredData = cache(
   async (
     editionId: string,
     institutionId: string | null,
     jel: string | null,
     q: string | null,
   ): Promise<PaperSearchRow[]> => {
-    const batch = 500;
-    const rows: PaperSearchRow[] = [];
-    let offset = 0;
-    for (;;) {
-      const { data, error } = await supabase().rpc("search_papers", {
-        p_edition_id: editionId,
-        p_institution_id: institutionId,
-        p_jel_codes: jel ? [jel] : null,
-        p_q: q,
-        p_offset: offset,
-        p_limit: batch,
-      });
-      if (error) throw new Error(`search_papers failed (${error.code ?? "no code"}): ${error.message}`);
-      const page = (data ?? []) as PaperSearchRow[];
-      rows.push(...page);
-      const total = page.length ? Number(page[0].total) : 0;
-      if (rows.length >= total || page.length === 0) break;
-      offset += batch;
+    const compact = await editionPapersCompactData(editionId, institutionId, jel, q);
+    if (compact) {
+      const total = Number(compact.total);
+      return compact.papers.map((row) => ({ ...row, total }));
     }
-    return rows;
+    return searchPapersBatched(editionId, institutionId, jel, q);
   },
-  ["conference-papers-filtered"],
-  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
 );
-export const getConferencePapersFiltered = cache(conferencePapersFilteredData);
+export const getConferencePapersFiltered = conferencePapersFilteredData;
+
+export type PaperAuthorsDetail = Map<string, PaperAuthorInstitutions[]>;
+
+/**
+ * Author → institution detail for a specific set of papers, used to lazily
+ * enrich only the visible rows of the programme sheet (keeps the bulk payload
+ * small without losing the inline institution links). Returns a Map keyed by
+ * paper_id. Cached for the same window as the programme data.
+ */
+const paperAuthorsDetailData = unstable_cache(
+  async (paperIds: string[]): Promise<[string, PaperAuthorInstitutions[]][]> => {
+    if (!paperIds.length) return [];
+    const { data, error } = await supabase().rpc("get_paper_authors_detail", {
+      p_paper_ids: paperIds,
+    });
+    if (error) {
+      if (error.code === "PGRST202" || /could not find the function/i.test(error.message)) return [];
+      throw new Error(`get_paper_authors_detail failed (${error.code ?? "no code"}): ${error.message}`);
+    }
+    return Object.entries((data ?? {}) as Record<string, PaperAuthorInstitutions[]>);
+  },
+  ["paper-authors-detail"],
+  { revalidate: LONG_REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+export const getPaperAuthorsDetail = async (paperIds: string[]): Promise<PaperAuthorsDetail> => {
+  return new Map(await paperAuthorsDetailData(paperIds));
+};
 
 const similarConferencesData = unstable_cache(
   async (editionId: string) => {
@@ -575,16 +789,18 @@ async function institutionCountries(ids: string[]): Promise<Map<string, string |
 const CHUNK = 200;
 
 /**
- * Aggregate a series' published editions into the edition-page analytics: a
- * four-number summary (average size; institutions, countries and JEL sub-fields
- * summed over editions) plus the "top presenting institutions" and "main
- * research topics" charts, summed across editions.
+ * Aggregate a series' published editions into the edition-page analytics: an
+ * average size plus the unique-across-editions institution, country and JEL
+ * sub-field totals, and the "top presenting institutions" and "main research
+ * topics" charts, summed across editions.
  *
  * `country` is resolved from `mv_institution_summary`, never selected on
  * `mv_conference_top_institutions` (only present after migration 0046; a missing
  * column rejects the whole PostgREST read). Institution / country / JEL totals
- * are sums of the per-edition unique counts, so an institution present in two
- * editions is counted twice.
+ * are the DISTINCT union across the series' editions (via
+ * `get_series_distinct_counts`), matching the per-edition `mv_conference_openness`
+ * definition (ROR-matched institutions, non-null country, distinct JEL level-2),
+ * so an institution present in two editions is counted once.
  */
 const seriesAggregatesData = unstable_cache(
   async (seriesId: string): Promise<SeriesAggregates | null> => {
@@ -655,6 +871,7 @@ const seriesAggregatesData = unstable_cache(
             country_hhi: number | null;
             jel_hhi: number | null;
             host_share: number | null;
+            institution_top3_share: number | null;
             country_top3_share: number | null;
             top_jel: string | null;
             top_jel_share: number | null;
@@ -665,13 +882,30 @@ const seriesAggregatesData = unstable_cache(
             sb
               .from("mv_conference_openness")
               .select(
-                "edition_id, papers, inst_n, country_n, jel_n, inst_hhi, country_hhi, jel_hhi, host_share, country_top3_share, top_jel, top_jel_share, host_institution",
+                "edition_id, papers, inst_n, country_n, jel_n, inst_hhi, country_hhi, jel_hhi, host_share, institution_top3_share, country_top3_share, top_jel, top_jel_share, host_institution",
               )
               .in("edition_id", ids),
           ),
         ),
       ).then((pages) => pages.flat()),
     ]);
+
+    // Distinct union across the series' editions (not a sum of per-edition
+    // uniques), matching the per-edition mv_conference_openness definition.
+    const { data: distinctData, error: distinctError } = await sb.rpc(
+      "get_series_distinct_counts",
+      { p_series_id: seriesId },
+    );
+    if (distinctError) {
+      throw new Error(
+        `get_series_distinct_counts failed (${distinctError.code ?? "no code"}): ${distinctError.message}`,
+      );
+    }
+    const distinct = (distinctData ?? { institutions: 0, countries: 0, jel: 0 }) as {
+      institutions: number;
+      countries: number;
+      jel: number;
+    };
 
     // Empty editions (no programme yet) carry no shares; pooling must ignore
     // them or their null HHI would blank the score.
@@ -681,9 +915,9 @@ const seriesAggregatesData = unstable_cache(
       opennessRows.reduce((sum, row) => sum + Number(row.papers), 0);
     aggregates.papersTotal = papersTotal;
     aggregates.papersAvg = Math.round(papersTotal / editionIds.length);
-    aggregates.institutionTotal = opennessRows.reduce((sum, row) => sum + Number(row.inst_n), 0);
-    aggregates.countryTotal = opennessRows.reduce((sum, row) => sum + Number(row.country_n), 0);
-    aggregates.jelTotal = opennessAll.reduce((sum, row) => sum + Number(row.jel_n), 0);
+    aggregates.institutionTotal = Number(distinct.institutions);
+    aggregates.countryTotal = Number(distinct.countries);
+    aggregates.jelTotal = Number(distinct.jel);
 
     // Institutions summed across editions.
     const instSum = new Map<string, { institution_id: string; canonical_name: string; papers: number }>();
@@ -744,6 +978,12 @@ const seriesAggregatesData = unstable_cache(
             .map((row) => Number(row.host_share ?? 0) * Number(row.papers))
             .reduce((a, b) => a + b, 0);
           return papersTotal > 0 ? round4(hosts / papersTotal) : null;
+        })(),
+        institution_top3_share: (() => {
+          const v = opennessRows
+            .map((row) => Number(row.institution_top3_share ?? 0) * Number(row.papers))
+            .reduce((a, b) => a + b, 0);
+          return scoredPapers > 0 ? round4(v / scoredPapers) : null;
         })(),
         geographic_openness:
           scored.length && scoredPapers > 0 ? round4(1 - weightSum(scored, "country_hhi") / scoredPapers) : null,

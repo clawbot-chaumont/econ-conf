@@ -163,6 +163,19 @@ CONFERENCES: dict[str, dict] = {
         "program_type": "pdf_programme",
         "folder": "suerf2026",
     },
+    "ec2-2026": {
+        "conference_id": "ec2-2026",
+        "name": "(EC)^2 Conference",
+        "short_name": "EC2",
+        "year": 2026,
+        "start_date": "2026-12-11",
+        "end_date": "2026-12-12",
+        "location": "Aarhus, Denmark",
+        "source_url": "https://econ.au.dk/ace/program",
+        "program_type": "html_agenda",
+        "folder": "ec22026",
+        "merge_wrapped": False,
+    },
     "ec2-2025": {
         "conference_id": "ec2-2025",
         "name": "(EC)^2 Conference",
@@ -186,6 +199,18 @@ CONFERENCES: dict[str, dict] = {
         "source_url": "https://www.snb.ch/dam/jcr:864594c9-44fc-4ac1-8a2b-92df90531d7d/sem_2025_05_13_programme.n.pdf",
         "program_type": "pdf_agenda",
         "folder": "snbgruv2025",
+    },
+    "ewfs-2026": {
+        "conference_id": "ewfs-2026",
+        "name": "European Winter Finance Summit",
+        "short_name": "EWFS",
+        "year": 2026,
+        "start_date": "2026-03-15",
+        "end_date": "2026-03-18",
+        "location": "Zürs, Austria",
+        "source_url": "https://ewfs.org/program-2026/",
+        "program_type": "html_dom",
+        "folder": "ewfs2026",
     },
     "eep-2026": {
         "conference_id": "eep-2026",
@@ -2091,7 +2116,17 @@ def parse_gfra(conf: dict, lines: list[str]) -> list[Session]:
     return _finalize(sessions)
 
 
+_EC2_DAY = re.compile(
+    r"^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),\s*(.*)$"
+)
+_EC2_LOGISTICS = (
+    "coffee", "see next section", "see next page", "concluding remarks",
+    "revised", "solveig",
+)
+
+
 def parse_ec2(conf: dict, lines: list[str]) -> list[Session]:
+    """Parse the Aarhus single-page agenda (plenaries, posters, named lectures)."""
     sessions: list[Session] = []
     current: Session | None = None
     day = conf["start_date"]
@@ -2112,15 +2147,15 @@ def parse_ec2(conf: dict, lines: list[str]) -> list[Session]:
         if low.startswith("poster presenters"):
             which = "Saturday" if "saturday" in low else "Friday"
             current = _session(conf, sessions, f"Poster Session ({which})", day)
+            last_time = (None, None)
             pending_person = None
             index += 1
             continue
-        if re.match(r"^Friday,\s+December\s+11", line, re.IGNORECASE):
-            day = conf["start_date"]
-            index += 1
-            continue
-        if re.match(r"^Saturday,\s+December\s+12", line, re.IGNORECASE):
-            day = conf["end_date"]
+        day_line = _EC2_DAY.match(line)
+        if day_line:
+            day = _day(day_line.group(2), conf["year"]) or day
+            start, end, _ = _range(day_line.group(2))
+            last_time = (start, end) if start else (None, None)
             index += 1
             continue
         if re.match(r"^Plenary\s+[IVX]+$", line):
@@ -2133,14 +2168,12 @@ def parse_ec2(conf: dict, lines: list[str]) -> list[Session]:
                 current.chair = _person(line[6:])
             index += 1
             continue
+        if low.startswith(_EC2_LOGISTICS):
+            index += 1
+            continue
         start, end, _ = _range(line)
         if start:
             last_time = (start, end)
-            index += 1
-            continue
-        if low.startswith(("coffee", "lunch", "see next page", "econometric theory lecture",
-                           "journal of econometrics lecture", "keynote speaker",
-                           "concluding remarks", "revised", "solveig")):
             index += 1
             continue
         if line.startswith(("“", '"')):
@@ -2149,15 +2182,12 @@ def parse_ec2(conf: dict, lines: list[str]) -> list[Session]:
                 authors = [pending_person] if pending_person else []
                 if authors:
                     authors[0].is_presenter = True
-                paper = _paper(conf, title, authors, last_time[0], last_time[1])
-                current.papers.append(paper)
+                current.papers.append(_paper(conf, title, authors, *last_time))
                 pending_person = None
             index += 1
             continue
         if _person_line(line):
             pending_person = _person(line.rstrip(","))
-            index += 1
-            continue
         index += 1
     return _finalize(sessions)
 
@@ -2605,6 +2635,120 @@ def parse_cmrc(conf: dict, path: Path) -> list[Session]:
     return sessions
 
 
+_EWFS_DAY = re.compile(r"^[A-Z]+,(?:([A-Za-z]+)(\d{1,2})|(\d{1,2})([A-Za-z]+))$")
+_EWFS_SESSION = re.compile(r"^Session\s+(\d+)\s*[-–]\s*(.*?)(?:\.\s*Chair:\s*(.+))?$")
+
+
+def _ewfs_day(text: str, year: int) -> str | None:
+    """Return ISO date for a spaced week-day header like ``S U N D A Y, March 15``.
+
+    The weekday is printed as single spaced letters (``S U N D A Y``), so whitespace is
+    removed first, giving ``SUNDAY,March15``; the month name and day are split apart.
+    """
+    collapsed = re.sub(r"\s+", "", text)
+    match = _EWFS_DAY.match(collapsed)
+    if not match:
+        return None
+    month = _MONTHS.get((match.group(1) or match.group(4) or "").casefold())
+    day = match.group(2) or match.group(3)
+    if not month or not day:
+        return None
+    return f"{year:04d}-{month:02d}-{int(day):02d}"
+
+
+def _ewfs_person(text: str, presenter: bool = True) -> Author:
+    """Parse ``Name (Institution)`` keeping the parenthetical institution verbatim.
+
+    EWFS institutions may contain a comma (``University of Washington, Foster School
+    of Business``); unlike the shared ``_insts`` splitter, the whole parenthetical is
+    kept as one institution.
+    """
+    text = _clean(text).strip(" ,;")
+    match = re.match(r"^(.*?)\s*\(([^()]*)\)\s*[.,;]?\s*$", text)
+    if match:
+        name = _clean(match.group(1))
+        institution = _clean(match.group(2))
+        institutions = [institution] if institution else []
+    else:
+        name = text
+        institutions = []
+    name = re.sub(r"\s*\*+\s*$", "", name).strip(" ,;")
+    return Author(name=name, institutions=institutions, is_presenter=presenter, raw=text)
+
+
+def parse_ewfs(conf: dict, path: Path) -> list[Session]:
+    """Parse the European Winter Finance Summit programme table (static HTML).
+
+    The page is a single ``tablepress`` table. Each row is ``(time, content)``: day
+    headers live in the time column (``S U N D A Y, March 15``), a
+    ``Session N - <theme>. Chair: Name (Inst)`` row opens a session, and a paper row is
+    a bold linked title followed by the presenter ``Name (Inst)`` and an optional
+    ``Discussant: Name (Inst)``. Logistics rows (dinner, coffee, transfer, prize) and
+    time-only rows are dropped.
+    """
+    soup = BeautifulSoup(path.read_text(encoding="utf-8", errors="replace"), "html.parser")
+    sessions: list[Session] = []
+    current: Session | None = None
+    day = conf["start_date"]
+    for row in soup.select("table tbody tr"):
+        cells = row.find_all("td")
+        if not cells:
+            continue
+        time_cell = cells[0].get_text(" ", strip=True)
+        content_cell = cells[1] if len(cells) > 1 else None
+        found_day = _ewfs_day(time_cell, conf["year"])
+        if found_day:
+            day = found_day
+            continue
+        if content_cell is None:
+            continue
+        content = _clean(content_cell.get_text(" ", strip=True))
+        if not content:
+            continue
+        session_match = _EWFS_SESSION.match(content)
+        if session_match:
+            theme = _clean(session_match.group(2))
+            title = f"Session {session_match.group(1)} - {theme}" if theme else content
+            current = _session(conf, sessions, title, day)
+            chair = session_match.group(3)
+            if chair:
+                current.chair = _ewfs_person(chair)
+            continue
+        start, end, _remainder = _range(time_cell)
+        if current is None:
+            continue
+        if is_non_paper_title(
+            content, author_count=0, has_abstract=False
+        ) and not content_cell.find("a"):
+            continue
+        title_link = content_cell.find("a")
+        title = _clean(title_link.get_text(" ", strip=True)) if title_link else ""
+        lines = [line for line in content_cell.get_text("\n", strip=True).splitlines()]
+        lines = [_clean(line) for line in lines if _clean(line)]
+        if not title:
+            continue
+        if is_non_paper_title(title, author_count=0, has_abstract=False) and len(lines) <= 1:
+            continue
+        presenters: list[Author] = []
+        discussant: Author | None = None
+        for line in lines:
+            if line.casefold() == title.casefold():
+                continue
+            low = line.casefold()
+            if low.startswith("discussant"):
+                person_text = line.split(":", 1)[1] if ":" in line else line[10:]
+                discussant = _ewfs_person(person_text, presenter=False)
+                continue
+            if "(" in line and ")" in line:
+                presenters.append(_ewfs_person(line, presenter=True))
+        if not presenters:
+            continue
+        paper = _paper(conf, title, presenters, start, end)
+        paper.discussant = discussant
+        _add_paper(current, paper)
+    return _finalize(sessions)
+
+
 _IWH_DAY = re.compile(
     rf"^(?:{_WEEKDAYS}),?\s+([A-Za-z]+)\s+(\d{{1,2}}),?\s+(\d{{4}})$"
 )
@@ -2796,11 +2940,13 @@ PARSERS = {
     "nbb-2026": parse_nbb,
     "suerf-2026": parse_suerf,
     "ec2-2025": parse_ec2_2025,
+    "ec2-2026": parse_ec2,
     "scficf-2026": parse_scficf,
     "swcfi-2026": parse_swcfi,
     "cmrc-2026": parse_cmrc,
     "snbgruv-2025": parse_snbgruv,
     "iwhw-2026": parse_iwhw,
+    "ewfs-2026": parse_ewfs,
 }
 
 PDF_EDITIONS = {

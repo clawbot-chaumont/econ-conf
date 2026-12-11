@@ -185,7 +185,11 @@ export function AlertSignup({
           </p>
           <p className="text-xs text-muted">14-day CFP reminders for your JEL fields. Double opt-in.</p>
           {status.message ? (
-            <p className={`mt-1 text-xs ${status.kind === "error" ? "text-terracotta" : "text-teal"}`}>
+            <p
+              role="status"
+              aria-live={status.kind === "error" ? "assertive" : "polite"}
+              className={`mt-1 text-xs ${status.kind === "error" ? "text-terracotta" : "text-teal"}`}
+            >
               {status.message}
             </p>
           ) : null}
@@ -389,7 +393,11 @@ export function AlertSignup({
       <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
       {status.message ? (
-        <p className={`mt-2 text-xs ${status.kind === "error" ? "text-terracotta" : "text-teal"}`}>
+        <p
+          role="status"
+          aria-live={status.kind === "error" ? "assertive" : "polite"}
+          className={`mt-2 text-xs ${status.kind === "error" ? "text-terracotta" : "text-teal"}`}
+        >
           {status.message}
         </p>
       ) : null}

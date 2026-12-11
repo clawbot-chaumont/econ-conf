@@ -14,6 +14,11 @@ from pathlib import Path
 
 from classify.models import Paper
 
+#: AEA editions whose archived pages carry a program JEL hint.
+_AEA_EDITIONS = frozenset(
+    {"aea-2023", "aea-2024", "aea-2025", "aea-2026", "aea-2027"}
+)
+
 
 def normalize_title(text: str | None) -> str:
     normalized = unicodedata.normalize("NFKD", text or "")
@@ -45,20 +50,23 @@ def harvest_aea(raw_root: Path | str, papers: list[Paper]) -> dict[str, tuple[st
 
     root = Path(raw_root)
     by_title: dict[str, str] = {}
+    editions: set[str] = set()
     for paper in papers:
-        if paper.edition_id == "aea-2026":
+        if paper.edition_id in _AEA_EDITIONS:
             by_title.setdefault(normalize_title(paper.title), paper.paper_id)
+            editions.add(paper.edition_id)
 
     hints: dict[str, tuple[str, str]] = {}
-    for path in sorted((root / "aea-2026").glob("*.html")):
-        soup = BeautifulSoup(path.read_bytes(), "html.parser")
-        for block in soup.find_all("div", class_="jel-codes"):
-            heading = block.find_previous("h3")
-            title = heading.get_text(" ", strip=True) if heading else ""
-            code = normalize_title(title)
-            if not code or code not in by_title:
-                continue
-            codes = re.findall(r"\b[A-Z]\d{1,2}\b", block.get_text(" ", strip=True))
-            if codes:
-                hints[by_title[code]] = (", ".join(dict.fromkeys(codes)), "aea-web")
+    for edition_id in sorted(editions):
+        for path in sorted((root / edition_id).glob("*.html")):
+            soup = BeautifulSoup(path.read_bytes(), "html.parser")
+            for block in soup.find_all("div", class_="jel-codes"):
+                heading = block.find_previous("h3")
+                title = heading.get_text(" ", strip=True) if heading else ""
+                code = normalize_title(title)
+                if not code or code not in by_title:
+                    continue
+                codes = re.findall(r"\b[A-Z]\d{1,2}\b", block.get_text(" ", strip=True))
+                if codes:
+                    hints[by_title[code]] = (", ".join(dict.fromkeys(codes)), "aea-web")
     return hints

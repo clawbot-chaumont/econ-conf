@@ -14,7 +14,7 @@ import { canonicalUrl } from "@/lib/urls";
 import { DEFAULT_OG_IMAGES, DEFAULT_OG_IMAGE_URL } from "@/lib/metadata";
 import { breadcrumbList, dataset, itemList } from "@/lib/seo";
 import { JsonLd, graph } from "@/components/JsonLd";
-import { StatusBadge } from "@/components/StatusBadge";
+import { LifecycleChip } from "@/components/LifecycleChip";
 import { countdown, fmtDate, fmtDateRange } from "@/lib/format";
 import { PageFooter, SectionHead } from "@/components/ui";
 import { SeriesMetricStrip } from "@/components/SeriesMetricStrip";
@@ -203,7 +203,7 @@ export default async function SeriesHubPage({
                   </span>
                 </span>
                 <span className="flex items-center gap-2">
-                  {e.cfp_status ? <StatusBadge status={e.cfp_status as "confirmed" | "estimated" | "tba"} verifiedAt={e.cfp_verified_at} /> : null}
+                  <LifecycleChip edition={e} />
                   <span className="font-mono text-[11px] text-muted tabular-nums">
                     {e.papers > 0 ? `${e.papers.toLocaleString()} papers` : "no programme yet"}
                   </span>

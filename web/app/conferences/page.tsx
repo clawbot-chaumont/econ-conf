@@ -8,7 +8,15 @@ import { createJelNamer, isJelCode, normalizeJel } from "@/lib/jel";
 import { fmtDate } from "@/lib/format";
 import type { ConferenceSummary } from "@/lib/types";
 import { StatusBadge } from "@/components/StatusBadge";
-import { Button, HairlineBar, PageHeader, Sheet, inputClass } from "@/components/ui";
+import { Button, PageHeader, Sheet, Segmented, inputClass } from "@/components/ui";
+import { ConferenceTable } from "@/components/ConferenceTable";
+import {
+  compareConferenceRows,
+  nextSortDir,
+  parseSort,
+  type ConferenceTableRow,
+  type SortKey,
+} from "@/lib/conference-sort";
 import { canonicalUrl } from "@/lib/urls";
 import { DEFAULT_OG_IMAGES } from "@/lib/metadata";
 
@@ -36,6 +44,11 @@ export const metadata: Metadata = {
 };
 
 export const revalidate = 300;
+
+function startOfTodayUtc(): number {
+  const now = new Date();
+  return Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+}
 type EditionRow = {
   edition_id: string;
   series_id: string;
@@ -61,16 +74,50 @@ type SeriesGroup = {
   short_name: string;
   program: EditionRow | null;
   latest: EditionRow;
+  /** The next announced edition: earliest future start date, else earliest
+   *  future CFP deadline (ties broken by year). Null when none is upcoming. */
+  next: EditionRow | null;
   papers: number;
   institutions: number;
 };
 
+function editionEpoch(value: string | null): number | null {
+  if (!value) return null;
+  const ms = new Date(`${value.slice(0, 10)}T00:00:00Z`).getTime();
+  return Number.isNaN(ms) ? null : ms;
+}
+
+/**
+ * Pick the series' next edition. An edition is "next" when the conference
+ * itself is still upcoming (future start date) or its CFP is still open
+ * (future deadline). Of those, the soonest event wins; otherwise the soonest
+ * ahead CFP. Past-only series resolve to null so the table shows TBA rather
+ * than a stale date.
+ */
+function isNextEdition(edition: EditionRow, candidate: EditionRow | null, reference: number): boolean {
+  const start = editionEpoch(edition.start_date);
+  const cfp = editionEpoch(edition.cfp_deadline);
+  const upcomingStart = start !== null && start >= reference;
+  const openCfp = cfp !== null && cfp >= reference;
+  if (!upcomingStart && !openCfp) return false;
+  if (!candidate) return true;
+  const aStart = start !== null && start >= reference ? start : Infinity;
+  const bStart = editionEpoch(candidate.start_date);
+  const candStart = bStart !== null && bStart >= reference ? bStart : Infinity;
+  if (aStart !== candStart) return aStart < candStart;
+  const aCfp = cfp ?? Infinity;
+  const bCfp = editionEpoch(candidate.cfp_deadline) ?? Infinity;
+  if (aCfp !== bCfp) return aCfp < bCfp;
+  return edition.year < candidate.year;
+}
+
 export default async function ConferencesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; jel?: string }>;
+  searchParams: Promise<{ q?: string; jel?: string; sort?: string; dir?: string }>;
 }) {
-  const { q, jel } = await searchParams;
+  const { q, jel, sort: sortParam, dir: dirParam } = await searchParams;
+  const sort = parseSort(sortParam, dirParam);
   const term = q?.trim().toLowerCase() ?? "";
   const jelCode = jel && isJelCode(jel) ? normalizeJel(jel) : null;
   const sb = supabase();
@@ -119,6 +166,7 @@ export default async function ConferencesPage({
         short_name: series?.short_name ?? edition.series_id,
         program: null,
         latest: edition,
+        next: null,
         papers: 0,
         institutions: 0,
       } satisfies SeriesGroup);
@@ -131,6 +179,12 @@ export default async function ConferencesPage({
       group.institutions = summary?.institutions ?? 0;
     }
     groups.set(edition.series_id, group);
+  }
+
+  const reference = startOfTodayUtc();
+  for (const edition of editions as unknown as EditionRow[]) {
+    const group = groups.get(edition.series_id);
+    if (group && isNextEdition(edition, group.next, reference)) group.next = edition;
   }
 
   let rows = [...groups.values()];
@@ -147,20 +201,48 @@ export default async function ConferencesPage({
       return haystack.includes(term);
     });
   }
-  // Series with a published programme first, then alphabetical.
-  rows.sort((a, b) => {
-    if (Boolean(a.program) !== Boolean(b.program)) return a.program ? -1 : 1;
+  const maxPapers = Math.max(1, ...rows.map((row) => row.papers));
+
+  // Map to the flat rows the sortable client table renders, then order them
+  // by the requested column. CFP deadline and conference date both come from
+  // the *next* edition, so they describe the same event; ties fall back to
+  // series-with-programme first, then alphabetical, so the table is stable.
+  const tableRows: ConferenceTableRow[] = rows.map((row) => {
+    const target = row.program ?? row.latest;
+    const next = row.next;
+    return {
+      series_id: row.series_id,
+      name: row.name,
+      href: seriesHref(row.series_id),
+      location: [target.city, target.country].filter(Boolean).join(", "),
+      cfpDeadline: next?.cfp_deadline ?? null,
+      cfpStatus: next?.cfp_status ?? null,
+      cfpVerifiedAt: next?.cfp_verified_at ?? null,
+      conferenceDate: next?.start_date ?? null,
+      papers: row.papers,
+      hasProgram: Boolean(row.program),
+    };
+  });
+  tableRows.sort((a, b) => {
+    const primary = compareConferenceRows(a, b, sort, reference);
+    if (primary !== 0) return primary;
+    if (a.hasProgram !== b.hasProgram) return a.hasProgram ? -1 : 1;
     return a.name.localeCompare(b.name);
   });
 
-  const maxPapers = Math.max(1, ...rows.map((row) => row.papers));
-  const maxInstitutions = Math.max(1, ...rows.map((row) => row.institutions));
+  const sortHrefFor = (key: SortKey) => {
+    const params = new URLSearchParams();
+    if (q?.trim()) params.set("q", q.trim());
+    if (jelCode) params.set("jel", jelCode);
+    params.set("sort", key);
+    params.set("dir", nextSortDir(sort, key));
+    return `/conferences?${params.toString()}`;
+  };
 
-  const upcoming = rows.filter(
-    (row) =>
-      row.latest.cfp_deadline &&
-      new Date(`${row.latest.cfp_deadline}T00:00:00Z`).getTime() >= Date.now(),
-  ).length;
+  const upcoming = rows.filter((row) => {
+    const cfp = editionEpoch(row.next?.cfp_deadline ?? null);
+    return cfp !== null && cfp >= reference;
+  }).length;
 
   return (
     <div className="space-y-8">
@@ -170,7 +252,7 @@ export default async function ConferencesPage({
         description={
           jelCode
             ? `${rows.length} conference series whose programmes are led by ${jelName} (${jelCode}). Ranked by series with a published programme.`
-            : `${rows.length} conference series, ${upcoming} with an open call. Each row links to the evergreen series hub.`
+            : `${rows.length} conference series, ${upcoming} with an open call. Sort by the next CFP deadline, the next conference date, or papers; each row links to the evergreen series hub.`
         }
       >
         <form
@@ -201,7 +283,7 @@ export default async function ConferencesPage({
                 </option>
               ))}
           </select>
-          <Button className="box-border h-10 shrink-0">Filter</Button>
+          <Button type="submit" className="box-border h-10 shrink-0">Filter</Button>
           {term || jelCode ? (
             <Link
               href="/conferences"
@@ -226,102 +308,40 @@ export default async function ConferencesPage({
         </p>
       ) : null}
 
-      <Sheet>
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-stone-line bg-shelf">
-            <tr className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-              <th className="px-4 py-3 font-normal">Conference</th>
-              <th className="hidden px-4 py-3 font-normal sm:table-cell">Programme edition</th>
-              <th className="px-4 py-3 font-normal">Next CFP</th>
-              <th className="hidden px-4 py-3 text-right font-normal sm:table-cell">Papers</th>
-              <th className="hidden px-4 py-3 text-right font-normal md:table-cell">Institutions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-stone-line">
-            {rows.map((row) => {
-              const target = row.program ?? row.latest;
-              const cfp = row.latest;
-              return (
-                <tr key={row.series_id} className="group align-top transition-colors hover:bg-row-hover">
-                  <td className="px-4 py-3">
-                    <a
-                      href={seriesHref(row.series_id)}
-                      className="inline-flex items-baseline gap-1 font-serif text-[1.02rem] text-ink transition-colors hover:text-navy hover:underline"
-                    >
-                      {row.name}
-                      <span aria-hidden className="text-xs text-stone-400 group-hover:text-navy">→</span>
-                    </a>
-                    <div className="mt-0.5 text-xs text-muted">
-                      {[target.city, target.country].filter(Boolean).join(", ") || "Location TBA"}
-                    </div>
-                  </td>
-                  <td className="hidden px-4 py-3 sm:table-cell">
-                    {row.program ? (
-                      <a
-                        href={seriesHref(row.series_id)}
-                        className="metric text-sm text-ink hover:text-navy"
-                      >
-                        {row.program.year}
-                      </a>
-                    ) : (
-                      <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-terracotta">
-                        {row.latest.year} · no programme yet
-                      </span>
-                    )}
-                    {row.program?.start_date ? (
-                      <div className="mt-0.5 text-xs text-muted">
-                        {fmtDate(row.program.start_date)}
-                        {row.program.end_date && row.program.end_date !== row.program.start_date
-                          ? ` – ${fmtDate(row.program.end_date)}`
-                          : ""}
-                      </div>
-                    ) : null}
-                  </td>
-                  <td className="px-4 py-3">
-                    <div className="metric text-sm text-ink">
-                      {cfp.cfp_deadline ? fmtDate(cfp.cfp_deadline) : "TBA"}
-                    </div>
-                    <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                      <StatusBadge status={cfp.cfp_status as "confirmed" | "estimated" | "tba" | null} verifiedAt={cfp.cfp_verified_at} />
-                      <a
-                        href={seriesHref(row.series_id)}
-                        className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted hover:text-navy"
-                      >
-                        {cfp.year} ↗
-                      </a>
-                    </div>
-                  </td>
-                  <td className="hidden px-4 py-3 text-right sm:table-cell">
-                    <span className="metric text-sm text-ink tabular-nums">
-                      {row.papers.toLocaleString()}
-                    </span>
-                    <div className="mt-1 ml-auto w-20">
-                      <HairlineBar value={row.papers} max={maxPapers} />
-                    </div>
-                  </td>
-                  <td className="hidden px-4 py-3 text-right md:table-cell">
-                    <span className="metric text-sm text-ink tabular-nums">
-                      {row.institutions.toLocaleString()}
-                    </span>
-                    <div className="mt-1 ml-auto w-20">
-                      <HairlineBar value={row.institutions} max={maxInstitutions} tone="muted" />
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
-            {rows.length === 0 ? (
-              <tr>
-                <td colSpan={5} className="px-4 py-12 text-center text-sm text-muted">
-                  No conferences match “{q}”.{" "}
-                  <Link href="/conferences" className="text-navy hover:underline">
-                    Show all.
-                  </Link>
-                </td>
-              </tr>
-            ) : null}
-          </tbody>
-        </table>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          Sort by
+        </p>
+        <Segmented
+          options={[
+            { value: "cfp", label: "Next CFP deadline", title: "Sort by next call-for-papers deadline" },
+            { value: "date", label: "Next Conference date", title: "Sort by next conference start date" },
+            { value: "papers", label: "Papers", title: "Sort by number of papers" },
+          ]}
+          value={sort.key}
+          renderHref={(key) => sortHrefFor(key as SortKey)}
+        />
+      </div>
+
+      <Sheet className="overflow-x-auto">
+        <ConferenceTable
+          rows={tableRows}
+          sort={sort}
+          sortHrefs={{
+            cfp: sortHrefFor("cfp"),
+            date: sortHrefFor("date"),
+            papers: sortHrefFor("papers"),
+          }}
+          maxPapers={maxPapers}
+          empty={
+            <>
+              No conferences match “{q}”.{" "}
+              <Link href="/conferences" className="text-navy hover:underline">
+                Show all.
+              </Link>
+            </>
+          }
+        />
       </Sheet>
 
       <p className="text-xs text-muted">

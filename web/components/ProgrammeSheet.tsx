@@ -13,8 +13,8 @@ export type ProgrammeSession = {
   papers: number;
 };
 
-/** Papers shown before the "show all" toggle appears. */
-const DEFAULT_VISIBLE = 10;
+/** Rows per page in the paginated (unfiltered) programme view. */
+const PAGE_SIZE = 40;
 
 function ScholarIcon({ title, authors }: { title: string; authors: string | null }) {
   const first = authors?.split(";")[0]?.trim() ?? "";
@@ -159,30 +159,64 @@ function PaperRow({
   );
 }
 
-function ShowToggle({
-  shown,
+function Pagination({
+  page,
+  pageCount,
+  from,
+  to,
   total,
-  expanded,
-  onToggle,
+  onChange,
 }: {
-  shown: number;
+  page: number;
+  pageCount: number;
+  from: number;
+  to: number;
   total: number;
-  expanded: boolean;
-  onToggle: () => void;
+  onChange: (page: number) => void;
 }) {
-  if (total <= DEFAULT_VISIBLE) return null;
+  if (pageCount <= 1) return null;
+  const btn =
+    "rounded-sm border border-stone-line bg-paper px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-navy hover:border-navy disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-stone-line";
   return (
-    <div className="flex items-center justify-between gap-3 border-t border-stone-line px-4 py-3 sm:px-5">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-stone-line px-4 py-3 sm:px-5">
       <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-        Showing {shown.toLocaleString()} of {total.toLocaleString()}
+        Showing {from.toLocaleString()}–{to.toLocaleString()} of {total.toLocaleString()}
       </span>
-      <button
-        type="button"
-        onClick={onToggle}
-        className="rounded-sm border border-stone-line bg-paper px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-navy hover:border-navy"
-      >
-        {expanded ? "Show fewer" : `Show all ${total.toLocaleString()} papers`}
-      </button>
+      <div className="flex items-center gap-1.5">
+        <button type="button" className={btn} onClick={() => onChange(1)} disabled={page <= 1} aria-label="First page">
+          « First
+        </button>
+        <button
+          type="button"
+          className={btn}
+          onClick={() => onChange(page - 1)}
+          disabled={page <= 1}
+          aria-label="Previous page"
+        >
+          ‹ Prev
+        </button>
+        <span className="px-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink tabular-nums">
+          Page {page.toLocaleString()} / {pageCount.toLocaleString()}
+        </span>
+        <button
+          type="button"
+          className={btn}
+          onClick={() => onChange(page + 1)}
+          disabled={page >= pageCount}
+          aria-label="Next page"
+        >
+          Next ›
+        </button>
+        <button
+          type="button"
+          className={btn}
+          onClick={() => onChange(pageCount)}
+          disabled={page >= pageCount}
+          aria-label="Last page"
+        >
+          Last »
+        </button>
+      </div>
     </div>
   );
 }
@@ -193,9 +227,9 @@ function ShowToggle({
  * conference programme, institution, JEL and author pages so paper tables look
  * identical everywhere.
  *
- * Long lists collapse to the first {@link DEFAULT_VISIBLE} rows with a clean
- * "Show all" toggle; expanding also disables the row-level `content-visibility`
- * on the first screenful stays cheap while the rest paints on demand.
+ * Long unfiltered lists are paginated {@link PAGE_SIZE} rows at a time
+ * (First / Prev / Next / Last). When a filter or search is active the whole
+ * matching set is shown on one page, so the user sees every relevant paper.
  */
 export function ProgrammeSheet({
   papers,
@@ -212,6 +246,7 @@ export function ProgrammeSheet({
   meta,
   showConference = false,
   pending = false,
+  onClearAction,
 }: {
   descriptions: { code: string; description: string }[];
   papers: PaperSearchRow[];
@@ -219,6 +254,9 @@ export function ProgrammeSheet({
   view: "papers" | "sessions";
   filter: string | null;
   onClear: string;
+  /** Optional client handler run when "Clear filter" is activated (in addition
+   *  to following {@link onClear}); lets the owning explorer reset its state. */
+  onClearAction?: () => void;
   total: number;
   emptyMessage?: string;
   bare?: boolean;
@@ -233,21 +271,39 @@ export function ProgrammeSheet({
   /** Dim the rows while a new filter result is loading. */
   pending?: boolean;
 }) {
-  const [expandState, setExpandState] = useState<{ key: string | undefined; expanded: boolean }>({
+  // Pagination only applies to the unfiltered programme. When a filter/search
+  // is active (`filter` set), every matching row is shown so the user sees all
+  // relevant papers at once. The page resets whenever the list context
+  // (filter/view) changes, via `resetKey`.
+  const pageCount = Math.max(1, Math.ceil(papers.length / PAGE_SIZE));
+  const [pageState, setPageState] = useState<{ key: string | undefined; page: number }>({
     key: resetKey,
-    expanded: false,
+    page: 1,
   });
-  // A changed filter/view key implicitly collapses the list without an effect.
-  const expanded = expandState.key === resetKey ? expandState.expanded : false;
-  const toggleExpanded = () =>
-    setExpandState((prev) => ({
-      key: resetKey,
-      expanded: prev.key === resetKey ? !prev.expanded : true,
-    }));
+  const currentPage = pageState.key === resetKey ? Math.min(pageState.page, pageCount) : 1;
+  const setPage = (next: number) =>
+    setPageState({ key: resetKey, page: Math.max(1, Math.min(next, pageCount)) });
   const nameFor = useMemo(() => createJelNamer(descriptions), [descriptions]);
 
+  // Group papers by session once (O(papers)) so the session view does not
+  // re-scan the whole list for every session on each render.
+  const papersBySession = useMemo(() => {
+    const map = new Map<string, PaperSearchRow[]>();
+    for (const paper of papers) {
+      const key = paper.session_name || "";
+      const list = map.get(key);
+      if (list) list.push(paper);
+      else map.set(key, [paper]);
+    }
+    return map;
+  }, [papers]);
+
   const showFlat = view === "papers" || sessions.length === 0;
-  const flatVisible = expanded ? papers : papers.slice(0, DEFAULT_VISIBLE);
+  const paginated = !filter && showFlat && papers.length > PAGE_SIZE;
+  const pageStart = paginated ? (currentPage - 1) * PAGE_SIZE : 0;
+  const flatVisible = paginated ? papers.slice(pageStart, pageStart + PAGE_SIZE) : papers;
+  const from = papers.length ? pageStart + 1 : 0;
+  const to = paginated ? Math.min(pageStart + PAGE_SIZE, papers.length) : papers.length;
 
   return (
     <div className={bare ? "" : "rounded-lg border border-stone-line bg-paper"}>
@@ -256,7 +312,11 @@ export function ProgrammeSheet({
         <div className="flex min-h-[1.75rem] items-center justify-between gap-3">
           <h2 className="font-serif text-lg leading-[1.5] text-ink">{title}</h2>
           {filter ? (
-            <Link href={onClear} className="shrink-0 text-xs text-navy hover:underline">
+            <Link
+              href={onClear}
+              onClick={onClearAction}
+              className="shrink-0 text-xs text-navy hover:underline"
+            >
               Clear filter
             </Link>
           ) : null}
@@ -273,15 +333,15 @@ export function ProgrammeSheet({
             {meta ?? `${papers.length.toLocaleString()} of ${total.toLocaleString()} papers`}
           </span>
         </div>
-        {/* Research bar: proportion of the on-record papers visible in this list. */}
+        {/* Research bar: proportion of the on-record papers visible on this page. */}
         <div
           className={`mt-2 h-[3px] w-full rounded-[1px] bg-track transition-opacity ${pending ? "animate-pulse" : ""}`}
           role="img"
-          aria-label={`${papers.length.toLocaleString()} of ${total.toLocaleString()} papers shown`}
+          aria-label={`${flatVisible.length.toLocaleString()} of ${total.toLocaleString()} papers shown`}
         >
           <div
             className="h-full rounded-[1px] bg-navy"
-            style={{ width: `${total > 0 ? Math.min(100, (papers.length / total) * 100) : 0}%` }}
+            style={{ width: `${total > 0 ? Math.min(100, (flatVisible.length / total) * 100) : 0}%` }}
           />
         </div>
       </div>
@@ -297,17 +357,24 @@ export function ProgrammeSheet({
               <PaperRow key={paper.paper_id} paper={paper} nameFor={nameFor} showConference={showConference} />
             ))}
           </ol>
-          <ShowToggle
-            shown={flatVisible.length}
+          <Pagination
+            page={currentPage}
+            pageCount={pageCount}
+            from={from}
+            to={to}
             total={papers.length}
-            expanded={expanded}
-            onToggle={toggleExpanded}
+            onChange={(next) => {
+              setPage(next);
+              if (typeof document !== "undefined") {
+                document.getElementById("programme")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            }}
           />
         </div>
       ) : (
         <div className={`divide-y divide-stone-line transition-opacity ${pending ? "pointer-events-none opacity-50" : ""}`}>
           {sessions.map((session) => {
-            const rows = papers.filter((paper) => (paper.session_name || "") === session.name);
+            const rows = papersBySession.get(session.name) ?? [];
             return (
               <section key={session.session_id}>
                 <header className="flex flex-wrap items-baseline justify-between gap-2 bg-shelf px-4 py-2 sm:px-5">

@@ -86,6 +86,7 @@ export type ConferenceOpenness = {
   papers: number;
   inst_n: number;
   institutional_openness: number | null;
+  institution_top3_share: number | null;
   country_n: number;
   geographic_openness: number | null;
   country_top3_share: number | null;
@@ -140,6 +141,10 @@ export type InstitutionPageData = {
   aliases: string[];
   top_conferences: {
     series_id: string;
+    // Latest edition of the series the institution presented in; the chart
+    // shows one bar per conference, counting only this edition.
+    edition_id: string;
+    year: number;
     papers: number;
     share_of_institution: number;
   }[];
@@ -227,7 +232,9 @@ export type PaperSearchRow = {
   session_name: string;
   authors: string | null;
   institutions: string | null;
-  institution_ids: string[] | null;
+  /** Optional: dropped from the programme payload to save bytes; the programme
+   * UI never reads it (institution links come from authors_detail). */
+  institution_ids?: string[] | null;
   jel_codes: string[] | null;
   total: number;
   authors_detail?: PaperAuthorInstitutions[] | null;
@@ -362,11 +369,11 @@ export type SeriesAggregates = {
   /** Average papers per published edition (rounded). */
   papersAvg: number;
   papersTotal: number;
-  /** Sum of the per-edition unique institution counts. */
+  /** Distinct ROR-matched institutions across all published editions. */
   institutionTotal: number;
-  /** Sum of the per-edition unique country counts. */
+  /** Distinct countries (of ROR-matched institutions) across all published editions. */
   countryTotal: number;
-  /** Sum of the per-edition unique JEL level-2 sub-field counts. */
+  /** Distinct JEL level-2 sub-fields across all published editions. */
   jelTotal: number;
   topInstitutions: TopInstitution[];
   jelProfile: JelProfileRow[];
@@ -383,6 +390,7 @@ export type SeriesOpenness = {
   /** Distinct host share of all papers (summed host shares / edition count). */
   institutional_openness: number | null;
   host_share: number | null;
+  institution_top3_share: number | null;
   geographic_openness: number | null;
   country_top3_share: number | null;
   jel_diversity: number | null;
@@ -405,4 +413,43 @@ export type ConferenceByJelRow = {
   papers: number;
   program_papers: number;
   share: number | null;
+};
+
+/** Payload of the `get_conference_wrapped` RPC: powers the Share Card + Share Kit. */
+export type WrappedInstitution = {
+  institution_id: string;
+  name: string;
+  iso2: string | null;
+  papers: number;
+  share_pct: number;
+};
+
+export type WrappedTopic = {
+  jel_code: string;
+  name: string;
+  papers: number;
+  /** Relative to the top topic (#1 = 100); drives the fill-bar width. */
+  share_pct: number;
+  max_papers: number;
+};
+
+export type ConferenceWrapped = {
+  meta: {
+    series: string;
+    year: number;
+    title: string;
+    host: string | null;
+    city_country: string | null;
+    date_label: string | null;
+    short_url: string;
+  };
+  summary: {
+    paper_count: number;
+    size_tier: string | null;
+    country_count: number;
+    top3_country_share_pct: number | null;
+    institution_count: number;
+  };
+  top_institutions: WrappedInstitution[];
+  top_topics: WrappedTopic[];
 };

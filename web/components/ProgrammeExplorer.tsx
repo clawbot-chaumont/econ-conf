@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import posthog from "posthog-js";
 import type { PaperSearchRow } from "@/lib/types";
+import { isJelCode, normalizeJel } from "@/lib/jel";
 import { ProgrammeSheet, type ProgrammeSession } from "@/components/ProgrammeSheet";
 
 type Filter = { kind: "institution" | "jel"; value: string } | null;
@@ -40,66 +42,153 @@ export function ProgrammeExplorer({
   /** When false, only the edition switcher and the sheet are shown. */
   showFilters?: boolean;
 }) {
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>(initialFilter);
   const [view, setView] = useState<"papers" | "sessions">("papers");
   const bySession = showSessions ? view : "papers";
 
-  // Rows shown when a filter or query is active. The initial `papers` prop only
-  // carries the first page of the edition, so filtering it client-side would
-  // undercount institutions on large editions; instead we ask the server for the
-  // full matching set (the same set the institution tallies are computed over).
-  const [filteredRows, setFilteredRows] = useState<PaperSearchRow[] | null>(null);
+  // The server renders only the first screenful (FIRST_SCREEN_ROWS) for an
+  // instant paint. After hydration we fetch the complete edition ONCE from the
+  // CDN-cached /api/papers route and keep it here; filtering then runs entirely
+  // client-side against this blob (no per-keystroke server round-trips).
+  const [fullRows, setFullRows] = useState<PaperSearchRow[] | null>(null);
   const [pending, setPending] = useState(false);
   const latest = useRef(0);
 
   const hasActive = Boolean(query.trim()) || Boolean(filter);
-
-  // The server hands us only the first page of an edition. If it is shorter than
-  // the edition total (large editions), load the full set after hydration so the
-  // unfiltered programme, counts and session grouping cover every paper.
   const needsFullSet = papers.length < total;
 
+  // Seed the JEL filter from ?jel= on the client (the page no longer reads
+  // searchParams, so the HTML stays cacheable). Runs once after hydration.
   useEffect(() => {
-    const q = query.trim();
+    if (initialFilter) return;
+    const jel = new URLSearchParams(window.location.search).get("jel");
+    if (jel && isJelCode(jel)) setFilter({ kind: "jel", value: normalizeJel(jel) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-    // No filter/query and the initial page is already complete: nothing to load.
-    if (!hasActive && !needsFullSet) {
-      latest.current += 1;
-      setFilteredRows(null);
-      setPending(false);
+  // Load the full edition once when the server page is shorter than the total.
+  // Deferred to an idle slot so it never competes with the first paint.
+  useEffect(() => {
+    if (!needsFullSet || fullRows) {
+      if (!needsFullSet) setPending(false);
       return;
     }
-
-    const params = new URLSearchParams({ scope: `conference:${editionId}` });
-    if (filter?.kind === "institution") params.set("institution", filter.value);
-    if (filter?.kind === "jel") params.set("jel", filter.value);
-    if (q) params.set("q", q);
-
     const request = ++latest.current;
     setPending(true);
-    const timer = setTimeout(() => {
-      fetch(`/api/papers?${params.toString()}`)
+    const run = () => {
+      fetch(`/api/papers?scope=${encodeURIComponent(`conference:${editionId}`)}`)
         .then((response) => (response.ok ? (response.json() as Promise<{ papers: PaperSearchRow[] }>) : null))
         .then((payload) => {
-          if (request === latest.current && payload) setFilteredRows(payload.papers);
+          if (request === latest.current && payload) setFullRows(payload.papers);
         })
         .catch(() => {
-          // Keep the previous rows on failure; the controls still reflect intent.
+          // Keep the first page on failure; the first screenful still renders.
         })
         .finally(() => {
           if (request === latest.current) setPending(false);
         });
-    }, 200);
+    };
+    const idle = window.requestIdleCallback
+      ? window.requestIdleCallback(run, { timeout: 1500 })
+      : window.setTimeout(run, 0);
+    return () => {
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
+    };
+  }, [editionId, needsFullSet, fullRows]);
 
-    return () => clearTimeout(timer);
-  }, [editionId, query, filter, hasActive, needsFullSet]);
+  // The complete set to filter against: the fetched blob, else the first page.
+  const allRows = fullRows ?? papers;
 
-  // Rows to render: the server result once loaded, else the initial page. When
-  // filtered, the server result is the complete matching set; when unfiltered on
-  // a large edition it is the complete edition, otherwise the initial page.
-  const visibleRows = filteredRows ?? papers;
+  // Client-side filtering against the cached blob. Text matches title/authors;
+  // institution matches the row's institution ids set; JEL matches prefix.
+  const visibleRows = useMemo(
+    () =>
+      !hasActive
+        ? allRows
+        : allRows.filter((row) => {
+            const q = query.trim().toLowerCase();
+            if (q) {
+              const hay = `${row.title} ${row.authors ?? ""} ${row.institutions ?? ""}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            if (filter?.kind === "institution") {
+              if (!row.institution_ids?.includes(filter.value)) return false;
+            } else if (filter?.kind === "jel") {
+              const code = filter.value.toUpperCase();
+              if (!row.jel_codes?.some((c) => c.toUpperCase().startsWith(code))) return false;
+            }
+            return true;
+          }),
+    [allRows, hasActive, query, filter],
+  );
   const visibleTotal = total;
+
+  // The server-rendered first screen already carries authors_detail. The bulk
+  // blob (and filtered results) do not, to keep the payload small, so we
+  // lazy-load author → institution detail and merge it back in. The first rows
+  // (what the user sees first) are prioritised; the rest fill in the background
+  // in 100-row batches. Details are tiny (~1 KB/row) and cached.
+  const [details, setDetails] = useState<Record<string, PaperSearchRow["authors_detail"]>>({});
+  const loadedIds = useRef<Set<string>>(new Set());
+
+  useEffect(() => {
+    if (!visibleRows.length) return;
+    let cancelled = false;
+
+    const loadBatch = async (ids: string[]) => {
+      if (!ids.length) return;
+      ids.forEach((id) => loadedIds.current.add(id));
+      try {
+        const response = await fetch(`/api/papers?authorsFor=${encodeURIComponent(ids.join(","))}`);
+        if (!response.ok) throw new Error("detail fetch failed");
+        const map = (await response.json()) as Record<string, PaperSearchRow["authors_detail"]>;
+        if (!cancelled) setDetails((prev) => ({ ...prev, ...map }));
+      } catch {
+        // Degrade to text-only author lines; the page keeps working.
+        ids.forEach((id) => loadedIds.current.delete(id));
+      }
+    };
+
+    // Prioritise the first screenful, then stream the rest on idle.
+    const pending = visibleRows
+      .filter((row) => !row.authors_detail && !loadedIds.current.has(row.paper_id))
+      .map((row) => row.paper_id);
+    const first = pending.slice(0, 40);
+    const rest = pending.slice(40);
+
+    void loadBatch(first);
+    const idle = window.requestIdleCallback
+      ? window.requestIdleCallback(() => {
+          for (let i = 0; i < rest.length && !cancelled; i += 100) {
+            void loadBatch(rest.slice(i, i + 100));
+          }
+        }, { timeout: 3000 })
+      : undefined;
+    if (!idle) {
+      for (let i = 0; i < rest.length; i += 100) void loadBatch(rest.slice(i, i + 100));
+    }
+
+    return () => {
+      cancelled = true;
+      if (idle && window.cancelIdleCallback) window.cancelIdleCallback(idle);
+    };
+  }, [visibleRows]);
+
+  // Merge lazy details into the rows handed to the sheet.
+  const rowsWithDetails = useMemo(
+    () =>
+      Object.keys(details).length === 0
+        ? visibleRows
+        : visibleRows.map((row) =>
+            row.authors_detail || !details[row.paper_id]
+              ? row
+              : { ...row, authors_detail: details[row.paper_id] },
+          ),
+    [visibleRows, details],
+  );
 
   // Show every known session so the grouped view never goes blank; papers with
   // no session name simply belong to no group and surface in the flat view.
@@ -128,6 +217,19 @@ export function ProgrammeExplorer({
       ? institutions.find((row) => row.id === filter.value)?.name ?? filter.value
       : `${filter.value} · ${jelOptions.find((row) => row.code === filter.value)?.name ?? ""}`.replace(" · ", " ")
     : null;
+
+  // A non-null value disables pagination in the sheet (show every match). Both a
+  // select filter and a free-text search count as an active filter.
+  const activeFilterLabel = filterLabel ?? (query.trim() ? `“${query.trim()}”` : null);
+
+  // Clear every active filter: reset the client-side query/select state (which
+  // is what the user sees immediately) and drop the ?jel= URL param so a
+  // reload or share does not re-seed the filter on hydration.
+  const clearFilters = useCallback(() => {
+    setQuery("");
+    setFilter(null);
+    router.replace(clearHref, { scroll: false });
+  }, [router, clearHref]);
 
   return (
     <section id="programme" className="scroll-mt-24">
@@ -210,23 +312,28 @@ export function ProgrammeExplorer({
       </div>
 
       <ProgrammeSheet
-        papers={visibleRows}
+        papers={rowsWithDetails}
         sessions={showSessions ? visibleSessions : []}
         view={bySession}
-        filter={filterLabel}
+        filter={activeFilterLabel}
         onClear={clearHref}
+        onClearAction={clearFilters}
         total={visibleTotal}
         descriptions={descriptions}
         title={title}
         pending={pending}
-        meta={`${visibleRows.length.toLocaleString()} of ${visibleTotal.toLocaleString()} papers`}
+        meta={
+          hasActive
+            ? `${visibleRows.length.toLocaleString()} of ${visibleTotal.toLocaleString()} papers`
+            : `${visibleTotal.toLocaleString()} papers`
+        }
         resetKey={`${view}:${query}:${filter?.kind ?? ""}:${filter?.value ?? ""}`}
       />
 
       {hasActive && visibleRows.length < visibleTotal ? (
         <p className="mt-2 text-xs text-muted">
           Showing filtered rows only —{" "}
-          <Link href={clearHref} className="text-navy hover:underline">
+          <Link href={clearHref} onClick={clearFilters} className="text-navy hover:underline">
             show all {visibleTotal.toLocaleString()} papers
           </Link>
           .

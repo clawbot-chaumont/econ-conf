@@ -1,9 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { unstable_cache } from "next/cache";
 import { supabase } from "@/lib/supabase";
 import { getJelDescriptions } from "@/lib/data";
-import { isJelCode, normalizeJel } from "@/lib/jel";
+import { isJelCode } from "@/lib/jel";
 import type { PaperSearchRow, SearchEntity } from "@/lib/types";
 import { PaperList, type ActiveFilter } from "@/components/PaperList";
 import { Button, Chip, PageFooter, SectionHead, Sheet, inputClass } from "@/components/ui";
@@ -13,43 +12,37 @@ export const metadata: Metadata = {
   description: "Search economics conference papers by title, author, JEL, institution and conference.",
 };
 
-// Search is cached per distinct filter tuple (not per session) so repeated and
-// revalidated loads do not re-hit Supabase. Every filter below goes into the key.
+// Identical search URLs are cached by the route-level ISR window, so repeated
+// loads do not re-hit Supabase. We deliberately avoid a per-filter
+// `unstable_cache` here: search keys are arbitrary user input (`q=`, `offset=`,
+// …) and would accumulate unbounded cache entries on the origin.
 export const revalidate = 600;
 
-const searchPapersCached = unstable_cache(
-  async (
-    q: string | null,
-    year: number | null,
-    edition: string | null,
-    jelCodes: string[] | null,
-    institutionId: string | null,
-    offset: number,
-    limit: number,
-  ) => {
-    const { data } = await supabase().rpc("search_papers", {
-      p_q: q,
-      p_year: year,
-      p_jel_codes: jelCodes && jelCodes.length ? jelCodes : null,
-      p_institution_id: institutionId,
-      p_edition_id: edition,
-      p_limit: limit,
-      p_offset: offset,
-    });
-    return (data ?? []) as PaperSearchRow[];
-  },
-  ["search-papers"],
-  { revalidate: 600, tags: ["search"] },
-);
+async function searchPapers(
+  q: string | null,
+  year: number | null,
+  edition: string | null,
+  jelCodes: string[] | null,
+  institutionId: string | null,
+  offset: number,
+  limit: number,
+): Promise<PaperSearchRow[]> {
+  const { data } = await supabase().rpc("search_papers", {
+    p_q: q,
+    p_year: year,
+    p_jel_codes: jelCodes && jelCodes.length ? jelCodes : null,
+    p_institution_id: institutionId,
+    p_edition_id: edition,
+    p_limit: limit,
+    p_offset: offset,
+  });
+  return (data ?? []) as PaperSearchRow[];
+}
 
-const searchEntitiesCached = unstable_cache(
-  async (q: string, limit: number) => {
-    const { data } = await supabase().rpc("search_entities", { p_q: q, p_limit: limit });
-    return (data ?? []) as SearchEntity[];
-  },
-  ["search-entities"],
-  { revalidate: 600, tags: ["search"] },
-);
+async function searchEntities(q: string, limit: number): Promise<SearchEntity[]> {
+  const { data } = await supabase().rpc("search_entities", { p_q: q, p_limit: limit });
+  return (data ?? []) as SearchEntity[];
+}
 
 
 const PAGE_SIZE = 40;
@@ -98,7 +91,7 @@ export default async function SearchPage({
 
   const yearsPromise = sb.from("edition").select("year");
   const entitiesPromise = q
-    ? searchEntitiesCached(q, 10)
+    ? searchEntities(q, 10)
     : Promise.resolve([] as SearchEntity[]);
   const editionPromise = edition
     ? sb
@@ -126,7 +119,7 @@ export default async function SearchPage({
           (data as { canonical_name?: string } | null)?.canonical_name ?? requestedInstitution,
       };
     }
-    const entities = await searchEntitiesCached(requestedInstitution, 20);
+    const entities = await searchEntities(requestedInstitution, 20);
     const candidateIds = entities
       .filter((entity) => entity.entity_type === "institution")
       .slice(0, 10)
@@ -148,7 +141,7 @@ export default async function SearchPage({
   })();
 
   const papersPromise = institutionPromise.then((resolved) =>
-    searchPapersCached(
+    searchPapers(
       q,
       year && Number.isFinite(year) ? year : null,
       edition,

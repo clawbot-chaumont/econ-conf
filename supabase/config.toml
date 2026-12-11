@@ -17,3 +17,9 @@ verify_jwt = false
 [functions.og-image]
 verify_jwt = false
 entrypoint = "./functions/og-image/index.tsx"
+
+# 900x600 "Conference Wrapped" share card (satori + resvg). Public, cached by
+# the CDN; inputs are validated against the published editioned programme.
+[functions.wrapped-card]
+verify_jwt = false
+entrypoint = "./functions/wrapped-card/index.ts"

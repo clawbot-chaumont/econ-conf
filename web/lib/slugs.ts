@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { getJelBaseline, getJelDescriptions, getSeriesIndex } from "@/lib/data";
 import { createJelNamer } from "@/lib/jel";
-import { jelSlug, seriesSlug } from "@/lib/slug";
+import { jelSlug, parseJelSlug, seriesSlug } from "@/lib/slug";
 
 /**
  * Slug ↔ id indexes built from the existing data caches. The canonical key is
@@ -33,12 +33,34 @@ export const resolveSeriesSlug = cache(async (slugOrId: string): Promise<SeriesS
   );
 });
 
+/**
+ * JEL code → human name namer, shared by `getJelSlugIndex` and page renders so a
+ * chip and the route it points to derive the same slug. Exposed as an async
+ * lookup (not a sync helper) so every caller awaits the same cached index.
+ */
+export const getJelSlugNamer = cache(async (): Promise<(code: string) => string | null> => {
+  const descriptions = await getJelDescriptions();
+  return createJelNamer(descriptions);
+});
+
 export type JelSlugRow = { code: string; name: string | null; slug: string };
 
-/** Every level-1/level-2 JEL code with its slug and human name. */
+/** Build the canonical row (code, human name, slug) for a code. */
+async function jelSlugRow(code: string): Promise<JelSlugRow> {
+  const nameFor = await getJelSlugNamer();
+  const name = nameFor(code);
+  return { code, name, slug: jelSlug(code, name) };
+}
+
+/**
+ * Every JEL code a slug can resolve to. The global baseline is the widest
+ * source (every letter and every level-2 code with papers), but it is not the
+ * taxonomy: a slug for a known taxonomy code that the baseline omits (e.g. C15)
+ * must still resolve. Callers pass the code parsed from the request so it can be
+ * validated against the description taxonomy.
+ */
 export const getJelSlugIndex = cache(async (): Promise<JelSlugRow[]> => {
-  const [baseline, descriptions] = await Promise.all([getJelBaseline(), getJelDescriptions()]);
-  const nameFor = createJelNamer(descriptions);
+  const [baseline, nameFor] = await Promise.all([getJelBaseline(), getJelSlugNamer()]);
   const seen = new Set<string>();
   const rows: JelSlugRow[] = [];
   for (const row of baseline) {
@@ -51,13 +73,25 @@ export const getJelSlugIndex = cache(async (): Promise<JelSlugRow[]> => {
   return rows;
 });
 
-/** Resolve a JEL slug (or a bare code) to the canonical row. */
+/**
+ * Resolve a JEL slug (or a bare code) to the canonical row. Unknown slugs fall
+ * back to the code in their leading token when the taxonomy knows that code, so
+ * a live page whose code the baseline missed (papers but no baseline row) wins
+ * over 404ing. Rendering still gates on live counts, so bogus slugs stay 404.
+ */
 export const resolveJelSlug = cache(async (slugOrCode: string): Promise<JelSlugRow | null> => {
   const key = decodeURIComponent(slugOrCode).toLowerCase();
   const rows = await getJelSlugIndex();
-  return (
+  const hit =
     rows.find((row) => row.slug === key) ??
-    rows.find((row) => row.code.toLowerCase() === key) ??
-    null
-  );
+    rows.find((row) => row.code.toLowerCase() === key);
+  if (hit) return hit;
+
+  const parsed = parseJelSlug(slugOrCode);
+  if (!parsed) return null;
+  // A bare level-2 code like "c1" must not stand in for the verbosely-named C1
+  // slug; only an otherwise-unmatched code (e.g. "c15") is recovered here.
+  if (parsed.length === 2 && key === parsed.toLowerCase()) return null;
+  const nameFor = await getJelSlugNamer();
+  return nameFor(parsed) ? jelSlugRow(parsed) : null;
 });

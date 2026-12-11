@@ -1011,3 +1011,44 @@ with no deadline or series-hub surfaces and no indexation threshold.
 - Slug↔id resolution is built from the existing `series`/JEL caches (`lib/slugs.ts`); no new
   tables. Adding a new indexable page type means adding a sitemap child + a threshold.
 
+
+## ADR-034 — Add EWFS 2026 and revive IRMC 2026 from real programmes; re-extract SNB-FRB-BIS 2025
+
+**Status:** accepted (2026-12-11) **[owner]**
+
+**Context.** ADR-027 retired IRMC 2026 as removed/`gone`; the European Winter Finance
+Summit (EWFS) had only a placeholder. Both now publish real programmes: EWFS as a static
+HTML timetable and IRMC as a landscape-A4 PDF with a plenary schedule plus parallel
+tables (A–D), posters and per-paper discussants. The SNB-FRB-BIS GRUV 2025 edition had
+an outdated paper count (12) against the archived programme (11).
+
+**Decision.**
+- **EWFS 2026** (`ewfs-2026`): scrape the static timetable with a dedicated parser in
+  `extract/program_suite.py` (`parse_ewfs`). A session is `Session N - <theme>. Chair:
+  Name (Inst)`; papers are the bold linked title plus presenter and optional discussant
+  (`Name (Inst)`). Logistics rows (registration, coffee, dinner) are dropped. Result: 6
+  sessions, 13 papers.
+- **IRMC 2026** (`irmc-2026`) revived from `gone`: new PDF extractor `extract/irmc_pdf.py`
+  reads the archived programme offline. It recovers the three plenary/keynote blocks
+  (including talks printed in the tabular page footers), the A–D parallel sessions with
+  per-column chairs and times, per-paper discussants, and the poster session (wrapped
+  title/author lines merged on the closing `)`). Result: 28 sessions, 89 papers, 0
+  validation errors. The `gone` status in `legacy` is overridden by re-registering the
+  archived PDF and persisting a validated document (full `make stage1-load` then
+  `extract.cli`).
+- **SNB-FRB-BIS GRUV 2025** re-extracted from the archived programme PDF via
+  `parse_snbgruv`: 7 sessions, 11 papers (down from the frozen 12), consistent with the
+  11 rows in the programme.
+- `tests/fixtures/extraction_minimums.yaml` gains `ewfs-2026: 13` and `irmc-2026: 89`;
+  the dataset, registry and affiliation baselines are refreshed for the two added
+  editions and the SNB recount.
+
+**Consequences.**
+- The served corpus grows to 64 published editions (from 62); `/conferences/irmc-2026`
+  and `/conferences/ewfs-2026` now render real programmes while the existing 404/noindex
+  thin-content guards still apply until paper thresholds are met.
+- IRMC 2027's CFP submission deadline is recorded as 2026-12-11 in the registry (the
+  deadline store is registry-only, not an `edition` column).
+
+
+

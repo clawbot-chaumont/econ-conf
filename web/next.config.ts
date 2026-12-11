@@ -1,17 +1,17 @@
 import type { NextConfig } from "next";
 
-// Content pages read `searchParams`, so they render dynamically (no ISR
-// `s-maxage`). Their data is already cached per filter tuple via
-// `unstable_cache`, but the rendered HTML still reaches the origin on every
-// request. These rules put the *rendered page* in Vercel's CDN cache with a
-// short TTL plus a long stale-while-revalidate window, so repeated and
-// bot-driven loads are answered at the edge. Vercel keys the cache on the full
-// URL (including the query string), so each filter/pagination variant is cached
-// separately and never served to a different view.
+// Content pages mostly render dynamically, but their underlying data is cached
+// per filter tuple via `unstable_cache` / ISR. These rules put the *rendered
+// page* in Vercel's CDN cache so repeated and bot-driven loads are answered at
+// the edge without reaching the origin. Published conference editions barely
+// change, so their s-maxage is long with a very long stale-while-revalidate
+// window; new data is picked up via revalidateTag("conference-pages").
 //
 // `Vercel-CDN-Cache-Control` is edge-only: it overrides Next's `no-store` for
 // the CDN without forcing browsers to cache, and is not forwarded downstream.
-const EDGE_CACHE = "public, s-maxage=300, stale-while-revalidate=86400";
+// Vercel keys the cache on the full URL, so each variant is cached separately.
+const EDGE_CACHE = "public, s-maxage=3600, stale-while-revalidate=604800";
+const EDGE_CACHE_IMMUTABLE = "public, s-maxage=86400, stale-while-revalidate=604800";
 
 const EDGE_CACHED_PATHS = [
   "/conferences",
@@ -21,6 +21,9 @@ const EDGE_CACHED_PATHS = [
   "/jel/:code",
   "/author/:name",
 ];
+
+// Series hubs and edition pages are the most-visited conference surfaces.
+const EDGE_CACHED_EDITION_PATHS = ["/conferences/:series", "/conferences/:series/:year"];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -36,6 +39,10 @@ const nextConfig: NextConfig = {
       ...EDGE_CACHED_PATHS.map((source) => ({
         source,
         headers: [{ key: "Vercel-CDN-Cache-Control", value: EDGE_CACHE }],
+      })),
+      ...EDGE_CACHED_EDITION_PATHS.map((source) => ({
+        source,
+        headers: [{ key: "Vercel-CDN-Cache-Control", value: EDGE_CACHE_IMMUTABLE }],
       })),
       {
         source: "/api/suggest",

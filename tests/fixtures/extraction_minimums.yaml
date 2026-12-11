@@ -14,7 +14,11 @@
 minimums:
   3cmfi-2026: 94
   acmfr-2026: 7
+  aea-2023: 2275
+  aea-2024: 2163
+  aea-2025: 2235
   aea-2026: 2192
+  aea-2027: 2263
   afa-2026: 364
   affi-2026: 127
   afse-2026: 129
@@ -33,6 +37,7 @@ minimums:
   des-2026: 45
   dnbarc-2026: 13
   ec2-2025: 47
+  ec2-2026: 47
   ecbarc-2026: 7
   ecbforum-2026: 10
   eea-2026: 787
@@ -40,6 +45,7 @@ minimums:
   efa-2026: 243
   essim-2025: 31
   essim-2026: 33
+  ewfs-2026: 13
   freda-2027: 10
   gdre-2026: 65
   gfa-2026: 95
@@ -47,6 +53,7 @@ minimums:
   iaae-2026: 505
   icmaif-2026: 196
   ifabs-2026: 206
+  irmc-2026: 89
   isf-2025: 346
   isf-2026: 258
   iwhw-2026: 35

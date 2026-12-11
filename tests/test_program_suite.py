@@ -59,24 +59,34 @@ def test_ec2_minimal_plenary_and_poster():
         "Xiaoxia Shi,",
         "“Generative Learning of Partially Identified Treatment Effects”",
         "Poster presenters (Friday)",
-        "Friday, December 11 · 12:40–14:10",
+        "Friday, December 11 · 12:40–14:10 · During lunch",
         "Gevorg Khandamiryan,",
         "“Adaptive Estimation of Aggregated Values”",
+        "Plenary sessions V-VIII (Saturday)",
+        "9:00–10:30",
+        "Plenary V",
+        "Michael Jansson,",
+        "“Average Treatment Effects for Exchangeable Random Arrays”, Keynote speaker",
     ]
-    conf = {
-        **CONFERENCES["ec2-2025"],
-        "start_date": "2026-12-11",
-        "end_date": "2026-12-12",
-    }
-    sessions = parse_ec2(conf, lines)
+    sessions = parse_ec2(CONFERENCES["ec2-2026"], lines)
     assert [session.title for session in sessions] == [
         "Plenary I",
         "Poster Session (Friday)",
+        "Plenary V",
+    ]
+    assert [session.day for session in sessions] == [
+        "2026-12-11",
+        "2026-12-11",
+        "2026-12-12",
     ]
     assert sessions[0].chair is not None
     assert sessions[0].papers[0].title.startswith("Generative Learning")
     assert [a.name for a in sessions[0].papers[0].authors] == ["Xiaoxia Shi"]
-    assert sessions[1].papers[0].authors[0].name == "Gevorg Khandamiryan"
+    poster = sessions[1].papers[0]
+    assert poster.authors[0].name == "Gevorg Khandamiryan"
+    # Poster slot comes from the session line, not the later keynote time.
+    assert (poster.start, poster.end) == ("12:40", "14:10")
+    assert sessions[2].papers[0].title.startswith("Average Treatment Effects")
 
 
 def test_ec2_2025_timed_paper_poster_and_lecture():

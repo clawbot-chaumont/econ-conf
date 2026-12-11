@@ -1,14 +1,18 @@
 import Link from "next/link";
-import { fmtDate } from "@/lib/format";
+import { fmtDate, fmtDateRange } from "@/lib/format";
+import { editionLifecycle, relativeDays } from "@/lib/edition-status";
 import type { Edition, NextOpenCfp, PreviousEdition } from "@/lib/types";
 
 /**
  * Call-for-Papers strip, shown on every edition.
  *
+ * - A past edition (the conference already happened) shows a quiet "Past
+ *   edition" note with its dates — never a CFP countdown.
  * - An open call (a future deadline in the series, or one that closed within
  *   the last three days) becomes a prominent editorial notice with an emerald
  *   left rule, the target edition, the deadline and a relative countdown.
- * - Otherwise a single quiet metadata line reports the closed or unknown CFP.
+ * - A CFP that closed but an event still ahead reports "Conference in …".
+ * - Otherwise a single quiet line reports the unknown call.
  */
 export function CfpNotice({
   edition,
@@ -20,6 +24,29 @@ export function CfpNotice({
   previous: PreviousEdition | null;
 }) {
   const viewingPast = nextOpen ? nextOpen.edition_id !== edition.edition_id : false;
+  const lifecycle = editionLifecycle(edition);
+
+  // Past editions: state plainly that it already happened; no CFP framing.
+  if (lifecycle.kind === "past") {
+    const when = edition.start_date
+      ? fmtDateRange(edition.start_date, edition.end_date)
+      : "a previous cycle";
+    return (
+      <p className="border-l-[3px] border-stone-line py-1 pl-3 text-sm text-muted">
+        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink">
+          Past edition{" "}
+        </span>
+        <span className="metric text-ink">
+          {`This edition took place ${when}${
+            [edition.city, edition.country].filter(Boolean).length
+              ? ` in ${[edition.city, edition.country].filter(Boolean).join(", ")}`
+              : ""
+          }.`}
+        </span>
+        {edition.host_institution ? <span className="text-muted">{" "}Hosted by {edition.host_institution.trim()}.</span> : null}
+      </p>
+    );
+  }
 
   if (nextOpen && nextOpen.cfp_deadline) {
     const days = nextOpen.days_left ?? 0;
@@ -59,23 +86,41 @@ export function CfpNotice({
     );
   }
 
-  // No open CFP: a single quiet line, never a large empty box.
-  const closed = edition.cfp_deadline && edition.cfp_status !== "tba" ? edition.cfp_deadline : null;
-  const text = closed
-    ? `${edition.year} CFP closed ${fmtDate(closed)}`
-    : previous?.cfp_deadline
-      ? `Next CFP: TBA — the ${previous.year} call closed ${fmtDate(previous.cfp_deadline)}`
-      : "Next CFP: TBA — historically announced in the months before the event";
+  // CFP closed (or absent) but the conference is still ahead.
+  if (lifecycle.kind === "conference-upcoming") {
+    const when = edition.start_date
+      ? fmtDateRange(edition.start_date, edition.end_date)
+      : null;
+    return (
+      <p className="text-sm text-muted">
+        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
+          Call for papers{" "}
+        </span>
+        <span className="metric text-ink">
+          Submissions closed
+          {when ? ` — the conference takes place ${when}` : ""}
+          {edition.start_date ? ` (in ${relativeDays(lifecycle.days)})` : ""}.
+        </span>
+      </p>
+    );
+  }
 
+  // No dates on record: a neutral line, never the "historically announced…" text.
   return (
     <p className="text-sm text-muted">
       <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
         Call for papers{" "}
       </span>
-      <span className="metric text-ink">{text}</span>
+      <span className="metric text-ink">
+        Dates to be announced.
+        {previous?.cfp_deadline
+          ? ` The ${previous.year} call closed ${fmtDate(previous.cfp_deadline)}.`
+          : ""}
+      </span>
     </p>
   );
 }
+
 
 function countdownWords(days: number): string {
   if (days < 0) return `closed ${Math.abs(days)} day${Math.abs(days) === 1 ? "" : "s"} ago`;

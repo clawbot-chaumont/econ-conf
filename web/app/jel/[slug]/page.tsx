@@ -27,7 +27,8 @@ import {
 } from "@/components/ui";
 import { ogImage } from "@/lib/og";
 import { canonicalUrl } from "@/lib/urls";
-import { resolveJelSlug } from "@/lib/slugs";
+import { resolveJelSlug, getJelSlugNamer } from "@/lib/slugs";
+import { jelSlug } from "@/lib/slug";
 import { JsonLd, graph } from "@/components/JsonLd";
 import { breadcrumbList, dataset, isJelIndexable, itemList, jelDefinedTerm } from "@/lib/seo";
 
@@ -54,7 +55,11 @@ export async function generateMetadata({
 
   const descriptions = await getJelDescriptions();
   const name = createJelNamer(descriptions)(row.code) ?? row.name ?? null;
-  const url = canonicalUrl(`/jel/${row.slug}`);
+  // Canonical URL must be the exact slug this request arrived on. The index only
+  // carries codes observed in the global baseline, so for a code with papers but
+  // no baseline row (e.g. C15) `row` is the verbose parent; echoing the request
+  // slug keeps metadata from pointing a live page at its parent.
+  const url = canonicalUrl(`/jel/${decodeURIComponent(slug).toLowerCase()}`);
   const title = name
     ? `JEL ${row.code} · ${name} — conferences and papers`
     : `JEL ${row.code} — conferences and papers`;
@@ -115,6 +120,10 @@ export default async function JelPage({
 
   const rawSub = sp.sub ? normalizeJel(sp.sub) : null;
   const sub = rawSub && rawSub.length > pathCode.length && rawSub.startsWith(pathCode) ? rawSub : null;
+  // A `sub` that does not extend this code is stale (old query-string URLs) or
+  // malformed. Rendering the parent while the URL still says `?sub=C0` is what
+  // made a drill-down look like a no-op; resolve it instead of silently dropping.
+  if (rawSub && !sub) notFound();
   const selected = sub ?? pathCode;
   const metric = sp.metric === "share" ? "share" : "count";
   const includeSmall = sp.small === "1";
@@ -155,12 +164,26 @@ export default async function JelPage({
     ]);
 
   const nameFor = createJelNamer(descriptions);
+  // Slug for a child code, derived from the same taxonomy the /jel/[slug] route
+  // resolves against, so a chip lands directly on the canonical sub-field page
+  // instead of a `?sub=` query on this route.
+  const slugNamer = await getJelSlugNamer();
+  const subSlug = (code: string) => jelSlug(code, slugNamer(code));
 
   const level1 = pathCode.slice(0, 1);
   const level1Name = nameFor(level1);
   const selectedName = nameFor(selected);
 
-  const conferencesWithPapers = allConferencesRaw.filter((row) => row.papers > 0);
+  // get_jel_conferences returns one row per series (its latest edition with
+  // matches). Dedupe by series defensively so a not-yet-migrated RPC (or a
+  // stale cache) can never render two editions of the same conference.
+  const conferencesWithPapers = (() => {
+    const bySeries = new Map<string, JelConferenceRow>();
+    for (const row of allConferencesRaw) {
+      if (row.papers > 0 && !bySeries.has(row.series_id)) bySeries.set(row.series_id, row);
+    }
+    return [...bySeries.values()];
+  })();
   const totalPapers = papers.length ? Number(papers[0].total) : 0;
 
   const jelInstitutions = allInstitutions.slice(0, 15);
@@ -216,7 +239,7 @@ export default async function JelPage({
     value: metric === "share" ? row.share ?? 0 : row.papers,
     formattedValue: `${row.papers.toLocaleString()} / ${row.program_papers.toLocaleString()} (${pct(row.share)})`,
     href: pageHref({ conference: row.edition_id }),
-    tooltip: `${row.name} ${row.year} · ${row.papers.toLocaleString()} of ${row.program_papers.toLocaleString()} papers (${pct(row.share)})`,
+    tooltip: `${row.name} ${row.year} (latest edition) · ${row.papers.toLocaleString()} of ${row.program_papers.toLocaleString()} papers (${pct(row.share)})`,
   }));
 
   const activeFilters: ActiveFilter[] = selectedConference
@@ -259,7 +282,7 @@ export default async function JelPage({
   const openDeadlines = await getDeadlines(resolved.code, false, 500);
   const summarySentence = `${
     selectedName ? `${selectedName} (${selected})` : `JEL ${selected}`
-  } is covered by ${totalPapers.toLocaleString()} papers across ${conferencesWithPapers.length.toLocaleString()} conference editions and ${allInstitutions.length.toLocaleString()} institutions on Econ WIP.${
+  } is covered by ${totalPapers.toLocaleString()} papers across ${conferencesWithPapers.length.toLocaleString()} conference series and ${allInstitutions.length.toLocaleString()} institutions on Econ WIP.${
     openDeadlines.length ? ` ${openDeadlines.length} open call${openDeadlines.length === 1 ? "" : "s"} for papers currently tag ${resolved.code}.` : ""
   }`;
   const jsonLd = graph([
@@ -306,9 +329,19 @@ export default async function JelPage({
                     : [selected.slice(0, 1), selected.slice(0, 2), selected];
               return hierarchy.map((crumb, index) => {
                 const crumbName = nameFor(crumb);
+                const isLast = index === hierarchy.length - 1;
+                // Ancestors go to their canonical page (the parent field's own
+                // slug); the current code links back to this URL's sub-field view.
+                const href = isLast
+                  ? sub
+                    ? `/jel/${resolved.slug}?sub=${selected}`
+                    : undefined
+                  : crumb === pathCode
+                    ? `/jel/${resolved.slug}`
+                    : `/jel/${subSlug(crumb)}`;
                 return {
                   label: `${crumb}${crumbName ? ` · ${crumbName}` : ""}`,
-                  href: index === hierarchy.length - 1 ? undefined : `/jel/${crumb}`,
+                  href,
                 };
               });
             })(),
@@ -317,7 +350,10 @@ export default async function JelPage({
 
         <div className="flex flex-wrap items-center gap-2">
           {pathCode !== selected ? (
-            <Chip href={pageHref({ sub: undefined, conference: undefined })} title={`Back to ${pathCode}`}>
+            <Chip
+              href={`/jel/${subSlug(pathCode)}`}
+              title={`Back to ${pathCode}`}
+            >
               {pathCode} <span aria-hidden>×</span>
             </Chip>
           ) : null}
@@ -346,7 +382,7 @@ export default async function JelPage({
         <dl className="grid grid-cols-2 border-y border-stone-line sm:grid-cols-3 sm:divide-x sm:divide-stone-line">
           {[
             { label: "Papers", value: totalPapers, unit: "tagged" },
-            { label: "Conferences", value: conferencesWithPapers.length, unit: "editions" },
+            { label: "Conferences", value: conferencesWithPapers.length, unit: "series" },
             { label: "Institutions", value: jelInstitutions.length, unit: "presenting" },
           ].map((cell, index) => (
             <div
@@ -376,8 +412,8 @@ export default async function JelPage({
               const active = row.code === selected;
               const subName = nameFor(row.code);
               const href = active
-                ? pageHref({ sub: undefined, conference: undefined })
-                : pageHref({ sub: row.code, conference: undefined });
+                ? `/jel/${subSlug(pathCode)}`
+                : `/jel/${subSlug(row.code)}`;
               return (
                 <Chip
                   key={row.code}

@@ -2,13 +2,18 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { resolveSeriesSlug, getSeriesSlugIndex } from "@/lib/slugs";
 import { getSeriesHub } from "@/lib/data";
-import { isJelCode, normalizeJel } from "@/lib/jel";
 import {
   renderConferenceEdition,
   conferenceEditionMetadata,
 } from "@/components/ConferenceEditionView";
 
-export const revalidate = 600;
+/**
+ * Published programmes are effectively immutable; a long ISR window keeps the
+ * rendered HTML on the CDN/incremental cache instead of re-rendering it every
+ * 10 minutes. New data reaches visitors via `revalidateTag("conference-pages")`
+ * (callable from the collector) or after this window elapses.
+ */
+export const revalidate = 604800;
 
 // slug -> series row is stable; edition discovery reads the series hub once.
 async function resolveEdition(seriesSlug: string, yearStr: string) {
@@ -43,21 +48,26 @@ export async function generateMetadata({
   return conferenceEditionMetadata(resolved.edition.edition_id, `/conferences/${resolved.series.slug}/${year}`);
 }
 
+/**
+ * NOTE: this route deliberately does NOT read `searchParams`. Doing so forced
+ * the whole page to render dynamically with `Cache-Control: no-store`, so the
+ * CDN could never answer it and every visitor hit the origin. The only query
+ * param used here is `?jel=`, which now seeds the client-side programme filter
+ * from the URL after hydration (see ProgrammeExplorer). That keeps a single
+ * canonical, cacheable HTML response per edition while sharing still works.
+ */
 export default async function SeriesEditionPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ series: string; year: string }>;
-  searchParams: Promise<{ jel?: string }>;
 }) {
-  const [{ series: seriesSlug, year }, sp] = await Promise.all([params, searchParams]);
+  const { series: seriesSlug, year } = await params;
   const resolved = await resolveEdition(seriesSlug, year);
   if (!resolved) notFound();
-  const jelFilter = sp.jel && isJelCode(sp.jel) ? normalizeJel(sp.jel) : null;
 
   return renderConferenceEdition({
     editionId: resolved.edition.edition_id,
-    jelFilter,
+    jelFilter: null,
     hrefForEdition: await hrefMap(),
   });
 }

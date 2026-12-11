@@ -32,23 +32,29 @@
 #   changes.
 # See docs/decisions.md ADR-012: this detects accidental dataset changes; it is
 # not a quality target and must never be edited to make a test pass.
-published_editions: 62
+# Updated 2026-12-11: EWFS 2026 and IRMC 2026 added as published editions
+#   (extract/program_suite.py and extract/irmc_pdf.py); SNB-FRB-BIS GRUV 2025
+#   re-extracted from the archived programme (11 papers). Deliberate additions,
+#   not accidental dataset changes.
+# See docs/decisions.md ADR-012: this detects accidental dataset changes; it is
+# not a quality target and must never be edited to make a test pass.
+published_editions: 64
 empty_editions:
 - efa2026
 - essfm2026
 - sea2026
 totals:
-  sessions: 2676
-  papers: 10388
-  participants: 19531
-  empty_sessions: 189
-  papers_without_authors: 478
+  sessions: 2683
+  papers: 10391
+  participants: 19508
+  empty_sessions: 184
+  papers_without_authors: 333
   papers_without_title: 0
   participants_without_name: 0
-  participants_without_institution: 1705
-  participants_two_affiliations: 2278
-  participants_multi_affiliation: 3130
-  duplicate_person_ids: 5
+  participants_without_institution: 1485
+  participants_two_affiliations: 2282
+  participants_multi_affiliation: 3135
+  duplicate_person_ids: 3
 pilots:
   authors_in_at_least_two_conferences: 59
   authors_in_all_three_conferences: 0

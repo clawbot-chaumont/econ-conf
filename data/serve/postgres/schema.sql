@@ -504,9 +504,9 @@ LEFT JOIN institution i ON i.institution_id = pi.institution_id
 GROUP BY e.edition_id;
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS mv_conference_top_institutions AS
-SELECT edition_id, institution_id, canonical_name, papers, share FROM (
+SELECT edition_id, institution_id, canonical_name, country, papers, share FROM (
     SELECT
-        f.edition_id, pi.institution_id, i.canonical_name,
+        f.edition_id, pi.institution_id, i.canonical_name, i.country,
         COUNT(DISTINCT f.paper_id) AS papers,
         ROUND(COUNT(DISTINCT f.paper_id)::numeric /
               NULLIF(SUM(COUNT(DISTINCT f.paper_id)) OVER (PARTITION BY f.edition_id), 0), 6)
@@ -516,7 +516,7 @@ SELECT edition_id, institution_id, canonical_name, papers, share FROM (
     FROM mv_paper_facts f
     JOIN mv_paper_institutions pi ON pi.paper_id = f.paper_id
     JOIN institution i ON i.institution_id = pi.institution_id
-    GROUP BY f.edition_id, pi.institution_id, i.canonical_name
+    GROUP BY f.edition_id, pi.institution_id, i.canonical_name, i.country
 ) ranked WHERE rank <= 15;
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS mv_conference_jel_profile AS

@@ -28,7 +28,7 @@ export function slugify(value: string): string {
 export function jelSlug(code: string, name?: string | null): string {
   const base = code.trim().toLowerCase();
   if (!name) return base;
-  const suffix = slugify(name).slice(0, STOPWORD_MAX).replace(/-+$/g, "");
+  const suffix = slugify(name).slice(0, STOPWORD_MAX).replace(/[^a-z0-9]+$/g, "");
   return suffix ? `${base}-${suffix}` : base;
 }
 

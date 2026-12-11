@@ -11,7 +11,6 @@ import {
   getInstitutionSeriesCounts,
   getJelDescriptions,
   getSeriesIndex,
-  getSeriesLatestEditions,
 } from "@/lib/data";
 import { getSeriesSlugIndex } from "@/lib/slugs";
 import { institutionKind, kindLabel } from "@/lib/institution";
@@ -138,14 +137,21 @@ export default async function InstitutionPage({
   const compareInst = comparePage?.institution ?? null;
 
   const primarySeriesIds = page.top_conferences.map((row) => row.series_id);
+  // One bar per conference = its latest edition (the editions the chart shows),
+  // so the compare institution is counted over the same editions, not series sums.
+  const primaryEditionIds = page.top_conferences.map((row) => row.edition_id);
 
-  // Resolve each series to its latest edition with a published programme so the
-  // breakdown lists conferences (not editions) and links land on a programme.
+  // Each series resolves to its latest edition with a published programme so
+  // links land on a programme; the bar itself uses top_conferences' edition_id.
   const seriesSlugById = new Map(seriesSlugs.map((row) => [row.series_id, row.slug]));
 
   const compareCountRowsPromise =
     compareInst && primarySeriesIds.length
-      ? getInstitutionSeriesCounts([compareInst.institution_id], primarySeriesIds)
+      ? getInstitutionSeriesCounts(
+          [compareInst.institution_id],
+          primarySeriesIds,
+          primaryEditionIds,
+        )
       : null;
 
   const seriesFullNames = new Map<string, string>();
@@ -233,20 +239,26 @@ export default async function InstitutionPage({
   const venues: RankedBarItem[] = page.top_conferences.map((row) => {
     const comparePapers = compareCounts.get(`${compareInst?.institution_id}:${row.series_id}`) ?? 0;
     const fullName = seriesName(row.series_id);
-    const valueLabel = `${row.papers.toLocaleString()} (${pct(row.share_of_institution)})`;
-    const compareValueLabel = compareTotalPapers
-      ? `${comparePapers.toLocaleString()} (${pct(comparePapers / compareTotalPapers)})`
-      : comparePapers.toLocaleString();
+    // Bar = papers in the conference's latest edition; % is of the institution's
+    // total papers across all editions (matches the "Papers presented" KPI).
+    const share = inst.papers ? row.papers / inst.papers : 0;
+    const compareShare = compareTotalPapers ? comparePapers / compareTotalPapers : 0;
+    const valueLabel = `${row.papers.toLocaleString()} (${pct(share)})`;
+    const compareValueLabel = `${comparePapers.toLocaleString()} (${pct(compareShare)})`;
     const compareLabel = compareInst
       ? `vs ${compareInst.canonical_name}: ${compareValueLabel}`
       : undefined;
     return {
       id: row.series_id,
-      label: fullName,
+      label: `${fullName} ${row.year}`,
       value: row.papers,
       formattedValue: valueLabel,
-      href: `/conferences/${seriesSlugById.get(row.series_id) ?? row.series_id}`,
-      tooltip: compareLabel ? `${fullName} · ${valueLabel} · ${compareLabel}` : `${fullName} · ${valueLabel}`,
+      href: row.edition_id
+        ? `/conference/${row.edition_id}`
+        : `/conferences/${seriesSlugById.get(row.series_id) ?? row.series_id}`,
+      tooltip: `${fullName} ${row.year} (latest edition) · ${row.papers.toLocaleString()} of ${inst.papers.toLocaleString()} papers (${pct(share)})${
+        compareLabel ? ` · ${compareLabel}` : ""
+      }`,
       compare: compareInst ? { value: comparePapers, formattedValue: compareValueLabel } : undefined,
     };
   });
@@ -299,7 +311,7 @@ export default async function InstitutionPage({
   )];
   const summarySentence = [
     `${inst.canonical_name} has presented ${inst.papers.toLocaleString()} papers across ${inst.editions.toLocaleString()} conference editions in ${inst.conferences.toLocaleString()} series recorded on Econ WIP.`,
-    topConference ? `Its strongest venue is ${seriesName(topConference.series_id)}.` : "",
+    topConference ? `Its strongest venue is ${seriesName(topConference.series_id)} (latest edition).` : "",
     knowsAbout.length ? `Main research topics: ${knowsAbout.slice(0, 3).join(", ")}.` : "",
   ].join(" ");
 
@@ -323,8 +335,12 @@ export default async function InstitutionPage({
             items: page.top_conferences.slice(0, 10).map((row) => {
               const slug = seriesSlugById.get(row.series_id);
               return {
-                name: seriesName(row.series_id),
-                url: slug ? `${siteUrl()}/conferences/${slug}` : undefined,
+                name: `${seriesName(row.series_id)} ${row.year}`,
+                url: row.edition_id
+                  ? `${siteUrl()}/conference/${row.edition_id}`
+                  : slug
+                    ? `${siteUrl()}/conferences/${slug}`
+                    : undefined,
                 count: row.papers,
               };
             }),
@@ -419,7 +435,7 @@ export default async function InstitutionPage({
         left={
           <RankedBarList
             title={`Where ${inst.canonical_name} economists present most`}
-            subtitle="Top venues"
+            subtitle="Top venues, latest edition"
             metricLabel="papers · share"
             items={venues}
             scaleMode="max"

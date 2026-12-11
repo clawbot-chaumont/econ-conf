@@ -5,7 +5,7 @@ Vision and done criteria are in `PROJECT_GOAL.md`; commands and rules are in
 `CLAUDE.md`; technical detail is in `docs/spec.md`. Do not duplicate this status in
 those files.
 
-**Updated:** 2026-12-07. **Current phase:** Stage 2 complete; production serving bundle
+**Updated:** 2026-12-11. **Current phase:** Stage 2 complete; production serving bundle
 built; integrity/final gates and owner pilot feedback.
 
 ## Current snapshot
@@ -92,6 +92,43 @@ are contract-quality improvements, not missing editions.
 
 ## Recently completed
 
+- [x] Conference Wrapped share card + Share Kit for edition pages. Added
+      `get_conference_wrapped(p_series, p_year)` (migration `0047`) returning
+      `meta`/`summary`/`top_institutions`/`top_topics` with ISO2 flags and relative
+      topic shares; a `wrapped-card` Edge Function (satori + `@resvg/wasm`, 900×600)
+      with TTF fonts and pre-fetched flag PNGs, `s-maxage=86400` + `?v=<last_updated>`
+      busting; and a "Share snapshot" modal on `/conferences/[series]/[year]` (live
+      preview, Download/Copy image, X/Bluesky/LinkedIn copy tabs, editable organizer
+      handle, alt text). Verified render against real Postgres (pglite) and the modal
+      end-to-end in-browser on `pdfm/2026`. **Deployed to production** (project
+      `weyuadbzizjiqolgzprc`): migration `0047` applied via the Management API and
+      `wrapped-card` deployed via the CLI; the live endpoint returns a 900×600 PNG and the
+      edition page now uses it as `og:image` / `twitter:image`. (Remote DB uses a
+      timestamped migration history, so apply future DDL out-of-band — see `docs/serve.md`.)
+
+- [x] AEA/ASSA 2023-2025 (`aea-2023`, `aea-2024`, `aea-2025`): collected the archived
+      `/conference/<year>/program` pages with the shared `collect.aea` collector (handles
+      both `/program/<id>` and `/preliminary/<id>` detail links) and extracted with
+      `extract.aea`: 2,275 / 2,163 / 2,235 papers; synchronization sessions dated
+      Jan 6-8 2023, Jan 5-7 2024, Jan 3-5 2025. Affiliations normalized to ROR (29 new
+      alias fixes, ambiguous acronyms documented in review). All papers are now
+      JEL-classified (`pplx-decider-v1.3`, program-JEL hints harvested): 2,275 / 2,163 /
+      2,235 of their papers. Also repaired a stale `aea-2026` extraction (missing start
+      times and abstracts) by re-extracting from the current raw archive, re-classifying
+      its 2,192 papers, and corrected the 2026/2027 meeting start dates to Jan 2 (the
+      actual poster/event day) in the registry.
+- [x] AFA 2027 (`afa-2027`): set `program_url` to the AFA management full schedule
+      (`conference-link.php?p=full-schedule`), captured 86 pages (full schedule, 20
+      special sessions, paper/poster session pages) via `collect.program`; edition now
+      `collected`. Remaining: write an offline extractor for the AFA management pages
+      (sessions, chairs, papers, authors, discussants) and move to `extracted`.
+- [x] AEA/ASSA 2027 (`aea-2027`): captured the preliminary program via a new
+      `collect.aea` collector (CSRF-authenticated Ajax listing + 628 archived session
+      pages) and the `extract.aea` offline extractor: 472 sessions, 2,263 papers, 5,449
+      author rows (all with an institution), 2,252 abstracts. Normalized affiliations
+      to ROR (60+ new alias fixes; 7 ambiguous acronyms documented in review), then
+      JEL-classified all 2,263 papers (`pplx-decider-v1.3`, program-JEL hints harvested
+      from poster pages). Export and serving bundle rebuilt.
 - [x] ADR-030: production serving bundle — `serve/` emits PostgreSQL DDL/COPY,
       pre-computed JSON and static HTML; added `make serve-build` / `serve-check`.
 - [x] Closed all JEL gaps with the Perplexity model: the 17 artefact rows are now
@@ -111,6 +148,12 @@ are contract-quality improvements, not missing editions.
       (4 sessions, 11 papers). Added parsers, minimums and DB persistence.
 - [x] Marked IRMC terminal `gone` (`removed`) with the 2027 call-for-papers page as
       evidence; the 2026 paper program is no longer on the live site.
+- [x] Revived IRMC 2026 from its archived landscape-A4 programme PDF
+      (`extract/irmc_pdf.py`): 28 sessions, 89 papers (plenaries, parallel A–D,
+      posters, discussants), 0 validation errors; status is `extracted` again.
+- [x] Added EWFS 2026 from the static timetable (`parse_ewfs`): 6 sessions, 13 papers.
+- [x] Re-extracted SNB-FRB-BIS GRUV 2025 from the archived PDF: 11 papers (was 12).
+      Recorded IRMC 2027 CFP submission deadline `2026-12-11`. ADR-034.
 - [x] Captured RES 2026 from the public Oxford Abstracts GraphQL program: 137
       sessions, 364 session-paper links, 734 participants and 755 affiliated author
       rows. Added `extract.oxford_abstracts`, minimum 363 and ADR-028.

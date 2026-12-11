@@ -207,6 +207,7 @@ matches the rest of the corpus.
 python -m extract.program_suite --all
 python -m extract.program_suite --edition bde-2026
 python -m extract.program_suite --edition ec2-2025
+python -m extract.program_suite --edition ec2-2026
 ```
 
 `tests/test_program_suite.py` replays every archived programme through its parser, so
@@ -214,8 +215,12 @@ the suite is covered end-to-end rather than only through helper units.
 
 Covered editions: `bde-2026`, `cesee-2026`, `cnbw-2026`, `cmrc-2026`,
 `dnbarc-2026`, `ecbforum-2026`, `eep-2026`, `freda-2027`, `sbm-2026`,
-`scficf-2026`, `swcfi-2026`, `gfra-2026`, `nbb-2026`, `suerf-2026`, `ec2-2025`.
-EC2 was empty in 2026; the 2025 Lugano PDF supplies 14 sessions and 47 papers. The
+`scficf-2026`, `swcfi-2026`, `gfra-2026`, `nbb-2026`, `suerf-2026`, `ec2-2025`,
+`ec2-2026`. The 2025 Lugano PDF supplies 14 sessions and 47 papers; the 2026
+Aarhus single-page agenda (plenaries I-VIII, two poster sessions and the named
+lectures) supplies 10 sessions and 47 papers, with no affiliations in the source.
+`ec2-2026` is persisted through the `extract.ec2_html` adapter (`# start` times
+come from the agenda; poster slots use the session line). The
 EEP HTML, SCFICF PDF, SWCFI Google Sites DOM and CMRC timeline are parsed offline; the
 SWCFI/CMRC DOM path preserves words split across Google Sites spans. The command writes
 `data/conferences/<folder>/published/data.json` and

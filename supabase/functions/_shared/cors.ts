@@ -21,6 +21,9 @@ const DEFAULT_ALLOWED_ORIGINS = [
 // per-deploy hash, while still rejecting arbitrary *.vercel.app origins.
 const ALLOWED_ORIGIN_SUFFIXES = ["-fkjdhks-projects.vercel.app"];
 
+// Local dev servers on any port (http://localhost:3000, :3123, 127.0.0.1:…).
+const LOCALHOST_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+
 export function allowedOrigins(): string[] {
   const extra = (Deno.env.get("ALLOWED_ORIGINS") ?? "")
     .split(",")
@@ -32,6 +35,8 @@ export function allowedOrigins(): string[] {
 export function originAllowed(origin: string | null): boolean {
   if (origin === null) return true;
   if (allowedOrigins().includes(origin)) return true;
+  // Any localhost / 127.0.0.1 port (next dev picks whatever port is free).
+  if (LOCALHOST_ORIGIN.test(origin)) return true;
   return ALLOWED_ORIGIN_SUFFIXES.some((suffix) => origin.endsWith(suffix));
 }
 
@@ -42,7 +47,7 @@ export function corsHeadersFor(origin: string | null): Record<string, string> {
       "authorization, x-client-info, apikey, content-type, x-cron-secret",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   };
-  if (origin !== null && allowedOrigins().includes(origin)) {
+  if (origin !== null && originAllowed(origin)) {
     headers["Access-Control-Allow-Origin"] = origin;
   }
   return headers;

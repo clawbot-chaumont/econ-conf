@@ -1,0 +1,1723 @@
+{
+  "conference": {
+    "name": "(EC)^2 Conference",
+    "short_name": "EC2",
+    "year": 2026,
+    "start_date": "2026-12-11",
+    "end_date": "2026-12-12",
+    "location": "Aarhus, Denmark",
+    "conference_id": "ec2-2026"
+  },
+  "scrape_metadata": {
+    "scraped_at": "2026-12-11T09:30:05.284837+00:00",
+    "source_url": "https://econ.au.dk/ace/program",
+    "program_available": true,
+    "program_type": "html_agenda",
+    "errors": [],
+    "pipeline": {
+      "extractor": "extract.program_suite",
+      "extractor_version": "0.1.0",
+      "sessions": 10,
+      "papers": 47,
+      "participants": 52,
+      "affiliation_coverage": 0.0
+    },
+    "validation_errors": []
+  },
+  "sessions": [
+    {
+      "session_title": "Plenary I",
+      "papers": [
+        {
+          "title": "Generative Learning of Partially Identified Treatment Effects",
+          "authors": [
+            "Xiaoxia Shi"
+          ],
+          "author_ids": [
+            "person_42505c2c324c3718e35f"
+          ],
+          "author_institutions": {
+            "Xiaoxia Shi": []
+          },
+          "presenter": "Xiaoxia Shi",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_9092dc971dc39edcf619",
+          "time": "09:00 - 10:30"
+        },
+        {
+          "title": "Treatment Effect Estimation with Noisy Conditioning Variables",
+          "authors": [
+            "Kenichi Nagasawa"
+          ],
+          "author_ids": [
+            "person_db37d2308c7481079604"
+          ],
+          "author_institutions": {
+            "Kenichi Nagasawa": []
+          },
+          "presenter": "Kenichi Nagasawa",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_63ad90fec8a5f9557c84",
+          "time": "09:00 - 10:30"
+        },
+        {
+          "title": "Covariate Balancing and the Equivalence of Weighting and Doubly Robust Estimators of Average Treatment Effects",
+          "authors": [
+            "S. Derya Uysal"
+          ],
+          "author_ids": [
+            "person_690d8638fa81407b684f"
+          ],
+          "author_institutions": {
+            "S. Derya Uysal": []
+          },
+          "presenter": "S. Derya Uysal",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_2c725e0331af4eb3e0a1",
+          "time": "09:00 - 10:30"
+        }
+      ],
+      "chair": "Mikkel Sølvsten",
+      "chair_institutions": [],
+      "date": "2026-12-11",
+      "time": "09:00 - 10:30",
+      "room": null,
+      "venue": null,
+      "session_id": "session_c0c8372ce08edcfac666"
+    },
+    {
+      "session_title": "Plenary II",
+      "papers": [
+        {
+          "title": "Group-Specific Heterogeneity in Short Binary Outcome Panels",
+          "authors": [
+            "Bjoern Hoeppner"
+          ],
+          "author_ids": [
+            "person_312c7197b73654b23c34"
+          ],
+          "author_institutions": {
+            "Bjoern Hoeppner": []
+          },
+          "presenter": "Bjoern Hoeppner",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_8f9b4c7b872af5584444",
+          "time": "11:00 - 12:40"
+        },
+        {
+          "title": "Dynamic Panel Multinomial Logit Models",
+          "authors": [
+            "Bo Honoré"
+          ],
+          "author_ids": [
+            "person_abfd5c04679e0d717faf"
+          ],
+          "author_institutions": {
+            "Bo Honoré": []
+          },
+          "presenter": "Bo Honoré",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_e3e02f44577e97602de4",
+          "time": "11:00 - 12:40"
+        },
+        {
+          "title": "Approximately Parallel Trends: Event Study Inference under Trend Violations",
+          "authors": [
+            "Timo Schenk"
+          ],
+          "author_ids": [
+            "person_f4efff3bed8c9ea4194f"
+          ],
+          "author_institutions": {
+            "Timo Schenk": []
+          },
+          "presenter": "Timo Schenk",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_9e93269096b6af30c23e",
+          "time": "11:00 - 12:40"
+        },
+        {
+          "title": "Heterogeneous Dynamics and Treatment Effects in Staggered Designs without Parallel Trends",
+          "authors": [
+            "Xun Tang"
+          ],
+          "author_ids": [
+            "person_464b1684b4d48b444218"
+          ],
+          "author_institutions": {
+            "Xun Tang": []
+          },
+          "presenter": "Xun Tang",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_4972282ed565228c71e0",
+          "time": "11:00 - 12:40"
+        }
+      ],
+      "chair": "Frank Kleibergen",
+      "chair_institutions": [],
+      "date": "2026-12-11",
+      "time": "11:00 - 12:40",
+      "room": null,
+      "venue": null,
+      "session_id": "session_adca683b003ce728fdb7"
+    },
+    {
+      "session_title": "Plenary III",
+      "papers": [
+        {
+          "title": "A Stochastic Nested Fixed Point Algorithm for Large-Scale BLP Estimation",
+          "authors": [
+            "Youngki Shin"
+          ],
+          "author_ids": [
+            "person_50a7e1888e8511cdbb7f"
+          ],
+          "author_institutions": {
+            "Youngki Shin": []
+          },
+          "presenter": "Youngki Shin",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_15898181e0686f76673f",
+          "time": "14:10 - 15:25"
+        },
+        {
+          "title": "Identification in (Endogenously) Nonlinear SVARs Is Easier Than You Think",
+          "authors": [
+            "James Duffy"
+          ],
+          "author_ids": [
+            "person_706bfa8ad53b2465e626"
+          ],
+          "author_institutions": {
+            "James Duffy": []
+          },
+          "presenter": "James Duffy",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_91f0b54f90139d4cc9a7",
+          "time": "14:10 - 15:25"
+        },
+        {
+          "title": "Instrument Exogeneity in Structural Dynamic Models",
+          "authors": [
+            "Luca Fanelli"
+          ],
+          "author_ids": [
+            "person_cef4cc2942421997e118"
+          ],
+          "author_institutions": {
+            "Luca Fanelli": []
+          },
+          "presenter": "Luca Fanelli",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_7233fc84410e8a2c9aa6",
+          "time": "14:10 - 15:25"
+        }
+      ],
+      "chair": "Vanessa Berenguer-Rico",
+      "chair_institutions": [],
+      "date": "2026-12-11",
+      "time": "14:10 - 15:25",
+      "room": null,
+      "venue": null,
+      "session_id": "session_327da4bf636f43bc52e9"
+    },
+    {
+      "session_title": "Plenary IV",
+      "papers": [
+        {
+          "title": "Robust Estimation and Inference with Given Marginals",
+          "authors": [
+            "Grigory Franguridi"
+          ],
+          "author_ids": [
+            "person_2301c5228e9c6964697a"
+          ],
+          "author_institutions": {
+            "Grigory Franguridi": []
+          },
+          "presenter": "Grigory Franguridi",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_f8751c9db113466dec05",
+          "time": "16:00 - 17:30"
+        },
+        {
+          "title": "Locally Robust Inference with Outcomes Predicted by Machine Learning",
+          "authors": [
+            "Alejandro Puerta-Cuartas"
+          ],
+          "author_ids": [
+            "person_2d8c54073daeb29699ed"
+          ],
+          "author_institutions": {
+            "Alejandro Puerta-Cuartas": []
+          },
+          "presenter": "Alejandro Puerta-Cuartas",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_5ab4361902193cdfe2c3",
+          "time": "16:00 - 17:30"
+        },
+        {
+          "title": "Higher-Order Neyman-Orthogonal Moments",
+          "authors": [
+            "Stephane Bonhomme"
+          ],
+          "author_ids": [
+            "person_9c2ce2175d4ef2e5c650"
+          ],
+          "author_institutions": {
+            "Stephane Bonhomme": []
+          },
+          "presenter": "Stephane Bonhomme",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_278ac49584e56f92514a",
+          "time": "16:00 - 17:30"
+        }
+      ],
+      "chair": "Liyang Sun",
+      "chair_institutions": [],
+      "date": "2026-12-11",
+      "time": "16:00 - 17:30",
+      "room": null,
+      "venue": null,
+      "session_id": "session_7bd513b717f3a6b5773b"
+    },
+    {
+      "session_title": "Poster Session (Friday)",
+      "papers": [
+        {
+          "title": "Inference after Machine Learning without Sample Splitting: Deep Neural Networks for Time Series",
+          "authors": [
+            "Chad Brown"
+          ],
+          "author_ids": [
+            "person_02c1f0c94fdc7634e229"
+          ],
+          "author_institutions": {
+            "Chad Brown": []
+          },
+          "presenter": "Chad Brown",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_9a27aadf92142e4f01c7",
+          "time": "12:40 - 14:10"
+        },
+        {
+          "title": "Long-Run Restrictions at Finite Horizons: Identification and Inference in Persistent VARs",
+          "authors": [
+            "Guillaume Chevillon"
+          ],
+          "author_ids": [
+            "person_31920edef64b4ba7086e"
+          ],
+          "author_institutions": {
+            "Guillaume Chevillon": []
+          },
+          "presenter": "Guillaume Chevillon",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_2ac73deeaa1f1f8048c2",
+          "time": "12:40 - 14:10"
+        },
+        {
+          "title": "Matrix Mixed-Frequency Three-Pass Regression Filter: Nowcasting with Multidimensional Data",
+          "authors": [
+            "Davide Delfino"
+          ],
+          "author_ids": [
+            "person_cb80599bbfe6f1c780b4"
+          ],
+          "author_institutions": {
+            "Davide Delfino": []
+          },
+          "presenter": "Davide Delfino",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_21a4d3b67fe14c561db2",
+          "time": "12:40 - 14:10"
+        },
+        {
+          "title": "Identifying Carbon Sink Saturation",
+          "authors": [
+            "Paul Haimerl"
+          ],
+          "author_ids": [
+            "person_e7ad128c38161ef31b5a"
+          ],
+          "author_institutions": {
+            "Paul Haimerl": []
+          },
+          "presenter": "Paul Haimerl",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_8cdc7e1c7283da6f88f4",
+          "time": "12:40 - 14:10"
+        },
+        {
+          "title": "Orthogonal Inference for Conditional Z-Estimation without Cross-Fitting: A Distributional Nearest-Neighbor Approach",
+          "authors": [
+            "Jakob Juergens"
+          ],
+          "author_ids": [
+            "person_6ff661d263aff3a0a16c"
+          ],
+          "author_institutions": {
+            "Jakob Juergens": []
+          },
+          "presenter": "Jakob Juergens",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_5bb12420e927b8491628",
+          "time": "12:40 - 14:10"
+        },
+        {
+          "title": "Orthogonal Scores and Double/Debiased Machine Learning for Possibly Misspecified GMM",
+          "authors": [
+            "Byunghoon Kang"
+          ],
+          "author_ids": [
+            "person_d7ab8c1f72d15d0ca72b"
+          ],
+          "author_institutions": {
+            "Byunghoon Kang": []
+          },
+          "presenter": "Byunghoon Kang",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_14f9f95edf2cad7c758b",
+          "time": "12:40 - 14:10"
+        },
+        {
+          "title": "Adaptive Estimation of Aggregated Values of Conditional Linear Programs",
+          "authors": [
+            "Gevorg Khandamiryan"
+          ],
+          "author_ids": [
+            "person_b3a7c257f2bcfc6f279b"
+          ],
+          "author_institutions": {
+            "Gevorg Khandamiryan": []
+          },
+          "presenter": "Gevorg Khandamiryan",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_0b33b2eb03d3b2e21ee2",
+          "time": "12:40 - 14:10"
+        },
+        {
+          "title": "Inference in Noncausal and Noninvertible State Space Models",
+          "authors": [
+            "Frederik Krabbe"
+          ],
+          "author_ids": [
+            "person_6659b7b247e934ec082e"
+          ],
+          "author_institutions": {
+            "Frederik Krabbe": []
+          },
+          "presenter": "Frederik Krabbe",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_f60169ac127a84eaf463",
+          "time": "12:40 - 14:10"
+        },
+        {
+          "title": "Conditional Moment Restriction Models Under Misspecification",
+          "authors": [
+            "Ziyuan Mu"
+          ],
+          "author_ids": [
+            "person_fd5623aec977e1708b5b"
+          ],
+          "author_institutions": {
+            "Ziyuan Mu": []
+          },
+          "presenter": "Ziyuan Mu",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_3dc39104952505cea9f2",
+          "time": "12:40 - 14:10"
+        },
+        {
+          "title": "Reordered Instrumental Variables",
+          "authors": [
+            "Bezirgen Veliyev"
+          ],
+          "author_ids": [
+            "person_f2548074c5910fe7ca00"
+          ],
+          "author_institutions": {
+            "Bezirgen Veliyev": []
+          },
+          "presenter": "Bezirgen Veliyev",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_4454097967078856fbdd",
+          "time": "12:40 - 14:10"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-11",
+      "time": "12:40 - 14:10",
+      "room": null,
+      "venue": null,
+      "session_id": "session_aced82e8e9c820ed7df2"
+    },
+    {
+      "session_title": "Plenary V",
+      "papers": [
+        {
+          "title": "Average Treatment Effects for Exchangeable Random Arrays",
+          "authors": [
+            "Michael Jansson"
+          ],
+          "author_ids": [
+            "person_a4c0b570f0150a3eab02"
+          ],
+          "author_institutions": {
+            "Michael Jansson": []
+          },
+          "presenter": "Michael Jansson",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_ba7bcc02137ebef8b484",
+          "time": "09:00 - 10:30"
+        },
+        {
+          "title": "Learning About Latent Jumps When Stock Prices May Adjust Slowly",
+          "authors": [
+            "Torben G. Andersen"
+          ],
+          "author_ids": [
+            "person_906824a752cb1aa8dac8"
+          ],
+          "author_institutions": {
+            "Torben G. Andersen": []
+          },
+          "presenter": "Torben G. Andersen",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_c77a3089989beab3665b",
+          "time": "09:00 - 10:30"
+        },
+        {
+          "title": "Realized Regularized Regressions",
+          "authors": [
+            "Shifan Yu"
+          ],
+          "author_ids": [
+            "person_7029d9da45a0896cdff4"
+          ],
+          "author_institutions": {
+            "Shifan Yu": []
+          },
+          "presenter": "Shifan Yu",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_8e965e17808ad4ff2a01",
+          "time": "09:00 - 10:30"
+        }
+      ],
+      "chair": "Tim Bollerslev",
+      "chair_institutions": [],
+      "date": "2026-12-12",
+      "time": "09:00 - 10:30",
+      "room": null,
+      "venue": null,
+      "session_id": "session_ae68b818a5965e42527e"
+    },
+    {
+      "session_title": "Plenary VI",
+      "papers": [
+        {
+          "title": "Testing Sign Agreement",
+          "authors": [
+            "Deborah Kim"
+          ],
+          "author_ids": [
+            "person_400a914353fed21a09c5"
+          ],
+          "author_institutions": {
+            "Deborah Kim": []
+          },
+          "presenter": "Deborah Kim",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_e6c6e1d00e0680421892",
+          "time": "11:00 - 12:40"
+        },
+        {
+          "title": "Nonparametric Identification and Estimation with Non-Classical Errors-in-Variables",
+          "authors": [
+            "Kirill Evdokimov"
+          ],
+          "author_ids": [
+            "person_4af8cd589c0357fb6f13"
+          ],
+          "author_institutions": {
+            "Kirill Evdokimov": []
+          },
+          "presenter": "Kirill Evdokimov",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_c6748f5f1436c763a74b",
+          "time": "11:00 - 12:40"
+        },
+        {
+          "title": "Semiparametric and Nonparametric Instrumental Variable Estimation with First-Stage Isotonic Regression",
+          "authors": [
+            "Mengshan Xu"
+          ],
+          "author_ids": [
+            "person_0b5873b63baed10b335b"
+          ],
+          "author_institutions": {
+            "Mengshan Xu": []
+          },
+          "presenter": "Mengshan Xu",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_7d4f5b4baaec5bfaaff7",
+          "time": "11:00 - 12:40"
+        },
+        {
+          "title": "Distribution Adaptive Kernel Estimation of Average Derivatives",
+          "authors": [
+            "Marcia Schafgans"
+          ],
+          "author_ids": [
+            "person_e63ae85b7ec3648c17e5"
+          ],
+          "author_institutions": {
+            "Marcia Schafgans": []
+          },
+          "presenter": "Marcia Schafgans",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_17de2c8cfa798c174710",
+          "time": "11:00 - 12:40"
+        }
+      ],
+      "chair": "Weining Wang",
+      "chair_institutions": [],
+      "date": "2026-12-12",
+      "time": "11:00 - 12:40",
+      "room": null,
+      "venue": null,
+      "session_id": "session_f348c924452558eeba62"
+    },
+    {
+      "session_title": "Plenary VII",
+      "papers": [
+        {
+          "title": "Compound Selection Decisions: An Almost SURE Approach",
+          "authors": [
+            "Liyang Sun"
+          ],
+          "author_ids": [
+            "person_4dec74c5b72710f11ba0"
+          ],
+          "author_institutions": {
+            "Liyang Sun": []
+          },
+          "presenter": "Liyang Sun",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_0027649f8964a5e64e85",
+          "time": "14:10 - 15:25"
+        },
+        {
+          "title": "Uncertainty in Compound Decisions",
+          "authors": [
+            "Andreas Petrou-Zeniou"
+          ],
+          "author_ids": [
+            "person_5fdf1e49e899c8a786e3"
+          ],
+          "author_institutions": {
+            "Andreas Petrou-Zeniou": []
+          },
+          "presenter": "Andreas Petrou-Zeniou",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_2172b5436038fe863bdc",
+          "time": "14:10 - 15:25"
+        },
+        {
+          "title": "Local Asymptotics for Treatment Choice with Partial Identification",
+          "authors": [
+            "Joerg Stoye"
+          ],
+          "author_ids": [
+            "person_35b2fa5da16b1b697f67"
+          ],
+          "author_institutions": {
+            "Joerg Stoye": []
+          },
+          "presenter": "Joerg Stoye",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_2ee2577860b79afd7879",
+          "time": "14:10 - 15:25"
+        }
+      ],
+      "chair": "S. Derya Uysal",
+      "chair_institutions": [],
+      "date": "2026-12-12",
+      "time": "14:10 - 15:25",
+      "room": null,
+      "venue": null,
+      "session_id": "session_5c943a5db2cff6099585"
+    },
+    {
+      "session_title": "Plenary VIII",
+      "papers": [
+        {
+          "title": "Causal State Dependent Local Projections",
+          "authors": [
+            "Weining Wang"
+          ],
+          "author_ids": [
+            "person_f67a0dfbb06085475511"
+          ],
+          "author_institutions": {
+            "Weining Wang": []
+          },
+          "presenter": "Weining Wang",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_c2fc4c91828f20d9e5e4",
+          "time": "16:00 - 17:30"
+        },
+        {
+          "title": "Evidence-Based Policy Choice in Macroeconomics",
+          "authors": [
+            "Toru Kitagawa"
+          ],
+          "author_ids": [
+            "person_91f9480ed7daf6fbcae2"
+          ],
+          "author_institutions": {
+            "Toru Kitagawa": []
+          },
+          "presenter": "Toru Kitagawa",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_5879a21676b9656900c3",
+          "time": "16:00 - 17:30"
+        },
+        {
+          "title": "Hitting the Target: Optimal Policy with Noisy Data",
+          "authors": [
+            "Mikkel Plagborg-Møller"
+          ],
+          "author_ids": [
+            "person_625d78ad21bbbd5bd627"
+          ],
+          "author_institutions": {
+            "Mikkel Plagborg-Møller": []
+          },
+          "presenter": "Mikkel Plagborg-Møller",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_59cce12afdc0b888c54f",
+          "time": "16:00 - 17:30"
+        }
+      ],
+      "chair": "Morten Ø. Nielsen",
+      "chair_institutions": [],
+      "date": "2026-12-12",
+      "time": "16:00 - 17:30",
+      "room": null,
+      "venue": null,
+      "session_id": "session_69d292dc6410c2d3ce3f"
+    },
+    {
+      "session_title": "Poster Session (Saturday)",
+      "papers": [
+        {
+          "title": "Asymptotics of an Explosive Autoregression under Dependence",
+          "authors": [
+            "Kasper Blumensaat"
+          ],
+          "author_ids": [
+            "person_e89ef38643e7b947cae7"
+          ],
+          "author_institutions": {
+            "Kasper Blumensaat": []
+          },
+          "presenter": "Kasper Blumensaat",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_25c12470bd895c3efabe",
+          "time": "12:40 - 14:10"
+        },
+        {
+          "title": "Latent Factor Analysis in Dynamic Short Panel Models",
+          "authors": [
+            "Patrick Gagliardini"
+          ],
+          "author_ids": [
+            "person_053d1b259e50c080acb0"
+          ],
+          "author_institutions": {
+            "Patrick Gagliardini": []
+          },
+          "presenter": "Patrick Gagliardini",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_169229633dd93be7efeb",
+          "time": "12:40 - 14:10"
+        },
+        {
+          "title": "Optimal Break Tests for Large Linear Time Series Models",
+          "authors": [
+            "Abhimanyu Gupta"
+          ],
+          "author_ids": [
+            "person_a6d0bb841e491bb10542"
+          ],
+          "author_institutions": {
+            "Abhimanyu Gupta": []
+          },
+          "presenter": "Abhimanyu Gupta",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_cccf03c60923716c7e9e",
+          "time": "12:40 - 14:10"
+        },
+        {
+          "title": "Diagnostics Without Microdata: Assessing the Credibility of Event Studies and Difference-in-Differences Estimates after Publication",
+          "authors": [
+            "Phillip Heiler"
+          ],
+          "author_ids": [
+            "person_168208de7f0bd493ecac"
+          ],
+          "author_institutions": {
+            "Phillip Heiler": []
+          },
+          "presenter": "Phillip Heiler",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_ee77f026523d81461437",
+          "time": "12:40 - 14:10"
+        },
+        {
+          "title": "Shrinkage Estimation of Standard Errors",
+          "authors": [
+            "Erik Lindqvist"
+          ],
+          "author_ids": [
+            "person_57e8147c83c1f5f23d80"
+          ],
+          "author_institutions": {
+            "Erik Lindqvist": []
+          },
+          "presenter": "Erik Lindqvist",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_01da59feee9180c4f841",
+          "time": "12:40 - 14:10"
+        },
+        {
+          "title": "Inference for Joint-Update L2-Boosting in the Proportional High-Dimensional Regime",
+          "authors": [
+            "Daria Ovsyannikova"
+          ],
+          "author_ids": [
+            "person_b5f3290506d5de9a6e2e"
+          ],
+          "author_institutions": {
+            "Daria Ovsyannikova": []
+          },
+          "presenter": "Daria Ovsyannikova",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_e991fbc90d6d404f2554",
+          "time": "12:40 - 14:10"
+        },
+        {
+          "title": "Treatment Effects Identification and Testing via Reduced-Form Projections",
+          "authors": [
+            "Maksim Smirnov"
+          ],
+          "author_ids": [
+            "person_280da8dcf572a3fab521"
+          ],
+          "author_institutions": {
+            "Maksim Smirnov": []
+          },
+          "presenter": "Maksim Smirnov",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_6f72c9fcc05280e83d03",
+          "time": "12:40 - 14:10"
+        },
+        {
+          "title": "Optimal Treatment Assignment Rules under Capacity Constraints",
+          "authors": [
+            "Keita Sunada"
+          ],
+          "author_ids": [
+            "person_05f6de2127fbee5fd06d"
+          ],
+          "author_institutions": {
+            "Keita Sunada": []
+          },
+          "presenter": "Keita Sunada",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_7fe74459567a296a77d5",
+          "time": "12:40 - 14:10"
+        },
+        {
+          "title": "Existence of Solutions in ℓ₁-Penalized Loss Minimization",
+          "authors": [
+            "Jesper Sørensen"
+          ],
+          "author_ids": [
+            "person_fcfe60a7cfddef7190d1"
+          ],
+          "author_institutions": {
+            "Jesper Sørensen": []
+          },
+          "presenter": "Jesper Sørensen",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_c92f3ea4ae9c061d0fb7",
+          "time": "12:40 - 14:10"
+        },
+        {
+          "title": "Revisiting Heteroskedastic Binary Choice Models: Interpretation, Estimation, and Inference",
+          "authors": [
+            "Guo Yan"
+          ],
+          "author_ids": [
+            "person_6097b89b4d0b8414f333"
+          ],
+          "author_institutions": {
+            "Guo Yan": []
+          },
+          "presenter": "Guo Yan",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_4d3ea68fc8a7be0c251c",
+          "time": "12:40 - 14:10"
+        },
+        {
+          "title": "Sequential Panel Completion under Delayed Validation",
+          "authors": [
+            "Emilio Zanetti Chini"
+          ],
+          "author_ids": [
+            "person_8b56558e1e9874b0e600"
+          ],
+          "author_institutions": {
+            "Emilio Zanetti Chini": []
+          },
+          "presenter": "Emilio Zanetti Chini",
+          "discussant": null,
+          "discussant_institutions": [],
+          "paper_id": "paper_df5e9c63027a695e05d6",
+          "time": "12:40 - 14:10"
+        }
+      ],
+      "chair": null,
+      "chair_institutions": [],
+      "date": "2026-12-12",
+      "time": "12:40 - 14:10",
+      "room": null,
+      "venue": null,
+      "session_id": "session_a48421c9a81bade9b506"
+    }
+  ],
+  "participants": [
+    {
+      "name": "Abhimanyu Gupta",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Optimal Break Tests for Large Linear Time Series Models"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_a6d0bb841e491bb10542"
+    },
+    {
+      "name": "Alejandro Puerta-Cuartas",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Locally Robust Inference with Outcomes Predicted by Machine Learning"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2d8c54073daeb29699ed"
+    },
+    {
+      "name": "Andreas Petrou-Zeniou",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Uncertainty in Compound Decisions"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_5fdf1e49e899c8a786e3"
+    },
+    {
+      "name": "Bezirgen Veliyev",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Reordered Instrumental Variables"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f2548074c5910fe7ca00"
+    },
+    {
+      "name": "Bjoern Hoeppner",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Group-Specific Heterogeneity in Short Binary Outcome Panels"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_312c7197b73654b23c34"
+    },
+    {
+      "name": "Bo Honoré",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Dynamic Panel Multinomial Logit Models"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_abfd5c04679e0d717faf"
+    },
+    {
+      "name": "Byunghoon Kang",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Orthogonal Scores and Double/Debiased Machine Learning for Possibly Misspecified GMM"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_d7ab8c1f72d15d0ca72b"
+    },
+    {
+      "name": "Chad Brown",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Inference after Machine Learning without Sample Splitting: Deep Neural Networks for Time Series"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_02c1f0c94fdc7634e229"
+    },
+    {
+      "name": "Daria Ovsyannikova",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Inference for Joint-Update L2-Boosting in the Proportional High-Dimensional Regime"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_b5f3290506d5de9a6e2e"
+    },
+    {
+      "name": "Davide Delfino",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Matrix Mixed-Frequency Three-Pass Regression Filter: Nowcasting with Multidimensional Data"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_cb80599bbfe6f1c780b4"
+    },
+    {
+      "name": "Deborah Kim",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Testing Sign Agreement"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_400a914353fed21a09c5"
+    },
+    {
+      "name": "Emilio Zanetti Chini",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Sequential Panel Completion under Delayed Validation"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_8b56558e1e9874b0e600"
+    },
+    {
+      "name": "Erik Lindqvist",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Shrinkage Estimation of Standard Errors"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_57e8147c83c1f5f23d80"
+    },
+    {
+      "name": "Frank Kleibergen",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_ec775613fb457051a7bb"
+    },
+    {
+      "name": "Frederik Krabbe",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Inference in Noncausal and Noninvertible State Space Models"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_6659b7b247e934ec082e"
+    },
+    {
+      "name": "Gevorg Khandamiryan",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Adaptive Estimation of Aggregated Values of Conditional Linear Programs"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_b3a7c257f2bcfc6f279b"
+    },
+    {
+      "name": "Grigory Franguridi",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Robust Estimation and Inference with Given Marginals"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_2301c5228e9c6964697a"
+    },
+    {
+      "name": "Guillaume Chevillon",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Long-Run Restrictions at Finite Horizons: Identification and Inference in Persistent VARs"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_31920edef64b4ba7086e"
+    },
+    {
+      "name": "Guo Yan",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Revisiting Heteroskedastic Binary Choice Models: Interpretation, Estimation, and Inference"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_6097b89b4d0b8414f333"
+    },
+    {
+      "name": "Jakob Juergens",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Orthogonal Inference for Conditional Z-Estimation without Cross-Fitting: A Distributional Nearest-Neighbor Approach"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_6ff661d263aff3a0a16c"
+    },
+    {
+      "name": "James Duffy",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Identification in (Endogenously) Nonlinear SVARs Is Easier Than You Think"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_706bfa8ad53b2465e626"
+    },
+    {
+      "name": "Jesper Sørensen",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Existence of Solutions in ℓ₁-Penalized Loss Minimization"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_fcfe60a7cfddef7190d1"
+    },
+    {
+      "name": "Joerg Stoye",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Local Asymptotics for Treatment Choice with Partial Identification"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_35b2fa5da16b1b697f67"
+    },
+    {
+      "name": "Kasper Blumensaat",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Asymptotics of an Explosive Autoregression under Dependence"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e89ef38643e7b947cae7"
+    },
+    {
+      "name": "Keita Sunada",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Optimal Treatment Assignment Rules under Capacity Constraints"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_05f6de2127fbee5fd06d"
+    },
+    {
+      "name": "Kenichi Nagasawa",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Treatment Effect Estimation with Noisy Conditioning Variables"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_db37d2308c7481079604"
+    },
+    {
+      "name": "Kirill Evdokimov",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Nonparametric Identification and Estimation with Non-Classical Errors-in-Variables"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_4af8cd589c0357fb6f13"
+    },
+    {
+      "name": "Liyang Sun",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Compound Selection Decisions: An Almost SURE Approach"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_4dec74c5b72710f11ba0"
+    },
+    {
+      "name": "Luca Fanelli",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Instrument Exogeneity in Structural Dynamic Models"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_cef4cc2942421997e118"
+    },
+    {
+      "name": "Maksim Smirnov",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Treatment Effects Identification and Testing via Reduced-Form Projections"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_280da8dcf572a3fab521"
+    },
+    {
+      "name": "Marcia Schafgans",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Distribution Adaptive Kernel Estimation of Average Derivatives"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e63ae85b7ec3648c17e5"
+    },
+    {
+      "name": "Mengshan Xu",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Semiparametric and Nonparametric Instrumental Variable Estimation with First-Stage Isotonic Regression"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_0b5873b63baed10b335b"
+    },
+    {
+      "name": "Michael Jansson",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Average Treatment Effects for Exchangeable Random Arrays"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_a4c0b570f0150a3eab02"
+    },
+    {
+      "name": "Mikkel Plagborg-Møller",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Hitting the Target: Optimal Policy with Noisy Data"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_625d78ad21bbbd5bd627"
+    },
+    {
+      "name": "Mikkel Sølvsten",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_ab257af97bd73c7e35da"
+    },
+    {
+      "name": "Morten Ø. Nielsen",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_285b1726bcbea2c459a2"
+    },
+    {
+      "name": "Patrick Gagliardini",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Latent Factor Analysis in Dynamic Short Panel Models"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_053d1b259e50c080acb0"
+    },
+    {
+      "name": "Paul Haimerl",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Identifying Carbon Sink Saturation"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_e7ad128c38161ef31b5a"
+    },
+    {
+      "name": "Phillip Heiler",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Diagnostics Without Microdata: Assessing the Credibility of Event Studies and Difference-in-Differences Estimates after Publication"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_168208de7f0bd493ecac"
+    },
+    {
+      "name": "S. Derya Uysal",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Covariate Balancing and the Equivalence of Weighting and Doubly Robust Estimators of Average Treatment Effects"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter",
+        "chair"
+      ],
+      "person_id": "person_690d8638fa81407b684f"
+    },
+    {
+      "name": "Shifan Yu",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Realized Regularized Regressions"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_7029d9da45a0896cdff4"
+    },
+    {
+      "name": "Stephane Bonhomme",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Higher-Order Neyman-Orthogonal Moments"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_9c2ce2175d4ef2e5c650"
+    },
+    {
+      "name": "Tim Bollerslev",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_6c0c38dcaf72be0833f5"
+    },
+    {
+      "name": "Timo Schenk",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Approximately Parallel Trends: Event Study Inference under Trend Violations"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_f4efff3bed8c9ea4194f"
+    },
+    {
+      "name": "Torben G. Andersen",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Learning About Latent Jumps When Stock Prices May Adjust Slowly"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_906824a752cb1aa8dac8"
+    },
+    {
+      "name": "Toru Kitagawa",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Evidence-Based Policy Choice in Macroeconomics"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_91f9480ed7daf6fbcae2"
+    },
+    {
+      "name": "Vanessa Berenguer-Rico",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair"
+      ],
+      "person_id": "person_3d0dc1786829fbdebfc9"
+    },
+    {
+      "name": "Weining Wang",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Causal State Dependent Local Projections"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "chair",
+        "presenter"
+      ],
+      "person_id": "person_f67a0dfbb06085475511"
+    },
+    {
+      "name": "Xiaoxia Shi",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Generative Learning of Partially Identified Treatment Effects"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_42505c2c324c3718e35f"
+    },
+    {
+      "name": "Xun Tang",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Heterogeneous Dynamics and Treatment Effects in Staggered Designs without Parallel Trends"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_464b1684b4d48b444218"
+    },
+    {
+      "name": "Youngki Shin",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "A Stochastic Nested Fixed Point Algorithm for Large-Scale BLP Estimation"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_50a7e1888e8511cdbb7f"
+    },
+    {
+      "name": "Ziyuan Mu",
+      "institution": [],
+      "is_presenter": true,
+      "papers": [
+        "Conditional Moment Restriction Models Under Misspecification"
+      ],
+      "institution_raw": [],
+      "institutions": [],
+      "institution_ids": [],
+      "roles": [
+        "presenter"
+      ],
+      "person_id": "person_fd5623aec977e1708b5b"
+    }
+  ]
+}

@@ -58,6 +58,9 @@ export function LatestFromCorpus({ cards }: { cards: CorpusCard[] }) {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {cards.map((card) => {
+          // Always show the full conference series name (short_name is the full
+          // name here, not an acronym); fall back to the id only if both are empty.
+          const fullName = card.name || card.short_name || card.edition_id;
           const barRows: RankedBarRow[] = card.top_institutions.slice(0, 4).map((row) => ({
             key: row.institution_id,
             label: row.canonical_name,
@@ -76,10 +79,10 @@ export function LatestFromCorpus({ cards }: { cards: CorpusCard[] }) {
                 <div className="flex items-baseline justify-between gap-2">
                   <Link
                     href={`/conference/${card.edition_id}`}
-                    title={`${card.name || card.short_name} ${card.year}`}
+                    title={`${fullName} ${card.year}`}
                     className="line-clamp-2 font-serif text-[1.05rem] text-ink hover:text-navy hover:underline"
                   >
-                    {card.name || card.short_name} {card.year}
+                    {fullName} {card.year}
                   </Link>
                   <span className="metric shrink-0 text-xs text-muted">
                     {card.papers.toLocaleString()} papers

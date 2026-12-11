@@ -107,7 +107,7 @@ export default async function InstitutionsPage({
             placeholder="e.g. London School of Economics, Federal Reserve, IMF"
             className={`${inputClass} box-border h-10 min-w-0 flex-1 sm:min-w-[220px] sm:max-w-md`}
           />
-          <Button className="box-border h-10 shrink-0">Search</Button>
+          <Button type="submit" className="box-border h-10 shrink-0">Search</Button>
           {term ? (
             <Link
               href="/institutions"

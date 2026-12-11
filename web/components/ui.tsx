@@ -90,7 +90,7 @@ export function Breadcrumb({ items }: { items: { label: string; href?: string }[
     <nav aria-label="Breadcrumb" className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
       {items.map((item, index) => (
         <span key={`${item.label}-${index}`}>
-          {index > 0 ? <span className="px-1.5 text-stone-400">/</span> : null}
+          {index > 0 ? <span aria-hidden className="px-1.5 text-stone-400">/</span> : null}
           {item.href ? (
             <Link href={item.href} className="hover:text-navy">
               {item.label}
@@ -144,6 +144,7 @@ export function Button({
   children,
   variant = "primary",
   className = "",
+  type = "button",
   ...rest
 }: {
   href?: string;
@@ -151,6 +152,8 @@ export function Button({
   variant?: keyof typeof BUTTON;
   className?: string;
   title?: string;
+  /** Native button type when rendered without `href` (default "button"). */
+  type?: "button" | "submit" | "reset";
 }) {
   const cls =
     variant === "quiet"
@@ -172,7 +175,7 @@ export function Button({
     );
   }
   return (
-    <button type="submit" className={cls} title={rest.title}>
+    <button type={type} className={cls} title={rest.title}>
       {children}
     </button>
   );
@@ -197,7 +200,10 @@ export function Segmented<T extends string>({
   renderHref?: (next: T) => string;
 }) {
   return (
-    <div className="flex rounded-md border border-stone-line bg-paper p-0.5 text-xs" role="tablist">
+    <div
+      className="flex rounded-md border border-stone-line bg-paper p-0.5 text-xs"
+      role={renderHref ? "group" : "tablist"}
+    >
       {options.map((option) => {
         const active = option.value === value;
         const cls = `rounded px-2.5 py-1 transition ${
@@ -208,7 +214,7 @@ export function Segmented<T extends string>({
             key={option.value}
             href={renderHref(option.value)}
             scroll={false}
-            aria-current={active ? "true" : undefined}
+            aria-current={active ? "page" : undefined}
             className={cls}
             title={option.title}
           >
@@ -253,7 +259,7 @@ export function Chip({
   }`;
   if (href) {
     return (
-      <Link href={href} className={cls} title={title} aria-current={active ? "true" : undefined} scroll={scroll}>
+      <Link href={href} className={cls} title={title} aria-current={active ? "page" : undefined} scroll={scroll}>
         {children}
       </Link>
     );
