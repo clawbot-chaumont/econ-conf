@@ -224,12 +224,13 @@ function Pagination({
 /**
  * The Programme Sheet: one unified ledger of papers (or grouped by session),
  * separated by hairlines rather than rendered as independent cards. Used by the
- * conference programme, institution, JEL and author pages so paper tables look
+ * conference, institution and JEL papers sections so paper tables look
  * identical everywhere.
  *
- * Long unfiltered lists are paginated {@link PAGE_SIZE} rows at a time
- * (First / Prev / Next / Last). When a filter or search is active the whole
- * matching set is shown on one page, so the user sees every relevant paper.
+ * Long lists are paginated {@link PAGE_SIZE} rows at a time (First / Prev /
+ * Next / Last), filtered or not — matching only swaps the list, never drops the
+ * pagination. `resetKey` collapses back to the first page when the list context
+ * (filters/search) changes.
  */
 export function ProgrammeSheet({
   papers,
@@ -260,7 +261,7 @@ export function ProgrammeSheet({
   total: number;
   emptyMessage?: string;
   bare?: boolean;
-  /** Changing this value collapses the list back to the first screenful. */
+  /** Changing this value collapses the list back to the first page. */
   resetKey?: string;
   /** Serif heading shown in the sheet's header bar. */
   title?: string;
@@ -271,10 +272,6 @@ export function ProgrammeSheet({
   /** Dim the rows while a new filter result is loading. */
   pending?: boolean;
 }) {
-  // Pagination only applies to the unfiltered programme. When a filter/search
-  // is active (`filter` set), every matching row is shown so the user sees all
-  // relevant papers at once. The page resets whenever the list context
-  // (filter/view) changes, via `resetKey`.
   const pageCount = Math.max(1, Math.ceil(papers.length / PAGE_SIZE));
   const [pageState, setPageState] = useState<{ key: string | undefined; page: number }>({
     key: resetKey,
@@ -299,7 +296,7 @@ export function ProgrammeSheet({
   }, [papers]);
 
   const showFlat = view === "papers" || sessions.length === 0;
-  const paginated = !filter && showFlat && papers.length > PAGE_SIZE;
+  const paginated = showFlat && papers.length > PAGE_SIZE;
   const pageStart = paginated ? (currentPage - 1) * PAGE_SIZE : 0;
   const flatVisible = paginated ? papers.slice(pageStart, pageStart + PAGE_SIZE) : papers;
   const from = papers.length ? pageStart + 1 : 0;

@@ -21,6 +21,7 @@ import type {
   JelInstitutionRow,
 } from "@/lib/types";
 import { createJelNamer } from "@/lib/jel";
+import { buildPapersFacets, EMPTY_PAPER_FACETS, type PapersFacets } from "@/lib/paperScope";
 
 const REVALIDATE_SECONDS = 600;
 
@@ -211,6 +212,64 @@ const institutionOptionsData = unstable_cache(
 
 export const getJelLevel2Options = cache(jelLevel2OptionsData);
 export const getInstitutionOptions = cache(institutionOptionsData);
+
+/**
+ * Complete filter options for the Papers section. Each loader aggregates the
+ * full distinct set of institutions / editions / JEL codes across every paper in
+ * the scope via a `get_*_paper_facets` RPC (SQL DISTINCT/GROUP BY — never the
+ * first page or a capped summary), so large programmes (AEA 2027, JEL C) list
+ * every option. JEL code names are resolved from the taxonomy here.
+ */
+const editionPaperFacetsData = unstable_cache(
+  async (editionId: string): Promise<PapersFacets> => {
+    const { data, error } = await supabase().rpc("get_edition_paper_facets", { p_edition_id: editionId });
+    if (error) {
+      if (error.code === "PGRST202" || /could not find the function/i.test(error.message)) {
+        return EMPTY_PAPER_FACETS;
+      }
+      throw new Error(`get_edition_paper_facets failed (${error.code ?? "no code"}): ${error.message}`);
+    }
+    const descriptions = await jelDescriptionsData();
+    return buildPapersFacets(data, createJelNamer(descriptions));
+  },
+  ["edition-paper-facets"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+export const getEditionPaperFacets = editionPaperFacetsData;
+
+const institutionPaperFacetsData = unstable_cache(
+  async (id: string): Promise<PapersFacets> => {
+    const { data, error } = await supabase().rpc("get_institution_paper_facets", { p_id: id });
+    if (error) {
+      if (error.code === "PGRST202" || /could not find the function/i.test(error.message)) {
+        return EMPTY_PAPER_FACETS;
+      }
+      throw new Error(`get_institution_paper_facets failed (${error.code ?? "no code"}): ${error.message}`);
+    }
+    const descriptions = await jelDescriptionsData();
+    return buildPapersFacets(data, createJelNamer(descriptions));
+  },
+  ["institution-paper-facets"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["institutions"] },
+);
+export const getInstitutionPaperFacets = institutionPaperFacetsData;
+
+const jelPaperFacetsData = unstable_cache(
+  async (code: string): Promise<PapersFacets> => {
+    const { data, error } = await supabase().rpc("get_jel_paper_facets", { p_code: code });
+    if (error) {
+      if (error.code === "PGRST202" || /could not find the function/i.test(error.message)) {
+        return EMPTY_PAPER_FACETS;
+      }
+      throw new Error(`get_jel_paper_facets failed (${error.code ?? "no code"}): ${error.message}`);
+    }
+    const descriptions = await jelDescriptionsData();
+    return buildPapersFacets(data, createJelNamer(descriptions));
+  },
+  ["jel-paper-facets"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+export const getJelPaperFacets = jelPaperFacetsData;
 
 const institutionSeriesCountsData = unstable_cache(
   async (

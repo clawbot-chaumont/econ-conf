@@ -9,6 +9,7 @@ import { createJelNamer } from "@/lib/jel";
 import {
   getConferenceEdition,
   getConferencePapers,
+  getEditionPaperFacets,
   getJelDescriptions,
 } from "@/lib/data";
 import type {
@@ -24,6 +25,7 @@ import { CfpNotice } from "@/components/CfpNotice";
 import { MetricStrip } from "@/components/MetricStrip";
 import { AnalyticalBreakdown } from "@/components/AnalyticalBreakdown";
 import { ProgrammeExplorer } from "@/components/ProgrammeExplorer";
+import type { PapersFacets } from "@/lib/paperScope";
 import { LifecycleChip } from "@/components/LifecycleChip";
 import { CfpTimeline } from "@/components/CfpTimeline";
 import { ShareKit } from "@/components/ShareKit";
@@ -109,35 +111,30 @@ export const editionRevalidate = 600;
  */
 async function EditionProgramme({
   editionId,
-  sessions,
   descriptions,
   total,
-  institutions,
-  jelOptions,
-  initialFilter,
-  clearHref,
+  facets,
+  initialParams,
+  basePath,
 }: {
   editionId: string;
-  sessions: ConferencePageData["sessions"];
   descriptions: { code: string; description: string }[];
   total: number;
-  institutions: { id: string; name: string }[];
-  jelOptions: { code: string; name: string }[];
-  initialFilter: { kind: "jel"; value: string } | null;
-  clearHref: string;
+  facets: PapersFacets;
+  initialParams: { jel?: string };
+  basePath: string;
 }) {
   const papers = (await getConferencePapers(editionId)) as PaperSearchRow[];
   return (
     <ProgrammeExplorer
-      editionId={editionId}
-      papers={papers}
-      sessions={sessions}
+      scope={{ kind: "conference", editionId }}
+      initialPapers={papers}
+      initialFacets={facets}
+      initialParams={initialParams}
       descriptions={descriptions}
       total={total}
-      institutions={institutions}
-      jelOptions={jelOptions}
-      initialFilter={initialFilter}
-      clearHref={clearHref}
+      basePath={basePath}
+      showConference={false}
     />
   );
 }
@@ -224,21 +221,12 @@ export async function renderConferenceEdition({
   if (edition.host_institution) metadataParts.push(`hosted by ${edition.host_institution}`);
 
   const selfHref = hrefForEdition(edition.edition_id);
-  const clearHref = selfHref;
   // Series hub = the edition path minus the trailing "/<year>" segment, so the
   // breadcrumb's series crumb links back to /conferences/<slug>.
   const seriesHref = selfHref.replace(/\/\d{4}\/?$/, "") || "/conferences";
 
-  const institutionOptions = page.top_institutions.slice(0, 30).map((row) => ({
-    id: row.institution_id,
-    name: row.canonical_name,
-  }));
-  const jelOptions = [...topics]
-    .sort((a, b) => b.papers - a.papers)
-    .slice(0, 40)
-    .map((row) => ({ code: row.jel_level2 as string, name: nameFor(row.jel_level2 as string) ?? "" }));
-
-  const initialFilter = jelFilter ? ({ kind: "jel", value: jelFilter } as const) : null;
+  const facetData = await getEditionPaperFacets(edition.edition_id);
+  const initialParams = jelFilter ? { jel: jelFilter } : {};
 
   const canonical = canonicalUrl(selfHref);
   const topInstit = page.top_institutions.slice(0, 5);
@@ -411,13 +399,11 @@ export async function renderConferenceEdition({
             <Suspense fallback={<ProgrammeSkeleton />}>
               <EditionProgramme
                 editionId={edition.edition_id}
-                sessions={page.sessions}
                 descriptions={descriptions}
                 total={totalPapers}
-                institutions={institutionOptions}
-                jelOptions={jelOptions}
-                initialFilter={initialFilter}
-                clearHref={clearHref}
+                facets={facetData}
+                initialParams={initialParams}
+                basePath={selfHref}
               />
             </Suspense>
           </div>

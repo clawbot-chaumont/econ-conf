@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
 import { pct } from "@/lib/format";
 import { createJelNamer, isJelCode, normalizeJel } from "@/lib/jel";
-import { getJelDescriptions, getDeadlines, getJelBaseline } from "@/lib/data";
+import { getJelDescriptions, getDeadlines, getJelBaseline, getJelPaperFacets } from "@/lib/data";
 import { rpcRowsOrThrow } from "@/lib/db";
 import type {
   JelConferenceRow,
@@ -14,9 +14,7 @@ import type {
 } from "@/lib/types";
 import type { RankedBarItem } from "@/components/RankedBarList";
 import { FocusGrid, RankedBarList } from "@/components/RankedBarList";
-import type { ActiveFilter } from "@/components/PaperList";
-import type { PaperFilterFacet } from "@/components/PaperFilterForm";
-import { PaperFilters } from "@/components/PaperFilters";
+import { ProgrammeExplorer } from "@/components/ProgrammeExplorer";
 import {
   Breadcrumb,
   Chip,
@@ -40,7 +38,6 @@ type SearchParams = {
   conference?: string;
   institution?: string;
   q?: string;
-  offset?: string;
   small?: string;
 };
 
@@ -130,10 +127,32 @@ export default async function JelPage({
   const conference = sp.conference?.trim() || null;
   const institutionFilter = sp.institution?.trim() || null;
   const paperQuery = sp.q?.trim() || null;
-  const paperOffset = Math.max(0, Number(sp.offset) || 0);
-  const PAPER_PAGE = 40;
+  const searchPapers = async (offset: number, limit: number) =>
+    rpcRowsOrThrow<PaperSearchRow>(
+      "search_papers",
+      sb.rpc("search_papers", {
+        p_jel_codes: [selected],
+        p_edition_id: conference,
+        p_institution_id: institutionFilter,
+        p_q: paperQuery,
+        p_offset: offset,
+        p_limit: limit,
+      }),
+    );
+  // Load EVERY matching paper (search_papers caps a page at 500), so the shared
+  // Papers component paginates the full set 40 at a time exactly like the
+  // conference page instead of receiving one pre-sliced page.
+  const loadAllPapers = async (): Promise<PaperSearchRow[]> => {
+    const first = await searchPapers(0, 500);
+    const total = first.length ? Number(first[0].total) : 0;
+    if (first.length >= total || first.length < 500) return first;
+    const offsets: number[] = [];
+    for (let o = 500; o < total; o += 500) offsets.push(o);
+    const rest = await Promise.all(offsets.map((o) => searchPapers(o, 500)));
+    return rest.reduce<PaperSearchRow[]>((acc, page) => acc.concat(page), first);
+  };
 
-  const [descriptions, subcodes, allConferencesRaw, allInstitutions, papers] =
+  const [descriptions, subcodes, allConferencesRaw, allInstitutions, papers, facetData] =
     await Promise.all([
       getJelDescriptions(),
       rpcRowsOrThrow<JelSubcodeRow>(
@@ -150,17 +169,10 @@ export default async function JelPage({
         "get_jel_institutions",
         sb.rpc("get_jel_institutions", { p_code: selected, p_limit: 500 }),
       ),
-      rpcRowsOrThrow<PaperSearchRow>(
-        "search_papers",
-        sb.rpc("search_papers", {
-          p_jel_codes: [selected],
-          p_edition_id: conference,
-          p_institution_id: institutionFilter,
-          p_q: paperQuery,
-          p_offset: paperOffset,
-          p_limit: PAPER_PAGE,
-        }),
-      ),
+      loadAllPapers(),
+      // Every conference + institution with papers in this JEL code (SQL
+      // distinct, not capped at 100), for the papers-section dropdowns.
+      getJelPaperFacets(selected),
     ]);
 
   const nameFor = createJelNamer(descriptions);
@@ -221,7 +233,6 @@ export default async function JelPage({
       conference: conference ?? undefined,
       institution: institutionFilter ?? undefined,
       q: paperQuery ?? undefined,
-      offset: paperOffset ? String(paperOffset) : undefined,
       small: includeSmall ? "1" : undefined,
       ...next,
     };
@@ -242,37 +253,12 @@ export default async function JelPage({
     tooltip: `${row.name} ${row.year} (latest edition) · ${row.papers.toLocaleString()} of ${row.program_papers.toLocaleString()} papers (${pct(row.share)})`,
   }));
 
-  const activeFilters: ActiveFilter[] = selectedConference
-    ? [
-        {
-          label: `${selectedConference.name} ${selectedConference.year}`,
-          href: pageHref({ conference: undefined }),
-        },
-      ]
-    : [];
-
-  // Server-driven facets for the papers ledger. Options come from the FULL set
-  // for this JEL code (every edition, every institution), not the current page.
-  const institutionOptions = [...allInstitutions]
-    .sort((a, b) => a.canonical_name.localeCompare(b.canonical_name))
-    .map((row) => ({ value: row.institution_id, label: row.canonical_name }));
-  const conferenceOptions = [...conferencesWithPapers]
-    .sort((a, b) => (b.year ?? 0) - (a.year ?? 0))
-    .map((row) => ({ value: row.edition_id, label: `${row.name} ${row.year}` }));
-  const paperFacets: PaperFilterFacet[] = [
-    {
-      key: "institution",
-      label: "Filter by institution",
-      placeholder: "All institutions",
-      options: institutionOptions,
-    },
-    {
-      key: "conference",
-      label: "Filter by conference",
-      placeholder: "All conferences",
-      options: conferenceOptions,
-    },
-  ];
+  const papersBasePath = `/jel/${pathCode}`;
+  const papersInitialParams = {
+    q: paperQuery ?? undefined,
+    institution: institutionFilter ?? undefined,
+    conference: conference ?? undefined,
+  };
 
   const levelLabel = pathCode.length === 1 ? "Field" : pathCode.length === 2 ? "Sub-field" : "Code";
   const canDrill = subcodes.length > 0;
@@ -483,93 +469,31 @@ export default async function JelPage({
         <span>Bars show {metric === "share" ? "share of each conference program" : "paper counts"}.</span>
       </div>
 
-      {activeFilters.length ? (
+      {selectedConference ? (
         <div className="flex flex-wrap gap-2">
-          {activeFilters.map((filter) => (
-            <Link
-              key={filter.label}
-              href={filter.href}
-              className="inline-flex items-center gap-1 rounded-full border border-stone-line bg-paper px-2.5 py-1 text-xs text-ink hover:border-navy hover:text-navy"
-            >
-              {filter.label} <span aria-hidden>×</span>
-            </Link>
-          ))}
+          <Link
+            href={pageHref({ conference: undefined })}
+            className="inline-flex items-center gap-1 rounded-full border border-stone-line bg-paper px-2.5 py-1 text-xs text-ink hover:border-navy hover:text-navy"
+          >
+            {selectedConference.name} {selectedConference.year} <span aria-hidden>×</span>
+          </Link>
         </div>
       ) : null}
 
-      <section id="papers" className="scroll-mt-24">
-        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-serif text-2xl text-ink">
-            Papers{selectedConference ? ` at ${selectedConference.name} ${selectedConference.year}` : ""}
-          </h2>
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-            {totalPapers.toLocaleString()} matching
-          </span>
-        </div>
-
-        {activeFilters.length ? (
-          <div className="mb-3 flex flex-wrap gap-2">
-            {activeFilters.map((filter) => (
-              <Link
-                key={filter.label}
-                href={filter.href}
-                className="inline-flex items-center gap-1 rounded-full border border-stone-line bg-paper px-2.5 py-1 text-xs text-ink hover:border-navy hover:text-navy"
-              >
-                {filter.label} <span aria-hidden>×</span>
-              </Link>
-            ))}
-          </div>
-        ) : null}
-
-        <PaperFilters
-          scope={{ kind: "jel", code: pathCode }}
-          initialPapers={papers}
-          initialTitle={selectedName ? `${pathCode} · ${selectedName}` : pathCode}
-          descriptions={descriptions}
-          facets={paperFacets}
-          values={{
-            q: paperQuery ?? undefined,
-            institution: institutionFilter ?? undefined,
-            conference: conference ?? undefined,
-          }}
-          basePath={`/jel/${pathCode}`}
-          showConference
-          emptyMessage={
-            conference
-              ? "No papers match this conference filter."
-              : `No ${selected} papers to show.`
-          }
-        />
-
-        {totalPapers > PAPER_PAGE ? (
-          <nav className="mt-3 flex items-center justify-between text-sm" aria-label="Papers pagination">
-            {paperOffset > 0 ? (
-              <Link
-                href={pageHref({ offset: paperOffset - PAPER_PAGE > 0 ? String(paperOffset - PAPER_PAGE) : undefined })}
-                className="text-navy hover:underline"
-              >
-                ← Previous
-              </Link>
-            ) : (
-              <span />
-            )}
-            <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
-              {Math.min(paperOffset + papers.length, totalPapers).toLocaleString()} of{" "}
-              {totalPapers.toLocaleString()}
-            </span>
-            {paperOffset + PAPER_PAGE < totalPapers ? (
-              <Link
-                href={pageHref({ offset: String(paperOffset + PAPER_PAGE) })}
-                className="text-navy hover:underline"
-              >
-                Next →
-              </Link>
-            ) : (
-              <span />
-            )}
-          </nav>
-        ) : null}
-      </section>
+      <ProgrammeExplorer
+        scope={{ kind: "jel", code: pathCode }}
+        initialPapers={papers}
+        initialFacets={facetData}
+        initialParams={papersInitialParams}
+        descriptions={descriptions}
+        total={totalPapers}
+        basePath={papersBasePath}
+        showConference
+        title={selectedName ? `${pathCode} · ${selectedName}` : pathCode}
+        emptyMessage={
+          conference ? "No papers match this conference filter." : `No ${selected} papers to show.`
+        }
+      />
 
       <PageFooter
         back={{ href: `/jel/${level1}`, label: `← ${level1}${level1Name ? ` · ${level1Name}` : ""}` }}

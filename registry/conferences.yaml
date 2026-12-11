@@ -78,7 +78,7 @@ series:
     year: 2027
     status: discovered
     program_url: null
-    website_url: https://editorialexpress.com/conference/4CMFI/
+    website_url: https://www.eur.nl/en/ese/events/fourth-international-conference-climate-macro-finance-interface-4cmfi-2027-02-22
     host_institution: Erasmus University Rotterdam / RCEA-Europe
     location:
       city: Rotterdam
@@ -87,7 +87,7 @@ series:
       start: '2027-02-22'
       end: '2027-02-23'
     administrative:
-      submission_deadline: null
+      submission_deadline: '2026-12-22'
       acceptance_date: null
       registration_deadline: null
       program_publication: null
@@ -449,14 +449,14 @@ series:
   - id: affi-2027
     year: 2027
     status: discovered
-    program_url: null
+    program_url: https://affi-2027.sciencesconf.org/program
     website_url: https://affi-2027.sciencesconf.org/
-    host_institution: Association Francaise de Finance (AFFI)
+    host_institution: Association Francaise de Finance (AFFI) / EM Strasbourg Business School
     location:
       city: Strasbourg
       country: France
     dates:
-      start: '2027-06-01'
+      start: '2027-05-31'
       end: '2027-06-02'
     administrative:
       submission_deadline: '2027-01-15'
@@ -513,7 +513,7 @@ series:
       end: '2027-06-25'
     administrative:
       submission_deadline: '2027-02-15'
-      acceptance_date: null
+      acceptance_date: '2027-03-15'
       registration_deadline: null
       program_publication: null
     source_family: sciencesconf
@@ -702,7 +702,7 @@ series:
     status: discovered
     program_url: null
     website_url: https://www.cebra-events.org/
-    host_institution: Central Bank Research Association (CEBRA) / OeNB / TU Wien
+    host_institution: OeNB / TU Wien
     location:
       city: Vienna
       country: Austria
@@ -973,7 +973,7 @@ series:
     host_institution: European Economic Association / Prague University of Economics and Business (VSE)
     location:
       city: Prague
-      country: Czechia
+      country: Czech Republic
     dates:
       start: '2027-08-23'
       end: '2027-08-27'
@@ -1124,9 +1124,9 @@ series:
     status: discovered
     program_url: null
     website_url: https://dgf2027.events.unibz.it/
-    host_institution: German Finance Association (DGF) / Free University of Bozen-Bolzano
+    host_institution: German Finance Association (DGF) / Freie Universitaet Bozen
     location:
-      city: Bozen-Bolzano
+      city: Bozen/Bolzano
       country: Italy
     dates:
       start: '2027-09-30'
@@ -1234,7 +1234,7 @@ series:
       start: '2027-05-26'
       end: '2027-05-29'
     administrative:
-      submission_deadline: '2026-12-31'
+      submission_deadline: '2027-01-31'
       acceptance_date: null
       registration_deadline: null
       program_publication: null
@@ -1334,7 +1334,7 @@ series:
     status: discovered
     program_url: null
     website_url: https://www.snb.ch/en/services-events/events/scientific-conferences/snb_frb_bis_high_level_conference_on_gruv/sem_2027_05_11
-    host_institution: Swiss National Bank / Federal Reserve Board / Bank for International Settlements
+    host_institution: SNB / Federal Reserve Board / BIS
     location:
       city: Zurich
       country: Switzerland
@@ -1436,7 +1436,7 @@ series:
     status: discovered
     program_url: null
     website_url: https://jma2027.sciencesconf.org/
-    host_institution: Journees de Microeconomie Appliquee (JMA)
+    host_institution: Universite de Caen Normandie
     location:
       city: Caen
       country: France
@@ -1515,43 +1515,47 @@ series:
       program_scraped: false
       published_json: data/conferences/mprc2026/published/data.json
 - id: mye
-  name: Spring Meeting of Young Economists (SMYE)
-  short_name: MYE
-  aliases: []
+  name: EAYE Annual Meeting (European Association of Young Economists)
+  short_name: EAYE
+  aliases:
+  - Spring Meeting of Young Economists
+  - SMYE
+  - EAYE Annual Meeting
+  notes: "Formerly the Spring Meeting of Young Economists (SMYE); renamed the EAYE Annual Meeting. Series id kept as `mye` for continuity with the archived edition. 2026 edition (Bilbao) extracted; 2027 (Lucca) call for papers only."
   editions:
   - id: mye-2026
     year: 2026
-    status: discovered
-    program_url: https://www.smye.org/
-    website_url: https://www.smye.org/
-    host_institution: University of Bari Aldo Moro
+    status: extracted
+    program_url: https://drive.google.com/file/d/1yPkP7Q4yFHdWY2qu43fVjzUwuey5vgNC/view
+    website_url: https://www.eaye.info/eayeam/past-editions/2026-edition
+    host_institution: European Association of Young Economists (EAYE) / University of the Basque Country (EHU)
     location:
-      city: Bari
-      country: Italy
+      city: Bilbao
+      country: Spain
     dates:
-      start: '2026-05-27'
-      end: '2026-05-29'
+      start: '2026-05-18'
+      end: '2026-05-20'
     administrative:
-      submission_deadline: '2025-12-15'
-      acceptance_date: '2026-02-15'
-      registration_deadline: '2026-05-01'
-      program_publication: null
-    source_family: static_html
+      submission_deadline: '2025-12-28'
+      acceptance_date: '2026-03-01'
+      registration_deadline: '2026-03-31'
+      program_publication: '2026-04-27'
+    source_family: pdf
     last_scanned_at: null
     legacy:
       folder: mye2026
       scraper_type: web
       scraper_script: mye2026/scrape_mye_v3.py
       scraper_url: https://eaye.info/eayeam/
-      program_json_url: https://drive.google.com/file/d/10pkCHkCrBTJ5YmTKeGCUlwonW-kLj1n-/view
+      program_json_url: https://drive.google.com/file/d/1yPkP7Q4yFHdWY2qu43fVjzUwuey5vgNC/view
       program_scraped: true
       published_json: data/conferences/mye2026/published/data.json
   - id: mye-2027
     year: 2027
     status: discovered
     program_url: null
-    website_url: https://eaye.info/eayeam/2027-edition/call-for-papers-2027
-    host_institution: European Association of Young Economists (EAYE) / IMT
+    website_url: https://www.eaye.info/eayeam/2027-edition/call-for-papers-2027
+    host_institution: European Association of Young Economists (EAYE) / IMT School for Advanced Studies Lucca
     location:
       city: Lucca
       country: Italy
@@ -1665,7 +1669,7 @@ series:
     year: 2027
     status: discovered
     program_url: null
-    website_url: https://res.org.uk/event-listing/res-2027/
+    website_url: https://res.org.uk/res2027/
     host_institution: Royal Economic Society / University of Reading
     location:
       city: Reading
@@ -1717,7 +1721,7 @@ series:
     status: discovered
     program_url: null
     website_url: https://risks-forum.org/
-    host_institution: Institut Louis Bachelier
+    host_institution: ILB / Fondation du Risque / Institut Europlace de Finance
     location:
       city: Paris
       country: France
@@ -2067,7 +2071,7 @@ series:
     status: discovered
     program_url: null
     website_url: https://www.szgerzensee.ch/programs/conferences-events/detail/conference-on-financial-intermediation-2027
-    host_institution: Study Center Gerzensee / Swiss Finance Institute / BIS / CEPR
+    host_institution: Study Center Gerzensee (SNB) / BIS / CEPR / SFI
     location:
       city: Gerzensee
       country: Switzerland
@@ -2089,15 +2093,16 @@ series:
   - id: wciea-2026
     year: 2026
     status: discovered
-    program_url: https://www.iea-world.org/congress
-    website_url: https://www.iea-world.org/congress
-    host_institution: IEA / King Saud University
+    program_url: https://ieawc2026.org/programme/
+    program_pdf_url: https://ieawc2026.org/wp-content/uploads/2026/06/IEA-WC-2026-Programme-v25062026v3.pdf
+    website_url: https://ieawc2026.org/
+    host_institution: International Economic Association / Serbian Association of Economists
     location:
-      city: Riyad
-      country: Saudi Arabia
+      city: Belgrade
+      country: Serbia
     dates:
-      start: '2026-12-11'
-      end: '2026-12-15'
+      start: '2026-06-22'
+      end: '2026-06-26'
     administrative:
       submission_deadline: '2026-03-15'
       acceptance_date: '2026-06-15'
@@ -2150,7 +2155,7 @@ series:
     status: discovered
     program_url: null
     website_url: https://www.weai.org/events/102nd-annual-conference
-    host_institution: Western Economic Association International
+    host_institution: WEAI / Hilton Hawaiian Village
     location:
       city: Honolulu, HI
       country: USA
@@ -2201,7 +2206,7 @@ series:
     status: discovered
     program_url: null
     website_url: https://westernfinance.org/conference/
-    host_institution: Western Finance Association
+    host_institution: WFA / Grand Hyatt Indian Wells Resort
     location:
       city: Indian Wells, CA
       country: USA
@@ -2346,7 +2351,7 @@ series:
       end: '2027-02-19'
     administrative:
       submission_deadline: '2026-11-15'
-      acceptance_date: null
+      acceptance_date: '2026-12-07'
       registration_deadline: null
       program_publication: null
     source_family: static_html
@@ -2691,7 +2696,7 @@ series:
     status: discovered
     program_url: null
     website_url: https://www.suerf.org/events/
-    host_institution: SUERF / Baffi Centre (Bocconi) / EJPE
+    host_institution: SUERF / Baffi Centre, Bocconi University
     location:
       city: Milan
       country: Italy

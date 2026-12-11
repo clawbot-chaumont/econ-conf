@@ -18,6 +18,7 @@ from extract.adapters import (
     raw_file_lookup,
 )
 from extract.aea import build_document_from_connection as build_aea_document
+from extract.afa_html import build_document as build_afa_document
 from extract.afse_pdf import build_document as build_afse_document
 from extract.document import Document
 from extract.ec2_html import build_document as build_ec2_document
@@ -42,6 +43,7 @@ EDITION_ADAPTERS: dict[str, Callable[..., Document]] = {
     "aea-2025": build_aea_document,
     "aea-2026": build_aea_document,
     "aea-2027": build_aea_document,
+    "afa-2027": build_afa_document,
     "afse-2026": build_afse_document,
     "eea-2026": build_eea_document,
     "ec2-2026": build_ec2_document,

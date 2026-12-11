@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pct } from "@/lib/format";
 import type { JelProfileRow, TopInstitution } from "@/lib/types";
 import type { RankedBarItem } from "@/components/RankedBarList";
@@ -17,6 +18,27 @@ function capInstitutions(rows: TopInstitution[]): { shown: TopInstitution[]; hid
   }
   const keep = Math.max(minRows, multi.length);
   return { shown: rows.slice(0, keep), hidden: Math.max(0, rows.length - keep) };
+}
+
+/**
+ * Shown in place of the JEL bars when an edition has papers but none of them
+ * carry a JEL code yet (e.g. freshly extracted programmes not classified). Keeps
+ * the panel in the layout so the topic axis reads as "available, pending"
+ * rather than silently disappearing.
+ */
+function JelPendingNotice({ classified }: { classified: number }) {
+  return (
+    <div className="flex min-h-[8rem] flex-col justify-center rounded-md border border-dashed border-stone-line bg-shelf px-4 py-5">
+      <p className="text-sm leading-relaxed text-muted">
+        {classified > 0
+          ? "Topic classification is in progress for this edition."
+          : "Papers in this edition have not been classified into JEL topics yet. The topic breakdown will appear here once classification runs."}
+      </p>
+      <Link href="/methodology" className="mt-2 inline-block text-sm text-navy hover:underline">
+        How EconWIP classifies papers →
+      </Link>
+    </div>
+  );
 }
 
 /**
@@ -93,15 +115,32 @@ export function AnalyticalBreakdown({
         />
       }
       right={
-        <RankedBarList
-          title={titleJel}
-          subtitle={subtitleJel}
-          metricLabel="papers · share"
-          items={jelItems}
-          scaleMode="max"
-          maxItems={10}
-          empty="No classified papers recorded."
-        />
+        jelItems.length ? (
+          <RankedBarList
+            title={titleJel}
+            subtitle={subtitleJel}
+            metricLabel="papers · share"
+            items={jelItems}
+            scaleMode="max"
+            maxItems={10}
+            empty="No classified papers recorded."
+          />
+        ) : (
+          <div className="flex h-full flex-col">
+            <div className="flex min-h-[2.25rem] items-start justify-between gap-3">
+              <h3 className="font-serif text-lg leading-[1.25] text-ink">{titleJel}</h3>
+            </div>
+            <div className="mt-1.5 flex items-baseline justify-between gap-3 border-b border-stone-line pb-2.5">
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">{subtitleJel}</span>
+              <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                awaiting classification
+              </span>
+            </div>
+            <div className="mt-4">
+              <JelPendingNotice classified={classified} />
+            </div>
+          </div>
+        )
       }
     />
   );

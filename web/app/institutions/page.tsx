@@ -43,17 +43,50 @@ export const revalidate = 300;
 const COLUMNS =
   "institution_id, canonical_name, ror_id, country, papers, appearances, conferences, editions";
 
+/** Rows shown per page when a country filter is active (its full population). */
+const COUNTRY_PAGE_SIZE = 100;
+
+type CountryOption = { country: string; institutions: number; papers: number };
+
 export default async function InstitutionsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string; country?: string; page?: string }>;
 }) {
-  const { q } = await searchParams;
-  const term = q?.trim() ?? "";
+  const sp = await searchParams;
+  const term = sp.q?.trim() ?? "";
+  const country = sp.country?.trim() ?? "";
+  const page = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
   const sb = supabase();
-  let institutions: InstitutionSummary[] = [];
 
-  if (term) {
+  // Every country with at least one institution (all ~100), with counts, so the
+  // dropdown is complete regardless of which institutions the list shows.
+  const countries = await rpcRowsOrThrow<CountryOption>(
+    "get_institution_countries",
+    sb.rpc("get_institution_countries"),
+  );
+
+  let institutions: InstitutionSummary[] = [];
+  let total = 0;
+
+  if (country && !term) {
+    // A country shows ALL of its institutions (paginated), not a top-N slice.
+    total = countries.find((row) => row.country === country)?.institutions ?? 0;
+    if (total > 0) {
+      const pageClamped = Math.min(page, Math.max(1, Math.ceil(total / COUNTRY_PAGE_SIZE)));
+      const from = (pageClamped - 1) * COUNTRY_PAGE_SIZE;
+      institutions = await rowsOrThrow<InstitutionSummary>(
+        "mv_institution_summary",
+        sb
+          .from("mv_institution_summary")
+          .select(COLUMNS)
+          .eq("country", country)
+          .order("papers", { ascending: false })
+          .order("canonical_name")
+          .range(from, from + COUNTRY_PAGE_SIZE - 1),
+      );
+    }
+  } else if (term) {
     const entities = await rpcRowsOrThrow<SearchEntity>(
       "search_entities",
       sb.rpc("search_entities", { p_q: term, p_limit: 60 }),
@@ -62,15 +95,17 @@ export default async function InstitutionsPage({
       .filter((entity) => entity.entity_type === "institution")
       .map((entity) => entity.entity_id);
     if (ids.length) {
+      let query = sb
+        .from("mv_institution_summary")
+        .select(COLUMNS)
+        .in("institution_id", ids);
+      if (country) query = query.eq("country", country);
       institutions = await rowsOrThrow<InstitutionSummary>(
         "mv_institution_summary",
-        sb
-          .from("mv_institution_summary")
-          .select(COLUMNS)
-          .in("institution_id", ids)
-          .order("papers", { ascending: false }),
+        query.order("papers", { ascending: false }),
       );
     }
+    total = institutions.length;
   } else {
     institutions = await rowsOrThrow<InstitutionSummary>(
       "mv_institution_summary",
@@ -80,6 +115,7 @@ export default async function InstitutionsPage({
         .order("papers", { ascending: false })
         .limit(100),
     );
+    total = institutions.length;
   }
 
   const maxPapers = Math.max(1, ...institutions.map((row) => row.papers));
@@ -89,26 +125,59 @@ export default async function InstitutionsPage({
     if (institutionKind(row.canonical_name) === "policy") policyCount += 1;
   }
 
+  const pages = country && !term ? Math.max(1, Math.ceil(total / COUNTRY_PAGE_SIZE)) : 1;
+  const pageClamped = Math.min(page, pages);
+
+  const href = (next: { q?: string | null; country?: string | null; page?: number | null }) => {
+    const params = new URLSearchParams();
+    const qNext = next.q === undefined ? term : next.q;
+    const countryNext = next.country === undefined ? country : next.country;
+    const pageNext = next.page === undefined ? pageClamped : next.page;
+    if (qNext) params.set("q", qNext);
+    if (countryNext) params.set("country", countryNext);
+    if (pageNext && pageNext > 1) params.set("page", String(pageNext));
+    const qs = params.toString();
+    return `/institutions${qs ? `?${qs}` : ""}`;
+  };
+
+  const selectedCountry = country ? countries.find((row) => row.country === country) : undefined;
+  const headerCount = country
+    ? `${(selectedCountry?.institutions ?? 0).toLocaleString()} institutions in ${country}`
+    : `${institutions.length} international institutions`;
+
   return (
     <div className="space-y-8">
       <PageHeader
         kicker="Institutions"
         title="Economics institutions doing the research"
-        description={`Conference papers and affiliations across ${institutions.length} international institutions`}
+        description={`Conference papers and affiliations across ${headerCount}`}
       >
         <form
           action="/institutions"
-          className="flex w-full max-w-xl flex-col gap-2.5 sm:flex-row sm:items-center"
+          className="flex w-full max-w-2xl flex-col gap-2.5 sm:flex-row sm:items-center"
         >
           <input
             name="q"
-            defaultValue={q ?? ""}
+            defaultValue={term}
             aria-label="Search institutions"
             placeholder="e.g. London School of Economics, Federal Reserve, IMF"
             className={`${inputClass} box-border h-10 min-w-0 flex-1 sm:min-w-[220px] sm:max-w-md`}
           />
+          <select
+            name="country"
+            defaultValue={country}
+            aria-label="Filter by country"
+            className={`${inputClass} box-border h-10 w-full shrink-0 cursor-pointer sm:w-auto sm:min-w-[11rem] sm:max-w-[16rem]`}
+          >
+            <option value="">All countries</option>
+            {countries.map((row) => (
+              <option key={row.country} value={row.country}>
+                {row.country} ({row.institutions.toLocaleString()})
+              </option>
+            ))}
+          </select>
           <Button type="submit" className="box-border h-10 shrink-0">Search</Button>
-          {term ? (
+          {term || country ? (
             <Link
               href="/institutions"
               className="inline-flex h-10 box-border shrink-0 items-center rounded-md border border-stone-line px-3.5 text-sm text-muted hover:border-navy hover:text-navy"
@@ -178,9 +247,13 @@ export default async function InstitutionsPage({
             {institutions.length === 0 ? (
               <tr>
                 <td colSpan={5} className="px-4 py-12 text-center text-sm text-muted">
-                  No institutions found for “{term}”.{" "}
+                  {term
+                    ? `No institutions match “${term}”${country ? ` in ${country}` : ""}.`
+                    : country
+                      ? `No institutions found in ${country}.`
+                      : "No institutions found."}{" "}
                   <Link href="/institutions" className="text-navy hover:underline">
-                    Show the top 100.
+                    Show all institutions.
                   </Link>
                 </td>
               </tr>
@@ -189,9 +262,38 @@ export default async function InstitutionsPage({
         </table>
       </Sheet>
 
-      {!term ? (
+      {country && !term && pages > 1 ? (
+        <nav className="flex items-center justify-between text-sm" aria-label="Institution pages">
+          {pageClamped > 1 ? (
+            <Link href={href({ page: pageClamped - 1 })} className="text-navy hover:underline">
+              ← Previous
+            </Link>
+          ) : (
+            <span />
+          )}
+          <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
+            Page {pageClamped.toLocaleString()} of {pages.toLocaleString()}
+          </span>
+          {pageClamped < pages ? (
+            <Link href={href({ page: pageClamped + 1 })} className="text-navy hover:underline">
+              Next →
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
+      ) : null}
+
+      {country ? (
         <p className="text-xs text-muted">
-          Showing the 100 institutions with the most papers. Use search to reach the long tail.
+          {term
+            ? `Search results in ${country}, ranked by papers.`
+            : `Showing all ${total.toLocaleString()} institutions in ${country}, ranked by papers.`}
+        </p>
+      ) : !term ? (
+        <p className="text-xs text-muted">
+          Showing the 100 institutions with the most papers. Filter by country to see every
+          institution in it, or use search to reach the long tail.
         </p>
       ) : null}
     </div>

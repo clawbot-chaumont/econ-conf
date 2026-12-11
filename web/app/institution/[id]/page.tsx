@@ -8,26 +8,19 @@ import { createJelNamer } from "@/lib/jel";
 import {
   getInstitutionPage,
   getInstitutionPageBundle,
+  getInstitutionPaperFacets,
+  getInstitutionPapers,
   getInstitutionSeriesCounts,
   getJelDescriptions,
   getSeriesIndex,
 } from "@/lib/data";
 import { getSeriesSlugIndex } from "@/lib/slugs";
 import { institutionKind, kindLabel } from "@/lib/institution";
-import type { JelProfileRow, PaperSearchRow } from "@/lib/types";
+import type { JelProfileRow } from "@/lib/types";
 import type { RankedBarItem } from "@/components/RankedBarList";
 import { FocusGrid, RankedBarList } from "@/components/RankedBarList";
-import type { ActiveFilter } from "@/components/PaperList";
-import type { PaperFilterFacet } from "@/components/PaperFilterForm";
-import { PaperFilters } from "@/components/PaperFilters";
-import {
-  Breadcrumb,
-  Button,
-  Kicker,
-  PageFooter,
-  StatRibbon,
-  selectClass,
-} from "@/components/ui";
+import { ProgrammeExplorer } from "@/components/ProgrammeExplorer";
+import { Breadcrumb, Button, Kicker, PageFooter, StatRibbon, selectClass } from "@/components/ui";
 import { ogImage } from "@/lib/og";
 import { ALERTS_ENABLED } from "@/lib/features";
 import { canonicalUrl, siteUrl } from "@/lib/urls";
@@ -36,7 +29,8 @@ import { breadcrumbList, institutionOrganization, isInstitutionIndexable, itemLi
 
 export const revalidate = 600;
 
-type SearchParams = { jel?: string; series?: string; compare?: string; q?: string; offset?: string };
+type SearchParams = { jel?: string; series?: string; compare?: string; q?: string };
+
 
 type LetterShare = { letter: string; papers: number; share: number };
 
@@ -110,25 +104,35 @@ export default async function InstitutionPage({
   const seriesFilter = sp.series?.trim() || null;
   const compareId = sp.compare?.trim() || null;
   const paperQuery = sp.q?.trim() || null;
-  const paperOffset = Math.max(0, Number(sp.offset) || 0);
-  const PAPER_PAGE = 40;
 
-  const [bundle, comparePage, seriesRows, descriptions, pickerResult, seriesSlugs] = await Promise.all([
-    getInstitutionPageBundle(id, jelFilter, seriesFilter, paperQuery, paperOffset, PAPER_PAGE),
-    compareId && compareId !== id ? getInstitutionPage(compareId) : Promise.resolve(null),
-    getSeriesIndex(),
-    getJelDescriptions(),
-    sb
-      .from("mv_institution_summary")
-      .select("institution_id, canonical_name")
-      .order("papers", { ascending: false })
-      .limit(25),
-    getSeriesSlugIndex(),
-  ]);
+  const [bundle, comparePage, seriesRows, descriptions, pickerResult, seriesSlugs, facetData] =
+    await Promise.all([
+      // Only the profile page is needed here; papers are loaded in full below so
+      // the shared Papers component can paginate the whole set (not a 40-row
+      // server page, which would hide the pagination bar on first paint).
+      getInstitutionPageBundle(id, jelFilter, seriesFilter, paperQuery, 0, 1),
+      compareId && compareId !== id ? getInstitutionPage(compareId) : Promise.resolve(null),
+      getSeriesIndex(),
+      getJelDescriptions(),
+      sb
+        .from("mv_institution_summary")
+        .select("institution_id, canonical_name")
+        .order("papers", { ascending: false })
+        .limit(25),
+      getSeriesSlugIndex(),
+      getInstitutionPaperFacets(id),
+    ]);
+
+  // Probe the total with one row, then load every matching paper so the client
+  // renders and paginates the full set exactly like the conference page.
+  const probe = await getInstitutionPapers(id, jelFilter, seriesFilter, paperQuery, 0, 1);
+  const papersTotal = probe.length ? Number(probe[0].total) : 0;
+  const papers =
+    papersTotal > probe.length
+      ? await getInstitutionPapers(id, jelFilter, seriesFilter, paperQuery, 0, papersTotal)
+      : probe;
 
   const page = bundle?.page ?? null;
-  const papers = bundle?.papers ?? [];
-  const universeSeries = bundle?.series ?? [];
   const paperTotal = papers.length ? Number(papers[0].total) : 0;
 
   if (!page?.institution) notFound();
@@ -176,42 +180,6 @@ export default async function InstitutionPage({
   );
   const compareTotalPapers = compareInst?.papers ?? 0;
 
-  // The materialised "top conferences" view is capped at 10 series, so the
-  // filter facets use every series the institution publishes in (returned with
-  // the page bundle) rather than just the visible page.
-  const universeSeriesIds = [...new Set(universeSeries.map((row) => row.series_id))];
-
-  // Dropdown facets built from the institution's FULL profile — every series
-  // in which it publishes and every JEL code across all its papers — so the
-  // selects cover the whole corpus, not just the current page of results.
-  const facetSeriesIds = universeSeriesIds.sort((a, b) => seriesName(a).localeCompare(seriesName(b)));
-  const facetJelCodes = [
-    ...new Set(
-      page.jel_profile
-        .flatMap((row) => [row.jel_level2, row.jel_letter])
-        .filter((code): code is string => Boolean(code)),
-    ),
-  ]
-    .map((code) => code.toUpperCase())
-    .sort();
-  const paperFacets: PaperFilterFacet[] = [
-    {
-      key: "series",
-      label: "Filter by conference",
-      placeholder: "All conferences",
-      options: facetSeriesIds.map((sid) => ({ value: sid, label: seriesName(sid) })),
-    },
-    {
-      key: "jel",
-      label: "Filter by JEL code",
-      placeholder: "All JEL codes",
-      options: facetJelCodes.map((code) => ({
-        value: code,
-        label: `${code}${nameFor(code) ? ` · ${nameFor(code)}` : ""}`,
-      })),
-    },
-  ];
-
   const topConference = page.top_conferences[0] ?? null;
 
   function pageHref(next: Partial<SearchParams>): string {
@@ -220,7 +188,6 @@ export default async function InstitutionPage({
       series: seriesFilter ?? undefined,
       compare: compareInst ? compareId ?? undefined : undefined,
       q: paperQuery ?? undefined,
-      offset: paperOffset ? String(paperOffset) : undefined,
       ...next,
     };
     const query = new URLSearchParams();
@@ -231,10 +198,13 @@ export default async function InstitutionPage({
     return `/institution/${inst.institution_id}${qs ? `?${qs}` : ""}`;
   }
 
-  // URL of the papers section reset to page 0, preserving the active filters.
-  const papersPath = `/institution/${inst.institution_id}`;
-  const prevOffset = Math.max(0, paperOffset - PAPER_PAGE);
-  const nextOffset = paperOffset + PAPER_PAGE;
+  // Filters the (client-owned) papers section starts with, from the URL.
+  const papersBasePath = `/institution/${inst.institution_id}`;
+  const papersInitialParams = {
+    q: paperQuery ?? undefined,
+    series: seriesFilter ?? undefined,
+    jel: jelFilter ?? undefined,
+  };
 
   const venues: RankedBarItem[] = page.top_conferences.map((row) => {
     const comparePapers = compareCounts.get(`${compareInst?.institution_id}:${row.series_id}`) ?? 0;
@@ -280,21 +250,6 @@ export default async function InstitutionPage({
       compare: compareInst ? { value: compareShare ?? 0, formattedValue: compareValueLabel } : undefined,
     };
   });
-
-  const activeFilters: ActiveFilter[] = [];
-  if (seriesFilter) {
-    activeFilters.push({
-      label: seriesName(seriesFilter),
-      href: pageHref({ series: undefined }),
-    });
-  }
-  if (jelFilter) {
-    const jelName = nameFor(jelFilter);
-    activeFilters.push({
-      label: `${jelFilter}${jelName ? ` · ${jelName}` : ""}`,
-      href: pageHref({ jel: undefined }),
-    });
-  }
 
   const kind = institutionKind(inst.canonical_name);
   const compareOptions = ((pickerResult.data ?? []) as { institution_id: string; canonical_name: string }[])
@@ -470,66 +425,18 @@ export default async function InstitutionPage({
         }
       />
 
-      <section id="papers" className="scroll-mt-24">
-        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-serif text-2xl text-ink">Papers</h2>
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-            {paperTotal.toLocaleString()} matching
-          </span>
-        </div>
-
-        {activeFilters.length ? (
-          <div className="mb-3 flex flex-wrap gap-2">
-            {activeFilters.map((filter) => (
-              <Link
-                key={filter.label}
-                href={filter.href}
-                className="inline-flex items-center gap-1 rounded-full border border-stone-line bg-paper px-2.5 py-1 text-xs text-ink hover:border-navy hover:text-navy"
-              >
-                {filter.label} <span aria-hidden>×</span>
-              </Link>
-            ))}
-          </div>
-        ) : null}
-
-        <PaperFilters
-          scope={{ kind: "institution", id: inst.institution_id }}
-          initialPapers={papers}
-          initialTitle="Papers"
-          descriptions={descriptions}
-          facets={paperFacets}
-          values={{ q: paperQuery ?? undefined, series: seriesFilter ?? undefined, jel: jelFilter ?? undefined }}
-          basePath={papersPath}
-          showConference
-          emptyMessage="No papers match these filters."
-        />
-
-        {paperTotal > PAPER_PAGE ? (
-          <nav className="mt-3 flex items-center justify-between text-sm" aria-label="Papers pagination">
-            {paperOffset > 0 ? (
-              <Link
-                href={pageHref({ offset: prevOffset ? String(prevOffset) : undefined })}
-                className="text-navy hover:underline"
-              >
-                ← Newer
-              </Link>
-            ) : (
-              <span />
-            )}
-            <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
-              {Math.min(paperOffset + papers.length, paperTotal).toLocaleString()} of{" "}
-              {paperTotal.toLocaleString()}
-            </span>
-            {nextOffset < paperTotal ? (
-              <Link href={pageHref({ offset: String(nextOffset) })} className="text-navy hover:underline">
-                Older →
-              </Link>
-            ) : (
-              <span />
-            )}
-          </nav>
-        ) : null}
-      </section>
+      <ProgrammeExplorer
+        scope={{ kind: "institution", id: inst.institution_id }}
+        initialPapers={papers}
+        initialFacets={facetData}
+        initialParams={papersInitialParams}
+        descriptions={descriptions}
+        total={paperTotal}
+        basePath={papersBasePath}
+        showConference
+        title="Papers"
+        emptyMessage="No papers match these filters."
+      />
 
       <PageFooter
         back={{ href: "/institutions", label: "← All institutions" }}

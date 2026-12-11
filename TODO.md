@@ -92,6 +92,18 @@ are contract-quality improvements, not missing editions.
 
 ## Recently completed
 
+- [x] EAYE Annual Meeting metadata refresh + 2027 edition. Updated the existing
+      `mye` series (formerly SMYE) in `registry/conferences.yaml` to the EAYE
+      Annual Meeting name/aliases/short name (`EAYE`), corrected `mye-2026` to
+      Bilbao 18–20 May 2026 with the Drive PDF programme and real CfP lifecycle
+      dates (submission 2025-12-28, decision 2026-03-01, registration 2026-03-31,
+      preliminary programme 2026-04-27), and registered `mye-2027` (Lucca, IMT,
+      22–24 May 2027, CfP deadline 2026-11-30). The 119-paper `mye-2026`
+      extraction was left intact (it already matches the Drive programme); the
+      series and edition metadata were synced to SQLite, `data/serve/` was
+      regenerated, and the live Supabase rows + deadlines were updated in place
+      and `refresh_analytics()` re-run. UI now at `/conferences/eaye/{2026,2027}`.
+
 - [x] Conference Wrapped share card + Share Kit for edition pages. Added
       `get_conference_wrapped(p_series, p_year)` (migration `0047`) returning
       `meta`/`summary`/`top_institutions`/`top_topics` with ISO2 flags and relative

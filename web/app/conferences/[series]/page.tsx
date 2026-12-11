@@ -7,6 +7,7 @@ import {
   getJelDescriptions,
   getSeriesAggregates,
   getConferencePapersFiltered,
+  getEditionPaperFacets,
   getEditionPapersCounts,
 } from "@/lib/data";
 import { createJelNamer } from "@/lib/jel";
@@ -136,15 +137,9 @@ export default async function SeriesHubPage({
   );
 
   const selectedPapersTotal = selected ? paperCounts.get(selected.edition_id) ?? selected.papers : 0;
+  const facetData = selected ? await getEditionPaperFacets(selected.edition_id) : null;
 
   const nameForCode = (code: string) => nameFor(code) ?? code;
-  const institutionOptions = stats.topInstitutions
-    .slice(0, 30)
-    .map((r) => ({ id: r.institution_id, name: r.canonical_name }));
-  const jelOptions = [...stats.jelProfile]
-    .sort((a, b) => b.papers - a.papers)
-    .slice(0, 40)
-    .map((r) => ({ code: r.jel_level2 as string, name: nameForCode(r.jel_level2 as string) }));
 
   const tldr = `${row.name}${editionsSpan ? ` has ${hub.editions.length} edition${hub.editions.length === 1 ? "" : "s"} on EconWIP (${editionsSpan})` : ""}.${
     active ? ` The next call${active.cfp_deadline ? ` closes ${fmtDate(active.cfp_deadline)}` : ""} for the ${active.year} edition.` : ""
@@ -251,7 +246,7 @@ export default async function SeriesHubPage({
         />
       ) : null}
 
-      {selected ? (
+      {selected && facetData ? (
         <section className="scroll-mt-24">
           <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -262,17 +257,14 @@ export default async function SeriesHubPage({
             </div>
           </div>
           <ProgrammeExplorer
-            editionId={selected.edition_id}
-            papers={papers}
-            sessions={[]}
+            scope={{ kind: "conference", editionId: selected.edition_id }}
+            initialPapers={papers}
+            initialFacets={facetData}
             descriptions={descriptions}
             total={selectedPapersTotal}
-            institutions={institutionOptions}
-            jelOptions={jelOptions}
-            initialFilter={null}
-            clearHref={`/conferences/${row.slug}`}
+            basePath={`/conferences/${row.slug}`}
+            showConference={false}
             editionSwitcher={<EditionSelector options={selectorOptions} current={selected.year} />}
-            showSessions={false}
             title="Papers"
           />
         </section>
