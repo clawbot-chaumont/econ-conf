@@ -43,6 +43,10 @@ export function ProgrammeExplorer({
   showFilters?: boolean;
 }) {
   const router = useRouter();
+  // `queryInput` is what the user is typing; `query` is the committed term that
+  // actually filters the list. They only diverge while editing — pressing Enter
+  // or the Search button commits the input into `query` (no per-keystroke work).
+  const [queryInput, setQueryInput] = useState("");
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>(initialFilter);
   const [view, setView] = useState<"papers" | "sessions">("papers");
@@ -226,10 +230,20 @@ export function ProgrammeExplorer({
   // is what the user sees immediately) and drop the ?jel= URL param so a
   // reload or share does not re-seed the filter on hydration.
   const clearFilters = useCallback(() => {
+    setQueryInput("");
     setQuery("");
     setFilter(null);
     router.replace(clearHref, { scroll: false });
   }, [router, clearHref]);
+
+  // Commit the typed text as the active filter (Enter or the Search button).
+  const applyQuery = useCallback(
+    (event?: { preventDefault: () => void }) => {
+      event?.preventDefault();
+      setQuery(queryInput.trim());
+    },
+    [queryInput],
+  );
 
   return (
     <section id="programme" className="scroll-mt-24">
@@ -268,13 +282,26 @@ export function ProgrammeExplorer({
         {/* Search takes the free space; selects stay compact beside it. */}
         {showFilters ? (
         <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center">
-          <input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Filter by title or author…"
-            aria-label="Filter by paper title or author"
-            className="box-border h-10 min-w-0 flex-1 rounded-md border border-stone-line bg-paper px-3 text-sm leading-none text-ink outline-none placeholder:text-slate-400 focus:border-navy"
-          />
+          <form
+            onSubmit={applyQuery}
+            role="search"
+            className="flex min-w-0 flex-1 items-stretch gap-2"
+          >
+            <input
+              value={queryInput}
+              onChange={(event) => setQueryInput(event.target.value)}
+              placeholder="Filter by title or author…"
+              aria-label="Filter by paper title or author"
+              className="box-border h-10 min-w-0 flex-1 rounded-md border border-stone-line bg-paper px-3 text-sm leading-none text-ink outline-none placeholder:text-slate-400 focus:border-navy"
+            />
+            <button
+              type="submit"
+              className="box-border h-10 shrink-0 rounded-md border border-stone-line bg-paper px-3 font-mono text-[11px] uppercase tracking-[0.12em] text-navy transition hover:border-navy disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-stone-line"
+              disabled={queryInput.trim() === query.trim()}
+            >
+              Search
+            </button>
+          </form>
 
           <select
             aria-label="Filter by institution"
