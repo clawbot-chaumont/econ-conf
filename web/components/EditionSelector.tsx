@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { plural } from "@/lib/format";
 
 /**
  * Edition picker for the series hub programme. Selecting a year updates
@@ -28,7 +29,7 @@ export function EditionSelector({
         {options.map((row) => (
           <option key={row.year} value={row.year}>
             {row.year}
-            {row.papers > 0 ? ` · ${row.papers.toLocaleString()} papers` : ""}
+            {row.papers > 0 ? ` · ${plural(row.papers, "paper")}` : ""}
           </option>
         ))}
       </select>

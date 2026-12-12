@@ -33,7 +33,9 @@ import { ALERTS_ENABLED } from "@/lib/features";
 import { canonicalUrl } from "@/lib/urls";
 import { wrappedCardUrl } from "@/lib/og";
 import { JsonLd, graph } from "@/components/JsonLd";
-import { breadcrumbList, conferenceEvent, isConferenceIndexable, itemList } from "@/lib/seo";
+import { breadcrumbList, conferenceEvent, isConferenceIndexable, itemList, stripTrailingYear, trimWords } from "@/lib/seo";
+import { institutionShortLabel } from "@/lib/institution";
+import { buildProgrammeSlugs } from "@/lib/entitySlugs";
 
 /**
  * Shared renderer for a conference edition. Both the evergreen series sub-page
@@ -135,6 +137,7 @@ async function EditionProgramme({
       total={total}
       basePath={basePath}
       showConference={false}
+      slugs={await buildProgrammeSlugs(papers)}
     />
   );
 }
@@ -231,19 +234,52 @@ export async function renderConferenceEdition({
   const canonical = canonicalUrl(selfHref);
   const topInstit = page.top_institutions.slice(0, 5);
   const topJel = [...topics].sort((a, b) => b.papers - a.papers).slice(0, 5);
+  // Some series names already embed the edition year ("… Cavalcade North
+  // America 2026"); strip it so appending `${edition.year}` never yields "2026
+  // 2026" in the heading, the summary or the Structured Data name.
+  const seriesName = stripTrailingYear(series.name);
+  const shortName = stripTrailingYear(series.short_name || series.name);
+  const shortInstitution = page.top_institutions[0]
+    ? institutionShortLabel(page.top_institutions[0].canonical_name)
+    : null;
+  const leadInstitution = topInstit[0]?.canonical_name ?? null;
+  const leadTopic = topJel[0];
+  const leadTopicLabel = leadTopic
+    ? (() => {
+        const name = nameFor(leadTopic.jel_level2 as string);
+        return name ? `${name} (${leadTopic.jel_level2})` : `JEL ${leadTopic.jel_level2}`;
+      })()
+    : null;
+
+  // The index-page snippet, mirrored here verbatim so the meta description and the
+  // visible body text agree (Google rewrites snippets from body text). Only the
+  // capabilities this page actually has are claimed: a free-text paper search plus
+  // institution and JEL filters — not an "author" filter.
+  const browseSentence = hasProgram
+    ? [
+        `Browse all ${totalPapers.toLocaleString()} papers from ${(summary?.institutions ?? 0).toLocaleString()} institutions at ${shortName} ${edition.year}${edition.city ? ` in ${edition.city}` : ""}.`,
+        `Filter by paper, topic and top institutions${shortInstitution ? ` (${shortInstitution} #1)` : ""}.`,
+      ].join(" ")
+    : null;
+
   const atAGlance = [
-    `The ${series.name} ${edition.year} conference`,
+    `The ${seriesName} ${edition.year} conference`,
     edition.start_date ? ` takes place ${dates}` : ` runs ${dates}`,
     location ? ` in ${location}` : "",
     edition.host_institution ? `, hosted by ${edition.host_institution}` : "",
     hasProgram
       ? `. Its programme lists ${totalPapers.toLocaleString()} papers from ${(summary?.institutions ?? 0).toLocaleString()} institutions.`
       : `. The programme has not been published yet${page.next_open_cfp?.cfp_deadline ? `; the call for papers closes ${fmtDate(page.next_open_cfp.cfp_deadline)}` : ""}.`,
+    // Follow-up sentence (kept short) so the leaders sit in visible prose even
+    // when the opener is truncated in a snippet.
+    hasProgram && leadInstitution
+      ? ` Top presenters include ${leadInstitution}${leadTopicLabel ? `; the leading field is ${leadTopicLabel}` : ""}.`
+      : "",
   ].join("");
 
   const jsonLd = graph([
     conferenceEvent({
-      name: `${series.name} ${edition.year}`,
+      name: `${seriesName} ${edition.year}`,
       description: atAGlance,
       startDate: edition.start_date,
       endDate: edition.end_date ?? edition.start_date,
@@ -261,7 +297,7 @@ export async function renderConferenceEdition({
     ...(hasProgram
       ? [
           itemList({
-            name: `${series.name} ${edition.year} programme sessions`,
+            name: `${seriesName} ${edition.year} programme sessions`,
             items: page.sessions.slice(0, 100).map((row) => ({
               name: row.name || "Untitled session",
               count: row.papers,
@@ -285,7 +321,7 @@ export async function renderConferenceEdition({
           </Link>
           <span className="px-1.5 text-stone-400">/</span>
           <Link href={seriesHref} className="hover:text-navy">
-            {series.name}
+            {seriesName}
           </Link>
         </nav>
 
@@ -294,7 +330,7 @@ export async function renderConferenceEdition({
             {edition.year} edition
           </p>
           <div className="flex flex-col gap-3">
-            <h1 className="font-serif text-4xl leading-tight text-ink sm:text-5xl">{series.name}</h1>
+            <h1 className="font-serif text-4xl leading-tight text-ink sm:text-5xl">{seriesName}</h1>
             <div className="flex flex-wrap items-center gap-2">
               {wrapped ? <ShareKit data={wrapped} cardUrl={cardUrl} /> : null}
               <EditionSwitcher editions={seriesEditions} currentId={edition.edition_id} paperCounts={paperCounts} />
@@ -352,6 +388,9 @@ export async function renderConferenceEdition({
           At a glance
         </h2>
         <p className="mt-2 max-w-prose text-sm leading-relaxed text-ink">{atAGlance}</p>
+        {browseSentence ? (
+          <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted">{browseSentence}</p>
+        ) : null}
         {hasProgram && (topInstit.length || topJel.length) ? (
           <dl className="mt-3 grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
             {topInstit.length ? (
@@ -495,24 +534,39 @@ export async function conferenceEditionMetadata(editionId: string, href: string)
   const hasProgram = papers > 0;
   const location = [edition.city, edition.country].filter(Boolean).join(", ");
   const url = canonicalUrl(href);
+  // The series name may already carry the year; keep it out of "… 2026 2026".
+  const seriesName = stripTrailingYear(series.name);
+  const shortName = stripTrailingYear(series.short_name || series.name);
 
   const title = hasProgram
-    ? `${series.name} ${edition.year} programme`
-    : `${series.name} ${edition.year} dates, location and CFP`;
+    ? `${seriesName} ${edition.year} programme`
+    : `${seriesName} ${edition.year} dates, location and CFP`;
 
-  const descriptionParts: string[] = [];
+  // Mirrors the visible "At a glance" browse sentence so body text and meta agree:
+  // "Browse all {papers} papers from {institutions} institutions at {short_name}
+  // {year} in {city}. Filter by paper, topic and top institutions ({top} #1)."
+  let description: string;
   if (hasProgram) {
-    descriptionParts.push(
-      `${papers.toLocaleString()} papers from ${institutions.toLocaleString()} institutions at the ${series.name} ${edition.year} conference programme.`,
+    const shortInstitution = page.top_institutions[0]
+      ? institutionShortLabel(page.top_institutions[0].canonical_name)
+      : null;
+    description = trimWords(
+      [
+        `Browse all ${papers.toLocaleString()} papers from ${institutions.toLocaleString()} institutions at ${shortName} ${edition.year}${edition.city ? ` in ${edition.city}` : ""}.`,
+        `Filter by paper, topic and top institutions${shortInstitution ? ` (${shortInstitution} #1)` : ""}.`,
+      ].join(" "),
     );
   } else {
-    descriptionParts.push(`Dates, location, host and call-for-papers details for the ${series.name} ${edition.year} conference.`);
-  }
-  if (location) descriptionParts.push(`Held in ${location}.`);
-  if (edition.start_date) descriptionParts.push(`Runs ${fmtDate(edition.start_date)}.`);
-  if (edition.host_institution) descriptionParts.push(`Hosted by ${edition.host_institution}.`);
-  if (!hasProgram && page.next_open_cfp?.cfp_deadline) {
-    descriptionParts.push(`Call closes ${fmtDate(page.next_open_cfp.cfp_deadline)}.`);
+    const parts: string[] = [
+      `Dates, location, host and call-for-papers details for the ${seriesName} ${edition.year} conference.`,
+    ];
+    if (location) parts.push(`Held in ${location}.`);
+    if (edition.start_date) parts.push(`Runs ${fmtDate(edition.start_date)}.`);
+    if (edition.host_institution) parts.push(`Hosted by ${edition.host_institution}.`);
+    if (page.next_open_cfp?.cfp_deadline) {
+      parts.push(`Call closes ${fmtDate(page.next_open_cfp.cfp_deadline)}.`);
+    }
+    description = trimWords(parts.join(" "));
   }
 
   const { wrappedCardUrl } = await import("@/lib/og");
@@ -521,7 +575,7 @@ export async function conferenceEditionMetadata(editionId: string, href: string)
   const previewImage = wrappedCardUrl(edition.series_id, edition.year, edition.last_updated);
   return {
     title,
-    description: descriptionParts.join(" "),
+    description,
     alternates: { canonical: url },
     // Thin-content guard: a programme edition with <5 papers stays crawlable but
     // out of the index; upcoming editions (no programme yet) remain indexable.
@@ -531,14 +585,14 @@ export async function conferenceEditionMetadata(editionId: string, href: string)
     openGraph: {
       type: "article" as const,
       title,
-      description: descriptionParts.join(" "),
+      description,
       url,
       images: [{ url: previewImage, width: 1800, height: 1200 }],
     },
     twitter: {
       card: "summary_large_image" as const,
       title,
-      description: descriptionParts.join(" "),
+      description,
       images: [previewImage],
     },
   };

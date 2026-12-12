@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { SeriesEdition } from "@/lib/types";
+import { plural } from "@/lib/format";
 
 /**
  * Inline edition switcher. Each entry reads as an editorial ledger line:
@@ -22,7 +23,7 @@ export function EditionSwitcher({
         const papers = paperCounts.get(edition.edition_id) ?? 0;
         const current = edition.edition_id === currentId;
         const upcoming = papers === 0;
-        const status = papers > 0 ? `${papers.toLocaleString()} papers` : "Upcoming";
+        const status = papers > 0 ? plural(papers, "paper") : "Upcoming";
         return (
           <span key={edition.edition_id} className="inline-flex items-center">
             {index > 0 ? <span aria-hidden className="px-1.5 text-stone-300">/</span> : null}
@@ -38,6 +39,7 @@ export function EditionSwitcher({
               }`}
             >
               <span className="metric font-medium">{edition.year}</span>
+              {" "}
               <span className={`text-[11px] ${current ? "text-white/75" : upcoming ? "text-muted/80" : "text-muted"}`}>
                 {status}
               </span>

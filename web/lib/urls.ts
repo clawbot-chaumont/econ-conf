@@ -25,6 +25,22 @@ export const canonicalUrl = (path: string): string => {
   return `${siteUrl()}${withSlash === "/" ? "" : withSlash.replace(/\/$/, "")}`;
 };
 
+/**
+ * Canonical path for an institution page: `/institution/<slug>`. The slug is
+ * keyword-bearing and collision-aware (see `lib/entitySlugs`); it is the key the
+ * page resolves by. The only place these paths are built — links, canonical
+ * tags, sitemap and redirects all go through it so the shape never drifts.
+ */
+export const institutionPath = (slug: string): string =>
+  `/institution/${slug || "institution"}`;
+
+/**
+ * Canonical path for an author page: `/author/<slug>`. The slug is the readable,
+ * collision-aware key the page resolves back to one raw name. The only place
+ * these paths are built — links, canonical tags and redirects all agree.
+ */
+export const authorPath = (slug: string): string => `/author/${slug || "author"}`;
+
 /** Absolute URL for a deployed Supabase Edge Function. */
 export const functionsUrl = (name: string) =>
   `${(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/$/, "")}/functions/v1/${name}`;

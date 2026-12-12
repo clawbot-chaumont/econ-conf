@@ -17,9 +17,10 @@ const EDGE_CACHED_PATHS = [
   "/conferences",
   "/institutions",
   "/conference/:editionId",
+  "/institution/:slug/:id",
   "/institution/:id",
   "/jel/:code",
-  "/author/:name",
+  "/author/:slug",
 ];
 
 // Series hubs and edition pages are the most-visited conference surfaces.

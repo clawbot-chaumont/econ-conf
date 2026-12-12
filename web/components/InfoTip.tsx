@@ -31,6 +31,7 @@ export function InfoTip({
       </button>
       <span
         role="tooltip"
+        data-nosnippet
         className={`pointer-events-none invisible absolute bottom-full z-30 mb-2 w-64 max-w-[calc(100vw-2rem)] rounded-md border border-stone-line bg-paper p-3 text-left opacity-0 shadow-sm transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 ${
           align === "right" ? "right-0" : "left-0"
         }`}

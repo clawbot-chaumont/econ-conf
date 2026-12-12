@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
-import { pct } from "@/lib/format";
+import { pct, plural } from "@/lib/format";
 import { CountryFlag } from "@/components/CountryFlag";
 import { createJelNamer } from "@/lib/jel";
 import {
@@ -16,6 +16,7 @@ import {
 } from "@/lib/data";
 import { getSeriesSlugIndex } from "@/lib/slugs";
 import { institutionKind, kindLabel } from "@/lib/institution";
+import { resolveInstitutionSlug, buildProgrammeSlugs } from "@/lib/entitySlugs";
 import type { JelProfileRow } from "@/lib/types";
 import type { RankedBarItem } from "@/components/RankedBarList";
 import { FocusGrid, RankedBarList } from "@/components/RankedBarList";
@@ -23,9 +24,9 @@ import { ProgrammeExplorer } from "@/components/ProgrammeExplorer";
 import { Breadcrumb, Button, Kicker, PageFooter, StatRibbon, selectClass } from "@/components/ui";
 import { ogImage } from "@/lib/og";
 import { ALERTS_ENABLED } from "@/lib/features";
-import { canonicalUrl, siteUrl } from "@/lib/urls";
+import { canonicalUrl, institutionPath, siteUrl } from "@/lib/urls";
 import { JsonLd, graph } from "@/components/JsonLd";
-import { breadcrumbList, institutionOrganization, isInstitutionIndexable, itemList } from "@/lib/seo";
+import { breadcrumbList, institutionOrganization, isInstitutionIndexable, itemList, trimWords } from "@/lib/seo";
 
 export const revalidate = 600;
 
@@ -48,43 +49,50 @@ function letterShares(profile: JelProfileRow[], total: number): LetterShare[] {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const { id } = await params;
-  const page = await getInstitutionPage(id);
+  const { slug } = await params;
+  const entry = await resolveInstitutionSlug(slug);
+  if (!entry) return { title: "Institution not found", robots: { index: false } };
+  const page = await getInstitutionPage(entry.id);
   if (!page?.institution) return { title: "Institution not found", robots: { index: false } };
   const inst = page.institution;
   const name = inst.canonical_name;
 
-  // Filter/pagination variants consolidate to the clean, indexable base page.
-  const url = canonicalUrl(`/institution/${id}`);
+  // The canonical path is the resolved slug — one URL is indexed per institution.
+  const url = canonicalUrl(institutionPath(entry.slug));
 
-  const description = [
-    `${inst.papers.toLocaleString()} conference papers from ${name} across ${inst.editions.toLocaleString()} editions in ${inst.conferences.toLocaleString()} conference series.`,
-    ...(inst.country ? [`Based in ${inst.country}.`] : []),
-    "See where it publishes and its main JEL research topics.",
-  ].join(" ");
+  const description = trimWords(
+    [
+      `Explore ${inst.papers.toLocaleString()} conference papers from ${name}${inst.country ? ` (${inst.country})` : ""} across ${inst.conferences.toLocaleString()} conference series.`,
+      "Find top papers, JEL fields and venues.",
+    ].join(" "),
+  );
+
+  // Title stays under ~60 chars where possible so it is not truncated in a SERP.
+  const title = `${name}: ${inst.papers.toLocaleString()} conference papers & topics`;
 
   return {
-    title: `${name} — conference papers and JEL profile`,
+    title,
     description,
     alternates: { canonical: url },
-    // Thin-content guard: sparse institutions (<5 papers and <2 editions) stay
+    // Thin-content guard: sparse institutions (<3 papers and <2 editions) stay
     // crawlable but are kept out of the index (consultant §2).
     robots: isInstitutionIndexable(inst.papers, inst.editions)
       ? { index: true, follow: true }
       : { index: false, follow: true },
     openGraph: {
       type: "profile",
-      title: `${name} — conference papers and JEL profile`,
+      title,
       description,
       url,
-      images: [{ url: ogImage("inst", id), width: 1200, height: 630 }],
+      images: [{ url: ogImage("inst", inst.institution_id), width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${name} — conference papers and JEL profile`,
+      title,
       description,
+      images: [ogImage("inst", inst.institution_id)],
     },
   };
 }
@@ -93,12 +101,28 @@ export default async function InstitutionPage({
   params,
   searchParams,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ slug: string }>;
   searchParams: Promise<SearchParams>;
 }) {
-  const { id } = await params;
+  const { slug } = await params;
   const sp = await searchParams;
   const sb = supabase();
+
+  const entry = await resolveInstitutionSlug(slug);
+  if (!entry) notFound();
+  const id = entry.id;
+  const canonicalPath = institutionPath(entry.slug);
+
+  // Legacy bare ROR id, or a drifted/uppercase slug, 308s to the canonical
+  // single-segment slug, preserving any filter query.
+  if (decodeURIComponent(slug) !== entry.slug) {
+    const query = new URLSearchParams();
+    for (const [key, value] of Object.entries(sp)) {
+      if (value) query.set(key, value);
+    }
+    const qs = query.toString();
+    permanentRedirect(`${canonicalPath}${qs ? `?${qs}` : ""}`);
+  }
 
   const jelFilter = sp.jel && /^[A-Za-z]$/.test(sp.jel) ? sp.jel.toUpperCase() : null;
   const seriesFilter = sp.series?.trim() || null;
@@ -195,11 +219,11 @@ export default async function InstitutionPage({
       if (value) query.set(key, value);
     }
     const qs = query.toString();
-    return `/institution/${inst.institution_id}${qs ? `?${qs}` : ""}`;
+    return `${canonicalPath}${qs ? `?${qs}` : ""}`;
   }
 
   // Filters the (client-owned) papers section starts with, from the URL.
-  const papersBasePath = `/institution/${inst.institution_id}`;
+  const papersBasePath = canonicalPath;
   const papersInitialParams = {
     q: paperQuery ?? undefined,
     series: seriesFilter ?? undefined,
@@ -255,7 +279,7 @@ export default async function InstitutionPage({
   const compareOptions = ((pickerResult.data ?? []) as { institution_id: string; canonical_name: string }[])
     .filter((row) => row.institution_id !== inst.institution_id);
 
-  const canonical = canonicalUrl(`/institution/${inst.institution_id}`);
+  const canonical = canonicalUrl(canonicalPath);
   const knowsAbout = [...new Set(
     page.jel_profile
       .filter((row) => row.jel_level2)
@@ -265,7 +289,7 @@ export default async function InstitutionPage({
       .filter((name): name is string => Boolean(name)),
   )];
   const summarySentence = [
-    `${inst.canonical_name} has presented ${inst.papers.toLocaleString()} papers across ${inst.editions.toLocaleString()} conference editions in ${inst.conferences.toLocaleString()} series recorded on Econ WIP.`,
+    `${inst.canonical_name} has presented ${plural(inst.papers, "paper")} across ${plural(inst.editions, "conference edition")} in ${plural(inst.conferences, "series", "series")} recorded on Econ WIP.`,
     topConference ? `Its strongest venue is ${seriesName(topConference.series_id)} (latest edition).` : "",
     knowsAbout.length ? `Main research topics: ${knowsAbout.slice(0, 3).join(", ")}.` : "",
   ].join(" ");
@@ -362,7 +386,7 @@ export default async function InstitutionPage({
               vs {compareInst.canonical_name} <span aria-hidden>×</span>
             </Link>
           ) : null}
-          <form method="get" action={`/institution/${inst.institution_id}`} className="flex max-w-full flex-wrap items-center gap-1.5">
+          <form method="get" action={canonicalPath} className="flex max-w-full flex-wrap items-center gap-1.5">
             {jelFilter ? <input type="hidden" name="jel" value={jelFilter} /> : null}
             {seriesFilter ? <input type="hidden" name="series" value={seriesFilter} /> : null}
             <select
@@ -434,6 +458,7 @@ export default async function InstitutionPage({
         total={paperTotal}
         basePath={papersBasePath}
         showConference
+        slugs={await buildProgrammeSlugs(papers)}
         title="Papers"
         emptyMessage="No papers match these filters."
       />

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { pct } from "@/lib/format";
 import type { JelProfileRow, TopInstitution } from "@/lib/types";
+import { getInstitutionSlugIndex } from "@/lib/entitySlugs";
+import { institutionPath } from "@/lib/urls";
 import type { RankedBarItem } from "@/components/RankedBarList";
 import { FocusGrid, RankedBarList } from "@/components/RankedBarList";
 
@@ -47,7 +49,7 @@ function JelPendingNotice({ classified }: { classified: number }) {
  * `RankedBarList` geometry via `FocusGrid`, so their rows and footers align
  * across the center hairline. A row click opens the institution / field page.
  */
-export function AnalyticalBreakdown({
+export async function AnalyticalBreakdown({
   institutions,
   jelProfile,
   jelNameFor,
@@ -67,6 +69,7 @@ export function AnalyticalBreakdown({
   subtitleJel?: string;
 }) {
   const instShown = capInstitutions(institutions).shown;
+  const slugById = new Map((await getInstitutionSlugIndex()).map((row) => [row.id, row.slug]));
 
   const instItems: RankedBarItem[] = instShown.map((row) => {
     const valueLabel = pct(row.share, 0);
@@ -76,7 +79,7 @@ export function AnalyticalBreakdown({
       country: row.country,
       value: row.papers,
       formattedValue: `${row.papers.toLocaleString()} (${valueLabel})`,
-      href: `/institution/${row.institution_id}`,
+      href: institutionPath(slugById.get(row.institution_id) ?? row.institution_id),
       tooltip: `${row.canonical_name} · ${row.papers.toLocaleString()} papers (${valueLabel})`,
     };
   });

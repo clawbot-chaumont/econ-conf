@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import posthog from "posthog-js";
 import type { PaperSearchRow } from "@/lib/types";
+import { plural } from "@/lib/format";
 import {
   facetsForScope,
   paramsQuery,
@@ -13,7 +14,7 @@ import {
   type PaperScopeParams,
   type PapersFacets,
 } from "@/lib/paperScope";
-import { ProgrammeSheet } from "@/components/ProgrammeSheet";
+import { ProgrammeSheet, type SlugMaps } from "@/components/ProgrammeSheet";
 
 /**
  * Unified Papers section for the conference, institution and JEL pages. Owns
@@ -35,6 +36,7 @@ export function ProgrammeExplorer({
   emptyMessage,
   title = "Papers",
   editionSwitcher,
+  slugs,
 }: {
   scope: PaperScope;
   initialPapers: PaperSearchRow[];
@@ -50,6 +52,8 @@ export function ProgrammeExplorer({
   title?: string;
   /** Optional control (e.g. an edition selector) placed before the search bar. */
   editionSwitcher?: React.ReactNode;
+  /** Canonical author/institution slug lookups for the row links. */
+  slugs?: SlugMaps;
 }) {
   const router = useRouter();
   const facets = useMemo(() => facetsForScope(scope, initialFacets), [scope, initialFacets]);
@@ -242,8 +246,10 @@ export function ProgrammeExplorer({
               className="box-border h-10 w-full rounded-md border border-stone-line bg-paper px-2.5 text-xs text-ink outline-none focus:border-navy sm:w-auto sm:min-w-[10rem] sm:max-w-[14rem]"
             >
               <option value="">{facet.empty}</option>
-              {facet.options.map((option) => (
-                <option key={option.value} value={option.value}>
+              {facet.options.map((option, index) => (
+                // Value + index: facet values are deduped upstream, but indexing
+                // guards against any residual duplicate so React keys stay unique.
+                <option key={`${option.value}-${index}`} value={option.value}>
                   {option.label}
                 </option>
               ))}
@@ -275,10 +281,11 @@ export function ProgrammeExplorer({
         showConference={showConference}
         emptyMessage={emptyMessage}
         pending={pending}
+        slugs={slugs}
         meta={
           hasActive
-            ? `${payload.papers.length.toLocaleString()} of ${visibleTotal.toLocaleString()} papers`
-            : `${visibleTotal.toLocaleString()} papers`
+            ? `${payload.papers.length.toLocaleString()} of ${plural(visibleTotal, "paper")}`
+            : plural(visibleTotal, "paper")
         }
         resetKey={activeLabel ?? ""}
       />
@@ -287,7 +294,7 @@ export function ProgrammeExplorer({
         <p className="mt-2 text-xs text-muted">
           Showing filtered rows only —{" "}
           <Link href={basePath} onClick={clearFilters} className="text-navy hover:underline">
-            show all {visibleTotal.toLocaleString()} papers
+            show all {plural(visibleTotal, "paper")}
           </Link>
           .
         </p>

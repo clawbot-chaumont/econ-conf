@@ -19,29 +19,45 @@ import {
 } from "@/lib/conference-sort";
 import { canonicalUrl } from "@/lib/urls";
 import { DEFAULT_OG_IMAGES } from "@/lib/metadata";
+import { trimWords } from "@/lib/seo";
 
 const CONFERENCES_TITLE = "Economics conferences and call for papers";
-const CONFERENCES_DESCRIPTION =
-  "Browse every international economics conference series, its papers and institutions, and the latest published programme or call for papers.";
 
-export const metadata: Metadata = {
-  title: CONFERENCES_TITLE,
-  description: CONFERENCES_DESCRIPTION,
-  alternates: { canonical: canonicalUrl("/conferences") },
-  openGraph: {
-    type: "website",
+/**
+ * Corpus-wide series counts for the listing's metadata. Reads the cached slug
+ * index (one row per series) and never `searchParams`, so every filter and sort
+ * permutation shares the canonical `<head>` and `alternates.canonical` keeps
+ * pointing at the clean `/conferences` page.
+ */
+async function conferenceIndexCounts() {
+  const series = await getSeriesSlugIndex();
+  return { series: series.length };
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { series } = await conferenceIndexCounts();
+  const description = trimWords(
+    `${series.toLocaleString()} economics conference series with published programmes and open calls for papers. Track CFP deadlines, next meeting dates and papers per series.`,
+  );
+  return {
     title: CONFERENCES_TITLE,
-    description: CONFERENCES_DESCRIPTION,
-    url: canonicalUrl("/conferences"),
-    images: DEFAULT_OG_IMAGES,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: CONFERENCES_TITLE,
-    description: CONFERENCES_DESCRIPTION,
-    images: [DEFAULT_OG_IMAGES[0].url],
-  },
-};
+    description,
+    alternates: { canonical: canonicalUrl("/conferences") },
+    openGraph: {
+      type: "website",
+      title: CONFERENCES_TITLE,
+      description,
+      url: canonicalUrl("/conferences"),
+      images: DEFAULT_OG_IMAGES,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: CONFERENCES_TITLE,
+      description,
+      images: [DEFAULT_OG_IMAGES[0].url],
+    },
+  };
+}
 
 export const revalidate = 300;
 
@@ -252,7 +268,7 @@ export default async function ConferencesPage({
         description={
           jelCode
             ? `${rows.length} conference series whose programmes are led by ${jelName} (${jelCode}). Ranked by series with a published programme.`
-            : `${rows.length} conference series, ${upcoming} with an open call. Sort by the next CFP deadline, the next conference date, or papers; each row links to the evergreen series hub.`
+            : `${rows.length} conference series, ${upcoming} with an open call for papers. Each row links to the series hub with its papers, institutions and deadlines.`
         }
       >
         <form

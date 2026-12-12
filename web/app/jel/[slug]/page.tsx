@@ -2,9 +2,9 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
-import { pct } from "@/lib/format";
+import { pct, plural } from "@/lib/format";
 import { createJelNamer, isJelCode, normalizeJel } from "@/lib/jel";
-import { getJelDescriptions, getDeadlines, getJelBaseline, getJelPaperFacets } from "@/lib/data";
+import { getJelDescriptions, getDeadlines, getJelBaseline, getJelPaperFacets, getJelInstitutions } from "@/lib/data";
 import { rpcRowsOrThrow } from "@/lib/db";
 import type {
   JelConferenceRow,
@@ -24,11 +24,13 @@ import {
   Segmented,
 } from "@/components/ui";
 import { ogImage } from "@/lib/og";
-import { canonicalUrl } from "@/lib/urls";
+import { canonicalUrl, institutionPath } from "@/lib/urls";
 import { resolveJelSlug, getJelSlugNamer } from "@/lib/slugs";
-import { jelSlug } from "@/lib/slug";
+import { jelSlug, truncatePhrase } from "@/lib/slug";
+import { getInstitutionSlugIndex, buildProgrammeSlugs } from "@/lib/entitySlugs";
 import { JsonLd, graph } from "@/components/JsonLd";
 import { breadcrumbList, dataset, isJelIndexable, itemList, jelDefinedTerm } from "@/lib/seo";
+import { institutionShortLabel } from "@/lib/institution";
 
 export const revalidate = 600;
 
@@ -52,17 +54,9 @@ export async function generateMetadata({
 
   const descriptions = await getJelDescriptions();
   const name = createJelNamer(descriptions)(row.code) ?? row.name ?? null;
-  // Canonical URL must be the exact slug this request arrived on. The index only
-  // carries codes observed in the global baseline, so for a code with papers but
-  // no baseline row (e.g. C15) `row` is the verbose parent; echoing the request
-  // slug keeps metadata from pointing a live page at its parent.
-  const url = canonicalUrl(`/jel/${decodeURIComponent(slug).toLowerCase()}`);
-  const title = name
-    ? `JEL ${row.code} · ${name} — conferences and papers`
-    : `JEL ${row.code} — conferences and papers`;
-  const description = name
-    ? `${name} (JEL ${row.code}): which economics conferences and institutions work in this field, ranked by papers presented.`
-    : `Conferences, institutions and papers classified under JEL code ${row.code}.`;
+  // Canonical URL is the resolved slug (code + taxonomy name) — the same URL the
+  // page 308s to, so metadata and the indexed URL never diverge.
+  const url = canonicalUrl(`/jel/${row.slug}`);
 
   // Thin-content guard: a JEL code with <5 papers stays crawlable but is kept
   // out of the index (consultant §2).
@@ -76,6 +70,30 @@ export async function generateMetadata({
     )
     .reduce((sum, r) => sum + Number(r.papers), 0);
 
+  // Primary label = the first clause of the taxonomy name ("Non-bank Financial
+  // Institutions • Financial Instruments; …" → "Non-bank Financial Institutions")
+  // so the title/snippet carries the headline term, not three crammed sub-clauses.
+  const primary = name ? truncatePhrase(name.split(/[;•|—]/)[0].trim(), 60) : null;
+  const topInstitution =
+    papers > 0
+      ? (await getJelInstitutions(row.code, 1))[0]?.canonical_name ?? null
+      : null;
+
+  const title = primary
+    ? `JEL ${row.code}: ${primary} (${papers.toLocaleString()} papers)`
+    : `JEL ${row.code} (${papers.toLocaleString()} papers)`;
+
+  // Build a description that fits Google's ~155-char window without ever cutting
+  // mid-sentence: prefer the "led by <institution>" tail, but drop it (not truncate)
+  // when the primary label is long enough that the full line would overflow.
+  const lead = `Explore ${papers.toLocaleString()} conference papers under JEL ${row.code}${primary ? ` (${primary})` : ""}.`;
+  const tail = `Find top schools and active authors${topInstitution ? `, led by ${institutionShortLabel(topInstitution)}` : ""}.`;
+  const withTail = `${lead} ${tail}`;
+  const description =
+    withTail.length <= 155
+      ? withTail
+      : `${lead} Find top schools and active authors.`;
+
   return {
     title,
     description,
@@ -88,7 +106,12 @@ export async function generateMetadata({
       url,
       images: [{ url: ogImage("jel", row.code), width: 1200, height: 630 }],
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage("jel", row.code)],
+    },
   };
 }
 
@@ -107,13 +130,13 @@ export default async function JelPage({
   if (!resolved) notFound();
   // Legacy bare-code or non-canonical slug → 308 to the canonical slug URL.
   const provided = decodeURIComponent(slug).toLowerCase();
-  if (provided !== resolved.slug && provided !== resolved.code.toLowerCase()) {
-    permanentRedirect(`/jel/${resolved.slug}`);
-  }
-  if (provided === resolved.code.toLowerCase()) {
+  // Fallback canonicalisation (the [slug] layout normally 308s first). If the
+  // shell already streamed, the framework emits a client meta-redirect.
+  if (provided !== resolved.slug) {
     permanentRedirect(`/jel/${resolved.slug}`);
   }
   const pathCode = resolved.code;
+  const canonicalSlug = resolved.slug;
 
   const rawSub = sp.sub ? normalizeJel(sp.sub) : null;
   const sub = rawSub && rawSub.length > pathCode.length && rawSub.startsWith(pathCode) ? rawSub : null;
@@ -199,13 +222,14 @@ export default async function JelPage({
   const totalPapers = papers.length ? Number(papers[0].total) : 0;
 
   const jelInstitutions = allInstitutions.slice(0, 15);
+  const instSlugById = new Map((await getInstitutionSlugIndex()).map((row) => [row.id, row.slug]));
   const institutionItems: RankedBarItem[] = jelInstitutions.map((row) => ({
     id: row.institution_id,
     label: row.canonical_name,
     country: row.country,
     value: row.papers,
-    formattedValue: `${row.papers.toLocaleString()} papers`,
-    href: `/institution/${row.institution_id}`,
+    formattedValue: plural(row.papers, "paper"),
+    href: institutionPath(instSlugById.get(row.institution_id) ?? row.institution_id),
     tooltip: `${row.canonical_name}${row.country ? ` (${row.country})` : ""} · ${row.papers.toLocaleString()} ${selected} papers`,
   }));
 
@@ -241,7 +265,7 @@ export default async function JelPage({
       if (value) query.set(key, value);
     }
     const qs = query.toString();
-    return `/jel/${pathCode}${qs ? `?${qs}` : ""}`;
+    return `/jel/${canonicalSlug}${qs ? `?${qs}` : ""}`;
   }
 
   const conferenceItems: RankedBarItem[] = ranked.map((row) => ({
@@ -253,7 +277,7 @@ export default async function JelPage({
     tooltip: `${row.name} ${row.year} (latest edition) · ${row.papers.toLocaleString()} of ${row.program_papers.toLocaleString()} papers (${pct(row.share)})`,
   }));
 
-  const papersBasePath = `/jel/${pathCode}`;
+  const papersBasePath = `/jel/${canonicalSlug}`;
   const papersInitialParams = {
     q: paperQuery ?? undefined,
     institution: institutionFilter ?? undefined,
@@ -268,7 +292,7 @@ export default async function JelPage({
   const openDeadlines = await getDeadlines(resolved.code, false, 500);
   const summarySentence = `${
     selectedName ? `${selectedName} (${selected})` : `JEL ${selected}`
-  } is covered by ${totalPapers.toLocaleString()} papers across ${conferencesWithPapers.length.toLocaleString()} conference series and ${allInstitutions.length.toLocaleString()} institutions on Econ WIP.${
+  } is covered by ${plural(totalPapers, "paper")} across ${plural(conferencesWithPapers.length, "conference series", "conference series")} and ${plural(allInstitutions.length, "institution")} on Econ WIP.${
     openDeadlines.length ? ` ${openDeadlines.length} open call${openDeadlines.length === 1 ? "" : "s"} for papers currently tag ${resolved.code}.` : ""
   }`;
   const jsonLd = graph([
@@ -367,9 +391,13 @@ export default async function JelPage({
 
         <dl className="grid grid-cols-2 border-y border-stone-line sm:grid-cols-3 sm:divide-x sm:divide-stone-line">
           {[
-            { label: "Papers", value: totalPapers, unit: "tagged" },
+            { label: "Papers", value: totalPapers, unit: totalPapers === 1 ? "paper" : "papers" },
             { label: "Conferences", value: conferencesWithPapers.length, unit: "series" },
-            { label: "Institutions", value: jelInstitutions.length, unit: "presenting" },
+            {
+              label: "Institutions",
+              value: jelInstitutions.length,
+              unit: jelInstitutions.length === 1 ? "institution" : "institutions",
+            },
           ].map((cell, index) => (
             <div
               key={cell.label}
@@ -380,7 +408,8 @@ export default async function JelPage({
               <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted sm:tracking-[0.16em]">{cell.label}</dt>
               <dd className="metric mt-1 text-3xl leading-none text-ink tabular-nums">
                 {cell.value.toLocaleString()}
-                <span className="ml-1.5 align-baseline text-xs font-normal text-muted">{cell.unit}</span>
+                {" "}
+                <span className="align-baseline text-xs font-normal text-muted">{cell.unit}</span>
               </dd>
             </div>
           ))}
@@ -489,6 +518,7 @@ export default async function JelPage({
         total={totalPapers}
         basePath={papersBasePath}
         showConference
+        slugs={await buildProgrammeSlugs(papers)}
         title={selectedName ? `${pathCode} · ${selectedName}` : pathCode}
         emptyMessage={
           conference ? "No papers match this conference filter." : `No ${selected} papers to show.`

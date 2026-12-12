@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { createJelNamer } from "@/lib/jel";
+import { plural } from "@/lib/format";
+import { authorSlug } from "@/lib/slug";
+import { authorPath, institutionPath } from "@/lib/urls";
 import type { PaperSearchRow } from "@/lib/types";
 
 export type ProgrammeSession = {
@@ -15,6 +18,20 @@ export type ProgrammeSession = {
 
 /** Rows per page in the paginated (unfiltered) programme view. */
 const PAGE_SIZE = 40;
+
+/** Serialised slug lookups so client rows link with canonical, collision-aware URLs. */
+export type SlugMaps = {
+  institutions: Record<string, string>;
+  authors: Record<string, string>;
+};
+
+function authorHref(slugs: SlugMaps, name: string): string {
+  return authorPath(slugs.authors[name] ?? authorSlug(name));
+}
+
+function institutionHref(slugs: SlugMaps, institution: { id: string; name: string }): string {
+  return institutionPath(slugs.institutions[institution.id] ?? institution.id);
+}
 
 function ScholarIcon({ title, authors }: { title: string; authors: string | null }) {
   const first = authors?.split(";")[0]?.trim() ?? "";
@@ -32,7 +49,7 @@ function ScholarIcon({ title, authors }: { title: string; authors: string | null
   );
 }
 
-function AuthorLine({ paper }: { paper: PaperSearchRow }) {
+function AuthorLine({ paper, slugs }: { paper: PaperSearchRow; slugs: SlugMaps }) {
   const authors = paper.authors?.split("; ").filter(Boolean) ?? [];
   if (paper.authors_detail?.length) {
     return (
@@ -40,7 +57,7 @@ function AuthorLine({ paper }: { paper: PaperSearchRow }) {
         {paper.authors_detail.map((author, index) => (
           <span key={`${author.name}-${index}`}>
             {index > 0 ? <span className="mx-1 text-stone-400">·</span> : null}
-            <Link href={`/author/${encodeURIComponent(author.name)}`} className="text-navy hover:underline">
+            <Link href={authorHref(slugs, author.name)} className="text-navy hover:underline">
               {author.name}
             </Link>
             {Array.isArray(author.institutions) && author.institutions.length ? (
@@ -50,7 +67,7 @@ function AuthorLine({ paper }: { paper: PaperSearchRow }) {
                   <span key={`${institution.id}-${i}`}>
                     {i > 0 ? ", " : ""}
                     <Link
-                      href={`/institution/${institution.id}`}
+                      href={institutionHref(slugs, institution)}
                       className="hover:text-navy hover:underline"
                       title={institution.name}
                     >
@@ -71,7 +88,7 @@ function AuthorLine({ paper }: { paper: PaperSearchRow }) {
       {authors.map((author, index) => (
         <span key={`${author}-${index}`}>
           {index > 0 ? <span className="mx-1 text-stone-400">·</span> : null}
-          <Link href={`/author/${encodeURIComponent(author)}`} className="text-navy hover:underline">
+          <Link href={authorHref(slugs, author)} className="text-navy hover:underline">
             {author}
           </Link>
         </span>
@@ -101,10 +118,12 @@ function PaperRow({
   paper,
   nameFor,
   showConference,
+  slugs,
 }: {
   paper: PaperSearchRow;
   nameFor: (code: string) => string | null;
   showConference: boolean;
+  slugs: SlugMaps;
 }) {
   // Session is paper-specific context. The conference name is only shown when
   // the list mixes editions (author/JEL/institution pages); on a conference
@@ -120,7 +139,7 @@ function PaperRow({
             {paper.title}
           </h3>
           <div className="mt-1">
-            <AuthorLine paper={paper} />
+            <AuthorLine paper={paper} slugs={slugs} />
           </div>
           {hasConference ? (
             <p className="mt-1 min-w-0 overflow-hidden">
@@ -248,6 +267,7 @@ export function ProgrammeSheet({
   showConference = false,
   pending = false,
   onClearAction,
+  slugs = { institutions: {}, authors: {} },
 }: {
   descriptions: { code: string; description: string }[];
   papers: PaperSearchRow[];
@@ -271,6 +291,8 @@ export function ProgrammeSheet({
   showConference?: boolean;
   /** Dim the rows while a new filter result is loading. */
   pending?: boolean;
+  /** Canonical slug lookups for author/institution links in the rows. */
+  slugs?: SlugMaps;
 }) {
   const pageCount = Math.max(1, Math.ceil(papers.length / PAGE_SIZE));
   const [pageState, setPageState] = useState<{ key: string | undefined; page: number }>({
@@ -327,7 +349,7 @@ export function ProgrammeSheet({
                 : "All papers, most recent first"}
           </span>
           <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-            {meta ?? `${papers.length.toLocaleString()} of ${total.toLocaleString()} papers`}
+            {meta ?? `${papers.length.toLocaleString()} of ${plural(total, "paper")}`}
           </span>
         </div>
         {/* Research bar: proportion of the on-record papers visible on this page. */}
@@ -351,7 +373,7 @@ export function ProgrammeSheet({
         <div className={`transition-opacity ${pending ? "pointer-events-none opacity-50" : ""}`}>
           <ol className="divide-y divide-stone-100">
             {flatVisible.map((paper) => (
-              <PaperRow key={paper.paper_id} paper={paper} nameFor={nameFor} showConference={showConference} />
+              <PaperRow key={paper.paper_id} paper={paper} nameFor={nameFor} showConference={showConference} slugs={slugs} />
             ))}
           </ol>
           <Pagination
@@ -384,7 +406,7 @@ export function ProgrammeSheet({
                 {rows.length ? (
                   <ol className="divide-y divide-stone-100">
                     {rows.map((paper) => (
-                      <PaperRow key={paper.paper_id} paper={paper} nameFor={nameFor} showConference={showConference} />
+                      <PaperRow key={paper.paper_id} paper={paper} nameFor={nameFor} showConference={showConference} slugs={slugs} />
                     ))}
                   </ol>
                 ) : (

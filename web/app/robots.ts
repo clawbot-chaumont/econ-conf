@@ -10,12 +10,12 @@ import { siteUrl } from "@/lib/urls";
  * Disallowed, because they render unbounded dynamic views or must stay out of the index:
  *   /search, /api/ — interactive, query-driven.
  *   *?*            — filter/pagination variants; their canonical points at the clean page.
- *   /author/       — occurrence-level raw-name author pages are thin and not merged
- *                    (ADR-024). They are also `noindex` at the page level; listing them
- *                    here keeps crawlers from spending budget on them. No sitemap lists
- *                    them.
+ *
+ * Author pages are crawlable: those with >= 3 appearances are indexed, thinner
+ * stubs self-declare `noindex, follow` at the page level (so crawlers still walk
+ * their links). No sitemap lists them, and they are not disallowed here.
  */
-const DISALLOW = ["/search", "/api/", "/author/", "*?*"];
+const DISALLOW = ["/search", "/api/", "*?*"];
 
 const AI_AND_SEARCH_CRAWLERS = [
   "GPTBot",

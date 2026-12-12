@@ -57,3 +57,14 @@ export function countdown(days: number | null | undefined): string {  if (days =
 export function compact(number: number | null | undefined): string {
   return new Intl.NumberFormat("en", { notation: "compact" }).format(number ?? 0);
 }
+
+/**
+ * Locale-formatted count with the right noun form: `plural(1, "paper")` → "1
+ * paper", `plural(144, "paper")` → "144 papers". Pass an explicit plural for
+ * irregular nouns (`plural(2, "series", "series")`). Keeps crawler-visible text
+ * from reading "1 papers".
+ */
+export function plural(count: number, singular: string, pluralForm?: string): string {
+  const word = count === 1 ? singular : pluralForm ?? `${singular}s`;
+  return `${count.toLocaleString()} ${word}`;
+}

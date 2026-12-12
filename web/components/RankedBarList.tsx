@@ -128,11 +128,20 @@ export function RankedBarList({
                       <CountryFlag country={item.country} width={16} className="self-center" />
                     ) : null}
                     {item.code ? (
-                      <span className="shrink-0 font-mono text-[10px] text-muted">{item.code}</span>
-                    ) : null}
-                    <span className="min-w-0 truncate text-sm leading-5 text-ink group-hover:text-navy">
-                      {item.label}
-                    </span>
+                      <>
+                        {/* Literal space after the mono code so crawlers and
+                            screen readers read "G2 Financial Markets", not
+                            "G2Financial Markets" (a CSS gap is not text). */}
+                        <span className="shrink-0 font-mono text-[10px] text-muted">{item.code}</span>{" "}
+                        <span className="min-w-0 truncate text-sm leading-5 text-ink group-hover:text-navy">
+                          {item.label}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="min-w-0 truncate text-sm leading-5 text-ink group-hover:text-navy">
+                        {item.label}
+                      </span>
+                    )}
                   </div>
                   {numeric}
                 </div>

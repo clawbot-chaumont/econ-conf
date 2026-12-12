@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { fmtDate, pct } from "@/lib/format";
+import { fmtDate, pct, plural } from "@/lib/format";
 import type { TopInstitution } from "@/lib/types";
+import { getInstitutionSlugIndex } from "@/lib/entitySlugs";
+import { institutionPath } from "@/lib/urls";
 import type { RankedBarRow } from "@/components/RankedBars";
 import { RankedList } from "@/components/RankedList";
 
@@ -23,7 +25,7 @@ export type CorpusCard = {
  * Uses the shared RankedList ledger from the conference pages so the visual
  * language is consistent, showing each edition's top institutions.
  */
-export function LatestFromCorpus({ cards }: { cards: CorpusCard[] }) {
+export async function LatestFromCorpus({ cards }: { cards: CorpusCard[] }) {
   if (!cards.length) {
     return (
       <section className="rounded-lg border border-dashed border-stone-line bg-paper px-5 py-8 text-sm text-muted">
@@ -36,6 +38,8 @@ export function LatestFromCorpus({ cards }: { cards: CorpusCard[] }) {
     );
   }
 
+
+  const slugById = new Map((await getInstitutionSlugIndex()).map((row) => [row.id, row.slug]));
 
   return (
     <section aria-labelledby="corpus-heading" className="space-y-4">
@@ -65,7 +69,7 @@ export function LatestFromCorpus({ cards }: { cards: CorpusCard[] }) {
             key: row.institution_id,
             label: row.canonical_name,
             country: row.country,
-            href: `/institution/${row.institution_id}`,
+            href: institutionPath(slugById.get(row.institution_id) ?? row.institution_id),
             barValue: row.papers,
             rightLabel: `${row.papers.toLocaleString()} (${pct(row.share, 0)})`,
           }));
@@ -85,7 +89,7 @@ export function LatestFromCorpus({ cards }: { cards: CorpusCard[] }) {
                     {fullName} {card.year}
                   </Link>
                   <span className="metric shrink-0 text-xs text-muted">
-                    {card.papers.toLocaleString()} papers
+                    {plural(card.papers, "paper")}
                   </span>
                 </div>
                 <div className="mt-0.5 text-xs text-muted">

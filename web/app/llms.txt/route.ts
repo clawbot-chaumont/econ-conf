@@ -21,9 +21,9 @@ export function GET() {
 
 ## Notes
 - Conference pages: \`${base}/conference/{edition-id}\` (e.g. \`${base}/conference/aea-2026\`).
-- Institution pages: \`${base}/institution/{institution-id}\`.
+- Institution pages: \`${base}/institution/{slug}/{ror-id}\`.
 - JEL pages: \`${base}/jel/{code}\` (e.g. \`${base}/jel/G\`).
-- Author pages are \`noindex\`: they are raw name occurrences, not merged person identities, and are not listed here.
+- Author pages: \`${base}/author/{slug}\` — raw name occurrences (not merged identities); those with 3+ appearances are indexable, thinner ones are \`noindex\`.
 - Machine-readable sitemaps: ${base}/sitemap.xml.
 `;
   return new Response(body, {

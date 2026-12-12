@@ -2,6 +2,9 @@ import { NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
 import { createJelNamer } from "@/lib/jel";
 import { getJelDescriptions } from "@/lib/data";
+import { authorSlug } from "@/lib/slug";
+import { getInstitutionSlugIndex } from "@/lib/entitySlugs";
+import { authorPath, institutionPath } from "@/lib/urls";
 import type { Suggestion } from "@/lib/types";
 
 // Keep the handler cacheable so the CDN (and Next's relative revalidation) can
@@ -48,11 +51,13 @@ function displayLabel(row: EntityRow): string {
   return row.label;
 }
 
-function hrefFor(row: EntityRow): string {
+function hrefFor(row: EntityRow, slugById: Map<string, string>): string {
   if (row.entity_type === "conference") return `/conference/${row.entity_id}`;
-  if (row.entity_type === "institution") return `/institution/${row.entity_id}`;
+  if (row.entity_type === "institution")
+    return institutionPath(slugById.get(row.entity_id) ?? row.entity_id);
   if (row.entity_type === "jel") return `/jel/${row.entity_id}`;
-  return `/author/${encodeURIComponent(row.entity_id)}`;
+  // Author: readable slug; the page resolves it back to one raw name.
+  return authorPath(authorSlug(displayLabel(row)));
 }
 
 export async function GET(request: Request) {
@@ -145,6 +150,7 @@ export async function GET(request: Request) {
 
   const seen = new Set<string>();
   const suggestions: Suggestion[] = [];
+  const slugById = new Map((await getInstitutionSlugIndex()).map((row) => [row.id, row.slug]));
   for (const row of rows) {
     const key = `${row.entity_type}:${row.entity_id}`;
     if (seen.has(key)) continue;
@@ -154,7 +160,7 @@ export async function GET(request: Request) {
       id: row.entity_id,
       label: displayLabel(row),
       sublabel: row.entity_type === "conference" ? "Conference" : row.sublabel,
-      href: hrefFor(row),
+      href: hrefFor(row, slugById),
     });
     if (suggestions.length >= limit) break;
   }

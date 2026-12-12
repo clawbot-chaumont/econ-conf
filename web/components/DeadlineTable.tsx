@@ -122,7 +122,7 @@ export function DeadlineTable({
                   <span className="metric text-sm text-ink tabular-nums">
                     {row.papers > 0 ? row.papers.toLocaleString() : "–"}
                   </span>
-                  {row.papers > 0 ? <div className="text-[10px] text-muted">papers</div> : null}
+                  {row.papers > 0 ? <div className="text-[10px] text-muted">{row.papers === 1 ? "paper" : "papers"}</div> : null}
                 </td>
               </tr>
             );

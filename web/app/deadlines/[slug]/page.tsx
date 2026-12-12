@@ -5,7 +5,8 @@ import { getDeadlines, getJelConferences, getJelInstitutions } from "@/lib/data"
 import { resolveJelSlug, getSeriesSlugIndex, getJelSlugIndex } from "@/lib/slugs";
 import { createJelNamer } from "@/lib/jel";
 import { getJelDescriptions } from "@/lib/data";
-import { canonicalUrl } from "@/lib/urls";
+import { canonicalUrl, institutionPath } from "@/lib/urls";
+import { getInstitutionSlugIndex } from "@/lib/entitySlugs";
 import { breadcrumbList, dataset, itemList, jelDefinedTerm } from "@/lib/seo";
 import { JsonLd, graph } from "@/components/JsonLd";
 import { DeadlineTable } from "@/components/DeadlineTable";
@@ -76,6 +77,7 @@ export default async function DeadlineFieldPage({ params }: { params: Promise<{ 
   const nameFor = createJelNamer(descriptions);
   const name = nameFor(row.code) ?? row.name ?? row.code;
   const seriesSlugById = new Map(seriesSlug.map((r) => [r.series_id, r.slug]));
+  const instSlugById = new Map((await getInstitutionSlugIndex()).map((r) => [r.id, r.slug]));
   const jelSlugByCode = new Map(jelSlug.map((r) => [r.code, r.slug]));
   const seriesHref = (id: string) => `/conferences/${seriesSlugById.get(id) ?? id}`;
   const jelHref = (code: string) => {
@@ -186,7 +188,7 @@ export default async function DeadlineFieldPage({ params }: { params: Promise<{ 
             {institutions.slice(0, 15).map((inst) => (
               <Link
                 key={inst.institution_id}
-                href={`/institution/${inst.institution_id}`}
+                href={institutionPath(instSlugById.get(inst.institution_id) ?? inst.institution_id)}
                 className="rounded-full border border-stone-line bg-paper px-3 py-1 text-sm text-ink hover:border-navy hover:text-navy"
               >
                 {inst.canonical_name} <span className="text-muted tabular-nums">· {inst.papers}</span>

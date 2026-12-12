@@ -8,6 +8,35 @@ import { canonicalUrl } from "@/lib/urls";
 
 type Node = Record<string, unknown>;
 
+/**
+ * Truncate prose to at most `maxChars`, cutting on a word boundary and marking
+ * the cut with an ellipsis. Google shows roughly 155–160 characters of a
+ * snippet, so callers format their sentence to put the salient facts first.
+ */
+export function trimWords(text: string, maxChars = 155): string {
+  if (text.length <= maxChars) return text;
+  const cut = text.slice(0, maxChars - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
+}
+
+/**
+ * Drop a trailing 4-digit year (optionally parenthesised) from a name, so a
+ * title that already embeds its year ("… Cavalcade North America 2026") does
+ * not become "… 2026 2026" when the edition year is appended. Requires leading
+ * whitespace so acronyms and numbers that merely end in digits are untouched.
+ */
+export function stripTrailingYear(name: string): string {
+  return name.replace(/\s+\(?(19|20)\d{2}\)?\s*$/, "").trim();
+}
+
+/** Join the non-empty parts with a single literal space (for summary sentences). */
+export function spaced(...parts: (string | number | null | undefined)[]): string {
+  return parts
+    .filter((part) => part !== null && part !== undefined && `${part}`.trim() !== "")
+    .join(" ");
+}
+
 export function breadcrumbList(
   items: { name: string; path?: string }[],
 ): Node {
@@ -186,10 +215,11 @@ export function dataset(input: {
  * only ever holds pages with enough real data to rank.
  */
 export const INDEX_THRESHOLDS = {
-  institutionPapers: 5,
+  institutionPapers: 3,
   institutionEditions: 2,
   jelPapers: 5,
   conferencePapers: 5,
+  authorAppearances: 3,
 } as const;
 
 export function isInstitutionIndexable(papers: number, editions: number): boolean {
@@ -204,4 +234,13 @@ export function isConferenceIndexable(papers: number, hasProgramme: boolean): bo
   // A programme edition needs real papers; an upcoming edition (no programme yet)
   // is a legitimate, useful CFP page and stays indexable.
   return !hasProgramme || papers >= INDEX_THRESHOLDS.conferencePapers;
+}
+
+/**
+ * Author pages are occurrence-level raw-name strings (ADR-024), so only those
+ * with enough depth (>= 3 appearances) are indexed; thinner stubs stay crawlable
+ * but out of the index to avoid thin-content dilution.
+ */
+export function isAuthorIndexable(appearances: number): boolean {
+  return appearances >= INDEX_THRESHOLDS.authorAppearances;
 }

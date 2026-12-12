@@ -14,26 +14,57 @@ function clamp(value: string, max: number): string {
   return value.length > max ? `${value.slice(0, max - 1)}…` : value;
 }
 
+/** "1 paper" / "539 papers" — keep the card copy grammatical. */
+function paperWord(count: number): string {
+  return `${count.toLocaleString("en")} ${count === 1 ? "paper" : "papers"}`;
+}
+
 async function buildCard(type: string, id: string): Promise<Card | null> {
   const sb = adminClient();
   if (type === "inst") {
     const { data } = await sb.rpc("get_institution_page", { p_id: id });
     const page = data as {
       institution?: { canonical_name: string; papers: number; conferences: number; country: string };
-      top_conferences?: { series_id: string; papers: number }[];
+      jel_profile?: { jel_level2: string | null; papers: number }[];
     } | null;
     const inst = page?.institution;
     if (!inst) return null;
-    const top = (page?.top_conferences ?? []).slice(0, 3)
-      .map((c) => `${c.series_id.toUpperCase()} (${c.papers})`).join(" · ");
+    // Top research topics = the most-papered JEL level-2 codes.
+    const topJel = (page?.jel_profile ?? [])
+      .filter((row) => row.jel_level2)
+      .sort((a, b) => b.papers - a.papers)
+      .slice(0, 4)
+      .map((row) => row.jel_level2 as string);
     return {
       kicker: `INSTITUTION · ${inst.country ?? ""}`.trim(),
       title: inst.canonical_name,
       stats: [
-        `${inst.papers} papers · ${inst.conferences} conferences`,
-        top ? `Top: ${top}` : "",
+        `${paperWord(inst.papers)} · ${inst.conferences} conferences`,
+        topJel.length ? `Top JEL: ${topJel.join(", ")}` : "",
       ].filter(Boolean),
       accent: "#3b82f6",
+    };
+  }
+  if (type === "author") {
+    // `id` is the raw author name (occurrence-level, ADR-024).
+    const { data } = await sb.rpc("get_author_appearances", { p_name: id, p_limit: 500 });
+    const rows = (data ?? []) as {
+      series_name: string | null;
+      year: number;
+      institutions: string | null;
+    }[];
+    if (!rows.length) return null;
+    const name = id.replace(/(^|[\s'\-.])(\p{L})/gu, (_, lead: string, ch: string) => lead + ch.toUpperCase());
+    const editions = new Set(rows.map((row) => `${row.series_name ?? ""}:${row.year}`)).size;
+    const venue = rows.find((row) => row.series_name)?.series_name ?? null;
+    return {
+      kicker: "AUTHOR",
+      title: name,
+      stats: [
+        `${paperWord(rows.length)} across ${editions} editions`,
+        venue ? `Recent: ${venue}` : "",
+      ].filter(Boolean),
+      accent: "#a855f7",
     };
   }
   if (type === "conf") {
@@ -56,19 +87,17 @@ async function buildCard(type: string, id: string): Promise<Card | null> {
     };
   }
   if (type === "jel") {
-    const { data } = await sb.rpc("get_jel_page", { p_code: id });
-    const page = data as {
-      code: string;
-      baseline?: { level: string; papers: number; share: number; level2?: string }[];
-    } | null;
-    if (!page?.code) return null;
-    const row = page.baseline?.[0];
+    // `get_jel_page` only carries baseline rows for level-1/level-2 codes, so a
+    // level-3 code (e.g. G23) would read "No classified papers yet". Use the
+    // search total, which is accurate for every code depth.
+    const { data } = await sb.rpc("search_papers", { p_jel_codes: [id], p_limit: 1 });
+    const rows = (data ?? []) as { total: number | string }[];
+    if (!rows.length) return null;
+    const papers = Number(rows[0].total) || 0;
     return {
-      kicker: `JEL ${page.code}`,
-      title: `JEL ${page.code} across the conference landscape`,
-      stats: row
-        ? [`${row.papers} papers`, `${(Number(row.share) * 100).toFixed(1)}% of classified papers`]
-        : ["No classified papers yet"],
+      kicker: `JEL ${id}`,
+      title: `JEL ${id} across the conference landscape`,
+      stats: [paperWord(papers), "Browse conferences, institutions and active authors"],
       accent: "#f59e0b",
     };
   }

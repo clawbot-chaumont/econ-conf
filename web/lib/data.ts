@@ -307,7 +307,7 @@ const institutionPageBundleData = unstable_cache(
     offset: number,
     limit: number,
   ): Promise<InstitutionPageBundle | null> => {
-    const { data } = await supabase().rpc("get_institution_page_parallel", {
+    const { data, error } = await supabase().rpc("get_institution_page_parallel", {
       p_id: id,
       p_jel_codes: jel ? [jel] : null,
       p_series_id: series,
@@ -315,6 +315,12 @@ const institutionPageBundleData = unstable_cache(
       p_offset: offset,
       p_limit: limit,
     });
+    // Throw on transport/timeouts instead of caching null: a large institution's
+    // bundle RPC can occasionally exceed the statement timeout, and a memoised
+    // null would 404 the page for the whole revalidate window.
+    if (error) {
+      throw new Error(`get_institution_page_parallel failed (${error.code ?? "no code"}): ${error.message}`);
+    }
     return (data as InstitutionPageBundle | null) ?? null;
   },
   ["institution-page-bundle"],
@@ -468,6 +474,35 @@ const allInstitutionsData = unstable_cache(
   { revalidate: 3600, tags: ["institutions"] },
 );
 export const getAllInstitutions = cache(allInstitutionsData);
+
+/**
+ * Every author (distinct raw name, ADR-024) with appearance counts, for the
+ * collision-aware author slug index. Backed by the `mv_author_summary` matview
+ * via `list_authors()`; ordered by appearances desc so the most prolific author
+ * of a colliding slug keeps the clean form.
+ */
+export type AuthorSummaryRow = { author_name_raw: string; appearances: number; papers: number };
+
+const allAuthorsData = unstable_cache(
+  async (): Promise<AuthorSummaryRow[]> => {
+    const sb = supabase();
+    // PostgREST caps a single response (max_rows ~1000), so page through.
+    const PAGE = 1000;
+    const rows: AuthorSummaryRow[] = [];
+    for (let offset = 0; ; offset += PAGE) {
+      const page = await rowsOrThrow<AuthorSummaryRow>(
+        "list_authors",
+        sb.rpc("list_authors").range(offset, offset + PAGE - 1),
+      );
+      rows.push(...page);
+      if (page.length < PAGE) break;
+    }
+    return rows;
+  },
+  ["all-authors"],
+  { revalidate: 3600, tags: ["institutions"] },
+);
+export const getAllAuthors = cache(allAuthorsData);
 
 /**
  * Deadline rows for the /deadlines hubs, optionally scoped to a JEL code.

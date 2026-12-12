@@ -2,8 +2,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
 import { rowsOrThrow, rpcRowsOrThrow } from "@/lib/db";
+import { getAllInstitutions } from "@/lib/data";
 import type { InstitutionSummary, SearchEntity } from "@/lib/types";
 import { institutionKind, kindLabel } from "@/lib/institution";
+import { getInstitutionSlugIndex } from "@/lib/entitySlugs";
 import { CountryFlag } from "@/components/CountryFlag";
 import {
   Button,
@@ -12,31 +14,57 @@ import {
   Sheet,
   inputClass,
 } from "@/components/ui";
-import { canonicalUrl } from "@/lib/urls";
+import { canonicalUrl, institutionPath } from "@/lib/urls";
 import { DEFAULT_OG_IMAGES } from "@/lib/metadata";
+import { spaced, trimWords } from "@/lib/seo";
 
 const INSTITUTIONS_TITLE = "Economics institutions presenting at conferences";
-const INSTITUTIONS_DESCRIPTION =
-  "Compare international economics institutions, universities, central banks and think tanks by conference papers, series and JEL research topics.";
 
-export const metadata: Metadata = {
-  title: INSTITUTIONS_TITLE,
-  description: INSTITUTIONS_DESCRIPTION,
-  alternates: { canonical: canonicalUrl("/institutions") },
-  openGraph: {
-    type: "website",
+/**
+ * Corpus-wide totals for the index page's metadata and summary. Reads only the
+ * cached {@link getAllInstitutions} view (never `searchParams`), so filtered and
+ * paginated variants share one `<head>` and the canonical listing is the one
+ * Google summarises. Top presenters lead the description so the snippet carries
+ * concrete names rather than a generic pitch.
+ */
+async function institutionTotals() {
+  const all = await getAllInstitutions();
+  const papers = all.reduce((sum, row) => sum + Number(row.papers), 0);
+  const top = [...all]
+    .sort((a, b) => Number(b.papers) - Number(a.papers))
+    .slice(0, 3)
+    .map((row) => row.canonical_name);
+  return { institutions: all.length, papers, top };
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { institutions, papers, top } = await institutionTotals();
+  const description = trimWords(
+    spaced(
+      `${institutions.toLocaleString()} economics institutions ranked by ${papers.toLocaleString()} conference papers.`,
+      top.length ? `Top presenters: ${top.join(", ")}.` : "",
+      "Universities, central banks and think tanks by country and JEL topic.",
+    ),
+  );
+  return {
     title: INSTITUTIONS_TITLE,
-    description: INSTITUTIONS_DESCRIPTION,
-    url: canonicalUrl("/institutions"),
-    images: DEFAULT_OG_IMAGES,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: INSTITUTIONS_TITLE,
-    description: INSTITUTIONS_DESCRIPTION,
-    images: [DEFAULT_OG_IMAGES[0].url],
-  },
-};
+    description,
+    alternates: { canonical: canonicalUrl("/institutions") },
+    openGraph: {
+      type: "website",
+      title: INSTITUTIONS_TITLE,
+      description,
+      url: canonicalUrl("/institutions"),
+      images: DEFAULT_OG_IMAGES,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: INSTITUTIONS_TITLE,
+      description,
+      images: [DEFAULT_OG_IMAGES[0].url],
+    },
+  };
+}
 
 export const revalidate = 300;
 
@@ -61,10 +89,13 @@ export default async function InstitutionsPage({
 
   // Every country with at least one institution (all ~100), with counts, so the
   // dropdown is complete regardless of which institutions the list shows.
-  const countries = await rpcRowsOrThrow<CountryOption>(
-    "get_institution_countries",
-    sb.rpc("get_institution_countries"),
-  );
+  const [countries, totals] = await Promise.all([
+    rpcRowsOrThrow<CountryOption>(
+      "get_institution_countries",
+      sb.rpc("get_institution_countries"),
+    ),
+    institutionTotals(),
+  ]);
 
   let institutions: InstitutionSummary[] = [];
   let total = 0;
@@ -120,6 +151,7 @@ export default async function InstitutionsPage({
 
   const maxPapers = Math.max(1, ...institutions.map((row) => row.papers));
   const maxEditions = Math.max(1, ...institutions.map((row) => row.editions));
+  const slugById = new Map((await getInstitutionSlugIndex()).map((row) => [row.id, row.slug]));
   let policyCount = 0;
   for (const row of institutions) {
     if (institutionKind(row.canonical_name) === "policy") policyCount += 1;
@@ -145,12 +177,24 @@ export default async function InstitutionsPage({
     ? `${(selectedCountry?.institutions ?? 0).toLocaleString()} institutions in ${country}`
     : `${institutions.length} international institutions`;
 
+  // Server-rendered, factual summary shown before the filter form so the first
+  // readable body text is prose (not a form/table), and Google has a concrete
+  // sentence — names and counts — to quote instead of stray UI labels.
+  const summary =
+    term || country
+      ? null
+      : `Econ WIP tracks ${totals.papers.toLocaleString()} conference papers from ${totals.institutions.toLocaleString()} institutions.${
+          totals.top.length
+            ? ` The most-represented are ${totals.top.join(", ")}.`
+            : ""
+        } Browse universities, central banks and think tanks by country and JEL topic.`;
+
   return (
     <div className="space-y-8">
       <PageHeader
         kicker="Institutions"
         title="Economics institutions doing the research"
-        description={`Conference papers and affiliations across ${headerCount}`}
+        description={summary ?? `Conference papers and affiliations across ${headerCount}`}
       >
         <form
           action="/institutions"
@@ -206,7 +250,7 @@ export default async function InstitutionsPage({
                 <tr key={row.institution_id} className="hover:bg-row-hover">
                   <td className="px-4 py-3">
                     <Link
-                      href={`/institution/${row.institution_id}`}
+                      href={institutionPath(slugById.get(row.institution_id) ?? row.institution_id)}
                       title={row.canonical_name}
                       className="font-serif text-[1.02rem] text-ink hover:text-navy"
                     >

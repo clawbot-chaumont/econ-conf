@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { DeadlineRow, InstitutionOption, JelOption } from "@/lib/types";
-import { fmtDate, countdown } from "@/lib/format";
+import { fmtDate, countdown, plural } from "@/lib/format";
 import { StatusBadge } from "@/components/StatusBadge";
 
 function location(row: DeadlineRow): string {
@@ -132,15 +132,15 @@ export function DeadlineBoard({
                     <div className="mt-1 flex items-center gap-1.5">
                       <StatusBadge status={row.cfp_status} verifiedAt={row.cfp_verified_at} />
                       {row.days_until_cfp !== null && row.days_until_cfp >= 0 ? (
-                        <span className="whitespace-nowrap text-xs text-muted">{countdown(row.days_until_cfp)}</span>
+                        <span className="whitespace-nowrap text-xs text-muted">· {countdown(row.days_until_cfp)}</span>
                       ) : (
-                        <span className="whitespace-nowrap text-xs text-muted">closed</span>
+                        <span className="whitespace-nowrap text-xs text-muted">· closed</span>
                       )}
                     </div>
                   </td>
                   <td className="px-4 py-2.5">
                     <div className="metric whitespace-nowrap text-sm text-ink">
-                      {row.papers.toLocaleString()} papers
+                      {plural(row.papers, "paper")}
                       {row.last_year ? (
                         <Link
                           href={`/conference/${row.last_edition_id}`}
@@ -224,12 +224,12 @@ export function DeadlineBoard({
               <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                 <StatusBadge status={row.cfp_status} verifiedAt={row.cfp_verified_at} />
                 {row.days_until_cfp !== null && row.days_until_cfp >= 0 ? (
-                  <span className="text-xs text-muted">{countdown(row.days_until_cfp)}</span>
+                  <span className="text-xs text-muted">· {countdown(row.days_until_cfp)}</span>
                 ) : null}
               </div>
               <div className="mt-2 text-xs text-muted">
                 {row.last_year ? `${row.last_year}: ` : ""}
-                {row.papers.toLocaleString()} papers · {row.institutions.toLocaleString()} inst.
+                {plural(row.papers, "paper")} · {plural(row.institutions, "institution")}
                 {row.top_jels.length ? ` · Top: ${row.top_jels.join(", ")}` : ""}
               </div>
             </div>

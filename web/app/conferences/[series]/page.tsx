@@ -12,16 +12,18 @@ import {
 } from "@/lib/data";
 import { createJelNamer } from "@/lib/jel";
 import { canonicalUrl } from "@/lib/urls";
-import { DEFAULT_OG_IMAGES, DEFAULT_OG_IMAGE_URL } from "@/lib/metadata";
+import { DEFAULT_OG_IMAGES } from "@/lib/metadata";
+import { ogImage } from "@/lib/og";
 import { breadcrumbList, dataset, itemList } from "@/lib/seo";
 import { JsonLd, graph } from "@/components/JsonLd";
 import { LifecycleChip } from "@/components/LifecycleChip";
-import { countdown, fmtDate, fmtDateRange } from "@/lib/format";
+import { countdown, fmtDate, fmtDateRange, plural } from "@/lib/format";
 import { PageFooter, SectionHead } from "@/components/ui";
 import { SeriesMetricStrip } from "@/components/SeriesMetricStrip";
 import { AnalyticalBreakdown } from "@/components/AnalyticalBreakdown";
 import { ProgrammeExplorer } from "@/components/ProgrammeExplorer";
 import { EditionSelector } from "@/components/EditionSelector";
+import { buildProgrammeSlugs } from "@/lib/entitySlugs";
 
 export const revalidate = 600;
 
@@ -47,23 +49,28 @@ export async function generateMetadata({ params }: { params: Promise<{ series: s
     active
       ? `${row.name} ${active.year} ${active.cfp_deadline ? `submission deadline ${fmtDate(active.cfp_deadline)}` : "call for papers"}.`
       : `Call for papers, programme and research topics for ${row.name}.`,
-    latest ? `Latest published programme: ${latest.papers.toLocaleString()} papers.` : "",
+    latest ? `Latest published programme: ${plural(latest.papers, "paper")}.` : "",
     editionsSpan ? `Editions on record ${editionsSpan}.` : "",
   ]
     .filter(Boolean)
     .join(" ");
+
+  const cardEdition = active?.edition_id ?? latest?.edition_id ?? null;
+  const ogImages = cardEdition
+    ? [{ url: ogImage("conf", cardEdition), width: 1200, height: 630 }]
+    : DEFAULT_OG_IMAGES;
 
   return {
     title,
     description,
     alternates: { canonical: url },
     robots: { index: true, follow: true },
-    openGraph: { type: "website", title, description, url, images: DEFAULT_OG_IMAGES },
+    openGraph: { type: "website", title, description, url, images: ogImages },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [DEFAULT_OG_IMAGE_URL],
+      images: [ogImages[0].url],
     },
   };
 }
@@ -200,7 +207,7 @@ export default async function SeriesHubPage({
                 <span className="flex items-center gap-2">
                   <LifecycleChip edition={e} />
                   <span className="font-mono text-[11px] text-muted tabular-nums">
-                    {e.papers > 0 ? `${e.papers.toLocaleString()} papers` : "no programme yet"}
+                    {e.papers > 0 ? plural(e.papers, "paper") : "no programme yet"}
                   </span>
                 </span>
               </Link>
@@ -266,6 +273,7 @@ export default async function SeriesHubPage({
             showConference={false}
             editionSwitcher={<EditionSelector options={selectorOptions} current={selected.year} />}
             title="Papers"
+            slugs={await buildProgrammeSlugs(papers)}
           />
         </section>
       ) : null}

@@ -54,6 +54,9 @@ export function MetricCell({
         <span className="metric text-3xl leading-none text-ink tabular-nums">
           {primary === null ? "–" : primary.toLocaleString()}
         </span>
+        {/* The unit sits in its own element, so crawlers see "144papers" unless a
+            literal space is emitted between the number and the word. */}
+        {primary === null ? null : " "}
         <span className="min-w-0 truncate text-xs text-muted">{unit}</span>
       </div>
       {barLabel ? (

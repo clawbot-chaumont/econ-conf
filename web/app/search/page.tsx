@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
 import { getJelDescriptions } from "@/lib/data";
 import { isJelCode } from "@/lib/jel";
+import { authorSlug } from "@/lib/slug";
+import { getInstitutionSlugIndex } from "@/lib/entitySlugs";
+import { authorPath, institutionPath } from "@/lib/urls";
 import type { PaperSearchRow, SearchEntity } from "@/lib/types";
 import { PaperList, type ActiveFilter } from "@/components/PaperList";
 import { Button, Chip, PageFooter, SectionHead, Sheet, inputClass } from "@/components/ui";
@@ -63,11 +66,12 @@ const ENTITY_LABEL: Record<SearchEntity["entity_type"], string> = {
   author: "Author",
 };
 
-function entityHref(entity: SearchEntity): string {
+function entityHref(entity: SearchEntity, slugById: Map<string, string>): string {
   if (entity.entity_type === "conference") return `/conference/${entity.entity_id}`;
-  if (entity.entity_type === "institution") return `/institution/${entity.entity_id}`;
+  if (entity.entity_type === "institution")
+    return institutionPath(slugById.get(entity.entity_id) ?? entity.entity_id);
   if (entity.entity_type === "jel") return `/jel/${entity.entity_id}`;
-  return `/author/${encodeURIComponent(entity.entity_id)}`;
+  return authorPath(authorSlug(entity.label));
 }
 
 export default async function SearchPage({
@@ -171,6 +175,7 @@ export default async function SearchPage({
   const entities = entitiesRaw.filter(
     (entity) => entity.entity_type !== "jel" || (isJelCode(entity.entity_id) && entity.entity_id.length <= 2),
   );
+  const slugById = new Map((await getInstitutionSlugIndex()).map((row) => [row.id, row.slug]));
 
   const editionRow = editionResult.data as unknown as {
     edition_id: string;
@@ -286,7 +291,7 @@ export default async function SearchPage({
             {entities.slice(0, 8).map((entity) => (
               <Link
                 key={`${entity.entity_type}-${entity.entity_id}`}
-                href={entityHref(entity)}
+                href={entityHref(entity, slugById)}
                 className="group flex max-w-full items-baseline gap-2 rounded-sm border border-stone-line bg-paper px-3 py-2 text-sm hover:border-navy"
               >
                 <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-terracotta">

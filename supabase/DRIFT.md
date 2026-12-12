@@ -81,6 +81,43 @@ has **no** database grants anymore.
   `similarity()` function is not trigram-indexable and forced a full scan); no
   `site_origin_allowed()` guard (not needed now that reads are server-side).
 
+## Author-page identity fix (`0058`)
+
+`0058_author_appearances_exact_match` replaces the 0042 lookup in
+`get_author_appearances`. The 0042 matcher (`author_name_raw ILIKE '%name%' OR
+author_name_raw % name`) is a fuzzy/substring *search*, not an identity lookup:
+at the default 0.3 trigram threshold, `/author/Isabel Di Tella` also returned
+Rafael Di Tella (0.45), Isabella Weber (0.41), Sebastian Di Tella, Isabel
+Schnabel, … — 22 rows across 14 distinct names where the real author has one
+paper.
+
+The new matcher folds the name (lower, Latin-1 accents stripped via
+`translate`, whitespace collapsed — `unaccent` is not installed live) and keeps
+a row only when it is an **exact canonical match**, or its folded name has
+pg_trgm `similarity >= 0.95` to the query **or to the query's word-reversed
+form** (`norm_inv`), so "Di Tella Isabel" still resolves to "Isabel Di Tella".
+The >= 0.95 bar is far above the ~0.45 ceiling of the nearest different person,
+and there is no substring `ILIKE`, so distinct people are never collapsed.
+Same return columns/order and SECURITY DEFINER as 0042; EXECUTE is granted to
+`service_role, anon, authenticated` (the anon read path restored by 0057).
+Covered by `tests/test_author_appearances.py`.
+
+## Search word-order / accent fix (`0059`)
+
+`0059_search_words_accent_fold` rewrites the text predicate in `search_papers`
+and `get_edition_papers_compact`. They matched the **whole query** as one
+contiguous substring (`author_name_raw ILIKE '%' || p_q || '%'`), so
+`/search?q=espic aurélien` returned 0 while the paper by "Aurélien Espic"
+exists — wrong word order, and accented vs unaccented input never matched.
+
+The new predicate splits `p_q` into words (two `IMMUTABLE` helpers:
+`search_fold` = lower + Latin-1 accents via `translate` + whitespace collapse;
+`search_words` = split + fold) and requires **every** word to appear in the
+title or the non-(discussant/chair/organizer) author names, in any order. A
+single word still behaves as a substring; a blank query matches everything.
+Signatures, columns, page-first paging, SECURITY DEFINER and grants are
+preserved. Covered by `tests/test_search_words.py`.
+
 Deploy prerequisites:
 - Set `SUPABASE_SERVICE_ROLE_KEY` in Vercel for **Production and Preview**
   (build-time prerender + runtime SSR need it). Never `NEXT_PUBLIC_`.

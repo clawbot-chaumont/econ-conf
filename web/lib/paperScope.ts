@@ -74,38 +74,58 @@ export function facetsForScope(
   scope: PaperScope,
   data: PapersFacets,
 ): PapersFacet[] {
+  // `data.conferences` is one row per edition, so the series dropdown would emit
+  // the same `series_id` once per edition (e.g. "aea" ×N) — React duplicate keys
+  // and a repeated <option>. Dedupe by `value` (first label wins), preserving order.
+  const dedupe = (options: FacetOption[]): FacetOption[] => {
+    const seen = new Set<string>();
+    const out: FacetOption[] = [];
+    for (const option of options) {
+      if (seen.has(option.value)) continue;
+      seen.add(option.value);
+      out.push(option);
+    }
+    return out;
+  };
+
   const institutionConferences: PapersFacet = {
     param: "series",
     label: "Filter by conference",
     empty: "All conferences",
-    options: data.conferences.map((row) => ({
-      value: row.series_id,
-      label: row.name,
-    })),
+    options: dedupe(
+      data.conferences.map((row) => ({
+        value: row.series_id,
+        label: row.name,
+      })),
+    ),
   };
   const editionConferences: PapersFacet = {
     param: "conference",
     label: "Filter by conference",
     empty: "All conferences",
-    options: data.conferences.map((row) => ({
-      value: row.edition_id,
-      label: `${row.name} ${row.year}`,
-    })),
+    options: dedupe(
+      data.conferences.map((row) => ({
+        value: row.edition_id,
+        label: `${row.name} ${row.year}`,
+      })),
+    ),
   };
   const institutions: PapersFacet = {
     param: "institution",
     label: "Filter by institution",
     empty: "All institutions",
-    options: data.institutions.map((row) => ({ value: row.id, label: row.name })),
+    options: dedupe(data.institutions.map((row) => ({ value: row.id, label: row.name }))),
   };
   const jel: PapersFacet = {
     param: "jel",
     label: "Filter by JEL code",
     empty: "All JEL codes",
-    options: data.jel.map((row) => ({
-      value: row.code,
-      label: row.name ? `${row.code} · ${row.name}` : row.code,
-    })),
+    options: dedupe(
+      data.jel.map((row) => ({
+        value: row.code,
+        label: row.name ? `${row.code} · ${row.name}` : row.code,
+      })),
+    ),
   };
 
   if (scope.kind === "conference") return [institutions, jel];
