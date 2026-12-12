@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { isJelCode, normalizeJel } from "@/lib/jel";
-import { capture } from "@/lib/analytics";
 import type { Suggestion } from "@/lib/types";
 
 type Mode = "all" | "jel" | "institution" | "conference" | "author";
@@ -96,7 +95,6 @@ function goFor(router: ReturnType<typeof useRouter>, query: string, mode: Mode) 
         : mode === "jel" && isJelCode(q)
           ? "jel"
           : "search";
-  capture("search_submitted", { mode, query: q, destination });
   if (destination === "institutions") {
     router.push(`/institutions?q=${encodeURIComponent(q)}`);
   } else if (destination === "conferences") {
@@ -213,15 +211,9 @@ export function SearchBar() {
     (suggestion: Suggestion) => {
       setOpen(false);
       setValue(suggestion.label);
-      capture("search_suggestion_selected", {
-        mode,
-        suggestion_type: suggestion.type,
-        label: suggestion.label,
-        href: suggestion.href,
-      });
       router.push(suggestion.href);
     },
-    [router, mode],
+    [router],
   );
 
   function onKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
@@ -265,7 +257,6 @@ export function SearchBar() {
               aria-selected={activeTab}
               onClick={() => {
                 setMode(item.id);
-                capture("search_mode_changed", { mode: item.id });
                 setValue("");
                 setSuggestions([]);
               }}
@@ -403,7 +394,6 @@ export function SearchBar() {
             <button
               type="button"
               onClick={() => {
-                capture("search_example_clicked", { label: starter.label });
                 starter.run(router);
               }}
               className="group inline-flex items-baseline gap-1 text-muted underline decoration-stone-300 decoration-1 underline-offset-4 transition hover:text-navy hover:decoration-navy"

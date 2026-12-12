@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { capture } from "@/lib/analytics";
 import type { PaperSearchRow } from "@/lib/types";
 import { plural } from "@/lib/format";
 import {
@@ -200,24 +199,6 @@ export function ProgrammeExplorer({
   );
 
   // Report filtering once the user settles on a filter/search.
-  const filterReportSent = useRef("");
-  useEffect(() => {
-    if (!params.q && !facets.some((facet) => params[facet.param])) return;
-    const signature = paramsQuery(params);
-    if (filterReportSent.current === signature) return;
-    const timer = setTimeout(() => {
-      filterReportSent.current = signature;
-      capture("programme_filtered", {
-        scope: scope.kind,
-        query_length: params.q?.length ?? 0,
-        filters: Object.keys(params).filter((key) => key !== "q"),
-        results: payload.papers.length,
-        total: visibleTotal,
-      });
-    }, 800);
-    return () => clearTimeout(timer);
-  }, [params, payload.papers.length, visibleTotal, facets, scope.kind]);
-
   const applyQuery = (event?: { preventDefault: () => void }) => {
     event?.preventDefault();
     const next = { ...params };

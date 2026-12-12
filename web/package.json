@@ -10,11 +10,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@posthog/react": "^1.11.3",
     "@supabase/supabase-js": "2.120.0",
     "@vercel/functions": "^4.0.0",
     "next": "16.5.1",
-    "posthog-js": "^1.457.14",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "^0.0.1"

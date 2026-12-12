@@ -4,7 +4,6 @@ import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { BottomNav } from "@/components/BottomNav";
 import { Footer } from "@/components/Footer";
-import { PostHogProvider } from "@/components/PostHogProvider";
 import { JsonLd, graph } from "@/components/JsonLd";
 import { siteOrganization, webSite } from "@/lib/seo";
 import { DEFAULT_OG_IMAGES, DEFAULT_OG_IMAGE_URL } from "@/lib/metadata";
@@ -68,12 +67,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${inter.variable} ${serif.variable} ${mono.variable}`}>
       <body className="flex min-h-screen min-h-dvh flex-col antialiased">
         <JsonLd data={graph([webSite(origin), siteOrganization(origin)])} />
-        <PostHogProvider>
-          <Nav />
-          <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-8 pt-8 sm:px-5">{children}</main>
-          <Footer />
-          <BottomNav />
-        </PostHogProvider>
+        <Nav />
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-8 pt-8 sm:px-5">{children}</main>
+        <Footer />
+        <BottomNav />
       </body>
     </html>
   );

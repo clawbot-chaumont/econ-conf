@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { capture } from "@/lib/analytics";
 import { functionsHeaders, functionsUrl } from "@/lib/urls";
 
 type Status = { kind: "idle" | "loading" | "error" } | { kind: "sent"; email: string };
@@ -73,14 +72,8 @@ export function AlertSubscribeBar({
         }),
       });
       if (!response.ok) throw new Error(`Request failed (${response.status})`);
-      capture("alert_signup_submitted", {
-        variant,
-        jels: !isInstitution && jelLetter ? 1 : 0,
-        institutions: isInstitution && institutionId ? 1 : 0,
-      });
       setStatus({ kind: "sent", email: clean });
     } catch {
-      capture("alert_signup_failed", { variant });
       setStatus({ kind: "error" });
     }
   }

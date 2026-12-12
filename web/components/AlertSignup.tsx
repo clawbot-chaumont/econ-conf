@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { capture } from "@/lib/analytics";
 import { functionsHeaders, functionsUrl } from "@/lib/urls";
 import type { InstitutionOption } from "@/lib/types";
 
@@ -220,17 +219,8 @@ export function AlertSignup({
       }
       setDone(true);
       setStatus({ kind: "ok", message: "Check your inbox and click the confirmation link." });
-      capture("alert_signup_submitted", {
-        variant: strip ? "strip" : "card",
-        jels: jelLettersPayload.length,
-        institutions: institutionIds.length,
-      });
       onDone?.();
     } catch (error) {
-      capture("alert_signup_failed", {
-        variant: strip ? "strip" : "card",
-        error: error instanceof Error ? error.message : "unknown",
-      });
       setStatus({ kind: "error", message: error instanceof Error ? error.message : "Something went wrong." });
     }
   }
