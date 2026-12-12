@@ -1830,7 +1830,7 @@ series:
     source_family: static_html
     last_scanned_at: null
 - id: sfs
-  name: Society for Financial Studies Cavalcade North America 2026
+  name: Society for Financial Studies Cavalcade North America
   short_name: SFS
   aliases: []
   editions:
@@ -1932,9 +1932,9 @@ series:
     source_family: static_html
     last_scanned_at: null
 - id: sic
-  name: NBER Summer Institute 2026
+  name: NBER Summer Institute
   short_name: SIC
-  aliases: [NBER SI, Summer Institute 2026]
+  aliases: [NBER SI, Summer Institute, Summer Institute 2026]
   notes: One edition for the whole Summer Institute; each sub-conference is a session.
   editions:
   - id: sic-2026
