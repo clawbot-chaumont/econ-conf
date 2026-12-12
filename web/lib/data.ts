@@ -758,24 +758,32 @@ async function searchPapersBatched(
 }
 
 /**
- * Fast path: the whole (filtered) compact programme for one edition in a single
- * request from the precomputed mv_edition_paper_rows — no per-row aggregates,
- * no 500-row batching, no authors_detail blob (that is lazy-loaded per visible
- * page; see getPaperAuthorsDetail). Returns null when the MV has no rows yet so
- * the caller falls back to search_papers.
+ * Fast path: the whole (filtered) compact programme for one edition from the
+ * precomputed mv_paper_listing — no per-row aggregates, no 500-row batching, no
+ * authors_detail blob (that is lazy-loaded per visible page; see
+ * getPaperAuthorsDetail). The server returns at most COMPACT_CHUNK rows per
+ * call so a large edition (AEA ≈ 2.2k papers) never builds one multi-MB
+ * payload and trips the statement timeout; the full row count comes back as
+ * `total` for paging. Returns null when the MV has no rows yet so the caller
+ * falls back to search_papers.
  */
-const editionPapersCompactData = unstable_cache(
+const COMPACT_CHUNK = 500;
+
+const editionPapersCompactChunk = unstable_cache(
   async (
     editionId: string,
     institutionId: string | null,
     jel: string | null,
     q: string | null,
+    offset: number,
   ): Promise<{ total: number; papers: PaperSearchRow[] } | null> => {
     const { data, error } = await supabase().rpc("get_edition_papers_compact", {
       p_edition_id: editionId,
       p_institution_id: institutionId,
       p_jel_codes: jel ? [jel] : null,
       p_q: q,
+      p_limit: COMPACT_CHUNK,
+      p_offset: offset,
     });
     if (error) {
       // RPC missing (pre-migration DB) or transient: let the caller fall back.
@@ -785,8 +793,8 @@ const editionPapersCompactData = unstable_cache(
     const payload = data as { total: number; papers: PaperSearchRow[] } | null;
     if (!payload) return null;
     // No rows precomputed for this edition → fall back to search_papers.
-    if (payload.total === 0 && payload.papers.length === 0) return null;
-    return payload;
+    if (Number(payload.total) === 0 && payload.papers.length === 0) return null;
+    return { total: Number(payload.total), papers: payload.papers };
   },
   ["edition-papers-compact"],
   { revalidate: LONG_REVALIDATE_SECONDS, tags: ["conference-pages"] },
@@ -794,8 +802,9 @@ const editionPapersCompactData = unstable_cache(
 
 /**
  * Every paper of an edition matching an optional institution / JEL / text
- * filter. One cached read of the precomputed MV; falls back to batched
- * search_papers only when the edition is not yet materialized.
+ * filter. One cached read of the precomputed listing when it fits; paginated
+ * for larger editions. Any transient RPC failure falls back to batched
+ * search_papers so a hiccup never aborts a render.
  */
 const conferencePapersFilteredData = cache(
   async (
@@ -804,10 +813,26 @@ const conferencePapersFilteredData = cache(
     jel: string | null,
     q: string | null,
   ): Promise<PaperSearchRow[]> => {
-    const compact = await editionPapersCompactData(editionId, institutionId, jel, q);
-    if (compact) {
-      const total = Number(compact.total);
-      return compact.papers.map((row) => ({ ...row, total }));
+    try {
+      const first = await editionPapersCompactChunk(editionId, institutionId, jel, q, 0);
+      if (first) {
+        const { total } = first;
+        if (total <= first.papers.length || first.papers.length < COMPACT_CHUNK) {
+          return first.papers.map((row) => ({ ...row, total }));
+        }
+        const offsets: number[] = [];
+        for (let o = COMPACT_CHUNK; o < total; o += COMPACT_CHUNK) offsets.push(o);
+        const rest = await Promise.all(
+          offsets.map((o) => editionPapersCompactChunk(editionId, institutionId, jel, q, o)),
+        );
+        const papers = rest.reduce<PaperSearchRow[]>(
+          (acc, page) => (page ? acc.concat(page.papers) : acc),
+          first.papers,
+        );
+        return papers.slice(0, Math.max(total, papers.length)).map((row) => ({ ...row, total }));
+      }
+    } catch (err) {
+      console.error("conference papers: compact listing failed, falling back to search_papers", err);
     }
     return searchPapersBatched(editionId, institutionId, jel, q);
   },

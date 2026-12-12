@@ -158,3 +158,27 @@ cold-lambda fan-out this saturated the pool and tripped `statement timeout`
 `0064` materialises the tiny distinct `code → description` set into
 `mv_jel_descriptions` (~679 rows, unique index) and repoints the function at it
 (1907ms → 0.4ms). Added to `refresh_analytics()` so it stays fresh.
+
+## `0068_compact_listing` (build-failure fix)
+
+`next build` failed prerendering `/conferences/aea` with
+`57014 canceling statement due to statement timeout` from
+`get_edition_papers_compact`. AEA editions hold ~2.2k papers; `0063` made the
+RPC enrich *every* author of *every* paper with slug joins, so one call built a
+multi-MB jsonb aggregate synchronously. Repeated per edition while SSG fans out,
+it blew the statement timeout and aborted the export.
+
+`0068`:
+- materialises `mv_paper_listing` — the scalar per-paper listing (same shape as
+  `mv_edition_paper_rows` minus `authors_detail`) — and refreshes it with the
+  other analytics views;
+- repoints `get_edition_papers_compact` and `get_edition_papers` at it, with no
+  per-row slug subqueries. `authors_detail` is returned empty; it is lazy-loaded
+  per visible window by `get_paper_authors_detail` (unchanged), which still
+  carries the canonical slugs;
+- adds `p_limit` / `p_offset` to `get_edition_papers_compact` (old 4-arg
+  signature dropped) so the web layer reads an edition in 500-row chunks and a
+  transient RPC error now falls back to `search_papers`.
+
+Apply `0068` live before the next Vercel build; it is backward compatible for
+the web layer only after the argument change lands (same commit).
