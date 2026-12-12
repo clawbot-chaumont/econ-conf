@@ -10,6 +10,14 @@ import type { NextConfig } from "next";
 // `Vercel-CDN-Cache-Control` is edge-only: it overrides Next's `no-store` for
 // the CDN without forcing browsers to cache, and is not forwarded downstream.
 // Vercel keys the cache on the full URL, so each variant is cached separately.
+// Pages whose rendered HTML is cached at the Vercel edge via
+// Vercel-CDN-Cache-Control. That CDN cache is NOT purged by Next's
+// revalidateTag/revalidatePath (those clear the Data Cache and ISR pages), so we
+// also tag these responses with Vercel-Cache-Tag and call invalidateByTag() from
+// /api/revalidate — otherwise a data refresh could serve stale edge HTML for up
+// to s-maxage (1h). The tag value is shared with the revalidate route.
+const EDGE_CACHE_TAG = "econwip-edge";
+
 const EDGE_CACHE = "public, s-maxage=3600, stale-while-revalidate=604800";
 const EDGE_CACHE_IMMUTABLE = "public, s-maxage=86400, stale-while-revalidate=604800";
 
@@ -46,11 +54,17 @@ const nextConfig: NextConfig = {
     return [
       ...EDGE_CACHED_PATHS.map((source) => ({
         source,
-        headers: [{ key: "Vercel-CDN-Cache-Control", value: EDGE_CACHE }],
+        headers: [
+          { key: "Vercel-CDN-Cache-Control", value: EDGE_CACHE },
+          { key: "Vercel-Cache-Tag", value: EDGE_CACHE_TAG },
+        ],
       })),
       ...EDGE_CACHED_EDITION_PATHS.map((source) => ({
         source,
-        headers: [{ key: "Vercel-CDN-Cache-Control", value: EDGE_CACHE_IMMUTABLE }],
+        headers: [
+          { key: "Vercel-CDN-Cache-Control", value: EDGE_CACHE_IMMUTABLE },
+          { key: "Vercel-Cache-Tag", value: EDGE_CACHE_TAG },
+        ],
       })),
       {
         source: "/api/suggest",

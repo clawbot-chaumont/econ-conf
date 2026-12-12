@@ -12,6 +12,9 @@ export const revalidate = 600;
 
 const PAPERS_CACHE = "public, s-maxage=3600, stale-while-revalidate=604800";
 const PAPERS_CDN_CACHE = "public, s-maxage=86400, stale-while-revalidate=604800";
+// Shared with next.config.ts + /api/revalidate so a data refresh purges these
+// edge entries (revalidateTag does not touch Vercel-CDN-Cache-Control responses).
+const EDGE_CACHE_TAG = "econwip-edge";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -28,6 +31,7 @@ export async function GET(request: Request) {
       headers: {
         "Cache-Control": PAPERS_CACHE,
         "Vercel-CDN-Cache-Control": PAPERS_CDN_CACHE,
+        "Vercel-Cache-Tag": EDGE_CACHE_TAG,
         "Vary": "Accept-Encoding",
       },
     });
@@ -51,6 +55,7 @@ export async function GET(request: Request) {
     headers: {
       "Cache-Control": PAPERS_CACHE,
       "Vercel-CDN-Cache-Control": PAPERS_CDN_CACHE,
+      "Vercel-Cache-Tag": EDGE_CACHE_TAG,
       "Vary": "Accept-Encoding",
     },
   });

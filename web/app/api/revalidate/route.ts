@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
+import { invalidateByTag } from "@vercel/functions";
 
 // On-demand cache warming/invalidation for the data pipeline.
 //
@@ -15,7 +16,12 @@ import { revalidateTag } from "next/cache";
 //
 // The endpoint is a no-op (401) when REVALIDATE_SECRET is not configured.
 
+// Next Data Cache / ISR tags (cleared with revalidateTag).
 const TAGS = ["conference-pages", "institutions", "jel", "series", "jel-descriptions"];
+// Vercel edge cache tag on dynamic routes served via Vercel-CDN-Cache-Control
+// (shared constant with next.config.ts). revalidateTag does NOT purge these, so
+// we invalidate the edge cache by tag too (no-op off Vercel).
+const EDGE_CACHE_TAG = "econwip-edge";
 
 export async function POST(request: Request) {
   const secret = process.env.REVALIDATE_SECRET;
@@ -28,5 +34,10 @@ export async function POST(request: Request) {
   }
 
   for (const tag of TAGS) revalidateTag(tag, { expire: 0 });
-  return NextResponse.json({ revalidated: TAGS, now: Date.now() });
+  try {
+    await invalidateByTag(EDGE_CACHE_TAG);
+  } catch {
+    // invalidateByTag is a no-op/unsupported outside Vercel; never fail the call.
+  }
+  return NextResponse.json({ revalidated: TAGS, edgeTag: EDGE_CACHE_TAG, now: Date.now() });
 }
