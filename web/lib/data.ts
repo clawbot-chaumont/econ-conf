@@ -138,7 +138,7 @@ const jelDescriptionsData = unstable_cache(
     );
   },
   ["jel-descriptions"],
-  { revalidate: REVALIDATE_SECONDS, tags: ["jel"] },
+  { revalidate: LONG_REVALIDATE_SECONDS, tags: ["jel"] },
 );
 
 const jelBaselineData = unstable_cache(
@@ -160,7 +160,7 @@ const seriesIndexData = unstable_cache(
     );
   },
   ["series-index"],
-  { revalidate: REVALIDATE_SECONDS, tags: ["series"] },
+  { revalidate: LONG_REVALIDATE_SECONDS, tags: ["series"] },
 );
 
 export const getJelDescriptions = jelDescriptionsData;
@@ -255,7 +255,7 @@ const editionPaperFacetsData = unstable_cache(
     return buildPapersFacets(data, createJelNamer(descriptions));
   },
   ["edition-paper-facets"],
-  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+  { revalidate: LONG_REVALIDATE_SECONDS, tags: ["conference-pages", "series-pages"] },
 );
 export const getEditionPaperFacets = editionPaperFacetsData;
 
@@ -578,11 +578,18 @@ export const getConferenceWrapped = cache(conferenceWrappedData);
 /** Series hub payload (series + editions + top institutions), cached. */
 const seriesHubData = unstable_cache(
   async (seriesId: string): Promise<SeriesHubData | null> => {
-    const { data } = await supabase().rpc("get_series_hub", { p_series_id: seriesId });
+    const { data, error } = await supabase().rpc("get_series_hub", { p_series_id: seriesId });
+    // Throw on transport/RPC failures instead of returning null: memoising null
+    // would cache a 404 for the whole revalidate window, and during `next build`
+    // a transient failure would silently export an empty/404 hub. A genuine
+    // "unknown series" resolves to `data = null` without an error.
+    if (error) {
+      throw new Error(`get_series_hub failed (${error.code ?? "no code"}): ${error.message}`);
+    }
     return (data as SeriesHubData | null) ?? null;
   },
   ["series-hub"],
-  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+  { revalidate: LONG_REVALIDATE_SECONDS, tags: ["series-pages"] },
 );
 export const getSeriesHub = cache(seriesHubData);
 
@@ -653,7 +660,7 @@ const seriesEditionsData = unstable_cache(
     return (data ?? []) as unknown as ConferencePageData["series_editions"];
   },
   ["series-editions"],
-  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+  { revalidate: LONG_REVALIDATE_SECONDS, tags: ["series-pages"] },
 );
 export const getSeriesEditions = cache(seriesEditionsData);
 
@@ -857,7 +864,7 @@ const editionPapersCountsData = unstable_cache(
     return (data ?? []) as { edition_id: string; papers: number }[];
   },
   ["edition-paper-counts"],
-  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+  { revalidate: LONG_REVALIDATE_SECONDS, tags: ["series-pages"] },
 );
 export const getEditionPapersCounts = cache(editionPapersCountsData);
 
@@ -942,7 +949,7 @@ const seriesAggregatesData = unstable_cache(
     if (!editionIds.length) return aggregates;
 
     const sb = supabase();
-    const [summaries, instRows, jelRows, opennessAll] = await Promise.all([
+    const [summaries, instRows, jelRows, opennessAll, distinctResult] = await Promise.all([
       rowsOrThrow<{ edition_id: string; papers: number }>(
         "mv_conference_summary",
         sb.from("mv_conference_summary").select("edition_id, papers").in("edition_id", editionIds),
@@ -1004,14 +1011,13 @@ const seriesAggregatesData = unstable_cache(
           ),
         ),
       ).then((pages) => pages.flat()),
+      // Distinct union across the series' editions (not a sum of per-edition
+      // uniques), matching the per-edition mv_conference_openness definition.
+      // Runs in the same batch as the matview reads so it adds no serial latency.
+      sb.rpc("get_series_distinct_counts", { p_series_id: seriesId }),
     ]);
 
-    // Distinct union across the series' editions (not a sum of per-edition
-    // uniques), matching the per-edition mv_conference_openness definition.
-    const { data: distinctData, error: distinctError } = await sb.rpc(
-      "get_series_distinct_counts",
-      { p_series_id: seriesId },
-    );
+    const { data: distinctData, error: distinctError } = distinctResult;
     if (distinctError) {
       throw new Error(
         `get_series_distinct_counts failed (${distinctError.code ?? "no code"}): ${distinctError.message}`,
@@ -1122,7 +1128,7 @@ const seriesAggregatesData = unstable_cache(
     return aggregates;
   },
   ["series-aggregates"],
-  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+  { revalidate: LONG_REVALIDATE_SECONDS, tags: ["series-pages"] },
 );
 export const getSeriesAggregates = cache(seriesAggregatesData);
 

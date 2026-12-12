@@ -26,7 +26,7 @@ import { CfpNotice } from "@/components/CfpNotice";
 import { MetricStrip } from "@/components/MetricStrip";
 import { AnalyticalBreakdown } from "@/components/AnalyticalBreakdown";
 import { ProgrammeExplorer } from "@/components/ProgrammeExplorer";
-import type { PapersFacets } from "@/lib/paperScope";
+import { EMPTY_PAPER_FACETS, type PapersFacets } from "@/lib/paperScope";
 import { LifecycleChip } from "@/components/LifecycleChip";
 import { CfpTimeline } from "@/components/CfpTimeline";
 import { ShareKit } from "@/components/ShareKit";
@@ -183,9 +183,15 @@ export async function renderConferenceEdition({
   jelFilter: string | null;
   hrefForEdition: EditionHref;
 }) {
-  const [bundle, descriptions] = await Promise.all([
+  const [bundle, descriptions, facetData] = await Promise.all([
     getConferenceEdition(editionId),
     getJelDescriptions(),
+    // Facets are optional analytics: fetch them in parallel with the page
+    // bundle and degrade to empty on error instead of failing the export.
+    getEditionPaperFacets(editionId).catch((err) => {
+      console.error("edition page: facets failed", err);
+      return EMPTY_PAPER_FACETS;
+    }),
   ]);
 
   if (!bundle) notFound();
@@ -240,7 +246,6 @@ export async function renderConferenceEdition({
   // breadcrumb's series crumb links back to /conferences/<slug>.
   const seriesHref = selfHref.replace(/\/\d{4}\/?$/, "") || "/conferences";
 
-  const facetData = await getEditionPaperFacets(edition.edition_id);
   const initialParams = jelFilter ? { jel: jelFilter } : {};
 
   const canonical = canonicalUrl(selfHref);

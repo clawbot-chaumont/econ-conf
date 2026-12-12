@@ -24,8 +24,12 @@ import { AnalyticalBreakdown } from "@/components/AnalyticalBreakdown";
 import { ProgrammeExplorer } from "@/components/ProgrammeExplorer";
 import { EditionSelector } from "@/components/EditionSelector";
 import { buildProgrammeSlugs } from "@/lib/entitySlugs";
+import { EMPTY_PAPER_FACETS } from "@/lib/paperScope";
 
-export const revalidate = 600;
+// Series hubs change only when the pipeline publishes; freshness comes from
+// `POST /api/revalidate` (tag `series-pages`). A day-long ISR window avoids
+// re-running the (network-bound) hub render every 10 minutes per series.
+export const revalidate = 86400;
 
 /**
  * Prebuild every series hub (`/conferences/<slug>`) as static HTML so the CDN
@@ -35,6 +39,9 @@ export const revalidate = 600;
  */
 export async function generateStaticParams() {
   const rows = await getSeriesSlugIndex();
+  // An empty index at build time means the DB was unreachable; fail loudly
+  // instead of silently exporting an empty footer of series pages.
+  if (!rows.length) throw new Error("series slug index is empty — Supabase unreachable at build time");
   return rows.map((row) => ({ series: row.slug }));
 }
 
@@ -94,10 +101,9 @@ export default async function SeriesHubPage({
   const { series: slug } = await params;
   const row = await resolveSeriesSlug(slug);
   if (!row) notFound();
-  const [hub, descriptions, aggregates] = await Promise.all([
+  const [hub, descriptions] = await Promise.all([
     getSeriesHub(row.series_id),
     getJelDescriptions(),
-    getSeriesAggregates(row.series_id),
   ]);
   if (!hub?.series) notFound();
 
@@ -106,18 +112,6 @@ export default async function SeriesHubPage({
     .filter((e) => e.cfp_deadline && new Date(e.cfp_deadline) >= new Date())
     .sort((a, b) => (a.cfp_deadline ?? "").localeCompare(b.cfp_deadline ?? ""))[0];
   const latestEdition = [...hub.editions].sort((a, b) => b.year - a.year)[0] ?? null;
-  const stats = aggregates ?? {
-    editionCount: 0,
-    papersAvg: 0,
-    papersTotal: 0,
-    institutionTotal: 0,
-    countryTotal: 0,
-    jelTotal: 0,
-    topInstitutions: [],
-    jelProfile: [],
-    classified: 0,
-    openness: null,
-  };
 
   const editionHref = (year: number) => `/conferences/${row.slug}/${year}`;
   const selfUrl = canonicalUrl(`/conferences/${row.slug}`);
@@ -139,18 +133,48 @@ export default async function SeriesHubPage({
     .map((e) => ({ year: e.year, papers: e.papers }));
   const selected = editionsWithProgram[0] ?? latestEdition;
 
-  const [papers, counts] = selected
-    ? await Promise.all([
-        getConferencePapersFiltered(selected.edition_id, null, null, null),
-        getEditionPapersCounts(hub.editions.map((e) => e.edition_id)),
-      ])
-    : [[], []];
+  // Fire every remaining read at once. Aggregates and facets are optional
+  // analytics: if the DB hiccups on them we render the hub without them rather
+  // than failing the whole export (a transient outage during `next build` used
+  // to abort the build on this route). The hub payload itself still throws.
+  const [papers, counts, facetData, aggregates] = await Promise.all([
+    selected
+      ? getConferencePapersFiltered(selected.edition_id, null, null, null)
+      : Promise.resolve([]),
+    getEditionPapersCounts(hub.editions.map((e) => e.edition_id)).catch((err) => {
+      console.error("series hub: edition paper counts failed", err);
+      return [] as { edition_id: string; papers: number }[];
+    }),
+    selected
+      ? getEditionPaperFacets(selected.edition_id).catch((err) => {
+          console.error("series hub: edition facets failed", err);
+          return EMPTY_PAPER_FACETS;
+        })
+      : Promise.resolve(null),
+    getSeriesAggregates(row.series_id).catch((err) => {
+      console.error("series hub: aggregates failed", err);
+      return null;
+    }),
+  ]);
   const paperCounts = new Map<string, number>(
     (counts as { edition_id: string; papers: number }[]).map((r) => [r.edition_id, Number(r.papers)]),
   );
 
+  const stats = aggregates ?? {
+    editionCount: 0,
+    papersAvg: 0,
+    papersTotal: 0,
+    institutionTotal: 0,
+    countryTotal: 0,
+    jelTotal: 0,
+    topInstitutions: [],
+    jelProfile: [],
+    classified: 0,
+    openness: null,
+  };
+
   const selectedPapersTotal = selected ? paperCounts.get(selected.edition_id) ?? selected.papers : 0;
-  const facetData = selected ? await getEditionPaperFacets(selected.edition_id) : null;
+  const programmeSlugs = buildProgrammeSlugs(papers);
 
   const nameForCode = (code: string) => nameFor(code) ?? code;
 
@@ -281,7 +305,7 @@ export default async function SeriesHubPage({
               <EditionSelector options={selectorOptions} current={selected.year} basePath={`/conferences/${row.slug}`} />
             }
             title="Papers"
-            slugs={await buildProgrammeSlugs(papers)}
+            slugs={programmeSlugs}
           />
         </section>
       ) : null}

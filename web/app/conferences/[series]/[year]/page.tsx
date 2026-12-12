@@ -24,6 +24,11 @@ export const revalidate = 604800;
  */
 export async function generateStaticParams() {
   const [editions, slugs] = await Promise.all([getAllConferenceEditions(), getSeriesSlugIndex()]);
+  // Empty inputs at build time mean the DB was unreachable; fail the build
+  // loudly rather than shipping a site with no prerendered edition pages.
+  if (!slugs.length || !editions.length) {
+    throw new Error("conference editions/slug index empty — Supabase unreachable at build time");
+  }
   const slugBySeries = new Map(slugs.map((row) => [row.series_id, row.slug]));
   const latestYear = new Map<string, number>();
   for (const row of editions) {

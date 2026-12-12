@@ -17,7 +17,7 @@ import { invalidateByTag } from "@vercel/functions";
 // The endpoint is a no-op (401) when REVALIDATE_SECRET is not configured.
 
 // Next Data Cache / ISR tags (cleared with revalidateTag).
-const TAGS = ["conference-pages", "institutions", "jel", "series", "jel-descriptions"];
+const TAGS = ["conference-pages", "series-pages", "institutions", "jel", "series", "jel-descriptions"];
 // Vercel edge cache tag on dynamic routes served via Vercel-CDN-Cache-Control
 // (shared constant with next.config.ts). revalidateTag does NOT purge these, so
 // we invalidate the edge cache by tag too (no-op off Vercel).
