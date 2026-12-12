@@ -37,20 +37,11 @@ export function Footer() {
               Submit a conference <span aria-hidden>→</span>
             </Link>
             <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2 sm:justify-end">
-              <Link href="/jel" className="hover:text-navy">
-                Topics
-              </Link>
-              <Link href="/institutions" className="hover:text-navy">
-                Institutions
-              </Link>
-              <Link href="/conferences" className="hover:text-navy">
-                Conferences
-              </Link>
-              <Link href="/#deadlines" className="hover:text-navy">
-                Deadlines
-              </Link>
               <Link href="/methodology" className="hover:text-navy">
                 Methodology
+              </Link>
+              <Link href="/alerts" className="hover:text-navy">
+                Alerts
               </Link>
             </nav>
           </div>

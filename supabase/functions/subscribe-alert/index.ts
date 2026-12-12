@@ -95,11 +95,11 @@ Deno.serve(async (req) => {
     return json({ error: "rate_limited", retry_after: 60 }, 429, origin);
   }
 
-  const jelLetters = letterList(body.jel_letters);
-  const requestedInstitutions = stringList(body.institution_ids, 100);
+  const jelLetters = letterList(body.jel_letters).slice(0, 1);
+  const requestedInstitutions = stringList(body.institution_ids, 100).slice(0, 1);
   const sourcePage = (body.source_page ?? "").trim().slice(0, 200) || null;
 
-  const institutionIds = await validInstitutionIds(sb, requestedInstitutions);
+  const institutionIds = (await validInstitutionIds(sb, requestedInstitutions)).slice(0, 1);
   if (jelLetters.length === 0 && institutionIds.length === 0) {
     return json({ error: "no_selection" }, 400, origin);
   }

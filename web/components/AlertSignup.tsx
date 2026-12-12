@@ -71,10 +71,10 @@ export function AlertSignup({
   /** Called after a successful signup (inline widgets use it to show a link). */
   onDone?: () => void;
 }) {
-  const initialLetters = useMemo(() => normalizeLetters(defaultJelLetters), [defaultJelLetters]);
+  const initialLetters = useMemo(() => normalizeLetters(defaultJelLetters).slice(0, 1), [defaultJelLetters]);
   const initialInstitutions = useMemo<PickedInstitution[]>(() => {
     const names = new Map((defaultInstitutionNames ?? []).map((item) => [item.id, item.name]));
-    return defaultInstitutionIds.map((id) => ({ id, name: names.get(id) ?? id }));
+    return defaultInstitutionIds.slice(0, 1).map((id) => ({ id, name: names.get(id) ?? id }));
   }, [defaultInstitutionIds, defaultInstitutionNames]);
 
   const [email, setEmail] = useState("");
@@ -109,8 +109,8 @@ export function AlertSignup({
         if (!response.ok) throw new Error("Could not load preferences.");
         const data = (await response.json()) as ManageSnapshot;
         setSnapshot(data);
-        setLetters(normalizeLetters(data.jel_letters));
-        setPicked(data.institutions ?? []);
+        setLetters(normalizeLetters(data.jel_letters).slice(0, 1));
+        setPicked((data.institutions ?? []).slice(0, 1));
         setStatus(CANCEL);
       })
       .catch((error: unknown) =>
@@ -120,15 +120,14 @@ export function AlertSignup({
   }, [manageToken, loadedManage]);
 
   function toggleLetter(code: string) {
-    setLetters((current) =>
-      current.includes(code) ? current.filter((value) => value !== code) : [...current, code],
-    );
+    // Single JEL field allowed: selecting a new letter replaces the current one;
+    // tapping the active letter clears it.
+    setLetters((current) => (current.includes(code) ? [] : [code]));
   }
 
   function addInstitution(option: InstitutionOption) {
-    setPicked((current) =>
-      current.some((item) => item.id === option.id) ? current : [...current, { id: option.id, name: option.name }],
-    );
+    // Single institution allowed: selecting a new one replaces the current one.
+    setPicked([{ id: option.id, name: option.name }]);
     setQuery("");
     setResults([]);
   }
@@ -284,9 +283,9 @@ export function AlertSignup({
 
   const institutionPicker = (
     <div className="text-xs text-muted">
-      <span>Institutions</span>
+      <span>Institution</span>
       {picked.length ? (
-        <div className="mt-1.5 flex flex-wrap gap-1.5">
+        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
           {picked.map((item) => (
             <span
               key={item.id}
@@ -304,34 +303,35 @@ export function AlertSignup({
             </span>
           ))}
         </div>
-      ) : null}
-      <div className="relative mt-1.5">
-        <input
-          type="text"
-          value={query}
-          onChange={(event) => runSearch(event.target.value)}
-          placeholder="Search institutions (e.g. LSE, MIT)…"
-          aria-label="Search institutions"
-          className="w-full rounded border border-stone-line bg-paper px-2.5 py-2 text-sm text-ink outline-none placeholder:text-slate-400 focus:border-accent"
-        />
-        {results.length ? (
-          <ul className="absolute z-20 mt-1 max-h-56 w-full overflow-auto rounded border border-stone-line bg-paper py-1 shadow-lg">
-            {results.map((option) => (
-              <li key={option.id}>
-                <button
-                  type="button"
-                  onClick={() => addInstitution(option)}
-                  className="block w-full px-3 py-1.5 text-left text-sm text-ink hover:bg-shelf"
-                >
-                  {option.name}
-                </button>
-              </li>
-            ))}
-          </ul>
-        ) : searching ? (
-          <p className="mt-1 text-[11px] text-muted">Searching…</p>
-        ) : null}
-      </div>
+      ) : (
+        <div className="relative mt-1.5">
+          <input
+            type="text"
+            value={query}
+            onChange={(event) => runSearch(event.target.value)}
+            placeholder="Search one institution (e.g. LSE, MIT)…"
+            aria-label="Search institutions"
+            className="w-full rounded border border-stone-line bg-paper px-2.5 py-2 text-sm text-ink outline-none placeholder:text-slate-400 focus:border-accent"
+          />
+          {results.length ? (
+            <ul className="absolute z-20 mt-1 max-h-56 w-full overflow-auto rounded border border-stone-line bg-paper py-1 shadow-lg">
+              {results.map((option) => (
+                <li key={option.id}>
+                  <button
+                    type="button"
+                    onClick={() => addInstitution(option)}
+                    className="block w-full px-3 py-1.5 text-left text-sm text-ink hover:bg-shelf"
+                  >
+                    {option.name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : searching ? (
+            <p className="mt-1 text-[11px] text-muted">Searching…</p>
+          ) : null}
+        </div>
+      )}
     </div>
   );
 
@@ -340,9 +340,9 @@ export function AlertSignup({
   const customizeLink =
     done && !manageToken ? (
       <p className="text-xs text-teal">
-        Want more fields or institutions?{" "}
+        Want to change your institution or JEL field?{" "}
         <Link href="/alerts" className="text-navy underline">
-          Customize your alerts →
+          Manage your alerts →
         </Link>
       </p>
     ) : null;
@@ -418,7 +418,7 @@ export function AlertSignup({
             {manageToken ? "Your alert preferences" : "Never miss a submission window"}
           </p>
           <p className="mt-1 text-sm text-muted">
-            Follow institutions and Level-1 JEL fields. We email a reminder two weeks before a
+            Follow one institution and one Level-1 JEL field. We email a reminder two weeks before a
             matching CFP deadline. Double opt-in, one-click unsubscribe.
           </p>
         </>
@@ -443,8 +443,8 @@ export function AlertSignup({
 
         <div className="text-xs text-muted">
           <div className="flex items-center justify-between gap-2">
-            <span>JEL fields</span>
-            {letters.length ? <span className="metric text-[11px]">{letters.length} selected</span> : null}
+            <span>JEL field</span>
+            {letters.length ? <span className="metric text-[11px]">{letters[0]} selected</span> : null}
           </div>
           <div className="mt-1.5">{letterPills}</div>
         </div>

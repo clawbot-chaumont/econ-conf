@@ -135,8 +135,8 @@ Deno.serve(async (req) => {
     return json({ ok: true, unsubscribed: true }, 200, origin);
   }
 
-  const jelLetters = letterList(body.jel_letters);
-  const requestedIds = idList(body.institution_ids);
+  const jelLetters = letterList(body.jel_letters).slice(0, 1);
+  const requestedIds = idList(body.institution_ids).slice(0, 1);
 
   // Validate institution ids against the public table.
   let institutionIds: string[] = [];
@@ -146,7 +146,7 @@ Deno.serve(async (req) => {
       .select("institution_id")
       .in("institution_id", requestedIds);
     const known = new Set((data ?? []).map((row) => row.institution_id));
-    institutionIds = requestedIds.filter((id) => known.has(id));
+    institutionIds = requestedIds.filter((id) => known.has(id)).slice(0, 1);
   }
 
   if (jelLetters.length === 0 && institutionIds.length === 0) {

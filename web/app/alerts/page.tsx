@@ -8,7 +8,7 @@ import { AlertSignup } from "@/components/AlertSignup";
 export const metadata: Metadata = {
   title: "Email alerts",
   description:
-    "Follow institutions and JEL fields and get a reminder before matching economics conference submission deadlines. Double opt-in, one-click unsubscribe.",
+        "Follow an institution and a JEL field and get a reminder before matching economics conference submission deadlines. Double opt-in, one-click unsubscribe.",
 };
 
 type SearchParams = {
@@ -59,12 +59,12 @@ export default async function AlertsPage({
       <header>
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-terracotta">Alerts</p>
         <h1 className="mt-2 text-3xl text-ink">
-          {manageToken ? "Manage your alerts" : "Email alerts for institutions and JEL fields"}
+          {manageToken ? "Manage your alerts" : "Email alerts for an institution or JEL field"}
         </h1>
         <p className="mt-2 text-muted">
-          Follow the institutions and research fields you care about. We email a reminder two weeks
-          before a matching economics conference CFP deadline. Double opt-in, one-click unsubscribe,
-          no account required.
+          Follow one institution and one research field. We email a reminder two weeks before a
+          matching economics conference CFP deadline. Double opt-in, one-click unsubscribe, no
+          account required.
         </p>
       </header>
 
