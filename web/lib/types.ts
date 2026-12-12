@@ -334,6 +334,8 @@ export type Suggestion = {
   label: string;
   sublabel: string;
   href: string;
+  /** Conference editions only: the edition year, kept apart from the series name. */
+  year?: number;
 };
 
 /** One edition inside a series hub payload. */

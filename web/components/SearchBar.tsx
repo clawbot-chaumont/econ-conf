@@ -356,7 +356,12 @@ export function SearchBar() {
                   <span className="w-20 shrink-0 font-mono text-[10px] uppercase tracking-wider text-terracotta">
                     {TYPE_LABEL[suggestion.type]}
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-ink">{suggestion.label}</span>
+                  <span className="min-w-0 flex-1 truncate text-ink">
+                    {suggestion.label}
+                    {suggestion.type === "conference" && suggestion.year ? (
+                      <span className="ml-1.5 font-mono text-xs text-muted">{suggestion.year}</span>
+                    ) : null}
+                  </span>
                   {suggestion.sublabel &&
                   suggestion.sublabel !== "JEL" &&
                   suggestion.sublabel !== "Author" &&

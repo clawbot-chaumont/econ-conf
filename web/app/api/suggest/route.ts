@@ -35,20 +35,25 @@ const MODE_TYPES: Record<Exclude<Mode, "all">, EntityRow["entity_type"][]> = {
   author: ["author"],
 };
 
-function normalizeConferenceLabel(label: string): string {
-  // mv labels are "<name> <year> <year>"; collapse the duplicated trailing year.
-  const match = label.match(/^(.*?)\s+(\d{4})\s+\2$/);
-  return match ? `${match[1]} ${match[2]}` : label;
-}
-
 function displayLabel(row: EntityRow): string {
   if (row.entity_type === "author") {
     // Author keys are stored lowercased; capitalise the first letter of each word
     // without touching the rest so diacritics survive (e.g. "schönenberger").
     return row.label.replace(/(^|[\s'\-.])(\p{L})/gu, (_, lead: string, ch: string) => lead + ch.toUpperCase());
   }
-  if (row.entity_type === "conference") return normalizeConferenceLabel(row.label);
   return row.label;
+}
+
+/**
+ * Conference mv labels are "<series name> <year>", optionally repeated when the
+ * stored name also ends with the year. Split the year off so the UI can render
+ * the series name as the label and the year as the sublabel, regardless of
+ * whether the stored name still carries it.
+ */
+function conferenceParts(label: string): { label: string; year?: number } {
+  const match = label.match(/^(.*?)\s+(\d{4})(?:\s+\2)?$/);
+  if (!match) return { label };
+  return { label: match[1].trim(), year: Number(match[2]) };
 }
 
 function hrefFor(row: EntityRow, slugById: Map<string, string>): string {
@@ -155,12 +160,14 @@ export async function GET(request: Request) {
     const key = `${row.entity_type}:${row.entity_id}`;
     if (seen.has(key)) continue;
     seen.add(key);
+    const conference = row.entity_type === "conference" ? conferenceParts(row.label) : null;
     suggestions.push({
       type: row.entity_type,
       id: row.entity_id,
-      label: displayLabel(row),
+      label: conference ? conference.label : displayLabel(row),
       sublabel: row.entity_type === "conference" ? "Conference" : row.sublabel,
       href: hrefFor(row, slugById),
+      ...(conference?.year ? { year: conference.year } : {}),
     });
     if (suggestions.length >= limit) break;
   }

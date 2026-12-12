@@ -22,8 +22,8 @@ export function trimWords(text: string, maxChars = 155): string {
 
 /**
  * Drop a trailing 4-digit year (optionally parenthesised) from a name, so a
- * title that already embeds its year ("… Cavalcade North America 2026") does
- * not become "… 2026 2026" when the edition year is appended. Requires leading
+ * series name that still embeds its edition year does not render as
+ * "… 2026 2026" when the year is shown alongside the edition. Requires leading
  * whitespace so acronyms and numbers that merely end in digits are untouched.
  */
 export function stripTrailingYear(name: string): string {
