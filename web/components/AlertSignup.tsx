@@ -263,7 +263,7 @@ export function AlertSignup({
                 : "border-stone-line bg-paper text-muted hover:border-accent"
             }`}
           >
-            <span className="font-mono font-medium">{option.code}</span>
+            <span className="font-mono font-semibold">{option.code}</span>
             {option.name ? <span className="max-w-[10rem] truncate">{option.name}</span> : null}
           </button>
         );

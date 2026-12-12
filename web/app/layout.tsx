@@ -10,16 +10,22 @@ import { DEFAULT_OG_IMAGES, DEFAULT_OG_IMAGE_URL } from "@/lib/metadata";
 import { siteUrl } from "@/lib/urls";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+// Static 400/600 instances instead of the ~83 KB variable file: only these two
+// serif weights are used (regular headings incl. the LCP <h1>, and semibold for
+// the "EconWIP" wordmark). Keeps the LCP font small and on the critical path.
 const serif = Source_Serif_4({
   subsets: ["latin"],
+  weight: ["400", "600"],
   variable: "--font-source-serif",
   display: "swap",
 });
 const mono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "600"],
   variable: "--font-plex-mono",
   display: "swap",
+  // Mono is never above the fold / LCP — keep it off the preload critical path.
+  preload: false,
 });
 
 // Favicons are provided as metadata files via Next's file conventions:
