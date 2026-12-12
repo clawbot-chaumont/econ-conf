@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
 import { pct, plural } from "@/lib/format";
-import { createJelNamer, isJelCode, normalizeJel } from "@/lib/jel";
+import { createJelNamer, isJelCode, normalizeJel, trimJelDescriptions } from "@/lib/jel";
 import { getJelDescriptions, getDeadlines, getJelBaseline, getJelPaperFacets, getJelInstitutions, getJelPapers } from "@/lib/data";
 import { rpcRowsOrThrow } from "@/lib/db";
 import type {
@@ -507,7 +507,10 @@ export default async function JelPage({
         initialPapers={papers}
         initialFacets={facetData}
         initialParams={papersInitialParams}
-        descriptions={descriptions}
+        descriptions={trimJelDescriptions(
+          descriptions,
+          papers.flatMap((p) => p.jel_codes ?? []),
+        )}
         total={totalPapers}
         basePath={papersBasePath}
         showConference

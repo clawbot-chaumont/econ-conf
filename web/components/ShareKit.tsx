@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import posthog from "posthog-js";
+import { capture } from "@/lib/analytics";
 import type { ConferenceWrapped } from "@/lib/types";
 
 /** Describe the card for the preview img's alt text (accessibility only). */
@@ -40,7 +40,7 @@ export function ShareKit({ data, cardUrl }: { data: ConferenceWrapped; cardUrl: 
       document.body.removeChild(link);
       URL.revokeObjectURL(objectUrl);
       setStatus("Downloaded");
-      posthog.capture("share_kit_download", { series: meta.series, year: meta.year });
+      capture("share_kit_download", { series: meta.series, year: meta.year });
     } catch {
       setStatus("Image not ready — try again shortly");
     }
@@ -57,7 +57,7 @@ export function ShareKit({ data, cardUrl }: { data: ConferenceWrapped; cardUrl: 
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
-    posthog.capture("share_kit_open", { series: meta.series, year: meta.year });
+    capture("share_kit_open", { series: meta.series, year: meta.year });
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = previous;

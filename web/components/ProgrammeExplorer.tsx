@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import posthog from "posthog-js";
+import { capture } from "@/lib/analytics";
 import type { PaperSearchRow } from "@/lib/types";
 import { plural } from "@/lib/format";
 import {
@@ -207,7 +207,7 @@ export function ProgrammeExplorer({
     if (filterReportSent.current === signature) return;
     const timer = setTimeout(() => {
       filterReportSent.current = signature;
-      posthog.capture("programme_filtered", {
+      capture("programme_filtered", {
         scope: scope.kind,
         query_length: params.q?.length ?? 0,
         filters: Object.keys(params).filter((key) => key !== "q"),

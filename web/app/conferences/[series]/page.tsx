@@ -10,7 +10,7 @@ import {
   getEditionPaperFacets,
   getEditionPapersCounts,
 } from "@/lib/data";
-import { createJelNamer } from "@/lib/jel";
+import { createJelNamer, trimJelDescriptions } from "@/lib/jel";
 import { canonicalUrl } from "@/lib/urls";
 import { DEFAULT_OG_IMAGES } from "@/lib/metadata";
 import { ogImage } from "@/lib/og";
@@ -301,7 +301,10 @@ export default async function SeriesHubPage({
             scope={{ kind: "conference", editionId: selected.edition_id }}
             initialPapers={papers}
             initialFacets={facetData}
-            descriptions={descriptions}
+            descriptions={trimJelDescriptions(
+              descriptions,
+              papers.flatMap((p) => p.jel_codes ?? []),
+            )}
             total={selectedPapersTotal}
             basePath={`/conferences/${row.slug}`}
             showConference={false}

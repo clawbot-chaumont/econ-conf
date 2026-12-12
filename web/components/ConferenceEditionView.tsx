@@ -6,7 +6,7 @@ import { supabase } from "@/lib/supabase";
 import { rowsOrThrow } from "@/lib/db";
 import { fmtDate, fmtDateRange } from "@/lib/format";
 import { editionLifecycle } from "@/lib/edition-status";
-import { createJelNamer } from "@/lib/jel";
+import { createJelNamer, trimJelDescriptions } from "@/lib/jel";
 import {
   getConferenceEdition,
   getConferencePapers,
@@ -139,13 +139,17 @@ async function EditionProgramme({
   basePath: string;
 }) {
   const papers = (await getConferencePapers(editionId)) as PaperSearchRow[];
+  const visibleDescriptions = trimJelDescriptions(
+    descriptions,
+    papers.flatMap((p) => p.jel_codes ?? []),
+  );
   return (
     <ProgrammeExplorer
       scope={{ kind: "conference", editionId }}
       initialPapers={papers}
       initialFacets={facets}
       initialParams={initialParams}
-      descriptions={descriptions}
+      descriptions={visibleDescriptions}
       total={total}
       basePath={basePath}
       showConference={false}

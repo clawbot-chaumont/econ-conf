@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import posthog from "posthog-js";
+import { capture } from "@/lib/analytics";
 import { functionsHeaders, functionsUrl } from "@/lib/urls";
 
 type Status = { kind: "idle" | "loading" | "error" } | { kind: "sent"; email: string };
@@ -73,14 +73,14 @@ export function AlertSubscribeBar({
         }),
       });
       if (!response.ok) throw new Error(`Request failed (${response.status})`);
-      posthog.capture("alert_signup_submitted", {
+      capture("alert_signup_submitted", {
         variant,
         jels: !isInstitution && jelLetter ? 1 : 0,
         institutions: isInstitution && institutionId ? 1 : 0,
       });
       setStatus({ kind: "sent", email: clean });
     } catch {
-      posthog.capture("alert_signup_failed", { variant });
+      capture("alert_signup_failed", { variant });
       setStatus({ kind: "error" });
     }
   }

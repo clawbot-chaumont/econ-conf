@@ -54,6 +54,39 @@ export function createJelNamer(
   return (code: string) => names.get(code.trim().toUpperCase()) ?? null;
 }
 
+/**
+ * Trim the full JEL description table down to the rows relevant to a set of
+ * codes, for shipping to client components. The taxonomy is only ~679 rows but
+ * serialises to ~110 KB of props on every programme page; a conference's visible
+ * papers typically touch <50 codes, so sending the whole dictionary dominates the
+ * page HTML. We keep a row when its code is one of `codes`, or is a prefix
+ * (ancestor) of one of them — `createJelNamer` derives level-1/level-2 names from
+ * a leaf row's description, so keeping the relevant leaves is enough. Codes not
+ * retained simply render without a tooltip name (the sheet already falls back to
+ * the raw code), so nothing breaks.
+ */
+export function trimJelDescriptions(
+  rows: { code: string; description: string }[],
+  codes: Iterable<string>,
+): { code: string; description: string }[] {
+  const wanted = new Set<string>();
+  for (const raw of codes) {
+    const code = raw?.toUpperCase().trim();
+    if (!code) continue;
+    wanted.add(code);
+    for (let length = 1; length < code.length; length += 1) wanted.add(code.slice(0, length));
+  }
+  if (!wanted.size) return [];
+  return rows.filter((row) => {
+    const code = row.code.toUpperCase().trim();
+    if (wanted.has(code)) return true;
+    // Keep ancestor rows too (a needed code that is a prefix of this leaf).
+    for (let length = 1; length < code.length; length += 1) {
+      if (wanted.has(code.slice(0, length))) return true;
+    }
+    return false;
+  });
+}
 
 export type JelExplanationRow = { code: string; name: string | null };
 

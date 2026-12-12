@@ -3,8 +3,9 @@ import posthog from "posthog-js";
 let initialised = false;
 
 /**
- * Initialises PostHog once on the client: product analytics, web analytics
- * (pageviews/pageleaves) and session replay. No-ops when the key is absent so
+ * Initialises PostHog once on the client: product analytics and web analytics
+ * (pageviews/pageleaves). Session replay is explicitly disabled so the rrweb
+ * recorder (~135 KB) is never bundled or loaded. No-ops when the key is absent so
  * local/preview builds without analytics keep working.
  */
 export function initPostHog() {
@@ -23,6 +24,9 @@ export function initPostHog() {
     person_profiles: "identified_only",
     capture_pageview: false,
     capture_pageleave: true,
+    // Session replay off: keeps the heavy rrweb recorder out of the bundle.
+    disable_session_recording: true,
+    enable_recording_console_log: false,
     // Headless/QA browsers are normal traffic for this site.
     opt_out_useragent_filter: true,
   });

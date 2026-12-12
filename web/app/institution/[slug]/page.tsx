@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
 import { pct, plural } from "@/lib/format";
 import { CountryFlag } from "@/components/CountryFlag";
-import { createJelNamer } from "@/lib/jel";
+import { createJelNamer, trimJelDescriptions } from "@/lib/jel";
 import {
   getInstitutionPage,
   getInstitutionPageBundle,
@@ -464,7 +464,10 @@ export default async function InstitutionPage({
         initialPapers={papers}
         initialFacets={facetData}
         initialParams={papersInitialParams}
-        descriptions={descriptions}
+        descriptions={trimJelDescriptions(
+          descriptions,
+          papers.flatMap((p) => p.jel_codes ?? []),
+        )}
         total={paperTotal}
         basePath={papersBasePath}
         showConference
