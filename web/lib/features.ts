@@ -1,6 +1,5 @@
 /**
- * Feature flag: email alerts / newsletter signups are not integrated yet.
- * While false, all alert CTAs, the reminder form and the Remind-me column are
- * hidden, but the /alerts route stays in place for when it ships.
+ * Feature flag: email alerts (institutions + Level-1 JEL fields). When enabled,
+ * the /alerts page and inline capture widgets are live. Double opt-in via Resend.
  */
-export const ALERTS_ENABLED = false;
+export const ALERTS_ENABLED = true;

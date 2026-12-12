@@ -26,8 +26,15 @@ type Subscriber = {
   id: string;
   email: string;
   token: string;
-  subscribed_confs: string[] | null;
-  subscribed_jels: string[] | null;
+  institution_ids: string[] | null;
+  jel_letters: string[] | null;
+};
+
+type Signal = {
+  edition_id: string;
+  series_id: string;
+  institution_ids: string[] | null;
+  jel_letters: string[] | null;
 };
 
 function authorised(req: Request): boolean {
@@ -62,7 +69,7 @@ Deno.serve(async (req) => {
 
   const { data: subscribers, error: subscriberError } = await sb
     .from("subscribers")
-    .select("id, email, token, subscribed_confs, subscribed_jels")
+    .select("id, email, token, institution_ids, jel_letters")
     .eq("status", "confirmed")
     .limit(50_000);
   if (subscriberError) return json({ error: "subscribers_failed" }, 500, origin);
@@ -77,21 +84,29 @@ Deno.serve(async (req) => {
     jelCodes: string[];
   }[] = [];
 
+  // Relevance signals: for each target edition, the institutions that published
+  // in the series' latest published edition and the Level-1 JEL letters present
+  // there. Matched against each subscriber's followed institutions/letters.
+  const { data: signals, error: signalError } = await sb.rpc("get_alert_signals", {
+    p_target_date: target,
+  });
+  if (signalError) return json({ error: "signals_failed" }, 500, origin);
+  const signalByEdition = new Map<string, Signal>(
+    ((signals ?? []) as Signal[]).map((row) => [row.edition_id, row]),
+  );
+
   for (const edition of editions as Edition[]) {
-    const { data: jelRows } = await sb
-      .from("mv_conference_jel_profile")
-      .select("jel_level2, papers")
-      .eq("edition_id", edition.edition_id)
-      .order("papers", { ascending: false })
-      .limit(3);
-    const jelCodes = (jelRows ?? []).map((row) => row.jel_level2).filter(Boolean);
+    const signal = signalByEdition.get(edition.edition_id);
+    const instSet = new Set(signal?.institution_ids ?? []);
+    const jelSet = new Set(signal?.jel_letters ?? []);
+    const jelCodes = [...jelSet];
 
     for (const recipient of subscribers as Subscriber[]) {
-      const confs = recipient.subscribed_confs ?? [];
-      const jels = recipient.subscribed_jels ?? [];
-      const confMatch = confs.includes(edition.series_id);
-      const jelMatch = jels.length > 0 && jelCodes.some((code) => jels.includes(code));
-      if (confMatch || jelMatch) {
+      const followedInstitutions = recipient.institution_ids ?? [];
+      const followedLetters = recipient.jel_letters ?? [];
+      const instMatch = followedInstitutions.some((id) => instSet.has(id));
+      const jelMatch = followedLetters.some((letter) => jelSet.has(letter));
+      if (instMatch || jelMatch) {
         emailsToSend.push({ recipient, edition, jelCodes });
       }
     }

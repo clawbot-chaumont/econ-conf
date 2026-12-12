@@ -75,7 +75,7 @@ export function siteOrganization(origin: string): Node {
     name: "Economics Work in Progress",
     alternateName: "Econ WIP",
     url: origin,
-    logo: `${origin}/icon.svg`,
+    logo: `${origin}/icon.png`,
   };
 }
 

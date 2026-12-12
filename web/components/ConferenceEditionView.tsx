@@ -512,9 +512,11 @@ export async function renderConferenceEdition({
 
       {ALERTS_ENABLED ? (
         <section className="border-l-[3px] border-terracotta bg-terracotta-soft/50 px-5 py-4">
-          <h2 className="text-base text-ink">Follow {series.name}</h2>
-          <p className="mt-1 text-sm text-muted">Get a 14-day reminder before each CFP deadline for this series.</p>
-          <Link href={`/alerts?series=${encodeURIComponent(edition.series_id)}`} className="mt-2 inline-block text-sm text-navy hover:underline">
+          <h2 className="text-base text-ink">Follow the fields you care about</h2>
+          <p className="mt-1 text-sm text-muted">
+            Get a 14-day reminder before each CFP deadline for the institutions and JEL fields you follow.
+          </p>
+          <Link href="/alerts" className="mt-2 inline-block text-sm text-navy hover:underline">
             Set up alerts →
           </Link>
         </section>

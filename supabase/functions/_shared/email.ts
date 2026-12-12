@@ -20,10 +20,33 @@ export function emailConfigured(): boolean {
   return Boolean(Deno.env.get("RESEND_API_KEY") && Deno.env.get("EMAIL_FROM"));
 }
 
+/**
+ * True when there is no Resend key but we are clearly not in production (the
+ * public site points at localhost, or `DEV_EMAIL_MODE=1`). In that case we log
+ * the email instead of failing, so the double-opt-in flow is testable locally.
+ */
+function devEmailMode(): boolean {
+  if (Deno.env.get("DEV_EMAIL_MODE") === "1") return true;
+  const site = (Deno.env.get("PUBLIC_SITE_URL") ?? "").toLowerCase();
+  return site.includes("localhost") || site.includes("127.0.0.1");
+}
+
+/** Log-only stand-in used when Resend is not configured in local dev. */
+function logEmail(email: Email): void {
+  const link = email.text?.match(/https?:\/\/\S+/)?.[0] ?? "";
+  console.info(
+    `[dev-email] to=${email.to} subject="${email.subject}"` + (link ? ` link=${link}` : ""),
+  );
+}
+
 export async function sendEmail(email: Email): Promise<void> {
   const key = Deno.env.get("RESEND_API_KEY");
   const from = Deno.env.get("EMAIL_FROM");
   if (!key || !from) {
+    if (devEmailMode()) {
+      logEmail(email);
+      return;
+    }
     throw new Error("RESEND_API_KEY and EMAIL_FROM are not configured");
   }
   const response = await fetch(`${RESEND_ENDPOINT}/emails`, {
@@ -47,6 +70,10 @@ export async function sendEmailBatch(emails: Email[]): Promise<void> {
   const key = Deno.env.get("RESEND_API_KEY");
   const from = Deno.env.get("EMAIL_FROM");
   if (!key || !from) {
+    if (devEmailMode()) {
+      for (const email of emails) logEmail(email);
+      return;
+    }
     throw new Error("RESEND_API_KEY and EMAIL_FROM are not configured");
   }
   // Resend accepts up to 100 messages per batch call.

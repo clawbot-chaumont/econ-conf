@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
 import { pct, plural } from "@/lib/format";
 import { createJelNamer, isJelCode, normalizeJel } from "@/lib/jel";
-import { getJelDescriptions, getDeadlines, getJelBaseline, getJelPaperFacets, getJelInstitutions } from "@/lib/data";
+import { getJelDescriptions, getDeadlines, getJelBaseline, getJelPaperFacets, getJelInstitutions, getJelLetters } from "@/lib/data";
 import { rpcRowsOrThrow } from "@/lib/db";
 import type {
   JelConferenceRow,
@@ -29,6 +29,8 @@ import { resolveJelSlug, getJelSlugNamer } from "@/lib/slugs";
 import { jelSlug, truncatePhrase } from "@/lib/slug";
 import { getInstitutionSlugIndex, buildProgrammeSlugs } from "@/lib/entitySlugs";
 import { JsonLd, graph } from "@/components/JsonLd";
+import { AlertSignup } from "@/components/AlertSignup";
+import { ALERTS_ENABLED } from "@/lib/features";
 import { breadcrumbList, dataset, isJelIndexable, itemList, jelDefinedTerm } from "@/lib/seo";
 import { institutionShortLabel } from "@/lib/institution";
 
@@ -415,6 +417,17 @@ export default async function JelPage({
           ))}
         </dl>
       </header>
+
+      {ALERTS_ENABLED && pathCode.length === 1 ? (
+        <AlertSignup
+          strip
+          showHeading={false}
+          compactLabel={`${pathCode}${level1Name ? ` · ${level1Name}` : ""}`}
+          defaultJelLetters={[pathCode]}
+          jelLetters={await getJelLetters()}
+          sourcePage={`/jel/${resolved.slug}`}
+        />
+      ) : null}
 
       {canDrill ? (
         <section>

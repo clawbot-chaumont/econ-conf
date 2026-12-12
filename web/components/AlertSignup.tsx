@@ -1,171 +1,359 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import posthog from "posthog-js";
 import { functionsHeaders, functionsUrl } from "@/lib/urls";
-import type { InstitutionOption, JelOption } from "@/lib/types";
+import type { InstitutionOption } from "@/lib/types";
 
 type Status = { kind: "idle" | "loading" | "ok" | "error"; message?: string };
+type PickedInstitution = { id: string; name: string };
 
-const NO_CODES: string[] = [];
-const NO_OPTIONS: never[] = [];
-const MAX_JELS = 3;
-const MAX_CONF_CHIPS = 4;
+const NO_IDS: string[] = [];
+const NO_LETTERS: { code: string; name: string }[] = [];
 
-/** Coerce any JEL-like string into a 2-letter level-2 code (e.g. "E52" -> "E5"). */
-function toLevel2(value: string): string | null {
-  const upper = value.trim().toUpperCase();
-  if (!/^[A-Z]\d?/.test(upper)) return null;
-  return upper.slice(0, 2);
-}
-
-function normalizeJels(values: string[]): string[] {
+/** Normalise any JEL-like input to distinct single uppercase letters A–Z. */
+function normalizeLetters(values: string[]): string[] {
   const seen = new Set<string>();
   for (const value of values) {
-    const code = toLevel2(value);
-    if (code) seen.add(code);
-    if (seen.size >= MAX_JELS) break;
+    const letter = value.trim().toUpperCase().slice(0, 1);
+    if (/^[A-Z]$/.test(letter)) seen.add(letter);
   }
   return [...seen];
 }
 
+const CANCEL = { kind: "idle" as const };
+
+type ManageSnapshot = {
+  email_masked: string;
+  verified: boolean;
+  unsubscribed: boolean;
+  jel_letters: string[];
+  institutions: PickedInstitution[];
+};
+
 export function AlertSignup({
   id,
   emailId,
-  defaultConfs = NO_CODES,
-  defaultConfsLabel,
-  defaultJels = NO_CODES,
-  defaultInstitutionId,
-  defaultInstitutionName,
-  jelOptions = NO_OPTIONS,
-  institutionOptions = NO_OPTIONS,
+  defaultJelLetters = NO_IDS,
+  defaultInstitutionIds = NO_IDS,
+  defaultInstitutionNames,
+  jelLetters = NO_LETTERS,
   compact = false,
   strip = false,
   showHeading = true,
+  sourcePage,
+  manageToken,
+  compactLabel,
+  onDone,
 }: {
   id?: string;
   /** Optional id applied to the email input (so callers can focus it). */
   emailId?: string;
-  defaultConfs?: string[];
-  /** Human-readable label for the prefilled conference(s), e.g. "ASSA 2026". */
-  defaultConfsLabel?: string;
-  defaultJels?: string[];
-  defaultInstitutionId?: string;
-  defaultInstitutionName?: string;
-  jelOptions?: JelOption[];
-  institutionOptions?: InstitutionOption[];
+  /** Pre-selected Level-1 JEL letters (e.g. ["G"]). */
+  defaultJelLetters?: string[];
+  /** Pre-selected institution ids (e.g. from an institution page). */
+  defaultInstitutionIds?: string[];
+  /** Display names for the pre-selected institutions, parallel to the ids. */
+  defaultInstitutionNames?: PickedInstitution[];
+  /** The 20 Level-1 letters with names, rendered as a pill grid. */
+  jelLetters?: { code: string; name: string }[];
   compact?: boolean;
-  /** Render as a single horizontal row (email + JEL + submit) for the landing page. */
+  /** Render as a single horizontal row (email + submit) for inline capture. */
   strip?: boolean;
   showHeading?: boolean;
+  /** Path recorded with the signup for attribution (defaults to location). */
+  sourcePage?: string;
+  /** When set, the component runs in preference-management mode for this token. */
+  manageToken?: string;
+  /** Optional label shown in strip mode describing the pre-selection. */
+  compactLabel?: string;
+  /** Called after a successful signup (inline widgets use it to show a link). */
+  onDone?: () => void;
 }) {
-  const confsValue = useMemo(() => [...new Set(defaultConfs)].join(", "), [defaultConfs]);
-  const jelsValue = useMemo(() => normalizeJels(defaultJels).join(","), [defaultJels]);
+  const initialLetters = useMemo(() => normalizeLetters(defaultJelLetters), [defaultJelLetters]);
+  const initialInstitutions = useMemo<PickedInstitution[]>(() => {
+    const names = new Map((defaultInstitutionNames ?? []).map((item) => [item.id, item.name]));
+    return defaultInstitutionIds.map((id) => ({ id, name: names.get(id) ?? id }));
+  }, [defaultInstitutionIds, defaultInstitutionNames]);
+
   const [email, setEmail] = useState("");
-  const [confs, setConfs] = useState(confsValue);
-  const [selectedJels, setSelectedJels] = useState<string[]>(() => normalizeJels(defaultJels));
-  const [institutionId, setInstitutionId] = useState(defaultInstitutionId ?? "");
-  const [institutionName, setInstitutionName] = useState(defaultInstitutionName ?? "");
-  const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const [letters, setLetters] = useState<string[]>(initialLetters);
+  const [picked, setPicked] = useState<PickedInstitution[]>(initialInstitutions);
+  const [status, setStatus] = useState<Status>(CANCEL);
+  const [done, setDone] = useState(false);
+
+  // Institution search picker.
+  const [query, setQuery] = useState("");
+  const [results, setResults] = useState<InstitutionOption[]>([]);
+  const [searching, setSearching] = useState(false);
+  const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Manage mode: load the current snapshot on mount.
+  const [snapshot, setSnapshot] = useState<ManageSnapshot | null>(null);
+  const [loadedManage, setLoadedManage] = useState(false);
 
   useEffect(() => {
-    setConfs(confsValue);
-  }, [confsValue]);
+    setLetters(initialLetters);
+    setPicked(initialInstitutions);
+  }, [initialLetters, initialInstitutions]);
 
   useEffect(() => {
-    setSelectedJels(normalizeJels(jelsValue ? jelsValue.split(",") : NO_CODES));
-  }, [jelsValue]);
+    if (!manageToken || loadedManage) return;
+    setStatus({ kind: "loading", message: "Loading your preferences…" });
+    fetch(`${functionsUrl("alerts-preferences")}?token=${encodeURIComponent(manageToken)}`, {
+      headers: functionsHeaders(),
+      cache: "no-store",
+    })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Could not load preferences.");
+        const data = (await response.json()) as ManageSnapshot;
+        setSnapshot(data);
+        setLetters(normalizeLetters(data.jel_letters));
+        setPicked(data.institutions ?? []);
+        setStatus(CANCEL);
+      })
+      .catch((error: unknown) =>
+        setStatus({ kind: "error", message: error instanceof Error ? error.message : "Load failed." }),
+      )
+      .finally(() => setLoadedManage(true));
+  }, [manageToken, loadedManage]);
 
-  useEffect(() => {
-    setInstitutionId(defaultInstitutionId ?? "");
-    setInstitutionName(defaultInstitutionName ?? "");
-  }, [defaultInstitutionId, defaultInstitutionName]);
+  function toggleLetter(code: string) {
+    setLetters((current) =>
+      current.includes(code) ? current.filter((value) => value !== code) : [...current, code],
+    );
+  }
 
-  const jelByCode = useMemo(
-    () => new Map(jelOptions.map((option) => [option.code, option])),
-    [jelOptions],
+  function addInstitution(option: InstitutionOption) {
+    setPicked((current) =>
+      current.some((item) => item.id === option.id) ? current : [...current, { id: option.id, name: option.name }],
+    );
+    setQuery("");
+    setResults([]);
+  }
+
+  function removeInstitution(id: string) {
+    setPicked((current) => current.filter((item) => item.id !== id));
+  }
+
+  function runSearch(value: string) {
+    setQuery(value);
+    if (searchTimer.current) clearTimeout(searchTimer.current);
+    const trimmed = value.trim();
+    if (trimmed.length < 2) {
+      setResults([]);
+      setSearching(false);
+      return;
+    }
+    setSearching(true);
+    searchTimer.current = setTimeout(() => {
+      fetch(`/api/suggest?mode=institution&q=${encodeURIComponent(trimmed)}&limit=8`)
+        .then((response) => (response.ok ? response.json() : { suggestions: [] }))
+        .then((data: { suggestions?: { id: string; label: string }[] }) => {
+          setResults((data.suggestions ?? []).map((row) => ({ id: row.id, name: row.label })));
+        })
+        .catch(() => setResults([]))
+        .finally(() => setSearching(false));
+    }, 220);
+  }
+
+  const letterByName = useMemo(
+    () => new Map(jelLetters.map((item) => [item.code, item.name])),
+    [jelLetters],
   );
-  const availableJels = jelOptions.filter((option) => !selectedJels.includes(option.code));
-
-  const confChips = confs
-    .split(/[,;\s]+/)
-    .map((value) => value.trim())
-    .filter(Boolean);
-
-  const nameForJel = (code: string) => jelByCode.get(code)?.name ?? null;
-
-  function addJel(code: string) {
-    if (!code || selectedJels.includes(code) || selectedJels.length >= MAX_JELS) return;
-    setSelectedJels((current) => [...current, code]);
-  }
-
-  function removeJel(code: string) {
-    setSelectedJels((current) => current.filter((value) => value !== code));
-  }
-
-  function addConf(code: string) {
-    if (!code) return;
-    const list = confs.split(/[,;\s]+/).map((value) => value.trim()).filter(Boolean);
-    if (list.includes(code)) return;
-    setConfs([...list, code].join(", "));
-  }
-
-  function removeConf(code: string) {
-    const list = confs
-      .split(/[,;\s]+/)
-      .map((value) => value.trim())
-      .filter((value) => value && value !== code);
-    setConfs(list.join(", "));
-  }
-
-  function chooseInstitution(value: string) {
-    setInstitutionId(value);
-    setInstitutionName(institutionOptions.find((option) => option.id === value)?.name ?? "");
-  }
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const website = String(form.get("website") ?? "");
+    const jelLettersPayload = normalizeLetters(letters);
+    const institutionIds = picked.map((item) => item.id);
+
+    if (jelLettersPayload.length === 0 && institutionIds.length === 0) {
+      setStatus({ kind: "error", message: "Choose at least one JEL field or institution." });
+      return;
+    }
+
+    if (manageToken) {
+      setStatus({ kind: "loading", message: "Saving…" });
+      try {
+        const response = await fetch(functionsUrl("alerts-preferences"), {
+          method: "PATCH",
+          headers: functionsHeaders(),
+          body: JSON.stringify({ token: manageToken, jel_letters: jelLettersPayload, institution_ids: institutionIds }),
+        });
+        if (!response.ok) {
+          const body = await response.json().catch(() => ({}));
+          throw new Error(body.error ?? `Request failed (${response.status})`);
+        }
+        setStatus({ kind: "ok", message: "Preferences saved." });
+      } catch (error) {
+        setStatus({ kind: "error", message: error instanceof Error ? error.message : "Something went wrong." });
+      }
+      return;
+    }
+
     if (!email.trim()) {
       setStatus({ kind: "error", message: "Enter an email address." });
       return;
     }
     setStatus({ kind: "loading", message: "Sending confirmation…" });
     try {
-      const form = new FormData(event.currentTarget);
-      const website = String(form.get("website") ?? "");
       const response = await fetch(functionsUrl("subscribe-alert"), {
         method: "POST",
         headers: functionsHeaders(),
         body: JSON.stringify({
           email: email.trim(),
-          confs: confs.split(/[,;\s]+/).map((value) => value.trim()).filter(Boolean),
-          jels: selectedJels,
-          institution_id: institutionId || null,
+          jel_letters: jelLettersPayload,
+          institution_ids: institutionIds,
+          source_page: sourcePage ?? (typeof window !== "undefined" ? window.location.pathname : null),
           website,
         }),
       });
       if (!response.ok) {
         const body = await response.json().catch(() => ({}));
-        throw new Error(body.error ?? `Request failed (${response.status})`);
+        const message =
+          body.error === "no_selection"
+            ? "Choose at least one JEL field or institution."
+            : body.error ?? `Request failed (${response.status})`;
+        throw new Error(message);
       }
+      setDone(true);
       setStatus({ kind: "ok", message: "Check your inbox and click the confirmation link." });
       posthog.capture("alert_signup_submitted", {
         variant: strip ? "strip" : "card",
-        jels: selectedJels.length,
-        conferences: confs.split(/[,;\s]+/).filter(Boolean).length,
-        has_institution: Boolean(institutionId),
+        jels: jelLettersPayload.length,
+        institutions: institutionIds.length,
       });
+      onDone?.();
     } catch (error) {
       posthog.capture("alert_signup_failed", {
         variant: strip ? "strip" : "card",
         error: error instanceof Error ? error.message : "unknown",
       });
-      setStatus({
-        kind: "error",
-        message: error instanceof Error ? error.message : "Something went wrong.",
-      });
+      setStatus({ kind: "error", message: error instanceof Error ? error.message : "Something went wrong." });
     }
   }
+
+  async function unsubscribe() {
+    if (!manageToken) return;
+    setStatus({ kind: "loading", message: "Unsubscribing…" });
+    try {
+      const response = await fetch(functionsUrl("alerts-preferences"), {
+        method: "PATCH",
+        headers: functionsHeaders(),
+        body: JSON.stringify({ token: manageToken, unsubscribe: true }),
+      });
+      if (!response.ok) throw new Error("Could not unsubscribe.");
+      setStatus({ kind: "ok", message: "You have been unsubscribed." });
+      setSnapshot((current) => (current ? { ...current, unsubscribed: true } : current));
+    } catch (error) {
+      setStatus({ kind: "error", message: error instanceof Error ? error.message : "Something went wrong." });
+    }
+  }
+
+  const selectableLetters = jelLetters.length
+    ? jelLetters
+    : Array.from({ length: 26 }, (_, i) => ({ code: String.fromCharCode(65 + i), name: "" }));
+
+  const letterPills = (
+    <div className="flex flex-wrap gap-1.5" role="group" aria-label="JEL fields">
+      {selectableLetters.map((option) => {
+        const active = letters.includes(option.code);
+        return (
+          <button
+            key={option.code}
+            type="button"
+            aria-pressed={active}
+            title={letterByName.get(option.code) ?? option.code}
+            onClick={() => toggleLetter(option.code)}
+            className={`inline-flex items-baseline gap-1 rounded-full border px-2 py-1 text-[11px] transition ${
+              active
+                ? "border-accent bg-accent-soft text-navy"
+                : "border-stone-line bg-paper text-muted hover:border-accent"
+            }`}
+          >
+            <span className="font-mono font-medium">{option.code}</span>
+            {option.name ? <span className="max-w-[10rem] truncate">{option.name}</span> : null}
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  const institutionPicker = (
+    <div className="text-xs text-muted">
+      <span>Institutions</span>
+      {picked.length ? (
+        <div className="mt-1.5 flex flex-wrap gap-1.5">
+          {picked.map((item) => (
+            <span
+              key={item.id}
+              className="inline-flex items-center gap-1 rounded-full border border-teal/30 bg-teal-soft py-0.5 pl-2 pr-1 text-teal"
+            >
+              <span className="text-[11px]">{item.name}</span>
+              <button
+                type="button"
+                onClick={() => removeInstitution(item.id)}
+                aria-label={`Remove ${item.name}`}
+                className="text-teal/70 hover:text-terracotta"
+              >
+                ×
+              </button>
+            </span>
+          ))}
+        </div>
+      ) : null}
+      <div className="relative mt-1.5">
+        <input
+          type="text"
+          value={query}
+          onChange={(event) => runSearch(event.target.value)}
+          placeholder="Search institutions (e.g. LSE, MIT)…"
+          aria-label="Search institutions"
+          className="w-full rounded border border-stone-line bg-paper px-2.5 py-2 text-sm text-ink outline-none placeholder:text-slate-400 focus:border-accent"
+        />
+        {results.length ? (
+          <ul className="absolute z-20 mt-1 max-h-56 w-full overflow-auto rounded border border-stone-line bg-paper py-1 shadow-lg">
+            {results.map((option) => (
+              <li key={option.id}>
+                <button
+                  type="button"
+                  onClick={() => addInstitution(option)}
+                  className="block w-full px-3 py-1.5 text-left text-sm text-ink hover:bg-shelf"
+                >
+                  {option.name}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : searching ? (
+          <p className="mt-1 text-[11px] text-muted">Searching…</p>
+        ) : null}
+      </div>
+    </div>
+  );
+
+  const honeypot = <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />;
+
+  const customizeLink =
+    done && !manageToken ? (
+      <p className="text-xs text-teal">
+        Want more fields or institutions?{" "}
+        <Link href="/alerts" className="text-navy underline">
+          Customize your alerts →
+        </Link>
+      </p>
+    ) : null;
+
+  const manageBanner =
+    manageToken && snapshot ? (
+      <div className="rounded-lg border border-stone-line bg-shelf px-3 py-2 text-xs text-muted">
+        Managing alerts for <span className="font-medium text-ink">{snapshot.email_masked}</span>
+        {snapshot.verified ? " (confirmed)" : " (pending confirmation)"}.
+      </div>
+    ) : null;
 
   if (strip) {
     return (
@@ -176,14 +364,14 @@ export function AlertSignup({
       >
         <div className="min-w-0">
           <p className="text-sm font-medium text-ink">
-            Never miss a submission window
-            {defaultConfsLabel ? (
+            Get email alerts
+            {compactLabel ? (
               <span className="ml-1.5 rounded-full bg-terracotta-soft px-2 py-0.5 text-[11px] font-normal text-terracotta">
-                {defaultConfsLabel}
+                {compactLabel}
               </span>
             ) : null}
           </p>
-          <p className="text-xs text-muted">14-day CFP reminders for your JEL fields. Double opt-in.</p>
+          <p className="text-xs text-muted">Double opt-in, one-click unsubscribe.</p>
           {status.message ? (
             <p
               role="status"
@@ -205,25 +393,6 @@ export function AlertSignup({
             placeholder="you@university.edu"
             className="w-full rounded-lg border border-stone-line bg-paper px-3 py-2 text-sm outline-none placeholder:text-slate-400 focus:border-accent sm:w-56"
           />
-          {availableJels.length ? (
-            <select
-              value=""
-              aria-label="Add a JEL field"
-              onChange={(event) => addJel(event.target.value)}
-              className="w-full rounded-lg border border-stone-line bg-paper px-2.5 py-2 text-sm text-ink outline-none focus:border-accent sm:w-48"
-            >
-              <option value="">
-                {selectedJels.length
-                  ? `JEL fields (${selectedJels.join(", ")})`
-                  : "JEL fields…"}
-              </option>
-              {availableJels.map((option) => (
-                <option key={option.code} value={option.code}>
-                  {option.code} — {option.name}
-                </option>
-              ))}
-            </select>
-          ) : null}
           <button
             disabled={status.kind === "loading"}
             className="whitespace-nowrap rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-accent-strong disabled:opacity-60"
@@ -231,7 +400,8 @@ export function AlertSignup({
             {status.kind === "loading" ? "…" : "Get alerts"}
           </button>
         </div>
-        <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+        {customizeLink}
+        {honeypot}
       </form>
     );
   }
@@ -245,152 +415,59 @@ export function AlertSignup({
       {showHeading ? (
         <>
           <p className="font-serif text-base text-ink">
-            Never miss a submission window
+            {manageToken ? "Your alert preferences" : "Never miss a submission window"}
           </p>
           <p className="mt-1 text-sm text-muted">
-            Get 14-day CFP reminders for your JEL fields. Double opt-in, one-click unsubscribe.
+            Follow institutions and Level-1 JEL fields. We email a reminder two weeks before a
+            matching CFP deadline. Double opt-in, one-click unsubscribe.
           </p>
         </>
       ) : null}
 
-      {defaultConfsLabel && confChips.length ? (
-        <div className="mt-3 flex flex-wrap items-center gap-1.5 rounded-lg border border-terracotta-soft bg-terracotta-soft px-2.5 py-2 text-xs text-terracotta">
-          <span className="h-1.5 w-1.5 rounded-full bg-terracotta" aria-hidden />
-          <span>
-            Reminding you about <span className="font-semibold">{defaultConfsLabel}</span>
-          </span>
-          <button
-            type="button"
-            onClick={() => setConfs("")}
-            className="ml-auto rounded-full underline-offset-2 hover:underline"
-          >
-            remove
-          </button>
-        </div>
-      ) : null}
+      {manageBanner}
 
-      <div className="mt-3 grid gap-2">
-        <input
-          type="email"
-          aria-label="Email address"
-          required
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          placeholder="you@university.edu"
-          className="rounded border border-stone-line bg-paper px-3 py-2 text-sm outline-none placeholder:text-slate-400 focus:border-accent"
-        />
-
-        {institutionOptions.length ? (
-          <label className="flex flex-col gap-1 text-xs text-muted">
-            Institution
-            <select
-              value={institutionId}
-              onChange={(event) => chooseInstitution(event.target.value)}
-              className="rounded border border-stone-line bg-paper px-2.5 py-2 text-sm text-ink outline-none focus:border-accent"
-            >
-              <option value="">No institution</option>
-              {defaultInstitutionId &&
-              defaultInstitutionId !== institutionId &&
-              defaultInstitutionName ? (
-                <option value={defaultInstitutionId}>{defaultInstitutionName}</option>
-              ) : null}
-              {institutionOptions.map((option) => (
-                <option key={option.id} value={option.id}>
-                  {option.name}
-                </option>
-              ))}
-            </select>
-          </label>
+      <div className="mt-3 grid gap-3">
+        {!manageToken ? (
+          <input
+            type="email"
+            aria-label="Email address"
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="you@university.edu"
+            className="rounded border border-stone-line bg-paper px-3 py-2 text-sm outline-none placeholder:text-slate-400 focus:border-accent"
+          />
         ) : null}
+
+        {institutionPicker}
 
         <div className="text-xs text-muted">
           <div className="flex items-center justify-between gap-2">
-            <span>JEL fields {compact ? "" : "(max 3)"}</span>
-            <span className="metric text-[11px]">
-              {selectedJels.length}/{MAX_JELS}
-            </span>
+            <span>JEL fields</span>
+            {letters.length ? <span className="metric text-[11px]">{letters.length} selected</span> : null}
           </div>
-          {selectedJels.length ? (
-            <div className="mt-1.5 flex flex-wrap gap-1.5">
-              {selectedJels.map((code) => (
-                <span
-                  key={code}
-                  className="inline-flex items-center gap-1 rounded-full border border-accent-soft bg-accent-soft py-0.5 pl-2 pr-1"
-                >
-                  <span className="font-mono text-[11px] text-navy">{code}</span>
-                  {nameForJel(code) ? (
-                    <span className="text-[11px] text-navy">{nameForJel(code)}</span>
-                  ) : null}
-                  <button
-                    type="button"
-                    onClick={() => removeJel(code)}
-                    aria-label={`Remove ${code}`}
-                    className="text-navy/70 hover:text-terracotta"
-                  >
-                    ×
-                  </button>
-                </span>
-              ))}
-            </div>
-          ) : null}
-          {selectedJels.length < MAX_JELS && availableJels.length ? (
-            <select
-              value=""
-              aria-label="Add a JEL field"
-              onChange={(event) => addJel(event.target.value)}
-              className="mt-1.5 w-full rounded border border-stone-line bg-paper px-2.5 py-2 text-sm text-ink outline-none focus:border-accent"
-            >
-              <option value="">Add a JEL field…</option>
-              {availableJels.map((option) => (
-                <option key={option.code} value={option.code}>
-                  {option.code} — {option.name}
-                </option>
-              ))}
-            </select>
-          ) : null}
+          <div className="mt-1.5">{letterPills}</div>
         </div>
-
-        {!defaultConfsLabel && confChips.length ? (
-          <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted">
-            <span>Conferences:</span>
-            {confChips.slice(0, MAX_CONF_CHIPS).map((code) => (
-              <span
-                key={code}
-                className="rounded-full border border-terracotta-soft bg-terracotta-soft px-2 py-0.5 font-mono text-[11px] text-terracotta"
-              >
-                {code}
-                <button
-                  type="button"
-                  onClick={() => removeConf(code)}
-                  aria-label={`Remove ${code}`}
-                  className="ml-1.5 text-terracotta/70 hover:text-terracotta"
-                >
-                  ×
-                </button>
-              </span>
-            ))}
-            {confChips.length > MAX_CONF_CHIPS ? (
-              <span>+{confChips.length - MAX_CONF_CHIPS} more</span>
-            ) : null}
-            <button
-              type="button"
-              onClick={() => setConfs("")}
-              className="rounded-full border border-stone-line px-1.5 py-0.5 text-[11px] hover:border-terracotta hover:text-terracotta"
-            >
-              clear
-            </button>
-          </div>
-        ) : null}
 
         <button
           disabled={status.kind === "loading"}
           className="rounded bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-accent-strong disabled:opacity-60"
         >
-          {status.kind === "loading" ? "…" : "Get alerts"}
+          {status.kind === "loading" ? "…" : manageToken ? "Save preferences" : "Get alerts"}
         </button>
+
+        {manageToken ? (
+          <button
+            type="button"
+            onClick={unsubscribe}
+            className="justify-self-start text-xs text-muted underline-offset-2 hover:text-terracotta hover:underline"
+          >
+            Unsubscribe from all alerts
+          </button>
+        ) : null}
       </div>
 
-      <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+      {customizeLink}
 
       {status.message ? (
         <p
@@ -401,6 +478,8 @@ export function AlertSignup({
           {status.message}
         </p>
       ) : null}
+
+      {honeypot}
     </form>
   );
 }

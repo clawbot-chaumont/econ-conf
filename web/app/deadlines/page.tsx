@@ -9,6 +9,8 @@ import { breadcrumbList, webSite, siteOrganization } from "@/lib/seo";
 import { JsonLd, graph } from "@/components/JsonLd";
 import { DeadlineTable } from "@/components/DeadlineTable";
 import { PageHeader, PageFooter, SectionHead } from "@/components/ui";
+import { AlertSignup } from "@/components/AlertSignup";
+import { ALERTS_ENABLED } from "@/lib/features";
 
 export const revalidate = 600;
 
@@ -106,6 +108,10 @@ export default async function DeadlinesPage() {
         title={`Conference deadlines ${YEAR}`}
         description={tldr}
       />
+
+      {ALERTS_ENABLED ? (
+        <AlertSignup strip showHeading={false} sourcePage="/deadlines" />
+      ) : null}
 
       <section>
         <SectionHead title="Open calls by field" meta={`${open.length} open · ${YEAR} cycle`} />

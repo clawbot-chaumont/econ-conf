@@ -24,6 +24,7 @@ import { ProgrammeExplorer } from "@/components/ProgrammeExplorer";
 import { Breadcrumb, Button, Kicker, PageFooter, StatRibbon, selectClass } from "@/components/ui";
 import { ogImage } from "@/lib/og";
 import { ALERTS_ENABLED } from "@/lib/features";
+import { AlertSignup } from "@/components/AlertSignup";
 import { canonicalUrl, institutionPath, siteUrl } from "@/lib/urls";
 import { JsonLd, graph } from "@/components/JsonLd";
 import { breadcrumbList, institutionOrganization, isInstitutionIndexable, itemList, trimWords } from "@/lib/seo";
@@ -478,16 +479,18 @@ export default async function InstitutionPage({
       {ALERTS_ENABLED ? (
         <section className="border-l-[3px] border-terracotta bg-terracotta-soft/50 px-5 py-4">
           <h2 className="font-serif text-base text-ink">Follow {inst.canonical_name}</h2>
-          <p className="mt-1 text-sm text-muted">
+          <p className="mt-1 mb-3 text-sm text-muted">
             Get a 14-day reminder before each CFP deadline for conferences where this institution
             publishes.
           </p>
-          <Link
-            href={`/alerts?institution=${encodeURIComponent(inst.institution_id)}`}
-            className="mt-2 inline-block text-sm text-navy hover:underline"
-          >
-            Set up alerts →
-          </Link>
+          <AlertSignup
+            strip
+            showHeading={false}
+            compactLabel={inst.canonical_name}
+            defaultInstitutionIds={[inst.institution_id]}
+            defaultInstitutionNames={[{ id: inst.institution_id, name: inst.canonical_name }]}
+            sourcePage={`/institution/${slug}`}
+          />
         </section>
       ) : null}
     </div>

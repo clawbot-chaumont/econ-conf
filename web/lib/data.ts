@@ -214,6 +214,28 @@ export const getJelLevel2Options = cache(jelLevel2OptionsData);
 export const getInstitutionOptions = cache(institutionOptionsData);
 
 /**
+ * The 20 top-level JEL categories (single letters A–Z) with their names, for the
+ * alert JEL pill grid. Derived from the taxonomy so names always match the pages.
+ */
+const jelLettersData = unstable_cache(
+  async (): Promise<{ code: string; name: string }[]> => {
+    const descriptions = await jelDescriptionsData();
+    const nameFor = createJelNamer(descriptions);
+    const letters: { code: string; name: string }[] = [];
+    for (let i = 0; i < 26; i += 1) {
+      const code = String.fromCharCode(65 + i);
+      const name = nameFor(code);
+      if (name) letters.push({ code, name });
+    }
+    return letters;
+  },
+  ["jel-letters"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["jel"] },
+);
+
+export const getJelLetters = cache(jelLettersData);
+
+/**
  * Complete filter options for the Papers section. Each loader aggregates the
  * full distinct set of institutions / editions / JEL codes across every paper in
  * the scope via a `get_*_paper_facets` RPC (SQL DISTINCT/GROUP BY — never the

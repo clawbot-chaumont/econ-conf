@@ -41,7 +41,7 @@ Deno.serve(async (req) => {
   const sb = adminClient();
   const { data: subscriber, error } = await sb
     .from("subscribers")
-    .select("id, email, status, token_expires_at")
+    .select("id, email, status, token_expires_at, manage_token")
     .eq("token", token)
     .maybeSingle();
   if (error) return errorPage("Lookup failed", origin, 500);
@@ -59,6 +59,10 @@ Deno.serve(async (req) => {
     return redirect("/unsubscribed", origin);
   }
 
+  // Confirm. Ensure a stable manage_token exists so the redirect can open the
+  // preferences editor at /alerts?token=<manage_token>.
+  const manageToken =
+    subscriber.manage_token ?? `mg_${crypto.randomUUID().replaceAll("-", "")}`;
   const wasConfirmed = subscriber.status === "confirmed";
   const { error: updateError } = await sb
     .from("subscribers")
@@ -66,6 +70,7 @@ Deno.serve(async (req) => {
       status: "confirmed",
       confirmed_at: new Date().toISOString(),
       unsubscribed_at: null,
+      manage_token: manageToken,
     })
     .eq("id", subscriber.id);
   if (updateError) return errorPage("Could not confirm", origin, 500);
@@ -73,13 +78,15 @@ Deno.serve(async (req) => {
   if (!wasConfirmed) {
     const site = publicSiteUrl();
     const unsubUrl = `${Deno.env.get("SUPABASE_URL")}/functions/v1/manage-alert?action=unsubscribe&token=${encodeURIComponent(token)}`;
+    const prefsUrl = `${site}/alerts?token=${encodeURIComponent(manageToken)}`;
     try {
       await sendEmail({
         to: subscriber.email,
-        subject: "You're subscribed to EconConf deadline alerts",
-        html: `<h2>Welcome to EconConf alerts</h2>
+        subject: "You're subscribed to EconWIP alerts",
+        html: `<h2>Welcome to EconWIP alerts</h2>
           <p>You will receive a reminder two weeks before the submission deadline
-          of conferences you follow.</p>
+          of conferences where your followed institutions or JEL fields appear.</p>
+          <p><a href="${prefsUrl}">Edit your preferences</a> any time.</p>
           <p>Three places to start:</p>
           <ul>
             <li><a href="${site}/">Browse the latest conferences and papers</a></li>
@@ -87,7 +94,7 @@ Deno.serve(async (req) => {
             <li><a href="${site}/institutions">Compare institutions</a></li>
           </ul>
           <p style="color:#666;font-size:12px"><a href="${unsubUrl}">Unsubscribe</a></p>`,
-        text: `Welcome to EconConf alerts.\nBrowse: ${site}/\nJEL: ${site}/jel\nInstitutions: ${site}/institutions\nUnsubscribe: ${unsubUrl}`,
+        text: `Welcome to EconWIP alerts.\nPreferences: ${prefsUrl}\nBrowse: ${site}/\nJEL: ${site}/jel\nInstitutions: ${site}/institutions\nUnsubscribe: ${unsubUrl}`,
         headers: { "List-Unsubscribe": `<${unsubUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
       });
     } catch (emailError) {
@@ -95,5 +102,5 @@ Deno.serve(async (req) => {
     }
   }
 
-  return redirect("/confirmed", origin);
+  return redirect(`/alerts?token=${encodeURIComponent(manageToken)}&verified=1`, origin);
 });

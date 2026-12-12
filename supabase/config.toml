@@ -11,6 +11,9 @@ verify_jwt = false
 [functions.send-deadline-reminders]
 verify_jwt = false
 
+[functions.alerts-preferences]
+verify_jwt = false
+
 [functions.submit-correction]
 verify_jwt = false
 

@@ -8,23 +8,23 @@ import { escapeHtml, sendEmail, verifyTurnstile } from "../_shared/email.ts";
 
 type Body = {
   email?: string;
-  confs?: string[];
-  jels?: string[];
-  institution_id?: string | null;
+  jel_letters?: string[];
+  institution_ids?: string[];
+  source_page?: string | null;
   turnstile_token?: string;
   website?: string; // honeypot: must stay empty
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function newToken(): string {
+function newToken(prefix = "rg_"): string {
   const bytes = new Uint8Array(32);
   crypto.getRandomValues(bytes);
   const b64 = btoa(String.fromCharCode(...bytes))
     .replaceAll("+", "-")
     .replaceAll("/", "_")
     .replaceAll("=", "");
-  return `rg_${b64}`;
+  return `${prefix}${b64}`;
 }
 
 function stringList(value: unknown, max = 50): string[] {
@@ -32,6 +32,27 @@ function stringList(value: unknown, max = 50): string[] {
   return [...new Set(value.filter((v) => typeof v === "string").map((v) => v.trim()))]
     .filter((v) => v.length > 0 && v.length <= 100)
     .slice(0, max);
+}
+
+/** Keep only A–Z single letters, uppercased and de-duplicated. */
+function letterList(value: unknown): string[] {
+  return stringList(value, 26)
+    .map((code) => code.toUpperCase())
+    .filter((code) => /^[A-Z]$/.test(code));
+}
+
+/** Validate requested institution ids against the public institution table. */
+async function validInstitutionIds(
+  sb: ReturnType<typeof adminClient>,
+  ids: string[],
+): Promise<string[]> {
+  if (!ids.length) return [];
+  const { data } = await sb
+    .from("institution")
+    .select("institution_id")
+    .in("institution_id", ids);
+  const known = new Set((data ?? []).map((row) => row.institution_id));
+  return ids.filter((id) => known.has(id));
 }
 
 Deno.serve(async (req) => {
@@ -74,58 +95,55 @@ Deno.serve(async (req) => {
     return json({ error: "rate_limited", retry_after: 60 }, 429, origin);
   }
 
-  const confs = stringList(body.confs);
-  const jels = stringList(body.jels, 3).map((code) => code.trim().toUpperCase().slice(0, 2));
-  const token = newToken();
+  const jelLetters = letterList(body.jel_letters);
+  const requestedInstitutions = stringList(body.institution_ids, 100);
+  const sourcePage = (body.source_page ?? "").trim().slice(0, 200) || null;
 
-  // Validate an optional institution against the public institution table.
-  let institutionId: string | null = null;
-  let institutionName: string | null = null;
-  const requestedInstitution = (body.institution_id ?? "").trim();
-  if (requestedInstitution) {
-    const { data: inst } = await sb
-      .from("institution")
-      .select("institution_id, canonical_name")
-      .eq("institution_id", requestedInstitution)
-      .maybeSingle();
-    if (inst) {
-      institutionId = inst.institution_id;
-      institutionName = inst.canonical_name;
-    }
+  const institutionIds = await validInstitutionIds(sb, requestedInstitutions);
+  if (jelLetters.length === 0 && institutionIds.length === 0) {
+    return json({ error: "no_selection" }, 400, origin);
   }
+
+  const token = newToken("rg_");
 
   const { data: existing, error: lookupError } = await sb
     .from("subscribers")
-    .select("id, status")
+    .select("id, status, manage_token")
     .ilike("email", email)
     .maybeSingle();
   if (lookupError) return json({ error: "lookup_failed" }, 500, origin);
 
+  let manageToken: string;
   if (existing) {
+    // Replace-on-resubmit: the submitted set becomes the subscription. Keep an
+    // existing confirmed status (editing prefs shouldn't force re-confirmation)
+    // and a stable manage_token so previously-emailed links keep working.
+    manageToken = existing.manage_token ?? newToken("mg_");
     const { error } = await sb
       .from("subscribers")
       .update({
         status: existing.status === "confirmed" ? "confirmed" : "pending",
         token,
-        subscribed_confs: confs,
-        subscribed_jels: jels,
-        institution_id: institutionId,
-        institution_name: institutionName,
-        notify_new_year: true,
-        unsubscribed_at: null,
         token_expires_at: new Date(Date.now() + 30 * 86400000).toISOString(),
+        jel_letters: jelLetters,
+        institution_ids: institutionIds,
+        source_page: sourcePage,
+        manage_token: manageToken,
+        unsubscribed_at: null,
       })
       .eq("id", existing.id);
     if (error) return json({ error: "update_failed" }, 500, origin);
   } else {
+    manageToken = newToken("mg_");
     const { error } = await sb.from("subscribers").insert({
       email,
       status: "pending",
       token,
-      subscribed_confs: confs,
-      subscribed_jels: jels,
-      institution_id: institutionId,
-      institution_name: institutionName,
+      token_expires_at: new Date(Date.now() + 30 * 86400000).toISOString(),
+      jel_letters: jelLetters,
+      institution_ids: institutionIds,
+      source_page: sourcePage,
+      manage_token: manageToken,
     });
     if (error) return json({ error: "insert_failed" }, 500, origin);
   }
@@ -135,10 +153,19 @@ Deno.serve(async (req) => {
   const unsubUrl =
     `${functionUrl("manage-alert")}?action=unsubscribe&token=${encodeURIComponent(token)}`;
   const site = publicSiteUrl();
+
+  // Human-readable summary of the chosen institutions for the email.
+  let institutionNames: string[] = [];
+  if (institutionIds.length) {
+    const { data } = await sb
+      .from("institution")
+      .select("canonical_name")
+      .in("institution_id", institutionIds);
+    institutionNames = (data ?? []).map((row) => row.canonical_name as string);
+  }
   const prefs = [
-    institutionName ? `Institution: ${escapeHtml(institutionName)}` : null,
-    confs.length ? `Conferences: ${confs.map(escapeHtml).join(", ")}` : "Conferences: all",
-    jels.length ? `JEL codes: ${jels.map(escapeHtml).join(", ")}` : "JEL codes: all",
+    institutionNames.length ? `Institutions: ${institutionNames.map(escapeHtml).join(", ")}` : null,
+    jelLetters.length ? `JEL fields: ${jelLetters.map(escapeHtml).join(", ")}` : null,
   ]
     .filter(Boolean)
     .join("<br>");
@@ -146,13 +173,14 @@ Deno.serve(async (req) => {
   try {
     await sendEmail({
       to: email,
-      subject: "Confirm your EconConf deadline alerts",
-      html: `<p>Please confirm you want deadline reminders from ${site || "EconConf"}.</p>
+      subject: "Confirm your EconWIP alerts",
+      html: `<p>Please confirm you want email alerts from ${site || "EconWIP"}.</p>
         <p><a href="${confirmUrl}" style="background:#1a5fb4;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none">Confirm subscription</a></p>
         <p>${prefs}</p>
+        <p>You can edit your preferences any time after confirming.</p>
         <p style="color:#666;font-size:12px">If you did not request this, ignore the email.
         <a href="${unsubUrl}">Unsubscribe</a>.</p>`,
-      text: `Confirm your EconConf alerts: ${confirmUrl}\nUnsubscribe: ${unsubUrl}`,
+      text: `Confirm your EconWIP alerts: ${confirmUrl}\nUnsubscribe: ${unsubUrl}`,
       headers: { "List-Unsubscribe": `<${unsubUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
     });
   } catch (error) {
