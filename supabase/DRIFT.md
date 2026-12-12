@@ -182,3 +182,19 @@ it blew the statement timeout and aborted the export.
 
 Apply `0068` live before the next Vercel build; it is backward compatible for
 the web layer only after the argument change lands (same commit).
+
+## `0070_get_paper_authors_detail_robust` (applied live 2026-12-12)
+
+`get_paper_authors_detail` — the lazy author→institution enrichment the
+programme sheet loads per visible window — was raising
+`22023 cannot extract elements from a scalar` on every call. Two causes:
+
+- 0063's plain-SQL body joined `mv_edition_paper_rows` without `LATERAL`, so
+  `jsonb_array_elements(r.authors_detail)` received the whole row set;
+- even with `LATERAL`, an author row with `institutions: null` (an unaffiliated
+  author, common in AEA) fed `jsonb_array_elements` a scalar.
+
+`0070` restores `LATERAL` and guards both `authors_detail` and each author's
+`institutions` with a jsonb `CASE … '[]'::jsonb`, sorting a non-numeric
+`position` last. Signature / return / grants unchanged. Applied live together
+with `0068`; AEA 2026 now returns slugs for all 200 lazy-detail papers.
