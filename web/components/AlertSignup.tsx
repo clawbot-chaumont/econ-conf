@@ -415,11 +415,10 @@ export function AlertSignup({
       {showHeading ? (
         <>
           <p className="font-serif text-base text-ink">
-            {manageToken ? "Your alert preferences" : "Never miss a submission window"}
+            {manageToken ? "Your alert preferences" : "See where your peers are presenting, and what they’re working on."}
           </p>
           <p className="mt-1 text-sm text-muted">
-            Follow one institution and one Level-1 JEL field. We email a reminder two weeks before a
-            matching CFP deadline. Double opt-in, one-click unsubscribe.
+            Follow your peers' research at your institution and in your JEL field. We’ll send you a digest of their latest conference appearances along with relevant CFP deadlines. Double opt-in, one-click unsubscribe.
           </p>
         </>
       ) : null}
