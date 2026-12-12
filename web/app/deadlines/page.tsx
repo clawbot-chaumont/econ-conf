@@ -14,9 +14,8 @@ import { ALERTS_ENABLED } from "@/lib/features";
 
 export const revalidate = 600;
 
-const YEAR = new Date().getUTCFullYear() + 1;
-
 export async function generateMetadata(): Promise<Metadata> {
+  const YEAR = new Date().getUTCFullYear() + 1;
   const open = await getDeadlines(null, false, 500);
   const total = open.length;
   const url = canonicalUrl("/deadlines");
@@ -38,6 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function DeadlinesPage() {
+  const YEAR = new Date().getUTCFullYear() + 1;
   const [open, closed, baseline, descriptions, seriesSlug, jelSlug] = await Promise.all([
     getDeadlines(null, false, 500),
     getDeadlines(null, true, 500),

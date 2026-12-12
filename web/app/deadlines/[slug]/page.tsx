@@ -16,8 +16,6 @@ import { fmtDate } from "@/lib/format";
 
 export const revalidate = 600;
 
-const YEAR = new Date().getUTCFullYear() + 1;
-
 function nextCallMonth(closed: { cfp_deadline: string | null }[]): string | null {
   const months = closed
     .map((row) => row.cfp_deadline)
@@ -37,6 +35,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const YEAR = new Date().getUTCFullYear() + 1;
   const row = await resolveJelSlug(slug);
   if (!row) return { title: "Deadlines not found", robots: { index: false } };
 
@@ -61,6 +60,7 @@ export async function generateMetadata({
 
 export default async function DeadlineFieldPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const YEAR = new Date().getUTCFullYear() + 1;
   const row = await resolveJelSlug(slug);
   if (!row) notFound();
 

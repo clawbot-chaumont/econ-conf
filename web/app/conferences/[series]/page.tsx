@@ -6,7 +6,7 @@ import {
   getSeriesHub,
   getJelDescriptions,
   getSeriesAggregates,
-  getConferencePapersFiltered,
+  getConferencePapers,
   getEditionPaperFacets,
   getEditionPapersCounts,
 } from "@/lib/data";
@@ -25,6 +25,7 @@ import { ProgrammeExplorer } from "@/components/ProgrammeExplorer";
 import { EditionSelector } from "@/components/EditionSelector";
 import { buildProgrammeSlugs } from "@/lib/entitySlugs";
 import { EMPTY_PAPER_FACETS } from "@/lib/paperScope";
+import type { PaperSearchRow } from "@/lib/types";
 
 // Series hubs change only when the pipeline publishes; freshness comes from
 // `POST /api/revalidate` (tag `series-pages`). A day-long ISR window avoids
@@ -139,8 +140,11 @@ export default async function SeriesHubPage({
   // to abort the build on this route). The hub payload itself still throws.
   const [papers, counts, facetData, aggregates] = await Promise.all([
     selected
-      ? getConferencePapersFiltered(selected.edition_id, null, null, null)
-      : Promise.resolve([]),
+      ? getConferencePapers(selected.edition_id).catch((err) => {
+          console.error("series hub: first-screen papers failed", err);
+          return [] as PaperSearchRow[];
+        })
+      : Promise.resolve([] as PaperSearchRow[]),
     getEditionPapersCounts(hub.editions.map((e) => e.edition_id)).catch((err) => {
       console.error("series hub: edition paper counts failed", err);
       return [] as { edition_id: string; papers: number }[];
