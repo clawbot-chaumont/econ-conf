@@ -1,11 +1,10 @@
 import { NextResponse } from "next/server";
 
 /**
- * Warm-up endpoint for a Vercel Cron (see web/vercel.json). Pinging the
- * highest-traffic routes keeps their serverless functions warm and refreshes
- * their CDN/ISR entries, so the first real visitor after idle isn't paying a
- * cold-start SSR. The heavy SEO routes are already prebuilt as SSG; this mainly
- * warms the on-demand API loader and the dynamic hubs.
+ * Warm-up endpoint for a Vercel Cron (see web/vercel.json, daily — Hobby plans
+ * allow at most one run per day). Pinging the highest-traffic routes refreshes
+ * their CDN/ISR entries each day. The heavy SEO routes are already prebuilt as
+ * SSG; this mainly keeps the on-demand API loader and dynamic hubs fresh.
  *
  * Returns 200 immediately; failed sub-requests are best-effort (warming is
  * never allowed to error the cron).
