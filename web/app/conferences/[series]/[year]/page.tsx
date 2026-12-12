@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { resolveSeriesSlug, getSeriesSlugIndex } from "@/lib/slugs";
-import { getSeriesHub } from "@/lib/data";
+import { getSeriesHub, getAllConferenceEditions } from "@/lib/data";
 import {
   renderConferenceEdition,
   conferenceEditionMetadata,
@@ -14,6 +14,28 @@ import {
  * (callable from the collector) or after this window elapses.
  */
 export const revalidate = 604800;
+
+/**
+ * Prebuild the latest edition of every series as static HTML (SSG) so the CDN
+ * answers the highest-traffic `/conferences/<slug>/<year>` pages without an
+ * origin render. Older editions are left to `dynamicParams` (on-demand ISR) to
+ * keep build-time database load bounded — prerendering all ~190 editions at
+ * once saturates the connection pool and trips statement timeouts.
+ */
+export async function generateStaticParams() {
+  const [editions, slugs] = await Promise.all([getAllConferenceEditions(), getSeriesSlugIndex()]);
+  const slugBySeries = new Map(slugs.map((row) => [row.series_id, row.slug]));
+  const latestYear = new Map<string, number>();
+  for (const row of editions) {
+    if (!slugBySeries.has(row.series_id)) continue;
+    latestYear.set(row.series_id, Math.max(latestYear.get(row.series_id) ?? 0, row.year));
+  }
+  const params: { series: string; year: string }[] = [];
+  for (const [seriesId, year] of latestYear) {
+    params.push({ series: slugBySeries.get(seriesId)!, year: String(year) });
+  }
+  return params;
+}
 
 // slug -> series row is stable; edition discovery reads the series hub once.
 async function resolveEdition(seriesSlug: string, yearStr: string) {

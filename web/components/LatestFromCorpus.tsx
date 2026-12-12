@@ -2,6 +2,7 @@ import Link from "next/link";
 import { fmtDate, pct, plural } from "@/lib/format";
 import type { TopInstitution } from "@/lib/types";
 import { getInstitutionSlugIndex } from "@/lib/entitySlugs";
+import { institutionSlug } from "@/lib/slug";
 import { institutionPath } from "@/lib/urls";
 import type { RankedBarRow } from "@/components/RankedBars";
 import { RankedList } from "@/components/RankedList";
@@ -69,7 +70,7 @@ export async function LatestFromCorpus({ cards }: { cards: CorpusCard[] }) {
             key: row.institution_id,
             label: row.canonical_name,
             country: row.country,
-            href: institutionPath(slugById.get(row.institution_id) ?? row.institution_id),
+            href: institutionPath(slugById.get(row.institution_id) ?? institutionSlug(row.canonical_name)),
             barValue: row.papers,
             rightLabel: `${row.papers.toLocaleString()} (${pct(row.share, 0)})`,
           }));

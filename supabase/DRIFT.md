@@ -124,3 +124,37 @@ Deploy prerequisites:
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY` stays only for Edge Function calls
   (`web/lib/urls.ts` `functionsHeaders`).
 - Redeploy the Edge Functions after changing `_shared/` (rate limiter + CORS).
+
+## `0062_entity_slugs` + `0063_paper_rpcs_with_slugs` (applied live 2026-12-12)
+
+Fixed the "every page slow" regression introduced by the entity-slug commit:
+pages were building the full ~24k-author / ~2k-institution slug index in JS on
+**every** request (React `cache()` is request-scoped, not the Data Cache).
+
+- `0062_entity_slugs`: adds `entity_slug_author` / `entity_slug_institution`
+  (persisted canonical slugs) + single-row `resolve_institution_slug`,
+  `resolve_author_slug`, and bulk `institution_slugs_for`, `author_slugs_for`.
+- `0063_paper_rpcs_with_slugs`: `get_edition_papers`, `get_edition_papers_compact`
+  and `get_paper_authors_detail` now enrich `authors_detail[].slug`,
+  `authors_detail[].institutions[].slug` and add `institution_slugs` (id→slug)
+  by joining the slug tables — so programme pages link canonical slugs with no
+  extra query and no internal-URL 308s.
+
+Slugs are computed in JS (`web/lib/slug.ts`, the single source of truth) and
+persisted by `make web-backfill-slugs`
+(`web/scripts/backfill_entity_slugs.ts`). **Run it after `refresh_analytics()`
+and before POSTing `/api/revalidate`** so new authors/institutions get their
+persisted slug and the Next cache picks it up. Until the first backfill runs,
+pages fall back to the deterministic base slug (no 404 window).
+
+## `0064_mv_jel_descriptions` (applied live 2026-12-12)
+
+`get_jel_descriptions()` ran `GROUP BY code, max(code_description)` over the
+~19k-row `v_current_paper_jel` — a VIEW whose `NOT EXISTS` anti-join forces a
+sequential scan of `paper_jel` (~1.9s/call). Under concurrent SSG prerender /
+cold-lambda fan-out this saturated the pool and tripped `statement timeout`
+(57014), and it made every JEL/edition page slow on cold cache.
+
+`0064` materialises the tiny distinct `code → description` set into
+`mv_jel_descriptions` (~679 rows, unique index) and repoints the function at it
+(1907ms → 0.4ms). Added to `refresh_analytics()` so it stays fresh.

@@ -76,6 +76,34 @@ export function ProgrammeExplorer({
   const latest = useRef(0);
   const scopeKeyString = scopeKey(scope);
 
+  const hasParams = (next: PaperScopeParams) =>
+    Boolean(next.q) || facets.some((facet) => Boolean(next[facet.param]));
+
+  // The server sends only the first screenful (initialPapers) so the page paints
+  // fast; when the full set is larger, hydrate the rest from the cached
+  // /api/papers loader in the background so pagination covers every row. Skipped
+  // when a filter is active — the filter load already returns the full set.
+  const hydrated = useRef(false);
+  const initialTotal = initialPapers.length ? Number(initialPapers[0].total) : total;
+  useEffect(() => {
+    if (hydrated.current) return;
+    hydrated.current = true;
+    if (hasParams(params)) return;
+    if (initialPapers.length >= initialTotal) return;
+    const request = latest.current + 1;
+    fetch(`/api/papers?scope=${encodeURIComponent(scopeKeyString)}`)
+      .then((response) =>
+        response.ok ? (response.json() as Promise<{ title: string; papers: PaperSearchRow[] }>) : null,
+      )
+      .then((response) => {
+        if (request === latest.current && response && response.papers.length) setPayload(response);
+      })
+      .catch(() => {
+        // First screenful stays visible; pagination just covers it.
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Abort in-flight loads on unmount.
   useEffect(() => () => void (latest.current += 1), []);
 

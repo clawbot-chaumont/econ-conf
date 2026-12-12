@@ -218,7 +218,9 @@ export type DeadlineRow = {
 export type PaperAuthorInstitutions = {
   name: string;
   position: number;
-  institutions: { id: string; name: string }[] | null;
+  /** Canonical author slug (from entity_slug_author via the RPC). */
+  slug?: string | null;
+  institutions: { id: string; name: string; slug?: string | null }[] | null;
 };
 
 export type PaperSearchRow = {
@@ -235,6 +237,8 @@ export type PaperSearchRow = {
   /** Optional: dropped from the programme payload to save bytes; the programme
    * UI never reads it (institution links come from authors_detail). */
   institution_ids?: string[] | null;
+  /** Canonical slugs for this row's institutions (from the paper RPCs). */
+  institution_slugs?: Record<string, string> | null;
   jel_codes: string[] | null;
   total: number;
   authors_detail?: PaperAuthorInstitutions[] | null;

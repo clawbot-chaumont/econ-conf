@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
 import { pct, plural } from "@/lib/format";
 import { createJelNamer, isJelCode, normalizeJel } from "@/lib/jel";
-import { getJelDescriptions, getDeadlines, getJelBaseline, getJelPaperFacets, getJelInstitutions, getJelLetters } from "@/lib/data";
+import { getJelDescriptions, getDeadlines, getJelBaseline, getJelPaperFacets, getJelInstitutions, getJelPapers } from "@/lib/data";
 import { rpcRowsOrThrow } from "@/lib/db";
 import type {
   JelConferenceRow,
@@ -26,10 +26,10 @@ import {
 import { ogImage } from "@/lib/og";
 import { canonicalUrl, institutionPath } from "@/lib/urls";
 import { resolveJelSlug, getJelSlugNamer } from "@/lib/slugs";
-import { jelSlug, truncatePhrase } from "@/lib/slug";
+import { jelSlug, truncatePhrase, institutionSlug } from "@/lib/slug";
 import { getInstitutionSlugIndex, buildProgrammeSlugs } from "@/lib/entitySlugs";
 import { JsonLd, graph } from "@/components/JsonLd";
-import { AlertSignup } from "@/components/AlertSignup";
+import { AlertSubscribeBar } from "@/components/AlertSubscribeBar";
 import { ALERTS_ENABLED } from "@/lib/features";
 import { breadcrumbList, dataset, isJelIndexable, itemList, jelDefinedTerm } from "@/lib/seo";
 import { institutionShortLabel } from "@/lib/institution";
@@ -152,30 +152,12 @@ export default async function JelPage({
   const conference = sp.conference?.trim() || null;
   const institutionFilter = sp.institution?.trim() || null;
   const paperQuery = sp.q?.trim() || null;
-  const searchPapers = async (offset: number, limit: number) =>
-    rpcRowsOrThrow<PaperSearchRow>(
-      "search_papers",
-      sb.rpc("search_papers", {
-        p_jel_codes: [selected],
-        p_edition_id: conference,
-        p_institution_id: institutionFilter,
-        p_q: paperQuery,
-        p_offset: offset,
-        p_limit: limit,
-      }),
-    );
-  // Load EVERY matching paper (search_papers caps a page at 500), so the shared
-  // Papers component paginates the full set 40 at a time exactly like the
-  // conference page instead of receiving one pre-sliced page.
-  const loadAllPapers = async (): Promise<PaperSearchRow[]> => {
-    const first = await searchPapers(0, 500);
-    const total = first.length ? Number(first[0].total) : 0;
-    if (first.length >= total || first.length < 500) return first;
-    const offsets: number[] = [];
-    for (let o = 500; o < total; o += 500) offsets.push(o);
-    const rest = await Promise.all(offsets.map((o) => searchPapers(o, 500)));
-    return rest.reduce<PaperSearchRow[]>((acc, page) => acc.concat(page), first);
-  };
+  // Load only the first screenful server-side (fast paint, small HTML). The
+  // full set is hydrated client-side by ProgrammeExplorer from the cached
+  // /api/papers loader, so a level-1 code no longer embeds every paper.
+  const FIRST_PAGE = 40;
+  const loadFirstPage = async (): Promise<PaperSearchRow[]> =>
+    getJelPapers(selected, conference, institutionFilter, paperQuery, 0, FIRST_PAGE);
 
   const [descriptions, subcodes, allConferencesRaw, allInstitutions, papers, facetData] =
     await Promise.all([
@@ -194,7 +176,7 @@ export default async function JelPage({
         "get_jel_institutions",
         sb.rpc("get_jel_institutions", { p_code: selected, p_limit: 500 }),
       ),
-      loadAllPapers(),
+      loadFirstPage(),
       // Every conference + institution with papers in this JEL code (SQL
       // distinct, not capped at 100), for the papers-section dropdowns.
       getJelPaperFacets(selected),
@@ -231,7 +213,7 @@ export default async function JelPage({
     country: row.country,
     value: row.papers,
     formattedValue: plural(row.papers, "paper"),
-    href: institutionPath(instSlugById.get(row.institution_id) ?? row.institution_id),
+    href: institutionPath(instSlugById.get(row.institution_id) ?? institutionSlug(row.canonical_name)),
     tooltip: `${row.canonical_name}${row.country ? ` (${row.country})` : ""} · ${row.papers.toLocaleString()} ${selected} papers`,
   }));
 
@@ -397,8 +379,8 @@ export default async function JelPage({
             { label: "Conferences", value: conferencesWithPapers.length, unit: "series" },
             {
               label: "Institutions",
-              value: jelInstitutions.length,
-              unit: jelInstitutions.length === 1 ? "institution" : "institutions",
+              value: allInstitutions.length,
+              unit: allInstitutions.length === 1 ? "institution" : "institutions",
             },
           ].map((cell, index) => (
             <div
@@ -417,17 +399,6 @@ export default async function JelPage({
           ))}
         </dl>
       </header>
-
-      {ALERTS_ENABLED && pathCode.length === 1 ? (
-        <AlertSignup
-          strip
-          showHeading={false}
-          compactLabel={`${pathCode}${level1Name ? ` · ${level1Name}` : ""}`}
-          defaultJelLetters={[pathCode]}
-          jelLetters={await getJelLetters()}
-          sourcePage={`/jel/${resolved.slug}`}
-        />
-      ) : null}
 
       {canDrill ? (
         <section>
@@ -520,6 +491,15 @@ export default async function JelPage({
             {selectedConference.name} {selectedConference.year} <span aria-hidden>×</span>
           </Link>
         </div>
+      ) : null}
+
+      {ALERTS_ENABLED && pathCode.length === 1 ? (
+        <AlertSubscribeBar
+          variant="topic"
+          label={`${pathCode}${selectedName ? ` · ${selectedName}` : ""}`}
+          jelLetter={pathCode}
+          sourcePage={`/jel/${resolved.slug}`}
+        />
       ) : null}
 
       <ProgrammeExplorer

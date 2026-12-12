@@ -4,16 +4,22 @@ import { useRouter } from "next/navigation";
 import { plural } from "@/lib/format";
 
 /**
- * Edition picker for the series hub programme. Selecting a year updates
- * `?year=<y>` so the server renders that edition's papers; the URL stays
- * shareable and the control works with JS disabled (native select fallback).
+ * Edition picker for the series hub programme. Selecting a year navigates to
+ * that edition's canonical page (`/conferences/<slug>/<year>`), which renders
+ * the edition programme through the same shared UI. Using a real, cacheable URL
+ * (instead of `?year=`) keeps the hub itself static/ISR — reading `?year=` on the
+ * server would force the whole hub to render dynamically and defeat the CDN
+ * cache. The URL stays shareable and the control works without JS.
  */
 export function EditionSelector({
   options,
   current,
+  basePath,
 }: {
   options: { year: number; papers: number }[];
   current: number;
+  /** Series hub path (e.g. `/conferences/pdfm`); the year is appended. */
+  basePath: string;
 }) {
   const router = useRouter();
 
@@ -22,8 +28,8 @@ export function EditionSelector({
       Edition
       <select
         value={String(current)}
-        onChange={(event) => router.replace(`?year=${event.target.value}`, { scroll: false })}
-        aria-label="Filter papers by edition"
+        onChange={(event) => router.push(`${basePath}/${event.target.value}`, { scroll: false })}
+        aria-label="View papers by edition"
         className="box-border h-10 rounded-md border border-stone-line bg-paper px-2.5 text-xs normal-case tracking-normal text-ink outline-none focus:border-navy"
       >
         {options.map((row) => (

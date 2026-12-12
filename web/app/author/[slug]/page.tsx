@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
+import { unstable_cache } from "next/cache";
 import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
 import { getJelDescriptions } from "@/lib/data";
@@ -17,9 +18,19 @@ import { breadcrumbList, isAuthorIndexable } from "@/lib/seo";
 
 export const revalidate = 600;
 
+// Author appearances are occurrence-level and effectively immutable between
+// ingestion runs; cache them so repeat loads (and bots) don't re-hit the RPC.
+const loadAppearancesCached = unstable_cache(
+  async (name: string): Promise<AuthorAppearance[]> => {
+    const { data } = await supabase().rpc("get_author_appearances", { p_name: name, p_limit: 200 });
+    return (data ?? []) as AuthorAppearance[];
+  },
+  ["author-appearances"],
+  { revalidate: 86400, tags: ["conference-pages"] },
+);
+
 async function loadAppearances(name: string): Promise<AuthorAppearance[]> {
-  const { data } = await supabase().rpc("get_author_appearances", { p_name: name, p_limit: 200 });
-  return (data ?? []) as AuthorAppearance[];
+  return loadAppearancesCached(name);
 }
 
 /**

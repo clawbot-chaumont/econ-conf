@@ -7,6 +7,7 @@ import { createJelNamer } from "@/lib/jel";
 import { getJelDescriptions } from "@/lib/data";
 import { canonicalUrl, institutionPath } from "@/lib/urls";
 import { getInstitutionSlugIndex } from "@/lib/entitySlugs";
+import { institutionSlug } from "@/lib/slug";
 import { breadcrumbList, dataset, itemList, jelDefinedTerm } from "@/lib/seo";
 import { JsonLd, graph } from "@/components/JsonLd";
 import { DeadlineTable } from "@/components/DeadlineTable";
@@ -188,7 +189,7 @@ export default async function DeadlineFieldPage({ params }: { params: Promise<{ 
             {institutions.slice(0, 15).map((inst) => (
               <Link
                 key={inst.institution_id}
-                href={institutionPath(instSlugById.get(inst.institution_id) ?? inst.institution_id)}
+                href={institutionPath(instSlugById.get(inst.institution_id) ?? institutionSlug(inst.canonical_name))}
                 className="rounded-full border border-stone-line bg-paper px-3 py-1 text-sm text-ink hover:border-navy hover:text-navy"
               >
                 {inst.canonical_name} <span className="text-muted tabular-nums">· {inst.papers}</span>

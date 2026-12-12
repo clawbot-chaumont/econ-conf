@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { unstable_cache } from "next/cache";
 import { supabase } from "@/lib/supabase";
 import { rowsOrThrow } from "@/lib/db";
 import { fmtDate, fmtDateRange } from "@/lib/format";
@@ -57,9 +58,12 @@ type EditionStats = {
   jel_profile: JelProfileRow[];
 };
 
-async function editionStats(editionId: string | null): Promise<EditionStats | null> {
-  if (!editionId) return null;
-  const sb = supabase();
+// Six Supabase reads for an edition that has no published programme yet. Cached
+// and tagged with `conference-pages` so it refreshes on revalidate — this path
+// is low-frequency but otherwise paid on every cold render of such an edition.
+const editionStatsData = unstable_cache(
+  async (editionId: string): Promise<EditionStats | null> => {
+    const sb = supabase();
   // `country` is not selected: the aggregate only carries it after migration
   // 0046, and a missing column makes PostgREST reject the whole read. Resolve it
   // from mv_institution_summary, which exists today.
@@ -101,6 +105,14 @@ async function editionStats(editionId: string | null): Promise<EditionStats | nu
     })),
     jel_profile: (jel ?? []) as JelProfileRow[],
   };
+  },
+  ["edition-stats"],
+  { revalidate: 600, tags: ["conference-pages"] },
+);
+
+async function editionStats(editionId: string | null): Promise<EditionStats | null> {
+  if (!editionId) return null;
+  return editionStatsData(editionId);
 }
 
 export const editionRevalidate = 600;
@@ -292,7 +304,8 @@ export async function renderConferenceEdition({
     breadcrumbList([
       { name: "Home", path: "/" },
       { name: "Conferences", path: "/conferences" },
-      { name: series.name, path: selfHref },
+      { name: series.name, path: seriesHref },
+      { name: `${seriesName} ${edition.year}`, path: selfHref },
     ]),
     ...(hasProgram
       ? [

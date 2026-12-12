@@ -6,6 +6,7 @@ import { getAllInstitutions } from "@/lib/data";
 import type { InstitutionSummary, SearchEntity } from "@/lib/types";
 import { institutionKind, kindLabel } from "@/lib/institution";
 import { getInstitutionSlugIndex } from "@/lib/entitySlugs";
+import { institutionSlug } from "@/lib/slug";
 import { CountryFlag } from "@/components/CountryFlag";
 import {
   Button,
@@ -250,7 +251,7 @@ export default async function InstitutionsPage({
                 <tr key={row.institution_id} className="hover:bg-row-hover">
                   <td className="px-4 py-3">
                     <Link
-                      href={institutionPath(slugById.get(row.institution_id) ?? row.institution_id)}
+                      href={institutionPath(slugById.get(row.institution_id) ?? institutionSlug(row.canonical_name))}
                       title={row.canonical_name}
                       className="font-serif text-[1.02rem] text-ink hover:text-navy"
                     >

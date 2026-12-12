@@ -2,7 +2,7 @@ BOOTSTRAP_PYTHON ?= python3
 VENV ?= .venv
 PYTHON ?= $(VENV)/bin/python
 
-.PHONY: install test lint build coverage check verify registry-check data-audit docs-check schema-check stage1-check stage2-check stage3-check stage3-run stage4-check export export-check app-check web analysis-eea analysis-efa analysis-aea normalize-candidates status-report db-migrate db-rebuild db-sync db-register stage1-load crawl-conftool crawl-all parse-conftool conftool-check crawl-cebra parse-cebra collect-nber parse-nber publishcheck parse-cepr crawl-paris parse-paris parse-gdre parse-acmfr parse-ecbarc parse-mprc parse-rcfs parse-gfa parse-pdfm parse-res classify-dry-run classify classify-inferred classify-rerun collect-aea parse-aea serve serve-build serve-check db-export-postgres clean
+.PHONY: install test lint build coverage check verify registry-check data-audit docs-check schema-check stage1-check stage2-check stage3-check stage3-run stage4-check export export-check app-check web analysis-eea analysis-efa analysis-aea normalize-candidates status-report db-migrate db-rebuild db-sync db-register stage1-load crawl-conftool crawl-all parse-conftool conftool-check crawl-cebra parse-cebra collect-nber parse-nber publishcheck parse-cepr crawl-paris parse-paris parse-gdre parse-acmfr parse-ecbarc parse-mprc parse-rcfs parse-gfa parse-pdfm parse-res classify-dry-run classify classify-inferred classify-rerun collect-aea parse-aea serve serve-build serve-check db-export-postgres clean web-backfill-slugs
 
 install:
 	@test -x $(PYTHON) || $(BOOTSTRAP_PYTHON) -m venv $(VENV)
@@ -89,6 +89,13 @@ app-check:
 
 web:
 	cd web && npm run dev
+
+# Recompute canonical author/institution slugs (lib/slug.ts) and persist them
+# into entity_slug_author / entity_slug_institution. Run after refresh_analytics()
+# and before POSTing /api/revalidate, so pages read slugs with one indexed lookup
+# instead of rebuilding the full index per request. Requires Supabase service key.
+web-backfill-slugs:
+	node --env-file=web/.env.local web/scripts/backfill_entity_slugs.ts
 
 # Read-only analysis figure (requires the `analysis` extra).
 analysis-eea:

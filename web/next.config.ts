@@ -29,6 +29,13 @@ const EDGE_CACHED_EDITION_PATHS = ["/conferences/:series", "/conferences/:series
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   turbopack: { root: process.cwd() },
+  experimental: {
+    // Static generation spawns one worker per CPU by default; with ~30 series
+    // hubs + editions prerendering concurrently that saturates Supabase's
+    // connection pool and trips `statement timeout`. Cap the workers so the
+    // SSG prebuild stays within the pool.
+    cpus: 2,
+  },
   async rewrites() {
     // `generateSitemaps` does not emit a parent `/sitemap.xml` index, and a route
     // folder named `sitemap.xml` collides with the sitemap metadata convention.

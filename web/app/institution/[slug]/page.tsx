@@ -24,7 +24,7 @@ import { ProgrammeExplorer } from "@/components/ProgrammeExplorer";
 import { Breadcrumb, Button, Kicker, PageFooter, StatRibbon, selectClass } from "@/components/ui";
 import { ogImage } from "@/lib/og";
 import { ALERTS_ENABLED } from "@/lib/features";
-import { AlertSignup } from "@/components/AlertSignup";
+import { AlertSubscribeBar } from "@/components/AlertSubscribeBar";
 import { canonicalUrl, institutionPath, siteUrl } from "@/lib/urls";
 import { JsonLd, graph } from "@/components/JsonLd";
 import { breadcrumbList, institutionOrganization, isInstitutionIndexable, itemList, trimWords } from "@/lib/seo";
@@ -450,6 +450,15 @@ export default async function InstitutionPage({
         }
       />
 
+      {ALERTS_ENABLED ? (
+        <AlertSubscribeBar
+          variant="institution"
+          label={inst.canonical_name}
+          institutionId={inst.institution_id}
+          sourcePage={`/institution/${slug}`}
+        />
+      ) : null}
+
       <ProgrammeExplorer
         scope={{ kind: "institution", id: inst.institution_id }}
         initialPapers={papers}
@@ -475,24 +484,6 @@ export default async function InstitutionPage({
           </Link>
         }
       />
-
-      {ALERTS_ENABLED ? (
-        <section className="border-l-[3px] border-terracotta bg-terracotta-soft/50 px-5 py-4">
-          <h2 className="font-serif text-base text-ink">Follow {inst.canonical_name}</h2>
-          <p className="mt-1 mb-3 text-sm text-muted">
-            Get a 14-day reminder before each CFP deadline for conferences where this institution
-            publishes.
-          </p>
-          <AlertSignup
-            strip
-            showHeading={false}
-            compactLabel={inst.canonical_name}
-            defaultInstitutionIds={[inst.institution_id]}
-            defaultInstitutionNames={[{ id: inst.institution_id, name: inst.canonical_name }]}
-            sourcePage={`/institution/${slug}`}
-          />
-        </section>
-      ) : null}
     </div>
   );
 }

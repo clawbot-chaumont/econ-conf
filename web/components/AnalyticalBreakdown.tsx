@@ -2,6 +2,7 @@ import Link from "next/link";
 import { pct } from "@/lib/format";
 import type { JelProfileRow, TopInstitution } from "@/lib/types";
 import { getInstitutionSlugIndex } from "@/lib/entitySlugs";
+import { institutionSlug } from "@/lib/slug";
 import { institutionPath } from "@/lib/urls";
 import type { RankedBarItem } from "@/components/RankedBarList";
 import { FocusGrid, RankedBarList } from "@/components/RankedBarList";
@@ -79,7 +80,7 @@ export async function AnalyticalBreakdown({
       country: row.country,
       value: row.papers,
       formattedValue: `${row.papers.toLocaleString()} (${valueLabel})`,
-      href: institutionPath(slugById.get(row.institution_id) ?? row.institution_id),
+      href: institutionPath(slugById.get(row.institution_id) ?? institutionSlug(row.canonical_name)),
       tooltip: `${row.canonical_name} · ${row.papers.toLocaleString()} papers (${valueLabel})`,
     };
   });

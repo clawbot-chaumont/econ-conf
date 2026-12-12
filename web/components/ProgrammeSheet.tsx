@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { createJelNamer } from "@/lib/jel";
 import { plural } from "@/lib/format";
-import { authorSlug } from "@/lib/slug";
+import { authorSlug, institutionSlug } from "@/lib/slug";
 import { authorPath, institutionPath } from "@/lib/urls";
 import type { PaperSearchRow } from "@/lib/types";
 
@@ -30,7 +30,10 @@ function authorHref(slugs: SlugMaps, name: string): string {
 }
 
 function institutionHref(slugs: SlugMaps, institution: { id: string; name: string }): string {
-  return institutionPath(slugs.institutions[institution.id] ?? institution.id);
+  // Prefer the persisted canonical slug; fall back to the deterministic
+  // name-based slug (identical to the backfilled one except the rare
+  // collision-suffixed case) so a link is never a bare id that 308-redirects.
+  return institutionPath(slugs.institutions[institution.id] ?? institutionSlug(institution.name) ?? institution.id);
 }
 
 function ScholarIcon({ title, authors }: { title: string; authors: string | null }) {

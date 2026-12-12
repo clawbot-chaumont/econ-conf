@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { resolveSeriesSlug } from "@/lib/slugs";
+import { resolveSeriesSlug, getSeriesSlugIndex } from "@/lib/slugs";
 import {
   getSeriesHub,
   getJelDescriptions,
@@ -26,6 +26,17 @@ import { EditionSelector } from "@/components/EditionSelector";
 import { buildProgrammeSlugs } from "@/lib/entitySlugs";
 
 export const revalidate = 600;
+
+/**
+ * Prebuild every series hub (`/conferences/<slug>`) as static HTML so the CDN
+ * serves them without an origin render. `dynamicParams` stays true for new
+ * series. This hub no longer reads `searchParams` (the edition selector
+ * navigates to the canonical edition page), so it can be fully cached.
+ */
+export async function generateStaticParams() {
+  const rows = await getSeriesSlugIndex();
+  return rows.map((row) => ({ series: row.slug }));
+}
 
 const YEAR_NOW = new Date().getUTCFullYear();
 const upcomingYear = YEAR_NOW + 1;
@@ -77,12 +88,10 @@ export async function generateMetadata({ params }: { params: Promise<{ series: s
 
 export default async function SeriesHubPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ series: string }>;
-  searchParams: Promise<{ year?: string }>;
 }) {
-  const [{ series: slug }, sp] = await Promise.all([params, searchParams]);
+  const { series: slug } = await params;
   const row = await resolveSeriesSlug(slug);
   if (!row) notFound();
   const [hub, descriptions, aggregates] = await Promise.all([
@@ -116,8 +125,9 @@ export default async function SeriesHubPage({
     ? `${Math.min(...hub.editions.map((e) => e.year))}–${Math.max(...hub.editions.map((e) => e.year))}`
     : null;
 
-  // Papers: all editions are selectable; default to the latest one with a
-  // published programme (falls back to the newest edition on record).
+  // Papers: default to the latest edition with a published programme (falls
+  // back to the newest edition on record). The selector navigates to that
+  // edition's canonical page, so this hub stays static/cacheable.
   const editionsWithProgram = hub.editions
     .filter((e) => e.papers > 0)
     .sort((a, b) => b.year - a.year);
@@ -127,11 +137,7 @@ export default async function SeriesHubPage({
     .filter((e) => e.papers > 0 || e.year === latestEdition?.year)
     .sort((a, b) => b.year - a.year)
     .map((e) => ({ year: e.year, papers: e.papers }));
-  const requestedYear = Number(sp.year);
-  const selected =
-    editionsWithProgram.find((e) => e.year === requestedYear) ??
-    editionsWithProgram[0] ??
-    latestEdition;
+  const selected = editionsWithProgram[0] ?? latestEdition;
 
   const [papers, counts] = selected
     ? await Promise.all([
@@ -271,7 +277,9 @@ export default async function SeriesHubPage({
             total={selectedPapersTotal}
             basePath={`/conferences/${row.slug}`}
             showConference={false}
-            editionSwitcher={<EditionSelector options={selectorOptions} current={selected.year} />}
+            editionSwitcher={
+              <EditionSelector options={selectorOptions} current={selected.year} basePath={`/conferences/${row.slug}`} />
+            }
             title="Papers"
             slugs={await buildProgrammeSlugs(papers)}
           />
