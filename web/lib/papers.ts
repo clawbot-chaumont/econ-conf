@@ -6,9 +6,11 @@ import {
   getJelPapers,
   getJelDescriptions,
   getConferencePapersFiltered,
+  getConferencePapersPage,
 } from "@/lib/data";
 import { isJelCode, normalizeJel, createJelNamer } from "@/lib/jel";
 import type { PaperScope, PaperScopeParams } from "@/lib/paperScope";
+import { PAPERS_PAGE_SIZE } from "@/lib/paperScope";
 import type { PaperSearchRow } from "@/lib/types";
 
 /**
@@ -48,7 +50,8 @@ const jelDescription = unstable_cache(
 /**
  * Fetch every matching row: probe the total with one page, then re-request at
  * that width so filtering runs over the full corpus rather than the first page.
- * Both calls hit `unstable_cache`, so this is two cheap reads, not two queries.
+ * Both calls resolve from `unstable_cache`, so the probe is a cache hit, not a
+ * second database round-trip; the wide read is the only cold query.
  */
 async function loadAll(
   fetchPage: (offset: number, limit: number) => Promise<PaperSearchRow[]>,
@@ -59,6 +62,63 @@ async function loadAll(
 }
 
 export type PaperRowsPayload = { title: string; papers: PaperSearchRow[] };
+
+/** One server-paginated page of rows plus the full match count. */
+export type PaperPagePayload = { title: string; papers: PaperSearchRow[]; total: number };
+
+/** Rows per page for the programme listing; re-exported from the shared contract. */
+export { PAPERS_PAGE_SIZE };
+/** Hard cap so a caller cannot request an unbounded slice. */
+const MAX_PAGE_LIMIT = 200;
+
+/**
+ * Load exactly one page (`offset`,`limit`) of a scope's filtered rows plus the
+ * total match count. Unlike {@link loadPapers}, the payload is O(limit) — the
+ * transfer, parse, and render cost of a programme page no longer scale with the
+ * edition's paper count (AEA has ~2.2k rows). The underlying reads are cached
+ * per (scope, filter, offset) so subsequent pages are cheap.
+ */
+export async function loadPapersPage(
+  scope: PaperScope,
+  params: PaperScopeParams,
+  offset: number,
+  limit: number,
+): Promise<PaperPagePayload> {
+  const safeOffset = Math.max(0, Math.floor(offset));
+  const safeLimit = Math.min(MAX_PAGE_LIMIT, Math.max(1, Math.floor(limit)));
+
+  if (scope.kind === "institution") {
+    const jel = params.jel && /^[A-Za-z]$/.test(params.jel) ? params.jel.toUpperCase() : null;
+    const series = params.series?.trim() || null;
+    const q = params.q?.trim() || null;
+    const [page, name] = await Promise.all([
+      getInstitutionPapers(scope.id, jel, series, q, safeOffset, safeLimit),
+      institutionName(scope.id),
+    ]);
+    const total = page.length ? Number(page[0].total) : 0;
+    return { title: name ?? "Institution", papers: page, total };
+  }
+
+  if (scope.kind === "conference") {
+    const institution = params.institution?.trim() || null;
+    const jel = params.jel?.trim() || null;
+    const q = params.q?.trim() || null;
+    const page = await getConferencePapersPage(scope.editionId, institution, jel, q, safeOffset, safeLimit);
+    return { title: "Papers", papers: page.papers, total: page.total };
+  }
+
+  const code = normalizeJel(scope.code);
+  if (!isJelCode(code)) return { title: "Papers", papers: [], total: 0 };
+  const conference = params.conference?.trim() || null;
+  const institution = params.institution?.trim() || null;
+  const q = params.q?.trim() || null;
+  const [page, description] = await Promise.all([
+    getJelPapers(code, conference, institution, q, safeOffset, safeLimit),
+    jelDescription(code),
+  ]);
+  const total = page.length ? Number(page[0].total) : 0;
+  return { title: description ? `${code} · ${description}` : code, papers: page, total };
+}
 
 /** Title + full rows for one scope and filter tuple. */
 export async function loadPapers(scope: PaperScope, params: PaperScopeParams): Promise<PaperRowsPayload> {

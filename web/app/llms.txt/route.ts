@@ -20,8 +20,8 @@ export function GET() {
 - [Methodology](${base}/methodology): how programmes are collected, matched to institutions (ROR) and classified (JEL).
 
 ## Notes
-- Conference pages: \`${base}/conference/{edition-id}\` (e.g. \`${base}/conference/aea-2026\`).
-- Institution pages: \`${base}/institution/{slug}/{ror-id}\`.
+- Conference pages: \`${base}/conferences/{series-slug}/{year}\` (e.g. \`${base}/conferences/aea/2026\`).
+- Institution pages: \`${base}/institution/{slug}\`.
 - JEL pages: \`${base}/jel/{code}\` (e.g. \`${base}/jel/G\`).
 - Author pages: \`${base}/author/{slug}\` — raw name occurrences (not merged identities); those with 3+ appearances are indexable, thinner ones are \`noindex\`.
 - Machine-readable sitemaps: ${base}/sitemap.xml.

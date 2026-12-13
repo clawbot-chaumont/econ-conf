@@ -361,8 +361,8 @@ export default async function ConferencesPage({
       </Sheet>
 
       <p className="text-xs text-muted">
-        <StatusBadge status="confirmed" /> deadline taken from the official call;{" "}
-        <StatusBadge status="estimated" /> projected from the start date and last year&rsquo;s timing.
+        Deadlines are taken from the official call when available, otherwise projected from the start date and
+        last year&rsquo;s timing.
       </p>
     </div>
   );

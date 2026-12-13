@@ -15,6 +15,7 @@ import {
   getSeriesIndex,
 } from "@/lib/data";
 import { getSeriesSlugIndex } from "@/lib/slugs";
+import { PAPERS_PAGE_SIZE } from "@/lib/paperScope";
 import { institutionKind, kindLabel } from "@/lib/institution";
 import { resolveInstitutionSlug, buildProgrammeSlugs } from "@/lib/entitySlugs";
 import type { JelProfileRow } from "@/lib/types";
@@ -148,14 +149,13 @@ export default async function InstitutionPage({
       getInstitutionPaperFacets(id),
     ]);
 
-  // Probe the total with one row, then load every matching paper so the client
-  // renders and paginates the full set exactly like the conference page.
-  const probe = await getInstitutionPapers(id, jelFilter, seriesFilter, paperQuery, 0, 1);
-  const papersTotal = probe.length ? Number(probe[0].total) : 0;
-  const papers =
-    papersTotal > probe.length
-      ? await getInstitutionPapers(id, jelFilter, seriesFilter, paperQuery, 0, papersTotal)
-      : probe;
+  // Load only the first page (≈40 rows) plus the full match count, exactly like
+  // the conference page: the client fetches further pages on demand, so payload
+  // and render cost are O(page), independent of how many papers the institution
+  // has (NBER ≈ 623). Slugs for later pages fall back to the computed form.
+  const firstPage = await getInstitutionPapers(id, jelFilter, seriesFilter, paperQuery, 0, PAPERS_PAGE_SIZE);
+  const papersTotal = firstPage.length ? Number(firstPage[0].total) : 0;
+  const papers = firstPage;
 
   const page = bundle?.page ?? null;
   const paperTotal = papers.length ? Number(papers[0].total) : 0;

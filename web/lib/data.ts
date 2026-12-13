@@ -429,9 +429,27 @@ const allConferenceEditionsData = unstable_cache(
         .order("year", { ascending: false }),
     );
 
-    // Per-edition freshness from raw captures and extraction runs. Both tables
-    // are small enough to scan once on the sitemap refresh; we only need the max
-    // timestamp per edition, mirroring get_conference_page's GREATEST(...).
+    // Per-edition freshness in ONE indexed read (migration 0073) instead of
+    // scanning every raw_file / extraction_run row for a max timestamp.
+    const freshness = await sb.rpc("get_edition_last_updated");
+    if (!freshness.error && Array.isArray(freshness.data)) {
+      const latest = new Map<string, string>();
+      for (const row of freshness.data as { edition_id: string; last_updated: string | null }[]) {
+        if (row.last_updated) latest.set(row.edition_id, row.last_updated);
+      }
+      return editions.map(({ last_scanned_at: _scan, ...row }) => ({
+        ...row,
+        last_updated: latest.get(row.edition_id) ?? null,
+      }));
+    }
+
+    // Fallback: the RPC (migration 0073) is not deployed yet. Scan raw captures
+    // and extraction runs once, mirroring get_edition_last_updated.
+    if (!(freshness.error?.code === "PGRST202" || /could not find the function/i.test(freshness.error?.message ?? ""))) {
+      throw new Error(
+        `get_edition_last_updated failed (${freshness.error?.code ?? "no code"}): ${freshness.error?.message}`,
+      );
+    }
     const [captures, runs] = await Promise.all([
       rowsOrThrow<{ edition_id: string; captured_at: string | null }>(
         "raw_file",
@@ -724,6 +742,7 @@ const conferencePapersBatch = unstable_cache(
     jel: string | null,
     q: string | null,
     offset: number,
+    limit: number = BATCH_SIZE,
   ): Promise<PaperSearchRow[]> => {
     const { data, error } = await supabase().rpc("search_papers", {
       p_edition_id: editionId,
@@ -731,7 +750,7 @@ const conferencePapersBatch = unstable_cache(
       p_jel_codes: jel ? [jel] : null,
       p_q: q,
       p_offset: offset,
-      p_limit: BATCH_SIZE,
+      p_limit: limit,
     });
     if (error) throw new Error(`search_papers failed (${error.code ?? "no code"}): ${error.message}`);
     return (data ?? []) as PaperSearchRow[];
@@ -776,13 +795,14 @@ const editionPapersCompactChunk = unstable_cache(
     jel: string | null,
     q: string | null,
     offset: number,
+    limit: number = COMPACT_CHUNK,
   ): Promise<{ total: number; papers: PaperSearchRow[] } | null> => {
     const { data, error } = await supabase().rpc("get_edition_papers_compact", {
       p_edition_id: editionId,
       p_institution_id: institutionId,
       p_jel_codes: jel ? [jel] : null,
       p_q: q,
-      p_limit: COMPACT_CHUNK,
+      p_limit: limit,
       p_offset: offset,
     });
     if (error) {
@@ -838,6 +858,33 @@ const conferencePapersFilteredData = cache(
   },
 );
 export const getConferencePapersFiltered = conferencePapersFilteredData;
+
+/**
+ * One page (`offset`,`limit`) of an edition's papers plus the total match count.
+ * Uses the precomputed `get_edition_papers_compact` listing (which returns
+ * `{ total, papers }` at the requested offset) so a single call yields a page;
+ * falls back to the batched `search_papers` read when the MV has no rows. This
+ * is what makes a conference programme page O(limit) regardless of edition size.
+ */
+export const getConferencePapersPage = cache(
+  async (
+    editionId: string,
+    institutionId: string | null,
+    jel: string | null,
+    q: string | null,
+    offset: number,
+    limit: number,
+  ): Promise<{ papers: PaperSearchRow[]; total: number }> => {
+    const chunk = await editionPapersCompactChunk(editionId, institutionId, jel, q, offset, limit);
+    if (chunk) {
+      const papers = chunk.papers.map((row) => ({ ...row, total: chunk.total }));
+      return { papers, total: chunk.total };
+    }
+    const papers = await conferencePapersBatch(editionId, institutionId, jel, q, offset, limit);
+    const total = papers.length ? Number(papers[0].total) : 0;
+    return { papers, total };
+  },
+);
 
 export type PaperAuthorsDetail = Map<string, PaperAuthorInstitutions[]>;
 

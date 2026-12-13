@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { loadPapers } from "@/lib/papers";
+import { loadPapers, loadPapersPage, PAPERS_PAGE_SIZE } from "@/lib/papers";
 import { getPaperAuthorsDetail } from "@/lib/data";
 import { parseScopeKey, type PaperScopeParams } from "@/lib/paperScope";
 
@@ -16,6 +16,12 @@ const PAPERS_CDN_CACHE = "public, s-maxage=86400, stale-while-revalidate=604800"
 // edge entries (revalidateTag does not touch Vercel-CDN-Cache-Control responses).
 const EDGE_CACHE_TAG = "econwip-edge";
 
+// Guard rails that keep the public cache-key space bounded: a very long `q`
+// would both slow the DB search and mint an unbounded number of cache entries.
+const MAX_Q = 200;
+const AUTHORS_FOR_CAP = 100;
+const PAPER_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
+
 export async function GET(request: Request) {
   const url = new URL(request.url);
 
@@ -25,7 +31,11 @@ export async function GET(request: Request) {
   // appear without a full-edition download.
   const authorsFor = url.searchParams.get("authorsFor");
   if (authorsFor) {
-    const ids = authorsFor.split(",").map((id) => id.trim()).filter(Boolean).slice(0, 500);
+    const ids = authorsFor
+      .split(",")
+      .map((id) => id.trim())
+      .filter((id) => PAPER_ID_RE.test(id))
+      .slice(0, AUTHORS_FOR_CAP);
     const detail = await getPaperAuthorsDetail(ids);
     return NextResponse.json(Object.fromEntries(detail), {
       headers: {
@@ -43,20 +53,32 @@ export async function GET(request: Request) {
   }
 
   const params: PaperScopeParams = {
-    q: url.searchParams.get("q") ?? undefined,
+    q: url.searchParams.get("q")?.slice(0, MAX_Q) || undefined,
     institution: url.searchParams.get("institution") ?? undefined,
     conference: url.searchParams.get("conference") ?? undefined,
     series: url.searchParams.get("series") ?? undefined,
     jel: url.searchParams.get("jel") ?? undefined,
   };
 
+  const headers = {
+    "Cache-Control": PAPERS_CACHE,
+    "Vercel-CDN-Cache-Control": PAPERS_CDN_CACHE,
+    "Vercel-Cache-Tag": EDGE_CACHE_TAG,
+    Vary: "Accept-Encoding",
+  };
+
+  // Server-paginated mode: `?offset=&limit=` returns exactly one page plus the
+  // full match count, so the payload (and the client work) is O(limit) and no
+  // longer scales with the edition's paper count. The plain (unpaged) form is
+  // retained for the initial background-full-set / fallback callers.
+  const offsetParam = url.searchParams.get("offset");
+  if (offsetParam !== null) {
+    const offset = Math.max(0, Number.parseInt(offsetParam, 10) || 0);
+    const limit = Number.parseInt(url.searchParams.get("limit") ?? "", 10) || PAPERS_PAGE_SIZE;
+    const page = await loadPapersPage(scope, params, offset, limit);
+    return NextResponse.json(page, { headers });
+  }
+
   const payload = await loadPapers(scope, params);
-  return NextResponse.json(payload, {
-    headers: {
-      "Cache-Control": PAPERS_CACHE,
-      "Vercel-CDN-Cache-Control": PAPERS_CDN_CACHE,
-      "Vercel-Cache-Tag": EDGE_CACHE_TAG,
-      "Vary": "Accept-Encoding",
-    },
-  });
+  return NextResponse.json(payload, { headers });
 }

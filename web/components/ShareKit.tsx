@@ -18,13 +18,24 @@ export function ShareKit({ data, cardUrl }: { data: ConferenceWrapped; cardUrl: 
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
+  const statusTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const altText = buildAltText(data);
   const fileName = `${meta.series}-${meta.year}-econwip.png`;
 
+  // Clear the "status" auto-reset timer on unmount so it never fires setState
+  // on an unmounted component.
+  useEffect(
+    () => () => {
+      if (statusTimer.current) clearTimeout(statusTimer.current);
+    },
+    [],
+  );
+
   /** Download the PNG entirely in the browser: fetch the bytes, then save via a
    *  client-side object URL. No server round-trip for the download itself. */
   const downloadPng = useCallback(async () => {
+    if (statusTimer.current) clearTimeout(statusTimer.current);
     setStatus("Preparing image…");
     try {
       const res = await fetch(cardUrl, { mode: "cors" });
@@ -42,7 +53,7 @@ export function ShareKit({ data, cardUrl }: { data: ConferenceWrapped; cardUrl: 
     } catch {
       setStatus("Image not ready — try again shortly");
     }
-    window.setTimeout(() => setStatus(null), 2500);
+    statusTimer.current = setTimeout(() => setStatus(null), 2500);
   }, [cardUrl, fileName]);
 
   // Modal behaviour: Esc to close, focus the close button, lock scroll.
@@ -121,7 +132,8 @@ export function ShareKit({ data, cardUrl }: { data: ConferenceWrapped; cardUrl: 
                 <button
                   type="button"
                   onClick={downloadPng}
-                  className="inline-flex items-center gap-1.5 rounded-sm bg-navy px-3.5 py-2 text-sm font-medium text-white transition hover:bg-accent-strong"
+                  disabled={status === "Preparing image…"}
+                  className="inline-flex items-center gap-1.5 rounded-sm bg-navy px-3.5 py-2 text-sm font-medium text-white transition hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   Download PNG
                 </button>

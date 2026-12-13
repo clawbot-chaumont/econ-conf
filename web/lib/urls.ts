@@ -35,6 +35,14 @@ export const institutionPath = (slug: string): string =>
   `/institution/${slug || "institution"}`;
 
 /**
+ * Canonical path for a conference edition: `/conferences/<series-slug>/<year>`.
+ * The legacy `/conference/<editionId>` shape 308-redirects here, so every
+ * internal link must build the canonical form directly to avoid a redirect hop.
+ */
+export const conferenceEditionPath = (seriesSlug: string, year: number | string): string =>
+  `/conferences/${seriesSlug}/${year}`;
+
+/**
  * Canonical path for an author page: `/author/<slug>`. The slug is the readable,
  * collision-aware key the page resolves back to one raw name. The only place
  * these paths are built — links, canonical tags and redirects all agree.

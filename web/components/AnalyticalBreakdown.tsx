@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { pct } from "@/lib/format";
 import type { JelProfileRow, TopInstitution } from "@/lib/types";
-import { getInstitutionSlugIndex } from "@/lib/entitySlugs";
+import { getInstitutionSlugIndexOf } from "@/lib/entitySlugs";
 import { institutionSlug } from "@/lib/slug";
 import { institutionPath } from "@/lib/urls";
 import type { RankedBarItem } from "@/components/RankedBarList";
@@ -70,7 +70,7 @@ export async function AnalyticalBreakdown({
   subtitleJel?: string;
 }) {
   const instShown = capInstitutions(institutions).shown;
-  const slugById = new Map((await getInstitutionSlugIndex()).map((row) => [row.id, row.slug]));
+  const slugFor = await getInstitutionSlugIndexOf();
 
   const instItems: RankedBarItem[] = instShown.map((row) => {
     const valueLabel = pct(row.share, 0);
@@ -80,7 +80,7 @@ export async function AnalyticalBreakdown({
       country: row.country,
       value: row.papers,
       formattedValue: `${row.papers.toLocaleString()} (${valueLabel})`,
-      href: institutionPath(slugById.get(row.institution_id) ?? institutionSlug(row.canonical_name)),
+      href: institutionPath(slugFor(row.institution_id) ?? institutionSlug(row.canonical_name)),
       tooltip: `${row.canonical_name} · ${row.papers.toLocaleString()} papers (${valueLabel})`,
     };
   });

@@ -48,12 +48,24 @@ export const getInstitutionSlugMap = cache(institutionSlugMapData);
 
 /**
  * Back-compat array view of {@link getInstitutionSlugMap} for the surfaces that
- * map `id → slug` from a list (suggest, search, deadlines, alerts, sitemap,
- * institutions index). Reads the same persisted map — no per-request JS index.
+ * map `id → slug` from a list (deadlines, alerts, suggest, search, sitemap,
+ * institutions index). It materialises the whole map into rows — avoid it in
+ * hot render paths; prefer {@link getInstitutionSlugMap} or
+ * {@link getInstitutionSlugIndexOf} for single-id lookups.
  */
 export const getInstitutionSlugIndex = cache(async (): Promise<InstitutionSlugEntry[]> => {
   const map = await getInstitutionSlugMap();
   return Object.entries(map).map(([id, slug]) => ({ id, name: "", papers: 0, slug }));
+});
+
+/**
+ * A `id → slug` lookup for the given ids, answered from the cached map without
+ * materialising the whole index. Use this in page/render paths that resolve a
+ * handful of institutions; it is a plain closure over the cached record.
+ */
+export const getInstitutionSlugIndexOf = cache(async (): Promise<(id: string) => string | undefined> => {
+  const map = await getInstitutionSlugMap();
+  return (id: string) => map[id];
 });
 
 /** Resolve an institution slug (or id) to its entry. One indexed lookup. */

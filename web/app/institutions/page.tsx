@@ -5,7 +5,7 @@ import { rowsOrThrow, rpcRowsOrThrow } from "@/lib/db";
 import { getAllInstitutions } from "@/lib/data";
 import type { InstitutionSummary, SearchEntity } from "@/lib/types";
 import { institutionKind, kindLabel } from "@/lib/institution";
-import { getInstitutionSlugIndex } from "@/lib/entitySlugs";
+import { getInstitutionSlugIndexOf } from "@/lib/entitySlugs";
 import { institutionSlug } from "@/lib/slug";
 import { CountryFlag } from "@/components/CountryFlag";
 import {
@@ -152,7 +152,7 @@ export default async function InstitutionsPage({
 
   const maxPapers = Math.max(1, ...institutions.map((row) => row.papers));
   const maxEditions = Math.max(1, ...institutions.map((row) => row.editions));
-  const slugById = new Map((await getInstitutionSlugIndex()).map((row) => [row.id, row.slug]));
+  const slugById = await getInstitutionSlugIndexOf();
   let policyCount = 0;
   for (const row of institutions) {
     if (institutionKind(row.canonical_name) === "policy") policyCount += 1;
@@ -251,7 +251,7 @@ export default async function InstitutionsPage({
                 <tr key={row.institution_id} className="hover:bg-row-hover">
                   <td className="px-4 py-3">
                     <Link
-                      href={institutionPath(slugById.get(row.institution_id) ?? institutionSlug(row.canonical_name))}
+                      href={institutionPath(slugById(row.institution_id) ?? institutionSlug(row.canonical_name))}
                       title={row.canonical_name}
                       className="font-serif text-[1.02rem] text-ink hover:text-navy"
                     >

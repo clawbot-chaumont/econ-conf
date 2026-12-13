@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { invalidateByTag } from "@vercel/functions";
+import { safeEqual } from "@/lib/routeGuards";
 
 // On-demand cache warming/invalidation for the data pipeline.
 //
@@ -14,7 +15,7 @@ import { invalidateByTag } from "@vercel/functions";
 //   curl -X POST https://<site>/api/revalidate \
 //     -H "x-revalidate-secret: $REVALIDATE_SECRET"
 //
-// The endpoint is a no-op (401) when REVALIDATE_SECRET is not configured.
+// The endpoint is a no-op (503) when REVALIDATE_SECRET is not configured.
 
 // Next Data Cache / ISR tags (cleared with revalidateTag).
 const TAGS = ["conference-pages", "series-pages", "institutions", "jel", "series", "jel-descriptions"];
@@ -26,10 +27,10 @@ const EDGE_CACHE_TAG = "econwip-edge";
 export async function POST(request: Request) {
   const secret = process.env.REVALIDATE_SECRET;
   if (!secret) {
-    return NextResponse.json({ error: "revalidation not configured" }, { status: 401 });
+    return NextResponse.json({ error: "revalidation not configured" }, { status: 503 });
   }
   const provided = request.headers.get("x-revalidate-secret");
-  if (provided !== secret) {
+  if (!safeEqual(provided, secret)) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 

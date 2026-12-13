@@ -1,12 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { memo, useMemo, useState } from "react";
 import { createJelNamer } from "@/lib/jel";
 import { plural } from "@/lib/format";
 import { authorSlug, institutionSlug } from "@/lib/slug";
 import { authorPath, institutionPath } from "@/lib/urls";
 import type { PaperSearchRow } from "@/lib/types";
+
+// Stable default so callers that omit `slugs` do not pass a fresh object on
+// every render (which would defeat PaperRow's memoization).
+const EMPTY_SLUGS: SlugMaps = { institutions: {}, authors: {} };
 
 export type ProgrammeSession = {
   session_id: string;
@@ -33,7 +37,7 @@ function institutionHref(slugs: SlugMaps, institution: { id: string; name: strin
   // Prefer the persisted canonical slug; fall back to the deterministic
   // name-based slug (identical to the backfilled one except the rare
   // collision-suffixed case) so a link is never a bare id that 308-redirects.
-  return institutionPath(slugs.institutions[institution.id] ?? institutionSlug(institution.name) ?? institution.id);
+  return institutionPath(slugs.institutions[institution.id] ?? institutionSlug(institution.name));
 }
 
 function ScholarIcon({ title, authors }: { title: string; authors: string | null }) {
@@ -117,7 +121,7 @@ function ConferenceLabel({ paper }: { paper: PaperSearchRow }) {
   );
 }
 
-function PaperRow({
+const PaperRow = memo(function PaperRow({
   paper,
   nameFor,
   showConference,
@@ -179,7 +183,7 @@ function PaperRow({
       </div>
     </li>
   );
-}
+});
 
 function Pagination({
   page,
@@ -270,7 +274,11 @@ export function ProgrammeSheet({
   showConference = false,
   pending = false,
   onClearAction,
-  slugs = { institutions: {}, authors: {} },
+  slugs = EMPTY_SLUGS,
+  page: controlledPage,
+  pageCount: controlledPageCount,
+  onPageChange,
+  serverPaged = false,
 }: {
   descriptions: { code: string; description: string }[];
   papers: PaperSearchRow[];
@@ -296,15 +304,32 @@ export function ProgrammeSheet({
   pending?: boolean;
   /** Canonical slug lookups for author/institution links in the rows. */
   slugs?: SlugMaps;
+  /** Controlled page (1-based) when the owner paginates on the server. */
+  page?: number;
+  /** Total page count when the owner paginates on the server. */
+  pageCount?: number;
+  /** Page navigation callback when the owner paginates on the server. */
+  onPageChange?: (page: number) => void;
+  /** When true, `papers` is exactly the current page; do not slice locally. */
+  serverPaged?: boolean;
 }) {
-  const pageCount = Math.max(1, Math.ceil(papers.length / PAGE_SIZE));
+  const pageCount = serverPaged
+    ? Math.max(1, controlledPageCount ?? 1)
+    : Math.max(1, Math.ceil(papers.length / PAGE_SIZE));
   const [pageState, setPageState] = useState<{ key: string | undefined; page: number }>({
     key: resetKey,
     page: 1,
   });
-  const currentPage = pageState.key === resetKey ? Math.min(pageState.page, pageCount) : 1;
-  const setPage = (next: number) =>
-    setPageState({ key: resetKey, page: Math.max(1, Math.min(next, pageCount)) });
+  const currentPage = serverPaged
+    ? Math.max(1, Math.min(controlledPage ?? 1, pageCount))
+    : pageState.key === resetKey
+      ? Math.min(pageState.page, pageCount)
+      : 1;
+  const setPage = (next: number) => {
+    const clamped = Math.max(1, Math.min(next, pageCount));
+    if (serverPaged) onPageChange?.(clamped);
+    else setPageState({ key: resetKey, page: clamped });
+  };
   const nameFor = useMemo(() => createJelNamer(descriptions), [descriptions]);
 
   // Group papers by session once (O(papers)) so the session view does not
@@ -321,11 +346,15 @@ export function ProgrammeSheet({
   }, [papers]);
 
   const showFlat = view === "papers" || sessions.length === 0;
-  const paginated = showFlat && papers.length > PAGE_SIZE;
-  const pageStart = paginated ? (currentPage - 1) * PAGE_SIZE : 0;
-  const flatVisible = paginated ? papers.slice(pageStart, pageStart + PAGE_SIZE) : papers;
-  const from = papers.length ? pageStart + 1 : 0;
-  const to = paginated ? Math.min(pageStart + PAGE_SIZE, papers.length) : papers.length;
+  const paginated = serverPaged || (showFlat && papers.length > PAGE_SIZE);
+  const pageStart = serverPaged ? (currentPage - 1) * PAGE_SIZE : paginated ? (currentPage - 1) * PAGE_SIZE : 0;
+  const flatVisible = serverPaged ? papers : paginated ? papers.slice(pageStart, pageStart + PAGE_SIZE) : papers;
+  const from = serverPaged ? pageStart + (papers.length ? 1 : 0) : papers.length ? pageStart + 1 : 0;
+  const to = serverPaged
+    ? pageStart + flatVisible.length
+    : paginated
+      ? Math.min(pageStart + PAGE_SIZE, papers.length)
+      : papers.length;
 
   return (
     <div className={bare ? "" : "rounded-lg border border-stone-line bg-paper"}>
@@ -370,7 +399,9 @@ export function ProgrammeSheet({
 
       {papers.length === 0 ? (
         <p className="px-5 py-10 text-center text-sm text-muted">
-          {emptyMessage ?? (filter ? "No papers match this filter." : "No papers recorded for this edition.")}
+          {serverPaged && pending
+            ? "Loading…"
+            : (emptyMessage ?? (filter ? "No papers match this filter." : "No papers recorded for this edition."))}
         </p>
       ) : showFlat ? (
         <div className={`transition-opacity ${pending ? "pointer-events-none opacity-50" : ""}`}>
@@ -384,11 +415,16 @@ export function ProgrammeSheet({
             pageCount={pageCount}
             from={from}
             to={to}
-            total={papers.length}
+            total={total}
             onChange={(next) => {
               setPage(next);
               if (typeof document !== "undefined") {
-                document.getElementById("programme")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                const reduce =
+                  typeof window !== "undefined" &&
+                  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                document
+                  .getElementById("programme")
+                  ?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
               }
             }}
           />

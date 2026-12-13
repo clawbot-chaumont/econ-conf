@@ -4,7 +4,7 @@ import { supabase } from "@/lib/supabase";
 import { getJelDescriptions } from "@/lib/data";
 import { isJelCode } from "@/lib/jel";
 import { authorSlug } from "@/lib/slug";
-import { getInstitutionSlugIndex } from "@/lib/entitySlugs";
+import { getInstitutionSlugIndexOf } from "@/lib/entitySlugs";
 import { authorPath, institutionPath } from "@/lib/urls";
 import type { PaperSearchRow, SearchEntity } from "@/lib/types";
 import { PaperList, type ActiveFilter } from "@/components/PaperList";
@@ -66,10 +66,10 @@ const ENTITY_LABEL: Record<SearchEntity["entity_type"], string> = {
   author: "Author",
 };
 
-function entityHref(entity: SearchEntity, slugById: Map<string, string>): string {
+function entityHref(entity: SearchEntity, slugById: (id: string) => string | undefined): string {
   if (entity.entity_type === "conference") return `/conference/${entity.entity_id}`;
   if (entity.entity_type === "institution")
-    return institutionPath(slugById.get(entity.entity_id) ?? entity.entity_id);
+    return institutionPath(slugById(entity.entity_id) ?? entity.entity_id);
   if (entity.entity_type === "jel") return `/jel/${entity.entity_id}`;
   return authorPath(authorSlug(entity.label));
 }
@@ -175,7 +175,7 @@ export default async function SearchPage({
   const entities = entitiesRaw.filter(
     (entity) => entity.entity_type !== "jel" || (isJelCode(entity.entity_id) && entity.entity_id.length <= 2),
   );
-  const slugById = new Map((await getInstitutionSlugIndex()).map((row) => [row.id, row.slug]));
+  const slugById = await getInstitutionSlugIndexOf();
 
   const editionRow = editionResult.data as unknown as {
     edition_id: string;
@@ -333,6 +333,7 @@ export default async function SearchPage({
             total={total}
             activeFilters={activeFilters}
             emptyMessage="No papers match these filters. Try removing one."
+            showConference
           />
         ) : null}
       </section>

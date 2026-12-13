@@ -87,6 +87,8 @@ export function AlertSignup({
   const [results, setResults] = useState<InstitutionOption[]>([]);
   const [searching, setSearching] = useState(false);
   const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const searchSeq = useRef(0);
+  const searchAbort = useRef<AbortController | null>(null);
 
   // Manage mode: load the current snapshot on mount.
   const [snapshot, setSnapshot] = useState<ManageSnapshot | null>(null);
@@ -96,6 +98,16 @@ export function AlertSignup({
     setLetters(initialLetters);
     setPicked(initialInstitutions);
   }, [initialLetters, initialInstitutions]);
+
+  // Cancel any pending debounce timer and in-flight suggestion request on
+  // unmount so neither fires a state update on an unmounted component.
+  useEffect(
+    () => () => {
+      if (searchTimer.current) clearTimeout(searchTimer.current);
+      searchAbort.current?.abort();
+    },
+    [],
+  );
 
   useEffect(() => {
     if (!manageToken || loadedManage) return;
@@ -138,6 +150,7 @@ export function AlertSignup({
   function runSearch(value: string) {
     setQuery(value);
     if (searchTimer.current) clearTimeout(searchTimer.current);
+    searchAbort.current?.abort();
     const trimmed = value.trim();
     if (trimmed.length < 2) {
       setResults([]);
@@ -145,14 +158,25 @@ export function AlertSignup({
       return;
     }
     setSearching(true);
+    const seq = ++searchSeq.current;
     searchTimer.current = setTimeout(() => {
-      fetch(`/api/suggest?mode=institution&q=${encodeURIComponent(trimmed)}&limit=8`)
+      const controller = new AbortController();
+      searchAbort.current = controller;
+      fetch(`/api/suggest?mode=institution&q=${encodeURIComponent(trimmed)}&limit=8`, {
+        signal: controller.signal,
+      })
         .then((response) => (response.ok ? response.json() : { suggestions: [] }))
         .then((data: { suggestions?: { id: string; label: string }[] }) => {
+          // Drop a stale response whose query has since been superseded.
+          if (seq !== searchSeq.current) return;
           setResults((data.suggestions ?? []).map((row) => ({ id: row.id, name: row.label })));
         })
-        .catch(() => setResults([]))
-        .finally(() => setSearching(false));
+        .catch(() => {
+          if (seq === searchSeq.current) setResults([]);
+        })
+        .finally(() => {
+          if (seq === searchSeq.current) setSearching(false);
+        });
     }, 220);
   }
 

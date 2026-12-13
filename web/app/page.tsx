@@ -3,7 +3,9 @@ import { supabase } from "@/lib/supabase";
 import { rowsOrThrow } from "@/lib/db";
 import { getInstitutionOptions, getJelLevel2Options } from "@/lib/data";
 import type { DeadlineRow, TopInstitution } from "@/lib/types";
-import { canonicalUrl } from "@/lib/urls";
+import { conferenceEditionPath, canonicalUrl } from "@/lib/urls";
+import { getSeriesSlugById } from "@/lib/slugs";
+import { getInstitutionSlugIndexOf } from "@/lib/entitySlugs";
 import { DEFAULT_OG_IMAGES } from "@/lib/metadata";
 import { SearchBar } from "@/components/SearchBar";
 import { DeadlineBoard } from "@/components/DeadlineBoard";
@@ -103,12 +105,61 @@ async function countryLookup(ids: string[]): Promise<Map<string, string | null>>
   return country;
 }
 
+type CorpusCardRpcRow = {
+  edition_id: string;
+  series_id: string;
+  name: string;
+  short_name: string;
+  year: number;
+  city: string | null;
+  country: string | null;
+  start_date: string | null;
+  papers: number;
+  institutions: number;
+  top_institutions: TopInstitution[];
+};
+
 /**
  * The most recent editions that actually carried papers, with their top
  * institutions, so the home page can show what economists *presented*, not
  * only what's due.
+ *
+ * Selection (`papers >= 5`, most recent `start_date`, `limit`) and the
+ * top-institution/country join happen in the `get_home_corpus_cards` RPC
+ * (migration 0072), so the page no longer over-fetches 60 editions and filters
+ * them in JS. Falls back to the row-by-row path if that RPC is not deployed yet.
  */
 async function corpusCards(limit = 3): Promise<CorpusCard[]> {
+  const sb = supabase();
+  const { data, error } = await sb.rpc("get_home_corpus_cards", { p_limit: limit });
+  if (error) {
+    // Fall back only when the RPC is not deployed yet (pre-migration 0072).
+    // Any other error (timeout, pool exhaustion, 5xx) is rethrown so the ISR
+    // refresh fails fast and retries, instead of stampeding the DB with the
+    // heavier legacy path under the very condition that broke the RPC.
+    if (error.code === "PGRST202" || /could not find the function/i.test(error.message)) {
+      console.error("home: get_home_corpus_cards unavailable, using fallback", error.message);
+      return corpusCardsFallback(limit);
+    }
+    throw new Error(`get_home_corpus_cards failed (${error.code ?? "no code"}): ${error.message}`);
+  }
+  return ((data ?? []) as unknown as CorpusCardRpcRow[]).map((row) => ({
+    edition_id: row.edition_id,
+    series_id: row.series_id,
+    name: row.name || row.edition_id,
+    short_name: row.short_name || row.name || row.edition_id,
+    year: row.year,
+    city: row.city,
+    country: row.country,
+    start_date: row.start_date,
+    papers: Number(row.papers),
+    institutions: Number(row.institutions),
+    top_institutions: row.top_institutions ?? [],
+  }));
+}
+
+/** Legacy selection path, used only before migration 0072 is deployed. */
+async function corpusCardsFallback(limit = 3): Promise<CorpusCard[]> {
   const sb = supabase();
   const editionsResult = await sb
     .from("edition")
@@ -165,6 +216,7 @@ async function corpusCards(limit = 3): Promise<CorpusCard[]> {
     if (!summary || summary.papers < 5) continue; // skip editions whose programme isn't in the corpus
     cards.push({
       edition_id: edition.edition_id,
+      series_id: edition.series_id,
       name: edition.series?.name ?? edition.edition_id,
       short_name: edition.series?.name ?? edition.edition_id,
       year: edition.year,
@@ -190,13 +242,23 @@ function annotateDeadlines(rows: DeadlineRow[]): DeadlineRow[] {
 
 export default async function HomePage() {
   const sb = supabase();
-  const [stats, deadlinesResult, jelOptions, institutionOptions, cards] = await Promise.all([
-    counts(),
-    sb.rpc("get_home_deadlines", { p_limit: 6 }),
-    getJelLevel2Options(),
-    getInstitutionOptions(),
-    corpusCards(3),
-  ]);
+  const [stats, deadlinesResult, jelOptions, institutionOptions, cards, seriesSlugById, institutionSlugOf] =
+    await Promise.all([
+      counts(),
+      sb.rpc("get_home_deadlines", { p_limit: 6 }),
+      getJelLevel2Options(),
+      getInstitutionOptions(),
+      corpusCards(3),
+      getSeriesSlugById(),
+      getInstitutionSlugIndexOf(),
+    ]);
+
+  // Card links must go straight to the canonical `/conferences/<slug>/<year>`.
+  // Fall back to the legacy id only if a series has no slug row.
+  const editionHref = (card: CorpusCard) => {
+    const slug = seriesSlugById.get(card.series_id);
+    return slug ? conferenceEditionPath(slug, card.year) : `/conference/${card.edition_id}`;
+  };
 
   const deadlines = annotateDeadlines((deadlinesResult.data ?? []) as DeadlineRow[]);
   const upcomingTotal = Number(deadlines[0]?.total_count ?? deadlines.length);
@@ -242,7 +304,7 @@ export default async function HomePage() {
       </section>
 
       <div>
-        <LatestFromCorpus cards={cards} />
+        <LatestFromCorpus cards={cards} editionHref={editionHref} institutionSlugFor={institutionSlugOf} />
       </div>
 
       <div>

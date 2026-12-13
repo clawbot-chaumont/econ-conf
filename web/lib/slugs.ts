@@ -22,6 +22,16 @@ export const getSeriesSlugIndex = cache(async (): Promise<SeriesSlugRow[]> => {
   }));
 });
 
+/**
+ * Series_id → canonical hub slug. Built once per request from the cached index
+ * and shared, so callers that resolve many editions (home cards, edition links)
+ * do not re-scan the slug index per lookup.
+ */
+export const getSeriesSlugById = cache(async (): Promise<Map<string, string>> => {
+  const rows = await getSeriesSlugIndex();
+  return new Map(rows.map((row) => [row.series_id, row.slug]));
+});
+
 /** Resolve a series slug (or a bare series_id) to the canonical series row. */
 export const resolveSeriesSlug = cache(async (slugOrId: string): Promise<SeriesSlugRow | null> => {
   const key = decodeURIComponent(slugOrId).toLowerCase();

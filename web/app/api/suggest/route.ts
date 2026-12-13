@@ -3,7 +3,7 @@ import { supabase } from "@/lib/supabase";
 import { createJelNamer } from "@/lib/jel";
 import { getJelDescriptions } from "@/lib/data";
 import { authorSlug } from "@/lib/slug";
-import { getInstitutionSlugIndex } from "@/lib/entitySlugs";
+import { getInstitutionSlugIndexOf } from "@/lib/entitySlugs";
 import { authorPath, institutionPath } from "@/lib/urls";
 import type { Suggestion } from "@/lib/types";
 
@@ -56,10 +56,10 @@ function conferenceParts(label: string): { label: string; year?: number } {
   return { label: match[1].trim(), year: Number(match[2]) };
 }
 
-function hrefFor(row: EntityRow, slugById: Map<string, string>): string {
+function hrefFor(row: EntityRow, slugById: (id: string) => string | undefined): string {
   if (row.entity_type === "conference") return `/conference/${row.entity_id}`;
   if (row.entity_type === "institution")
-    return institutionPath(slugById.get(row.entity_id) ?? row.entity_id);
+    return institutionPath(slugById(row.entity_id) ?? row.entity_id);
   if (row.entity_type === "jel") return `/jel/${row.entity_id}`;
   // Author: readable slug; the page resolves it back to one raw name.
   return authorPath(authorSlug(displayLabel(row)));
@@ -101,7 +101,7 @@ export async function GET(request: Request) {
   if (entitiesResult.error) {
     console.error("search_entities failed", entitiesResult.error.message);
     return NextResponse.json(
-      { suggestions: [] as Suggestion[], error: entitiesResult.error.message },
+      { suggestions: [] as Suggestion[], error: "search unavailable" },
       { status: 502, headers: { "Cache-Control": "no-store" } },
     );
   }
@@ -155,7 +155,7 @@ export async function GET(request: Request) {
 
   const seen = new Set<string>();
   const suggestions: Suggestion[] = [];
-  const slugById = new Map((await getInstitutionSlugIndex()).map((row) => [row.id, row.slug]));
+  const slugById = await getInstitutionSlugIndexOf();
   for (const row of rows) {
     const key = `${row.entity_type}:${row.entity_id}`;
     if (seen.has(key)) continue;

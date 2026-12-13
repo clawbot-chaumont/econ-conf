@@ -17,6 +17,9 @@ export type PaperScopeParams = {
   jel?: string;
 };
 
+/** Rows per page in the programme listing (shared by server paging + the sheet). */
+export const PAPERS_PAGE_SIZE = 40;
+
 /** Serialise a scope into the `/api/papers` `scope` key. */
 export function scopeKey(scope: PaperScope): string {
   if (scope.kind === "institution") return `institution:${scope.id}`;

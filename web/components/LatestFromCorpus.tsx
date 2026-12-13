@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { fmtDate, pct, plural } from "@/lib/format";
 import type { TopInstitution } from "@/lib/types";
-import { getInstitutionSlugIndex } from "@/lib/entitySlugs";
 import { institutionSlug } from "@/lib/slug";
-import { institutionPath } from "@/lib/urls";
+import { conferenceEditionPath, institutionPath } from "@/lib/urls";
 import type { RankedBarRow } from "@/components/RankedBars";
 import { RankedList } from "@/components/RankedList";
 
 export type CorpusCard = {
   edition_id: string;
+  series_id: string;
   name: string;
   short_name: string;
   year: number;
@@ -25,22 +25,32 @@ export type CorpusCard = {
  * a look at what economists actually presented, not only what's due.
  * Uses the shared RankedList ledger from the conference pages so the visual
  * language is consistent, showing each edition's top institutions.
+ *
+ * `editionHref` maps an edition to its canonical `/conferences/<slug>/<year>`
+ * path so card links never hit the legacy `/conference/<id>` 308 redirect;
+ * `institutionSlugFor` resolves institution ids to canonical slugs without
+ * materialising the whole slug index.
  */
-export async function LatestFromCorpus({ cards }: { cards: CorpusCard[] }) {
+export async function LatestFromCorpus({
+  cards,
+  editionHref,
+  institutionSlugFor,
+}: {
+  cards: CorpusCard[];
+  editionHref: (card: CorpusCard) => string;
+  institutionSlugFor: (id: string) => string | undefined;
+}) {
   if (!cards.length) {
     return (
       <section className="rounded-lg border border-dashed border-stone-line bg-paper px-5 py-8 text-sm text-muted">
-        Corpus summaries are loading. Meanwhile,{" "}
+        No published programmes yet.{" "}
         <Link href="/conferences" className="text-navy hover:underline">
-          browse every conference edition
-        </Link>
-        .
+          Browse every conference edition
+        </Link>{" "}
+        to see calls for papers and upcoming dates.
       </section>
     );
   }
-
-
-  const slugById = new Map((await getInstitutionSlugIndex()).map((row) => [row.id, row.slug]));
 
   return (
     <section aria-labelledby="corpus-heading" className="space-y-4">
@@ -66,11 +76,14 @@ export async function LatestFromCorpus({ cards }: { cards: CorpusCard[] }) {
           // Always show the full conference series name (short_name is the full
           // name here, not an acronym); fall back to the id only if both are empty.
           const fullName = card.name || card.short_name || card.edition_id;
+          const href = editionHref(card);
           const barRows: RankedBarRow[] = card.top_institutions.slice(0, 4).map((row) => ({
             key: row.institution_id,
             label: row.canonical_name,
             country: row.country,
-            href: institutionPath(slugById.get(row.institution_id) ?? institutionSlug(row.canonical_name)),
+            href: institutionPath(
+              institutionSlugFor(row.institution_id) ?? institutionSlug(row.canonical_name),
+            ),
             barValue: row.papers,
             rightLabel: `${row.papers.toLocaleString()} (${pct(row.share, 0)})`,
           }));
@@ -83,7 +96,7 @@ export async function LatestFromCorpus({ cards }: { cards: CorpusCard[] }) {
               <div className="min-h-[4.25rem]">
                 <div className="flex items-baseline justify-between gap-2">
                   <Link
-                    href={`/conference/${card.edition_id}`}
+                    href={href}
                     title={`${fullName} ${card.year}`}
                     className="line-clamp-2 font-serif text-[1.05rem] text-ink hover:text-navy hover:underline"
                   >
@@ -105,10 +118,7 @@ export async function LatestFromCorpus({ cards }: { cards: CorpusCard[] }) {
                 </p>
                 <RankedList rows={barRows} />
               </div>
-              <Link
-                href={`/conference/${card.edition_id}`}
-                className="mt-3 text-xs text-navy hover:underline"
-              >
+              <Link href={href} className="mt-3 text-xs text-navy hover:underline">
                 Open the programme →
               </Link>
             </article>

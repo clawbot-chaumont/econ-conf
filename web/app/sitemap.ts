@@ -7,7 +7,7 @@ import {
 } from "@/lib/data";
 import { getJelSlugIndex, getSeriesSlugIndex } from "@/lib/slugs";
 import { isInstitutionIndexable } from "@/lib/seo";
-import { getInstitutionSlugIndex } from "@/lib/entitySlugs";
+import { getInstitutionSlugMap } from "@/lib/entitySlugs";
 import { institutionPath, siteUrl } from "@/lib/urls";
 
 /**
@@ -93,12 +93,12 @@ export default async function sitemap(props: { id: Promise<string> }): Promise<M
     const institutions = await getAllInstitutions();
     // Only indexable institutions (>=5 papers or >=2 editions); thin ones are
     // noindex on the page and must not appear here either.
-    const slugById = new Map((await getInstitutionSlugIndex()).map((row) => [row.id, row.slug]));
+    const slugById = await getInstitutionSlugMap();
     return institutions
       .filter((row) => isInstitutionIndexable(Number(row.papers), Number(row.editions)))
       .slice(0, PAGE)
       .map((row) => ({
-        url: `${base}${institutionPath(slugById.get(row.institution_id) ?? row.institution_id)}`,
+        url: `${base}${institutionPath(slugById[row.institution_id] ?? row.institution_id)}`,
         lastModified: now,
         changeFrequency: "monthly",
         priority: 0.5,

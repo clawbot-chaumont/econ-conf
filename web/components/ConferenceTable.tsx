@@ -85,15 +85,15 @@ export function ConferenceTable({
       </thead>
       <tbody className="divide-y divide-stone-line">
         {rows.map((row) => (
-          <tr key={row.series_id} className="group align-top transition-colors hover:bg-row-hover">
+          <tr key={row.series_id} className="cv-auto group align-top transition-colors hover:bg-row-hover">
             <td className="px-4 py-3">
-              <a
+              <Link
                 href={row.href}
                 className="font-serif text-[1.02rem] text-ink transition-colors hover:text-navy hover:underline"
               >
                 {row.name.trim()}
                 <span aria-hidden className="whitespace-nowrap text-xs text-stone-400 group-hover:text-navy">{"\u00a0→"}</span>
-              </a>
+              </Link>
               <div className="mt-0.5 text-xs text-muted">{row.location || "Location TBA"}</div>
             </td>
             <td className="px-4 py-3">

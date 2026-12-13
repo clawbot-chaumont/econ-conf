@@ -27,7 +27,7 @@ import { ogImage } from "@/lib/og";
 import { canonicalUrl, institutionPath } from "@/lib/urls";
 import { resolveJelSlug, getJelSlugNamer } from "@/lib/slugs";
 import { jelSlug, truncatePhrase, institutionSlug } from "@/lib/slug";
-import { getInstitutionSlugIndex, buildProgrammeSlugs } from "@/lib/entitySlugs";
+import { getInstitutionSlugIndexOf, buildProgrammeSlugs } from "@/lib/entitySlugs";
 import { JsonLd, graph } from "@/components/JsonLd";
 import { AlertSubscribeBar } from "@/components/AlertSubscribeBar";
 import { ALERTS_ENABLED } from "@/lib/features";
@@ -206,14 +206,14 @@ export default async function JelPage({
   const totalPapers = papers.length ? Number(papers[0].total) : 0;
 
   const jelInstitutions = allInstitutions.slice(0, 15);
-  const instSlugById = new Map((await getInstitutionSlugIndex()).map((row) => [row.id, row.slug]));
+  const instSlugById = await getInstitutionSlugIndexOf();
   const institutionItems: RankedBarItem[] = jelInstitutions.map((row) => ({
     id: row.institution_id,
     label: row.canonical_name,
     country: row.country,
     value: row.papers,
     formattedValue: plural(row.papers, "paper"),
-    href: institutionPath(instSlugById.get(row.institution_id) ?? institutionSlug(row.canonical_name)),
+    href: institutionPath(instSlugById(row.institution_id) ?? institutionSlug(row.canonical_name)),
     tooltip: `${row.canonical_name}${row.country ? ` (${row.country})` : ""} · ${row.papers.toLocaleString()} ${selected} papers`,
   }));
 

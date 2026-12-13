@@ -9,6 +9,7 @@ import {
   facetsForScope,
   paramsQuery,
   scopeKey,
+  PAPERS_PAGE_SIZE,
   type PaperScope,
   type PaperScopeParams,
   type PapersFacets,
@@ -67,48 +68,65 @@ export function ProgrammeExplorer({
     if (initialParams.q?.trim()) next.q = initialParams.q.trim();
     return next;
   });
-  const [payload, setPayload] = useState<{ title: string; papers: PaperSearchRow[] }>({
-    title,
-    papers: initialPapers,
-  });
+
+  // Server-side pagination: the browser only ever holds the rows for pages it
+  // has visited, so transfer/parse/render stay O(page size) — independent of the
+  // edition's paper count. Page 1 is seeded from the server-rendered
+  // `initialPapers`; later pages are fetched on demand from `/api/papers`.
+  const initialTotalRows = initialPapers.length ? Number(initialPapers[0].total) : total;
+  const initialFirstPage = initialPapers.slice(0, PAPERS_PAGE_SIZE);
+  const [pages, setPages] = useState<Record<number, PaperSearchRow[]>>({ 1: initialFirstPage });
+  const [page, setPage] = useState(1);
+  const [loadTitle, setLoadTitle] = useState(title);
+  const [totalRows, setTotalRows] = useState(initialTotalRows > 0 ? initialTotalRows : initialFirstPage.length);
   const [pending, setPending] = useState(false);
   const latest = useRef(0);
   const scopeKeyString = scopeKey(scope);
 
-  const hasParams = (next: PaperScopeParams) =>
-    Boolean(next.q) || facets.some((facet) => Boolean(next[facet.param]));
+  const requestPage = useCallback(
+    (nextParams: PaperScopeParams, nextPage: number) => {
+      const request = ++latest.current;
+      setPending(true);
+      const qs = paramsQuery(nextParams);
+      const offset = (nextPage - 1) * PAPERS_PAGE_SIZE;
+      const url = `/api/papers?scope=${encodeURIComponent(scopeKeyString)}&offset=${offset}&limit=${PAPERS_PAGE_SIZE}${qs ? `&${qs}` : ""}`;
+      fetch(url)
+        .then((response) =>
+          response.ok
+            ? (response.json() as Promise<{ title: string; papers: PaperSearchRow[]; total: number }>)
+            : null,
+        )
+        .then((response) => {
+          if (request !== latest.current || !response) return;
+          setPages((prev) => ({ ...prev, [nextPage]: response.papers }));
+          setTotalRows(response.total);
+          if (response.title) setLoadTitle(response.title);
+        })
+        .catch(() => {
+          // Keep the current page on failure; pagination controls remain usable.
+        })
+        .finally(() => {
+          if (request === latest.current) setPending(false);
+        });
+    },
+    [scopeKeyString],
+  );
 
-  // The server sends only the first screenful (initialPapers) so the page paints
-  // fast; when the full set is larger, hydrate the rest from the cached
-  // /api/papers loader in the background so pagination covers every row. Skipped
-  // when a filter is active — the filter load already returns the full set.
-  const hydrated = useRef(false);
-  const initialTotal = initialPapers.length ? Number(initialPapers[0].total) : total;
+  // Fetch a page when it is missing from the cache.
   useEffect(() => {
-    if (hydrated.current) return;
-    hydrated.current = true;
-    if (hasParams(params)) return;
-    if (initialPapers.length >= initialTotal) return;
-    const request = latest.current + 1;
-    fetch(`/api/papers?scope=${encodeURIComponent(scopeKeyString)}`)
-      .then((response) =>
-        response.ok ? (response.json() as Promise<{ title: string; papers: PaperSearchRow[] }>) : null,
-      )
-      .then((response) => {
-        if (request === latest.current && response && response.papers.length) setPayload(response);
-      })
-      .catch(() => {
-        // First screenful stays visible; pagination just covers it.
-      });
+    if (pages[page]) return;
+    requestPage(params, page);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [page, pages]);
 
-  // Abort in-flight loads on unmount.
+  // Abort / drop in-flight loads on unmount.
   useEffect(() => () => void (latest.current += 1), []);
+
+  const currentRows = useMemo(() => pages[page] ?? [], [pages, page]);
+  const pageCount = Math.max(1, Math.ceil(totalRows / PAPERS_PAGE_SIZE));
 
   const hasActive =
     Boolean(params.q) || facets.some((facet) => Boolean(params[facet.param]));
-  const visibleTotal = payload.papers.length ? Number(payload.papers[0].total) : total;
 
   const syncUrl = (next: PaperScopeParams) => {
     const qs = paramsQuery(next);
@@ -126,76 +144,87 @@ export function ProgrammeExplorer({
       }
       setParams(clean);
       syncUrl(clean);
+      latest.current += 1;
+      setPage(1);
 
       if (!paramsQuery(clean)) {
-        latest.current += 1;
+        // Unfiltered reset: reuse the server-rendered first page.
+        setPages({ 1: initialFirstPage });
+        setTotalRows(initialTotalRows > 0 ? initialTotalRows : initialFirstPage.length);
+        setLoadTitle(title);
         setPending(false);
-        setPayload({ title, papers: initialPapers });
         return;
       }
-
-      const request = ++latest.current;
-      setPending(true);
-      const qs = paramsQuery(clean);
-      fetch(`/api/papers?scope=${encodeURIComponent(scopeKeyString)}&${qs}`)
-        .then((response) =>
-          response.ok ? (response.json() as Promise<{ title: string; papers: PaperSearchRow[] }>) : null,
-        )
-        .then((response) => {
-          if (request === latest.current && response) setPayload(response);
-        })
-        .catch(() => {
-          // Keep the current rows on failure; the URL still reflects intent.
-        })
-        .finally(() => {
-          if (request === latest.current) setPending(false);
-        });
+      // Filtered: drop cached pages and load page 1 with the filter applied.
+      setPages({});
+      requestPage(clean, 1);
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [scopeKeyString, basePath, title, initialPapers],
+    [basePath, title, initialFirstPage, initialTotalRows, requestPage],
   );
 
   // Lazy author → institution detail for the rows on screen. The bulk payload
-  // omits `authors_detail`; we fetch it for the current page in 100-row batches.
+  // omits `authors_detail`; we fetch it in batches for the CURRENT page only, so
+  // enrichment cost tracks the visible page (≤ PAGE_SIZE rows), not the edition.
   const [details, setDetails] = useState<Record<string, PaperSearchRow["authors_detail"]>>({});
   const loadedIds = useRef<Set<string>>(new Set());
-  const rowsKey = payload.papers;
+  const rowsKey = currentRows;
 
   useEffect(() => {
-    const pendingIds = rowsKey
-      .filter((row) => !row.authors_detail && !loadedIds.current.has(row.paper_id))
-      .map((row) => row.paper_id)
-      .slice(0, 200);
-    if (!pendingIds.length) return;
-    pendingIds.forEach((id) => loadedIds.current.add(id));
+    const controller = new AbortController();
     let cancelled = false;
-    const loadBatch = async (ids: string[]) => {
-      if (!ids.length) return;
-      try {
-        const response = await fetch(`/api/papers?authorsFor=${encodeURIComponent(ids.join(","))}`);
-        if (!response.ok) throw new Error("detail fetch failed");
-        const map = (await response.json()) as Record<string, PaperSearchRow["authors_detail"]>;
-        if (!cancelled) setDetails((prev) => ({ ...prev, ...map }));
-      } catch {
-        ids.forEach((id) => loadedIds.current.delete(id));
+
+    const run = async () => {
+      // Loop until no unprocessed rows remain. `loadedIds` prevents re-fetching
+      // a batch that is already in flight or done; failures are removed so a
+      // later run can retry. An EMPTY `authors_detail` array (the compact
+      // listing returns `[]`, not `undefined`) means "not enriched yet", so it
+      // must be treated as missing.
+      const hasDetail = (row: PaperSearchRow) =>
+        Array.isArray(row.authors_detail) && row.authors_detail.length > 0;
+      for (;;) {
+        if (cancelled) return;
+        const pendingIds = rowsKey
+          .filter((row) => !hasDetail(row) && !loadedIds.current.has(row.paper_id))
+          .map((row) => row.paper_id)
+          .slice(0, 200);
+        if (!pendingIds.length) return;
+        pendingIds.forEach((id) => loadedIds.current.add(id));
+        try {
+          const response = await fetch(
+            `/api/papers?authorsFor=${encodeURIComponent(pendingIds.join(","))}`,
+            { signal: controller.signal },
+          );
+          if (!response.ok) throw new Error("detail fetch failed");
+          const map = (await response.json()) as Record<string, PaperSearchRow["authors_detail"]>;
+          if (cancelled) return;
+          setDetails((prev) => ({ ...prev, ...map }));
+        } catch {
+          pendingIds.forEach((id) => loadedIds.current.delete(id));
+          return; // network/abort error: stop draining; the next run retries
+        }
       }
     };
-    void loadBatch(pendingIds);
+    void run();
     return () => {
       cancelled = true;
+      controller.abort();
     };
   }, [rowsKey, params]);
 
   const rowsWithDetails = useMemo(
     () =>
       Object.keys(details).length === 0
-        ? payload.papers
-        : payload.papers.map((row) =>
-            row.authors_detail || !details[row.paper_id]
-              ? row
-              : { ...row, authors_detail: details[row.paper_id] },
-          ),
-    [payload.papers, details],
+        ? currentRows
+        : currentRows.map((row) => {
+            // Treat an empty `authors_detail` array as "not enriched" (the
+            // compact listing returns `[]`), so the lazily-fetched detail wins.
+            const existing = Array.isArray(row.authors_detail) ? row.authors_detail : undefined;
+            const fetched = details[row.paper_id];
+            if ((existing && existing.length > 0) || !fetched) return row;
+            return { ...row, authors_detail: fetched };
+          }),
+    [currentRows, details],
   );
 
   // Report filtering once the user settles on a filter/search.
@@ -284,29 +313,23 @@ export function ProgrammeExplorer({
         filter={activeLabel}
         onClear={basePath}
         onClearAction={clearFilters}
-        total={visibleTotal}
+        total={totalRows}
         descriptions={descriptions}
-        title={payload.title || title}
+        title={loadTitle || title}
         showConference={showConference}
         emptyMessage={emptyMessage}
         pending={pending}
         slugs={slugs}
-        meta={
-          hasActive
-            ? `${payload.papers.length.toLocaleString()} of ${plural(visibleTotal, "paper")}`
-            : plural(visibleTotal, "paper")
-        }
+        meta={plural(totalRows, "paper")}
         resetKey={activeLabel ?? ""}
+        page={page}
+        pageCount={pageCount}
+        onPageChange={setPage}
+        serverPaged
       />
 
-      {hasActive && payload.papers.length < visibleTotal ? (
-        <p className="mt-2 text-xs text-muted">
-          Showing filtered rows only —{" "}
-          <Link href={basePath} onClick={clearFilters} className="text-navy hover:underline">
-            show all {plural(visibleTotal, "paper")}
-          </Link>
-          .
-        </p>
+      {typeof window !== "undefined" && pages[page] === undefined ? (
+        <p className="mt-2 text-xs text-muted">Loading page {page}…</p>
       ) : null}
     </section>
   );

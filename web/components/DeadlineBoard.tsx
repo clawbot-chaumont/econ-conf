@@ -43,12 +43,22 @@ export function DeadlineBoard({
   );
   const [jel, setJel] = useState("all");
 
-  const filtered = rows.filter((row) => jel === "all" || (row.top_jels ?? []).includes(jel));
+  const filtered = useMemo(
+    () => rows.filter((row) => jel === "all" || (row.top_jels ?? []).includes(jel)),
+    [rows, jel],
+  );
   const visible = filtered.slice(0, limit);
-  const total = totalCount ?? rows.length;
+  // `totalCount` is the unfiltered open-deadline count. Once a JEL field is
+  // selected, the "View all N" figure must describe the filtered set, otherwise
+  // it advertises a number the filter does not match.
+  const total = jel === "all" ? (totalCount ?? rows.length) : filtered.length;
   const remaining = total - visible.length;
+  const viewAllHref = jel === "all" ? "/conferences" : `/conferences?jel=${encodeURIComponent(jel)}`;
 
-  const openCount = rows.filter((row) => row.days_until_cfp !== null && row.days_until_cfp >= 0).length;
+  const openCount = useMemo(
+    () => rows.filter((row) => row.days_until_cfp !== null && row.days_until_cfp >= 0).length,
+    [rows],
+  );
 
   return (
     <section id="deadlines" className="scroll-mt-28">
@@ -195,7 +205,7 @@ export function DeadlineBoard({
 
       {remaining > 0 ? (
         <div className="mt-2 hidden text-right text-sm lg:block">
-          <Link href="/conferences" className="text-navy hover:underline">
+          <Link href={viewAllHref} className="text-navy hover:underline">
             View all {total} deadlines →
           </Link>
         </div>
@@ -241,7 +251,7 @@ export function DeadlineBoard({
           </p>
         ) : null}
         {remaining > 0 ? (
-          <Link href="/conferences" className="block text-right text-sm text-navy hover:underline">
+          <Link href={viewAllHref} className="block text-right text-sm text-navy hover:underline">
             View all {total} deadlines →
           </Link>
         ) : null}

@@ -239,7 +239,7 @@ export default async function SeriesHubPage({
                   </span>
                 </span>
                 <span className="flex items-center gap-2">
-                  <LifecycleChip edition={e} />
+                  <LifecycleChip edition={e} showOnly="upcoming" />
                   <span className="font-mono text-[11px] text-muted tabular-nums">
                     {e.papers > 0 ? plural(e.papers, "paper") : "no programme yet"}
                   </span>
