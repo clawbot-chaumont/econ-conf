@@ -47,15 +47,6 @@ export function compareDates(a: string | null, b: string | null, reference: numb
   return tb - ta;
 }
 
-export function compareConferenceRows(a: ConferenceTableRow, b: ConferenceTableRow, sort: SortState, reference: number): number {
-  if (sort.key === "papers") {
-    const delta = a.papers - b.papers;
-    return sort.dir === "asc" ? delta : -delta;
-  }
-  if (sort.key === "cfp") return compareDates(a.cfpDeadline, b.cfpDeadline, reference, sort.dir);
-  return compareDates(a.conferenceDate, b.conferenceDate, reference, sort.dir);
-}
-
 /**
  * Case-insensitive substring match over the columns the listing shows (name,
  * location, id). Shared by the server render and the client table so the same
@@ -70,11 +61,9 @@ export function rowMatchesTerm(row: ConferenceTableRow, term: string): boolean {
 }
 
 /**
- * Does the series match the picked JEL code? Same rule as the SQL
- * `get_conferences_by_jel`: a one-letter code matches every level-2 code in
- * that section, a full level-2 code matches itself, and any code whose two-digit
- * group equals the pick also counts (so `E5` extends to `E51`…). An empty pick
- * matches everything.
+ * Does the series match the picked JEL code? A one-letter code matches every
+ * level-2 code in that section; a level-2 code matches itself or a finer code
+ * in the same two-digit group (`E5` also covers `E51`…). Empty pick matches all.
  */
 export function rowMatchesJel(codes: readonly string[] | undefined, pick: string): boolean {
   if (!pick) return true;
@@ -86,27 +75,50 @@ export function rowMatchesJel(codes: readonly string[] | undefined, pick: string
   });
 }
 
+/** The row's edition is upcoming: its start date is on/after the reference day. */
+export function isUpcoming(row: ConferenceTableRow, reference: number): boolean {
+  const ms = DATE_EPOCH(row.conferenceDate ?? null);
+  return ms !== null && ms >= reference;
+}
+
+/** Days from the reference day until the deadline (negative: already closed). */
+export function cfpDaysLeft(row: ConferenceTableRow, reference: number): number | null {
+  const ms = DATE_EPOCH(row.cfpDeadline ?? null);
+  return ms === null ? null : Math.round((ms - reference) / 86_400_000);
+}
+
 /**
  * The listing's ordering: the requested column, then series with a published
- * programme first, then alphabetically so the table is stable. Single source of
- * truth for the server render and the client table.
+ * programme first, then alphabetically so the table is stable. "All
+ * conferences" is the default view — open calls are surfaced by the "Open CFPs
+ * only" toggle and the per-row deadline countdowns, not by reordering. Single
+ * source of truth for the server render and the client table.
  */
 export function orderConferenceRows(rows: readonly ConferenceTableRow[], sort: SortState, reference: number): ConferenceTableRow[] {
+  const compare = (a: ConferenceTableRow, b: ConferenceTableRow): number =>
+    sort.key === "papers"
+      ? sort.dir === "asc"
+        ? a.papers - b.papers
+        : b.papers - a.papers
+      : compareDates(
+          sort.key === "cfp" ? a.cfpDeadline : a.conferenceDate,
+          sort.key === "cfp" ? b.cfpDeadline : b.conferenceDate,
+          reference,
+          sort.dir,
+        );
   return [...rows].sort((a, b) => {
-    const primary = compareConferenceRows(a, b, sort, reference);
+    const primary = compare(a, b);
     if (primary !== 0) return primary;
     if (a.hasProgram !== b.hasProgram) return a.hasProgram ? -1 : 1;
     return a.name.localeCompare(b.name);
   });
 }
 
-/** Start of today (UTC) used as the reference day for date sorting. */
+/** Start of today (UTC) used as the reference day for sorting and countdowns. */
 export function todayUtc(): number {
   const now = new Date();
   return Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
 }
-
-
 
 export const SORT_KEYS: readonly SortKey[] = ["cfp", "date", "papers"];
 
@@ -159,3 +171,62 @@ export function initialSortFromParams(sort?: string, dir?: string): SortState {
 }
 
 
+
+/**
+ * Does the row's region match the picked country or continent? Matches against
+ * the visible `City, Country` label (and the country on its own), so "Germany"
+ * and "Europe" (via `countryRegions`) both resolve. Empty pick = everything.
+ */
+export function regionLabel(row: ConferenceTableRow): string {
+  const parts = row.location.split(",");
+  const country = parts.length > 1 ? parts[parts.length - 1].trim() : "";
+  return countryRegions(country) ? `${country} (${countryRegions(country)})` : country;
+}
+
+/** Map a country name to its continent, for the region picker. */
+export function countryRegions(country: string | null | undefined): string | null {
+  if (!country) return null;
+  return COUNTRY_REGION[country.trim()] ?? null;
+}
+
+export function rowMatchesRegion(row: ConferenceTableRow, region: string): boolean {
+  if (!region) return true;
+  const place = row.location.toLowerCase();
+  const country = row.location.split(",").slice(-1)[0]?.trim() ?? "";
+  return (
+    place.includes(region.toLowerCase()) ||
+    (countryRegions(country) ?? "").toLowerCase() === region.toLowerCase()
+  );
+}
+
+/** Continents used by the region filter, in display order. */
+export const REGIONS = ["Europe", "North America", "Asia", "Latin America", "Africa", "Oceania"] as const;
+export type Region = (typeof REGIONS)[number];
+
+// Country → continent for the countries the corpus actually lists. Kept small:
+// unknown countries simply never match a continent and fall back to country-name
+// matching against the location label.
+const COUNTRY_REGION: Record<string, Region> = {
+  ...Object.fromEntries(
+    (
+      "Albania,Andorra,Austria,Belgium,Bosnia and Herzegovina,Bulgaria,Croatia,Cyprus,Czech Republic,Czechia,Denmark,Estonia,Finland,France,Germany,Greece,Hungary,Iceland,Ireland,Italy,Kosovo,Latvia,Liechtenstein,Lithuania,Luxembourg,Malta,Moldova,Monaco,Montenegro,Netherlands,North Macedonia,Norway,Poland,Portugal,Romania,Russia,Serbia,Slovakia,Slovenia,Spain,Sweden,Switzerland,Turkey,Ukraine,United Kingdom,England,Scotland,Wales,Northern Ireland"
+    )
+      .split(",")
+      .map((name) => [name, "Europe"] as const),
+  ),
+  ...Object.fromEntries(
+    "Canada,United States,USA,US,Mexico".split(",").map((name) => [name, name === "Mexico" ? "Latin America" : "North America"] as const),
+  ),
+  ...Object.fromEntries(
+    "China,Japan,South Korea,Korea,Singapore,India,Indonesia,Malaysia,Thailand,Vietnam,Philippines,Hong Kong,Taiwan,Israel,United Arab Emirates,Qatar,Saudi Arabia,Pakistan,Bangladesh,Sri Lanka,Nepal".split(",").map((name) => [name, "Asia"] as const),
+  ),
+  ...Object.fromEntries(
+    "Argentina,Brazil,Chile,Colombia,Peru,Uruguay,Paraguay,Bolivia,Ecuador,Venezuela,Costa Rica,Panama,Guatemala,Dominican Republic,Cuba,Jamaica,Trinidad and Tobago".split(",").map((name) => [name, "Latin America"] as const),
+  ),
+  ...Object.fromEntries(
+    "South Africa,Kenya,Nigeria,Ghana,Egypt,Morocco,Tunisia,Ethiopia,Tanzania,Uganda,Rwanda,Senegal,Ivory Coast,Cameroon,Botswana,Namibia,Zambia,Zimbabwe,Mozambique,Algeria".split(",").map((name) => [name, "Africa"] as const),
+  ),
+  ...Object.fromEntries(
+    "Australia,New Zealand,Fiji,Papua New Guinea".split(",").map((name) => [name, "Oceania"] as const),
+  ),
+};

@@ -8,11 +8,13 @@ import { getJelSlugIndex } from "@/lib/slugs";
 import { HairlineBar, PageHeader, SectionHead } from "@/components/ui";
 import { canonicalUrl } from "@/lib/urls";
 import { DEFAULT_OG_IMAGES } from "@/lib/metadata";
-import { spaced, trimWords } from "@/lib/seo";
+import { breadcrumbList, spaced, trimWords } from "@/lib/seo";
+import { JsonLd, graph } from "@/components/JsonLd";
 
 export const revalidate = 600;
 
 const TOPICS_TITLE = "Economics research topics (JEL) in conference papers";
+const TOPICS_H1 = "Economics Research Topics by JEL Field";
 
 type JelIndex = {
   rows: JelBaselineRow[];
@@ -53,7 +55,9 @@ export async function generateMetadata(): Promise<Metadata> {
     ),
   );
   return {
-    title: TOPICS_TITLE,
+    // The root layout appends "· Econ WIP"; dropping the template here avoids
+    // "… · Econ WIP · Econ WIP" while keeping the same brand suffix.
+    title: { absolute: `${TOPICS_TITLE} · Econ WIP` },
     description,
     alternates: { canonical: canonicalUrl("/jel") },
     openGraph: {
@@ -87,7 +91,7 @@ export default async function JelIndexPage() {
   const leaders = leading
     .map((row) => {
       const label = row.name ? `${row.name} (${row.code})` : `JEL ${row.code}`;
-      return `${label} with ${row.papers.toLocaleString()} papers (${pct(row.share, 0)})`;
+      return `${label} with ${row.papers.toLocaleString()} papers (${pct(row.share, 1)})`;
     })
     .join(", ");
   const summary = `${total.toLocaleString()} classified papers across ${rows.length} JEL fields.${
@@ -96,7 +100,15 @@ export default async function JelIndexPage() {
 
   return (
     <div className="space-y-8">
-      <PageHeader kicker="Topics" title="Economics research topics" description={summary} />
+      <JsonLd
+        data={graph([
+          breadcrumbList([
+            { name: "Home", path: "/" },
+            { name: "Topics", path: "/jel" },
+          ]),
+        ])}
+      />
+      <PageHeader kicker="Topics" title={TOPICS_H1} description={summary} />
 
       <section>
         <SectionHead title="Research fields (JEL categories)" meta="papers · share of classified" />
@@ -121,7 +133,7 @@ export default async function JelIndexPage() {
                 </div>
                 <div className="shrink-0 text-right text-xs text-muted tabular-nums">
                   <span className="metric text-sm text-ink">{row.papers.toLocaleString()}</span>
-                  <span className="ml-1.5">{pct(row.share, 0)}</span>
+                  <span className="ml-1.5">{pct(row.share, 1)}</span>
                 </div>
               </Link>
             </li>

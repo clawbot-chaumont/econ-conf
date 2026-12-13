@@ -11,9 +11,11 @@ import { ConferenceTable } from "@/components/ConferenceTable";
 import { initialSortFromParams, todayUtc, type ConferenceTableRow } from "@/lib/conference-sort";
 import { canonicalUrl } from "@/lib/urls";
 import { DEFAULT_OG_IMAGES } from "@/lib/metadata";
-import { trimWords } from "@/lib/seo";
+import { breadcrumbList, itemList, trimWords } from "@/lib/seo";
+import { JsonLd, graph } from "@/components/JsonLd";
 
 const CONFERENCES_TITLE = "Economics conferences and call for papers";
+const CONFERENCES_H1 = "Economics Conferences & Calls for Papers";
 
 /**
  * Corpus-wide series counts for the listing's metadata. Reads the cached slug
@@ -118,12 +120,14 @@ function isNextEdition(edition: EditionRow, candidate: EditionRow | null, refere
 export default async function ConferencesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; jel?: string; sort?: string; dir?: string }>;
+  searchParams: Promise<{ q?: string; jel?: string; sort?: string; dir?: string; region?: string; open?: string }>;
 }) {
-  const { q, jel, sort: sortParam, dir: dirParam } = await searchParams;
+  const { q, jel, sort: sortParam, dir: dirParam, region, open } = await searchParams;
   const initialSort = initialSortFromParams(sortParam, dirParam);
   const initialQ = q?.trim() ?? "";
   const initialJel = jel && isJelCode(jel) ? normalizeJel(jel) : "";
+  const initialRegion = region?.trim() ?? "";
+  const initialOpen = open === "1";
   const sb = supabase();
 
   const [editions, summaryRows, seriesSlugs, jelOptions, seriesJel] = await Promise.all([
@@ -154,8 +158,14 @@ export default async function ConferencesPage({
     ...new Set(jelOptions.map((option) => option.level1Code)),
   ]
     .sort()
-    .map((code) => ({ code, label: `All ${code} · ${jelNames[code] ?? code}` }))
-    .concat(jelOptions.map((option) => ({ code: option.code, label: `${option.code} · ${option.name}` })));
+    .map((code) => ({ code, label: `${code} · ${jelNames[code] ?? code} (all sub-codes)`, section: true }))
+    .concat(
+      jelOptions.map((option) => ({
+        code: option.code,
+        label: `${option.code} · ${option.name}`,
+        section: false,
+      })),
+    );
   const initialJelLabel = initialJel
     ? jelPickerOptions.find((option) => option.code === initialJel)?.label ??
       `${initialJel} · ${jelNames[initialJel] ?? "JEL code"}`
@@ -223,7 +233,23 @@ export default async function ConferencesPage({
 
   return (
     <div className="space-y-8">
-      <PageHeader kicker="Conferences" title="Conferences" />
+      <JsonLd
+        data={graph([
+          breadcrumbList([
+            { name: "Home", path: "/" },
+            { name: "Conferences", path: "/conferences" },
+          ]),
+          itemList({
+            name: CONFERENCES_H1,
+            items: tableRows.slice(0, 100).map((row) => ({ name: row.name, url: row.href })),
+          }),
+        ])}
+      />
+      <PageHeader
+        kicker="Conferences"
+        title={CONFERENCES_H1}
+        description={`${rows.length} economics conference series with open calls for papers or published programmes. Compare CFP deadlines, meeting dates and paper counts, and filter by JEL field, region and date.`}
+      />
 
       <Sheet className="overflow-x-auto">
         <ConferenceTable
@@ -232,9 +258,10 @@ export default async function ConferencesPage({
           initialSort={initialSort}
           initialJel={initialJel}
           initialJelLabel={initialJelLabel}
+          initialRegion={initialRegion}
+          initialOpen={initialOpen}
           jelOptions={jelPickerOptions}
           reference={reference}
-          now={reference}
           empty={
             <>
               No conferences match your filter.{" "}

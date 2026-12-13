@@ -453,6 +453,7 @@ export async function renderConferenceEdition({
               jelProfile={page.jel_profile}
               jelNameFor={nameFor}
               classified={classified}
+              totalPapers={totalPapers}
             />
           </div>
 
@@ -562,9 +563,19 @@ export async function conferenceEditionMetadata(editionId: string, href: string)
   const seriesName = stripTrailingYear(series.name);
   const shortName = stripTrailingYear(series.short_name || series.name);
 
+  // High-CTR pattern: "<series> <year>: CFP deadline (Feb 1), dates & past papers".
+  const shortDateLabel = (iso: string) =>
+    new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      timeZone: "UTC",
+    });
+  const cfpDate = page.next_open_cfp?.cfp_deadline ?? edition.cfp_deadline ?? null;
   const title = hasProgram
-    ? `${seriesName} ${edition.year} programme`
-    : `${seriesName} ${edition.year} dates, location and CFP`;
+    ? `${seriesName} ${edition.year}: past papers, dates${cfpDate ? ` & CFP deadline (${shortDateLabel(cfpDate)})` : ""}`
+    : cfpDate
+      ? `${seriesName} ${edition.year}: CFP deadline (${shortDateLabel(cfpDate)}), dates & location`
+      : `${seriesName} ${edition.year}: dates, location & CFP`;
 
   // Mirrors the visible "At a glance" browse sentence so body text and meta agree:
   // "Browse all {papers} papers from {institutions} institutions at {short_name}
@@ -727,6 +738,7 @@ function ReferenceProfile({
         jelProfile={reference.jel_profile}
         jelNameFor={jelNameFor}
         classified={classified}
+        totalPapers={reference.papers}
       />
     </section>
   );

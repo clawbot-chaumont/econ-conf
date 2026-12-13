@@ -49,6 +49,16 @@ export async function generateStaticParams() {
 const YEAR_NOW = new Date().getUTCFullYear();
 const upcomingYear = YEAR_NOW + 1;
 
+const seriesTitleLabel = (name: string) => name.replace(/\s+\d{4}$/, "").trim();
+
+/** "Feb 1" (no year) for compact title dates. */
+const shortDate = (iso: string) =>
+  new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  });
+
 export async function generateMetadata({ params }: { params: Promise<{ series: string }> }): Promise<Metadata> {
   const { series: slug } = await params;
   const row = await resolveSeriesSlug(slug);
@@ -63,7 +73,12 @@ export async function generateMetadata({ params }: { params: Promise<{ series: s
     ? `${Math.min(...hub.editions.map((e) => e.year))}–${Math.max(...hub.editions.map((e) => e.year))}`
     : "";
 
-  const title = `${row.name} ${upcomingYear} call for papers, programme & topics`;
+  // High-CTR pattern: "<series> <year>: CFP deadline (Feb 1), dates & past papers".
+  const yearLabel = active?.year ?? latest?.year ?? upcomingYear;
+  const label = seriesTitleLabel(row.name);
+  const title = active?.cfp_deadline
+    ? `${label} ${yearLabel}: CFP deadline (${shortDate(active.cfp_deadline)}), dates & past papers`
+    : `${label} ${yearLabel}: dates, location, CFP & past papers`;
   const description = [
     active
       ? `${row.name} ${active.year} ${active.cfp_deadline ? `submission deadline ${fmtDate(active.cfp_deadline)}` : "call for papers"}.`
@@ -280,6 +295,7 @@ export default async function SeriesHubPage({
           jelProfile={stats.jelProfile}
           jelNameFor={nameFor}
           classified={stats.classified}
+          totalPapers={stats.papersTotal}
           titleInstitutions="Top presenting institutions"
           subtitleInstitutions="Summed across all editions"
           titleJel="Main research topics (JEL level 2)"

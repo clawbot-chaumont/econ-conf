@@ -38,6 +38,10 @@ const EDGE_CACHED_EDITION_PATHS = ["/conferences/:series", "/conferences/:series
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Canonical URLs carry a trailing slash (`/conferences/`). Next 308-redirects
+  // `/conferences` → `/conferences/`, so links, sitemaps and canonicals all
+  // agree on one shape instead of splitting link equity across both.
+  trailingSlash: true,
   turbopack: { root: process.cwd() },
   experimental: {
     // Static generation spawns one worker per CPU by default; with ~30 series
@@ -45,6 +49,19 @@ const nextConfig: NextConfig = {
     // connection pool and trips `statement timeout`. Cap the workers so the
     // SSG prebuild stays within the pool.
     cpus: 2,
+  },
+  async redirects() {
+    // The apex host must not compete with the canonical www origin: every
+    // canonical tag, sitemap URL and OG URL is built on https://www.econwip.eu,
+    // so a request to econwip.eu is sent to the same path on www (one hop,
+    // query preserved). A legacy host (econwip.com) maps page-for-page too.
+    const hosts = ["econwip.eu", "econwip.com", "www.econwip.com"];
+    return hosts.map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host }],
+      destination: "https://www.econwip.eu/:path*",
+      permanent: true,
+    }));
   },
   async rewrites() {
     // `generateSitemaps` does not emit a parent `/sitemap.xml` index, and a route

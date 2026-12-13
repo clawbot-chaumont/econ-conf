@@ -55,6 +55,9 @@ export async function AnalyticalBreakdown({
   jelProfile,
   jelNameFor,
   classified,
+  /** Programme size the shares are taken of. Defaults to `classified` for
+   *  callers that only carry the classified count. */
+  totalPapers,
   titleInstitutions = "Top presenting institutions",
   subtitleInstitutions = "By papers presented",
   titleJel = "Main research topics (JEL level 2)",
@@ -64,6 +67,7 @@ export async function AnalyticalBreakdown({
   jelProfile: JelProfileRow[];
   jelNameFor?: (code: string) => string | null;
   classified: number;
+  totalPapers: number;
   titleInstitutions?: string;
   subtitleInstitutions?: string;
   titleJel?: string;
@@ -72,8 +76,14 @@ export async function AnalyticalBreakdown({
   const instShown = capInstitutions(institutions).shown;
   const slugFor = await getInstitutionSlugIndexOf();
 
+  // Shares are taken of the *whole programme*: an institution with 6 papers in
+  // a 78-paper programme shows 8%. (The stored `share` is of matched papers,
+  // which overstates the denominator when some papers lack an affiliation.)
+  const total = totalPapers > 0 ? totalPapers : classified;
+  const shareOfTotal = (papers: number) => (total > 0 ? papers / total : 0);
+
   const instItems: RankedBarItem[] = instShown.map((row) => {
-    const valueLabel = pct(row.share, 0);
+    const valueLabel = pct(shareOfTotal(row.papers), 0);
     return {
       id: row.institution_id,
       label: row.canonical_name,
@@ -91,8 +101,7 @@ export async function AnalyticalBreakdown({
     .slice(0, 10)
     .map((row) => {
       const code = row.jel_level2 as string;
-      const share = classified ? row.papers / classified : 0;
-      const valueLabel = pct(share, 0);
+      const valueLabel = pct(shareOfTotal(row.papers), 0);
       const name = jelNameFor?.(code) ?? null;
       return {
         id: code,

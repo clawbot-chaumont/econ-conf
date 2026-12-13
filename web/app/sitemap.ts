@@ -27,6 +27,7 @@ import { institutionPath, siteUrl } from "@/lib/urls";
  */
 export const revalidate = 3600;
 
+
 const PAGE = 50_000;
 
 const IDS = ["static", "series", "editions", "institutions", "jel", "deadlines"] as const;
@@ -50,7 +51,7 @@ export default async function sitemap(props: { id: Promise<string> }): Promise<M
       { path: "/jel", priority: 0.7, freq: "weekly" as const },
       { path: "/methodology", priority: 0.4, freq: "monthly" as const },
     ].map((route) => ({
-      url: `${base}${route.path}`,
+      url: `${base}${route.path}/`,
       lastModified: now,
       changeFrequency: route.freq,
       priority: route.priority,
@@ -60,7 +61,7 @@ export default async function sitemap(props: { id: Promise<string> }): Promise<M
   if (id === "series") {
     const series = await getSeriesSlugIndex();
     return series.slice(0, PAGE).map((row) => ({
-      url: `${base}/conferences/${row.slug}`,
+      url: `${base}/conferences/${row.slug}/`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.8,
@@ -81,7 +82,7 @@ export default async function sitemap(props: { id: Promise<string> }): Promise<M
       .map((row) => {
         const isLatest = latestYear.get(row.series_id) === row.year;
         return {
-          url: `${base}/conferences/${slugBySeries.get(row.series_id)}/${row.year}`,
+          url: `${base}/conferences/${slugBySeries.get(row.series_id)}/${row.year}/`,
           lastModified: row.last_updated ? new Date(row.last_updated) : now,
           changeFrequency: isLatest ? ("weekly" as const) : ("monthly" as const),
           priority: isLatest ? 0.8 : 0.5,
@@ -98,7 +99,7 @@ export default async function sitemap(props: { id: Promise<string> }): Promise<M
       .filter((row) => isInstitutionIndexable(Number(row.papers), Number(row.editions)))
       .slice(0, PAGE)
       .map((row) => ({
-        url: `${base}${institutionPath(slugById[row.institution_id] ?? row.institution_id)}`,
+        url: `${base}${institutionPath(slugById[row.institution_id] ?? row.institution_id)}/`,
         lastModified: now,
         changeFrequency: "monthly",
         priority: 0.5,
@@ -110,7 +111,7 @@ export default async function sitemap(props: { id: Promise<string> }): Promise<M
       .filter((row) => row.code.length <= 2)
       .slice(0, PAGE)
       .map((row) => ({
-        url: `${base}/deadlines/${row.slug}`,
+        url: `${base}/deadlines/${row.slug}/`,
         lastModified: now,
         changeFrequency: "daily",
         priority: row.code.length === 1 ? 0.8 : 0.7,
@@ -132,7 +133,7 @@ export default async function sitemap(props: { id: Promise<string> }): Promise<M
     .filter((code) => slugByCode.has(code))
     .slice(0, PAGE)
     .map((code) => ({
-      url: `${base}/jel/${slugByCode.get(code)}`,
+      url: `${base}/jel/${slugByCode.get(code)}/`,
       lastModified: now,
       changeFrequency: code.length === 1 ? "weekly" : "monthly",
       priority: code.length === 1 ? 0.7 : 0.6,

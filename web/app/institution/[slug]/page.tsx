@@ -37,12 +37,19 @@ type SearchParams = { jel?: string; series?: string; compare?: string; q?: strin
 
 type LetterShare = { letter: string; papers: number; share: number };
 
-function letterShares(profile: JelProfileRow[], total: number): LetterShare[] {
+/**
+ * Research-field split. Shares are of the institution's *whole* paper count
+ * (`papersTotal`), so a field holding 12 of 400 papers reads 3% rather than
+ * 3/(classified papers). Falls back to the classified count when the total is
+ * not known yet.
+ */
+function letterShares(profile: JelProfileRow[], papersTotal: number, classified: number): LetterShare[] {
   const byLetter = new Map<string, number>();
   for (const row of profile) {
     if (!row.jel_letter) continue;
     byLetter.set(row.jel_letter, (byLetter.get(row.jel_letter) ?? 0) + row.papers);
   }
+  const total = papersTotal > 0 ? papersTotal : classified;
   return [...byLetter.entries()]
     .map(([letter, papers]) => ({ letter, papers, share: total ? papers / total : 0 }))
     .sort((a, b) => b.papers - a.papers);
@@ -192,11 +199,16 @@ export default async function InstitutionPage({
   const nameFor = createJelNamer(descriptions);
 
   const totalClassified = page.jel_profile.reduce((sum, row) => sum + row.papers, 0);
-  const letters = letterShares(page.jel_profile, totalClassified);
+  const letters = letterShares(page.jel_profile, inst.papers, totalClassified);
 
-  const compareTotal = comparePage?.jel_profile.reduce((sum, row) => sum + row.papers, 0) ?? 0;
+  const compareClassified = comparePage?.jel_profile.reduce((sum, row) => sum + row.papers, 0) ?? 0;
   const compareLetters = comparePage
-    ? new Map(letterShares(comparePage.jel_profile, compareTotal).map((row) => [row.letter, row]))
+    ? new Map(
+        letterShares(comparePage.jel_profile, comparePage.institution.papers, compareClassified).map((row) => [
+          row.letter,
+          row,
+        ]),
+      )
     : null;
 
   const compareCountRows = compareCountRowsPromise ? await compareCountRowsPromise : [];
@@ -415,7 +427,7 @@ export default async function InstitutionPage({
         left={
           <RankedBarList
             title={`Where ${inst.canonical_name} economists present most`}
-            subtitle="Top venues, latest edition"
+            subtitle={`Latest edition · share of all ${inst.papers.toLocaleString()} papers`}
             metricLabel="papers · share"
             items={venues}
             scaleMode="max"
@@ -429,7 +441,7 @@ export default async function InstitutionPage({
           <div>
             <RankedBarList
               title="Top research topics (JEL code)"
-              subtitle="Share of classified papers"
+              subtitle={`Share of all ${inst.papers.toLocaleString()} papers`}
               metricLabel="share"
               items={fields}
               scaleMode="max"

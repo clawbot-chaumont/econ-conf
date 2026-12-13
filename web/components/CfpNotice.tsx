@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { fmtDate, fmtDateRange } from "@/lib/format";
+import { durationWords, fmtDate, fmtDateRange } from "@/lib/format";
 import { editionLifecycle, relativeDays } from "@/lib/edition-status";
 import type { Edition, NextOpenCfp, PreviousEdition } from "@/lib/types";
 
@@ -123,10 +123,7 @@ export function CfpNotice({
 
 
 function countdownWords(days: number): string {
-  if (days < 0) return `closed ${Math.abs(days)} day${Math.abs(days) === 1 ? "" : "s"} ago`;
+  if (days < 0) return `closed ${durationWords(Math.abs(days))} ago`;
   if (days === 0) return "closes today";
-  if (days === 1) return "1 day left";
-  if (days < 14) return `${days} days left`;
-  if (days < 60) return `${Math.round(days / 7)} weeks left`;
-  return `${Math.round(days / 30)} months left`;
+  return `${durationWords(days)} left`;
 }

@@ -17,9 +17,11 @@ import {
 } from "@/components/ui";
 import { canonicalUrl, institutionPath } from "@/lib/urls";
 import { DEFAULT_OG_IMAGES } from "@/lib/metadata";
-import { spaced, trimWords } from "@/lib/seo";
+import { breadcrumbList, spaced, trimWords } from "@/lib/seo";
+import { JsonLd, graph } from "@/components/JsonLd";
 
 const INSTITUTIONS_TITLE = "Economics institutions presenting at conferences";
+const INSTITUTIONS_H1 = "Economics Institutions Doing the Research";
 
 /**
  * Corpus-wide totals for the index page's metadata and summary. Reads only the
@@ -192,9 +194,17 @@ export default async function InstitutionsPage({
 
   return (
     <div className="space-y-8">
+      <JsonLd
+        data={graph([
+          breadcrumbList([
+            { name: "Home", path: "/" },
+            { name: "Institutions", path: "/institutions" },
+          ]),
+        ])}
+      />
       <PageHeader
         kicker="Institutions"
-        title="Economics institutions doing the research"
+        title={INSTITUTIONS_H1}
         description={summary ?? `Conference papers and affiliations across ${headerCount}`}
       >
         <form

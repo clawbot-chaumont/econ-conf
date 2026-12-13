@@ -47,11 +47,27 @@ export function fmtDateRange(
   return `${fmtDate(start)} – ${fmtDate(end)}`;
 }
 
-export function countdown(days: number | null | undefined): string {  if (days === null || days === undefined) return "";
-  if (days < 0) return `${Math.abs(days)} days ago`;
-  if (days === 0) return "today";
-  if (days === 1) return "tomorrow";
-  return `in ${days} days`;
+/**
+ * Relative time in calendar words: "in 2 days", "in 3 weeks", "in 4 months".
+ * Days up to a week, then weeks under ~10 weeks, then months — so a far-off
+ * deadline reads "in 8 months" instead of "in 253 days".
+ */
+export function countdown(days: number | null | undefined): string {
+  if (days === null || days === undefined) return "";
+  const span = durationWords(Math.abs(days));
+  return days < 0 ? `${span} ago` : `in ${span}`;
+}
+
+/** "1 day", "6 days", "3 weeks", "4 months" (absolute span, no preposition). */
+export function durationWords(days: number): string {
+  if (days <= 1) return "1 day";
+  if (days <= 6) return `${days} days`;
+  if (days < 70) {
+    const weeks = Math.max(2, Math.round(days / 7));
+    return `${weeks} weeks`;
+  }
+  const months = Math.max(3, Math.round(days / 30.44));
+  return `${months} months`;
 }
 
 export function compact(number: number | null | undefined): string {
