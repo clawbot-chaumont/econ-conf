@@ -16,6 +16,8 @@ export type ConferenceTableRow = {
   papers: number;
   /** Series that already have a published programme (stable tie-break). */
   hasProgram: boolean;
+  /** Level-2 JEL codes featured in the series' programme, most frequent first. */
+  jelCodes: string[];
 };
 
 const DATE_EPOCH = (value: string | null): number | null => {
@@ -54,6 +56,57 @@ export function compareConferenceRows(a: ConferenceTableRow, b: ConferenceTableR
   return compareDates(a.conferenceDate, b.conferenceDate, reference, sort.dir);
 }
 
+/**
+ * Case-insensitive substring match over the columns the listing shows (name,
+ * location, id). Shared by the server render and the client table so the same
+ * `?q=` yields the same rows before and after hydration.
+ */
+export function rowMatchesTerm(row: ConferenceTableRow, term: string): boolean {
+  if (!term) return true;
+  return [row.name, row.location, row.series_id]
+    .join(" ")
+    .toLowerCase()
+    .includes(term);
+}
+
+/**
+ * Does the series match the picked JEL code? Same rule as the SQL
+ * `get_conferences_by_jel`: a one-letter code matches every level-2 code in
+ * that section, a full level-2 code matches itself, and any code whose two-digit
+ * group equals the pick also counts (so `E5` extends to `E51`…). An empty pick
+ * matches everything.
+ */
+export function rowMatchesJel(codes: readonly string[] | undefined, pick: string): boolean {
+  if (!pick) return true;
+  if (!codes?.length) return false;
+  const group = pick.slice(0, 2);
+  return codes.some((code) => {
+    if (pick.length === 1) return code.startsWith(pick);
+    return code === pick || code.startsWith(group);
+  });
+}
+
+/**
+ * The listing's ordering: the requested column, then series with a published
+ * programme first, then alphabetically so the table is stable. Single source of
+ * truth for the server render and the client table.
+ */
+export function orderConferenceRows(rows: readonly ConferenceTableRow[], sort: SortState, reference: number): ConferenceTableRow[] {
+  return [...rows].sort((a, b) => {
+    const primary = compareConferenceRows(a, b, sort, reference);
+    if (primary !== 0) return primary;
+    if (a.hasProgram !== b.hasProgram) return a.hasProgram ? -1 : 1;
+    return a.name.localeCompare(b.name);
+  });
+}
+
+/** Start of today (UTC) used as the reference day for date sorting. */
+export function todayUtc(): number {
+  const now = new Date();
+  return Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+}
+
+
 
 export const SORT_KEYS: readonly SortKey[] = ["cfp", "date", "papers"];
 
@@ -68,9 +121,41 @@ export function nextSortDir(sort: SortState, key: SortKey): SortDirection {
   return sort.key === key && sort.dir === "desc" ? "asc" : "desc";
 }
 
+/**
+ * State after *clicking* a sort control for `key`. Clicking the already-active
+ * column flips its direction (ascending arrows toggle to descending), while a
+ * freshly chosen column starts descending — the order the segmented control
+ * advertises. This is deliberately different from {@link parseSort}'s
+ * "sort link href" semantics, so a clicked `?sort=` URL renders the same rows
+ * on refresh.
+ */
+export function sortStateForClick(current: SortState, key: SortKey): SortState {
+  if (current.key === key) return { key, dir: current.dir === "asc" ? "desc" : "asc" };
+  return { key, dir: "desc" };
+}
+
 /** Coerce the `sort`/`dir` query params into a valid sort state. */
 export function parseSort(sort?: string, dir?: string): SortState {
   const key = SORT_KEYS.includes(sort as SortKey) ? (sort as SortKey) : "papers";
   const direction = dir === "asc" || dir === "desc" ? (dir as SortDirection) : DEFAULT_SORT_DIR[key];
   return { key, dir: direction };
 }
+
+/** Ordering shown when the URL carries no `sort` param (papers, descending). */
+export function defaultSort(): SortState {
+  return { key: "papers", dir: DEFAULT_SORT_DIR.papers };
+}
+
+/**
+ * URL init state: unlike {@link parseSort} (which is built for "next sort"
+ * links), a bare `?sort=<key>` uses the direction a *click* on that column
+ * produces, so a clicked link renders the same order on refresh.
+ */
+export function initialSortFromParams(sort?: string, dir?: string): SortState {
+  if (!SORT_KEYS.includes(sort as SortKey)) return parseSort(sort, dir);
+  const key = sort as SortKey;
+  const direction = dir === "asc" || dir === "desc" ? (dir as SortDirection) : "desc";
+  return { key, dir: direction };
+}
+
+

@@ -2,21 +2,13 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
 import { rowsOrThrow } from "@/lib/db";
-import { getConferencesByJel, getJelDescriptions } from "@/lib/data";
-import { getSeriesSlugIndex, getJelSlugIndex } from "@/lib/slugs";
-import { createJelNamer, isJelCode, normalizeJel } from "@/lib/jel";
-import { fmtDate } from "@/lib/format";
+import { getJelLevel2Options, getJelOptionNames, getSeriesJelCodes } from "@/lib/data";
+import { getSeriesSlugIndex } from "@/lib/slugs";
+import { isJelCode, normalizeJel } from "@/lib/jel";
 import type { ConferenceSummary } from "@/lib/types";
-import { StatusBadge } from "@/components/StatusBadge";
-import { Button, PageHeader, Sheet, Segmented, inputClass } from "@/components/ui";
+import { PageHeader, Sheet } from "@/components/ui";
 import { ConferenceTable } from "@/components/ConferenceTable";
-import {
-  compareConferenceRows,
-  nextSortDir,
-  parseSort,
-  type ConferenceTableRow,
-  type SortKey,
-} from "@/lib/conference-sort";
+import { initialSortFromParams, todayUtc, type ConferenceTableRow } from "@/lib/conference-sort";
 import { canonicalUrl } from "@/lib/urls";
 import { DEFAULT_OG_IMAGES } from "@/lib/metadata";
 import { trimWords } from "@/lib/seo";
@@ -61,10 +53,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const revalidate = 300;
 
-function startOfTodayUtc(): number {
-  const now = new Date();
-  return Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-}
 type EditionRow = {
   edition_id: string;
   series_id: string;
@@ -133,12 +121,12 @@ export default async function ConferencesPage({
   searchParams: Promise<{ q?: string; jel?: string; sort?: string; dir?: string }>;
 }) {
   const { q, jel, sort: sortParam, dir: dirParam } = await searchParams;
-  const sort = parseSort(sortParam, dirParam);
-  const term = q?.trim().toLowerCase() ?? "";
-  const jelCode = jel && isJelCode(jel) ? normalizeJel(jel) : null;
+  const initialSort = initialSortFromParams(sortParam, dirParam);
+  const initialQ = q?.trim() ?? "";
+  const initialJel = jel && isJelCode(jel) ? normalizeJel(jel) : "";
   const sb = supabase();
 
-  const [editions, summaryRows, seriesSlugs, descriptions, jelSlugs, jelSeries] = await Promise.all([
+  const [editions, summaryRows, seriesSlugs, jelOptions, seriesJel] = await Promise.all([
     rowsOrThrow<EditionRow>(
       "edition",
       sb
@@ -154,17 +142,24 @@ export default async function ConferencesPage({
       sb.from("mv_conference_summary").select("edition_id, papers, institutions"),
     ),
     getSeriesSlugIndex(),
-    getJelDescriptions(),
-    getJelSlugIndex(),
-    jelCode ? getConferencesByJel(jelCode) : Promise.resolve([]),
+    getJelLevel2Options(),
+    getSeriesJelCodes(),
   ]);
 
   const slugById = new Map(seriesSlugs.map((row) => [row.series_id, row.slug]));
   const seriesHref = (seriesId: string) => `/conferences/${slugById.get(seriesId) ?? seriesId}`;
-  const nameFor = createJelNamer(descriptions);
-  const jelRow = jelCode ? jelSlugs.find((row) => row.code === jelCode) ?? null : null;
-  const jelName = jelCode ? nameFor(jelCode) ?? jelRow?.name ?? jelCode : null;
-  const jelSeriesIds = new Set(jelSeries.map((row) => row.series_id));
+  const codesById = new Map(seriesJel.map((row) => [row.series_id, row.codes]));
+  const jelNames = await getJelOptionNames();
+  const jelPickerOptions = [
+    ...new Set(jelOptions.map((option) => option.level1Code)),
+  ]
+    .sort()
+    .map((code) => ({ code, label: `All ${code} · ${jelNames[code] ?? code}` }))
+    .concat(jelOptions.map((option) => ({ code: option.code, label: `${option.code} · ${option.name}` })));
+  const initialJelLabel = initialJel
+    ? jelPickerOptions.find((option) => option.code === initialJel)?.label ??
+      `${initialJel} · ${jelNames[initialJel] ?? "JEL code"}`
+    : null;
 
   const summaries = new Map<string, Pick<ConferenceSummary, "papers" | "institutions">>();
   for (const summary of summaryRows) {
@@ -197,32 +192,17 @@ export default async function ConferencesPage({
     groups.set(edition.series_id, group);
   }
 
-  const reference = startOfTodayUtc();
+  const reference = todayUtc();
   for (const edition of editions as unknown as EditionRow[]) {
     const group = groups.get(edition.series_id);
     if (group && isNextEdition(edition, group.next, reference)) group.next = edition;
   }
 
-  let rows = [...groups.values()];
-  if (jelCode) {
-    // Only series whose top JEL codes include this field (consultant §1 Tier 1).
-    rows = rows.filter((row) => jelSeriesIds.has(row.series_id));
-  }
-  if (term) {
-    rows = rows.filter((row) => {
-      const haystack = [row.name, row.short_name, row.series_id, row.latest.city, row.latest.country]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
-      return haystack.includes(term);
-    });
-  }
-  const maxPapers = Math.max(1, ...rows.map((row) => row.papers));
+  const rows = [...groups.values()];
 
-  // Map to the flat rows the sortable client table renders, then order them
-  // by the requested column. CFP deadline and conference date both come from
-  // the *next* edition, so they describe the same event; ties fall back to
-  // series-with-programme first, then alphabetical, so the table is stable.
+  // Map to the flat rows the sortable client table renders. CFP deadline and
+  // conference date both come from the *next* edition, so they describe the
+  // same event. The table does its own filtering and ordering in the browser.
   const tableRows: ConferenceTableRow[] = rows.map((row) => {
     const target = row.program ?? row.latest;
     const next = row.next;
@@ -237,121 +217,27 @@ export default async function ConferencesPage({
       conferenceDate: next?.start_date ?? null,
       papers: row.papers,
       hasProgram: Boolean(row.program),
+      jelCodes: codesById.get(row.series_id) ?? [],
     };
   });
-  tableRows.sort((a, b) => {
-    const primary = compareConferenceRows(a, b, sort, reference);
-    if (primary !== 0) return primary;
-    if (a.hasProgram !== b.hasProgram) return a.hasProgram ? -1 : 1;
-    return a.name.localeCompare(b.name);
-  });
-
-  const sortHrefFor = (key: SortKey) => {
-    const params = new URLSearchParams();
-    if (q?.trim()) params.set("q", q.trim());
-    if (jelCode) params.set("jel", jelCode);
-    params.set("sort", key);
-    params.set("dir", nextSortDir(sort, key));
-    return `/conferences?${params.toString()}`;
-  };
-
-  const upcoming = rows.filter((row) => {
-    const cfp = editionEpoch(row.next?.cfp_deadline ?? null);
-    return cfp !== null && cfp >= reference;
-  }).length;
 
   return (
     <div className="space-y-8">
-      <PageHeader
-        kicker="Conferences"
-        title={jelCode ? `${jelName} (${jelCode}) conferences` : "Conferences"}
-        description={
-          jelCode
-            ? `${rows.length} conference series whose programmes are led by ${jelName} (${jelCode}). Ranked by series with a published programme.`
-            : `${rows.length} conference series, ${upcoming} with an open call for papers. Each row links to the series hub with its papers, institutions and deadlines.`
-        }
-      >
-        <form
-          action="/conferences"
-          className="flex w-full max-w-2xl flex-col gap-2.5 sm:flex-row sm:items-center"
-        >
-          <input
-            name="q"
-            defaultValue={q ?? ""}
-            aria-label="Filter conferences"
-            placeholder="Filter by name, acronym, city, or country"
-            className={`${inputClass} box-border h-10 min-w-0 flex-1 sm:min-w-[220px] sm:max-w-md`}
-          />
-          {jelCode ? <input type="hidden" name="jel" value={jelCode} /> : null}
-          <select
-            name="jel"
-            defaultValue={jelCode ?? ""}
-            aria-label="Filter conferences by JEL field"
-            className={`${inputClass} box-border h-10 w-full sm:w-52`}
-          >
-            <option value="">All JEL fields</option>
-            {jelSlugs
-              .filter((row) => row.code.length === 2)
-              .sort((a, b) => a.code.localeCompare(b.code))
-              .map((row) => (
-                <option key={row.code} value={row.code}>
-                  {row.code} · {nameFor(row.code) ?? row.name ?? ""}
-                </option>
-              ))}
-          </select>
-          <Button type="submit" className="box-border h-10 shrink-0">Filter</Button>
-          {term || jelCode ? (
-            <Link
-              href="/conferences"
-              className="inline-flex h-10 box-border shrink-0 items-center rounded-md border border-stone-line px-3.5 text-sm text-muted hover:border-navy hover:text-navy"
-            >
-              Clear
-            </Link>
-          ) : null}
-        </form>
-      </PageHeader>
-
-      {jelCode ? (
-        <p className="text-xs text-muted">
-          Showing series whose top-3 JEL codes include{" "}
-          <Link href={`/deadlines/${jelRow?.slug ?? jelCode}`} className="text-navy hover:underline">
-            {jelCode} · {jelName}
-          </Link>{" "}
-          ·{" "}
-          <Link href={`/jel/${jelRow?.slug ?? jelCode}`} className="text-navy hover:underline">
-            open the {jelCode} research hub →
-          </Link>
-        </p>
-      ) : null}
-
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-          Sort by
-        </p>
-        <Segmented
-          options={[
-            { value: "cfp", label: "Next CFP deadline", title: "Sort by next call-for-papers deadline" },
-            { value: "date", label: "Next Conference date", title: "Sort by next conference start date" },
-            { value: "papers", label: "Papers", title: "Sort by number of papers" },
-          ]}
-          value={sort.key}
-          renderHref={(key) => sortHrefFor(key as SortKey)}
-        />
-      </div>
+      <PageHeader kicker="Conferences" title="Conferences" />
 
       <Sheet className="overflow-x-auto">
         <ConferenceTable
           rows={tableRows}
-          sort={sort}
-          sortHrefs={{
-            cfp: sortHrefFor("cfp"),
-            date: sortHrefFor("date"),
-            papers: sortHrefFor("papers"),
-          }}
-          maxPapers={maxPapers}
+          initialQ={initialQ}
+          initialSort={initialSort}
+          initialJel={initialJel}
+          initialJelLabel={initialJelLabel}
+          jelOptions={jelPickerOptions}
+          reference={reference}
+          now={reference}
           empty={
             <>
-              No conferences match “{q}”.{" "}
+              No conferences match your filter.{" "}
               <Link href="/conferences" className="text-navy hover:underline">
                 Show all.
               </Link>

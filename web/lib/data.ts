@@ -213,6 +213,17 @@ const institutionOptionsData = unstable_cache(
 export const getJelLevel2Options = cache(jelLevel2OptionsData);
 export const getInstitutionOptions = cache(institutionOptionsData);
 
+/** {code → display name} for every JEL code a /conferences row can carry. */
+export const getJelOptionNames = cache(async (): Promise<Record<string, string>> => {
+  const options = await jelLevel2OptionsData();
+  const names: Record<string, string> = {};
+  for (const option of options) {
+    names[option.code] = option.name;
+    names[option.level1Code] = option.level1Name ?? option.level1Code;
+  }
+  return names;
+});
+
 /**
  * The 20 top-level JEL categories (single letters A–Z) with their names, for the
  * alert JEL pill grid. Derived from the taxonomy so names always match the pages.
@@ -623,6 +634,41 @@ const conferencesByJelData = unstable_cache(
   { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
 );
 export const getConferencesByJel = cache(conferencesByJelData);
+
+/**
+ * Level-2 JEL codes featured in each series' programme, most frequent first,
+ * so the /conferences listing can filter by JEL in the browser without a
+ * server render per code.
+ */
+const seriesJelCodesData = unstable_cache(
+  async (): Promise<{ series_id: string; codes: string[] }[]> => {
+    type Row = { jel_level2: string; papers: number; edition: { series_id: string; status: string } | null };
+    const rows = await rowsOrThrow<Row>(
+      "mv_jel_by_conference",
+      supabase()
+        .from("mv_jel_by_conference")
+        .select("jel_level2, papers, edition(series_id, status)")
+        .not("jel_level2", "is", null),
+    );
+    const bySeries = new Map<string, { code: string; papers: number }[]>();
+    for (const row of rows) {
+      const seriesId = row.edition?.series_id;
+      if (!seriesId || row.edition?.status === "gone") continue;
+      const codes = bySeries.get(seriesId) ?? [];
+      if (!codes.some((entry) => entry.code === row.jel_level2)) {
+        codes.push({ code: row.jel_level2, papers: Number(row.papers) });
+      }
+      bySeries.set(seriesId, codes);
+    }
+    return [...bySeries].map(([series_id, codes]) => ({
+      series_id,
+      codes: codes.sort((a, b) => b.papers - a.papers).map((entry) => entry.code),
+    }));
+  },
+  ["series-jel-codes"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+export const getSeriesJelCodes = cache(seriesJelCodesData);
 
 /** Conferences ranked for a JEL code (with programme totals + share). */
 const jelConferencesData = unstable_cache(

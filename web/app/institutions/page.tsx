@@ -252,6 +252,7 @@ export default async function InstitutionsPage({
                   <td className="px-4 py-3">
                     <Link
                       href={institutionPath(slugById(row.institution_id) ?? institutionSlug(row.canonical_name))}
+                      prefetch={false}
                       title={row.canonical_name}
                       className="font-serif text-[1.02rem] text-ink hover:text-navy"
                     >
