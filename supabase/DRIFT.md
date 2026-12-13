@@ -198,3 +198,31 @@ programme sheet loads per visible window — was raising
 `institutions` with a jsonb `CASE … '[]'::jsonb`, sorting a non-numeric
 `position` last. Signature / return / grants unchanged. Applied live together
 with `0068`; AEA 2026 now returns slugs for all 200 lazy-detail papers.
+
+## `0074_search_performance_hardening` (applied live 2026-12-13)
+
+Cold pages (`/institutions?country=…`, `/conferences`, `/search`, author pages,
+`/api/suggest`) timed out at the edge (45–90 s) because the search RPCs were
+saturating the single-vCPU Postgres instance. `explain analyze` showed per-call
+costs far above this ~19k-paper corpus: `search_papers('monetary policy')`
+12.8 s, `get_author_appearances('Robert Hall')` 14.7 s,
+`search_entities('london school')` 2.7 s.
+
+`0074`:
+- `search_papers`: `words`/`matched`/`total`/`page` are now MATERIALIZED, so
+  the 1-row estimate no longer re-runs the CTEs per output row; an empty
+  `words` set short-circuits to "match everything" so `p_q IS NULL` listing
+  callers never hit the trigram scans. `statement_timeout` 20 s.
+- `get_author_appearances`: replaced the inline `regexp_replace(lower(...))` +
+  `similarity()` full scan with an indexable `search_fold(...) LIKE` subnet on
+  `idx_pa_author_fold_trgm`, then exact / word-reversed / fuzzy (>= 0.95) on the
+  candidate set only. `statement_timeout` 10 s.
+- `search_entities`: literal trigram-indexed branch UNION the alias check, so
+  `mv_search_entities` is not re-scanned per predicate. `statement_timeout` 10 s.
+- supporting indexes `idx_edition_series`, `idx_affmatch_author_institution`
+  (partial); `paper_author_paper_idx` restated.
+
+Measured after applying: `search_papers` 12.8 s → ~0.1 s warm, `get_author_appearances`
+14.7 s → ~0.02 s, `search_entities` 2.7 s → ~0.04 s; the previously-timing-out
+pages render cold in 0.15–1.0 s and cached in ~0.15 s. Return shapes, column
+names and ordering are unchanged; the web layer needs no code change.
