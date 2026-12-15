@@ -32,9 +32,9 @@ const EDGE_CACHED_EDITION_PATHS = ["/conferences/:series", "/conferences/:series
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  // Canonical URLs carry a trailing slash (`/conferences/`). Next 308-redirects
-  // `/conferences` → `/conferences/`, so links, sitemaps and canonicals all
-  // agree on one shape instead of splitting link equity across both.
+  // Canonical URLs carry a trailing slash (`/conferences/`). Pinned: canonical
+  // tags, sitemap entries, internal links, router.push and client fetches all
+  // use this exact shape so no request needs a trailing-slash 308.
   trailingSlash: true,
   turbopack: { root: process.cwd() },
   experimental: {
@@ -49,6 +49,11 @@ const nextConfig: NextConfig = {
     // canonical tag, sitemap URL and OG URL is built on https://www.econwip.eu,
     // so a request to econwip.eu is sent to the same path on www (one hop,
     // query preserved). A legacy host (econwip.com) maps page-for-page too.
+    // NOTE: this apex→www hop belongs in a zone-level Single Redirect Rule
+    // (which runs before Workers and does not consume Worker requests). It is
+    // intentionally left in code here; do not change zone settings from this
+    // repository. Internal links/canonicals/fetches now target the canonical
+    // https://www.econwip.eu + trailing-slash URL directly.
     const hosts = ["econwip.eu", "econwip.com", "www.econwip.com"];
     return hosts.map((host) => ({
       source: "/:path*",

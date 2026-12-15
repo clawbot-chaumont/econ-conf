@@ -51,9 +51,9 @@ const ICONS = ["topics", "institutions", "conferences", "deadlines"] as const;
 
 /** Which tab owns a pathname. Home ("/") belongs to Deadlines, the section it lands on. */
 function sectionFor(pathname: string): string {
-  if (pathname.startsWith("/jel")) return "/jel";
-  if (pathname.startsWith("/institution")) return "/institutions";
-  if (pathname.startsWith("/conference")) return "/conferences";
+  if (pathname.startsWith("/jel")) return "/jel/";
+  if (pathname.startsWith("/institution")) return "/institutions/";
+  if (pathname.startsWith("/conference")) return "/conferences/";
   return "/#deadlines";
 }
 

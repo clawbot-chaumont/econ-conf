@@ -11,10 +11,12 @@ export function EditionSwitcher({
   editions,
   currentId,
   paperCounts,
+  hrefForEdition,
 }: {
   editions: SeriesEdition[];
   currentId: string;
   paperCounts: Map<string, number>;
+  hrefForEdition?: (editionId: string) => string;
 }) {
   if (editions.length < 2) return null;
   return (
@@ -28,7 +30,7 @@ export function EditionSwitcher({
           <span key={edition.edition_id} className="inline-flex items-center">
             {index > 0 ? <span aria-hidden className="px-1.5 text-stone-300">/</span> : null}
             <Link
-              href={`/conference/${edition.edition_id}`}
+              href={hrefForEdition ? hrefForEdition(edition.edition_id) : `/conference/${edition.edition_id}/`}
               aria-current={current ? "page" : undefined}
               className={`inline-flex items-baseline gap-1.5 rounded-sm px-1.5 py-0.5 text-sm transition ${
                 current

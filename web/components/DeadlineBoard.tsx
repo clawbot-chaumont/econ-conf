@@ -5,6 +5,8 @@ import { useMemo, useState } from "react";
 import type { DeadlineRow, InstitutionOption, JelOption } from "@/lib/types";
 import { fmtDate, countdown, plural } from "@/lib/format";
 import { StatusBadge } from "@/components/StatusBadge";
+import { jelSlug, seriesSlug } from "@/lib/slug";
+import { conferenceEditionPath } from "@/lib/urls";
 
 function location(row: DeadlineRow): string {
   return [row.city, row.country].filter(Boolean).join(", ") || "Location TBA";
@@ -53,7 +55,12 @@ export function DeadlineBoard({
   // it advertises a number the filter does not match.
   const total = jel === "all" ? (totalCount ?? rows.length) : filtered.length;
   const remaining = total - visible.length;
-  const viewAllHref = jel === "all" ? "/conferences" : `/conferences?jel=${encodeURIComponent(jel)}`;
+  const viewAllHref = jel === "all" ? "/conferences/" : `/conferences/?jel=${encodeURIComponent(jel)}`;
+
+  const editionHref = (row: DeadlineRow, editionId: string | null, year: number | null) => {
+    if (!editionId || !year) return "/conferences/";
+    return conferenceEditionPath(seriesSlug(row.short_name, row.name, row.series_id), year);
+  };
 
   const openCount = useMemo(
     () => rows.filter((row) => row.days_until_cfp !== null && row.days_until_cfp >= 0).length,
@@ -119,14 +126,14 @@ export function DeadlineBoard({
                 <tr key={row.edition_id} className="group align-top transition-colors hover:bg-row-hover">
                   <td className="px-4 py-2.5">
                     <Link
-                      href={`/conference/${row.edition_id}`}
+                      href={editionHref(row, row.edition_id, row.year)}
                       title={`${row.name} ${row.year}`}
                       className="line-clamp-1 font-serif text-[1.02rem] text-ink hover:text-navy hover:underline"
                     >
                       {row.name} {row.year}
                     </Link>
                     <Link
-                      href={`/conference/${row.edition_id}`}
+                      href={editionHref(row, row.edition_id, row.year)}
                       aria-label={`Open ${row.name} ${row.year}`}
                       className="float-right -mt-5 text-stone-400 transition-colors group-hover:text-navy"
                     >
@@ -153,7 +160,7 @@ export function DeadlineBoard({
                       {plural(row.papers, "paper")}
                       {row.last_year ? (
                         <Link
-                          href={`/conference/${row.last_edition_id}`}
+                          href={editionHref(row, row.last_edition_id, row.last_year)}
                           className="ml-1.5 font-mono text-[10px] font-normal uppercase tracking-[0.1em] text-muted hover:text-navy"
                           title={`Open the ${row.last_year} edition`}
                         >
@@ -169,7 +176,7 @@ export function DeadlineBoard({
                           return (
                             <Link
                               key={code}
-                              href={`/jel/${code}`}
+                              href={`/jel/${jelSlug(code, option?.name)}/`}
                               title={option?.name ? `${code} · ${option.name}` : code}
                               className="max-w-full truncate rounded-full border border-stone-line px-2 py-0.5 text-[11px] text-muted hover:border-navy hover:text-navy"
                             >
@@ -219,7 +226,7 @@ export function DeadlineBoard({
             <div key={row.edition_id} className="rounded-lg border border-stone-line bg-paper p-4">
               <div className="flex items-baseline justify-between gap-3">
                 <Link
-                  href={`/conference/${row.edition_id}`}
+                  href={editionHref(row, row.edition_id, row.year)}
                   title={`${row.name} ${row.year}`}
                   className="font-serif text-[1.02rem] text-ink"
                 >

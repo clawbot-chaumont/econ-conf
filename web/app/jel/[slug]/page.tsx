@@ -135,7 +135,7 @@ export default async function JelPage({
   // Fallback canonicalisation (the [slug] layout normally 308s first). If the
   // shell already streamed, the framework emits a client meta-redirect.
   if (provided !== resolved.slug) {
-    permanentRedirect(`/jel/${resolved.slug}`);
+    permanentRedirect(`/jel/${resolved.slug}/`);
   }
   const pathCode = resolved.code;
   const canonicalSlug = resolved.slug;
@@ -249,7 +249,7 @@ export default async function JelPage({
       if (value) query.set(key, value);
     }
     const qs = query.toString();
-    return `/jel/${canonicalSlug}${qs ? `?${qs}` : ""}`;
+    return `/jel/${canonicalSlug}/${qs ? `?${qs}` : ""}`;
   }
 
   const conferenceItems: RankedBarItem[] = ranked.map((row) => ({
@@ -261,7 +261,7 @@ export default async function JelPage({
     tooltip: `${row.name} ${row.year} (latest edition) · ${row.papers.toLocaleString()} of ${row.program_papers.toLocaleString()} papers (${pct(row.share)})`,
   }));
 
-  const papersBasePath = `/jel/${canonicalSlug}`;
+  const papersBasePath = `/jel/${canonicalSlug}/`;
   const papersInitialParams = {
     q: paperQuery ?? undefined,
     institution: institutionFilter ?? undefined,
@@ -298,7 +298,7 @@ export default async function JelPage({
             name: `Conferences ranked by ${pathCode}`,
             items: ranked.map((row) => ({
               name: `${row.name} ${row.year}`,
-              url: canonicalUrl(`/conference/${row.edition_id}`),
+              url: canonicalUrl(`/conferences/${row.series_id}/${row.year}`),
               count: row.papers,
             })),
           }),
@@ -364,10 +364,10 @@ export default async function JelPage({
           {/* Crawlable prose summary for non-JS / AI extraction; mirrors JSON-LD. */}
           <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted">{summarySentence}</p>
           <div className="mt-3 flex flex-wrap gap-3 text-sm">
-            <Link href={`/deadlines/${resolved.slug}`} className="text-navy hover:underline">
+            <Link href={`/deadlines/${resolved.slug}/`} className="text-navy hover:underline">
               Open {pathCode} deadlines {new Date().getUTCFullYear() + 1} →
             </Link>
-            <Link href={`/conferences?jel=${pathCode}`} className="text-muted hover:text-navy">
+            <Link href={`/conferences/?jel=${pathCode}`} className="text-muted hover:text-navy">
               Conferences led by {pathCode} →
             </Link>
           </div>
@@ -522,9 +522,9 @@ export default async function JelPage({
       />
 
       <PageFooter
-        back={{ href: `/jel/${level1}`, label: `← ${level1}${level1Name ? ` · ${level1Name}` : ""}` }}
+        back={{ href: `/jel/${level1}/`, label: `← ${level1}${level1Name ? ` · ${level1Name}` : ""}` }}
         trailing={
-          <Link href="/jel" className="text-navy hover:underline">
+          <Link href="/jel/" className="text-navy hover:underline">
             All JEL codes
           </Link>
         }

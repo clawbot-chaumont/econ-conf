@@ -138,7 +138,7 @@ export default async function ConferencesPage({
   ]);
 
   const slugById = new Map(seriesSlugs.map((row) => [row.series_id, row.slug]));
-  const seriesHref = (seriesId: string) => `/conferences/${slugById.get(seriesId) ?? seriesId}`;
+  const seriesHref = (seriesId: string) => `/conferences/${slugById.get(seriesId) ?? seriesId}/`;
   const codesById = new Map(seriesJel.map((row) => [row.series_id, row.codes]));
   const jelNames = await getJelOptionNames();
   const jelPickerOptions = [

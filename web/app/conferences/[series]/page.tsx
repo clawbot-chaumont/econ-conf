@@ -11,7 +11,7 @@ import {
   getEditionPapersCounts,
 } from "@/lib/data";
 import { createJelNamer, trimJelDescriptions } from "@/lib/jel";
-import { canonicalUrl } from "@/lib/urls";
+import { canonicalUrl, conferenceEditionPath } from "@/lib/urls";
 import { DEFAULT_OG_IMAGES } from "@/lib/metadata";
 import { ogImage } from "@/lib/og";
 import { breadcrumbList, dataset, itemList } from "@/lib/seo";
@@ -129,7 +129,7 @@ export default async function SeriesHubPage({
     .sort((a, b) => (a.cfp_deadline ?? "").localeCompare(b.cfp_deadline ?? ""))[0];
   const latestEdition = [...hub.editions].sort((a, b) => b.year - a.year)[0] ?? null;
 
-  const editionHref = (year: number) => `/conferences/${row.slug}/${year}`;
+  const editionHref = (year: number) => conferenceEditionPath(row.slug, year);
   const selfUrl = canonicalUrl(`/conferences/${row.slug}`);
   const editionsSpan = hub.editions.length
     ? `${Math.min(...hub.editions.map((e) => e.year))}–${Math.max(...hub.editions.map((e) => e.year))}`
@@ -322,10 +322,10 @@ export default async function SeriesHubPage({
               papers.flatMap((p) => p.jel_codes ?? []),
             )}
             total={selectedPapersTotal}
-            basePath={`/conferences/${row.slug}`}
+            basePath={`/conferences/${row.slug}/`}
             showConference={false}
             editionSwitcher={
-              <EditionSelector options={selectorOptions} current={selected.year} basePath={`/conferences/${row.slug}`} />
+              <EditionSelector options={selectorOptions} current={selected.year} basePath={`/conferences/${row.slug}/`} />
             }
             title="Papers"
             slugs={programmeSlugs}

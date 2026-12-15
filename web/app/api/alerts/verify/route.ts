@@ -40,7 +40,7 @@ export async function GET(request: Request) {
     } catch {
       safe = false;
     }
-    return NextResponse.redirect(safe ? location : `${siteUrl()}/alerts`, 307);
+    return NextResponse.redirect(safe ? location : `${siteUrl()}/alerts/`, 307);
   }
 
   const payload = await response.text();

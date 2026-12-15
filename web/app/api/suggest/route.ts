@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { repository } from "@/lib/repository";
 import { createJelNamer } from "@/lib/jel";
-import { getJelDescriptions } from "@/lib/data";
-import { authorSlug } from "@/lib/slug";
+import { getAllConferenceEditions, getJelDescriptions } from "@/lib/data";
+import { getSeriesSlugIndex } from "@/lib/slugs";
+import { authorSlug, jelSlug } from "@/lib/slug";
 import { getInstitutionSlugIndexOf } from "@/lib/entitySlugs";
-import { authorPath, institutionPath } from "@/lib/urls";
+import { authorPath, conferenceEditionPath, institutionPath } from "@/lib/urls";
 import type { Suggestion } from "@/lib/types";
 
 // Keep the handler cacheable so the CDN (and Next's relative revalidation) can
@@ -56,11 +57,18 @@ function conferenceParts(label: string): { label: string; year?: number } {
   return { label: match[1].trim(), year: Number(match[2]) };
 }
 
-function hrefFor(row: EntityRow, slugById: (id: string) => string | undefined): string {
-  if (row.entity_type === "conference") return `/conference/${row.entity_id}`;
+function hrefFor(
+  row: EntityRow,
+  slugById: (id: string) => string | undefined,
+  editionHrefById: Map<string, string>,
+  nameFor: (code: string) => string | null,
+): string {
+  if (row.entity_type === "conference")
+    return editionHrefById.get(row.entity_id) ?? `/conferences/${row.entity_id}/`;
   if (row.entity_type === "institution")
     return institutionPath(slugById(row.entity_id) ?? row.entity_id);
-  if (row.entity_type === "jel") return `/jel/${row.entity_id}`;
+  if (row.entity_type === "jel")
+    return `/jel/${jelSlug(row.entity_id, nameFor(row.entity_id))}/`;
   // Author: readable slug; the page resolves it back to one raw name.
   return authorPath(authorSlug(displayLabel(row)));
 }
@@ -158,7 +166,25 @@ export async function GET(request: Request) {
 
   const seen = new Set<string>();
   const suggestions: Suggestion[] = [];
-  const slugById = await getInstitutionSlugIndexOf();
+  const [slugById, seriesSlugs, editions, descriptions] = await Promise.all([
+    getInstitutionSlugIndexOf(),
+    getSeriesSlugIndex(),
+    getAllConferenceEditions(),
+    getJelDescriptions(),
+  ]);
+  const slugBySeries = new Map(seriesSlugs.map((row) => [row.series_id, row.slug]));
+  const editionHrefById = new Map(
+    editions.map((row) => {
+      const slug = slugBySeries.get(row.series_id);
+      return [
+        row.edition_id,
+        slug
+          ? conferenceEditionPath(slug, row.year)
+          : `/conferences/${row.series_id}/${row.year}/`,
+      ];
+    }),
+  );
+  const nameFor = createJelNamer(descriptions);
   for (const row of rows) {
     const key = `${row.entity_type}:${row.entity_id}`;
     if (seen.has(key)) continue;
@@ -169,7 +195,7 @@ export async function GET(request: Request) {
       id: row.entity_id,
       label: conference ? conference.label : displayLabel(row),
       sublabel: row.entity_type === "conference" ? "Conference" : row.sublabel,
-      href: hrefFor(row, slugById),
+      href: hrefFor(row, slugById, editionHrefById, nameFor),
       ...(conference?.year ? { year: conference.year } : {}),
     });
     if (suggestions.length >= limit) break;
@@ -178,8 +204,6 @@ export async function GET(request: Request) {
   // JEL suggestions: level 1 (letter) and level 2 (letter+digit) only. Level-3
   // sub-sub codes are reached by drilling from a level-2 page, not search.
   if (mode === "all" || mode === "jel") {
-    const descriptions = await getJelDescriptions();
-    const nameFor = createJelNamer(descriptions);
     const codes = new Set<string>();
     for (const row of descriptions) {
       const code = row.code.toUpperCase();
@@ -210,7 +234,7 @@ export async function GET(request: Request) {
         id: hit.code,
         label: hit.name ? `${hit.code} · ${hit.name}` : hit.code,
         sublabel: hit.code.length === 1 ? "JEL field" : "JEL sub-field",
-        href: `/jel/${hit.code}`,
+        href: `/jel/${jelSlug(hit.code, hit.name || null)}/`,
       });
       if (jelSuggestions.length >= limit) break;
     }

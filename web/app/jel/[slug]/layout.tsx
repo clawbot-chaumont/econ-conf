@@ -18,7 +18,7 @@ export default async function JelSlugLayout({
   const { slug } = await params;
   const resolved = await resolveJelSlug(slug);
   if (resolved && decodeURIComponent(slug).toLowerCase() !== resolved.slug) {
-    permanentRedirect(`/jel/${resolved.slug}`);
+    permanentRedirect(`/jel/${resolved.slug}/`);
   }
   return children;
 }

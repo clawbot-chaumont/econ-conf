@@ -2,9 +2,9 @@ import Link from "next/link";
 
 /** Primary sections. Shared with `BottomNav` so labels never drift apart. */
 export const PRIMARY_LINKS = [
-  { href: "/jel", label: "Topics" },
-  { href: "/institutions", label: "Institutions" },
-  { href: "/conferences", label: "Conferences" },
+  { href: "/jel/", label: "Topics" },
+  { href: "/institutions/", label: "Institutions" },
+  { href: "/conferences/", label: "Conferences" },
   { href: "/#deadlines", label: "Deadlines" },
 ] as const;
 

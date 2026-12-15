@@ -162,7 +162,7 @@ export function AlertSignup({
     searchTimer.current = setTimeout(() => {
       const controller = new AbortController();
       searchAbort.current = controller;
-      fetch(`/api/suggest?mode=institution&q=${encodeURIComponent(trimmed)}&limit=8`, {
+      fetch(`/api/suggest/?mode=institution&q=${encodeURIComponent(trimmed)}&limit=8`, {
         signal: controller.signal,
       })
         .then((response) => (response.ok ? response.json() : { suggestions: [] }))

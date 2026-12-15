@@ -8,7 +8,7 @@ import { PostHogInit } from "@/components/PostHogInit";
 import { JsonLd, graph } from "@/components/JsonLd";
 import { siteOrganization, webSite } from "@/lib/seo";
 import { DEFAULT_OG_IMAGES, DEFAULT_OG_IMAGE_URL } from "@/lib/metadata";
-import { siteUrl } from "@/lib/urls";
+import { canonicalUrl, siteUrl } from "@/lib/urls";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 // Static 400/600 instances instead of the ~83 KB variable file: only these two
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: "Economics Work in Progress",
     type: "website",
-    url: siteUrl(),
+    url: canonicalUrl("/"),
     images: DEFAULT_OG_IMAGES,
   },
   twitter: {

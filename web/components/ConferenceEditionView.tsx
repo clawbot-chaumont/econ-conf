@@ -237,7 +237,7 @@ export async function renderConferenceEdition({
   const selfHref = hrefForEdition(edition.edition_id);
   // Series hub = the edition path minus the trailing "/<year>" segment, so the
   // breadcrumb's series crumb links back to /conferences/<slug>.
-  const seriesHref = selfHref.replace(/\/\d{4}\/?$/, "") || "/conferences";
+  const seriesHref = `${(selfHref.replace(/\/\d{4}\/?$/, "") || "/conferences").replace(/\/$/, "")}/`;
 
   const initialParams = jelFilter ? { jel: jelFilter } : {};
 
@@ -344,7 +344,7 @@ export async function renderConferenceEdition({
             <h1 className="font-serif text-4xl leading-tight text-ink sm:text-5xl">{seriesName}</h1>
             <div className="flex flex-wrap items-center gap-2">
               {wrapped ? <ShareKit data={wrapped} cardUrl={cardUrl} /> : null}
-              <EditionSwitcher editions={seriesEditions} currentId={edition.edition_id} paperCounts={paperCounts} />
+              <EditionSwitcher editions={seriesEditions} currentId={edition.edition_id} paperCounts={paperCounts} hrefForEdition={hrefForEdition} />
             </div>
           </div>
           <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-muted">
@@ -390,7 +390,7 @@ export async function renderConferenceEdition({
       {/* Every block below renders a single top rule, so adjacent sections never
           stack two lines. The rule is suppressed when the previous visible block
           already draws its own (the openness strip is bordered y). */}
-      <CfpNotice edition={edition} nextOpen={page.next_open_cfp} previous={page.previous_edition} />
+      <CfpNotice edition={edition} nextOpen={page.next_open_cfp} previous={page.previous_edition} nextOpenHref={page.next_open_cfp ? hrefForEdition(page.next_open_cfp.edition_id) : null} />
 
       {/* Server-rendered factual summary. Visible to visitors and to non-JS / AI
           crawlers, which otherwise only see the streamed client programme. */}

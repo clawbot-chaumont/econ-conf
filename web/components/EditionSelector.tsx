@@ -28,7 +28,10 @@ export function EditionSelector({
       Edition
       <select
         value={String(current)}
-        onChange={(event) => router.push(`${basePath}/${event.target.value}`, { scroll: false })}
+        onChange={(event) => {
+          const base = basePath.endsWith("/") ? basePath : `${basePath}/`;
+          router.push(`${base}${event.target.value}/`, { scroll: false });
+        }}
         aria-label="View papers by edition"
         className="box-border h-10 rounded-md border border-stone-line bg-paper px-2.5 text-xs normal-case tracking-normal text-ink outline-none focus:border-navy"
       >

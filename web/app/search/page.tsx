@@ -1,11 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { repository } from "@/lib/repository";
-import { getJelDescriptions } from "@/lib/data";
-import { isJelCode } from "@/lib/jel";
-import { authorSlug } from "@/lib/slug";
+import { getAllConferenceEditions, getJelDescriptions } from "@/lib/data";
+import { getSeriesSlugIndex } from "@/lib/slugs";
+import { createJelNamer, isJelCode } from "@/lib/jel";
+import { authorSlug, jelSlug } from "@/lib/slug";
 import { getInstitutionSlugIndexOf } from "@/lib/entitySlugs";
-import { authorPath, institutionPath } from "@/lib/urls";
+import { authorPath, conferenceEditionPath, institutionPath } from "@/lib/urls";
 import type { PaperSearchRow, SearchEntity } from "@/lib/types";
 import { PaperList, type ActiveFilter } from "@/components/PaperList";
 import { Button, Chip, PageFooter, SectionHead, Sheet, inputClass } from "@/components/ui";
@@ -66,11 +67,18 @@ const ENTITY_LABEL: Record<SearchEntity["entity_type"], string> = {
   author: "Author",
 };
 
-function entityHref(entity: SearchEntity, slugById: (id: string) => string | undefined): string {
-  if (entity.entity_type === "conference") return `/conference/${entity.entity_id}`;
+function entityHref(
+  entity: SearchEntity,
+  slugById: (id: string) => string | undefined,
+  editionHrefById: Map<string, string>,
+  nameFor: (code: string) => string | null,
+): string {
+  if (entity.entity_type === "conference")
+    return editionHrefById.get(entity.entity_id) ?? `/conferences/${entity.entity_id}/`;
   if (entity.entity_type === "institution")
     return institutionPath(slugById(entity.entity_id) ?? entity.entity_id);
-  if (entity.entity_type === "jel") return `/jel/${entity.entity_id}`;
+  if (entity.entity_type === "jel")
+    return `/jel/${jelSlug(entity.entity_id, nameFor(entity.entity_id))}/`;
   return authorPath(authorSlug(entity.label));
 }
 
@@ -139,7 +147,7 @@ export default async function SearchPage({
     ),
   );
 
-  const [papers, yearsResult, entitiesRaw, editionResult, resolvedInstitution, descriptions] =
+  const [papers, yearsResult, entitiesRaw, editionResult, resolvedInstitution, descriptions, editions, seriesSlugs] =
     await Promise.all([
       papersPromise,
       yearsPromise,
@@ -147,6 +155,8 @@ export default async function SearchPage({
       editionPromise,
       institutionPromise,
       getJelDescriptions(),
+      getAllConferenceEditions(),
+      getSeriesSlugIndex(),
     ]);
 
   const institutionLabel = resolvedInstitution.label;
@@ -159,6 +169,14 @@ export default async function SearchPage({
     (entity) => entity.entity_type !== "jel" || (isJelCode(entity.entity_id) && entity.entity_id.length <= 2),
   );
   const slugById = await getInstitutionSlugIndexOf();
+  const slugBySeries = new Map(seriesSlugs.map((row) => [row.series_id, row.slug]));
+  const editionHrefById = new Map(
+    editions.map((row) => {
+      const slug = slugBySeries.get(row.series_id);
+      return [row.edition_id, slug ? conferenceEditionPath(slug, row.year) : `/conferences/${row.series_id}/${row.year}/`];
+    }),
+  );
+  const nameFor = createJelNamer(descriptions);
 
   const editionRow = editionResult.data as unknown as {
     edition_id: string;
@@ -178,7 +196,7 @@ export default async function SearchPage({
     if (edition) query.set("edition", edition);
     if (nextOffset > 0) query.set("offset", String(nextOffset));
     const suffix = query.toString();
-    return suffix ? `/search?${suffix}` : "/search";
+    return suffix ? `/search/?${suffix}` : "/search/";
   };
 
   const clearHref = (key: keyof SearchParams): string => {
@@ -189,7 +207,7 @@ export default async function SearchPage({
     if (params.institution && key !== "institution") query.set("institution", params.institution);
     if (edition && key !== "edition") query.set("edition", edition);
     const suffix = query.toString();
-    return suffix ? `/search?${suffix}` : "/search";
+    return suffix ? `/search/?${suffix}` : "/search/";
   };
 
   const activeFilters: ActiveFilter[] = [];
@@ -223,7 +241,7 @@ export default async function SearchPage({
         </div>
 
         <form
-          action="/search"
+          action="/search/"
           className="grid gap-2 border-y border-stone-line py-4 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_0.8fr_1.2fr_auto]"
         >
           <input
@@ -274,7 +292,7 @@ export default async function SearchPage({
             {entities.slice(0, 8).map((entity) => (
               <Link
                 key={`${entity.entity_type}-${entity.entity_id}`}
-                href={entityHref(entity, slugById)}
+                href={entityHref(entity, slugById, editionHrefById, nameFor)}
                 className="group flex max-w-full items-baseline gap-2 rounded-sm border border-stone-line bg-paper px-3 py-2 text-sm hover:border-navy"
               >
                 <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-terracotta">
@@ -301,7 +319,7 @@ export default async function SearchPage({
             <p className="text-ink">Try a topic, a name, or a JEL code.</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {["monetary policy", "climate", "E52", "Chetty", "trade"].map((example) => (
-                <Chip key={example} href={`/search?q=${encodeURIComponent(example)}`}>
+                <Chip key={example} href={`/search/?q=${encodeURIComponent(example)}`}>
                   <span className="font-mono text-[11px]">{example}</span>
                 </Chip>
               ))}

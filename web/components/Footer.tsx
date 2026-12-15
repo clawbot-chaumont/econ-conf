@@ -31,16 +31,16 @@ export function Footer() {
 
           <div className="flex flex-col gap-3 sm:items-end sm:text-right">
             <Link
-              href="/submit"
+              href="/submit/"
               className="inline-flex items-center gap-1.5 self-start rounded-md bg-navy px-3.5 py-2 text-sm font-medium text-white transition hover:bg-accent-strong sm:self-end"
             >
               Submit a conference <span aria-hidden>→</span>
             </Link>
             <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2 sm:justify-end">
-              <Link href="/methodology" className="hover:text-navy">
+              <Link href="/methodology/" className="hover:text-navy">
                 Methodology
               </Link>
-              <Link href="/alerts" className="hover:text-navy">
+              <Link href="/alerts/" className="hover:text-navy">
                 Alerts
               </Link>
             </nav>

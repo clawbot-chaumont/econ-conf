@@ -18,10 +18,12 @@ export function CfpNotice({
   edition,
   nextOpen,
   previous,
+  nextOpenHref,
 }: {
   edition: Edition;
   nextOpen: NextOpenCfp | null;
   previous: PreviousEdition | null;
+  nextOpenHref?: string | null;
 }) {
   const viewingPast = nextOpen ? nextOpen.edition_id !== edition.edition_id : false;
   const lifecycle = editionLifecycle(edition);
@@ -76,7 +78,7 @@ export function CfpNotice({
             </p>
           </div>
           <Link
-            href={`/conference/${nextOpen.edition_id}`}
+            href={nextOpenHref ?? `/conferences/${edition.series_id}/${nextOpen.year}/`}
             className="shrink-0 rounded-md bg-navy px-3.5 py-2 text-sm font-medium text-white hover:bg-accent-strong"
           >
             {cta} ↗

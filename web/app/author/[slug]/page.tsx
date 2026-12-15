@@ -144,7 +144,7 @@ export default async function AuthorPage({
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },
-            { label: "Search", href: "/search" },
+            { label: "Search", href: "/search/" },
             { label: canonical },
           ]}
         />
@@ -167,7 +167,7 @@ export default async function AuthorPage({
         />
 
         <Link
-          href={`/search?q=${encodeURIComponent(canonical)}`}
+          href={`/search/?q=${encodeURIComponent(canonical)}`}
           className="inline-block text-sm text-navy hover:underline"
         >
           Search all papers mentioning this name →
@@ -185,7 +185,7 @@ export default async function AuthorPage({
         />
       </section>
 
-      <PageFooter back={{ href: "/search", label: "← Back to search" }} />
+      <PageFooter back={{ href: "/search/", label: "← Back to search" }} />
     </div>
   );
 }

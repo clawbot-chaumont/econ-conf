@@ -89,7 +89,7 @@ export function ProgrammeExplorer({
       setPending(true);
       const qs = paramsQuery(nextParams);
       const offset = (nextPage - 1) * PAPERS_PAGE_SIZE;
-      const url = `/api/papers?scope=${encodeURIComponent(scopeKeyString)}&offset=${offset}&limit=${PAPERS_PAGE_SIZE}${qs ? `&${qs}` : ""}`;
+      const url = `/api/papers/?scope=${encodeURIComponent(scopeKeyString)}&offset=${offset}&limit=${PAPERS_PAGE_SIZE}${qs ? `&${qs}` : ""}`;
       fetch(url)
         .then((response) =>
           response.ok
@@ -131,7 +131,8 @@ export function ProgrammeExplorer({
   const syncUrl = (next: PaperScopeParams) => {
     const qs = paramsQuery(next);
     if (typeof window !== "undefined") {
-      window.history.replaceState(window.history.state, "", qs ? `${basePath}?${qs}` : basePath);
+      const base = basePath.endsWith("/") ? basePath : `${basePath}/`;
+      window.history.replaceState(window.history.state, "", qs ? `${base}?${qs}` : base);
     }
   };
 
@@ -192,7 +193,7 @@ export function ProgrammeExplorer({
         pendingIds.forEach((id) => loadedIds.current.add(id));
         try {
           const response = await fetch(
-            `/api/papers?authorsFor=${encodeURIComponent(pendingIds.join(","))}`,
+            `/api/papers/?authorsFor=${encodeURIComponent(pendingIds.join(","))}`,
             { signal: controller.signal },
           );
           if (!response.ok) throw new Error("detail fetch failed");

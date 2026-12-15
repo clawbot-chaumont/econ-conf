@@ -50,7 +50,7 @@ export default async function DeadlinesPage() {
   const nameFor = createJelNamer(descriptions);
   const seriesSlugById = new Map(seriesSlug.map((row) => [row.series_id, row.slug]));
   const jelSlugByCode = new Map(jelSlug.map((row) => [row.code, row.slug]));
-  const seriesHref = (id: string) => `/conferences/${seriesSlugById.get(id) ?? id}`;
+  const seriesHref = (id: string) => `/conferences/${seriesSlugById.get(id) ?? id}/`;
   const jelHref = (code: string) => {
     const l2 = code.slice(0, code.length >= 2 ? 2 : 1);
     const slug = jelSlugByCode.get(code) ?? jelSlugByCode.get(l2);

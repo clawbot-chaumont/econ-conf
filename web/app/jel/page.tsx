@@ -116,7 +116,7 @@ export default async function JelIndexPage() {
           {rows.map((row) => (
             <li key={row.code}>
               <Link
-                href={`/jel/${slugByCode.get(row.code) ?? row.code}`}
+                href={`/jel/${slugByCode.get(row.code) ?? row.code}/`}
                 className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 py-3"
                 title={`${nameFor(row.code) ?? "JEL field"} (${row.code})`}
               >

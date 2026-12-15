@@ -203,7 +203,7 @@ export default async function HomePage() {
   // Fall back to the legacy id only if a series has no slug row.
   const editionHref = (card: CorpusCard) => {
     const slug = seriesSlugById.get(card.series_id);
-    return slug ? conferenceEditionPath(slug, card.year) : `/conference/${card.edition_id}`;
+    return slug ? conferenceEditionPath(slug, card.year) : `/conference/${card.edition_id}/`;
   };
 
   const deadlines = annotateDeadlines((deadlinesResult.data ?? []) as DeadlineRow[]);

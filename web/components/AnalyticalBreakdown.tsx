@@ -2,7 +2,7 @@ import Link from "next/link";
 import { pct } from "@/lib/format";
 import type { JelProfileRow, TopInstitution } from "@/lib/types";
 import { getInstitutionSlugIndexOf } from "@/lib/entitySlugs";
-import { institutionSlug } from "@/lib/slug";
+import { institutionSlug, jelSlug } from "@/lib/slug";
 import { institutionPath } from "@/lib/urls";
 import type { RankedBarItem } from "@/components/RankedBarList";
 import { FocusGrid, RankedBarList } from "@/components/RankedBarList";
@@ -109,7 +109,7 @@ export async function AnalyticalBreakdown({
         label: name ?? `JEL ${code}`,
         value: row.papers,
         formattedValue: `${row.papers.toLocaleString()} (${valueLabel})`,
-        href: `/jel/${code}`,
+        href: `/jel/${jelSlug(code, name)}/`,
         tooltip: `${name ?? `JEL ${code}`} · ${row.papers.toLocaleString()} papers (${valueLabel})`,
       };
     });

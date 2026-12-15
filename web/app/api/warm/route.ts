@@ -22,11 +22,11 @@ import { safeEqual } from "@/lib/routeGuards";
 export const dynamic = "force-dynamic";
 
 const WARM_PATHS = [
-  "/conferences",
-  "/institutions",
-  "/jel",
-  "/jel/e",
-  "/api/papers?scope=conference:aea-2026",
+  "/conferences/",
+  "/institutions/",
+  "/jel/",
+  "/jel/e-macroeconomics-and-monetary-economics/",
+  "/api/papers/?scope=conference:aea-2026",
 ];
 
 export async function GET(request: Request) {

@@ -150,7 +150,7 @@ export default async function InstitutionsPage({
     if (countryNext) params.set("country", countryNext);
     if (pageNext && pageNext > 1) params.set("page", String(pageNext));
     const qs = params.toString();
-    return `/institutions${qs ? `?${qs}` : ""}`;
+    return `/institutions/${qs ? `?${qs}` : ""}`;
   };
 
   const selectedCountry = country ? countries.find((row) => row.country === country) : undefined;
@@ -186,7 +186,7 @@ export default async function InstitutionsPage({
         description={summary ?? `Conference papers and affiliations across ${headerCount}`}
       >
         <form
-          action="/institutions"
+          action="/institutions/"
           className="flex w-full max-w-2xl flex-col gap-2.5 sm:flex-row sm:items-center"
         >
           <input
@@ -212,7 +212,7 @@ export default async function InstitutionsPage({
           <Button type="submit" className="box-border h-10 shrink-0">Search</Button>
           {term || country ? (
             <Link
-              href="/institutions"
+              href="/institutions/"
               className="inline-flex h-10 box-border shrink-0 items-center rounded-md border border-stone-line px-3.5 text-sm text-muted hover:border-navy hover:text-navy"
             >
               Clear
@@ -286,7 +286,7 @@ export default async function InstitutionsPage({
                     : country
                       ? `No institutions found in ${country}.`
                       : "No institutions found."}{" "}
-                  <Link href="/institutions" className="text-navy hover:underline">
+                  <Link href="/institutions/" className="text-navy hover:underline">
                     Show all institutions.
                   </Link>
                 </td>

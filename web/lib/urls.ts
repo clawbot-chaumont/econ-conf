@@ -15,36 +15,44 @@ export const siteUrl = () => {
   return "http://localhost:3000";
 };
 
-/** Absolute canonical URL for a site path; the query string is always dropped. */
-export const canonicalUrl = (path: string): string => {
-  const clean = path.split("?")[0].split("#")[0];
+/**
+ * Normalize a site path to the canonical trailing-slash shape used by
+ * `trailingSlash: true`. The root stays `/`; query/hash are stripped.
+ */
+export const withTrailingSlash = (path: string): string => {
+  const clean = path.split("?")[0].split("#")[0] || "/";
   const withSlash = clean.startsWith("/") ? clean : `/${clean}`;
-  return `${siteUrl()}${withSlash === "/" ? "" : withSlash.replace(/\/$/, "")}`;
+  return withSlash === "/" ? "/" : `${withSlash.replace(/\/+$/, "")}/`;
 };
 
+/** Absolute canonical URL for a site path; the query string is always dropped. */
+export const canonicalUrl = (path: string): string => `${siteUrl()}${withTrailingSlash(path)}`;
+
 /**
- * Canonical path for an institution page: `/institution/<slug>`. The slug is
+ * Canonical path for an institution page: `/institution/<slug>/`. The slug is
  * keyword-bearing and collision-aware (see `lib/entitySlugs`); it is the key the
  * page resolves by. The only place these paths are built — links, canonical
  * tags, sitemap and redirects all go through it so the shape never drifts.
  */
 export const institutionPath = (slug: string): string =>
-  `/institution/${slug || "institution"}`;
+  withTrailingSlash(`/institution/${slug || "institution"}`);
 
 /**
- * Canonical path for a conference edition: `/conferences/<series-slug>/<year>`.
- * The legacy `/conference/<editionId>` shape 308-redirects here, so every
- * internal link must build the canonical form directly to avoid a redirect hop.
+ * Canonical path for a conference edition:
+ * `/conferences/<series-slug>/<year>/`. The legacy `/conference/<editionId>`
+ * shape 308-redirects here, so every internal link must build the canonical
+ * form directly to avoid a redirect hop.
  */
 export const conferenceEditionPath = (seriesSlug: string, year: number | string): string =>
-  `/conferences/${seriesSlug}/${year}`;
+  withTrailingSlash(`/conferences/${seriesSlug}/${year}`);
 
 /**
- * Canonical path for an author page: `/author/<slug>`. The slug is the readable,
+ * Canonical path for an author page: `/author/<slug>/`. The slug is the readable,
  * collision-aware key the page resolves back to one raw name. The only place
  * these paths are built — links, canonical tags and redirects all agree.
  */
-export const authorPath = (slug: string): string => `/author/${slug || "author"}`;
+export const authorPath = (slug: string): string =>
+  withTrailingSlash(`/author/${slug || "author"}`);
 
 /** Base URL of the Cloudflare `econ-conf-api` Worker (ported Edge Functions). */
 export const apiBaseUrl = (): string =>

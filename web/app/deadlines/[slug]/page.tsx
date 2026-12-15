@@ -80,7 +80,7 @@ export default async function DeadlineFieldPage({ params }: { params: Promise<{ 
   const seriesSlugById = new Map(seriesSlug.map((r) => [r.series_id, r.slug]));
   const instSlugById = await getInstitutionSlugIndexOf();
   const jelSlugByCode = new Map(jelSlug.map((r) => [r.code, r.slug]));
-  const seriesHref = (id: string) => `/conferences/${seriesSlugById.get(id) ?? id}`;
+  const seriesHref = (id: string) => `/conferences/${seriesSlugById.get(id) ?? id}/`;
   const jelHref = (code: string) => {
     const l2 = code.slice(0, code.length >= 2 ? 2 : 1);
     const s = jelSlugByCode.get(code) ?? jelSlugByCode.get(l2);
@@ -230,7 +230,7 @@ export default async function DeadlineFieldPage({ params }: { params: Promise<{ 
       <PageFooter
         back={{ href: "/deadlines", label: "All deadlines" }}
         trailing={
-          <Link href={`/jel/${row.slug}`} className="text-navy hover:underline">
+          <Link href={`/jel/${row.slug}/`} className="text-navy hover:underline">
             {name} research hub →
           </Link>
         }

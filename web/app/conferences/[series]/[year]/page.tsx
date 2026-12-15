@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { resolveSeriesSlug, getSeriesSlugIndex } from "@/lib/slugs";
 import { getSeriesHub, getAllConferenceEditions } from "@/lib/data";
+import { conferenceEditionPath } from "@/lib/urls";
 import {
   renderConferenceEdition,
   conferenceEditionMetadata,
@@ -59,8 +60,8 @@ async function hrefMap(): Promise<(editionId: string) => string> {
     // Series id is a prefix of edition id in this corpus (e.g. "weai-2026").
     const match = rows.find((row) => editionId === row.series_id || editionId.startsWith(`${row.series_id}-`));
     const year = editionId.match(/(\d{4})$/)?.[1];
-    if (match && year) return `/conferences/${match.slug}/${year}`;
-    return `/conference/${editionId}`;
+    if (match && year) return conferenceEditionPath(match.slug, year);
+    return `/conference/${editionId}/`;
   };
 }
 

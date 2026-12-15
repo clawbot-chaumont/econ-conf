@@ -4,7 +4,7 @@ import Link from "next/link";
 import { memo, useMemo, useState } from "react";
 import { createJelNamer } from "@/lib/jel";
 import { plural } from "@/lib/format";
-import { authorSlug, institutionSlug } from "@/lib/slug";
+import { authorSlug, institutionSlug, jelSlug } from "@/lib/slug";
 import { authorPath, institutionPath } from "@/lib/urls";
 import type { PaperSearchRow } from "@/lib/types";
 
@@ -112,7 +112,7 @@ function ConferenceLabel({ paper }: { paper: PaperSearchRow }) {
   if (!paper.series_name && !paper.edition_id) return null;
   return (
     <Link
-      href={`/conference/${paper.edition_id}`}
+      href={paper.series_id && paper.year ? `/conferences/${paper.series_id}/${paper.year}/` : `/conference/${paper.edition_id}/`}
       className="font-mono text-[10px] uppercase tracking-[0.1em] text-terracotta hover:text-navy hover:underline"
       title="View the conference programme"
     >
@@ -169,7 +169,7 @@ const PaperRow = memo(function PaperRow({
               {paper.jel_codes.slice(0, 3).map((code) => (
                 <Link
                   key={code}
-                  href={`/jel/${code}`}
+                  href={`/jel/${jelSlug(code, nameFor(code))}/`}
                   className="rounded-sm border border-stone-line px-1 py-0.5 font-mono text-[10px] text-navy hover:border-navy"
                   title={`${code}${nameFor(code) ? ` · ${nameFor(code)}` : ""}`}
                 >

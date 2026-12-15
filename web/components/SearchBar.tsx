@@ -96,13 +96,13 @@ function goFor(router: ReturnType<typeof useRouter>, query: string, mode: Mode) 
           ? "jel"
           : "search";
   if (destination === "institutions") {
-    router.push(`/institutions?q=${encodeURIComponent(q)}`);
+    router.push(`/institutions/?q=${encodeURIComponent(q)}`);
   } else if (destination === "conferences") {
-    router.push(`/conferences?q=${encodeURIComponent(q)}`);
+    router.push(`/conferences/?q=${encodeURIComponent(q)}`);
   } else if (destination === "jel") {
-    router.push(`/jel/${normalizeJel(q)}`);
+    router.push(`/jel/${normalizeJel(q)}/`);
   } else {
-    router.push(`/search?q=${encodeURIComponent(q)}`);
+    router.push(`/search/?q=${encodeURIComponent(q)}`);
   }
 }
 
@@ -133,19 +133,19 @@ function SearchIcon() {
 const starters: { label: string; run: (router: ReturnType<typeof useRouter>) => void }[] = [
   {
     label: "Which conferences host presenters from the European Central Bank?",
-    run: (router) => router.push("/institution/ror_00ajckn66"),
+    run: (router) => router.push(`/institutions/?q=${encodeURIComponent("European Central Bank")}`),
   },
   {
     label: "Which economists work on inflation?",
-    run: (router) => router.push("/jel/E31"),
+    run: (router) => router.push("/jel/e3-prices/"),
   },
   {
     label: "Who is presenting at the American Economic Association meeting?",
-    run: (router) => router.push("/conferences/aea"),
+    run: (router) => router.push("/conferences/aea/"),
   },
   {
     label: "Which institutions present the most papers?",
-    run: (router) => router.push("/institutions"),
+    run: (router) => router.push("/institutions/"),
   },
 ];
 
@@ -175,7 +175,7 @@ export function SearchBar() {
     const timer = setTimeout(async () => {
       try {
         const response = await fetch(
-          `/api/suggest?q=${encodeURIComponent(query)}&mode=${mode}`,
+          `/api/suggest/?q=${encodeURIComponent(query)}&mode=${mode}`,
           { signal: controller.signal },
         );
         if (!response.ok) throw new Error();

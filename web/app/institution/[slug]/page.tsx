@@ -26,7 +26,7 @@ import { Breadcrumb, Button, Kicker, PageFooter, StatRibbon, selectClass } from 
 import { ogImage } from "@/lib/og";
 import { ALERTS_ENABLED } from "@/lib/features";
 import { AlertSubscribeBar } from "@/components/AlertSubscribeBar";
-import { canonicalUrl, institutionPath, siteUrl } from "@/lib/urls";
+import { canonicalUrl, conferenceEditionPath, institutionPath, siteUrl } from "@/lib/urls";
 import { JsonLd, graph } from "@/components/JsonLd";
 import { breadcrumbList, institutionOrganization, isInstitutionIndexable, itemList, trimWords } from "@/lib/seo";
 
@@ -256,9 +256,9 @@ export default async function InstitutionPage({
       label: `${fullName} ${row.year}`,
       value: row.papers,
       formattedValue: valueLabel,
-      href: row.edition_id
-        ? `/conference/${row.edition_id}`
-        : `/conferences/${seriesSlugById.get(row.series_id) ?? row.series_id}`,
+      href: row.edition_id && seriesSlugById.get(row.series_id)
+        ? conferenceEditionPath(seriesSlugById.get(row.series_id)!, row.year)
+        : `/conferences/${seriesSlugById.get(row.series_id) ?? row.series_id}/`,
       tooltip: `${fullName} ${row.year} (latest edition) · ${row.papers.toLocaleString()} of ${inst.papers.toLocaleString()} papers (${pct(share)})${
         compareLabel ? ` · ${compareLabel}` : ""
       }`,
@@ -323,10 +323,10 @@ export default async function InstitutionPage({
               const slug = seriesSlugById.get(row.series_id);
               return {
                 name: `${seriesName(row.series_id)} ${row.year}`,
-                url: row.edition_id
-                  ? `${siteUrl()}/conference/${row.edition_id}`
+                url: row.edition_id && slug
+                  ? canonicalUrl(conferenceEditionPath(slug, row.year))
                   : slug
-                    ? `${siteUrl()}/conferences/${slug}`
+                    ? canonicalUrl(`/conferences/${slug}`)
                     : undefined,
                 count: row.papers,
               };
@@ -487,7 +487,7 @@ export default async function InstitutionPage({
         back={{ href: "/institutions", label: "← All institutions" }}
         trailing={
           <Link
-            href={`/search?q=${encodeURIComponent(inst.canonical_name)}`}
+            href={`/search/?q=${encodeURIComponent(inst.canonical_name)}`}
             className="text-navy hover:underline"
           >
             Search the web for this institution →
