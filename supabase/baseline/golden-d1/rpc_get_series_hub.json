@@ -1,0 +1,103 @@
+{
+  "series": {
+    "series_id": "afse",
+    "name": "Association Francaise de Sciences Economiques (AFSE)",
+    "short_name": "AFSE"
+  },
+  "editions": [
+    {
+      "edition_id": "afse-2027",
+      "year": 2027,
+      "status": "discovered",
+      "city": "Strasbourg",
+      "country": "France",
+      "start_date": "2027-06-23",
+      "end_date": "2027-06-25",
+      "cfp_deadline": "2027-02-15",
+      "cfp_status": "confirmed",
+      "cfp_verified_at": null,
+      "days_until_cfp": 63,
+      "host_institution": "Association Francaise de Science Economique (AFSE) / BETA",
+      "website_url": "https://afse2027.sciencesconf.org/",
+      "program_url": null,
+      "papers": 0,
+      "institutions": 0,
+      "top_jels": []
+    },
+    {
+      "edition_id": "afse-2026",
+      "year": 2026,
+      "status": "extracted",
+      "city": "Nantes",
+      "country": "France",
+      "start_date": "2026-06-17",
+      "end_date": "2026-06-19",
+      "cfp_deadline": "2026-02-09",
+      "cfp_status": "confirmed",
+      "cfp_verified_at": "2026-12-07",
+      "days_until_cfp": -308,
+      "host_institution": "Universite de Nantes / LEMNA",
+      "website_url": "https://afse2026.sciencesconf.org/",
+      "program_url": "https://afse2026.sciencesconf.org/page/detailedprogram_page?lang=en",
+      "papers": 166,
+      "institutions": 78,
+      "top_jels": [
+        "Q5",
+        "Q4",
+        "G1"
+      ]
+    }
+  ],
+  "top_institutions": [
+    {
+      "institution_id": "ror_052bz7812",
+      "canonical_name": "Université Paris Dauphine-PSL",
+      "papers": 11
+    },
+    {
+      "institution_id": "ror_00pg6eq24",
+      "canonical_name": "Université de Strasbourg",
+      "papers": 9
+    },
+    {
+      "institution_id": "ror_02kzqn938",
+      "canonical_name": "Université de Lille",
+      "papers": 8
+    },
+    {
+      "institution_id": "ror_04qb2qm38",
+      "canonical_name": "Université Paris-Panthéon-Assas",
+      "papers": 8
+    },
+    {
+      "institution_id": "ror_0088v6m32",
+      "canonical_name": "Banque de France",
+      "papers": 7
+    },
+    {
+      "institution_id": "ror_013bkhk48",
+      "canonical_name": "Université Paris Nanterre",
+      "papers": 7
+    },
+    {
+      "institution_id": "ror_002t25c44",
+      "canonical_name": "Université Paris 1 Panthéon-Sorbonne",
+      "papers": 6
+    },
+    {
+      "institution_id": "ror_014zrew76",
+      "canonical_name": "Université d'Orléans",
+      "papers": 6
+    },
+    {
+      "institution_id": "ror_003vg9w96",
+      "canonical_name": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+      "papers": 4
+    },
+    {
+      "institution_id": "ror_01qtp1053",
+      "canonical_name": "Paris School of Economics",
+      "papers": 4
+    }
+  ]
+}

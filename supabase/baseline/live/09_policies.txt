@@ -1,0 +1,16 @@
+schemaname	tablename	policyname	permissive	roles	cmd	qual	with_check
+public	affiliation_match	affiliation_match_read	PERMISSIVE	{anon,authenticated}	SELECT	(status = ANY (ARRAY['auto'::text, 'confirmed'::text]))	
+public	audit_event	audit_event_read	PERMISSIVE	{anon,authenticated}	SELECT	true	
+public	edition	edition_read	PERMISSIVE	{anon,authenticated}	SELECT	true	
+public	extraction_run	extraction_run_read	PERMISSIVE	{anon,authenticated}	SELECT	true	
+public	institution	institution_read	PERMISSIVE	{anon,authenticated}	SELECT	true	
+public	institution_alias	institution_alias_read	PERMISSIVE	{anon,authenticated}	SELECT	true	
+public	paper	paper_read	PERMISSIVE	{anon,authenticated}	SELECT	true	
+public	paper_author	paper_author_read	PERMISSIVE	{anon,authenticated}	SELECT	true	
+public	paper_jel	paper_jel_read	PERMISSIVE	{anon,authenticated}	SELECT	true	
+public	raw_file	raw_file_read	PERMISSIVE	{anon,authenticated}	SELECT	true	
+public	schema_migration	schema_migration_read	PERMISSIVE	{anon,authenticated}	SELECT	true	
+public	series	series_read	PERMISSIVE	{anon,authenticated}	SELECT	true	
+public	series_alias	series_alias_read	PERMISSIVE	{anon,authenticated}	SELECT	true	
+public	series_cycle_ref	series_cycle_ref_read	PERMISSIVE	{anon,authenticated}	SELECT	true	
+public	session	session_read	PERMISSIVE	{anon,authenticated}	SELECT	true	

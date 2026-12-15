@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { unstable_cache } from "next/cache";
-import { supabase } from "@/lib/supabase";
-import { rowsOrThrow } from "@/lib/db";
+import { unstable_cache } from "@/lib/unstableCache";
+import { repository } from "@/lib/repository";
 import { fmtDate, fmtDateRange } from "@/lib/format";
 import { editionLifecycle } from "@/lib/edition-status";
 import { createJelNamer, trimJelDescriptions } from "@/lib/jel";
@@ -63,48 +62,38 @@ type EditionStats = {
 // is low-frequency but otherwise paid on every cold render of such an edition.
 const editionStatsData = unstable_cache(
   async (editionId: string): Promise<EditionStats | null> => {
-    const sb = supabase();
-  // `country` is not selected: the aggregate only carries it after migration
-  // 0046, and a missing column makes PostgREST reject the whole read. Resolve it
-  // from mv_institution_summary, which exists today.
-  const [{ data: editionRow }, { data: summary }, { data: openness }, insts, { data: jel }] =
-    await Promise.all([
-      sb.from("edition").select(EDITION_SELECT).eq("edition_id", editionId).maybeSingle(),
-      sb.from("mv_conference_summary").select("papers, institutions").eq("edition_id", editionId).maybeSingle(),
-      sb.from("mv_conference_openness").select("*").eq("edition_id", editionId).maybeSingle(),
-      rowsOrThrow<Omit<TopInstitution, "country">>(
-        "mv_conference_top_institutions",
-        sb
-          .from("mv_conference_top_institutions")
-          .select("institution_id, canonical_name, papers, share")
-          .eq("edition_id", editionId)
-          .order("papers", { ascending: false })
-          .limit(12),
-      ),
-      sb.from("mv_conference_jel_profile").select("jel_letter, jel_level2, papers").eq("edition_id", editionId),
+    const repo = repository();
+    // No published programme yet: fetch the edition row, summary, openness,
+    // top institutions and JEL profile in parallel through the repository.
+    const [editionRow, summaries, opennessRows, insts, jel] = await Promise.all([
+      repo.getEditionForStats(editionId),
+      repo.getConferenceSummaries([editionId]),
+      repo.getConferenceOpenness([editionId]),
+      repo.getConferenceTopInstitutions([editionId], 12),
+      repo.getConferenceJelProfile([editionId]),
     ]);
-  if (!editionRow) return null;
-  const countries = insts.length
-    ? await rowsOrThrow<{ institution_id: string; country: string | null }>(
-        "mv_institution_summary",
-        sb
-          .from("mv_institution_summary")
-          .select("institution_id, country")
-          .in("institution_id", insts.map((row) => row.institution_id)),
-      )
-    : [];
-  const countryById = new Map(countries.map((row) => [row.institution_id, row.country]));
-  return {
-    edition: editionRow as unknown as ConferencePageData["edition"],
-    papers: Number(summary?.papers ?? 0),
-    institutions: Number(summary?.institutions ?? 0),
-    openness: (openness as ConferenceOpenness | null) ?? null,
-    top_institutions: insts.map((row) => ({
-      ...row,
-      country: countryById.get(row.institution_id) ?? null,
-    })),
-    jel_profile: (jel ?? []) as JelProfileRow[],
-  };
+    if (!editionRow) return null;
+    const edition = editionRow as unknown as ConferencePageData["edition"];
+    const summary = summaries[0] ?? null;
+    const openness = opennessRows[0] ?? null;
+    const countries = insts.length
+      ? await repo.getInstitutionCountriesFromSummary(insts.map((row) => row.institution_id))
+      : [];
+    const countryById = new Map(countries.map((row) => [row.institution_id, row.country]));
+    return {
+      edition,
+      papers: Number(summary?.papers ?? 0),
+      institutions: Number(summary?.institutions ?? 0),
+      openness: (openness as ConferenceOpenness | null) ?? null,
+      top_institutions: insts.map((row) => ({
+        institution_id: row.institution_id,
+        canonical_name: row.canonical_name,
+        papers: row.papers,
+        share: row.share,
+        country: countryById.get(row.institution_id) ?? null,
+      })),
+      jel_profile: jel as JelProfileRow[],
+    };
   },
   ["edition-stats"],
   { revalidate: 600, tags: ["conference-pages"] },

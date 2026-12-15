@@ -1,0 +1,422 @@
+[
+  {
+    "series_id": "3cmfi",
+    "edition_id": "3cmfi-2026",
+    "year": 2026,
+    "papers": 169,
+    "institutions": 127
+  },
+  {
+    "series_id": "acmfr",
+    "edition_id": "acmfr-2026",
+    "year": 2026,
+    "papers": 12,
+    "institutions": 11
+  },
+  {
+    "series_id": "aea",
+    "edition_id": "aea-2027",
+    "year": 2027,
+    "papers": 4422,
+    "institutions": 1015
+  },
+  {
+    "series_id": "afa",
+    "edition_id": "afa-2027",
+    "year": 2027,
+    "papers": 693,
+    "institutions": 219
+  },
+  {
+    "series_id": "affi",
+    "edition_id": "affi-2026",
+    "year": 2026,
+    "papers": 158,
+    "institutions": 99
+  },
+  {
+    "series_id": "afse",
+    "edition_id": "afse-2026",
+    "year": 2026,
+    "papers": 166,
+    "institutions": 78
+  },
+  {
+    "series_id": "bde",
+    "edition_id": "bde-2026",
+    "year": 2026,
+    "papers": 12,
+    "institutions": 8
+  },
+  {
+    "series_id": "bdpcepr",
+    "edition_id": "bdpcepr-2026",
+    "year": 2026,
+    "papers": 27,
+    "institutions": 21
+  },
+  {
+    "series_id": "bfsr",
+    "edition_id": "bfsr-2026",
+    "year": 2026,
+    "papers": 28,
+    "institutions": 23
+  },
+  {
+    "series_id": "bwbfi",
+    "edition_id": "bwbfi-2026",
+    "year": 2026,
+    "papers": 13,
+    "institutions": 12
+  },
+  {
+    "series_id": "cea",
+    "edition_id": "cea-2026",
+    "year": 2026,
+    "papers": 1174,
+    "institutions": 572
+  },
+  {
+    "series_id": "cebra",
+    "edition_id": "cebra-2026",
+    "year": 2026,
+    "papers": 166,
+    "institutions": 90
+  },
+  {
+    "series_id": "ceprps",
+    "edition_id": "ceprps-2026",
+    "year": 2026,
+    "papers": 119,
+    "institutions": 73
+  },
+  {
+    "series_id": "cesee",
+    "edition_id": "cesee-2026",
+    "year": 2026,
+    "papers": 16,
+    "institutions": 12
+  },
+  {
+    "series_id": "cmfr",
+    "edition_id": "cmfr-2026",
+    "year": 2026,
+    "papers": 21,
+    "institutions": 19
+  },
+  {
+    "series_id": "cmrc",
+    "edition_id": "cmrc-2026",
+    "year": 2026,
+    "papers": 11,
+    "institutions": 11
+  },
+  {
+    "series_id": "cnbw",
+    "edition_id": "cnbw-2026",
+    "year": 2026,
+    "papers": 36,
+    "institutions": 31
+  },
+  {
+    "series_id": "csra",
+    "edition_id": "csra-2026",
+    "year": 2026,
+    "papers": 10,
+    "institutions": 0
+  },
+  {
+    "series_id": "des",
+    "edition_id": "des-2026",
+    "year": 2026,
+    "papers": 60,
+    "institutions": 33
+  },
+  {
+    "series_id": "dnbarc",
+    "edition_id": "dnbarc-2026",
+    "year": 2026,
+    "papers": 17,
+    "institutions": 16
+  },
+  {
+    "series_id": "ec2",
+    "edition_id": "ec2-2026",
+    "year": 2026,
+    "papers": 47,
+    "institutions": 0
+  },
+  {
+    "series_id": "ecbarc",
+    "edition_id": "ecbarc-2026",
+    "year": 2026,
+    "papers": 19,
+    "institutions": 16
+  },
+  {
+    "series_id": "ecbforum",
+    "edition_id": "ecbforum-2026",
+    "year": 2026,
+    "papers": 22,
+    "institutions": 22
+  },
+  {
+    "series_id": "eea",
+    "edition_id": "eea-2026",
+    "year": 2026,
+    "papers": 957,
+    "institutions": 274
+  },
+  {
+    "series_id": "eep",
+    "edition_id": "eep-2026",
+    "year": 2026,
+    "papers": 91,
+    "institutions": 40
+  },
+  {
+    "series_id": "efa",
+    "edition_id": "efa-2026",
+    "year": 2026,
+    "papers": 639,
+    "institutions": 236
+  },
+  {
+    "series_id": "essim",
+    "edition_id": "essim-2026",
+    "year": 2026,
+    "papers": 110,
+    "institutions": 77
+  },
+  {
+    "series_id": "ewfs",
+    "edition_id": "ewfs-2026",
+    "year": 2026,
+    "papers": 13,
+    "institutions": 13
+  },
+  {
+    "series_id": "freda",
+    "edition_id": "freda-2027",
+    "year": 2027,
+    "papers": 10,
+    "institutions": 9
+  },
+  {
+    "series_id": "gdre",
+    "edition_id": "gdre-2026",
+    "year": 2026,
+    "papers": 77,
+    "institutions": 51
+  },
+  {
+    "series_id": "gfa",
+    "edition_id": "gfa-2026",
+    "year": 2026,
+    "papers": 204,
+    "institutions": 128
+  },
+  {
+    "series_id": "gfra",
+    "edition_id": "gfra-2026",
+    "year": 2026,
+    "papers": 57,
+    "institutions": 46
+  },
+  {
+    "series_id": "iaae",
+    "edition_id": "iaae-2026",
+    "year": 2026,
+    "papers": 521,
+    "institutions": 229
+  },
+  {
+    "series_id": "icmaif",
+    "edition_id": "icmaif-2026",
+    "year": 2026,
+    "papers": 273,
+    "institutions": 138
+  },
+  {
+    "series_id": "ifabs",
+    "edition_id": "ifabs-2026",
+    "year": 2026,
+    "papers": 429,
+    "institutions": 243
+  },
+  {
+    "series_id": "irmc",
+    "edition_id": "irmc-2026",
+    "year": 2026,
+    "papers": 146,
+    "institutions": 109
+  },
+  {
+    "series_id": "isf",
+    "edition_id": "isf-2026",
+    "year": 2026,
+    "papers": 270,
+    "institutions": 182
+  },
+  {
+    "series_id": "iwhw",
+    "edition_id": "iwhw-2026",
+    "year": 2026,
+    "papers": 38,
+    "institutions": 32
+  },
+  {
+    "series_id": "jma",
+    "edition_id": "jma-2026",
+    "year": 2026,
+    "papers": 147,
+    "institutions": 95
+  },
+  {
+    "series_id": "mofir",
+    "edition_id": "mofir-2026",
+    "year": 2026,
+    "papers": 21,
+    "institutions": 19
+  },
+  {
+    "series_id": "mprc",
+    "edition_id": "mprc-2026",
+    "year": 2026,
+    "papers": 33,
+    "institutions": 27
+  },
+  {
+    "series_id": "mye",
+    "edition_id": "mye-2026",
+    "year": 2026,
+    "papers": 123,
+    "institutions": 77
+  },
+  {
+    "series_id": "nbb",
+    "edition_id": "nbb-2026",
+    "year": 2026,
+    "papers": 26,
+    "institutions": 19
+  },
+  {
+    "series_id": "pdfm",
+    "edition_id": "pdfm-2026",
+    "year": 2026,
+    "papers": 145,
+    "institutions": 104
+  },
+  {
+    "series_id": "rcea",
+    "edition_id": "rcea-2026",
+    "year": 2026,
+    "papers": 298,
+    "institutions": 190
+  },
+  {
+    "series_id": "rcfs",
+    "edition_id": "rcfs-2026",
+    "year": 2026,
+    "papers": 14,
+    "institutions": 14
+  },
+  {
+    "series_id": "res",
+    "edition_id": "res-2026",
+    "year": 2026,
+    "papers": 666,
+    "institutions": 358
+  },
+  {
+    "series_id": "rfilb",
+    "edition_id": "rfilb-2026",
+    "year": 2026,
+    "papers": 108,
+    "institutions": 68
+  },
+  {
+    "series_id": "sbm",
+    "edition_id": "sbm-2026",
+    "year": 2026,
+    "papers": 18,
+    "institutions": 18
+  },
+  {
+    "series_id": "scficf",
+    "edition_id": "scficf-2026",
+    "year": 2026,
+    "papers": 19,
+    "institutions": 16
+  },
+  {
+    "series_id": "sfs",
+    "edition_id": "sfs-2026",
+    "year": 2026,
+    "papers": 377,
+    "institutions": 175
+  },
+  {
+    "series_id": "sfwfir",
+    "edition_id": "sfwfir-2026",
+    "year": 2026,
+    "papers": 12,
+    "institutions": 12
+  },
+  {
+    "series_id": "sic",
+    "edition_id": "sic-2026",
+    "year": 2026,
+    "papers": 1856,
+    "institutions": 354
+  },
+  {
+    "series_id": "snbgruv",
+    "edition_id": "snbgruv-2025",
+    "year": 2025,
+    "papers": 18,
+    "institutions": 16
+  },
+  {
+    "series_id": "ssfmr",
+    "edition_id": "ssfmr-2026",
+    "year": 2026,
+    "papers": 43,
+    "institutions": 31
+  },
+  {
+    "series_id": "suerf",
+    "edition_id": "suerf-2026",
+    "year": 2026,
+    "papers": 16,
+    "institutions": 11
+  },
+  {
+    "series_id": "swcfi",
+    "edition_id": "swcfi-2026",
+    "year": 2026,
+    "papers": 74,
+    "institutions": 50
+  },
+  {
+    "series_id": "wciea",
+    "edition_id": "wciea-2026",
+    "year": 2026,
+    "papers": 21,
+    "institutions": 13
+  },
+  {
+    "series_id": "weai",
+    "edition_id": "weai-2026",
+    "year": 2026,
+    "papers": 823,
+    "institutions": 414
+  },
+  {
+    "series_id": "wfa",
+    "edition_id": "wfa-2026",
+    "year": 2026,
+    "papers": 343,
+    "institutions": 152
+  }
+]

@@ -1,0 +1,502 @@
+[
+  {
+    "country": "Albania",
+    "institutions": 1,
+    "papers": 2
+  },
+  {
+    "country": "Angola",
+    "institutions": 1,
+    "papers": 1
+  },
+  {
+    "country": "Argentina",
+    "institutions": 4,
+    "papers": 8
+  },
+  {
+    "country": "Australia",
+    "institutions": 20,
+    "papers": 339
+  },
+  {
+    "country": "Austria",
+    "institutions": 18,
+    "papers": 92
+  },
+  {
+    "country": "Azerbaijan",
+    "institutions": 3,
+    "papers": 3
+  },
+  {
+    "country": "Bahrain",
+    "institutions": 2,
+    "papers": 2
+  },
+  {
+    "country": "Bangladesh",
+    "institutions": 8,
+    "papers": 17
+  },
+  {
+    "country": "Belgium",
+    "institutions": 18,
+    "papers": 223
+  },
+  {
+    "country": "Benin",
+    "institutions": 1,
+    "papers": 1
+  },
+  {
+    "country": "Brazil",
+    "institutions": 34,
+    "papers": 142
+  },
+  {
+    "country": "Burundi",
+    "institutions": 1,
+    "papers": 2
+  },
+  {
+    "country": "Cameroon",
+    "institutions": 4,
+    "papers": 4
+  },
+  {
+    "country": "Canada",
+    "institutions": 75,
+    "papers": 1468
+  },
+  {
+    "country": "Cayman Islands",
+    "institutions": 1,
+    "papers": 1
+  },
+  {
+    "country": "Chile",
+    "institutions": 16,
+    "papers": 85
+  },
+  {
+    "country": "China",
+    "institutions": 131,
+    "papers": 1042
+  },
+  {
+    "country": "Colombia",
+    "institutions": 6,
+    "papers": 43
+  },
+  {
+    "country": "Costa Rica",
+    "institutions": 2,
+    "papers": 3
+  },
+  {
+    "country": "Croatia",
+    "institutions": 3,
+    "papers": 3
+  },
+  {
+    "country": "Cyprus",
+    "institutions": 5,
+    "papers": 8
+  },
+  {
+    "country": "Czechia",
+    "institutions": 9,
+    "papers": 66
+  },
+  {
+    "country": "DR Congo",
+    "institutions": 2,
+    "papers": 3
+  },
+  {
+    "country": "Denmark",
+    "institutions": 13,
+    "papers": 268
+  },
+  {
+    "country": "Ecuador",
+    "institutions": 2,
+    "papers": 2
+  },
+  {
+    "country": "Egypt",
+    "institutions": 7,
+    "papers": 22
+  },
+  {
+    "country": "Estonia",
+    "institutions": 2,
+    "papers": 6
+  },
+  {
+    "country": "Ethiopia",
+    "institutions": 3,
+    "papers": 3
+  },
+  {
+    "country": "Faroe Islands",
+    "institutions": 1,
+    "papers": 1
+  },
+  {
+    "country": "Finland",
+    "institutions": 15,
+    "papers": 123
+  },
+  {
+    "country": "France",
+    "institutions": 169,
+    "papers": 1060
+  },
+  {
+    "country": "Georgia",
+    "institutions": 2,
+    "papers": 2
+  },
+  {
+    "country": "Germany",
+    "institutions": 116,
+    "papers": 1498
+  },
+  {
+    "country": "Ghana",
+    "institutions": 6,
+    "papers": 14
+  },
+  {
+    "country": "Greece",
+    "institutions": 15,
+    "papers": 47
+  },
+  {
+    "country": "Hong Kong",
+    "institutions": 11,
+    "papers": 494
+  },
+  {
+    "country": "Hungary",
+    "institutions": 5,
+    "papers": 17
+  },
+  {
+    "country": "Iceland",
+    "institutions": 1,
+    "papers": 3
+  },
+  {
+    "country": "India",
+    "institutions": 50,
+    "papers": 132
+  },
+  {
+    "country": "Indonesia",
+    "institutions": 5,
+    "papers": 9
+  },
+  {
+    "country": "Iran",
+    "institutions": 2,
+    "papers": 2
+  },
+  {
+    "country": "Ireland",
+    "institutions": 6,
+    "papers": 90
+  },
+  {
+    "country": "Israel",
+    "institutions": 12,
+    "papers": 114
+  },
+  {
+    "country": "Italy",
+    "institutions": 61,
+    "papers": 614
+  },
+  {
+    "country": "Ivory Coast",
+    "institutions": 3,
+    "papers": 4
+  },
+  {
+    "country": "Japan",
+    "institutions": 66,
+    "papers": 191
+  },
+  {
+    "country": "Kazakhstan",
+    "institutions": 5,
+    "papers": 15
+  },
+  {
+    "country": "Kenya",
+    "institutions": 3,
+    "papers": 6
+  },
+  {
+    "country": "Kuwait",
+    "institutions": 1,
+    "papers": 1
+  },
+  {
+    "country": "Latvia",
+    "institutions": 1,
+    "papers": 4
+  },
+  {
+    "country": "Lebanon",
+    "institutions": 4,
+    "papers": 20
+  },
+  {
+    "country": "Liechtenstein",
+    "institutions": 2,
+    "papers": 5
+  },
+  {
+    "country": "Lithuania",
+    "institutions": 3,
+    "papers": 12
+  },
+  {
+    "country": "Luxembourg",
+    "institutions": 4,
+    "papers": 44
+  },
+  {
+    "country": "Macao",
+    "institutions": 3,
+    "papers": 33
+  },
+  {
+    "country": "Malawi",
+    "institutions": 2,
+    "papers": 2
+  },
+  {
+    "country": "Malaysia",
+    "institutions": 5,
+    "papers": 5
+  },
+  {
+    "country": "Malta",
+    "institutions": 2,
+    "papers": 7
+  },
+  {
+    "country": "Mexico",
+    "institutions": 8,
+    "papers": 53
+  },
+  {
+    "country": "Monaco",
+    "institutions": 2,
+    "papers": 7
+  },
+  {
+    "country": "Mongolia",
+    "institutions": 1,
+    "papers": 1
+  },
+  {
+    "country": "Morocco",
+    "institutions": 3,
+    "papers": 3
+  },
+  {
+    "country": "Nepal",
+    "institutions": 2,
+    "papers": 2
+  },
+  {
+    "country": "New Zealand",
+    "institutions": 8,
+    "papers": 17
+  },
+  {
+    "country": "Nigeria",
+    "institutions": 10,
+    "papers": 16
+  },
+  {
+    "country": "Norway",
+    "institutions": 15,
+    "papers": 186
+  },
+  {
+    "country": "Pakistan",
+    "institutions": 7,
+    "papers": 13
+  },
+  {
+    "country": "Peru",
+    "institutions": 7,
+    "papers": 11
+  },
+  {
+    "country": "Philippines",
+    "institutions": 6,
+    "papers": 26
+  },
+  {
+    "country": "Poland",
+    "institutions": 18,
+    "papers": 96
+  },
+  {
+    "country": "Portugal",
+    "institutions": 17,
+    "papers": 90
+  },
+  {
+    "country": "Puerto Rico",
+    "institutions": 1,
+    "papers": 3
+  },
+  {
+    "country": "Qatar",
+    "institutions": 1,
+    "papers": 4
+  },
+  {
+    "country": "Romania",
+    "institutions": 2,
+    "papers": 2
+  },
+  {
+    "country": "Russia",
+    "institutions": 4,
+    "papers": 27
+  },
+  {
+    "country": "Saudi Arabia",
+    "institutions": 4,
+    "papers": 4
+  },
+  {
+    "country": "Serbia",
+    "institutions": 3,
+    "papers": 10
+  },
+  {
+    "country": "Singapore",
+    "institutions": 8,
+    "papers": 289
+  },
+  {
+    "country": "Slovakia",
+    "institutions": 4,
+    "papers": 17
+  },
+  {
+    "country": "Slovenia",
+    "institutions": 3,
+    "papers": 5
+  },
+  {
+    "country": "South Africa",
+    "institutions": 13,
+    "papers": 32
+  },
+  {
+    "country": "South Korea",
+    "institutions": 40,
+    "papers": 183
+  },
+  {
+    "country": "Spain",
+    "institutions": 53,
+    "papers": 469
+  },
+  {
+    "country": "Sri Lanka",
+    "institutions": 2,
+    "papers": 2
+  },
+  {
+    "country": "Sweden",
+    "institutions": 20,
+    "papers": 255
+  },
+  {
+    "country": "Switzerland",
+    "institutions": 29,
+    "papers": 684
+  },
+  {
+    "country": "Taiwan",
+    "institutions": 25,
+    "papers": 153
+  },
+  {
+    "country": "Thailand",
+    "institutions": 6,
+    "papers": 11
+  },
+  {
+    "country": "The Netherlands",
+    "institutions": 16,
+    "papers": 411
+  },
+  {
+    "country": "Tunisia",
+    "institutions": 1,
+    "papers": 2
+  },
+  {
+    "country": "Türkiye",
+    "institutions": 25,
+    "papers": 61
+  },
+  {
+    "country": "Uganda",
+    "institutions": 1,
+    "papers": 2
+  },
+  {
+    "country": "Ukraine",
+    "institutions": 2,
+    "papers": 10
+  },
+  {
+    "country": "United Arab Emirates",
+    "institutions": 5,
+    "papers": 35
+  },
+  {
+    "country": "United Kingdom",
+    "institutions": 93,
+    "papers": 2416
+  },
+  {
+    "country": "United States",
+    "institutions": 723,
+    "papers": 17276
+  },
+  {
+    "country": "Uruguay",
+    "institutions": 4,
+    "papers": 6
+  },
+  {
+    "country": "Uzbekistan",
+    "institutions": 1,
+    "papers": 1
+  },
+  {
+    "country": "Vietnam",
+    "institutions": 5,
+    "papers": 6
+  },
+  {
+    "country": "Zambia",
+    "institutions": 1,
+    "papers": 3
+  }
+]

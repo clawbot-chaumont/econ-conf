@@ -1,0 +1,530 @@
+{
+  "rpc_get_jel_descriptions": {
+    "rpc": "get_jel_descriptions",
+    "queries": 1,
+    "rows": 679,
+    "queryBytes": 103581,
+    "queryMs": 2.9,
+    "wallMs": 5.94
+  },
+  "rpc_get_home_deadlines": {
+    "rpc": "get_home_deadlines",
+    "queries": 4,
+    "rows": 2340,
+    "queryBytes": 186446,
+    "queryMs": 6.8,
+    "wallMs": 29.27
+  },
+  "rpc_get_home_corpus_cards": {
+    "rpc": "get_home_corpus_cards",
+    "queries": 2,
+    "rows": 1246,
+    "queryBytes": 196581,
+    "queryMs": 7.55,
+    "wallMs": 9.18
+  },
+  "rpc_get_edition_last_updated": {
+    "rpc": "get_edition_last_updated",
+    "queries": 1,
+    "rows": 102,
+    "queryBytes": 5348,
+    "queryMs": 273.58,
+    "wallMs": 274.6
+  },
+  "rpc_get_conferences_by_jel": {
+    "rpc": "get_conferences_by_jel",
+    "queries": 1,
+    "rows": 50,
+    "queryBytes": 15381,
+    "queryMs": 3.27,
+    "wallMs": 4.94
+  },
+  "rpc_get_jel_subcodes": {
+    "rpc": "get_jel_subcodes",
+    "queries": 1,
+    "rows": 8,
+    "queryBytes": 502,
+    "queryMs": 6.28,
+    "wallMs": 7.09
+  },
+  "rpc_get_jel_conferences": {
+    "rpc": "get_jel_conferences",
+    "queries": 1,
+    "rows": 5,
+    "queryBytes": 1531,
+    "queryMs": 5.79,
+    "wallMs": 7.15
+  },
+  "rpc_get_jel_institutions": {
+    "rpc": "get_jel_institutions",
+    "queries": 1,
+    "rows": 5,
+    "queryBytes": 589,
+    "queryMs": 23.23,
+    "wallMs": 23.98
+  },
+  "rpc_get_conference_page": {
+    "rpc": "get_conference_page",
+    "queries": 14,
+    "rows": 195,
+    "queryBytes": 26476,
+    "queryMs": 11.1,
+    "wallMs": 8.43
+  },
+  "rpc_get_conference_edition": {
+    "rpc": "get_conference_edition",
+    "queries": 35,
+    "rows": 2991,
+    "queryBytes": 249124,
+    "queryMs": 24.43,
+    "wallMs": 27.87
+  },
+  "rpc_get_edition_papers": {
+    "rpc": "get_edition_papers",
+    "queries": 3,
+    "rows": 39,
+    "queryBytes": 11990,
+    "queryMs": 1.13,
+    "wallMs": 3.2
+  },
+  "rpc_get_edition_papers_compact": {
+    "rpc": "get_edition_papers_compact",
+    "queries": 2,
+    "rows": 21,
+    "queryBytes": 10761,
+    "queryMs": 1.02,
+    "wallMs": 2.25
+  },
+  "rpc_get_edition_paper_facets": {
+    "rpc": "get_edition_paper_facets",
+    "queries": 2,
+    "rows": 173,
+    "queryBytes": 7349,
+    "queryMs": 2.83,
+    "wallMs": 3.6
+  },
+  "rpc_get_institution_page": {
+    "rpc": "get_institution_page",
+    "queries": 5,
+    "rows": 5,
+    "queryBytes": 490,
+    "queryMs": 0.6500000000000001,
+    "wallMs": 1.41
+  },
+  "rpc_get_institution_page_parallel": {
+    "rpc": "get_institution_page_parallel",
+    "queries": 12,
+    "rows": 13,
+    "queryBytes": 2149,
+    "queryMs": 165.31000000000003,
+    "wallMs": 169.56
+  },
+  "rpc_get_institution_paper_facets": {
+    "rpc": "get_institution_paper_facets",
+    "queries": 3,
+    "rows": 3,
+    "queryBytes": 161,
+    "queryMs": 0.39,
+    "wallMs": 1.18
+  },
+  "rpc_get_institution_countries": {
+    "rpc": "get_institution_countries",
+    "queries": 1,
+    "rows": 100,
+    "queryBytes": 5198,
+    "queryMs": 2.26,
+    "wallMs": 2.8
+  },
+  "rpc_get_institution_series_counts": {
+    "rpc": "get_institution_series_counts",
+    "queries": 1,
+    "rows": 0,
+    "queryBytes": 2,
+    "queryMs": 0.17,
+    "wallMs": 0.6
+  },
+  "rpc_search_papers": {
+    "rpc": "search_papers",
+    "queries": 6,
+    "rows": 53,
+    "queryBytes": 12036,
+    "queryMs": 296.38,
+    "wallMs": 298.51
+  },
+  "rpc_search_entities": {
+    "rpc": "search_entities",
+    "queries": 3,
+    "rows": 10,
+    "queryBytes": 1653,
+    "queryMs": 31.269999999999996,
+    "wallMs": 33.36
+  },
+  "rpc_search_institutions": {
+    "rpc": "search_institutions",
+    "queries": 1,
+    "rows": 10,
+    "queryBytes": 1002,
+    "queryMs": 3.96,
+    "wallMs": 4.42
+  },
+  "rpc_get_author_appearances": {
+    "rpc": "get_author_appearances",
+    "queries": 1,
+    "rows": 0,
+    "queryBytes": 2,
+    "queryMs": 29.3,
+    "wallMs": 30.06
+  },
+  "rpc_similar_conferences": {
+    "rpc": "similar_conferences",
+    "queries": 8,
+    "rows": 2097,
+    "queryBytes": 117347,
+    "queryMs": 3.8,
+    "wallMs": 8.36
+  },
+  "rpc_get_series_hub": {
+    "rpc": "get_series_hub",
+    "queries": 5,
+    "rows": 16,
+    "queryBytes": 2473,
+    "queryMs": 0.66,
+    "wallMs": 1.72
+  },
+  "rpc_get_series_distinct_counts": {
+    "rpc": "get_series_distinct_counts",
+    "queries": 3,
+    "rows": 3,
+    "queryBytes": 24,
+    "queryMs": 3.1399999999999997,
+    "wallMs": 3.82
+  },
+  "rpc_get_deadlines": {
+    "rpc": "get_deadlines",
+    "queries": 4,
+    "rows": 2340,
+    "queryBytes": 186446,
+    "queryMs": 7.7700000000000005,
+    "wallMs": 13.07
+  },
+  "rpc_get_conference_wrapped": {
+    "rpc": "get_conference_wrapped",
+    "queries": 12,
+    "rows": 698,
+    "queryBytes": 105260,
+    "queryMs": 3.8400000000000003,
+    "wallMs": 5.71
+  },
+  "rpc_series_latest_edition": {
+    "rpc": "series_latest_edition",
+    "queries": 1,
+    "rows": 102,
+    "queryBytes": 9000,
+    "queryMs": 0.81,
+    "wallMs": 2.1
+  },
+  "rpc_list_authors_page0": {
+    "rpc": "list_authors",
+    "queries": 1,
+    "rows": 24596,
+    "queryBytes": 1575839,
+    "queryMs": 84.62,
+    "wallMs": 85.49
+  },
+  "rpc_get_alert_signals": {
+    "rpc": "get_alert_signals",
+    "queries": 1,
+    "rows": 0,
+    "queryBytes": 2,
+    "queryMs": 0.1,
+    "wallMs": 0.51
+  },
+  "rpc_resolve_institution_slug": {
+    "rpc": "resolve_institution_slug",
+    "queries": 1,
+    "rows": 1,
+    "queryBytes": 94,
+    "queryMs": 0.19,
+    "wallMs": 0.38
+  },
+  "rpc_institution_slugs_for": {
+    "rpc": "institution_slugs_for",
+    "queries": 1,
+    "rows": 2,
+    "queryBytes": 123,
+    "queryMs": 0.31,
+    "wallMs": 1.17
+  },
+  "rpc_resolve_author_slug": {
+    "rpc": "resolve_author_slug",
+    "queries": 1,
+    "rows": 1,
+    "queryBytes": 89,
+    "queryMs": 0.16,
+    "wallMs": 0.39
+  },
+  "rpc_author_slugs_for": {
+    "rpc": "author_slugs_for",
+    "queries": 1,
+    "rows": 0,
+    "queryBytes": 2,
+    "queryMs": 0.09,
+    "wallMs": 0.36
+  },
+  "rpc_get_jel_page": {
+    "rpc": "get_jel_page",
+    "queries": 2,
+    "rows": 1,
+    "queryBytes": 78,
+    "queryMs": 6.23,
+    "wallMs": 7.15
+  },
+  "rpc_get_jel_paper_facets": {
+    "rpc": "get_jel_paper_facets",
+    "queries": 2,
+    "rows": 973,
+    "queryBytes": 74500,
+    "queryMs": 75.46000000000001,
+    "wallMs": 77.64
+  },
+  "rpc_short_search_entities_mit": {
+    "rpc": "search_entities",
+    "queries": 7,
+    "rows": 404,
+    "queryBytes": 47559,
+    "queryMs": 31.82,
+    "wallMs": 46.35
+  },
+  "rpc_short_search_institutions_mit": {
+    "rpc": "search_institutions",
+    "queries": 1,
+    "rows": 14,
+    "queryBytes": 1414,
+    "queryMs": 5.76,
+    "wallMs": 6.29
+  },
+  "rpc_short_search_papers_mit": {
+    "rpc": "search_papers",
+    "queries": 7,
+    "rows": 111,
+    "queryBytes": 25155,
+    "queryMs": 349.24999999999994,
+    "wallMs": 351.37
+  },
+  "rpc_short_search_entities_ecb": {
+    "rpc": "search_entities",
+    "queries": 3,
+    "rows": 8,
+    "queryBytes": 1158,
+    "queryMs": 26.43,
+    "wallMs": 27.04
+  },
+  "rpc_short_search_institutions_ecb": {
+    "rpc": "search_institutions",
+    "queries": 1,
+    "rows": 0,
+    "queryBytes": 2,
+    "queryMs": 5.02,
+    "wallMs": 5.19
+  },
+  "rpc_short_search_papers_ecb": {
+    "rpc": "search_papers",
+    "queries": 6,
+    "rows": 59,
+    "queryBytes": 13278,
+    "queryMs": 289.75,
+    "wallMs": 291.32
+  },
+  "rpc_short_search_entities_lse": {
+    "rpc": "search_entities",
+    "queries": 3,
+    "rows": 82,
+    "queryBytes": 9996,
+    "queryMs": 25.05,
+    "wallMs": 26.64
+  },
+  "rpc_short_search_institutions_lse": {
+    "rpc": "search_institutions",
+    "queries": 1,
+    "rows": 6,
+    "queryBytes": 602,
+    "queryMs": 4.4,
+    "wallMs": 4.55
+  },
+  "rpc_short_search_papers_lse": {
+    "rpc": "search_papers",
+    "queries": 7,
+    "rows": 119,
+    "queryBytes": 29444,
+    "queryMs": 341.29999999999995,
+    "wallMs": 344.4
+  },
+  "rpc_short_search_entities_ai": {
+    "rpc": "search_entities",
+    "queries": 7,
+    "rows": 600,
+    "queryBytes": 93477,
+    "queryMs": 14.100000000000003,
+    "wallMs": 36.09
+  },
+  "rpc_short_search_institutions_ai": {
+    "rpc": "search_institutions",
+    "queries": 1,
+    "rows": 20,
+    "queryBytes": 1839,
+    "queryMs": 7.14,
+    "wallMs": 7.5
+  },
+  "rpc_short_search_papers_ai": {
+    "rpc": "search_papers",
+    "queries": 7,
+    "rows": 103,
+    "queryBytes": 24540,
+    "queryMs": 305.69,
+    "wallMs": 307.63
+  },
+  "rpc_short_search_entities_e5": {
+    "rpc": "search_entities",
+    "queries": 2,
+    "rows": 10,
+    "queryBytes": 2922,
+    "queryMs": 28.5,
+    "wallMs": 29.25
+  },
+  "rpc_short_search_institutions_e5": {
+    "rpc": "search_institutions",
+    "queries": 1,
+    "rows": 0,
+    "queryBytes": 2,
+    "queryMs": 7.84,
+    "wallMs": 8.02
+  },
+  "rpc_short_search_papers_e5": {
+    "rpc": "search_papers",
+    "queries": 1,
+    "rows": 1,
+    "queryBytes": 7,
+    "queryMs": 147.98,
+    "wallMs": 148.25
+  },
+  "rpc_short_search_entities_g1": {
+    "rpc": "search_entities",
+    "queries": 2,
+    "rows": 18,
+    "queryBytes": 3986,
+    "queryMs": 25.83,
+    "wallMs": 27.15
+  },
+  "rpc_short_search_institutions_g1": {
+    "rpc": "search_institutions",
+    "queries": 1,
+    "rows": 0,
+    "queryBytes": 2,
+    "queryMs": 8.48,
+    "wallMs": 9.48
+  },
+  "rpc_short_search_papers_g1": {
+    "rpc": "search_papers",
+    "queries": 4,
+    "rows": 5,
+    "queryBytes": 1492,
+    "queryMs": 274.83,
+    "wallMs": 275.89
+  },
+  "rpc_home_example_search_entities_which_conferences_host_presenters_from_the_europ": {
+    "rpc": "search_entities",
+    "queries": 2,
+    "rows": 0,
+    "queryBytes": 4,
+    "queryMs": 25.19,
+    "wallMs": 25.38
+  },
+  "rpc_home_example_search_institutions_which_conferences_host_presenters_from_the_europ": {
+    "rpc": "search_institutions",
+    "queries": 1,
+    "rows": 0,
+    "queryBytes": 2,
+    "queryMs": 3.96,
+    "wallMs": 4.13
+  },
+  "rpc_home_example_search_papers_which_conferences_host_presenters_from_the_europ": {
+    "rpc": "search_papers",
+    "queries": 1,
+    "rows": 1,
+    "queryBytes": 7,
+    "queryMs": 132.99,
+    "wallMs": 133.54
+  },
+  "rpc_home_example_search_entities_which_economists_work_on_inflation": {
+    "rpc": "search_entities",
+    "queries": 2,
+    "rows": 0,
+    "queryBytes": 4,
+    "queryMs": 25.54,
+    "wallMs": 25.82
+  },
+  "rpc_home_example_search_institutions_which_economists_work_on_inflation": {
+    "rpc": "search_institutions",
+    "queries": 1,
+    "rows": 0,
+    "queryBytes": 2,
+    "queryMs": 4.18,
+    "wallMs": 4.47
+  },
+  "rpc_home_example_search_papers_which_economists_work_on_inflation": {
+    "rpc": "search_papers",
+    "queries": 1,
+    "rows": 1,
+    "queryBytes": 7,
+    "queryMs": 141.93,
+    "wallMs": 142.52
+  },
+  "rpc_home_example_search_entities_who_is_presenting_at_the_american_economic_assoc": {
+    "rpc": "search_entities",
+    "queries": 2,
+    "rows": 0,
+    "queryBytes": 4,
+    "queryMs": 20.94,
+    "wallMs": 21.15
+  },
+  "rpc_home_example_search_institutions_who_is_presenting_at_the_american_economic_assoc": {
+    "rpc": "search_institutions",
+    "queries": 1,
+    "rows": 0,
+    "queryBytes": 2,
+    "queryMs": 4.85,
+    "wallMs": 5.06
+  },
+  "rpc_home_example_search_papers_who_is_presenting_at_the_american_economic_assoc": {
+    "rpc": "search_papers",
+    "queries": 1,
+    "rows": 1,
+    "queryBytes": 7,
+    "queryMs": 131.2,
+    "wallMs": 131.89
+  },
+  "rpc_home_example_search_entities_which_institutions_present_the_most_papers": {
+    "rpc": "search_entities",
+    "queries": 2,
+    "rows": 0,
+    "queryBytes": 4,
+    "queryMs": 25.6,
+    "wallMs": 25.96
+  },
+  "rpc_home_example_search_institutions_which_institutions_present_the_most_papers": {
+    "rpc": "search_institutions",
+    "queries": 1,
+    "rows": 0,
+    "queryBytes": 2,
+    "queryMs": 4.86,
+    "wallMs": 5.07
+  },
+  "rpc_home_example_search_papers_which_institutions_present_the_most_papers": {
+    "rpc": "search_papers",
+    "queries": 1,
+    "rows": 1,
+    "queryBytes": 7,
+    "queryMs": 136.3,
+    "wallMs": 136.69
+  }
+}

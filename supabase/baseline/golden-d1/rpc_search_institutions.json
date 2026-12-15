@@ -1,0 +1,62 @@
+[
+  {
+    "entity_id": "ror_001c2sn75",
+    "label": "London Business School",
+    "sublabel": "United Kingdom",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_9d404ddd87bcc26d552d",
+    "label": "London College of Contemporary Arts",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_5c01dba99571b10afc2a",
+    "label": "London School of Economcs",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_7b981ba8ee6f3b94963f",
+    "label": "London School of Economics and CenTax",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_0090zs177",
+    "label": "London School of Economics and Political Science",
+    "sublabel": "United Kingdom",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_070a8b8de7e6f5d4f5d3",
+    "label": "London's Global University",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_29fc9cbfbf74aad0f118",
+    "label": "Birkbeck College [University of London]",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_02mb95055",
+    "label": "Birkbeck, University of London",
+    "sublabel": "United Kingdom",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_00dn4t376",
+    "label": "Brunel University of London",
+    "sublabel": "United Kingdom",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_55d64a9d0108a211235c",
+    "label": "CEP and London School of Economics",
+    "sublabel": "",
+    "aliases": []
+  }
+]

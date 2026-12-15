@@ -1,0 +1,42 @@
+[
+  {
+    "entity_type": "institution",
+    "entity_id": "inst_5c01dba99571b10afc2a",
+    "label": "London School of Economcs",
+    "sublabel": "",
+    "score": 1.2,
+    "aliases": []
+  },
+  {
+    "entity_type": "institution",
+    "entity_id": "inst_7b981ba8ee6f3b94963f",
+    "label": "London School of Economics and CenTax",
+    "sublabel": "",
+    "score": 1.0384615384615383,
+    "aliases": []
+  },
+  {
+    "entity_type": "institution",
+    "entity_id": "ror_0090zs177",
+    "label": "London School of Economics and Political Science",
+    "sublabel": "United Kingdom",
+    "score": 0.9444444444444444,
+    "aliases": []
+  },
+  {
+    "entity_type": "institution",
+    "entity_id": "inst_55d64a9d0108a211235c",
+    "label": "CEP and London School of Economics",
+    "sublabel": "",
+    "score": 0.5306122448979592,
+    "aliases": []
+  },
+  {
+    "entity_type": "institution",
+    "entity_id": "inst_e9cea850fa4c52cd6f50",
+    "label": "GATE London School of Economics and Political Science (LSE)",
+    "sublabel": "",
+    "score": 0.35135135135135137,
+    "aliases": []
+  }
+]

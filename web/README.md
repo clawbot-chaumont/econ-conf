@@ -40,12 +40,53 @@ npm run build
 npm start
 ```
 
-## Deploy (Vercel)
+## Deploy (Cloudflare Workers: vinext + D1 + econ-conf-api)
 
-1. New Vercel project with root directory `web/`.
-2. Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and
-   `NEXT_PUBLIC_SITE_URL` (production origin).
-3. Deploy. The app is fully static/ISR except search and entity pages.
+The site runs on two Workers:
+
+| Worker | Source | Role |
+|---|---|---|
+| `econ-conf-web` | `web/` (vinext) | SSR site; direct D1 binding `DB_CORPUS` reads (`DATA_BACKEND=d1`); Workers Cache + KV for ISR/data cache |
+| `econ-conf-api` | `workers/api/` (`wrangler.jsonc`) | 7 ported edge functions + daily cron; D1 `DB_CORPUS` (read) and `DB_ALERTS` (private user tables) |
+
+### Databases (strictly separated)
+- `DB_CORPUS` (`econ-conf-corpus`) stores ONLY serving corpus data + precomputed
+  `mv_*` tables + `search_fts_entities` (FTS5 trigram). Rebuilt by the publish
+  pipeline; never contains subscriber/user rows.
+- `DB_ALERTS` (`econ-conf-alerts`) stores `subscribers`, `alert_logs`,
+  `correction_requests`, `rate_limits`; never touched by a corpus refresh.
+
+### Local build & publish
+```bash
+cd web
+npm run build:vinext   # Vite build with prod canonical/API URLs
+npm run deploy:vinext  # or: npx cf deploy --prebuilt --mode production --secrets-file <file>
+
+cd ../workers/api
+npx wrangler deploy   # deploy econ-conf-api + cron 0 6 * * *
+```
+- Corpus D1 rebuild: `.venv/bin/python web/scripts/d1_make_seed.py` creates
+  `workers/api/src/corpus/seed.sqlite`; load SQL files via `wrangler d1 execute
+  econ-conf-corpus --remote --file ...` (schema first, then data), then create
+  `search_fts_entities` via FTS5 trigram and populate from `mv_search_entities`.
+- `NEXT_PUBLIC_SITE_URL=https://www.econwip.eu` and
+  `NEXT_PUBLIC_API_BASE_URL=https://econ-conf-api.economicsconferences-app.workers.dev`
+  are set by the `build:vinext` script (overrides `web/.env.local` localhost).
+- `econ-conf-web` has `DB_CORPUS`, KV, service binding `API` → `econ-conf-api`,
+  and secrets `REVALIDATE_SECRET`, `CRON_SECRET` (legacy `SUPABASE_*` kept only
+  as fallback while `DATA_BACKEND=d1` is active).
+- `econ-conf-api` secrets: `RESEND_API_KEY`, `EMAIL_FROM`, `ADMIN_EMAIL`,
+  `CRON_SECRET`. `DEV_EMAIL_MODE=1` disables outbound email (logs only) while
+  still collecting subscribers; remove it / set `0` once email delivery is
+  approved. Turnstile stays optional until `TURNSTILE_SECRET` is set.
+- The 7 edge functions live at
+  `https://econ-conf-api.economicsconferences-app.workers.dev/functions/v1/<name>`
+  (`subscribe-alert`, `alerts-preferences`, `manage-alert`,
+  `send-deadline-reminders`, `submit-correction`, `og-image`, `wrapped-card`).
+  `og-image`/`wrapped-card` are generated with `workers-og` and cached with the
+  Cache API + `Cache-Control` (no R2).
+- `POST /api/revalidate` calls `revalidateTag`; `GET /api/warm` pings the
+  canonical production origin daily.
 
 ## Notes
 
@@ -75,8 +116,9 @@ npm start
 See ADR-032 in `docs/decisions.md`. In short:
 
 - **Canonical origin** comes from `siteUrl()` (`lib/urls.ts`): `NEXT_PUBLIC_SITE_URL` →
-  `VERCEL_PROJECT_PRODUCTION_URL` → localhost. Set `NEXT_PUBLIC_SITE_URL=https://www.econwip.eu`
-  in Vercel so canonicals/sitemaps use the production host.
+  localhost. `NEXT_PUBLIC_SITE_URL=https://www.econwip.eu` is declared in
+  `cloudflare.config.ts` and inlined at build time so canonicals/sitemaps use the
+  production host.
 - **Indexable pages** (conference, institution, JEL) set `alternates.canonical` to their
   clean path and `robots: index, follow`; filter/query variants canonicalise to the clean
   path (`*?*` is disallowed in `robots.txt`).

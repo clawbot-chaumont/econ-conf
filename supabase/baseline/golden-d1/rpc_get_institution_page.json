@@ -1,0 +1,34 @@
+{
+  "institution": {
+    "institution_id": "ror_053ez2v94",
+    "canonical_name": "ADA University",
+    "ror_id": "https://ror.org/053ez2v94",
+    "ror_status": "matched",
+    "country": "Azerbaijan",
+    "papers": 1,
+    "appearances": 1,
+    "conferences": 1,
+    "editions": 1
+  },
+  "aliases": [
+    "ADA University"
+  ],
+  "top_conferences": [
+    {
+      "institution_id": "ror_053ez2v94",
+      "series_id": "ifabs",
+      "edition_id": "ifabs-2026",
+      "canonical_name": "ADA University",
+      "year": 2026,
+      "papers": 1
+    }
+  ],
+  "jel_profile": [
+    {
+      "institution_id": "ror_053ez2v94",
+      "jel_letter": "M",
+      "jel_level2": "M1",
+      "papers": 1
+    }
+  ]
+}

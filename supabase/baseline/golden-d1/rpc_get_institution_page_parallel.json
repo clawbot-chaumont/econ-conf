@@ -1,0 +1,118 @@
+{
+  "page": {
+    "institution": {
+      "institution_id": "ror_053ez2v94",
+      "canonical_name": "ADA University",
+      "ror_id": "https://ror.org/053ez2v94",
+      "ror_status": "matched",
+      "country": "Azerbaijan",
+      "papers": 1,
+      "appearances": 1,
+      "conferences": 1,
+      "editions": 1
+    },
+    "aliases": [
+      "ADA University"
+    ],
+    "top_conferences": [
+      {
+        "institution_id": "ror_053ez2v94",
+        "series_id": "ifabs",
+        "edition_id": "ifabs-2026",
+        "canonical_name": "ADA University",
+        "year": 2026,
+        "papers": 1
+      }
+    ],
+    "jel_profile": [
+      {
+        "institution_id": "ror_053ez2v94",
+        "jel_letter": "M",
+        "jel_level2": "M1",
+        "papers": 1
+      }
+    ]
+  },
+  "papers": [
+    {
+      "paper_id": "paper_363b024b132bb824aff6",
+      "title": "Catalyst for access to credit: How management practices affect firms’ willingness and ability to borrow",
+      "edition_id": "ifabs-2026",
+      "series_id": "ifabs",
+      "series_name": "International Finance and Banking Society (IFABS) Annual Conference",
+      "year": 2026,
+      "session_name": "WED1-04: Corporate Governance: Management, Products, Labour and Capital",
+      "authors": "Neveen Ahmed; Barbara Abou Tanos; Omar farooq; Georges Samara",
+      "institutions": "ADA University; American University of Beirut",
+      "institution_ids": [
+        "ror_04pznsd21",
+        "ror_053ez2v94"
+      ],
+      "jel_codes": [
+        "M10"
+      ],
+      "total": 1,
+      "authors_detail": [
+        {
+          "name": "Neveen Ahmed",
+          "position": 1,
+          "institutions": [
+            {
+              "id": "ror_04pznsd21",
+              "name": "American University of Beirut",
+              "slug": "american-university-of-beirut"
+            }
+          ],
+          "slug": null
+        },
+        {
+          "name": "Barbara Abou Tanos",
+          "position": 2,
+          "institutions": [
+            {
+              "id": "ror_04pznsd21",
+              "name": "American University of Beirut",
+              "slug": "american-university-of-beirut"
+            }
+          ],
+          "slug": null
+        },
+        {
+          "name": "Omar farooq",
+          "position": 3,
+          "institutions": [
+            {
+              "id": "ror_053ez2v94",
+              "name": "ADA University",
+              "slug": "ada-university"
+            }
+          ],
+          "slug": null
+        },
+        {
+          "name": "Georges Samara",
+          "position": 4,
+          "institutions": [
+            {
+              "id": "ror_04pznsd21",
+              "name": "American University of Beirut",
+              "slug": "american-university-of-beirut"
+            }
+          ],
+          "slug": null
+        }
+      ],
+      "institution_slugs": {
+        "ror_04pznsd21": "american-university-of-beirut",
+        "ror_053ez2v94": "ada-university"
+      }
+    }
+  ],
+  "series": [
+    {
+      "institution_id": "ror_053ez2v94",
+      "series_id": "ifabs",
+      "papers": 1
+    }
+  ]
+}

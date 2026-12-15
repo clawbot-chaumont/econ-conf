@@ -1,0 +1,86 @@
+[
+  {
+    "entity_id": "inst_0fe010814fc0b16f8a39",
+    "label": "MIT FutureTech",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_fb7818eb8590f836afb8",
+    "label": "MITRE Corporation",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_00e2e3n51",
+    "label": "Mitsubishi Electric Research Laboratories (United States)",
+    "sublabel": "United States",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_cab1120354ce5ebaaeba",
+    "label": "Adam Smith Business School University of Glasgow",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_01khx4a30",
+    "label": "Goldsmiths University of London",
+    "sublabel": "United Kingdom",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_004majf41",
+    "label": "Hobart and William Smith Colleges",
+    "sublabel": "United States",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_0b40d2d58ae5c453dabf",
+    "label": "Joint Committee on Taxation",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_dc4d88f387dc4a31b2f2",
+    "label": "Monetary Policy Committee",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_04ttjf776",
+    "label": "RMIT University",
+    "sublabel": "Australia",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_0497crr92",
+    "label": "Smith College",
+    "sublabel": "United States",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_b2e524fba86bf19f7ee6",
+    "label": "UNILEVER VIETNAM INTERNATIONAL COMPANY LIMITED",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_02grymn95",
+    "label": "University of Arkansas – Fort Smith",
+    "sublabel": "United States",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_d54a733af0a52b90218a",
+    "label": "University of Virginia and Joint Committee on Taxation",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_665d4cb11b6b4849384e",
+    "label": "York University, Canada CITSG: Currency Risk, Remittances",
+    "sublabel": "",
+    "aliases": []
+  }
+]

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { functionsHeaders, functionsUrl, siteUrl } from "@/lib/urls";
+import { fetchApi } from "@/lib/workerApi";
 import { readCappedBody } from "@/lib/routeGuards";
 
 // GET/PATCH proxy to the `alerts-preferences` Edge Function. Uses the stable
@@ -21,7 +22,7 @@ export async function GET(request: Request) {
 
   let response: Response;
   try {
-    response = await fetch(
+    response = await fetchApi(
       `${functionsUrl("alerts-preferences")}?token=${encodeURIComponent(token)}`,
       { method: "GET", headers: functionsHeaders(), cache: "no-store" },
     );
@@ -45,7 +46,7 @@ export async function PATCH(request: Request) {
 
   let response: Response;
   try {
-    response = await fetch(functionsUrl("alerts-preferences"), {
+    response = await fetchApi(functionsUrl("alerts-preferences"), {
       method: "PATCH",
       headers: { ...functionsHeaders(), Origin: siteUrl() },
       body: body.text,

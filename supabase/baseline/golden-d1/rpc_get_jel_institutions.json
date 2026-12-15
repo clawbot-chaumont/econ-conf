@@ -1,0 +1,32 @@
+[
+  {
+    "institution_id": "ror_04grmx538",
+    "canonical_name": "National Bureau of Economic Research",
+    "country": "United States",
+    "papers": 100
+  },
+  {
+    "institution_id": "ror_00ajckn66",
+    "canonical_name": "European Central Bank",
+    "country": "Germany",
+    "papers": 85
+  },
+  {
+    "institution_id": "ror_00v448643",
+    "canonical_name": "Federal Reserve Board of Governors",
+    "country": "United States",
+    "papers": 81
+  },
+  {
+    "institution_id": "ror_04p3y0q03",
+    "canonical_name": "Bank of England",
+    "country": "United Kingdom",
+    "papers": 69
+  },
+  {
+    "institution_id": "ror_024mw5h28",
+    "canonical_name": "University of Chicago",
+    "country": "United States",
+    "papers": 54
+  }
+]

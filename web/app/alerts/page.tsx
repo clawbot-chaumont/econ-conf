@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { supabase } from "@/lib/supabase";
+import { repository } from "@/lib/repository";
 import { getInstitutionSlugIndex } from "@/lib/entitySlugs";
 import { getJelLetters } from "@/lib/data";
 import { AlertSignup } from "@/components/AlertSignup";
@@ -41,14 +41,10 @@ export default async function AlertsPage({
       resolvedId = entry?.id;
     }
     if (resolvedId) {
-      const { data } = await supabase()
-        .from("institution")
-        .select("institution_id, canonical_name")
-        .eq("institution_id", resolvedId)
-        .maybeSingle();
+      const data = await repository().getInstitutionBasic(resolvedId);
       if (data) {
-        defaultInstitutionIds = [data.institution_id as string];
-        defaultInstitutionNames = [{ id: data.institution_id as string, name: data.canonical_name as string }];
+        defaultInstitutionIds = [data.institution_id];
+        defaultInstitutionNames = [{ id: data.institution_id, name: data.canonical_name }];
       }
     }
   }

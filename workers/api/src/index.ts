@@ -1,0 +1,714 @@
+/**
+ * econ-conf-api Worker — replaces the 7 Supabase Edge Functions (Deno):
+ *   subscribe-alert, alerts-preferences, manage-alert, send-deadline-reminders,
+ *   submit-correction, og-image, wrapped-card.
+ *
+ * Bindings:
+ *   DB_ALERTS  D1 — subscribers / alert_logs / correction_requests / rate_limits
+ *                  (strictly isolated from the corpus publish pipeline)
+ *   DB_CORPUS  D1 — read-only serving corpus (for OG/Wrapped/reminder signals)
+ * Secrets: RESEND_API_KEY, EMAIL_FROM, ADMIN_EMAIL, TURNSTILE_SECRET, CRON_SECRET
+ */
+import { ImageResponse } from "workers-og";
+import { callRpc, callRpcMeasured } from "../../../shared/d1/functions/index";
+
+interface Env {
+  DB_ALERTS: D1Database;
+  DB_CORPUS: D1Database;
+  PUBLIC_SITE_URL?: string;
+  ALLOWED_ORIGINS?: string;
+  DEV_EMAIL_MODE?: string;
+  RESEND_API_KEY?: string;
+  EMAIL_FROM?: string;
+  ADMIN_EMAIL?: string;
+  TURNSTILE_SECRET?: string;
+  CRON_SECRET?: string;
+}
+
+type Ctx = ExecutionContext;
+const CACHE_PNG = "public, max-age=86400, s-maxage=86400, immutable";
+const DEFAULT_ORIGINS = [
+  "https://www.econwip.eu",
+  "https://econwip.eu",
+  "https://econ-conf-web.economicsconferences-app.workers.dev",
+  "http://localhost:3000",
+  "http://localhost:4173",
+  "http://localhost:3001",
+];
+const LOCALHOST_RE = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+
+function allowedOrigins(env: Env): string[] {
+  const extra = (env.ALLOWED_ORIGINS ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  return [...new Set([...DEFAULT_ORIGINS, ...extra])];
+}
+function originAllowed(env: Env, origin: string | null): boolean {
+  if (origin === null) return true;
+  if (allowedOrigins(env).includes(origin)) return true;
+  if (LOCALHOST_RE.test(origin)) return true;
+  return origin.endsWith(".economicsconferences-app.workers.dev");
+}
+function corsHeaders(env: Env, origin: string | null): Record<string, string> {
+  const h: Record<string, string> = {
+    Vary: "Origin",
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-cron-secret",
+    "Access-Control-Allow-Methods": "GET, POST, PATCH, OPTIONS",
+  };
+  if (origin && originAllowed(env, origin)) h["Access-Control-Allow-Origin"] = origin;
+  return h;
+}
+function json(env: Env, body: unknown, status = 200, origin: string | null = null, extra: Record<string, string> = {}): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders(env, origin), "Content-Type": "application/json", ...extra },
+  });
+}
+function forbidden(env: Env, req: Request): Response | null {
+  const origin = req.headers.get("Origin");
+  if (originAllowed(env, origin)) return null;
+  return json(env, { error: "origin_not_allowed" }, 403, origin);
+}
+function preflight(env: Env, req: Request): Response | null {
+  if (req.method !== "OPTIONS") return null;
+  return new Response("ok", { headers: corsHeaders(env, req.headers.get("Origin")) });
+}
+function clientIp(req: Request): string {
+  return req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+}
+function publicSiteUrl(env: Env): string {
+  return (env.PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
+}
+function apiBase(req: Request, env: Env): string {
+  const u = new URL(req.url);
+  return `${u.protocol}//${u.host}`;
+}
+function randomToken(prefix: string): string {
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+  let s = "";
+  for (const b of bytes) s += String.fromCharCode(b);
+  return `${prefix}${btoa(s).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "")}`;
+}
+function maskEmail(email: string): string {
+  const [local, domain] = email.split("@");
+  if (!domain) return "***";
+  const shown = local.slice(0, 2);
+  return `${shown}${"*".repeat(Math.max(1, local.length - shown.length))}@${domain}`;
+}
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const TOKEN_RE = /^[A-Za-z0-9_-]{8,256}$/;
+function parseList(value: unknown): string[] {
+  if (Array.isArray(value)) return value.filter((v): v is string => typeof v === "string");
+  if (typeof value === "string" && value.trim()) {
+    try {
+      const parsed = JSON.parse(value);
+      if (Array.isArray(parsed)) return parsed.filter((v): v is string => typeof v === "string");
+    } catch { /* ignore */ }
+    if (value.startsWith("{")) {
+      // Postgres array literal fallback e.g. {J,A}
+      return value.replace(/^\{|\}$/g, "").split(",").map((s) => s.replace(/^"|"$/g, "")).filter(Boolean);
+    }
+  }
+  return [];
+}
+function letterList(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return [...new Set(value.filter((v): v is string => typeof v === "string").map((v) => v.trim().toUpperCase()).filter((v) => /^[A-Z]$/.test(v)))];
+}
+function idList(value: unknown, max = 100): string[] {
+  if (!Array.isArray(value)) return [];
+  return [...new Set(value.filter((v): v is string => typeof v === "string").map((v) => v.trim()).filter((v) => v.length > 0 && v.length <= 100))].slice(0, max);
+}
+
+// ── email / Turnstile ───────────────────────────────────────────────────────
+function devEmailMode(env: Env): boolean {
+  if (env.DEV_EMAIL_MODE === "1") return true;
+  const site = (env.PUBLIC_SITE_URL ?? "").toLowerCase();
+  return site.includes("localhost") || site.includes("127.0.0.1");
+}
+function logEmail(email: { to: string; subject: string; text?: string }): void {
+  const link = email.text?.match(/https?:\/\/\S+/)?.[0] ?? "";
+  console.info(`[dev-email] to=${email.to} subject="${email.subject}"${link ? ` link=${link}` : ""}`);
+}
+type Email = { to: string; subject: string; html: string; text?: string; headers?: Record<string, string>; reply_to?: string };
+async function sendEmail(env: Env, email: Email): Promise<void> {
+  if (devEmailMode(env)) { logEmail(email); return; }
+  const key = env.RESEND_API_KEY;
+  const from = env.EMAIL_FROM;
+  if (!key || !from) {
+    throw new Error("RESEND_API_KEY and EMAIL_FROM are not configured");
+  }
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from, reply_to: env.ADMIN_EMAIL ?? undefined, ...email }),
+  });
+  if (!res.ok) throw new Error(`Resend error ${res.status}: ${await res.text()}`);
+}
+async function sendEmailBatch(env: Env, emails: Email[]): Promise<void> {
+  if (devEmailMode(env)) { for (const e of emails) logEmail(e); return; }
+  const key = env.RESEND_API_KEY;
+  const from = env.EMAIL_FROM;
+  if (!key || !from) {
+    throw new Error("RESEND_API_KEY and EMAIL_FROM are not configured");
+  }
+  for (let i = 0; i < emails.length; i += 100) {
+    const chunk = emails.slice(i, i + 100);
+    const res = await fetch("https://api.resend.com/emails/batch", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify(chunk.map((e) => ({ from, ...e }))),
+    });
+    if (!res.ok) throw new Error(`Resend batch error ${res.status}: ${await res.text()}`);
+  }
+}
+async function verifyTurnstile(env: Env, token: string | undefined, ip?: string): Promise<boolean> {
+  const secret = env.TURNSTILE_SECRET;
+  if (!secret) return true;
+  if (!token) return false;
+  const body = new URLSearchParams({ secret, response: token });
+  if (ip) body.set("remoteip", ip);
+  const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
+  const data = (await res.json()) as { success?: boolean };
+  return data.success === true;
+}
+function escapeHtml(value: string): string {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+}
+
+// ── D1 alerts helpers ───────────────────────────────────────────────────────
+async function allowRequest(env: Env, key: string, limit: number): Promise<boolean> {
+  const windowStart = new Date(Math.floor(Date.now() / 60_000) * 60_000).toISOString();
+  const bucket = `${key}:${windowStart}`;
+  try {
+    const row = await env.DB_ALERTS.prepare(
+      `INSERT INTO rate_limits (bucket, window_start, count) VALUES (?, ?, 1)
+       ON CONFLICT(bucket, window_start) DO UPDATE SET count = count + 1
+       RETURNING count`,
+    ).bind(bucket, windowStart).first<{ count: number }>();
+    return row ? Number(row.count) <= limit : true;
+  } catch {
+    return true; // fail open like the original limiter
+  }
+}
+async function validInstitutionIds(env: Env, ids: string[]): Promise<string[]> {
+  if (!ids.length) return [];
+  const ph = ids.map(() => "?").join(", ");
+  const { results } = await env.DB_CORPUS.prepare(`SELECT institution_id FROM institution WHERE institution_id IN (${ph})`).bind(...ids).all<{ institution_id: string }>();
+  const known = new Set((results ?? []).map((r) => r.institution_id));
+  return ids.filter((id) => known.has(id));
+}
+async function institutionNames(env: Env, ids: string[]): Promise<string[]> {
+  if (!ids.length) return [];
+  const ph = ids.map(() => "?").join(", ");
+  const { results } = await env.DB_CORPUS.prepare(`SELECT canonical_name FROM institution WHERE institution_id IN (${ph})`).bind(...ids).all<{ canonical_name: string }>();
+  const map = new Map((results ?? []).map((r) => [r.canonical_name, r.canonical_name]));
+  return (results ?? []).map((r) => r.canonical_name);
+}
+async function institutionDetails(env: Env, ids: string[]): Promise<{ id: string; name: string }[]> {
+  if (!ids.length) return [];
+  const ph = ids.map(() => "?").join(", ");
+  const { results } = await env.DB_CORPUS.prepare(`SELECT institution_id, canonical_name FROM institution WHERE institution_id IN (${ph})`).bind(...ids).all<{ institution_id: string; canonical_name: string }>();
+  const byId = new Map((results ?? []).map((r) => [r.institution_id, r.canonical_name]));
+  return ids.map((id) => ({ id, name: byId.get(id) ?? id }));
+}
+
+// ── alerts functions ────────────────────────────────────────────────────────
+async function subscribeAlert(env: Env, req: Request): Promise<Response> {
+  const blocked = forbidden(env, req); if (blocked) return blocked;
+  const early = preflight(env, req); if (early) return early;
+  const origin = req.headers.get("Origin");
+  if (req.method !== "POST") return json(env, { error: "method_not_allowed" }, 405, origin);
+  let body: Record<string, any>;
+  try { body = await req.json(); } catch { return json(env, { error: "invalid_json" }, 400, origin); }
+  if (body.website) return json(env, { ok: true }, 200, origin);
+  const email = String(body.email ?? "").trim().toLowerCase();
+  if (!EMAIL_RE.test(email) || email.length > 320) return json(env, { error: "invalid_email" }, 400, origin);
+  const ip = clientIp(req);
+  if (!(await verifyTurnstile(env, body.turnstile_token, ip))) return json(env, { error: "turnstile_failed" }, 403, origin);
+  const [ipOk, emailOk] = await Promise.all([allowRequest(env, `subscribe:ip:${ip}`, 5), allowRequest(env, `subscribe:email:${email}`, 3)]);
+  if (!ipOk || !emailOk) return json(env, { error: "rate_limited", retry_after: 60 }, 429, origin);
+
+  const jelLetters = letterList(body.jel_letters).slice(0, 1);
+  const requested = idList(body.institution_ids, 100).slice(0, 1);
+  const sourcePage = String(body.source_page ?? "").trim().slice(0, 200) || null;
+  const institutionIds = (await validInstitutionIds(env, requested)).slice(0, 1);
+  if (!jelLetters.length && !institutionIds.length) return json(env, { error: "no_selection" }, 400, origin);
+  const token = randomToken("rg_");
+  const expires = new Date(Date.now() + 30 * 86400000).toISOString();
+  const existing = await env.DB_ALERTS.prepare("SELECT id, status, manage_token FROM subscribers WHERE lower(email) = lower(?)").bind(email).first<{ id: string; status: string; manage_token: string | null }>();
+  let manageToken: string;
+  if (existing) {
+    manageToken = existing.manage_token ?? randomToken("mg_");
+    await env.DB_ALERTS.prepare(
+      `UPDATE subscribers SET status = ?, token = ?, token_expires_at = ?, jel_letters = ?, institution_ids = ?,
+         source_page = ?, manage_token = ?, unsubscribed_at = NULL WHERE id = ?`,
+    ).bind(existing.status === "confirmed" ? "confirmed" : "pending", token, expires, JSON.stringify(jelLetters), JSON.stringify(institutionIds), sourcePage, manageToken, existing.id).run();
+  } else {
+    manageToken = randomToken("mg_");
+    const id = crypto.randomUUID();
+    await env.DB_ALERTS.prepare(
+      `INSERT INTO subscribers (id, email, status, token, token_expires_at, institution_ids, jel_letters, manage_token, source_page)
+       VALUES (?, ?, 'pending', ?, ?, ?, ?, ?, ?)`,
+    ).bind(id, email, token, expires, JSON.stringify(institutionIds), JSON.stringify(jelLetters), manageToken, sourcePage).run();
+  }
+  const base = apiBase(req, env);
+  const confirmUrl = `${base}/functions/v1/manage-alert?action=confirm&token=${encodeURIComponent(token)}`;
+  const unsubUrl = `${base}/functions/v1/manage-alert?action=unsubscribe&token=${encodeURIComponent(token)}`;
+  const site = publicSiteUrl(env);
+  const names = await institutionNames(env, institutionIds);
+  const prefs = [
+    names.length ? `Institutions: ${names.map(escapeHtml).join(", ")}` : null,
+    jelLetters.length ? `JEL fields: ${jelLetters.map(escapeHtml).join(", ")}` : null,
+  ].filter(Boolean).join("<br>");
+  try {
+    await sendEmail(env, {
+      to: email,
+      subject: "Confirm your EconWIP alerts",
+      html: `<p>Please confirm you want email alerts from ${site || "EconWIP"}.</p>
+        <p><a href="${confirmUrl}" style="background:#1a5fb4;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none">Confirm subscription</a></p>
+        <p>${prefs}</p>
+        <p>You can edit your preferences any time after confirming.</p>
+        <p style="color:#666;font-size:12px">If you did not request this, ignore the email. <a href="${unsubUrl}">Unsubscribe</a>.</p>`,
+      text: `Confirm your EconWIP alerts: ${confirmUrl}\nUnsubscribe: ${unsubUrl}`,
+      headers: { "List-Unsubscribe": `<${unsubUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+    });
+  } catch (err) {
+    console.error("confirmation email failed", err);
+    return json(env, { error: "email_failed" }, 502, origin);
+  }
+  return json(env, { ok: true }, 200, origin);
+}
+
+async function alertsPreferences(env: Env, req: Request): Promise<Response> {
+  const blocked = forbidden(env, req); if (blocked) return blocked;
+  const early = preflight(env, req); if (early) return early;
+  const origin = req.headers.get("Origin");
+  if (req.method !== "GET" && req.method !== "PATCH") return json(env, { error: "method_not_allowed" }, 405, origin);
+  let token = "";
+  let body: Record<string, any> = {};
+  if (req.method === "PATCH") {
+    try { body = await req.json(); } catch { return json(env, { error: "invalid_json" }, 400, origin); }
+    token = String(body.token ?? "").trim();
+  } else {
+    token = (new URL(req.url).searchParams.get("token") ?? "").trim();
+  }
+  if (!token) return json(env, { error: "missing_token" }, 400, origin);
+  const ip = clientIp(req);
+  const [tokenOk, ipOk] = await Promise.all([allowRequest(env, `prefs:token:${token}`, 30), allowRequest(env, `prefs:ip:${ip}`, 60)]);
+  if (!tokenOk || !ipOk) return json(env, { error: "rate_limited", retry_after: 60 }, 429, origin);
+  const sub = await env.DB_ALERTS.prepare(
+    "SELECT id, email, status, jel_letters, institution_ids, unsubscribed_at FROM subscribers WHERE manage_token = ?",
+  ).bind(token).first<Record<string, any>>();
+  if (!sub) return json(env, { error: "invalid_token" }, 404, origin);
+  const rowInst = parseList(sub.institution_ids);
+  const rowJel = parseList(sub.jel_letters);
+  const snapshot = (insts: { id: string; name: string }[], jel: string[], unsub = false) => ({
+    email_masked: maskEmail(String(sub.email)),
+    verified: sub.status === "confirmed",
+    unsubscribed: unsub || Boolean(sub.unsubscribed_at) || sub.status === "unsubscribed",
+    jel_letters: jel,
+    institutions: insts,
+  });
+  if (req.method === "GET") {
+    return json(env, snapshot(await institutionDetails(env, rowInst), rowJel), 200, origin);
+  }
+  if (body.unsubscribe) {
+    const now = new Date().toISOString();
+    const r = await env.DB_ALERTS.prepare("UPDATE subscribers SET status = 'unsubscribed', unsubscribed_at = ? WHERE id = ?").bind(now, sub.id).run();
+    if (!r.success) return json(env, { error: "update_failed" }, 500, origin);
+    return json(env, { ok: true, unsubscribed: true }, 200, origin);
+  }
+  const jel = letterList(body.jel_letters).slice(0, 1);
+  const requested = idList(body.institution_ids).slice(0, 1);
+  const institutionIds = (await validInstitutionIds(env, requested)).slice(0, 1);
+  if (!jel.length && !institutionIds.length) return json(env, { error: "no_selection" }, 400, origin);
+  const r = await env.DB_ALERTS.prepare("UPDATE subscribers SET jel_letters = ?, institution_ids = ? WHERE id = ?")
+    .bind(JSON.stringify(jel), JSON.stringify(institutionIds), sub.id).run();
+  if (!r.success) return json(env, { error: "update_failed" }, 500, origin);
+  return json(env, snapshot(await institutionDetails(env, institutionIds), jel), 200, origin);
+}
+
+async function manageAlert(env: Env, req: Request): Promise<Response> {
+  const origin = req.headers.get("Origin");
+  const url = new URL(req.url);
+  const action = url.searchParams.get("action");
+  const token = url.searchParams.get("token");
+  const site = publicSiteUrl(env);
+  const errPage = (msg: string, status = 400) => new Response(
+    `<!doctype html><meta charset="utf-8"><title>EconConf alerts</title><body style="font-family:system-ui;max-width:40rem;margin:4rem auto"><h1>${msg}</h1><p>If this keeps happening, reply to any EconConf email.</p></body>`,
+    { status, headers: { ...corsHeaders(env, origin), "Content-Type": "text/html; charset=utf-8" } },
+  );
+  if (!token) return errPage("Missing token");
+  if (action !== "confirm" && action !== "unsubscribe") return errPage("Unknown action");
+  let sub: Record<string, any> | null = null;
+  if (action === "confirm") {
+    sub = await env.DB_ALERTS.prepare("SELECT id, email, status, manage_token FROM subscribers WHERE token = ?").bind(token).first<Record<string, any>>();
+  } else {
+    sub = await env.DB_ALERTS.prepare("SELECT id, email, status, manage_token FROM subscribers WHERE manage_token = ? OR token = ?").bind(token, token).first<Record<string, any>>();
+  }
+  if (!sub) return errPage("This link is invalid or has expired");
+  if (action === "unsubscribe") {
+    const now = new Date().toISOString();
+    await env.DB_ALERTS.prepare("UPDATE subscribers SET status = 'unsubscribed', unsubscribed_at = ? WHERE id = ?").bind(now, sub.id).run();
+    const target = `${site}/unsubscribed`;
+    return new Response(null, { status: 302, headers: { ...corsHeaders(env, origin), Location: target } });
+  }
+  const manageToken = (sub.manage_token as string | null) ?? `mg_${crypto.randomUUID().replaceAll("-", "")}`;
+  const wasConfirmed = sub.status === "confirmed";
+  await env.DB_ALERTS.prepare(
+    "UPDATE subscribers SET status = 'confirmed', confirmed_at = ?, unsubscribed_at = NULL, manage_token = ? WHERE id = ?",
+  ).bind(new Date().toISOString(), manageToken, sub.id).run();
+  if (!wasConfirmed) {
+    const unsubUrl = `${apiBase(req, env)}/functions/v1/manage-alert?action=unsubscribe&token=${encodeURIComponent(token)}`;
+    const prefsUrl = `${site}/alerts?token=${encodeURIComponent(manageToken)}`;
+    try {
+      await sendEmail(env, {
+        to: String(sub.email),
+        subject: "You're subscribed to EconWIP alerts",
+        html: `<h2>Welcome to EconWIP alerts</h2>
+          <p>You will receive a reminder two weeks before the submission deadline
+          of conferences where your followed institutions or JEL fields appear.</p>
+          <p><a href="${prefsUrl}">Edit your preferences</a> any time.</p>
+          <p>Three places to start:</p>
+          <ul><li><a href="${site}/">Browse the latest conferences and papers</a></li>
+          <li><a href="${site}/jel">Explore the JEL landscape</a></li>
+          <li><a href="${site}/institutions">Compare institutions</a></li></ul>
+          <p style="color:#666;font-size:12px"><a href="${unsubUrl}">Unsubscribe</a></p>`,
+        text: `Welcome to EconWIP alerts.\nPreferences: ${prefsUrl}\nBrowse: ${site}/\nJEL: ${site}/jel\nInstitutions: ${site}/institutions\nUnsubscribe: ${unsubUrl}`,
+        headers: { "List-Unsubscribe": `<${unsubUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+      });
+    } catch (err) { console.error("welcome email failed", err); }
+  }
+  return new Response(null, { status: 302, headers: { ...corsHeaders(env, origin), Location: `${site}/alerts?token=${encodeURIComponent(manageToken)}&verified=1` } });
+}
+
+async function submitCorrection(env: Env, req: Request): Promise<Response> {
+  const blocked = forbidden(env, req); if (blocked) return blocked;
+  const early = preflight(env, req); if (early) return early;
+  const origin = req.headers.get("Origin");
+  if (req.method !== "POST") return json(env, { error: "method_not_allowed" }, 405, origin);
+  let body: Record<string, any>;
+  try { body = await req.json(); } catch { return json(env, { error: "invalid_json" }, 400, origin); }
+  if (body.website) return json(env, { ok: true }, 200, origin);
+  const TYPES = new Set(["missing", "incorrect", "opt_out", "other"]);
+  const type = String(body.type ?? "").trim();
+  const entityRef = String(body.entity_ref ?? "").trim();
+  const email = String(body.email ?? "").trim().toLowerCase();
+  const message = String(body.message ?? "").trim();
+  if (!TYPES.has(type)) return json(env, { error: "invalid_type" }, 400, origin);
+  if (!entityRef || entityRef.length > 500) return json(env, { error: "invalid_entity" }, 400, origin);
+  if (!EMAIL_RE.test(email) || email.length > 320) return json(env, { error: "invalid_email" }, 400, origin);
+  if (message.length < 5 || message.length > 4000) return json(env, { error: "invalid_message" }, 400, origin);
+  const ip = clientIp(req);
+  if (!(await verifyTurnstile(env, body.turnstile_token, ip))) return json(env, { error: "turnstile_failed" }, 403, origin);
+  const [ipOk, emailOk] = await Promise.all([allowRequest(env, `correction:ip:${ip}`, 3), allowRequest(env, `correction:email:${email}`, 2)]);
+  if (!ipOk || !emailOk) return json(env, { error: "rate_limited", retry_after: 60 }, 429, origin);
+  const id = crypto.randomUUID();
+  await env.DB_ALERTS.prepare(
+    "INSERT INTO correction_requests (id, type, entity_ref, requester_email, message) VALUES (?, ?, ?, ?, ?)",
+  ).bind(id, type, entityRef, email, message).run();
+  const admin = env.ADMIN_EMAIL;
+  const site = publicSiteUrl(env);
+  if (admin) {
+    try {
+      await sendEmail(env, {
+        to: admin,
+        subject: `[EconConf correction] ${type} · ${entityRef.slice(0, 60)}`,
+        html: `<h2>New correction request</h2><p><strong>Type:</strong> ${escapeHtml(type)}<br><strong>Entity:</strong> ${escapeHtml(entityRef)}<br><strong>From:</strong> ${escapeHtml(email)}<br><strong>Id:</strong> ${id}</p><pre style="white-space:pre-wrap">${escapeHtml(message)}</pre><p><a href="${site}/">Open EconConf</a></p>`,
+        text: `New correction request (${type}) for ${entityRef} from ${email}\nId: ${id}\n\n${message}`,
+        reply_to: email,
+      });
+    } catch (err) { console.error("admin notification failed", err); }
+  }
+  return json(env, { ok: true, id }, 200, origin);
+}
+
+// ── deadline reminders (HTTP + cron scheduled) ──────────────────────────────
+async function deadlineReminders(env: Env, req: Request): Promise<Response> {
+  const origin = req.headers.get("Origin");
+  if (req.method !== "POST") return json(env, { error: "method_not_allowed" }, 405, origin);
+  const secret = env.CRON_SECRET;
+  const header = req.headers.get("x-cron-secret") ?? req.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
+  if (!secret || header !== secret) return json(env, { error: "unauthorized" }, 401, origin);
+  const result = await runDeadlineReminders(env);
+  return json(env, result, result.error ? 500 : 200, origin);
+}
+
+async function runDeadlineReminders(env: Env): Promise<Record<string, any>> {
+  const target = new Date(Date.now() + 14 * 86_400_000).toISOString().slice(0, 10);
+  const { results: editions } = await env.DB_CORPUS.prepare(
+    "SELECT edition_id, series_id, year, city, country, cfp_deadline, start_date FROM edition WHERE cfp_deadline = ? AND status <> 'gone'",
+  ).bind(target).all<Record<string, any>>();
+  const { results: subscribers } = await env.DB_ALERTS.prepare(
+    "SELECT id, email, token, manage_token, institution_ids, jel_letters FROM subscribers WHERE status = 'confirmed' LIMIT 50000",
+  ).all<Record<string, any>>();
+  if (!editions?.length || !subscribers?.length) return { ok: true, target, editions: editions?.length ?? 0, sent: 0 };
+  const { results: seriesRows } = await env.DB_CORPUS.prepare("SELECT series_id, name, short_name FROM series").all<Record<string, any>>();
+  const seriesMap = new Map((seriesRows ?? []).map((s) => [s.series_id, s]));
+  let signals: any[] = [];
+  try {
+    const rpc = await callRpc(env.DB_CORPUS as never, "get_alert_signals", { p_target_date: target });
+    signals = Array.isArray(rpc) ? (rpc as any[]) : [];
+  } catch { signals = []; }
+  const signalByEdition = new Map(signals.map((s) => [s.edition_id, s]));
+  const emails: { recipient: any; edition: any; jelCodes: string[] }[] = [];
+  for (const edition of editions) {
+    const signal = signalByEdition.get(edition.edition_id);
+    const instSet = new Set<string>(signal?.institution_ids ?? []);
+    const jelSet = new Set<string>(signal?.jel_letters ?? []);
+    for (const recipient of subscribers) {
+      const followedInst = parseList(recipient.institution_ids);
+      const followedLetters = parseList(recipient.jel_letters);
+      const match = followedInst.some((id) => instSet.has(id)) || followedLetters.some((l) => jelSet.has(l));
+      if (match) emails.push({ recipient, edition, jelCodes: [...jelSet] });
+    }
+  }
+  if (emails.length > 2000) emails.length = 2000;
+  const claimed: { id: number; index: number }[] = [];
+  for (let i = 0; i < emails.length; i += 1) {
+    const { recipient, edition } = emails[i];
+    try {
+      const row = await env.DB_ALERTS.prepare(
+        `INSERT INTO alert_logs (subscriber_id, conference_id, cycle_year) VALUES (?, ?, ?)
+         ON CONFLICT(subscriber_id, conference_id, cycle_year) DO NOTHING RETURNING id`,
+      ).bind(recipient.id, edition.series_id, edition.year).first<{ id: number }>();
+      if (row) claimed.push({ id: row.id, index: i });
+    } catch { /* ignore */ }
+  }
+  const site = publicSiteUrl(env);
+  const base = site || "https://www.econwip.eu";
+  const emailsToSend: Email[] = claimed.map(({ index }) => {
+    const { recipient, edition } = emails[index];
+    const se = seriesMap.get(edition.series_id);
+    const name = se?.name ?? edition.series_id;
+    const where = [edition.city, edition.country].filter(Boolean).join(", ");
+    const unsubUrl = `${base}/api/alerts/verify?token=${encodeURIComponent(recipient.token)}`;
+    const conferenceUrl = `${base}/conferences/${edition.series_id}/${edition.year}`;
+    return {
+      to: recipient.email,
+      subject: `14 days left: ${se?.short_name ?? edition.series_id} ${edition.year}`,
+      html: `<h2>${name} ${edition.year}</h2><p>The submission deadline is <strong>${edition.cfp_deadline}</strong> (14 days away).</p>
+        ${where ? `<p>${where}</p>` : ""}<p><a href="${conferenceUrl}">See the conference page</a></p>
+        <p style="color:#666;font-size:12px"><a href="${unsubUrl}">Unsubscribe</a></p>`,
+      text: `${name} ${edition.year}: submission deadline ${edition.cfp_deadline} (14 days). ${conferenceUrl}\nUnsubscribe: ${unsubUrl}`,
+    };
+  });
+  try {
+    if (emailsToSend.length) await sendEmailBatch(env, emailsToSend);
+  } catch (err) {
+    console.error("batch send failed; releasing claims", err);
+    const ids = claimed.map((c) => c.id);
+    if (ids.length) await env.DB_ALERTS.prepare(`DELETE FROM alert_logs WHERE id IN (${ids.map(() => "?").join(", ")})`).bind(...ids).run();
+    return { error: "email_failed" };
+  }
+  return { ok: true, target, editions: editions.length, matched: emails.length, sent: claimed.length, skipped_duplicates: emails.length - claimed.length };
+}
+
+// ── OG / Wrapped cards (workers-og; Cache API) ──────────────────────────────
+async function cachedPng(req: Request, ctx: Ctx, cacheKey: string, build: () => Promise<Response | null>): Promise<Response> {
+  const url = new URL(req.url);
+  const cache = (caches as unknown as { default: Cache }).default;
+  const key = new Request(`${url.origin}${url.pathname}?${cacheKey}`, { method: "GET" });
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  const res = await build();
+  if (!res || res.status !== 200) return res ?? new Response("not found", { status: 404 });
+  const headers = new Headers(res.headers);
+  headers.set("Cache-Control", CACHE_PNG);
+  const finalRes = new Response(res.body, { status: res.status, headers });
+  ctx.waitUntil(cache.put(key, finalRes.clone()));
+  return finalRes;
+}
+
+async function ogImage(env: Env, req: Request, ctx: Ctx): Promise<Response> {
+  const url = new URL(req.url);
+  const type = url.searchParams.get("type") ?? "";
+  const id = url.searchParams.get("id") ?? "";
+  if (type === "site") return renderCard({
+    kicker: "ECONOMICS WORK IN PROGRESS",
+    title: "Economics conference papers & institutions, years before publication",
+    stats: ["Papers, institutions, conferences and JEL topics from programme data", "Track frontier research and upcoming calls for papers"],
+    accent: "#f8fafc",
+  });
+  if (!id) return new Response("missing id", { status: 400 });
+  const card = await buildOgCard(env, type, id);
+  if (!card) return new Response("not found", { status: 404 });
+  return renderCard(card);
+}
+type Card = { kicker: string; title: string; stats: string[]; accent: string };
+async function buildOgCard(env: Env, type: string, id: string): Promise<Card | null> {
+  try {
+    if (type === "inst") {
+      const page = await callRpc(env.DB_CORPUS as never, "get_institution_page", { p_id: id }) as any;
+      const inst = page?.institution;
+      if (!inst) return null;
+      const topJel = (page?.jel_profile ?? []).filter((r: any) => r.jel_level2).sort((a: any, b: any) => b.papers - a.papers).slice(0, 4).map((r: any) => r.jel_level2);
+      return {
+        kicker: `INSTITUTION · ${inst.country ?? ""}`.trim(),
+        title: inst.canonical_name,
+        stats: [`${inst.papers} papers · ${inst.conferences} conferences`, topJel.length ? `Top JEL: ${topJel.join(", ")}` : ""].filter(Boolean),
+        accent: "#3b82f6",
+      };
+    }
+    if (type === "author") {
+      const rows = await callRpc(env.DB_CORPUS as never, "get_author_appearances", { p_name: id, p_limit: 500 }) as any[];
+      if (!rows?.length) return null;
+      const institutions = [...new Set(rows.flatMap((r: any) => (r.institutions ? String(r.institutions).split("; ") : [])))].slice(0, 2);
+      return {
+        kicker: "AUTHOR",
+        title: rows[0].author_name_raw,
+        stats: [`${rows.length} paper${rows.length === 1 ? "" : "s"}`, institutions.length ? institutions.join(" · ") : ""].filter(Boolean),
+        accent: "#b84a32",
+      };
+    }
+    if (type === "conf") {
+      const page = await callRpc(env.DB_CORPUS as never, "get_conference_page", { p_edition_id: id }) as any;
+      if (!page) return null;
+      const summary = page.summary;
+      return {
+        kicker: `${page.series?.short_name ?? page.edition.series_id} · ${page.edition.city ?? page.edition.country ?? ""}`.trim(),
+        title: `${page.series?.name ?? page.edition.series_id} ${page.edition.year}`,
+        stats: [`${summary?.papers ?? 0} papers · ${summary?.institutions ?? 0} institutions`, page.edition.city && page.edition.country ? `${page.edition.city}, ${page.edition.country}` : ""].filter(Boolean),
+        accent: "#1a5fb4",
+      };
+    }
+    if (type === "jel") {
+      const rows = await callRpc(env.DB_CORPUS as never, "search_papers", { p_jel_codes: [id], p_limit: 1 }) as any[];
+      if (!rows?.length) return null;
+      return { kicker: `JEL ${id}`, title: `Economics papers in ${id}`, stats: [`${rows[0].total ?? rows.length} papers`, "Explore conferences, authors and institutions"], accent: "#0f766e" };
+    }
+    return null;
+  } catch (err) {
+    console.error("og-image build failed", err);
+    throw err;
+  }
+}
+function clampText(s: string, max: number): string { return s.length > max ? `${s.slice(0, max - 1)}…` : s; }
+async function renderCard(card: Card): Promise<Response> {
+  const html = `<div style="display:flex;flex-direction:column;justify-content:space-between;width:1200px;height:630px;background:#0b1220;color:#f8fafc;padding:64px;box-sizing:border-box;font-family:sans-serif">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;font-size:24px;letter-spacing:2px;color:${card.accent}">${escapeHtml(clampText(card.kicker, 80))}</div>
+      <div style="display:flex;font-size:56px;font-weight:700;line-height:1.1">${escapeHtml(clampText(card.title, 120))}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      ${card.stats.map((s) => `<div style="display:flex;font-size:28px;color:#cbd5e1">${escapeHtml(clampText(s, 120))}</div>`).join("")}
+      <div style="display:flex;font-size:22px;color:#94a3b8">EconWIP · economics conference paper atlas</div>
+    </div>
+  </div>`;
+  return new ImageResponse(html, { width: 1200, height: 630 });
+}
+
+async function wrappedCard(env: Env, req: Request): Promise<Response> {
+  const url = new URL(req.url);
+  const series = (url.searchParams.get("series") ?? "").trim();
+  const year = Number.parseInt(url.searchParams.get("year") ?? "", 10);
+  if (!series || !Number.isFinite(year) || !/^[a-z0-9-]{1,40}$/i.test(series)) return new Response("missing or invalid series/year", { status: 400 });
+  let data: any;
+  try {
+    data = await callRpc(env.DB_CORPUS as never, "get_conference_wrapped", { p_series: series, p_year: year });
+  } catch (err) { console.error("wrapped-card data failed", err); return new Response("render failed", { status: 500 }); }
+  if (!data) return new Response("not found", { status: 404 });
+  const meta = data.meta;
+  const summary = data.summary;
+  const insts = data.top_institutions ?? [];
+  const topics = data.top_topics ?? [];
+  const html = `<div style="display:flex;flex-direction:column;width:1200px;height:800px;background:#faf9f6;color:#16233a;padding:56px;box-sizing:border-box;font-family:sans-serif">
+    <div style="display:flex;flex-direction:column">
+      <div style="display:flex;font-size:20px;letter-spacing:3px;color:#b84a32">CONFERENCE WRAPPED · ${escapeHtml(String(meta.year))}</div>
+      <div style="display:flex;font-size:46px;font-weight:700;margin-top:8px">${escapeHtml(clampText(String(meta.title), 80))}</div>
+      <div style="display:flex;font-size:22px;color:#4b5565;margin-top:8px">${escapeHtml([meta.host, meta.city_country, meta.date_label].filter(Boolean).join(" · "))}</div>
+    </div>
+    <div style="display:flex;gap:20px;margin-top:32px">
+      ${[
+        [String(summary.paper_count), "Papers"],
+        [String(summary.institution_count), "Institutions"],
+        [String(summary.country_count), "Countries"],
+        [summary.top3_country_share_pct != null ? `${summary.top3_country_share_pct}%` : "—", "Top-3 country share"],
+      ].map(([v, l]) => `<div style="display:flex;flex-direction:column;flex:1;background:#fff;border:1px solid #e2ddd2;border-radius:12px;padding:20px"><div style="display:flex;font-size:36px;font-weight:700;color:#16233a">${v}</div><div style="display:flex;font-size:16px;color:#5d6575;margin-top:4px">${l}</div></div>`).join("")}
+    </div>
+    <div style="display:flex;gap:40px;margin-top:36px;flex:1">
+      <div style="display:flex;flex-direction:column;flex:1">
+        <div style="display:flex;font-size:22px;font-weight:600;margin-bottom:12px">Top institutions</div>
+        ${insts.map((i: any, idx: number) => `<div style="display:flex;justify-content:space-between;font-size:20px;padding:8px 0;border-bottom:1px solid #e2ddd2"><div style="display:flex">${idx + 1}. ${escapeHtml(clampText(String(i.name), 34))}</div><div style="display:flex;color:#b84a32;font-weight:600">${i.share_pct}%</div></div>`).join("") || `<div style="display:flex;color:#5d6575">—</div>`}
+      </div>
+      <div style="display:flex;flex-direction:column;flex:1">
+        <div style="display:flex;font-size:22px;font-weight:600;margin-bottom:12px">Top topics</div>
+        ${topics.map((t: any, idx: number) => `<div style="display:flex;justify-content:space-between;font-size:20px;padding:8px 0;border-bottom:1px solid #e2ddd2"><div style="display:flex">${idx + 1}. ${escapeHtml(String(t.jel_code))} ${escapeHtml(clampText(String(t.name), 28))}</div><div style="display:flex;color:#b84a32;font-weight:600">${t.papers}</div></div>`).join("") || `<div style="display:flex;color:#5d6575">—</div>`}
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:24px;font-size:18px;color:#5d6575"><div style="display:flex">${escapeHtml(String(meta.short_url))}</div><div style="display:flex">EconWIP</div></div>
+  </div>`;
+  return new ImageResponse(html, { width: 1200, height: 800 });
+}
+
+// ── Router ──────────────────────────────────────────────────────────────────
+async function route(req: Request, env: Env, ctx: Ctx): Promise<Response> {
+  const url = new URL(req.url);
+  const path = url.pathname.replace(/\/+$/, "") || "/";
+  if (path === "/health") return json(env, { ok: true, service: "econ-conf-api" });
+  const early = preflight(env, req);
+  if (early) return early;
+  if (path === "/functions/v1/subscribe-alert") return subscribeAlert(env, req);
+  if (path === "/functions/v1/alerts-preferences") return alertsPreferences(env, req);
+  if (path === "/functions/v1/manage-alert") return manageAlert(env, req);
+  if (path === "/functions/v1/send-deadline-reminders") return deadlineReminders(env, req);
+  if (path === "/functions/v1/submit-correction") return submitCorrection(env, req);
+  if (path === "/functions/v1/og-image") {
+    const origin = req.headers.get("Origin");
+    const blocked = forbidden(env, req); if (blocked) return blocked;
+    const ck = `type=${url.searchParams.get("type") ?? ""}&id=${url.searchParams.get("id") ?? ""}`;
+    const res = await cachedPng(req, ctx, ck, async () => {
+      const r = await ogImage(env, req, ctx);
+      if (origin) r.headers.set("Vary", "Origin");
+      return r;
+    });
+    const headers = new Headers(res.headers);
+    if (origin && originAllowed(env, origin)) headers.set("Access-Control-Allow-Origin", origin);
+    return new Response(res.body, { status: res.status, headers });
+  }
+  if (path === "/functions/v1/wrapped-card") {
+    const origin = req.headers.get("Origin");
+    const blocked = forbidden(env, req); if (blocked) return blocked;
+    const ck = `series=${url.searchParams.get("series") ?? ""}&year=${url.searchParams.get("year") ?? ""}`;
+    const res = await cachedPng(req, ctx, ck, () => wrappedCard(env, req));
+    const headers = new Headers(res.headers);
+    if (origin && originAllowed(env, origin)) headers.set("Access-Control-Allow-Origin", origin);
+    return new Response(res.body, { status: res.status, headers });
+  }
+  // Server-side service endpoints (used by econ-conf-web via service binding / internal calls).
+  if (path === "/v1/rpc" && req.method === "POST") {
+    // Optional internal read endpoint for future service-binding calls.
+    try {
+      const body = await req.json() as { name?: string; args?: Record<string, any> };
+      if (!body.name) return json(env, { error: "missing_name" }, 400);
+      if (url.searchParams.get("measure") === "1") {
+        const measured = await callRpcMeasured(env.DB_CORPUS as never, body.name, body.args ?? {});
+        return json(env, measured, 200, null, { "Cache-Control": "no-store" });
+      }
+      const data = await callRpc(env.DB_CORPUS as never, body.name, body.args ?? {});
+      return json(env, { data });
+    } catch (err) {
+      return json(env, { error: String(err) }, 500);
+    }
+  }
+  return json(env, { error: "not_found" }, 404);
+}
+
+export default {
+  async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
+    try {
+      return await route(req, env, ctx);
+    } catch (err) {
+      console.error("econ-conf-api error", err);
+      return json(env, { error: "internal_error" }, 500);
+    }
+  },
+  async scheduled(_event: ScheduledEvent, env: Env, _ctx: Ctx): Promise<void> {
+    try {
+      const result = await runDeadlineReminders(env);
+      console.info("deadline reminders cron", JSON.stringify(result));
+    } catch (err) {
+      console.error("deadline reminders cron failed", err);
+    }
+  },
+};

@@ -1,0 +1,42 @@
+[
+  {
+    "entity_type": "jel",
+    "entity_id": "E59",
+    "label": "E59",
+    "sublabel": "E. Macroeconomics and Monetary Economics, E5. Monetary Policy, Central Banking, and the Supply of Money and Credit, E59. Other",
+    "score": 0.5298507462686567,
+    "aliases": []
+  },
+  {
+    "entity_type": "jel",
+    "entity_id": "E50",
+    "label": "E50",
+    "sublabel": "E. Macroeconomics and Monetary Economics, E5. Monetary Policy, Central Banking, and the Supply of Money and Credit, E50. General",
+    "score": 0.5294117647058824,
+    "aliases": []
+  },
+  {
+    "entity_type": "jel",
+    "entity_id": "E52",
+    "label": "E52",
+    "sublabel": "E. Macroeconomics and Monetary Economics, E5. Monetary Policy, Central Banking, and the Supply of Money and Credit, E52. Monetary Policy",
+    "score": 0.5277777777777778,
+    "aliases": []
+  },
+  {
+    "entity_type": "jel",
+    "entity_id": "E58",
+    "label": "E58",
+    "sublabel": "E. Macroeconomics and Monetary Economics, E5. Monetary Policy, Central Banking, and the Supply of Money and Credit, E58. Central Banks and Their Policies",
+    "score": 0.5248447204968945,
+    "aliases": []
+  },
+  {
+    "entity_type": "jel",
+    "entity_id": "E51",
+    "label": "E51",
+    "sublabel": "E. Macroeconomics and Monetary Economics, E5. Monetary Policy, Central Banking, and the Supply of Money and Credit, E51. Money Supply • Credit • Money Multipliers",
+    "score": 0.5235294117647059,
+    "aliases": []
+  }
+]

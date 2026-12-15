@@ -1,0 +1,162 @@
+[
+  {
+    "entity_type": "author",
+    "entity_id": "Ai He",
+    "label": "Ai He",
+    "sublabel": "",
+    "score": 1.1666666666666665,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Ai Yue",
+    "label": "Ai Yue",
+    "sublabel": "",
+    "score": 1.1,
+    "aliases": []
+  },
+  {
+    "entity_type": "institution",
+    "entity_id": "inst_e8afe90c32019b525ca9",
+    "label": "AIREF",
+    "sublabel": "",
+    "score": 0.9444444444444444,
+    "aliases": []
+  },
+  {
+    "entity_type": "institution",
+    "entity_id": "inst_ce68d743b59efa6929e8",
+    "label": "Ai For Alpha",
+    "sublabel": "",
+    "score": 0.875,
+    "aliases": []
+  },
+  {
+    "entity_type": "institution",
+    "entity_id": "inst_90fc2dda5a3797371bce",
+    "label": "AI Econometrics",
+    "sublabel": "",
+    "score": 0.8157894736842105,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Aihui Wei",
+    "label": "Aihui Wei",
+    "sublabel": "",
+    "score": 0.8076923076923077,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Aijun Hou",
+    "label": "Aijun Hou",
+    "sublabel": "",
+    "score": 0.8076923076923077,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Aileen Wu",
+    "label": "Aileen Wu",
+    "sublabel": "",
+    "score": 0.8076923076923077,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Aina Puig",
+    "label": "Aina Puig",
+    "sublabel": "",
+    "score": 0.8076923076923077,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Aimee Chin",
+    "label": "Aimee Chin",
+    "sublabel": "",
+    "score": 0.7857142857142857,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Aino Silvo",
+    "label": "Aino Silvo",
+    "sublabel": "",
+    "score": 0.7857142857142857,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Ailsa Roell",
+    "label": "Ailsa Roell",
+    "sublabel": "",
+    "score": 0.7666666666666666,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Ailsa Röell",
+    "label": "Ailsa Röell",
+    "sublabel": "",
+    "score": 0.7666666666666666,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Aisha Bello",
+    "label": "Aisha Bello",
+    "sublabel": "",
+    "score": 0.7666666666666666,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Aisha Meeks",
+    "label": "Aisha Meeks",
+    "sublabel": "",
+    "score": 0.7666666666666666,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Aiyesha Dey",
+    "label": "Aiyesha Dey",
+    "sublabel": "",
+    "score": 0.7666666666666666,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Aida Cehajic",
+    "label": "Aida Cehajic",
+    "sublabel": "",
+    "score": 0.75,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Aida Farmand",
+    "label": "Aida Farmand",
+    "sublabel": "",
+    "score": 0.75,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Aidan Hollis",
+    "label": "Aidan Hollis",
+    "sublabel": "",
+    "score": 0.75,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Aiden Powell",
+    "label": "Aiden Powell",
+    "sublabel": "",
+    "score": 0.75,
+    "aliases": []
+  }
+]

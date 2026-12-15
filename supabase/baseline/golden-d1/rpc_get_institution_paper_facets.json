@@ -1,0 +1,14 @@
+{
+  "conferences": [
+    {
+      "edition_id": "ifabs-2026",
+      "series_id": "ifabs",
+      "name": "International Finance and Banking Society (IFABS) Annual Conference",
+      "year": 2026,
+      "papers": 1
+    }
+  ],
+  "jel": [
+    "M10"
+  ]
+}

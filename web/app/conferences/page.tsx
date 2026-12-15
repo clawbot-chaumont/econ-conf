@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { supabase } from "@/lib/supabase";
-import { rowsOrThrow } from "@/lib/db";
+import { repository } from "@/lib/repository";
 import { getJelLevel2Options, getJelOptionNames, getSeriesJelCodes } from "@/lib/data";
 import { getSeriesSlugIndex } from "@/lib/slugs";
 import { isJelCode, normalizeJel } from "@/lib/jel";
@@ -128,23 +127,11 @@ export default async function ConferencesPage({
   const initialJel = jel && isJelCode(jel) ? normalizeJel(jel) : "";
   const initialRegion = region?.trim() ?? "";
   const initialOpen = open === "1";
-  const sb = supabase();
+  const repo = repository();
 
   const [editions, summaryRows, seriesSlugs, jelOptions, seriesJel] = await Promise.all([
-    rowsOrThrow<EditionRow>(
-      "edition",
-      sb
-        .from("edition")
-        .select(
-          "edition_id, series_id, year, city, country, start_date, end_date, cfp_deadline, cfp_status, cfp_verified_at, series(name, short_name)",
-        )
-        .neq("status", "gone")
-        .order("year", { ascending: false }),
-    ),
-    rowsOrThrow<Pick<ConferenceSummary, "edition_id" | "papers" | "institutions">>(
-      "mv_conference_summary",
-      sb.from("mv_conference_summary").select("edition_id, papers, institutions"),
-    ),
+    repo.getConferencesEditions() as Promise<unknown> as Promise<EditionRow[]>,
+    repo.getConferenceSummaries() as Promise<Pick<ConferenceSummary, "edition_id" | "papers" | "institutions">[]>,
     getSeriesSlugIndex(),
     getJelLevel2Options(),
     getSeriesJelCodes(),

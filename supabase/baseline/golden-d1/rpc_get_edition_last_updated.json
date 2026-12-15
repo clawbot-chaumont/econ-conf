@@ -1,0 +1,410 @@
+[
+  {
+    "edition_id": "3cmfi-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "3cmfi-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "isf-2025",
+    "last_updated": null
+  },
+  {
+    "edition_id": "isf-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "isf-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "essim-2025",
+    "last_updated": null
+  },
+  {
+    "edition_id": "essim-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "acmfr-2026",
+    "last_updated": "2026-12-11T09:31:18.368295+00:00"
+  },
+  {
+    "edition_id": "aea-2023",
+    "last_updated": null
+  },
+  {
+    "edition_id": "aea-2024",
+    "last_updated": null
+  },
+  {
+    "edition_id": "aea-2025",
+    "last_updated": null
+  },
+  {
+    "edition_id": "aea-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "aea-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "afa-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "afa-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "affi-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "affi-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "afse-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "afse-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "bdpcepr-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "bfsr-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "bwbfi-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "cea-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "cea-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "cebra-2026",
+    "last_updated": "2026-12-11T09:31:54.274303+00:00"
+  },
+  {
+    "edition_id": "cebra-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "ceprps-2026",
+    "last_updated": "2026-12-11T09:31:54.930907+00:00"
+  },
+  {
+    "edition_id": "cmfr-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "cmfr-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "cmrc-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "csra-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "des-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "ecbarc-2026",
+    "last_updated": "2026-12-11T09:31:57.940322+00:00"
+  },
+  {
+    "edition_id": "eea-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "eea-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "efa-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "efa-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "gdre-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "gdre-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "gfa-2026",
+    "last_updated": "2026-12-11T09:32:10.444042+00:00"
+  },
+  {
+    "edition_id": "gfa-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "iaae-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "iaae-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "icmaif-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "icmaif-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "iwhw-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "ifabs-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "snbgruv-2025",
+    "last_updated": null
+  },
+  {
+    "edition_id": "snbgruv-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "irmc-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "irmc-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "jma-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "jma-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "mofir-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "mprc-2026",
+    "last_updated": "2026-12-11T09:32:16.335396+00:00"
+  },
+  {
+    "edition_id": "mye-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "mye-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "pdfm-2026",
+    "last_updated": "2026-12-11T09:32:17.636047+00:00"
+  },
+  {
+    "edition_id": "rcea-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "res-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "res-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "rfilb-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "rfilb-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "scficf-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "scficf-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "rcfs-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "rcfs-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "sfs-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "sfs-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "sfwfir-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "sfwfir-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "sic-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "sic-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "ssfmr-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "ssfmr-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "swcfi-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "swcfi-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "wciea-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "weai-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "weai-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "wfa-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "wfa-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "eep-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "eep-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "bde-2026",
+    "last_updated": "2026-12-11T09:32:29.647645+00:00"
+  },
+  {
+    "edition_id": "cesee-2026",
+    "last_updated": "2026-12-11T09:32:30.243332+00:00"
+  },
+  {
+    "edition_id": "cesee-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "cnbw-2026",
+    "last_updated": "2026-12-11T09:32:30.829769+00:00"
+  },
+  {
+    "edition_id": "dnbarc-2026",
+    "last_updated": "2026-12-11T09:32:31.417010+00:00"
+  },
+  {
+    "edition_id": "ecbforum-2026",
+    "last_updated": "2026-12-11T09:32:32.116798+00:00"
+  },
+  {
+    "edition_id": "freda-2027",
+    "last_updated": "2026-12-11T09:32:32.690925+00:00"
+  },
+  {
+    "edition_id": "sbm-2026",
+    "last_updated": "2026-12-11T09:32:33.253263+00:00"
+  },
+  {
+    "edition_id": "sbm-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "ewfs-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "ewfs-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "gfra-2026",
+    "last_updated": "2026-12-11T09:32:33.872674+00:00"
+  },
+  {
+    "edition_id": "nbb-2026",
+    "last_updated": "2026-12-11T09:32:34.470043+00:00"
+  },
+  {
+    "edition_id": "suerf-2026",
+    "last_updated": "2026-12-11T09:32:35.056199+00:00"
+  },
+  {
+    "edition_id": "suerf-2027",
+    "last_updated": null
+  },
+  {
+    "edition_id": "ec2-2025",
+    "last_updated": "2026-12-11T09:32:35.650906+00:00"
+  },
+  {
+    "edition_id": "ec2-2026",
+    "last_updated": null
+  },
+  {
+    "edition_id": "ec2-2027",
+    "last_updated": null
+  }
+]

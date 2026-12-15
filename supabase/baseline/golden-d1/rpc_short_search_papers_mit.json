@@ -1,0 +1,1132 @@
+[
+  {
+    "paper_id": "paper_a321cbcdeed6b77c481d",
+    "title": "A Network Approach to Geopolitics",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Geoeconomics and Great Power Competition",
+    "authors": "Ernest Liu; Stephen Redding; Bennett Smith-Worthington; David Yang",
+    "institutions": "Harvard University; Princeton University; Stanford University",
+    "institution_ids": [
+      "ror_00f54p054",
+      "ror_00hx57361",
+      "ror_03vek6s52"
+    ],
+    "jel_codes": [
+      "F51"
+    ],
+    "total": 634,
+    "authors_detail": [
+      {
+        "name": "Ernest Liu",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_00hx57361",
+            "name": "Princeton University",
+            "slug": "princeton-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Stephen Redding",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_00f54p054",
+            "name": "Stanford University",
+            "slug": "stanford-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Bennett Smith-Worthington",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_00hx57361",
+            "name": "Princeton University",
+            "slug": "princeton-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "David Yang",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_03vek6s52",
+            "name": "Harvard University",
+            "slug": "harvard-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_00f54p054": "stanford-university",
+      "ror_00hx57361": "princeton-university",
+      "ror_03vek6s52": "harvard-university"
+    }
+  },
+  {
+    "paper_id": "paper_a9b3f3e7afd80ce3ee80",
+    "title": "A Two-Country New-Keynesian Model with Limited Arbitrage in Currency and Bond Markets",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Market Macrostructure and Asset Prices: Domestic and International Implications",
+    "authors": "Pierre-Olivier Gourinchas; Walker Ray; Dimitri Vayanos",
+    "institutions": "Federal Reserve Bank of Chicago; International Monetary Fund; London School of Economics and Political Science",
+    "institution_ids": [
+      "ror_0090zs177",
+      "ror_03n7scr80",
+      "ror_05m4rmw09"
+    ],
+    "jel_codes": [
+      "F31"
+    ],
+    "total": 634,
+    "authors_detail": [
+      {
+        "name": "Pierre-Olivier Gourinchas",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_05m4rmw09",
+            "name": "International Monetary Fund",
+            "slug": "international-monetary-fund"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Walker Ray",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_03n7scr80",
+            "name": "Federal Reserve Bank of Chicago",
+            "slug": "federal-reserve-bank-of-chicago"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Dimitri Vayanos",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_0090zs177",
+            "name": "London School of Economics and Political Science",
+            "slug": "london-school-of-economics-and-political-science"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_0090zs177": "london-school-of-economics-and-political-science",
+      "ror_03n7scr80": "federal-reserve-bank-of-chicago",
+      "ror_05m4rmw09": "international-monetary-fund"
+    }
+  },
+  {
+    "paper_id": "paper_eb9cb618254c1faa38c7",
+    "title": "AI Exposure, Financing Frictions, and Long-Term Labor Commitments: Evidence from Green Card Sponsorships",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "AFA PhD Student Poster Session",
+    "authors": "Zixuan(Shawn) Sun",
+    "institutions": "Georgia State University",
+    "institution_ids": [
+      "ror_03qt6ba18"
+    ],
+    "jel_codes": [
+      "J61"
+    ],
+    "total": 634,
+    "authors_detail": [
+      {
+        "name": "Zixuan(Shawn) Sun",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_03qt6ba18",
+            "name": "Georgia State University",
+            "slug": "georgia-state-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_03qt6ba18": "georgia-state-university"
+    }
+  },
+  {
+    "paper_id": "paper_c6927f384e411355f5ee",
+    "title": "AI and the Labor Market",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "AI and the Future of Work",
+    "authors": "Menaka Hampole; Dimitris Papanikolaou; Lawrence Schmidt; Bryan Seegmiller",
+    "institutions": "Massachusetts Institute of Technology; Northwestern University; Yale University",
+    "institution_ids": [
+      "ror_000e0be47",
+      "ror_03v76x132",
+      "ror_042nb2s44"
+    ],
+    "jel_codes": [
+      "J01"
+    ],
+    "total": 634,
+    "authors_detail": [
+      {
+        "name": "Menaka Hampole",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_03v76x132",
+            "name": "Yale University",
+            "slug": "yale-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Dimitris Papanikolaou",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_000e0be47",
+            "name": "Northwestern University",
+            "slug": "northwestern-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Lawrence Schmidt",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_042nb2s44",
+            "name": "Massachusetts Institute of Technology",
+            "slug": "massachusetts-institute-of-technology"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Bryan Seegmiller",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_000e0be47",
+            "name": "Northwestern University",
+            "slug": "northwestern-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_000e0be47": "northwestern-university",
+      "ror_03v76x132": "yale-university",
+      "ror_042nb2s44": "massachusetts-institute-of-technology"
+    }
+  },
+  {
+    "paper_id": "paper_5701bf3f7e33b7ac9790",
+    "title": "An Experiment on Threshold Public Goods Game with Communication under Unanimity Rule",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Experiments on Bounded Rationality and Communication",
+    "authors": "Meng-Jhang Fong; Po-Hsuan Lin; Thomas R. Palfrey",
+    "institutions": "California Institute of Technology; Max Planck Institute for Behavioral Economics; University of Virginia",
+    "institution_ids": [
+      "ror_0153tk833",
+      "ror_02x1q2477",
+      "ror_05dxps055"
+    ],
+    "jel_codes": [
+      "D71"
+    ],
+    "total": 634,
+    "authors_detail": [
+      {
+        "name": "Meng-Jhang Fong",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_02x1q2477",
+            "name": "Max Planck Institute for Behavioral Economics",
+            "slug": "max-planck-institute-for-behavioral-economics"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Po-Hsuan Lin",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_0153tk833",
+            "name": "University of Virginia",
+            "slug": "university-of-virginia"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Thomas R. Palfrey",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_05dxps055",
+            "name": "California Institute of Technology",
+            "slug": "california-institute-of-technology"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_0153tk833": "university-of-virginia",
+      "ror_02x1q2477": "max-planck-institute-for-behavioral-economics",
+      "ror_05dxps055": "california-institute-of-technology"
+    }
+  },
+  {
+    "paper_id": "paper_d15a3c9f298d8bb695b9",
+    "title": "Ban, Permit, Scaffold, Integrate: A Framework for Evaluating Generative AI in Economics Education",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Using AI in Undergraduate Economics Classrooms",
+    "authors": "Aselia Urmanbetova",
+    "institutions": "Georgia Institute of Technology",
+    "institution_ids": [
+      "ror_01zkghx44"
+    ],
+    "jel_codes": [
+      "A22"
+    ],
+    "total": 634,
+    "authors_detail": [
+      {
+        "name": "Aselia Urmanbetova",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_01zkghx44",
+            "name": "Georgia Institute of Technology",
+            "slug": "georgia-institute-of-technology"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_01zkghx44": "georgia-institute-of-technology"
+    }
+  },
+  {
+    "paper_id": "paper_6ce5fa22f634a028ce72",
+    "title": "Bilateral Trust, Commitment Frictions, and Cross-Border Bank Credit",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Trade and Productivity Dynamics",
+    "authors": "Simay Aydeniz",
+    "institutions": "Koç University",
+    "institution_ids": [
+      "ror_00jzwgz36"
+    ],
+    "jel_codes": [
+      "G21"
+    ],
+    "total": 634,
+    "authors_detail": [
+      {
+        "name": "Simay Aydeniz",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_00jzwgz36",
+            "name": "Koç University",
+            "slug": "koc-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_00jzwgz36": "koc-university"
+    }
+  },
+  {
+    "paper_id": "paper_070047b74ebe439a3469",
+    "title": "Bringing Services Closer to People? Distance to Administrators and the Reach of the State",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "AEA Poster Session",
+    "authors": "Marcelo Gantier Mita",
+    "institutions": "Paris School of Economics",
+    "institution_ids": [
+      "ror_01qtp1053"
+    ],
+    "jel_codes": [
+      "H11"
+    ],
+    "total": 634,
+    "authors_detail": [
+      {
+        "name": "Marcelo Gantier Mita",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_01qtp1053",
+            "name": "Paris School of Economics",
+            "slug": "paris-school-of-economics"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_01qtp1053": "paris-school-of-economics"
+    }
+  },
+  {
+    "paper_id": "paper_d20efc8ce4fbd123b1d5",
+    "title": "Causal Inference in Financial Event Studies",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Information and Learning from Markets",
+    "authors": "Paul Goldsmith-pinkham; Tianshu Lyu",
+    "institutions": "Yale University",
+    "institution_ids": [
+      "ror_03v76x132"
+    ],
+    "jel_codes": [
+      "G14"
+    ],
+    "total": 634,
+    "authors_detail": [
+      {
+        "name": "Paul Goldsmith-pinkham",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_03v76x132",
+            "name": "Yale University",
+            "slug": "yale-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Tianshu Lyu",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_03v76x132",
+            "name": "Yale University",
+            "slug": "yale-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_03v76x132": "yale-university"
+    }
+  },
+  {
+    "paper_id": "paper_eff267b2947f905cbe8d",
+    "title": "Collusion and Innovation: The Case of LCD Cartel, 2001-2006",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Collusion and Productivity",
+    "authors": "Mitsuru Igami",
+    "institutions": "University of Toronto",
+    "institution_ids": [
+      "ror_03dbr7087"
+    ],
+    "jel_codes": [
+      "L13"
+    ],
+    "total": 634,
+    "authors_detail": [
+      {
+        "name": "Mitsuru Igami",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_03dbr7087",
+            "name": "University of Toronto",
+            "slug": "university-of-toronto"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_03dbr7087": "university-of-toronto"
+    }
+  },
+  {
+    "paper_id": "paper_96c4cd565e7801305b2f",
+    "title": "Committing to Clean: Corporate Environmental Investment and Labor Market Competition",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Labor Markets: Productivity, Competition, and Distortions",
+    "authors": "Sangeun Ha; Manpreet Singh",
+    "institutions": "Copenhagen Business School; Georgia Institute of Technology",
+    "institution_ids": [
+      "ror_01zkghx44",
+      "ror_04sppb023"
+    ],
+    "jel_codes": [
+      "J23"
+    ],
+    "total": 634,
+    "authors_detail": [
+      {
+        "name": "Sangeun Ha",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_04sppb023",
+            "name": "Copenhagen Business School",
+            "slug": "copenhagen-business-school"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Manpreet Singh",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_01zkghx44",
+            "name": "Georgia Institute of Technology",
+            "slug": "georgia-institute-of-technology"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_01zkghx44": "georgia-institute-of-technology",
+      "ror_04sppb023": "copenhagen-business-school"
+    }
+  },
+  {
+    "paper_id": "paper_f0d5c8491aef1331fd05",
+    "title": "Compensation and the Choice to Teach: Evidence from a Survey of College Students",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Teacher Labor Markets",
+    "authors": "Chao Fu; Jingnan Liu; Andrew Smith; Mathew Wiswall",
+    "institutions": "New York University; Texas Higher Education Coordinating; University of Illinois Urbana-Champaign; University of Wisconsin–Madison",
+    "institution_ids": [
+      "inst_2a3f811cdf4cb6e0b5af",
+      "ror_0190ak572",
+      "ror_01y2jtd41",
+      "ror_047426m28"
+    ],
+    "jel_codes": [
+      "I21"
+    ],
+    "total": 634,
+    "authors_detail": [
+      {
+        "name": "Chao Fu",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_01y2jtd41",
+            "name": "University of Wisconsin–Madison",
+            "slug": "university-of-wisconsin-madison"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Jingnan Liu",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_047426m28",
+            "name": "University of Illinois Urbana-Champaign",
+            "slug": "university-of-illinois-urbana-champaign"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Andrew Smith",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "inst_2a3f811cdf4cb6e0b5af",
+            "name": "Texas Higher Education Coordinating",
+            "slug": "texas-higher-education-coordinating"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Mathew Wiswall",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_0190ak572",
+            "name": "New York University",
+            "slug": "new-york-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "inst_2a3f811cdf4cb6e0b5af": "texas-higher-education-coordinating",
+      "ror_0190ak572": "new-york-university",
+      "ror_01y2jtd41": "university-of-wisconsin-madison",
+      "ror_047426m28": "university-of-illinois-urbana-champaign"
+    }
+  },
+  {
+    "paper_id": "paper_2fc62dcac7024fab9f1b",
+    "title": "Consumption Peer Effects and the Transmission of Negative Product Information",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "AEA Poster Session",
+    "authors": "Barry Scholnick; Sumit Agarwal; Sahil Raina; Man Zhang; Souphala Chomsisengphe",
+    "institutions": "National University of Singapore; U.S. Department of Treasury; University of Alberta",
+    "institution_ids": [
+      "inst_cc72fd587bd13fac90f0",
+      "ror_0160cpw27",
+      "ror_01tgyzw49"
+    ],
+    "jel_codes": [
+      "D91"
+    ],
+    "total": 634,
+    "authors_detail": [
+      {
+        "name": "Barry Scholnick",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_0160cpw27",
+            "name": "University of Alberta",
+            "slug": "university-of-alberta"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Sumit Agarwal",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_01tgyzw49",
+            "name": "National University of Singapore",
+            "slug": "national-university-of-singapore"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Sahil Raina",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_0160cpw27",
+            "name": "University of Alberta",
+            "slug": "university-of-alberta"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Man Zhang",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_01tgyzw49",
+            "name": "National University of Singapore",
+            "slug": "national-university-of-singapore"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Souphala Chomsisengphe",
+        "position": 5,
+        "institutions": [
+          {
+            "id": "inst_cc72fd587bd13fac90f0",
+            "name": "U.S. Department of Treasury",
+            "slug": "u-s-department-of-treasury"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "inst_cc72fd587bd13fac90f0": "u-s-department-of-treasury",
+      "ror_0160cpw27": "university-of-alberta",
+      "ror_01tgyzw49": "national-university-of-singapore"
+    }
+  },
+  {
+    "paper_id": "paper_d86c101f3a24a11073f7",
+    "title": "Convertible Debt and Commitment",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "AFA PhD Student Poster Session",
+    "authors": "Andrea Gamba; Ziyue Luo",
+    "institutions": "University of Warwick",
+    "institution_ids": [
+      "ror_01a77tt86"
+    ],
+    "jel_codes": [
+      "G32"
+    ],
+    "total": 634,
+    "authors_detail": [
+      {
+        "name": "Andrea Gamba",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_01a77tt86",
+            "name": "University of Warwick",
+            "slug": "university-of-warwick"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Ziyue Luo",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_01a77tt86",
+            "name": "University of Warwick",
+            "slug": "university-of-warwick"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_01a77tt86": "university-of-warwick"
+    }
+  },
+  {
+    "paper_id": "paper_2d2468e0e031d9e113de",
+    "title": "Could the Public Service Loan Forgiveness Program Mitigate Racial Wealth Gaps?",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Behind the Aggregates: Macroeconomic Sources of Economic Disparity",
+    "authors": "Gerald Daniels; Sarena Goodman; Joanne Hsu; Venoo Kakar",
+    "institutions": "Federal Reserve Board of Governors; Howard University; San Francisco State University",
+    "institution_ids": [
+      "ror_00v448643",
+      "ror_05gt1vc06",
+      "ror_05ykr0121"
+    ],
+    "jel_codes": [
+      "I22"
+    ],
+    "total": 634,
+    "authors_detail": [
+      {
+        "name": "Gerald Daniels",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_05gt1vc06",
+            "name": "Howard University",
+            "slug": "howard-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Sarena Goodman",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_00v448643",
+            "name": "Federal Reserve Board of Governors",
+            "slug": "federal-reserve-board-of-governors"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Joanne Hsu",
+        "position": 3,
+        "institutions": [],
+        "slug": null
+      },
+      {
+        "name": "Venoo Kakar",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_05ykr0121",
+            "name": "San Francisco State University",
+            "slug": "san-francisco-state-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_00v448643": "federal-reserve-board-of-governors",
+      "ror_05gt1vc06": "howard-university",
+      "ror_05ykr0121": "san-francisco-state-university"
+    }
+  },
+  {
+    "paper_id": "paper_81119c749b87c1ed40a0",
+    "title": "Crypto Capture of Foreign Aid",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Cryptoassets AND Digital Currencies",
+    "authors": "Sumit Agarwal; Peiyi Jin; Eswar Prasad; Daniel Rabetti",
+    "institutions": "Cornell University; National University of Singapore",
+    "institution_ids": [
+      "ror_01tgyzw49",
+      "ror_05bnh6r87"
+    ],
+    "jel_codes": [
+      "G19"
+    ],
+    "total": 634,
+    "authors_detail": [
+      {
+        "name": "Sumit Agarwal",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_01tgyzw49",
+            "name": "National University of Singapore",
+            "slug": "national-university-of-singapore"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Peiyi Jin",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_01tgyzw49",
+            "name": "National University of Singapore",
+            "slug": "national-university-of-singapore"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Eswar Prasad",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_05bnh6r87",
+            "name": "Cornell University",
+            "slug": "cornell-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Daniel Rabetti",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_01tgyzw49",
+            "name": "National University of Singapore",
+            "slug": "national-university-of-singapore"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_01tgyzw49": "national-university-of-singapore",
+      "ror_05bnh6r87": "cornell-university"
+    }
+  },
+  {
+    "paper_id": "paper_7fb3dcacb91fca76317e",
+    "title": "Decentralized Autonomous Organizations and the Limits of Shareholder Democracy",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "AFA PhD Student Poster Session",
+    "authors": "Romain Rossello",
+    "institutions": "HEC Paris",
+    "institution_ids": [
+      "ror_0423jsj19"
+    ],
+    "jel_codes": [
+      "M19"
+    ],
+    "total": 634,
+    "authors_detail": [
+      {
+        "name": "Romain Rossello",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_0423jsj19",
+            "name": "HEC Paris",
+            "slug": "hec-paris"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_0423jsj19": "hec-paris"
+    }
+  },
+  {
+    "paper_id": "paper_807a23491e303b0702d5",
+    "title": "Dynamic Development Responses to Flood Protection: Implications for Valuing Climate Adaptation Infrastructure",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Climate Risk, Adaptation, and Policy",
+    "authors": "Yichun Fan; Martin Smith; Farshid Vahedifard; Jianxing Wan",
+    "institutions": "Duke University; Tufts University",
+    "institution_ids": [
+      "ror_00py81415",
+      "ror_05wvpxv85"
+    ],
+    "jel_codes": [
+      "O18"
+    ],
+    "total": 634,
+    "authors_detail": [
+      {
+        "name": "Yichun Fan",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_00py81415",
+            "name": "Duke University",
+            "slug": "duke-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Martin Smith",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_00py81415",
+            "name": "Duke University",
+            "slug": "duke-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Farshid Vahedifard",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_05wvpxv85",
+            "name": "Tufts University",
+            "slug": "tufts-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Jianxing Wan",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_00py81415",
+            "name": "Duke University",
+            "slug": "duke-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_00py81415": "duke-university",
+      "ror_05wvpxv85": "tufts-university"
+    }
+  },
+  {
+    "paper_id": "paper_5b83e70c90661f4a4faa",
+    "title": "Economic Opportunity Costs: Banking Access and Educational (Dis)Investment",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Financial Intermediation: Household Finance",
+    "authors": "Sumit Agarwal; Yuqi Chang; Pulak Ghosh; Arkodipta Sarkar",
+    "institutions": "Indian Institute of Management Bangalore; National University of Singapore",
+    "institution_ids": [
+      "ror_01tgyzw49",
+      "ror_02xxpjq61"
+    ],
+    "jel_codes": [
+      "G51"
+    ],
+    "total": 634,
+    "authors_detail": [
+      {
+        "name": "Sumit Agarwal",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_01tgyzw49",
+            "name": "National University of Singapore",
+            "slug": "national-university-of-singapore"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Yuqi Chang",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_01tgyzw49",
+            "name": "National University of Singapore",
+            "slug": "national-university-of-singapore"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Pulak Ghosh",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_02xxpjq61",
+            "name": "Indian Institute of Management Bangalore",
+            "slug": "indian-institute-of-management-bangalore"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Arkodipta Sarkar",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_01tgyzw49",
+            "name": "National University of Singapore",
+            "slug": "national-university-of-singapore"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_01tgyzw49": "national-university-of-singapore",
+      "ror_02xxpjq61": "indian-institute-of-management-bangalore"
+    }
+  },
+  {
+    "paper_id": "paper_1646b13ba8312e498323",
+    "title": "Education as Risk Mitigation for Rural Land Borrowers in Côte d’Ivoire",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Growth, Institutions, and Development",
+    "authors": "Oumar Sory; Pierre Nguimkeu",
+    "institutions": "Georgia State University; École Nationale Supérieure de Statistique et d'Économie Appliquée",
+    "institution_ids": [
+      "ror_02a54nf13",
+      "ror_03qt6ba18"
+    ],
+    "jel_codes": [
+      "O15"
+    ],
+    "total": 634,
+    "authors_detail": [
+      {
+        "name": "Oumar Sory",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_02a54nf13",
+            "name": "École Nationale Supérieure de Statistique et d'Économie Appliquée",
+            "slug": "ecole-nationale-superieure-de-statistique-et-d-economie"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Pierre Nguimkeu",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_03qt6ba18",
+            "name": "Georgia State University",
+            "slug": "georgia-state-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_02a54nf13": "ecole-nationale-superieure-de-statistique-et-d-economie",
+      "ror_03qt6ba18": "georgia-state-university"
+    }
+  }
+]

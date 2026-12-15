@@ -1,0 +1,1337 @@
+{
+  "edition": {
+    "edition_id": "afse-2026",
+    "series_id": "afse",
+    "year": 2026,
+    "status": "extracted",
+    "city": "Nantes",
+    "country": "France",
+    "start_date": "2026-06-17",
+    "end_date": "2026-06-19",
+    "cfp_deadline": "2026-02-09",
+    "cfp_status": "confirmed",
+    "cfp_verified_at": "2026-12-07",
+    "acceptance_date": "2026-03-23",
+    "registration_deadline": "2026-05-05",
+    "program_publication": null,
+    "program_url": "https://afse2026.sciencesconf.org/page/detailedprogram_page?lang=en",
+    "website_url": "https://afse2026.sciencesconf.org/",
+    "host_institution": "Universite de Nantes / LEMNA",
+    "last_updated": "2026-12-11T09:31:51.092250+00:00"
+  },
+  "series_editions": [
+    {
+      "edition_id": "afse-2026",
+      "year": 2026,
+      "status": "extracted",
+      "city": "Nantes",
+      "country": "France",
+      "start_date": "2026-06-17",
+      "end_date": "2026-06-19",
+      "host_institution": "Universite de Nantes / LEMNA",
+      "website_url": "https://afse2026.sciencesconf.org/",
+      "program_url": "https://afse2026.sciencesconf.org/page/detailedprogram_page?lang=en",
+      "has_program": true
+    },
+    {
+      "edition_id": "afse-2027",
+      "year": 2027,
+      "status": "discovered",
+      "city": "Strasbourg",
+      "country": "France",
+      "start_date": "2027-06-23",
+      "end_date": "2027-06-25",
+      "host_institution": "Association Francaise de Science Economique (AFSE) / BETA",
+      "website_url": "https://afse2027.sciencesconf.org/",
+      "program_url": null,
+      "has_program": false
+    }
+  ],
+  "previous_edition": null,
+  "series": {
+    "series_id": "afse",
+    "name": "Association Francaise de Sciences Economiques (AFSE)",
+    "short_name": "AFSE",
+    "notes": null
+  },
+  "summary": {
+    "edition_id": "afse-2026",
+    "series_id": "afse",
+    "year": 2026,
+    "papers": 166,
+    "institutions": 78,
+    "policy_papers": 152
+  },
+  "openness": {
+    "papers": 166,
+    "inst_n": 78,
+    "institutional_openness": 0.9741,
+    "institution_top3_share": null,
+    "country_n": 11,
+    "geographic_openness": 0.2092,
+    "country_top3_share": null,
+    "jel_n": 58,
+    "jel_diversity": 0.9625,
+    "top_jel": null,
+    "top_jel_share": null,
+    "host_institution": "Universite de Nantes / LEMNA",
+    "host_share": null
+  },
+  "next_open_cfp": {
+    "edition_id": "afse-2027",
+    "year": 2027,
+    "cfp_deadline": "2027-02-15",
+    "cfp_status": "confirmed",
+    "days_left": 63
+  },
+  "top_institutions": [
+    {
+      "institution_id": "ror_052bz7812",
+      "canonical_name": "Université Paris Dauphine-PSL",
+      "country": "France",
+      "papers": 11,
+      "share": 0.066265
+    },
+    {
+      "institution_id": "ror_00pg6eq24",
+      "canonical_name": "Université de Strasbourg",
+      "country": "France",
+      "papers": 9,
+      "share": 0.054217
+    },
+    {
+      "institution_id": "ror_02kzqn938",
+      "canonical_name": "Université de Lille",
+      "country": "France",
+      "papers": 8,
+      "share": 0.048193
+    },
+    {
+      "institution_id": "ror_04qb2qm38",
+      "canonical_name": "Université Paris-Panthéon-Assas",
+      "country": "France",
+      "papers": 8,
+      "share": 0.048193
+    },
+    {
+      "institution_id": "ror_0088v6m32",
+      "canonical_name": "Banque de France",
+      "country": "France",
+      "papers": 7,
+      "share": 0.042169
+    },
+    {
+      "institution_id": "ror_013bkhk48",
+      "canonical_name": "Université Paris Nanterre",
+      "country": "France",
+      "papers": 7,
+      "share": 0.042169
+    },
+    {
+      "institution_id": "ror_002t25c44",
+      "canonical_name": "Université Paris 1 Panthéon-Sorbonne",
+      "country": "France",
+      "papers": 6,
+      "share": 0.036145
+    },
+    {
+      "institution_id": "ror_014zrew76",
+      "canonical_name": "Université d'Orléans",
+      "country": "France",
+      "papers": 6,
+      "share": 0.036145
+    },
+    {
+      "institution_id": "ror_003vg9w96",
+      "canonical_name": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+      "country": "France",
+      "papers": 4,
+      "share": 0.024096
+    },
+    {
+      "institution_id": "ror_01qtp1053",
+      "canonical_name": "Paris School of Economics",
+      "country": "France",
+      "papers": 4,
+      "share": 0.024096
+    },
+    {
+      "institution_id": "ror_02rx3b187",
+      "canonical_name": "Université Grenoble Alpes",
+      "country": "France",
+      "papers": 4,
+      "share": 0.024096
+    },
+    {
+      "institution_id": "ror_03gnr7b55",
+      "canonical_name": "Nantes Université",
+      "country": "France",
+      "papers": 4,
+      "share": 0.024096
+    },
+    {
+      "institution_id": "ror_057qpr032",
+      "canonical_name": "Université de Bordeaux",
+      "country": "France",
+      "papers": 4,
+      "share": 0.024096
+    },
+    {
+      "institution_id": "inst_c19badef816ae5b6bf55",
+      "canonical_name": "Ecole Polytechnique -CREST",
+      "country": null,
+      "papers": 3,
+      "share": 0.018072
+    },
+    {
+      "institution_id": "ror_035xkbk20",
+      "canonical_name": "Aix-Marseille Université",
+      "country": "France",
+      "papers": 3,
+      "share": 0.018072
+    },
+    {
+      "institution_id": "ror_03xjwb503",
+      "canonical_name": "Université Paris-Saclay",
+      "country": "France",
+      "papers": 3,
+      "share": 0.018072
+    },
+    {
+      "institution_id": "ror_051escj72",
+      "canonical_name": "Université de Montpellier",
+      "country": "France",
+      "papers": 3,
+      "share": 0.018072
+    },
+    {
+      "institution_id": "ror_05ggc9x40",
+      "canonical_name": "Université Paris-Est Créteil",
+      "country": "France",
+      "papers": 3,
+      "share": 0.018072
+    },
+    {
+      "institution_id": "ror_05v509s40",
+      "canonical_name": "Université Le Havre Normandie",
+      "country": "France",
+      "papers": 3,
+      "share": 0.018072
+    },
+    {
+      "institution_id": "ror_01fz7mn40",
+      "canonical_name": "ENSAE Paris",
+      "country": "France",
+      "papers": 2,
+      "share": 0.012048
+    },
+    {
+      "institution_id": "ror_029brtt94",
+      "canonical_name": "Lyon 1 Université",
+      "country": "France",
+      "papers": 2,
+      "share": 0.012048
+    },
+    {
+      "institution_id": "ror_03d1maw17",
+      "canonical_name": "University of Namur",
+      "country": "Belgium",
+      "papers": 2,
+      "share": 0.012048
+    },
+    {
+      "institution_id": "ror_03nhjew95",
+      "canonical_name": "Université de Rouen Normandie",
+      "country": "France",
+      "papers": 2,
+      "share": 0.012048
+    },
+    {
+      "institution_id": "ror_03x42jk29",
+      "canonical_name": "Université Gustave Eiffel",
+      "country": "France",
+      "papers": 2,
+      "share": 0.012048
+    },
+    {
+      "institution_id": "ror_04gqg1a07",
+      "canonical_name": "Université Savoie Mont Blanc",
+      "country": "France",
+      "papers": 2,
+      "share": 0.012048
+    },
+    {
+      "institution_id": "ror_04vfs2w97",
+      "canonical_name": "Université de Lorraine",
+      "country": "France",
+      "papers": 2,
+      "share": 0.012048
+    },
+    {
+      "institution_id": "inst_01ec53b6dff47afa4646",
+      "canonical_name": "ESCP Europe",
+      "country": null,
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "inst_1f47707ab12eb33f7d2f",
+      "canonical_name": "Universté Franche-Comté",
+      "country": null,
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "inst_28f9fcf8e6d91a5c516c",
+      "canonical_name": "Tac Economics",
+      "country": null,
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "inst_2e9abfc7f81ce45c5ad7",
+      "canonical_name": "ESPI2R",
+      "country": null,
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "inst_4fcee5d618784afa8c14",
+      "canonical_name": "GAINS-TEPP",
+      "country": null,
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "inst_9fc52f36870777e44b70",
+      "canonical_name": "University Evry Paris-Saclay",
+      "country": null,
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "inst_aa64a135e51b20d9e57e",
+      "canonical_name": "Avignon Université",
+      "country": null,
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "inst_bd7e02aada86b4f452aa",
+      "canonical_name": "Université du Mans",
+      "country": null,
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "inst_cdd1121cfded60056ba7",
+      "canonical_name": "Université de Grenoble",
+      "country": null,
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "inst_ce96decaa12f5919bf6e",
+      "canonical_name": "Université Nice Sophia Antipolis",
+      "country": null,
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "inst_f9f98261855b33efa3c4",
+      "canonical_name": "Université de Bourgogne",
+      "country": null,
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_008kvxw43",
+      "canonical_name": "École Supérieure des Technologies Industrielles Avancées",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_008zkt807",
+      "canonical_name": "Bpifrance",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_00c1h4g48",
+      "canonical_name": "Rockwool Foundation",
+      "country": "Denmark",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_00dse3307",
+      "canonical_name": "Tunisia Polytechnic School",
+      "country": "Tunisia",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_00e96v939",
+      "canonical_name": "Université d'Évry Val-d'Essonne",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_00ff5f522",
+      "canonical_name": "Toulouse School of Economics",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_00g700j37",
+      "canonical_name": "Université Bourgogne Europe",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_00mz87608",
+      "canonical_name": "Institut Interdisciplinaire de l'Innovation",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_00nsf1h45",
+      "canonical_name": "Institut Mines-Télécom Business School",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_00rcxh774",
+      "canonical_name": "University of Cologne",
+      "country": "Germany",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_010rve435",
+      "canonical_name": "Laboratoire d’Économie et de Gestion de l'Ouest",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_015m7wh34",
+      "canonical_name": "Université de Rennes",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_019tgvf94",
+      "canonical_name": "Université Côte d'Azur",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_01b436806",
+      "canonical_name": "CIRED",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_01gyxrk03",
+      "canonical_name": "Université de Picardie Jules Verne",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_020hwjq30",
+      "canonical_name": "Aalto University",
+      "country": "Finland",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_022fs9h90",
+      "canonical_name": "University of Fribourg",
+      "country": "Switzerland",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_02azyry73",
+      "canonical_name": "University of Siegen",
+      "country": "Germany",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_02feahw73",
+      "canonical_name": "Centre National de la Recherche Scientifique",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_02m9kbe37",
+      "canonical_name": "Université de Toulon",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_02qnsw591",
+      "canonical_name": "Centre for European Economic Research",
+      "country": "Germany",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_02ybv7q93",
+      "canonical_name": "Engie (France)",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_0304hq317",
+      "canonical_name": "Leibniz University Hannover",
+      "country": "Germany",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_0372th171",
+      "canonical_name": "Université de Bretagne Occidentale",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_03am2jy38",
+      "canonical_name": "Université de Perpignan",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_03rth4p18",
+      "canonical_name": "Université Lumière Lyon 2",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_03tg3h819",
+      "canonical_name": "Colorado College",
+      "country": "United States",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_03zdwsf69",
+      "canonical_name": "University of Rostock",
+      "country": "Germany",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_03zek0r74",
+      "canonical_name": "Institut Agro Dijon",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_043htjv09",
+      "canonical_name": "CY Cergy Paris Université",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_0449khs19",
+      "canonical_name": "Centre de Recherche en Économie et Statistique",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_0479azd18",
+      "canonical_name": "Université de Yaoundé II",
+      "country": "Cameroon",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_04be2h179",
+      "canonical_name": "ESSEC Business School",
+      "country": "Singapore",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_04mv1z119",
+      "canonical_name": "La Rochelle Université",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_04xhy8q59",
+      "canonical_name": "Université de Poitiers",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_04yrqp957",
+      "canonical_name": "Université d'Angers",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_05bnh6r87",
+      "canonical_name": "Cornell University",
+      "country": "United States",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_05f0yaq80",
+      "canonical_name": "Stockholm University",
+      "country": "Sweden",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_05f950310",
+      "canonical_name": "KU Leuven",
+      "country": "Belgium",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_05fe7ax82",
+      "canonical_name": "Institut d'Etudes Politiques de Paris",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    },
+    {
+      "institution_id": "ror_05r0ccb59",
+      "canonical_name": "École Nationale des Travaux Publics de l'État",
+      "country": "France",
+      "papers": 1,
+      "share": 0.006024
+    }
+  ],
+  "jel_profile": [
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "Q",
+      "jel_level2": "Q5",
+      "papers": 20
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "Q",
+      "jel_level2": "Q4",
+      "papers": 10
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "G",
+      "jel_level2": "G1",
+      "papers": 9
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "J",
+      "jel_level2": "J6",
+      "papers": 7
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "E",
+      "jel_level2": "E3",
+      "papers": 6
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "F",
+      "jel_level2": "F2",
+      "papers": 6
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "G",
+      "jel_level2": "G2",
+      "papers": 6
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "I",
+      "jel_level2": "I1",
+      "papers": 6
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "O",
+      "jel_level2": "O1",
+      "papers": 6
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "J",
+      "jel_level2": "J3",
+      "papers": 5
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "E",
+      "jel_level2": "E5",
+      "papers": 4
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "I",
+      "jel_level2": "I2",
+      "papers": 4
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "J",
+      "jel_level2": "J1",
+      "papers": 4
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "J",
+      "jel_level2": "J7",
+      "papers": 4
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "P",
+      "jel_level2": "P0",
+      "papers": 4
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "G",
+      "jel_level2": "G0",
+      "papers": 3
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "J",
+      "jel_level2": "J4",
+      "papers": 3
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "R",
+      "jel_level2": "R1",
+      "papers": 3
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "R",
+      "jel_level2": "R3",
+      "papers": 3
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "B",
+      "jel_level2": "B0",
+      "papers": 2
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "C",
+      "jel_level2": "C6",
+      "papers": 2
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "D",
+      "jel_level2": "D9",
+      "papers": 2
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "E",
+      "jel_level2": "E6",
+      "papers": 2
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "F",
+      "jel_level2": "F4",
+      "papers": 2
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "F",
+      "jel_level2": "F5",
+      "papers": 2
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "H",
+      "jel_level2": "H2",
+      "papers": 2
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "H",
+      "jel_level2": "H5",
+      "papers": 2
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "J",
+      "jel_level2": "J2",
+      "papers": 2
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "L",
+      "jel_level2": "L4",
+      "papers": 2
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "O",
+      "jel_level2": "O4",
+      "papers": 2
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "Q",
+      "jel_level2": "Q1",
+      "papers": 2
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "R",
+      "jel_level2": "R2",
+      "papers": 2
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "R",
+      "jel_level2": "R4",
+      "papers": 2
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "A",
+      "jel_level2": "A2",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "B",
+      "jel_level2": "B2",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "B",
+      "jel_level2": "B3",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "C",
+      "jel_level2": "C2",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "D",
+      "jel_level2": "D6",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "D",
+      "jel_level2": "D8",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "E",
+      "jel_level2": "E2",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "F",
+      "jel_level2": "F1",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "F",
+      "jel_level2": "F3",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "F",
+      "jel_level2": "F6",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "G",
+      "jel_level2": "G3",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "H",
+      "jel_level2": "H4",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "H",
+      "jel_level2": "H8",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "I",
+      "jel_level2": "I3",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "K",
+      "jel_level2": "K1",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "K",
+      "jel_level2": "K2",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "L",
+      "jel_level2": "L2",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "L",
+      "jel_level2": "L8",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "L",
+      "jel_level2": "L9",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "M",
+      "jel_level2": "M4",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "N",
+      "jel_level2": "N0",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "N",
+      "jel_level2": "N6",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "N",
+      "jel_level2": "N9",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "Q",
+      "jel_level2": "Q3",
+      "papers": 1
+    },
+    {
+      "edition_id": "afse-2026",
+      "jel_letter": "R",
+      "jel_level2": "R5",
+      "papers": 1
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "session_efddbb2f36de63456175",
+      "name": "AFC – Histoire de la pensée économique",
+      "starts_at": "11:00",
+      "room": "207",
+      "papers": 4
+    },
+    {
+      "session_id": "session_fcb5653d739bed3c38c1",
+      "name": "Carbon Markets and Climate Finance",
+      "starts_at": "11:00",
+      "room": "105",
+      "papers": 3
+    },
+    {
+      "session_id": "session_4fcdfbb81d29a24d2fc1",
+      "name": "ASFEE / CES Économie expérimentale & Santé",
+      "starts_at": "11:00",
+      "room": "208",
+      "papers": 3
+    },
+    {
+      "session_id": "session_a371af38fd60047a8da0",
+      "name": "AEE – Économie de l'énergie (I)",
+      "starts_at": "11:00",
+      "room": "109",
+      "papers": 3
+    },
+    {
+      "session_id": "session_a6d845b730fe5c2e73d7",
+      "name": "Biodiversity, Planetary Boundaries and Land Use",
+      "starts_at": "11:00",
+      "room": "206",
+      "papers": 4
+    },
+    {
+      "session_id": "session_ec33fec6eefeccac2d76",
+      "name": "Hiring Discrimination: Experiments and Evidence",
+      "starts_at": "11:00",
+      "room": "205",
+      "papers": 4
+    },
+    {
+      "session_id": "session_4540d1c7a9998b96ded2",
+      "name": "Economic History and Long-Run Growth",
+      "starts_at": "11:00",
+      "room": "108",
+      "papers": 3
+    },
+    {
+      "session_id": "session_54096401e8f30649b58a",
+      "name": "AFREN – Économie numérique",
+      "starts_at": "16:00",
+      "room": "207",
+      "papers": 4
+    },
+    {
+      "session_id": "session_c82f7b4b11b1f26b7a1c",
+      "name": "International Finance and Trade",
+      "starts_at": "16:00",
+      "room": "105",
+      "papers": 3
+    },
+    {
+      "session_id": "session_d079455de885425e5dd6",
+      "name": "AFEDEV – Économie du développement (I)",
+      "starts_at": "16:00",
+      "room": "206",
+      "papers": 3
+    },
+    {
+      "session_id": "session_088d8f2b62a54fb1a715",
+      "name": "AEE – Économie de l'énergie (II)",
+      "starts_at": "16:00",
+      "room": "208",
+      "papers": 3
+    },
+    {
+      "session_id": "session_fd7a905eb9cef93396af",
+      "name": "Green Finance: Green Bonds and ESG Investing",
+      "starts_at": "16:00",
+      "room": "109",
+      "papers": 3
+    },
+    {
+      "session_id": "session_b8773393ba37a649fe63",
+      "name": "Higher Education, Mobility and Second Chances",
+      "starts_at": "16:00",
+      "room": "108",
+      "papers": 3
+    },
+    {
+      "session_id": "session_11c648f7c5b7fda2cb7c",
+      "name": "Trade Frictions and Cultural Integration",
+      "starts_at": "16:00",
+      "room": "205",
+      "papers": 3
+    },
+    {
+      "session_id": "session_c77d510439250b6a37af",
+      "name": "INFER – Finance internationale (I)",
+      "starts_at": "08:30",
+      "room": "105",
+      "papers": 4
+    },
+    {
+      "session_id": "session_6dcf0a83e728afca6c77",
+      "name": "Gender, Work and Economic Independence",
+      "starts_at": "08:30",
+      "room": "208",
+      "papers": 3
+    },
+    {
+      "session_id": "session_a5ed599774362d617782",
+      "name": "Health Economics: Competition and Access",
+      "starts_at": "08:30",
+      "room": "108",
+      "papers": 3
+    },
+    {
+      "session_id": "session_51b41173f4d8df3e8a89",
+      "name": "Urban Economics Housing and Urbanization",
+      "starts_at": "08:30",
+      "room": "206",
+      "papers": 4
+    },
+    {
+      "session_id": "session_6af92da30f0ab3e96613",
+      "name": "Financial Markets: Asset Pricing and Risk",
+      "starts_at": "08:30",
+      "room": "109",
+      "papers": 4
+    },
+    {
+      "session_id": "session_60f74878680659ef3240",
+      "name": "AFED : Antitrust and Law & Econ",
+      "starts_at": "08:30",
+      "room": "207",
+      "papers": 4
+    },
+    {
+      "session_id": "session_ff23116ab68b20f079a0",
+      "name": "Digital Economy Innovation and Technology",
+      "starts_at": "08:30",
+      "room": "205",
+      "papers": 2
+    },
+    {
+      "session_id": "session_2b6727d54bb7aee130d1",
+      "name": "FAERE – Économie de l'environnement (I)",
+      "starts_at": "16:00",
+      "room": "105",
+      "papers": 4
+    },
+    {
+      "session_id": "session_05669be833f376041ad6",
+      "name": "Political Economy and Electoral Politics",
+      "starts_at": "16:00",
+      "room": "Agora",
+      "papers": 4
+    },
+    {
+      "session_id": "session_bb835408035978a49b47",
+      "name": "AFEDEV – Économie du développement (II)",
+      "starts_at": "16:00",
+      "room": "108",
+      "papers": 4
+    },
+    {
+      "session_id": "session_e80e0072c00297ea8bb6",
+      "name": "Environmental Regulation and Transport",
+      "starts_at": "16:00",
+      "room": "206",
+      "papers": 3
+    },
+    {
+      "session_id": "session_6c56e53090689294fd00",
+      "name": "Systemic Risk and Financial Contagion",
+      "starts_at": "16:00",
+      "room": "205",
+      "papers": 3
+    },
+    {
+      "session_id": "session_7e20bb110d781cc1506a",
+      "name": "Wages, Inequality and Skill Premium",
+      "starts_at": "16:00",
+      "room": "208",
+      "papers": 3
+    },
+    {
+      "session_id": "session_aed2c9fbfa0cfb4e591d",
+      "name": "Public Economics Taxation and Economic Theory",
+      "starts_at": "16:00",
+      "room": "109",
+      "papers": 3
+    },
+    {
+      "session_id": "session_31641b5328a8df5b0b25",
+      "name": "INFER – Finance internationale (II)",
+      "starts_at": "16:00",
+      "room": "207",
+      "papers": 3
+    },
+    {
+      "session_id": "session_adfd0d6432da9c9b3931",
+      "name": "FAERE – Économie de l'environnement (II)",
+      "starts_at": "09:00",
+      "room": "108",
+      "papers": 4
+    },
+    {
+      "session_id": "session_9373c75637349054c62e",
+      "name": "FASES",
+      "starts_at": "09:00",
+      "room": "109",
+      "papers": 4
+    },
+    {
+      "session_id": "session_887305df9d17b39aebcc",
+      "name": "GdRE – Monnaie, Banque, Finance (I)",
+      "starts_at": "09:00",
+      "room": "105",
+      "papers": 3
+    },
+    {
+      "session_id": "session_ac6ff216401c3ab2a185",
+      "name": "Air Quality, Wildfires and Health Externalities",
+      "starts_at": "09:00",
+      "room": "206",
+      "papers": 3
+    },
+    {
+      "session_id": "session_8249d3e4dec6eddaeff6",
+      "name": "Banking, Monetary Policy and Inflation",
+      "starts_at": "09:00",
+      "room": "208",
+      "papers": 2
+    },
+    {
+      "session_id": "session_58fa5167d72e21b7a7fe",
+      "name": "Health, Aging and Wellbeing",
+      "starts_at": "09:00",
+      "room": "205",
+      "papers": 3
+    },
+    {
+      "session_id": "session_7f90a242ec81424d64cb",
+      "name": "Institutions, Growth and Behavior",
+      "starts_at": "09:00",
+      "room": "207",
+      "papers": 3
+    },
+    {
+      "session_id": "session_d8ba0aaf795b7a8f4f37",
+      "name": "AEE – Économie de l'énergie (III)",
+      "starts_at": "13:30",
+      "room": "208",
+      "papers": 4
+    },
+    {
+      "session_id": "session_ffd72f9773666ec6a45b",
+      "name": "Public Procurement and Public Choice",
+      "starts_at": "13:30",
+      "room": "109",
+      "papers": 4
+    },
+    {
+      "session_id": "session_cbe9024050309b258441",
+      "name": "GdRE – Monnaie, Banque, Finance (II)",
+      "starts_at": "13:30",
+      "room": "206",
+      "papers": 3
+    },
+    {
+      "session_id": "session_8aec7c331e5dbd346199",
+      "name": "Energy Transition",
+      "starts_at": "13:30",
+      "room": "207",
+      "papers": 4
+    },
+    {
+      "session_id": "session_b5411fcf06b0ada5a393",
+      "name": "Macroeconomics: Communication Uncertainty and Convergence",
+      "starts_at": "13:30",
+      "room": "105",
+      "papers": 3
+    },
+    {
+      "session_id": "session_efb01d72bc118e019db3",
+      "name": "Behavioral and Experimental Economics",
+      "starts_at": "13:30",
+      "room": "108",
+      "papers": 3
+    },
+    {
+      "session_id": "session_17b663d03a30dd377d25",
+      "name": "Motherhood, Family Economics and Social Norms",
+      "starts_at": "13:30",
+      "room": "205",
+      "papers": 3
+    },
+    {
+      "session_id": "session_149bc4381aee9a848c40",
+      "name": "Electoral Redistricting Housing and Fiscal Policy",
+      "starts_at": "15:30",
+      "room": "205",
+      "papers": 4
+    },
+    {
+      "session_id": "session_e2010849f73fb880ae49",
+      "name": "ASRDLF – Économie régionale et urbaine",
+      "starts_at": "15:30",
+      "room": "105",
+      "papers": 3
+    },
+    {
+      "session_id": "session_a1640c65833688f84643",
+      "name": "FAERE – Économie de l'environnement (III)",
+      "starts_at": "15:30",
+      "room": "206",
+      "papers": 3
+    },
+    {
+      "session_id": "session_d506ecbbe6cc1d1422a8",
+      "name": "Climate, Financial Stability and Land Use Regulation",
+      "starts_at": "15:30",
+      "room": "109",
+      "papers": 3
+    },
+    {
+      "session_id": "session_62826fd20ef80f52e8d4",
+      "name": "Macroeconomic Shocks, Climate and Resource Risk",
+      "starts_at": "15:30",
+      "room": "208",
+      "papers": 4
+    },
+    {
+      "session_id": "session_dfeb2dbd1e8dd8bd16db",
+      "name": "Development, Migration and Informality",
+      "starts_at": "15:30",
+      "room": "108",
+      "papers": 3
+    },
+    {
+      "session_id": "session_1716ff4267e374c6d19a",
+      "name": "Job Search and Employment",
+      "starts_at": "15:30",
+      "room": "207",
+      "papers": 3
+    }
+  ]
+}

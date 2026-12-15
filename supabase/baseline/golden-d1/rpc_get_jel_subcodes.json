@@ -1,0 +1,50 @@
+[
+  {
+    "code": "E5",
+    "description": null,
+    "papers": 771,
+    "conferences": 49
+  },
+  {
+    "code": "E3",
+    "description": null,
+    "papers": 598,
+    "conferences": 39
+  },
+  {
+    "code": "E6",
+    "description": null,
+    "papers": 204,
+    "conferences": 39
+  },
+  {
+    "code": "E2",
+    "description": null,
+    "papers": 165,
+    "conferences": 29
+  },
+  {
+    "code": "E4",
+    "description": null,
+    "papers": 118,
+    "conferences": 38
+  },
+  {
+    "code": "E7",
+    "description": null,
+    "papers": 87,
+    "conferences": 21
+  },
+  {
+    "code": "E1",
+    "description": null,
+    "papers": 82,
+    "conferences": 16
+  },
+  {
+    "code": "E0",
+    "description": null,
+    "papers": 58,
+    "conferences": 19
+  }
+]

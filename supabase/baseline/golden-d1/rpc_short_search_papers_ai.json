@@ -1,0 +1,1178 @@
+[
+  {
+    "paper_id": "paper_9acb6017b88d471b6240",
+    "title": "A Cryptographic Cookbook for Mechanism Designers",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Cryptography as a Market and Mechanism Design Tool",
+    "authors": "Jiasun Li; Aviv Yaish; Fan Zhang",
+    "institutions": "George Mason University; Yale University",
+    "institution_ids": [
+      "ror_02jqj7156",
+      "ror_03v76x132"
+    ],
+    "jel_codes": [
+      "D47"
+    ],
+    "total": 3824,
+    "authors_detail": [
+      {
+        "name": "Jiasun Li",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_02jqj7156",
+            "name": "George Mason University",
+            "slug": "george-mason-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Aviv Yaish",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_03v76x132",
+            "name": "Yale University",
+            "slug": "yale-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Fan Zhang",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_03v76x132",
+            "name": "Yale University",
+            "slug": "yale-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_02jqj7156": "george-mason-university",
+      "ror_03v76x132": "yale-university"
+    }
+  },
+  {
+    "paper_id": "paper_0c0829d2cc9e5112a6c8",
+    "title": "A Dark Side to Experience? Firm Age and Uncertainty",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Bureaucrats and the Bottom Line",
+    "authors": "Jim Goldman; Pablo Slutzky; Stefan Zeume",
+    "institutions": "McGill University; Temple University; University of Illinois Urbana-Champaign",
+    "institution_ids": [
+      "ror_00kx1jb78",
+      "ror_01pxwe438",
+      "ror_047426m28"
+    ],
+    "jel_codes": [
+      "M19"
+    ],
+    "total": 3824,
+    "authors_detail": [
+      {
+        "name": "Jim Goldman",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_01pxwe438",
+            "name": "McGill University",
+            "slug": "mcgill-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Pablo Slutzky",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_00kx1jb78",
+            "name": "Temple University",
+            "slug": "temple-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Stefan Zeume",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_047426m28",
+            "name": "University of Illinois Urbana-Champaign",
+            "slug": "university-of-illinois-urbana-champaign"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_00kx1jb78": "temple-university",
+      "ror_01pxwe438": "mcgill-university",
+      "ror_047426m28": "university-of-illinois-urbana-champaign"
+    }
+  },
+  {
+    "paper_id": "paper_4ed4c30515fcc3bafc30",
+    "title": "A Dynamic Model of the Economic Returns to Adolescent Social Skills",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Child Development",
+    "authors": "Zach Weingarten; Jere Behrman; Andrew Postlewaite",
+    "institutions": "University of Pennsylvania; Yale University",
+    "institution_ids": [
+      "ror_00b30xv10",
+      "ror_03v76x132"
+    ],
+    "jel_codes": [
+      "I26"
+    ],
+    "total": 3824,
+    "authors_detail": [
+      {
+        "name": "Zach Weingarten",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_03v76x132",
+            "name": "Yale University",
+            "slug": "yale-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Jere Behrman",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_00b30xv10",
+            "name": "University of Pennsylvania",
+            "slug": "university-of-pennsylvania"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Andrew Postlewaite",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_00b30xv10",
+            "name": "University of Pennsylvania",
+            "slug": "university-of-pennsylvania"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_00b30xv10": "university-of-pennsylvania",
+      "ror_03v76x132": "yale-university"
+    }
+  },
+  {
+    "paper_id": "paper_fc568d19197eaef048fa",
+    "title": "A Financial Brain Scan of the LLM",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Factor Models, Machine Learning, and Asset Pricing",
+    "authors": "Antoine Didisheim; Hui Chen; Mo Pourmohammadi; Luciano Somoza; Hanqing Tian",
+    "institutions": "ESSEC Business School; Massachusetts Institute of Technology; The University of Melbourne; Yale University",
+    "institution_ids": [
+      "ror_01ej9dk98",
+      "ror_03v76x132",
+      "ror_042nb2s44",
+      "ror_04be2h179"
+    ],
+    "jel_codes": [
+      "G12"
+    ],
+    "total": 3824,
+    "authors_detail": [
+      {
+        "name": "Antoine Didisheim",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_01ej9dk98",
+            "name": "The University of Melbourne",
+            "slug": "the-university-of-melbourne"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Hui Chen",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_042nb2s44",
+            "name": "Massachusetts Institute of Technology",
+            "slug": "massachusetts-institute-of-technology"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Mo Pourmohammadi",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_03v76x132",
+            "name": "Yale University",
+            "slug": "yale-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Luciano Somoza",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_04be2h179",
+            "name": "ESSEC Business School",
+            "slug": "essec-business-school"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Hanqing Tian",
+        "position": 5,
+        "institutions": [
+          {
+            "id": "ror_01ej9dk98",
+            "name": "The University of Melbourne",
+            "slug": "the-university-of-melbourne"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_01ej9dk98": "the-university-of-melbourne",
+      "ror_03v76x132": "yale-university",
+      "ror_042nb2s44": "massachusetts-institute-of-technology",
+      "ror_04be2h179": "essec-business-school"
+    }
+  },
+  {
+    "paper_id": "paper_028f23994c770faf7e8a",
+    "title": "A Geopolitical Shock to Bank Assets and Monetary Policy Transmission",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Monetary Policy Transmission Through Banks and Markets",
+    "authors": "Falko Fecht; Stefan Greppmair; Björn Imbierowicz",
+    "institutions": "Deutsche Bundesbank",
+    "institution_ids": [
+      "ror_03jvfq589"
+    ],
+    "jel_codes": [
+      "E52"
+    ],
+    "total": 3824,
+    "authors_detail": [
+      {
+        "name": "Falko Fecht",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_03jvfq589",
+            "name": "Deutsche Bundesbank",
+            "slug": "deutsche-bundesbank"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Stefan Greppmair",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_03jvfq589",
+            "name": "Deutsche Bundesbank",
+            "slug": "deutsche-bundesbank"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Björn Imbierowicz",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_03jvfq589",
+            "name": "Deutsche Bundesbank",
+            "slug": "deutsche-bundesbank"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_03jvfq589": "deutsche-bundesbank"
+    }
+  },
+  {
+    "paper_id": "paper_aa82530dfa4837151f67",
+    "title": "A Leopard in the Hand is Worth Two in the Bush: Measuring the Real Economic Value of European Support for Ukraine",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Wartime Economics",
+    "authors": "Anastassia Fedyk; Thomas Rowley; Daniel Gros; Giorgio Presidente",
+    "institutions": "Bocconi University; University of California, Berkeley",
+    "institution_ids": [
+      "ror_01an7q238",
+      "ror_05crjpb27"
+    ],
+    "jel_codes": [
+      "F51"
+    ],
+    "total": 3824,
+    "authors_detail": [
+      {
+        "name": "Anastassia Fedyk",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_01an7q238",
+            "name": "University of California, Berkeley",
+            "slug": "university-of-california-berkeley"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Thomas Rowley",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_05crjpb27",
+            "name": "Bocconi University",
+            "slug": "bocconi-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Daniel Gros",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_05crjpb27",
+            "name": "Bocconi University",
+            "slug": "bocconi-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Giorgio Presidente",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_05crjpb27",
+            "name": "Bocconi University",
+            "slug": "bocconi-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_01an7q238": "university-of-california-berkeley",
+      "ror_05crjpb27": "bocconi-university"
+    }
+  },
+  {
+    "paper_id": "paper_939e22b5d84f149141f9",
+    "title": "A Necessary Lie: Conflict of Interest in Investor-Paid Ratings",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "AFA PhD Student Poster Session",
+    "authors": "Filipp Prokopev",
+    "institutions": "University of Michigan",
+    "institution_ids": [
+      "ror_00jmfr291"
+    ],
+    "jel_codes": [
+      "G24"
+    ],
+    "total": 3824,
+    "authors_detail": [
+      {
+        "name": "Filipp Prokopev",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_00jmfr291",
+            "name": "University of Michigan",
+            "slug": "university-of-michigan"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_00jmfr291": "university-of-michigan"
+    }
+  },
+  {
+    "paper_id": "paper_2289e9216f66687f134e",
+    "title": "A New Model of Trend Inflation Using Disaggregates, Survey Expectations, and Uncertainty",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "AEA Poster Session",
+    "authors": "Saeed Zaman; Ellis Tallman",
+    "institutions": "Federal Reserve Bank of Cleveland",
+    "institution_ids": [
+      "ror_01wxdvj03"
+    ],
+    "jel_codes": [
+      "E31"
+    ],
+    "total": 3824,
+    "authors_detail": [
+      {
+        "name": "Saeed Zaman",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_01wxdvj03",
+            "name": "Federal Reserve Bank of Cleveland",
+            "slug": "federal-reserve-bank-of-cleveland"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Ellis Tallman",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_01wxdvj03",
+            "name": "Federal Reserve Bank of Cleveland",
+            "slug": "federal-reserve-bank-of-cleveland"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_01wxdvj03": "federal-reserve-bank-of-cleveland"
+    }
+  },
+  {
+    "paper_id": "paper_0e0e7bbee0943708e073",
+    "title": "A Socio-Spatial Analysis of Peri-Urban Transformation in Chennai, India.",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Institutions and Development (AFEE-URPE Joint)",
+    "authors": "Kishorekumar Suryaprakash​",
+    "institutions": "Bucknell University",
+    "institution_ids": [
+      "ror_00fc1qt65"
+    ],
+    "jel_codes": [
+      "R14"
+    ],
+    "total": 3824,
+    "authors_detail": [
+      {
+        "name": "Kishorekumar Suryaprakash​",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_00fc1qt65",
+            "name": "Bucknell University",
+            "slug": "bucknell-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_00fc1qt65": "bucknell-university"
+    }
+  },
+  {
+    "paper_id": "paper_380bb720909caf2ed1fc",
+    "title": "AI Adoption and Productivity in Healthcare",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Frontiers of Artificial Intelligence in Health",
+    "authors": "Erkmen Aslim; Manuel Hoffmann; Haonan Yin",
+    "institutions": "University of California, Irvine; University of Vermont",
+    "institution_ids": [
+      "ror_0155zta11",
+      "ror_04gyf1771"
+    ],
+    "jel_codes": [
+      "I11"
+    ],
+    "total": 3824,
+    "authors_detail": [
+      {
+        "name": "Erkmen Aslim",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_0155zta11",
+            "name": "University of Vermont",
+            "slug": "university-of-vermont"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Manuel Hoffmann",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_04gyf1771",
+            "name": "University of California, Irvine",
+            "slug": "university-of-california-irvine"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Haonan Yin",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_04gyf1771",
+            "name": "University of California, Irvine",
+            "slug": "university-of-california-irvine"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_0155zta11": "university-of-vermont",
+      "ror_04gyf1771": "university-of-california-irvine"
+    }
+  },
+  {
+    "paper_id": "paper_3a35949a8782f7660d7b",
+    "title": "AI Adoption, Hospital Throughput, and Employment",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Frontiers of Artificial Intelligence in Health",
+    "authors": "Daniel Arnold; Jonathan Cantor; Christopher Whaley",
+    "institutions": "Brown University; RAND Corporation",
+    "institution_ids": [
+      "ror_00f2z7n96",
+      "ror_05gq02987"
+    ],
+    "jel_codes": [
+      "I11"
+    ],
+    "total": 3824,
+    "authors_detail": [
+      {
+        "name": "Daniel Arnold",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_05gq02987",
+            "name": "Brown University",
+            "slug": "brown-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Jonathan Cantor",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_00f2z7n96",
+            "name": "RAND Corporation",
+            "slug": "rand-corporation"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Christopher Whaley",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_05gq02987",
+            "name": "Brown University",
+            "slug": "brown-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_00f2z7n96": "rand-corporation",
+      "ror_05gq02987": "brown-university"
+    }
+  },
+  {
+    "paper_id": "paper_f060e53f079818d658bf",
+    "title": "AI Adoption, Incentives, and Firm Value in General Equilibrium",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "AI in Corporate Finance",
+    "authors": "Gilles Chemla; Vincent Tena",
+    "institutions": "Imperial College London; Université Paris Dauphine-PSL",
+    "institution_ids": [
+      "ror_041kmwe10",
+      "ror_052bz7812"
+    ],
+    "jel_codes": [
+      "G32"
+    ],
+    "total": 3824,
+    "authors_detail": [
+      {
+        "name": "Gilles Chemla",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_041kmwe10",
+            "name": "Imperial College London",
+            "slug": "imperial-college-london"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Vincent Tena",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_052bz7812",
+            "name": "Université Paris Dauphine-PSL",
+            "slug": "universite-paris-dauphine-psl"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_041kmwe10": "imperial-college-london",
+      "ror_052bz7812": "universite-paris-dauphine-psl"
+    }
+  },
+  {
+    "paper_id": "paper_0a51c147549bd9ad1b44",
+    "title": "AI Against Anxiety: Efficacy, Mechanisms, and Demand for Voice-Based AI Therapy",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Frontiers of Artificial Intelligence in Health",
+    "authors": "Nicolas Roever; Bennet Feld",
+    "institutions": "London School of Economics and Political Science; University of Cologne",
+    "institution_ids": [
+      "ror_0090zs177",
+      "ror_00rcxh774"
+    ],
+    "jel_codes": [
+      "I11"
+    ],
+    "total": 3824,
+    "authors_detail": [
+      {
+        "name": "Nicolas Roever",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_00rcxh774",
+            "name": "University of Cologne",
+            "slug": "university-of-cologne"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Bennet Feld",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_0090zs177",
+            "name": "London School of Economics and Political Science",
+            "slug": "london-school-of-economics-and-political-science"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_0090zs177": "london-school-of-economics-and-political-science",
+      "ror_00rcxh774": "university-of-cologne"
+    }
+  },
+  {
+    "paper_id": "paper_3f980e32a205257532bd",
+    "title": "AI Exposure and Housing Markets",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Housing in a Technologically Evolving World",
+    "authors": "Cayman Seagraves; Stace Sirmans",
+    "institutions": "Auburn University; University of Tulsa",
+    "institution_ids": [
+      "ror_02v80fc35",
+      "ror_04wn28048"
+    ],
+    "jel_codes": [
+      "R31"
+    ],
+    "total": 3824,
+    "authors_detail": [
+      {
+        "name": "Cayman Seagraves",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_04wn28048",
+            "name": "University of Tulsa",
+            "slug": "university-of-tulsa"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Stace Sirmans",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_02v80fc35",
+            "name": "Auburn University",
+            "slug": "auburn-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_02v80fc35": "auburn-university",
+      "ror_04wn28048": "university-of-tulsa"
+    }
+  },
+  {
+    "paper_id": "paper_3cb52d8071af881e9512",
+    "title": "AI Exposure and the Future of Work: Tasks, Skill Demand, and Implications for Hispanic Workers",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "AI, Labor Markets, and Inequality",
+    "authors": "Michael Horrigan; Erik Vasilauskas; Alfonso Flores-Lagunes",
+    "institutions": "W.E. Upjohn Institute for Employment Research",
+    "institution_ids": [
+      "ror_00kqye711"
+    ],
+    "jel_codes": [
+      "J23"
+    ],
+    "total": 3824,
+    "authors_detail": [
+      {
+        "name": "Michael Horrigan",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_00kqye711",
+            "name": "W.E. Upjohn Institute for Employment Research",
+            "slug": "w-e-upjohn-institute-for-employment-research"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Erik Vasilauskas",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_00kqye711",
+            "name": "W.E. Upjohn Institute for Employment Research",
+            "slug": "w-e-upjohn-institute-for-employment-research"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Alfonso Flores-Lagunes",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_00kqye711",
+            "name": "W.E. Upjohn Institute for Employment Research",
+            "slug": "w-e-upjohn-institute-for-employment-research"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_00kqye711": "w-e-upjohn-institute-for-employment-research"
+    }
+  },
+  {
+    "paper_id": "paper_eb9cb618254c1faa38c7",
+    "title": "AI Exposure, Financing Frictions, and Long-Term Labor Commitments: Evidence from Green Card Sponsorships",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "AFA PhD Student Poster Session",
+    "authors": "Zixuan(Shawn) Sun",
+    "institutions": "Georgia State University",
+    "institution_ids": [
+      "ror_03qt6ba18"
+    ],
+    "jel_codes": [
+      "J61"
+    ],
+    "total": 3824,
+    "authors_detail": [
+      {
+        "name": "Zixuan(Shawn) Sun",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_03qt6ba18",
+            "name": "Georgia State University",
+            "slug": "georgia-state-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_03qt6ba18": "georgia-state-university"
+    }
+  },
+  {
+    "paper_id": "paper_8396d4442d7106fca208",
+    "title": "AI Financial Advice: Supply, Demand, and Life Cycle Implications",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Household Finance in the Age of Private Markets and AI",
+    "authors": "Taha Choukhmane; Tim de Silva; Weidong Lin; Matthew Akuzawa",
+    "institutions": "Massachusetts Institute of Technology",
+    "institution_ids": [
+      "ror_042nb2s44"
+    ],
+    "jel_codes": [
+      "G51"
+    ],
+    "total": 3824,
+    "authors_detail": [
+      {
+        "name": "Taha Choukhmane",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_042nb2s44",
+            "name": "Massachusetts Institute of Technology",
+            "slug": "massachusetts-institute-of-technology"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Tim de Silva",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_042nb2s44",
+            "name": "Massachusetts Institute of Technology",
+            "slug": "massachusetts-institute-of-technology"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Weidong Lin",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_042nb2s44",
+            "name": "Massachusetts Institute of Technology",
+            "slug": "massachusetts-institute-of-technology"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Matthew Akuzawa",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_042nb2s44",
+            "name": "Massachusetts Institute of Technology",
+            "slug": "massachusetts-institute-of-technology"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_042nb2s44": "massachusetts-institute-of-technology"
+    }
+  },
+  {
+    "paper_id": "paper_9119126cf441e61b93a8",
+    "title": "AI Meets Fiscal Policy: Mapping Government Spending Actions Across 62 Countries",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Advances on the Macro Impact of Government Spending",
+    "authors": "Shuvam Das; Davide Furceri; Nikhil Patel; Adrian Peralta",
+    "institutions": "International Monetary Fund",
+    "institution_ids": [
+      "ror_05m4rmw09"
+    ],
+    "jel_codes": [
+      "H50"
+    ],
+    "total": 3824,
+    "authors_detail": [
+      {
+        "name": "Shuvam Das",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_05m4rmw09",
+            "name": "International Monetary Fund",
+            "slug": "international-monetary-fund"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Davide Furceri",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_05m4rmw09",
+            "name": "International Monetary Fund",
+            "slug": "international-monetary-fund"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Nikhil Patel",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_05m4rmw09",
+            "name": "International Monetary Fund",
+            "slug": "international-monetary-fund"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Adrian Peralta",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_05m4rmw09",
+            "name": "International Monetary Fund",
+            "slug": "international-monetary-fund"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_05m4rmw09": "international-monetary-fund"
+    }
+  },
+  {
+    "paper_id": "paper_d9356eca1fda4563ec74",
+    "title": "AI Progress and Skills: A Quantitative Task-Based Theory of LLM Automation",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "GenAI and the Workforce: Quantifying Capabilities, Adoption, and Effects",
+    "authors": "Danial Lashkari; Omeed Maghzian; Matthias Mertens; Christina Qiu; Neil Thompson",
+    "institutions": "London School of Economics and Political Science; MIT FutureTech; Yale University",
+    "institution_ids": [
+      "inst_0fe010814fc0b16f8a39",
+      "ror_0090zs177",
+      "ror_03v76x132"
+    ],
+    "jel_codes": [
+      "J24"
+    ],
+    "total": 3824,
+    "authors_detail": [
+      {
+        "name": "Danial Lashkari",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_0090zs177",
+            "name": "London School of Economics and Political Science",
+            "slug": "london-school-of-economics-and-political-science"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Omeed Maghzian",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "inst_0fe010814fc0b16f8a39",
+            "name": "MIT FutureTech",
+            "slug": "mit-futuretech"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Matthias Mertens",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "inst_0fe010814fc0b16f8a39",
+            "name": "MIT FutureTech",
+            "slug": "mit-futuretech"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Christina Qiu",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_03v76x132",
+            "name": "Yale University",
+            "slug": "yale-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Neil Thompson",
+        "position": 5,
+        "institutions": [
+          {
+            "id": "inst_0fe010814fc0b16f8a39",
+            "name": "MIT FutureTech",
+            "slug": "mit-futuretech"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "inst_0fe010814fc0b16f8a39": "mit-futuretech",
+      "ror_0090zs177": "london-school-of-economics-and-political-science",
+      "ror_03v76x132": "yale-university"
+    }
+  },
+  {
+    "paper_id": "paper_ebf8317642b9a38f7fa2",
+    "title": "AI Ripples",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Production Heterogeneity in Macroeconomics",
+    "authors": "Vasco Carvalho; Matias Covarrubias; Galo Nuño",
+    "institutions": "Bank of Spain; University of Cambridge",
+    "institution_ids": [
+      "ror_013meh722",
+      "ror_02f26yq04"
+    ],
+    "jel_codes": [
+      "E23"
+    ],
+    "total": 3824,
+    "authors_detail": [
+      {
+        "name": "Vasco Carvalho",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_013meh722",
+            "name": "University of Cambridge",
+            "slug": "university-of-cambridge"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Matias Covarrubias",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_02f26yq04",
+            "name": "Bank of Spain",
+            "slug": "bank-of-spain"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Galo Nuño",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_02f26yq04",
+            "name": "Bank of Spain",
+            "slug": "bank-of-spain"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_013meh722": "university-of-cambridge",
+      "ror_02f26yq04": "bank-of-spain"
+    }
+  }
+]

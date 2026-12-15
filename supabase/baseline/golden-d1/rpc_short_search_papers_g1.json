@@ -1,0 +1,52 @@
+[
+  {
+    "paper_id": "paper_508b811da3557c891a35",
+    "title": "Forecasting and Portfolio Allocation to G10 Exchange Traded Funds (ETFs) using Recurrent Neural Networks (RNNs) Chapter II",
+    "edition_id": "weai-2026",
+    "series_id": "weai",
+    "series_name": "Western Economics Association International Annual Conference",
+    "year": 2026,
+    "session_name": "[V02] APPLIED RESEARCH: FINANCIAL MARKET, GOVERNMENT POLICY, AND GROWTH",
+    "authors": "Roman Maranets",
+    "institutions": null,
+    "institution_ids": [],
+    "jel_codes": [
+      "G17"
+    ],
+    "total": 2,
+    "authors_detail": [
+      {
+        "name": "Roman Maranets",
+        "position": 1,
+        "institutions": [],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {}
+  },
+  {
+    "paper_id": "paper_f04654cf7dae6fa2d5b6",
+    "title": "Forecasting and Portfolio Allocation to G10 Exchange Traded Funds (ETFs) using Recurrent Neural Networks (RNNs) Chapter II",
+    "edition_id": "weai-2026",
+    "series_id": "weai",
+    "series_name": "Western Economics Association International Annual Conference",
+    "year": 2026,
+    "session_name": "[V07] PORTFOLIO MANAGEMENT",
+    "authors": "Roman Maranets",
+    "institutions": null,
+    "institution_ids": [],
+    "jel_codes": [
+      "G17"
+    ],
+    "total": 2,
+    "authors_detail": [
+      {
+        "name": "Roman Maranets",
+        "position": 1,
+        "institutions": [],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {}
+  }
+]

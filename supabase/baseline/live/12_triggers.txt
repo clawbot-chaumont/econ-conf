@@ -1,0 +1,19 @@
+table_name	tgname	definition	tgenabled
+affiliation_match	affiliation_match_no_delete	CREATE TRIGGER affiliation_match_no_delete BEFORE DELETE ON public.affiliation_match FOR EACH ROW EXECUTE FUNCTION reject_mutation()	O
+affiliation_match	affiliation_match_no_update	CREATE TRIGGER affiliation_match_no_update BEFORE UPDATE ON public.affiliation_match FOR EACH ROW EXECUTE FUNCTION reject_mutation()	O
+edition	edition_audit	CREATE TRIGGER edition_audit AFTER UPDATE ON public.edition FOR EACH ROW EXECUTE FUNCTION audit_change()	O
+extraction_run	extraction_run_no_delete	CREATE TRIGGER extraction_run_no_delete BEFORE DELETE ON public.extraction_run FOR EACH ROW EXECUTE FUNCTION reject_mutation()	O
+extraction_run	extraction_run_no_update	CREATE TRIGGER extraction_run_no_update BEFORE UPDATE ON public.extraction_run FOR EACH ROW EXECUTE FUNCTION reject_mutation()	O
+institution	institution_audit	CREATE TRIGGER institution_audit AFTER UPDATE ON public.institution FOR EACH ROW EXECUTE FUNCTION audit_change()	O
+institution_alias	institution_alias_audit	CREATE TRIGGER institution_alias_audit AFTER INSERT OR DELETE OR UPDATE ON public.institution_alias FOR EACH ROW EXECUTE FUNCTION audit_change()	O
+paper	paper_no_delete	CREATE TRIGGER paper_no_delete BEFORE DELETE ON public.paper FOR EACH ROW EXECUTE FUNCTION reject_mutation()	O
+paper	paper_no_update	CREATE TRIGGER paper_no_update BEFORE UPDATE ON public.paper FOR EACH ROW EXECUTE FUNCTION reject_mutation()	O
+paper_author	paper_author_no_delete	CREATE TRIGGER paper_author_no_delete BEFORE DELETE ON public.paper_author FOR EACH ROW EXECUTE FUNCTION reject_mutation()	O
+paper_author	paper_author_no_update	CREATE TRIGGER paper_author_no_update BEFORE UPDATE ON public.paper_author FOR EACH ROW EXECUTE FUNCTION reject_mutation()	O
+paper_jel	paper_jel_no_delete	CREATE TRIGGER paper_jel_no_delete BEFORE DELETE ON public.paper_jel FOR EACH ROW EXECUTE FUNCTION reject_mutation()	O
+paper_jel	paper_jel_no_update	CREATE TRIGGER paper_jel_no_update BEFORE UPDATE ON public.paper_jel FOR EACH ROW EXECUTE FUNCTION reject_mutation()	O
+paper_jel	paper_jel_refresh_analytics	CREATE TRIGGER paper_jel_refresh_analytics AFTER INSERT ON public.paper_jel FOR EACH STATEMENT EXECUTE FUNCTION trg_paper_jel_refresh_analytics()	O
+raw_file	raw_file_no_delete	CREATE TRIGGER raw_file_no_delete BEFORE DELETE ON public.raw_file FOR EACH ROW EXECUTE FUNCTION reject_mutation()	O
+raw_file	raw_file_no_update	CREATE TRIGGER raw_file_no_update BEFORE UPDATE ON public.raw_file FOR EACH ROW EXECUTE FUNCTION reject_mutation()	O
+session	session_no_delete	CREATE TRIGGER session_no_delete BEFORE DELETE ON public.session FOR EACH ROW EXECUTE FUNCTION reject_mutation()	O
+session	session_no_update	CREATE TRIGGER session_no_update BEFORE UPDATE ON public.session FOR EACH ROW EXECUTE FUNCTION reject_mutation()	O

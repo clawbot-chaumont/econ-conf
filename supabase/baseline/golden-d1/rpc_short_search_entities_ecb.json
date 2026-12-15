@@ -1,0 +1,34 @@
+[
+  {
+    "entity_type": "conference",
+    "entity_id": "ecbforum-2026",
+    "label": "ECB Forum on Central Banking 2026",
+    "sublabel": "ECBFORUM",
+    "score": 0.7105263157894737,
+    "aliases": []
+  },
+  {
+    "entity_type": "conference",
+    "entity_id": "ecbarc-2026",
+    "label": "ECB Annual Research Conference 2026",
+    "sublabel": "ECBARC",
+    "score": 0.7,
+    "aliases": []
+  },
+  {
+    "entity_type": "conference",
+    "entity_id": "mprc-2026",
+    "label": "ECB/IMF Macroprudential Policy and Research Conference 2026",
+    "sublabel": "MPRC",
+    "score": 0.59375,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Kellner (ECB)",
+    "label": "Kellner (ECB)",
+    "sublabel": "",
+    "score": 0.1111111111111111,
+    "aliases": []
+  }
+]

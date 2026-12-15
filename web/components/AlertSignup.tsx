@@ -166,7 +166,8 @@ export function AlertSignup({
         signal: controller.signal,
       })
         .then((response) => (response.ok ? response.json() : { suggestions: [] }))
-        .then((data: { suggestions?: { id: string; label: string }[] }) => {
+        .then((raw) => {
+          const data = raw as { suggestions?: { id: string; label: string }[] };
           // Drop a stale response whose query has since been superseded.
           if (seq !== searchSeq.current) return;
           setResults((data.suggestions ?? []).map((row) => ({ id: row.id, name: row.label })));
@@ -206,7 +207,7 @@ export function AlertSignup({
           body: JSON.stringify({ token: manageToken, jel_letters: jelLettersPayload, institution_ids: institutionIds }),
         });
         if (!response.ok) {
-          const body = await response.json().catch(() => ({}));
+          const body = (await response.json().catch(() => ({}))) as { error?: string };
           throw new Error(body.error ?? `Request failed (${response.status})`);
         }
         setStatus({ kind: "ok", message: "Preferences saved." });
@@ -234,7 +235,7 @@ export function AlertSignup({
         }),
       });
       if (!response.ok) {
-        const body = await response.json().catch(() => ({}));
+        const body = (await response.json().catch(() => ({}))) as { error?: string };
         const message =
           body.error === "no_selection"
             ? "Choose at least one JEL field or institution."

@@ -1,0 +1,122 @@
+[
+  {
+    "entity_id": "inst_90fc2dda5a3797371bce",
+    "label": "AI Econometrics",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_e92b0e12f9d0aa38ecbc",
+    "label": "AI For Good Foundation",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_30d86bd1492905199fa9",
+    "label": "AI for Good Foundation and Jožef Stefan Institute",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_e8afe90c32019b525ca9",
+    "label": "AIREF",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_ce68d743b59efa6929e8",
+    "label": "Ai For Alpha",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_0172hvg27",
+    "label": "Aichi University",
+    "sublabel": "Japan",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_00cb9w016",
+    "label": "Ain Shams University",
+    "sublabel": "Egypt",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_03yfe9v83",
+    "label": "Air University",
+    "sublabel": "Pakistan",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_03xxf5v12",
+    "label": "Airbnb (United States)",
+    "sublabel": "United States",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_02ek9wp67",
+    "label": "Aix-Marseille Sciences Economiques",
+    "sublabel": "France",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_035xkbk20",
+    "label": "Aix-Marseille Université",
+    "sublabel": "France",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_028g18b61",
+    "label": "Adelaide University",
+    "sublabel": "Australia",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_04tqhj682",
+    "label": "Agence française de développement",
+    "sublabel": "France",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_f58678818c607b3e5b2c",
+    "label": "Agricultural Research Center, Azerbaijan",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_0176yqn58",
+    "label": "American University in Cairo",
+    "sublabel": "Egypt",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_00w73cg32",
+    "label": "American University of Kuwait",
+    "sublabel": "Kuwait",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_71b5e1ba1dabe815daf1",
+    "label": "Antai College of Economics and Management",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_000y2g343",
+    "label": "Azerbaijan State University of Economics",
+    "sublabel": "Azerbaijan",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_03ht6cj06",
+    "label": "Bahrain Center for Strategic International and Energy Studies",
+    "sublabel": "Bahrain",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_0537dnd74",
+    "label": "Banco Bilbao Vizcaya Argentaria (Spain)",
+    "sublabel": "Spain",
+    "aliases": []
+  }
+]

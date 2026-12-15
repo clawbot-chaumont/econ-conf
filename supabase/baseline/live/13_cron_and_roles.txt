@@ -1,0 +1,7 @@
+kind	name	setting
+role_setting	anon	statement_timeout=8s
+role_setting	anon	idle_in_transaction_session_timeout=10s
+role_setting	anon	pgrst.db_max_rows=1000
+role_setting	authenticated	statement_timeout=8s
+role_setting	authenticated	idle_in_transaction_session_timeout=10s
+role_setting	postgres	search_path="\$user", public, extensions

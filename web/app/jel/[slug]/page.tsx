@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
-import { supabase } from "@/lib/supabase";
+import { repository } from "@/lib/repository";
 import { pct, plural } from "@/lib/format";
 import { createJelNamer, isJelCode, normalizeJel, trimJelDescriptions } from "@/lib/jel";
 import { getJelDescriptions, getDeadlines, getJelBaseline, getJelPaperFacets, getJelInstitutions, getJelPapers } from "@/lib/data";
@@ -126,7 +126,7 @@ export default async function JelPage({
 }) {
   const { slug } = await params;
   const sp = await searchParams;
-  const sb = supabase();
+  const repo = repository();
 
   const resolved = await resolveJelSlug(slug);
   if (!resolved) notFound();
@@ -164,17 +164,17 @@ export default async function JelPage({
       getJelDescriptions(),
       rpcRowsOrThrow<JelSubcodeRow>(
         "get_jel_subcodes",
-        sb.rpc("get_jel_subcodes", { p_code: selected }),
+        repo.rpc("get_jel_subcodes", { p_code: selected }),
       ),
       rpcRowsOrThrow<JelConferenceRow>(
         "get_jel_conferences",
-        sb.rpc("get_jel_conferences", { p_code: selected, p_limit: 100 }),
+        repo.rpc("get_jel_conferences", { p_code: selected, p_limit: 100 })
       ),
       // One call at the larger limit; the top-15 ranking is sliced from it below.
       // Fetching it twice (15 and 500) doubled the heaviest JEL query per load.
       rpcRowsOrThrow<JelInstitutionRow>(
         "get_jel_institutions",
-        sb.rpc("get_jel_institutions", { p_code: selected, p_limit: 500 }),
+        repo.rpc("get_jel_institutions", { p_code: selected, p_limit: 500 }),
       ),
       loadFirstPage(),
       // Every conference + institution with papers in this JEL code (SQL

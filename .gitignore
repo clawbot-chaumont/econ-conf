@@ -38,3 +38,6 @@ web/.env*.local
 supabase/.temp/
 .vercel
 .env*
+
+# Generated static payloads (regenerate with scripts/phase2/generate_static_tables.py + generate_rpc_payloads.ts)
+web/public/payloads/

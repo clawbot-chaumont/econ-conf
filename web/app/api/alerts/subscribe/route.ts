@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { functionsHeaders, functionsUrl, siteUrl } from "@/lib/urls";
+import { fetchApi } from "@/lib/workerApi";
 import { readCappedBody } from "@/lib/routeGuards";
 
 // Same-origin proxy to the `subscribe-alert` Edge Function. The browser may also
@@ -18,7 +19,7 @@ export async function POST(request: Request) {
 
   let response: Response;
   try {
-    response = await fetch(functionsUrl("subscribe-alert"), {
+    response = await fetchApi(functionsUrl("subscribe-alert"), {
       method: "POST",
       headers: {
         ...functionsHeaders(),

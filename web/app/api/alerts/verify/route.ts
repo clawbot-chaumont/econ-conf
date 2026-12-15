@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { functionsUrl, siteUrl } from "@/lib/urls";
+import { fetchApi } from "@/lib/workerApi";
 
 // GET /api/alerts/verify?token=...  →  proxies the `manage-alert` confirm action,
 // which marks the subscriber verified and redirects to
@@ -18,7 +19,7 @@ export async function GET(request: Request) {
 
   let response: Response;
   try {
-    response = await fetch(
+    response = await fetchApi(
       `${functionsUrl("manage-alert")}?action=confirm&token=${encodeURIComponent(token)}`,
       { method: "GET", redirect: "manual" },
     );

@@ -1,0 +1,1394 @@
+[
+  {
+    "paper_id": "paper_631890710155ecb3fd27",
+    "title": "Making Waves: Secondary Markets forAutomobiles under Macro Shocks",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "New Computational Methods for Macroeconomics and IO",
+    "authors": "Dan Cao; Kenneth Gillingham; Fedor Iskhakov; Anders Munk-Nielsen; John Rust",
+    "institutions": "Australian National University; Georgetown University; University of Copenhagen; Yale University",
+    "institution_ids": [
+      "ror_019wvm592",
+      "ror_035b05819",
+      "ror_03v76x132",
+      "ror_05vzafd60"
+    ],
+    "jel_codes": [
+      "E32"
+    ],
+    "total": 80,
+    "authors_detail": [
+      {
+        "name": "Dan Cao",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_05vzafd60",
+            "name": "Georgetown University",
+            "slug": "georgetown-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Kenneth Gillingham",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_03v76x132",
+            "name": "Yale University",
+            "slug": "yale-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Fedor Iskhakov",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_019wvm592",
+            "name": "Australian National University",
+            "slug": "australian-national-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Anders Munk-Nielsen",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_035b05819",
+            "name": "University of Copenhagen",
+            "slug": "university-of-copenhagen"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "John Rust",
+        "position": 5,
+        "institutions": [
+          {
+            "id": "ror_05vzafd60",
+            "name": "Georgetown University",
+            "slug": "georgetown-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_019wvm592": "australian-national-university",
+      "ror_035b05819": "university-of-copenhagen",
+      "ror_03v76x132": "yale-university",
+      "ror_05vzafd60": "georgetown-university"
+    }
+  },
+  {
+    "paper_id": "paper_1a0401d4db2e61394097",
+    "title": "Real and Nominal Sales from Item-Level Transactions Data",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Advances in Economic Measurement",
+    "authors": "Steve Coffey; Leland Crane; Gabriel Ehrlich; Chad Fulton; John Haltiwanger; Ron Jarmin; David Johnson; Tod Johnson; Kelsey O'Flaherty; R. Benjamin Rodriguez; Matthew Shapiro",
+    "institutions": "Circana; Federal Reserve Board of Governors; International Association of Research in Income and Wealth; National Bureau of Economic Research; U.S. Census Bureau (retired); University of Maryland, College Park; University of Michigan",
+    "institution_ids": [
+      "inst_525bd620d1db13a665e7",
+      "inst_79419f8c434675650fc1",
+      "ror_00jmfr291",
+      "ror_00v448643",
+      "ror_01r779962",
+      "ror_047s2c258",
+      "ror_04grmx538"
+    ],
+    "jel_codes": [
+      "E01"
+    ],
+    "total": 80,
+    "authors_detail": [
+      {
+        "name": "Steve Coffey",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "inst_525bd620d1db13a665e7",
+            "name": "Circana",
+            "slug": "circana"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Leland Crane",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_00v448643",
+            "name": "Federal Reserve Board of Governors",
+            "slug": "federal-reserve-board-of-governors"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Gabriel Ehrlich",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_00jmfr291",
+            "name": "University of Michigan",
+            "slug": "university-of-michigan"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Chad Fulton",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_00v448643",
+            "name": "Federal Reserve Board of Governors",
+            "slug": "federal-reserve-board-of-governors"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "John Haltiwanger",
+        "position": 5,
+        "institutions": [
+          {
+            "id": "ror_04grmx538",
+            "name": "National Bureau of Economic Research",
+            "slug": "national-bureau-of-economic-research"
+          },
+          {
+            "id": "ror_047s2c258",
+            "name": "University of Maryland, College Park",
+            "slug": "university-of-maryland-college-park"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Ron Jarmin",
+        "position": 6,
+        "institutions": [
+          {
+            "id": "inst_79419f8c434675650fc1",
+            "name": "U.S. Census Bureau (retired)",
+            "slug": "u-s-census-bureau-retired"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "David Johnson",
+        "position": 7,
+        "institutions": [
+          {
+            "id": "ror_01r779962",
+            "name": "International Association of Research in Income and Wealth",
+            "slug": "international-association-of-research-in-income-and-wealth"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Tod Johnson",
+        "position": 8,
+        "institutions": [
+          {
+            "id": "inst_525bd620d1db13a665e7",
+            "name": "Circana",
+            "slug": "circana"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Kelsey O'Flaherty",
+        "position": 9,
+        "institutions": [
+          {
+            "id": "ror_00v448643",
+            "name": "Federal Reserve Board of Governors",
+            "slug": "federal-reserve-board-of-governors"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "R. Benjamin Rodriguez",
+        "position": 10,
+        "institutions": [
+          {
+            "id": "ror_04grmx538",
+            "name": "National Bureau of Economic Research",
+            "slug": "national-bureau-of-economic-research"
+          },
+          {
+            "id": "ror_047s2c258",
+            "name": "University of Maryland, College Park",
+            "slug": "university-of-maryland-college-park"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Matthew Shapiro",
+        "position": 11,
+        "institutions": [
+          {
+            "id": "ror_04grmx538",
+            "name": "National Bureau of Economic Research",
+            "slug": "national-bureau-of-economic-research"
+          },
+          {
+            "id": "ror_00jmfr291",
+            "name": "University of Michigan",
+            "slug": "university-of-michigan"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "inst_525bd620d1db13a665e7": "circana",
+      "inst_79419f8c434675650fc1": "u-s-census-bureau-retired",
+      "ror_00jmfr291": "university-of-michigan",
+      "ror_00v448643": "federal-reserve-board-of-governors",
+      "ror_01r779962": "international-association-of-research-in-income-and-wealth",
+      "ror_047s2c258": "university-of-maryland-college-park",
+      "ror_04grmx538": "national-bureau-of-economic-research"
+    }
+  },
+  {
+    "paper_id": "paper_63fac20bd369fbac78a2",
+    "title": "The Effects of Labor Market and Marriage Market Sorting on Intra-household Risk-Sharing and Consumption Inequality",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Parents, Partners, and Children: The Role of Families Over the Life Cycle",
+    "authors": "Paula Calvo; Ilse Lindenlaub; Ben Lochner; Ana Reynoso",
+    "institutions": "Arizona State University; National Bureau of Economic Research; University of Erlangen-Nuernberg and IZA; University of Michigan; Yale University",
+    "institution_ids": [
+      "inst_07c7551a7168f037b46d",
+      "ror_00jmfr291",
+      "ror_03efmqc40",
+      "ror_03v76x132",
+      "ror_04grmx538"
+    ],
+    "jel_codes": [
+      "J22"
+    ],
+    "total": 80,
+    "authors_detail": [
+      {
+        "name": "Paula Calvo",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_03efmqc40",
+            "name": "Arizona State University",
+            "slug": "arizona-state-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Ilse Lindenlaub",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_04grmx538",
+            "name": "National Bureau of Economic Research",
+            "slug": "national-bureau-of-economic-research"
+          },
+          {
+            "id": "ror_03v76x132",
+            "name": "Yale University",
+            "slug": "yale-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Ben Lochner",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "inst_07c7551a7168f037b46d",
+            "name": "University of Erlangen-Nuernberg and IZA",
+            "slug": "university-of-erlangen-nuernberg-and-iza"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Ana Reynoso",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_04grmx538",
+            "name": "National Bureau of Economic Research",
+            "slug": "national-bureau-of-economic-research"
+          },
+          {
+            "id": "ror_00jmfr291",
+            "name": "University of Michigan",
+            "slug": "university-of-michigan"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "inst_07c7551a7168f037b46d": "university-of-erlangen-nuernberg-and-iza",
+      "ror_00jmfr291": "university-of-michigan",
+      "ror_03efmqc40": "arizona-state-university",
+      "ror_03v76x132": "yale-university",
+      "ror_04grmx538": "national-bureau-of-economic-research"
+    }
+  },
+  {
+    "paper_id": "paper_741e4896f71a79a2762d",
+    "title": "The Going Public Decision, Initial Public Oﬀerings, and Product Market Dynamics: Evidence from Nielsen Retail Scanner Data",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "AFA PhD Student Poster Session",
+    "authors": "Thomas Chemmanur; Xi Chen; Manling Wang; Jingxuan Zhang",
+    "institutions": "Boston College; HEC Montréal; San Diego State University; University of Alberta",
+    "institution_ids": [
+      "ror_0160cpw27",
+      "ror_0264fdx42",
+      "ror_02n2fzt79",
+      "ror_05ww3wq27"
+    ],
+    "jel_codes": [
+      "G32"
+    ],
+    "total": 80,
+    "authors_detail": [
+      {
+        "name": "Thomas Chemmanur",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_02n2fzt79",
+            "name": "Boston College",
+            "slug": "boston-college"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Xi Chen",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_0264fdx42",
+            "name": "San Diego State University",
+            "slug": "san-diego-state-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Manling Wang",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_05ww3wq27",
+            "name": "HEC Montréal",
+            "slug": "hec-montreal"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Jingxuan Zhang",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_0160cpw27",
+            "name": "University of Alberta",
+            "slug": "university-of-alberta"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_0160cpw27": "university-of-alberta",
+      "ror_0264fdx42": "san-diego-state-university",
+      "ror_02n2fzt79": "boston-college",
+      "ror_05ww3wq27": "hec-montreal"
+    }
+  },
+  {
+    "paper_id": "paper_5edf16156bf33d3ac38c",
+    "title": "The Virginia Work Requirements Experiment",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "New Evidence on SNAP",
+    "authors": "Timothy Layton; Adam Leive; Adrianna McIntyre; Heeju Jang-Paulsen",
+    "institutions": "Harvard University; University of California, Berkeley; University of Virginia; Virginia Department of Social Services",
+    "institution_ids": [
+      "ror_0153tk833",
+      "ror_01an7q238",
+      "ror_03dv5mp96",
+      "ror_03vek6s52"
+    ],
+    "jel_codes": [
+      "I38"
+    ],
+    "total": 80,
+    "authors_detail": [
+      {
+        "name": "Timothy Layton",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_0153tk833",
+            "name": "University of Virginia",
+            "slug": "university-of-virginia"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Adam Leive",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_01an7q238",
+            "name": "University of California, Berkeley",
+            "slug": "university-of-california-berkeley"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Adrianna McIntyre",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_03vek6s52",
+            "name": "Harvard University",
+            "slug": "harvard-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Heeju Jang-Paulsen",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_03dv5mp96",
+            "name": "Virginia Department of Social Services",
+            "slug": "virginia-department-of-social-services"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_0153tk833": "university-of-virginia",
+      "ror_01an7q238": "university-of-california-berkeley",
+      "ror_03dv5mp96": "virginia-department-of-social-services",
+      "ror_03vek6s52": "harvard-university"
+    }
+  },
+  {
+    "paper_id": "paper_5c3cd4f86c8e881b5911",
+    "title": "The Welfare Impact of Motherhood",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Parents, Partners, and Children: The Role of Families Over the Life Cycle",
+    "authors": "Paula Calvo; Ilse Lindenlaub; Yoko Okuyama; Sertan Ozsoy",
+    "institutions": "Arizona State University; National Bureau of Economic Research; Uppsala University; Yale University",
+    "institution_ids": [
+      "ror_03efmqc40",
+      "ror_03v76x132",
+      "ror_048a87296",
+      "ror_04grmx538"
+    ],
+    "jel_codes": [
+      "J22"
+    ],
+    "total": 80,
+    "authors_detail": [
+      {
+        "name": "Paula Calvo",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_03efmqc40",
+            "name": "Arizona State University",
+            "slug": "arizona-state-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Ilse Lindenlaub",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_04grmx538",
+            "name": "National Bureau of Economic Research",
+            "slug": "national-bureau-of-economic-research"
+          },
+          {
+            "id": "ror_03v76x132",
+            "name": "Yale University",
+            "slug": "yale-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Yoko Okuyama",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_048a87296",
+            "name": "Uppsala University",
+            "slug": "uppsala-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Sertan Ozsoy",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_03efmqc40",
+            "name": "Arizona State University",
+            "slug": "arizona-state-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_03efmqc40": "arizona-state-university",
+      "ror_03v76x132": "yale-university",
+      "ror_048a87296": "uppsala-university",
+      "ror_04grmx538": "national-bureau-of-economic-research"
+    }
+  },
+  {
+    "paper_id": "paper_4a558bd57c7bc1417e66",
+    "title": "The Going Public Decision, Initial Public Oﬀerings, and Product Market Dynamics: Evidence from Nielsen Retail Scanner Data",
+    "edition_id": "afa-2027",
+    "series_id": "afa",
+    "series_name": "American Finance Association Annual Meeting",
+    "year": 2027,
+    "session_name": "AFA PhD Student Poster Session",
+    "authors": "Thomas Chemmanur; Xi Chen; Manling Wang; Jingxuan Zhang",
+    "institutions": "Boston College; HEC Montréal; San Diego State University; University of Alberta",
+    "institution_ids": [
+      "ror_0160cpw27",
+      "ror_0264fdx42",
+      "ror_02n2fzt79",
+      "ror_05ww3wq27"
+    ],
+    "jel_codes": [
+      "G32"
+    ],
+    "total": 80,
+    "authors_detail": [
+      {
+        "name": "Thomas Chemmanur",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_02n2fzt79",
+            "name": "Boston College",
+            "slug": "boston-college"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Xi Chen",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_0264fdx42",
+            "name": "San Diego State University",
+            "slug": "san-diego-state-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Manling Wang",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_05ww3wq27",
+            "name": "HEC Montréal",
+            "slug": "hec-montreal"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Jingxuan Zhang",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_0160cpw27",
+            "name": "University of Alberta",
+            "slug": "university-of-alberta"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_0160cpw27": "university-of-alberta",
+      "ror_0264fdx42": "san-diego-state-university",
+      "ror_02n2fzt79": "boston-college",
+      "ror_05ww3wq27": "hec-montreal"
+    }
+  },
+  {
+    "paper_id": "paper_c52db1b9dd829b1c8556",
+    "title": "Elsewhere in North America: How U.S. Tariffs on China Boosted Mexico's Manufacturing Employment and Output",
+    "edition_id": "aea-2026",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2026,
+    "session_name": "Trade Shocks and Adjustments",
+    "authors": "Hale Utar",
+    "institutions": "Grinnell College",
+    "institution_ids": [
+      "ror_04tmmky42"
+    ],
+    "jel_codes": [
+      "F14"
+    ],
+    "total": 80,
+    "authors_detail": [
+      {
+        "name": "Hale Utar",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_04tmmky42",
+            "name": "Grinnell College",
+            "slug": "grinnell-college"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_04tmmky42": "grinnell-college"
+    }
+  },
+  {
+    "paper_id": "paper_41ef682c236b074ca62a",
+    "title": "From Storefronts to Screens: The Impacts of Online Grocery Shopping on Public Food Assistance Users",
+    "edition_id": "aea-2026",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2026,
+    "session_name": "Social Safety Net",
+    "authors": "Kelsey Pukelis",
+    "institutions": "Harvard University",
+    "institution_ids": [
+      "ror_03vek6s52"
+    ],
+    "jel_codes": [
+      "H53"
+    ],
+    "total": 80,
+    "authors_detail": [
+      {
+        "name": "Kelsey Pukelis",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_03vek6s52",
+            "name": "Harvard University",
+            "slug": "harvard-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_03vek6s52": "harvard-university"
+    }
+  },
+  {
+    "paper_id": "paper_ddf0e83109c11445b6da",
+    "title": "How Much Does the Measure Matter? Surveys, Observation, and (Remote) Sensing in Development",
+    "edition_id": "aea-2026",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2026,
+    "session_name": "Measuring Development: New Tools",
+    "authors": "Jenny Aker; Jen Burney; B. Kelsey Jack; Alison Campion; Chuan Liao",
+    "institutions": "Cornell University; Tufts University; University of California San Diego; University of California, Berkeley",
+    "institution_ids": [
+      "ror_0168r3w48",
+      "ror_01an7q238",
+      "ror_05bnh6r87",
+      "ror_05wvpxv85"
+    ],
+    "jel_codes": [
+      "C83"
+    ],
+    "total": 80,
+    "authors_detail": [
+      {
+        "name": "Jenny Aker",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_05bnh6r87",
+            "name": "Cornell University",
+            "slug": "cornell-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Jen Burney",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_0168r3w48",
+            "name": "University of California San Diego",
+            "slug": "university-of-california-san-diego"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "B. Kelsey Jack",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_01an7q238",
+            "name": "University of California, Berkeley",
+            "slug": "university-of-california-berkeley"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Alison Campion",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_05wvpxv85",
+            "name": "Tufts University",
+            "slug": "tufts-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Chuan Liao",
+        "position": 5,
+        "institutions": [
+          {
+            "id": "ror_05bnh6r87",
+            "name": "Cornell University",
+            "slug": "cornell-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_0168r3w48": "university-of-california-san-diego",
+      "ror_01an7q238": "university-of-california-berkeley",
+      "ror_05bnh6r87": "cornell-university",
+      "ror_05wvpxv85": "tufts-university"
+    }
+  },
+  {
+    "paper_id": "paper_7d1d8120db64ebb2948c",
+    "title": "Look Within: Demographic Grouping Masks Inflation Inequality",
+    "edition_id": "aea-2026",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2026,
+    "session_name": "Measuring Inflation: It’s All About Minding Your P’s and Q’s",
+    "authors": "Kelsey O'Flaherty",
+    "institutions": "Federal Reserve Board of Governors",
+    "institution_ids": [
+      "ror_00v448643"
+    ],
+    "jel_codes": [
+      "E31"
+    ],
+    "total": 80,
+    "authors_detail": [
+      {
+        "name": "Kelsey O'Flaherty",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_00v448643",
+            "name": "Federal Reserve Board of Governors",
+            "slug": "federal-reserve-board-of-governors"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_00v448643": "federal-reserve-board-of-governors"
+    }
+  },
+  {
+    "paper_id": "paper_4add2e3abe2ea12dca63",
+    "title": "Retrieval Failures and Consumption Smoothing: A Field Experiment on Seasonal Poverty",
+    "edition_id": "aea-2026",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2026,
+    "session_name": "Seasonality and Welfare in Low Income Countries",
+    "authors": "B. Kelsey Jack; Supreet Kaur; Ned Augenblick; Felix Masiye; Nicholas Swanson",
+    "institutions": "Cornell University; University of California, Berkeley; University of Zambia",
+    "institution_ids": [
+      "ror_01an7q238",
+      "ror_03gh19d69",
+      "ror_05bnh6r87"
+    ],
+    "jel_codes": [
+      "D91"
+    ],
+    "total": 80,
+    "authors_detail": [
+      {
+        "name": "B. Kelsey Jack",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_01an7q238",
+            "name": "University of California, Berkeley",
+            "slug": "university-of-california-berkeley"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Supreet Kaur",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_01an7q238",
+            "name": "University of California, Berkeley",
+            "slug": "university-of-california-berkeley"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Ned Augenblick",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_01an7q238",
+            "name": "University of California, Berkeley",
+            "slug": "university-of-california-berkeley"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Felix Masiye",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_03gh19d69",
+            "name": "University of Zambia",
+            "slug": "university-of-zambia"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Nicholas Swanson",
+        "position": 5,
+        "institutions": [
+          {
+            "id": "ror_05bnh6r87",
+            "name": "Cornell University",
+            "slug": "cornell-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_01an7q238": "university-of-california-berkeley",
+      "ror_03gh19d69": "university-of-zambia",
+      "ror_05bnh6r87": "cornell-university"
+    }
+  },
+  {
+    "paper_id": "paper_3c1fd99fe60f3813c370",
+    "title": "Semiparametric Inference for Impulse Response Functions Using Double/Debiased Machine Learning",
+    "edition_id": "aea-2026",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2026,
+    "session_name": "Causal Inference in Macroeconometrics",
+    "authors": "Daniele Ballinari; Alexander Wehrli",
+    "institutions": "Swiss National Bank",
+    "institution_ids": [
+      "ror_031x4qe27"
+    ],
+    "jel_codes": [
+      "C49"
+    ],
+    "total": 80,
+    "authors_detail": [
+      {
+        "name": "Daniele Ballinari",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_031x4qe27",
+            "name": "Swiss National Bank",
+            "slug": "swiss-national-bank"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Alexander Wehrli",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_031x4qe27",
+            "name": "Swiss National Bank",
+            "slug": "swiss-national-bank"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_031x4qe27": "swiss-national-bank"
+    }
+  },
+  {
+    "paper_id": "paper_cf7b6ca92b2365c72724",
+    "title": "Targeting Subsidies Through Price Menus: Menu Design and Evidence from Clean Fuels",
+    "edition_id": "aea-2026",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2026,
+    "session_name": "Targeting and Program Take-Up",
+    "authors": "Sulemana Abubakari; K.P. Asante; Misbath Daouda; B. Kelsey Jack; Darby Jack",
+    "institutions": "Columbia University; Kintampo Health Research Centre; University of California, Berkeley",
+    "institution_ids": [
+      "ror_00hj8s172",
+      "ror_01an7q238",
+      "ror_04zzqmk94"
+    ],
+    "jel_codes": [
+      "H31"
+    ],
+    "total": 80,
+    "authors_detail": [
+      {
+        "name": "Sulemana Abubakari",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_04zzqmk94",
+            "name": "Kintampo Health Research Centre",
+            "slug": "kintampo-health-research-centre"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "K.P. Asante",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_04zzqmk94",
+            "name": "Kintampo Health Research Centre",
+            "slug": "kintampo-health-research-centre"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Misbath Daouda",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_01an7q238",
+            "name": "University of California, Berkeley",
+            "slug": "university-of-california-berkeley"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "B. Kelsey Jack",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_01an7q238",
+            "name": "University of California, Berkeley",
+            "slug": "university-of-california-berkeley"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Darby Jack",
+        "position": 5,
+        "institutions": [
+          {
+            "id": "ror_00hj8s172",
+            "name": "Columbia University",
+            "slug": "columbia-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_00hj8s172": "columbia-university",
+      "ror_01an7q238": "university-of-california-berkeley",
+      "ror_04zzqmk94": "kintampo-health-research-centre"
+    }
+  },
+  {
+    "paper_id": "paper_d3d99f5dbc711ac6e0f3",
+    "title": "The False Debate Between Technology and Conservation: Environmental Policy is a Political Struggle",
+    "edition_id": "aea-2026",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2026,
+    "session_name": "Political Economy Perspectives on the Environment",
+    "authors": "Hendrik Van den Berg",
+    "institutions": "University of Massachusetts Amherst",
+    "institution_ids": [
+      "ror_0072zz521"
+    ],
+    "jel_codes": [
+      "Q58"
+    ],
+    "total": 80,
+    "authors_detail": [
+      {
+        "name": "Hendrik Van den Berg",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_0072zz521",
+            "name": "University of Massachusetts Amherst",
+            "slug": "university-of-massachusetts-amherst"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_0072zz521": "university-of-massachusetts-amherst"
+    }
+  },
+  {
+    "paper_id": "paper_017c5734b232ba94901f",
+    "title": "Born Here, Grown Elsewhere:",
+    "edition_id": "affi-2026",
+    "series_id": "affi",
+    "series_name": "International Conference of the French Finance Association",
+    "year": 2026,
+    "session_name": "Institutions & Corporate Dynamics",
+    "authors": "Serigne Serigne Ndiaye (Université de Strasbourg - LaRGE, France) Ndiaye",
+    "institutions": null,
+    "institution_ids": [],
+    "jel_codes": [
+      "P00"
+    ],
+    "total": 80,
+    "authors_detail": [
+      {
+        "name": "Serigne Serigne Ndiaye (Université de Strasbourg - LaRGE, France) Ndiaye",
+        "position": 1,
+        "institutions": [],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {}
+  },
+  {
+    "paper_id": "paper_cd35c496c6bdec251394",
+    "title": "Improved Inference for CSDID Using the Cluster Jackknife",
+    "edition_id": "cea-2026",
+    "series_id": "cea",
+    "series_name": "Canadian Economic Association Annual Conference",
+    "year": 2026,
+    "session_name": "CESG: Causal Inference and Identification",
+    "authors": "Sunny Karim; Morten Nielsen; James MacKinnon; Matt Webb",
+    "institutions": "Aarhus University; Carleton University; Queen's University",
+    "institution_ids": [
+      "ror_01aj84f44",
+      "ror_02qtvee93",
+      "ror_02y72wh86"
+    ],
+    "jel_codes": [
+      "C33"
+    ],
+    "total": 80,
+    "authors_detail": [
+      {
+        "name": "Sunny Karim",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_02qtvee93",
+            "name": "Carleton University",
+            "slug": "carleton-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Morten Nielsen",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_01aj84f44",
+            "name": "Aarhus University",
+            "slug": "aarhus-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "James MacKinnon",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_02y72wh86",
+            "name": "Queen's University",
+            "slug": "queen-s-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Matt Webb",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_02y72wh86",
+            "name": "Queen's University",
+            "slug": "queen-s-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_01aj84f44": "aarhus-university",
+      "ror_02qtvee93": "carleton-university",
+      "ror_02y72wh86": "queen-s-university"
+    }
+  },
+  {
+    "paper_id": "paper_0977da0e6e91052ba9bf",
+    "title": "Kvinders barsel har meget lille betydning for deres pension",
+    "edition_id": "des-2026",
+    "series_id": "des",
+    "series_name": "Danish Economic Society Annual Meeting",
+    "year": 2026,
+    "session_name": "Effekter af økonomisk politik",
+    "authors": "Lene Back Kjærsgaard; Andreas Østergaard Nielsen",
+    "institutions": "Forsikring; Pension",
+    "institution_ids": [
+      "inst_5798629d123ffc67b2c5",
+      "inst_f94510ee44a9bbec84a7"
+    ],
+    "jel_codes": [
+      "J32"
+    ],
+    "total": 80,
+    "authors_detail": [
+      {
+        "name": "Lene Back Kjærsgaard",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "inst_5798629d123ffc67b2c5",
+            "name": "Forsikring",
+            "slug": "forsikring"
+          },
+          {
+            "id": "inst_f94510ee44a9bbec84a7",
+            "name": "Pension",
+            "slug": "pension"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Andreas Østergaard Nielsen",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "inst_5798629d123ffc67b2c5",
+            "name": "Forsikring",
+            "slug": "forsikring"
+          },
+          {
+            "id": "inst_f94510ee44a9bbec84a7",
+            "name": "Pension",
+            "slug": "pension"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "inst_5798629d123ffc67b2c5": "forsikring",
+      "inst_f94510ee44a9bbec84a7": "pension"
+    }
+  },
+  {
+    "paper_id": "paper_0ab3595350b1ce7c2b17",
+    "title": "Lønforskelle mellem erhvervsuddannelse og gymnasiet",
+    "edition_id": "des-2026",
+    "series_id": "des",
+    "series_name": "Danish Economic Society Annual Meeting",
+    "year": 2026,
+    "session_name": "Lønforskelle mellem ungdomsuddannelser",
+    "authors": "Nicolai Kaarsen; Jakob Langager; Elise Stenholt Lange",
+    "institutions": "Aalborg University; De Økonomiske Rads sekretariat; Rockwool Foundation",
+    "institution_ids": [
+      "inst_8661200b39aa2d4ae085",
+      "ror_00c1h4g48",
+      "ror_04m5j1k67"
+    ],
+    "jel_codes": [
+      "J31"
+    ],
+    "total": 80,
+    "authors_detail": [
+      {
+        "name": "Nicolai Kaarsen",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_00c1h4g48",
+            "name": "Rockwool Foundation",
+            "slug": "rockwool-foundation"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Jakob Langager",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "inst_8661200b39aa2d4ae085",
+            "name": "De Økonomiske Rads sekretariat",
+            "slug": "de-konomiske-rads-sekretariat"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Elise Stenholt Lange",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_04m5j1k67",
+            "name": "Aalborg University",
+            "slug": "aalborg-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "inst_8661200b39aa2d4ae085": "de-konomiske-rads-sekretariat",
+      "ror_00c1h4g48": "rockwool-foundation",
+      "ror_04m5j1k67": "aalborg-university"
+    }
+  },
+  {
+    "paper_id": "paper_e8db158dd933679e3aa5",
+    "title": "Subsidies and adoption of individual heat pumps",
+    "edition_id": "des-2026",
+    "series_id": "des",
+    "series_name": "Danish Economic Society Annual Meeting",
+    "year": 2026,
+    "session_name": "Klima, grøn omstilling og ressourcer",
+    "authors": "Katrin Menne; August Twile Nielsen",
+    "institutions": "De Økonomiske Rads sekretariat",
+    "institution_ids": [
+      "inst_8661200b39aa2d4ae085"
+    ],
+    "jel_codes": [
+      "Q52"
+    ],
+    "total": 80,
+    "authors_detail": [
+      {
+        "name": "Katrin Menne",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "inst_8661200b39aa2d4ae085",
+            "name": "De Økonomiske Rads sekretariat",
+            "slug": "de-konomiske-rads-sekretariat"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "August Twile Nielsen",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "inst_8661200b39aa2d4ae085",
+            "name": "De Økonomiske Rads sekretariat",
+            "slug": "de-konomiske-rads-sekretariat"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "inst_8661200b39aa2d4ae085": "de-konomiske-rads-sekretariat"
+    }
+  }
+]

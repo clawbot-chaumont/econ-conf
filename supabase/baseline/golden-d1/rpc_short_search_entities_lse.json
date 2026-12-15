@@ -1,0 +1,162 @@
+[
+  {
+    "entity_type": "author",
+    "entity_id": "Ilse Lindenlaub",
+    "label": "Ilse Lindenlaub",
+    "sublabel": "",
+    "score": 0.2,
+    "aliases": []
+  },
+  {
+    "entity_type": "institution",
+    "entity_id": "inst_fab94bb4281aa9e1df6a",
+    "label": "CEPR and CEP-LSE",
+    "sublabel": "",
+    "score": 0.19047619047619047,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Jonathon Karelse",
+    "label": "Jonathon Karelse",
+    "sublabel": "",
+    "score": 0.19047619047619047,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Ilse van der Voort",
+    "label": "Ilse van der Voort",
+    "sublabel": "",
+    "score": 0.17391304347826086,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Kelsey Wei",
+    "label": "Kelsey Wei",
+    "sublabel": "",
+    "score": 0.13333333333333333,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Edgar Olsen",
+    "label": "Edgar Olsen",
+    "sublabel": "",
+    "score": 0.125,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Marie Louise Schultz-Nielsen",
+    "label": "Marie Louise Schultz-Nielsen",
+    "sublabel": "",
+    "score": 0.12121212121212122,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Chelsea Yang",
+    "label": "Chelsea Yang",
+    "sublabel": "",
+    "score": 0.11764705882352941,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Eric Nielsen",
+    "label": "Eric Nielsen",
+    "sublabel": "",
+    "score": 0.11764705882352941,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Mads Nielsen",
+    "label": "Mads Nielsen",
+    "sublabel": "",
+    "score": 0.11764705882352941,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Emily Oehlsen",
+    "label": "Emily Oehlsen",
+    "sublabel": "",
+    "score": 0.1111111111111111,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Johan Karlsen",
+    "label": "Johan Karlsen",
+    "sublabel": "",
+    "score": 0.1111111111111111,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Kirby Nielsen",
+    "label": "Kirby Nielsen",
+    "sublabel": "",
+    "score": 0.1111111111111111,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "B. Kelsey Jack",
+    "label": "B. Kelsey Jack",
+    "sublabel": "",
+    "score": 0.10526315789473684,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Gulseren Mutlu",
+    "label": "Gulseren Mutlu",
+    "sublabel": "",
+    "score": 0.10526315789473684,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Gulserim Ozcan",
+    "label": "Gulserim Ozcan",
+    "sublabel": "",
+    "score": 0.10526315789473684,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Kelsey Pukelis",
+    "label": "Kelsey Pukelis",
+    "sublabel": "",
+    "score": 0.10526315789473684,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Morten Nielsen",
+    "label": "Morten Nielsen",
+    "sublabel": "",
+    "score": 0.10526315789473684,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Ryan Israelsen",
+    "label": "Ryan Israelsen",
+    "sublabel": "",
+    "score": 0.10526315789473684,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Eric R. Nielsen",
+    "label": "Eric R. Nielsen",
+    "sublabel": "",
+    "score": 0.1,
+    "aliases": []
+  }
+]

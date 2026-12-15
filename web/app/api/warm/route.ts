@@ -3,21 +3,21 @@ import { siteUrl } from "@/lib/urls";
 import { safeEqual } from "@/lib/routeGuards";
 
 /**
- * Warm-up endpoint for a Vercel Cron (see web/vercel.json, daily — Hobby plans
- * allow at most one run per day). Pinging the highest-traffic routes refreshes
- * their CDN/ISR entries each day. The heavy SEO routes are already prebuilt as
- * SSG; this mainly keeps the on-demand API loader and dynamic hubs fresh.
+ * Warm-up endpoint for an external scheduler (Cloudflare Cron Trigger / Worker
+ * cron) calling it daily. Pinging the highest-traffic routes refreshes their
+ * Response Store / ISR entries each day. The heavy SEO routes are already
+ * prerendered/cached on demand; this mainly keeps the on-demand API loader and
+ * dynamic hubs fresh.
  *
- * Vercel's CDN cache is keyed by hostname, so we ping the canonical production
- * origin (siteUrl → NEXT_PUBLIC_SITE_URL / VERCEL_PROJECT_PRODUCTION_URL), never
- * the per-deployment `*.vercel.app` host that `request.url` carries under cron —
- * otherwise the custom domain's cache stays cold.
+ * The shared response cache is keyed by path, so we ping the canonical
+ * production origin (siteUrl → NEXT_PUBLIC_SITE_URL) rather than a per-deployment
+ * workers.dev host.
  *
  * Fail-closed auth: when `CRON_SECRET` is configured we require
- * `Authorization: Bearer <secret>` (Vercel sends this automatically) and compare
- * it in constant time. When `CRON_SECRET` is NOT configured the endpoint is
- * disabled (503) rather than public, so bots can never trigger warm bursts. The
- * fan-out runs after the response is sent (`after`), keeping the cron reply fast.
+ * `Authorization: Bearer <secret>` and compare it in constant time. When
+ * `CRON_SECRET` is NOT configured the endpoint is disabled (503) rather than
+ * public, so bots can never trigger warm bursts. The fan-out runs after the
+ * response is sent (`after`), keeping the cron reply fast.
  */
 export const dynamic = "force-dynamic";
 

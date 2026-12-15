@@ -1,6 +1,6 @@
 import "server-only";
-import { unstable_cache } from "next/cache";
-import { supabase } from "@/lib/supabase";
+import { unstable_cache } from "@/lib/unstableCache";
+import { repository } from "@/lib/repository";
 import {
   getInstitutionPapers,
   getJelPapers,
@@ -22,16 +22,13 @@ import type { PaperSearchRow } from "@/lib/types";
  */
 
 const PAGE_SIZE = 40;
+const BATCH_CHUNK = 500;
 const NAME_SECONDS = 86400;
 
 const institutionName = unstable_cache(
   async (id: string): Promise<string | null> => {
-    const { data } = await supabase()
-      .from("institution")
-      .select("canonical_name")
-      .eq("institution_id", id)
-      .maybeSingle();
-    return (data as { canonical_name?: string } | null)?.canonical_name ?? null;
+    const row = await repository().getInstitutionBasic(id);
+    return row?.canonical_name ?? null;
   },
   ["papers-institution-name"],
   { revalidate: NAME_SECONDS, tags: ["institutions"] },
@@ -58,7 +55,14 @@ async function loadAll(
 ): Promise<PaperSearchRow[]> {
   const first = await fetchPage(0, PAGE_SIZE);
   const total = first.length ? Number(first[0].total) : 0;
-  return total > PAGE_SIZE ? fetchPage(0, total) : first;
+  if (total <= PAGE_SIZE) return first;
+  const rows = [...first];
+  for (let offset = PAGE_SIZE; offset < total; offset += BATCH_CHUNK) {
+    const page = await fetchPage(offset, BATCH_CHUNK);
+    if (!page.length) break;
+    rows.push(...page);
+  }
+  return rows.slice(0, Math.max(total, rows.length));
 }
 
 export type PaperRowsPayload = { title: string; papers: PaperSearchRow[] };

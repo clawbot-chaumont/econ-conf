@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "series": "afse",
+    "year": 2026,
+    "title": "Association Francaise de Sciences Economiques (AFSE) 2026",
+    "host": "Universite de Nantes / LEMNA",
+    "city_country": "Nantes, France",
+    "date_label": "17 Jun – 19 Jun 2026",
+    "short_url": "econwip.eu/conferences/afse/2026"
+  },
+  "summary": {
+    "paper_count": 166,
+    "size_tier": "Large (80–199)",
+    "country_count": 11,
+    "top3_country_share_pct": null,
+    "institution_count": 78
+  },
+  "top_institutions": [
+    {
+      "institution_id": "ror_052bz7812",
+      "name": "Université Paris Dauphine-PSL",
+      "iso2": "FR",
+      "papers": 11,
+      "share_pct": 6.6
+    },
+    {
+      "institution_id": "ror_00pg6eq24",
+      "name": "Université de Strasbourg",
+      "iso2": "FR",
+      "papers": 9,
+      "share_pct": 5.4
+    },
+    {
+      "institution_id": "ror_04qb2qm38",
+      "name": "Université Paris-Panthéon-Assas",
+      "iso2": "FR",
+      "papers": 8,
+      "share_pct": 4.8
+    },
+    {
+      "institution_id": "ror_02kzqn938",
+      "name": "Université de Lille",
+      "iso2": "FR",
+      "papers": 8,
+      "share_pct": 4.8
+    },
+    {
+      "institution_id": "ror_0088v6m32",
+      "name": "Banque de France",
+      "iso2": "FR",
+      "papers": 7,
+      "share_pct": 4.2
+    }
+  ],
+  "top_topics": [
+    {
+      "jel_code": "Q5",
+      "name": "Environmental Economics",
+      "papers": 20,
+      "share_pct": 100,
+      "max_papers": 20
+    },
+    {
+      "jel_code": "Q4",
+      "name": "Energy",
+      "papers": 10,
+      "share_pct": 50,
+      "max_papers": 20
+    },
+    {
+      "jel_code": "G1",
+      "name": "General Financial Markets",
+      "papers": 9,
+      "share_pct": 45,
+      "max_papers": 20
+    },
+    {
+      "jel_code": "J6",
+      "name": "Mobility",
+      "papers": 7,
+      "share_pct": 35,
+      "max_papers": 20
+    },
+    {
+      "jel_code": "E3",
+      "name": "Prices",
+      "papers": 6,
+      "share_pct": 30,
+      "max_papers": 20
+    }
+  ]
+}

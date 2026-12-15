@@ -1,7 +1,7 @@
 import { cache } from "react";
-import { unstable_cache } from "next/cache";
-import { supabase } from "@/lib/supabase";
-import { rowsOrThrow, rpcRowsOrThrow } from "@/lib/db";
+import { unstable_cache } from "@/lib/unstableCache";
+import { repository } from "@/lib/repository";
+import { rpcRowsOrThrow } from "@/lib/db";
 import type {
   ConferencePageData,
   ConferenceWrapped,
@@ -33,6 +33,34 @@ const REVALIDATE_SECONDS = 600;
  */
 const LONG_REVALIDATE_SECONDS = 60 * 60 * 24 * 7;
 
+/**
+ * Max concurrent DB reads a single request may fan out. The origin is a
+ * single-vCPU Postgres; letting a large edition open dozens of parallel batch
+ * reads at once pins the pool and starves every other request (the cascade that
+ * produces upstream 522s). Batching is sequential-ish instead: fast enough for a
+ * cold cache, bounded enough that one render cannot saturate the database.
+ */
+const DB_FANOUT = 3;
+
+/** Map over `items` running at most `limit` async calls at a time, preserving order. */
+async function mapWithConcurrency<T, R>(
+  items: T[],
+  limit: number,
+  fn: (item: T) => Promise<R>,
+): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let next = 0;
+  async function worker(): Promise<void> {
+    while (next < items.length) {
+      const index = next++;
+      results[index] = await fn(items[index]);
+    }
+  }
+  const workers = Array.from({ length: Math.min(limit, items.length) }, worker);
+  await Promise.all(workers);
+  return results;
+}
+
 /** Fill `country` on top_institutions from mv_institution_summary when the
  * deployed get_conference_page predates migration 0046. Mutates and returns. */
 async function fillTopInstitutionCountries(page: ConferencePageData): Promise<ConferencePageData> {
@@ -49,9 +77,9 @@ async function fillTopInstitutionCountries(page: ConferencePageData): Promise<Co
 
 const conferencePageData = unstable_cache(
   async (editionId: string): Promise<ConferencePageData | null> => {
-    const { data, error } = await supabase().rpc("get_conference_page", {
+    const { data, error } = await repository().rpc<ConferencePageData>("get_conference_page", {
       p_edition_id: editionId,
-    });
+    }, { timeout: "heavy" });
     if (error) {
       throw new Error(`get_conference_page failed (${error.code ?? "no code"}): ${error.message}`);
     }
@@ -85,9 +113,13 @@ export type ConferenceEditionBundle = {
 
 const conferenceEditionBundleData = unstable_cache(
   async (editionId: string): Promise<ConferenceEditionBundle | null> => {
-    const { data, error } = await supabase().rpc("get_conference_edition", {
+    const { data, error } = await repository().rpc<ConferencePageData & {
+      similar?: ConferenceEditionBundle["similar"];
+      edition_counts?: ConferenceEditionBundle["editionCounts"];
+      wrapped?: ConferenceWrapped | null;
+    }>("get_conference_edition", {
       p_edition_id: editionId,
-    });
+    }, { timeout: "heavy" });
     if (error) {
       // Fallback: the consolidated RPC may not be deployed yet. Degrade to the
       // page-only read (country fill included) so the page still renders.
@@ -118,8 +150,8 @@ export const getConferenceEdition = cache(conferenceEditionBundleData);
 
 export const getInstitutionPage = cache(
   async (id: string): Promise<InstitutionPageData | null> => {
-    const { data } = await supabase().rpc("get_institution_page", { p_id: id });
-    return (data as InstitutionPageData | null) ?? null;
+    const { data } = await repository().rpc<InstitutionPageData>("get_institution_page", { p_id: id }, { timeout: "heavy" });
+    return data ?? null;
   },
 );
 
@@ -134,7 +166,7 @@ const jelDescriptionsData = unstable_cache(
   async (): Promise<{ code: string; description: string }[]> => {
     return rpcRowsOrThrow<{ code: string; description: string }>(
       "get_jel_descriptions",
-      supabase().rpc("get_jel_descriptions"),
+      repository().rpc("get_jel_descriptions"),
     );
   },
   ["jel-descriptions"],
@@ -143,10 +175,7 @@ const jelDescriptionsData = unstable_cache(
 
 const jelBaselineData = unstable_cache(
   async (): Promise<JelBaselineRow[]> => {
-    return rowsOrThrow<JelBaselineRow>(
-      "mv_global_jel_baseline",
-      supabase().from("mv_global_jel_baseline").select("level, code, level2, papers, share"),
-    );
+    return repository().getJelBaseline();
   },
   ["jel-baseline"],
   { revalidate: REVALIDATE_SECONDS, tags: ["jel"] },
@@ -154,10 +183,7 @@ const jelBaselineData = unstable_cache(
 
 const seriesIndexData = unstable_cache(
   async (): Promise<{ series_id: string; name: string; short_name: string }[]> => {
-    return rowsOrThrow<{ series_id: string; name: string; short_name: string }>(
-      "series",
-      supabase().from("series").select("series_id, name, short_name"),
-    );
+    return repository().getSeriesIndex();
   },
   ["series-index"],
   { revalidate: LONG_REVALIDATE_SECONDS, tags: ["series"] },
@@ -196,14 +222,7 @@ const jelLevel2OptionsData = unstable_cache(
 
 const institutionOptionsData = unstable_cache(
   async (): Promise<InstitutionOption[]> => {
-    const rows = await rowsOrThrow<{ institution_id: string; canonical_name: string }>(
-      "mv_institution_summary",
-      supabase()
-        .from("mv_institution_summary")
-        .select("institution_id, canonical_name")
-        .order("papers", { ascending: false })
-        .limit(200),
-    );
+    const rows = await repository().getInstitutionOptions(200);
     return rows.map((row) => ({ id: row.institution_id, name: row.canonical_name }));
   },
   ["institution-options"],
@@ -255,7 +274,7 @@ export const getJelLetters = cache(jelLettersData);
  */
 const editionPaperFacetsData = unstable_cache(
   async (editionId: string): Promise<PapersFacets> => {
-    const { data, error } = await supabase().rpc("get_edition_paper_facets", { p_edition_id: editionId });
+    const { data, error } = await repository().rpc("get_edition_paper_facets", { p_edition_id: editionId }, { timeout: "heavy" });
     if (error) {
       if (error.code === "PGRST202" || /could not find the function/i.test(error.message)) {
         return EMPTY_PAPER_FACETS;
@@ -272,7 +291,7 @@ export const getEditionPaperFacets = editionPaperFacetsData;
 
 const institutionPaperFacetsData = unstable_cache(
   async (id: string): Promise<PapersFacets> => {
-    const { data, error } = await supabase().rpc("get_institution_paper_facets", { p_id: id });
+    const { data, error } = await repository().rpc("get_institution_paper_facets", { p_id: id }, { timeout: "heavy" });
     if (error) {
       if (error.code === "PGRST202" || /could not find the function/i.test(error.message)) {
         return EMPTY_PAPER_FACETS;
@@ -289,7 +308,7 @@ export const getInstitutionPaperFacets = institutionPaperFacetsData;
 
 const jelPaperFacetsData = unstable_cache(
   async (code: string): Promise<PapersFacets> => {
-    const { data, error } = await supabase().rpc("get_jel_paper_facets", { p_code: code });
+    const { data, error } = await repository().rpc("get_jel_paper_facets", { p_code: code }, { timeout: "heavy" });
     if (error) {
       if (error.code === "PGRST202" || /could not find the function/i.test(error.message)) {
         return EMPTY_PAPER_FACETS;
@@ -313,7 +332,7 @@ const institutionSeriesCountsData = unstable_cache(
     if (!institutionIds.length || !seriesIds.length) return [];
     return rpcRowsOrThrow<InstitutionSeriesCount>(
       "get_institution_series_counts",
-      supabase().rpc("get_institution_series_counts", {
+      repository().rpc("get_institution_series_counts", {
         p_institution_ids: institutionIds,
         p_series_ids: seriesIds,
         p_edition_ids: editionIds && editionIds.length ? editionIds : null,
@@ -334,27 +353,23 @@ export const getInstitutionSeriesCounts = cache(institutionSeriesCountsData);
 const institutionPageBundleData = unstable_cache(
   async (
     id: string,
-    jel: string | null,
-    series: string | null,
-    q: string | null,
-    offset: number,
-    limit: number,
+    _jel: string | null,
+    _series: string | null,
+    _q: string | null,
+    _offset: number,
+    _limit: number,
   ): Promise<InstitutionPageBundle | null> => {
-    const { data, error } = await supabase().rpc("get_institution_page_parallel", {
+    const { data, error } = await repository().rpc<InstitutionPageBundle["page"]>("get_institution_page", {
       p_id: id,
-      p_jel_codes: jel ? [jel] : null,
-      p_series_id: series,
-      p_q: q,
-      p_offset: offset,
-      p_limit: limit,
-    });
+    }, { timeout: "heavy" });
     // Throw on transport/timeouts instead of caching null: a large institution's
     // bundle RPC can occasionally exceed the statement timeout, and a memoised
     // null would 404 the page for the whole revalidate window.
     if (error) {
-      throw new Error(`get_institution_page_parallel failed (${error.code ?? "no code"}): ${error.message}`);
+      throw new Error(`get_institution_page failed (${error.code ?? "no code"}): ${error.message}`);
     }
-    return (data as InstitutionPageBundle | null) ?? null;
+    if (!data) return null;
+    return { page: data, papers: [], series: [] };
   },
   ["institution-page-bundle"],
   { revalidate: REVALIDATE_SECONDS, tags: ["institutions"] },
@@ -375,16 +390,16 @@ const institutionPapersData = unstable_cache(
     offset: number,
     limit: number,
   ): Promise<PaperSearchRow[]> => {
-    const { data } = await supabase().rpc("get_institution_page_parallel", {
-      p_id: id,
+    const { data, error } = await repository().rpc<PaperSearchRow[]>("search_papers", {
+      p_institution_id: id,
       p_jel_codes: jel ? [jel] : null,
       p_series_id: series,
       p_q: q,
       p_offset: offset,
       p_limit: limit,
-    });
-    const bundle = (data as InstitutionPageBundle | null) ?? null;
-    return bundle?.papers ?? [];
+    }, { timeout: "heavy" });
+    if (error) throw new Error(`institution papers failed (${error.code ?? "no code"}): ${error.message}`);
+    return (data ?? []) as PaperSearchRow[];
   },
   ["institution-papers"],
   { revalidate: REVALIDATE_SECONDS, tags: ["institutions"] },
@@ -401,14 +416,14 @@ const jelPapersData = unstable_cache(
     offset: number,
     limit: number,
   ): Promise<PaperSearchRow[]> => {
-    const { data } = await supabase().rpc("search_papers", {
+    const { data } = await repository().rpc<PaperSearchRow[]>("search_papers", {
       p_jel_codes: [code],
       p_edition_id: editionId,
       p_institution_id: institutionId,
       p_q: q,
       p_offset: offset,
       p_limit: limit,
-    });
+    }, { timeout: "heavy" });
     return (data ?? []) as PaperSearchRow[];
   },
   ["jel-papers"],
@@ -425,27 +440,19 @@ export const getJelPapers = cache(jelPapersData);
  */
 const allConferenceEditionsData = unstable_cache(
   async (): Promise<{ edition_id: string; year: number; series_id: string; last_updated: string | null }[]> => {
-    const sb = supabase();
-    const editions = await rowsOrThrow<{
-      edition_id: string;
-      year: number;
-      series_id: string;
-      last_scanned_at: string | null;
-    }>(
-      "edition",
-      sb
-        .from("edition")
-        .select("edition_id, year, series_id, last_scanned_at")
-        .neq("status", "gone")
-        .order("year", { ascending: false }),
-    );
+    const repo = repository();
+    const editions = await repo.getLiveEditionsForSitemap();
 
     // Per-edition freshness in ONE indexed read (migration 0073) instead of
     // scanning every raw_file / extraction_run row for a max timestamp.
-    const freshness = await sb.rpc("get_edition_last_updated");
+    const freshness = await repo.rpc<{ edition_id: string; last_updated: string | null }[]>(
+      "get_edition_last_updated",
+      null,
+      { timeout: "heavy" },
+    );
     if (!freshness.error && Array.isArray(freshness.data)) {
       const latest = new Map<string, string>();
-      for (const row of freshness.data as { edition_id: string; last_updated: string | null }[]) {
+      for (const row of freshness.data) {
         if (row.last_updated) latest.set(row.edition_id, row.last_updated);
       }
       return editions.map(({ last_scanned_at: _scan, ...row }) => ({
@@ -462,17 +469,8 @@ const allConferenceEditionsData = unstable_cache(
       );
     }
     const [captures, runs] = await Promise.all([
-      rowsOrThrow<{ edition_id: string; captured_at: string | null }>(
-        "raw_file",
-        sb.from("raw_file").select("edition_id, captured_at").order("captured_at", { ascending: false }),
-      ),
-      rowsOrThrow<{ edition_id: string; finished_at: string | null }>(
-        "extraction_run",
-        sb
-          .from("extraction_run")
-          .select("edition_id, finished_at")
-          .order("finished_at", { ascending: false }),
-      ),
+      repo.getRawFileTimestamps(),
+      repo.getExtractionRunTimestamps(),
     ]);
     // Rows arrive newest-first, so the first sighting per edition is the max.
     const latest = new Map<string, string>();
@@ -501,26 +499,8 @@ export const getAllConferenceEditions = cache(allConferenceEditionsData);
  * not truncated, so the long tail of institution pages is discoverable.
  */
 const allInstitutionsData = unstable_cache(
-  async (): Promise<{ institution_id: string; canonical_name: string; papers: number; editions: number }[]> => {
-    const sb = supabase();
-    // PostgREST caps a single response at (max_rows), so page through the
-    // matview rather than trusting one select to return every institution.
-    const PAGE = 1000;
-    const rows: { institution_id: string; canonical_name: string; papers: number; editions: number }[] = [];
-    for (let offset = 0; ; offset += PAGE) {
-      const page = await rowsOrThrow<{ institution_id: string; canonical_name: string; papers: number; editions: number }>(
-        "mv_institution_summary",
-        sb
-          .from("mv_institution_summary")
-          .select("institution_id, canonical_name, papers, editions")
-          .order("institution_id")
-          .range(offset, offset + PAGE - 1),
-      );
-      rows.push(...page);
-      if (page.length < PAGE) break;
-    }
-    return rows;
-  },
+  async (): Promise<{ institution_id: string; canonical_name: string; papers: number; editions: number }[]> =>
+    repository().getAllInstitutionSummaries(),
   ["all-institutions"],
   { revalidate: 3600, tags: ["institutions"] },
 );
@@ -536,15 +516,17 @@ export type AuthorSummaryRow = { author_name_raw: string; appearances: number; p
 
 const allAuthorsData = unstable_cache(
   async (): Promise<AuthorSummaryRow[]> => {
-    const sb = supabase();
+    const repo = repository();
     // PostgREST caps a single response (max_rows ~1000), so page through.
     const PAGE = 1000;
     const rows: AuthorSummaryRow[] = [];
     for (let offset = 0; ; offset += PAGE) {
-      const page = await rowsOrThrow<AuthorSummaryRow>(
-        "list_authors",
-        sb.rpc("list_authors").range(offset, offset + PAGE - 1),
-      );
+      const { data, error } = await repo.rpc<AuthorSummaryRow[]>("list_authors", null, {
+        timeout: "heavy",
+        range: [offset, offset + PAGE - 1],
+      });
+      if (error) throw new Error(`list_authors failed (${error.code ?? "no code"}): ${error.message}`);
+      const page = data ?? [];
       rows.push(...page);
       if (page.length < PAGE) break;
     }
@@ -564,7 +546,7 @@ const deadlinesData = unstable_cache(
   async (jel: string | null, includeClosed: boolean, limit: number): Promise<DeadlineRow[]> => {
     const rows = await rpcRowsOrThrow<DeadlineRow>(
       "get_deadlines",
-      supabase().rpc("get_deadlines", {
+      repository().rpc("get_deadlines", {
         p_jel: jel,
         p_include_closed: includeClosed,
         p_limit: limit,
@@ -584,7 +566,7 @@ export const getDeadlines = cache(deadlinesData);
  */
 const conferenceWrappedData = unstable_cache(
   async (series: string, year: number): Promise<ConferenceWrapped | null> => {
-    const { data, error } = await supabase().rpc("get_conference_wrapped", {
+    const { data, error } = await repository().rpc<ConferenceWrapped>("get_conference_wrapped", {
       p_series: series,
       p_year: year,
     });
@@ -597,7 +579,7 @@ const conferenceWrappedData = unstable_cache(
       }
       throw new Error(`get_conference_wrapped failed (${error.code ?? "no code"}): ${error.message}`);
     }
-    return (data as ConferenceWrapped | null) ?? null;
+    return data ?? null;
   },
   ["conference-wrapped"],
   { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
@@ -607,7 +589,7 @@ export const getConferenceWrapped = cache(conferenceWrappedData);
 /** Series hub payload (series + editions + top institutions), cached. */
 const seriesHubData = unstable_cache(
   async (seriesId: string): Promise<SeriesHubData | null> => {
-    const { data, error } = await supabase().rpc("get_series_hub", { p_series_id: seriesId });
+    const { data, error } = await repository().rpc<SeriesHubData>("get_series_hub", { p_series_id: seriesId }, { timeout: "heavy" });
     // Throw on transport/RPC failures instead of returning null: memoising null
     // would cache a 404 for the whole revalidate window, and during `next build`
     // a transient failure would silently export an empty/404 hub. A genuine
@@ -615,7 +597,7 @@ const seriesHubData = unstable_cache(
     if (error) {
       throw new Error(`get_series_hub failed (${error.code ?? "no code"}): ${error.message}`);
     }
-    return (data as SeriesHubData | null) ?? null;
+    return data ?? null;
   },
   ["series-hub"],
   { revalidate: LONG_REVALIDATE_SECONDS, tags: ["series-pages"] },
@@ -627,7 +609,7 @@ const conferencesByJelData = unstable_cache(
   async (code: string): Promise<ConferenceByJelRow[]> => {
     return rpcRowsOrThrow<ConferenceByJelRow>(
       "get_conferences_by_jel",
-      supabase().rpc("get_conferences_by_jel", { p_code: code }),
+      repository().rpc("get_conferences_by_jel", { p_code: code }, { timeout: "heavy" }),
     );
   },
   ["conferences-by-jel"],
@@ -643,17 +625,11 @@ export const getConferencesByJel = cache(conferencesByJelData);
 const seriesJelCodesData = unstable_cache(
   async (): Promise<{ series_id: string; codes: string[] }[]> => {
     type Row = { jel_level2: string; papers: number; edition: { series_id: string; status: string } | null };
-    const rows = await rowsOrThrow<Row>(
-      "mv_jel_by_conference",
-      supabase()
-        .from("mv_jel_by_conference")
-        .select("jel_level2, papers, edition(series_id, status)")
-        .not("jel_level2", "is", null),
-    );
+    const rows = await repository().getJelByConferenceRows();
     const bySeries = new Map<string, { code: string; papers: number }[]>();
     for (const row of rows) {
       const seriesId = row.edition?.series_id;
-      if (!seriesId || row.edition?.status === "gone") continue;
+      if (!row.jel_level2 || !seriesId || row.edition?.status === "gone") continue;
       const codes = bySeries.get(seriesId) ?? [];
       if (!codes.some((entry) => entry.code === row.jel_level2)) {
         codes.push({ code: row.jel_level2, papers: Number(row.papers) });
@@ -675,7 +651,7 @@ const jelConferencesData = unstable_cache(
   async (code: string, limit: number): Promise<JelConferenceRow[]> =>
     rpcRowsOrThrow<JelConferenceRow>(
       "get_jel_conferences",
-      supabase().rpc("get_jel_conferences", { p_code: code, p_limit: limit }),
+      repository().rpc("get_jel_conferences", { p_code: code, p_limit: limit }, { timeout: "heavy" }),
     ),
   ["jel-conferences"],
   { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
@@ -687,7 +663,7 @@ const jelInstitutionsData = unstable_cache(
   async (code: string, limit: number): Promise<JelInstitutionRow[]> =>
     rpcRowsOrThrow<JelInstitutionRow>(
       "get_jel_institutions",
-      supabase().rpc("get_jel_institutions", { p_code: code, p_limit: limit }),
+      repository().rpc("get_jel_institutions", { p_code: code, p_limit: limit }, { timeout: "heavy" }),
     ),
   ["jel-institutions"],
   { revalidate: REVALIDATE_SECONDS, tags: ["institutions"] },
@@ -696,11 +672,8 @@ export const getJelInstitutions = cache(jelInstitutionsData);
 
 /** Series -> latest edition with a published programme, for programme links. */
 const seriesLatestEditions = unstable_cache(
-  async (seriesIds: string[]): Promise<{ series_id: string; edition_id: string }[]> => {
-    if (!seriesIds.length) return [];
-    const { data } = await supabase().rpc("series_latest_edition").in("series_id", seriesIds);
-    return (data ?? []) as { series_id: string; edition_id: string }[];
-  },
+  async (seriesIds: string[]): Promise<{ series_id: string; edition_id: string }[]> =>
+    repository().getSeriesLatestEditions(seriesIds),
   ["series-latest-editions"],
   { revalidate: REVALIDATE_SECONDS, tags: ["conference-pages"] },
 );
@@ -712,17 +685,7 @@ export const getSeriesLatestEditions = cache(seriesLatestEditions);
  * cache instead of blocking on live Supabase round-trips.
  */
 const seriesEditionsData = unstable_cache(
-  async (seriesId: string) => {
-    const { data } = await supabase()
-      .from("edition")
-      .select(
-        "edition_id, year, status, city, country, start_date, end_date, host_institution, website_url, program_url",
-      )
-      .eq("series_id", seriesId)
-      .neq("status", "gone")
-      .order("year");
-    return (data ?? []) as unknown as ConferencePageData["series_editions"];
-  },
+  async (seriesId: string) => repository().getSeriesEditions(seriesId) as Promise<ConferencePageData["series_editions"]>,
   ["series-editions"],
   { revalidate: LONG_REVALIDATE_SECONDS, tags: ["series-pages"] },
 );
@@ -754,19 +717,19 @@ const conferencePapersData = unstable_cache(
     // for the visible first screen) so the first paint never waits on
     // search_papers' per-row aggregates. Fall back when the edition is not yet
     // materialized.
-    const mv = await supabase().rpc("get_edition_papers", {
+    const mv = await repository().rpc<PaperSearchRow[]>("get_edition_papers", {
       p_edition_id: editionId,
       p_limit: FIRST_SCREEN_ROWS,
       p_offset: 0,
-    });
+    }, { timeout: "heavy" });
     if (!mv.error && Array.isArray(mv.data) && mv.data.length > 0) {
-      return (mv.data as PaperSearchRow[]).slice(0, FIRST_SCREEN_ROWS);
+      return mv.data.slice(0, FIRST_SCREEN_ROWS);
     }
-    const { data } = await supabase().rpc("search_papers", {
+    const { data } = await repository().rpc<PaperSearchRow[]>("search_papers", {
       p_edition_id: editionId,
       p_limit: FIRST_SCREEN_ROWS,
-    });
-    return stripUnusedPaperFields((data ?? []) as PaperSearchRow[]);
+    }, { timeout: "heavy" });
+    return stripUnusedPaperFields(data ?? []);
   },
   ["conference-papers"],
   { revalidate: LONG_REVALIDATE_SECONDS, tags: ["conference-pages"] },
@@ -790,16 +753,16 @@ const conferencePapersBatch = unstable_cache(
     offset: number,
     limit: number = BATCH_SIZE,
   ): Promise<PaperSearchRow[]> => {
-    const { data, error } = await supabase().rpc("search_papers", {
+    const { data, error } = await repository().rpc<PaperSearchRow[]>("search_papers", {
       p_edition_id: editionId,
       p_institution_id: institutionId,
       p_jel_codes: jel ? [jel] : null,
       p_q: q,
       p_offset: offset,
       p_limit: limit,
-    });
+    }, { timeout: "heavy" });
     if (error) throw new Error(`search_papers failed (${error.code ?? "no code"}): ${error.message}`);
-    return (data ?? []) as PaperSearchRow[];
+    return data ?? [];
   },
   ["conference-papers-batch"],
   { revalidate: LONG_REVALIDATE_SECONDS, tags: ["conference-pages"] },
@@ -816,8 +779,8 @@ async function searchPapersBatched(
   if (first.length >= total || first.length < BATCH_SIZE) return first;
   const offsets: number[] = [];
   for (let o = BATCH_SIZE; o < total; o += BATCH_SIZE) offsets.push(o);
-  const rest = await Promise.all(
-    offsets.map((o) => conferencePapersBatch(editionId, institutionId, jel, q, o)),
+  const rest = await mapWithConcurrency(offsets, DB_FANOUT, (o) =>
+    conferencePapersBatch(editionId, institutionId, jel, q, o),
   );
   return rest.reduce<PaperSearchRow[]>((acc, page) => acc.concat(page), first).slice(0, Math.max(total, first.length));
 }
@@ -834,83 +797,10 @@ async function searchPapersBatched(
  */
 const COMPACT_CHUNK = 500;
 
-const editionPapersCompactChunk = unstable_cache(
-  async (
-    editionId: string,
-    institutionId: string | null,
-    jel: string | null,
-    q: string | null,
-    offset: number,
-    limit: number = COMPACT_CHUNK,
-  ): Promise<{ total: number; papers: PaperSearchRow[] } | null> => {
-    const { data, error } = await supabase().rpc("get_edition_papers_compact", {
-      p_edition_id: editionId,
-      p_institution_id: institutionId,
-      p_jel_codes: jel ? [jel] : null,
-      p_q: q,
-      p_limit: limit,
-      p_offset: offset,
-    });
-    if (error) {
-      // RPC missing (pre-migration DB) or transient: let the caller fall back.
-      if (error.code === "PGRST202" || /could not find the function/i.test(error.message)) return null;
-      throw new Error(`get_edition_papers_compact failed (${error.code ?? "no code"}): ${error.message}`);
-    }
-    const payload = data as { total: number; papers: PaperSearchRow[] } | null;
-    if (!payload) return null;
-    // No rows precomputed for this edition → fall back to search_papers.
-    if (Number(payload.total) === 0 && payload.papers.length === 0) return null;
-    return { total: Number(payload.total), papers: payload.papers };
-  },
-  ["edition-papers-compact"],
-  { revalidate: LONG_REVALIDATE_SECONDS, tags: ["conference-pages"] },
-);
-
 /**
- * Every paper of an edition matching an optional institution / JEL / text
- * filter. One cached read of the precomputed listing when it fits; paginated
- * for larger editions. Any transient RPC failure falls back to batched
- * search_papers so a hiccup never aborts a render.
- */
-const conferencePapersFilteredData = cache(
-  async (
-    editionId: string,
-    institutionId: string | null,
-    jel: string | null,
-    q: string | null,
-  ): Promise<PaperSearchRow[]> => {
-    try {
-      const first = await editionPapersCompactChunk(editionId, institutionId, jel, q, 0);
-      if (first) {
-        const { total } = first;
-        if (total <= first.papers.length || first.papers.length < COMPACT_CHUNK) {
-          return first.papers.map((row) => ({ ...row, total }));
-        }
-        const offsets: number[] = [];
-        for (let o = COMPACT_CHUNK; o < total; o += COMPACT_CHUNK) offsets.push(o);
-        const rest = await Promise.all(
-          offsets.map((o) => editionPapersCompactChunk(editionId, institutionId, jel, q, o)),
-        );
-        const papers = rest.reduce<PaperSearchRow[]>(
-          (acc, page) => (page ? acc.concat(page.papers) : acc),
-          first.papers,
-        );
-        return papers.slice(0, Math.max(total, papers.length)).map((row) => ({ ...row, total }));
-      }
-    } catch (err) {
-      console.error("conference papers: compact listing failed, falling back to search_papers", err);
-    }
-    return searchPapersBatched(editionId, institutionId, jel, q);
-  },
-);
-export const getConferencePapersFiltered = conferencePapersFilteredData;
-
-/**
- * One page (`offset`,`limit`) of an edition's papers plus the total match count.
- * Uses the precomputed `get_edition_papers_compact` listing (which returns
- * `{ total, papers }` at the requested offset) so a single call yields a page;
- * falls back to the batched `search_papers` read when the MV has no rows. This
- * is what makes a conference programme page O(limit) regardless of edition size.
+ * One page (`offset`,`limit`) of an edition's papers plus the total match count,
+ * served by the slim v2 search_papers RPC (narrow sort-table CTE or FTS hits
+ * first, then PK lookup into paper_search).
  */
 export const getConferencePapersPage = cache(
   async (
@@ -921,16 +811,43 @@ export const getConferencePapersPage = cache(
     offset: number,
     limit: number,
   ): Promise<{ papers: PaperSearchRow[]; total: number }> => {
-    const chunk = await editionPapersCompactChunk(editionId, institutionId, jel, q, offset, limit);
-    if (chunk) {
-      const papers = chunk.papers.map((row) => ({ ...row, total: chunk.total }));
-      return { papers, total: chunk.total };
-    }
-    const papers = await conferencePapersBatch(editionId, institutionId, jel, q, offset, limit);
-    const total = papers.length ? Number(papers[0].total) : 0;
-    return { papers, total };
+    const { data, error } = await repository().rpc<PaperSearchRow[]>("search_papers", {
+      p_edition_id: editionId,
+      p_institution_id: institutionId,
+      p_jel_codes: jel ? [jel] : null,
+      p_q: q,
+      p_offset: offset,
+      p_limit: limit,
+    }, { timeout: "heavy" });
+    if (error) throw new Error(`conference papers failed (${error.code ?? "no code"}): ${error.message}`);
+    const rows = (data ?? []) as PaperSearchRow[];
+    const total = rows.length ? Number(rows[0].total) : 0;
+    return { papers: rows, total };
   },
 );
+
+/** Every paper of an edition matching the optional filters (batched when >500). */
+const conferencePapersFilteredData = cache(
+  async (
+    editionId: string,
+    institutionId: string | null,
+    jel: string | null,
+    q: string | null,
+  ): Promise<PaperSearchRow[]> => {
+    const first = await getConferencePapersPage(editionId, institutionId, jel, q, 0, COMPACT_CHUNK);
+    if (!first.total || first.papers.length >= first.total || first.papers.length < COMPACT_CHUNK) {
+      return first.papers.map((row) => ({ ...row, total: first.total }));
+    }
+    const offsets: number[] = [];
+    for (let o = COMPACT_CHUNK; o < first.total; o += COMPACT_CHUNK) offsets.push(o);
+    const pages = await mapWithConcurrency(offsets, DB_FANOUT, (o) =>
+      getConferencePapersPage(editionId, institutionId, jel, q, o, COMPACT_CHUNK),
+    );
+    const papers = pages.reduce((acc, page) => acc.concat(page.papers), first.papers);
+    return papers.slice(0, first.total).map((row) => ({ ...row, total: first.total }));
+  },
+);
+export const getConferencePapersFiltered = conferencePapersFilteredData;
 
 export type PaperAuthorsDetail = Map<string, PaperAuthorInstitutions[]>;
 
@@ -943,14 +860,14 @@ export type PaperAuthorsDetail = Map<string, PaperAuthorInstitutions[]>;
 const paperAuthorsDetailData = unstable_cache(
   async (paperIds: string[]): Promise<[string, PaperAuthorInstitutions[]][]> => {
     if (!paperIds.length) return [];
-    const { data, error } = await supabase().rpc("get_paper_authors_detail", {
+    const { data, error } = await repository().rpc<Record<string, PaperAuthorInstitutions[]>>("get_paper_authors_detail", {
       p_paper_ids: paperIds,
-    });
+    }, { timeout: "heavy" });
     if (error) {
       if (error.code === "PGRST202" || /could not find the function/i.test(error.message)) return [];
       throw new Error(`get_paper_authors_detail failed (${error.code ?? "no code"}): ${error.message}`);
     }
-    return Object.entries((data ?? {}) as Record<string, PaperAuthorInstitutions[]>);
+    return Object.entries(data ?? {});
   },
   ["paper-authors-detail"],
   { revalidate: LONG_REVALIDATE_SECONDS, tags: ["conference-pages"] },
@@ -961,7 +878,7 @@ export const getPaperAuthorsDetail = async (paperIds: string[]): Promise<PaperAu
 
 const similarConferencesData = unstable_cache(
   async (editionId: string) => {
-    const { data } = await supabase().rpc("similar_conferences", {
+    const { data } = await repository().rpc("similar_conferences", {
       p_edition_id: editionId,
       p_limit: 3,
     });
@@ -975,11 +892,8 @@ export const getSimilarConferences = cache(similarConferencesData);
 const editionPapersCountsData = unstable_cache(
   async (editionIds: string[]) => {
     if (!editionIds.length) return [] as { edition_id: string; papers: number }[];
-    const { data } = await supabase()
-      .from("mv_conference_summary")
-      .select("edition_id, papers")
-      .in("edition_id", editionIds);
-    return (data ?? []) as { edition_id: string; papers: number }[];
+    const rows = await repository().getConferenceSummaries(editionIds);
+    return rows.map((row) => ({ edition_id: row.edition_id, papers: row.papers }));
   },
   ["edition-paper-counts"],
   { revalidate: LONG_REVALIDATE_SECONDS, tags: ["series-pages"] },
@@ -987,7 +901,7 @@ const editionPapersCountsData = unstable_cache(
 export const getEditionPapersCounts = cache(editionPapersCountsData);
 
 /** PostgREST caps URL size; resolve institution countries in batches. */
-const COUNTRY_LOOKUP_BATCH = 200;
+const COUNTRY_LOOKUP_BATCH = 50;
 
 /**
  * Country per institution for chart labels/flags. `mv_institution_summary` is
@@ -999,14 +913,11 @@ async function institutionCountries(ids: string[]): Promise<Map<string, string |
   const unique = [...new Set(ids)];
   const country = new Map<string, string | null>();
   if (!unique.length) return country;
-  const sb = supabase();
+  const repo = repository();
   const missing: string[] = [];
   for (let start = 0; start < unique.length; start += COUNTRY_LOOKUP_BATCH) {
     const batch = unique.slice(start, start + COUNTRY_LOOKUP_BATCH);
-    const rows = await rowsOrThrow<{ institution_id: string; country: string | null }>(
-      "mv_institution_summary",
-      sb.from("mv_institution_summary").select("institution_id, country").in("institution_id", batch),
-    );
+    const rows = await repo.getInstitutionCountriesFromSummary(batch);
     const found = new Set<string>();
     for (const row of rows) {
       country.set(row.institution_id, row.country);
@@ -1015,12 +926,8 @@ async function institutionCountries(ids: string[]): Promise<Map<string, string |
     missing.push(...batch.filter((id) => !found.has(id)));
   }
   for (let start = 0; start < missing.length; start += COUNTRY_LOOKUP_BATCH) {
-    const rows = await rowsOrThrow<{ institution_id: string; country: string | null }>(
-      "institution",
-      sb
-        .from("institution")
-        .select("institution_id, country")
-        .in("institution_id", missing.slice(start, start + COUNTRY_LOOKUP_BATCH)),
+    const rows = await repo.getInstitutionCountriesFromBase(
+      missing.slice(start, start + COUNTRY_LOOKUP_BATCH),
     );
     for (const row of rows) country.set(row.institution_id, row.country);
   }
@@ -1066,73 +973,32 @@ const seriesAggregatesData = unstable_cache(
     };
     if (!editionIds.length) return aggregates;
 
-    const sb = supabase();
+    const repo = repository();
     const [summaries, instRows, jelRows, opennessAll, distinctResult] = await Promise.all([
-      rowsOrThrow<{ edition_id: string; papers: number }>(
-        "mv_conference_summary",
-        sb.from("mv_conference_summary").select("edition_id, papers").in("edition_id", editionIds),
-      ),
-      editionIds.length
-        ? Promise.all(
-            chunk(editionIds, CHUNK).map((ids) =>
-              rowsOrThrow<{
-                edition_id: string;
-                institution_id: string;
-                canonical_name: string;
-                papers: number;
-              }>(
-                "mv_conference_top_institutions",
-                sb
-                  .from("mv_conference_top_institutions")
-                  .select("edition_id, institution_id, canonical_name, papers")
-                  .in("edition_id", ids),
-              ),
-            ),
-          ).then((pages) => pages.flat())
-        : [],
+      repo.getConferenceSummaries(editionIds),
       Promise.all(
         chunk(editionIds, CHUNK).map((ids) =>
-          rowsOrThrow<{ edition_id: string; jel_level2: string | null; papers: number }>(
-            "mv_conference_jel_profile",
-            sb
-              .from("mv_conference_jel_profile")
-              .select("edition_id, jel_level2, papers")
-              .in("edition_id", ids),
-          ),
+          repo.getConferenceTopInstitutions(ids),
         ),
       ).then((pages) => pages.flat()),
       Promise.all(
         chunk(editionIds, CHUNK).map((ids) =>
-          rowsOrThrow<{
-            papers: number;
-            inst_n: number;
-            country_n: number;
-            jel_n: number;
-            inst_hhi: number | null;
-            country_hhi: number | null;
-            jel_hhi: number | null;
-            host_share: number | null;
-            institution_top3_share: number | null;
-            country_top3_share: number | null;
-            top_jel: string | null;
-            top_jel_share: number | null;
-            host_institution: string | null;
-            edition_id: string;
-          }>(
-            "mv_conference_openness",
-            sb
-              .from("mv_conference_openness")
-              .select(
-                "edition_id, papers, inst_n, country_n, jel_n, inst_hhi, country_hhi, jel_hhi, host_share, institution_top3_share, country_top3_share, top_jel, top_jel_share, host_institution",
-              )
-              .in("edition_id", ids),
-          ),
+          repo.getConferenceJelProfile(ids),
+        ),
+      ).then((pages) => pages.flat()),
+      Promise.all(
+        chunk(editionIds, CHUNK).map((ids) =>
+          repo.getConferenceOpenness(ids),
         ),
       ).then((pages) => pages.flat()),
       // Distinct union across the series' editions (not a sum of per-edition
       // uniques), matching the per-edition mv_conference_openness definition.
       // Runs in the same batch as the matview reads so it adds no serial latency.
-      sb.rpc("get_series_distinct_counts", { p_series_id: seriesId }),
+      repo.rpc<{ institutions: number; countries: number; jel: number }>(
+        "get_series_distinct_counts",
+        { p_series_id: seriesId },
+        { timeout: "heavy" },
+      ),
     ]);
 
     const { data: distinctData, error: distinctError } = distinctResult;
@@ -1141,11 +1007,7 @@ const seriesAggregatesData = unstable_cache(
         `get_series_distinct_counts failed (${distinctError.code ?? "no code"}): ${distinctError.message}`,
       );
     }
-    const distinct = (distinctData ?? { institutions: 0, countries: 0, jel: 0 }) as {
-      institutions: number;
-      countries: number;
-      jel: number;
-    };
+    const distinct = distinctData ?? { institutions: 0, countries: 0, jel: 0 };
 
     // Empty editions (no programme yet) carry no shares; pooling must ignore
     // them or their null HHI would blank the score.

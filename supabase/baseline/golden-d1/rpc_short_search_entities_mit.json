@@ -1,0 +1,162 @@
+[
+  {
+    "entity_type": "institution",
+    "entity_id": "inst_0fe010814fc0b16f8a39",
+    "label": "MIT FutureTech",
+    "sublabel": "",
+    "score": 0.9210526315789473,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Mitali Das",
+    "label": "Mitali Das",
+    "sublabel": "",
+    "score": 0.9,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Mita Goldar",
+    "label": "Mita Goldar",
+    "sublabel": "",
+    "score": 0.875,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Mitsuru Igami",
+    "label": "Mitsuru Igami",
+    "sublabel": "",
+    "score": 0.8333333333333333,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Mitali R. Mathur",
+    "label": "Mitali R. Mathur",
+    "sublabel": "",
+    "score": 0.7857142857142857,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Mitchell D. Wong",
+    "label": "Mitchell D. Wong",
+    "sublabel": "",
+    "score": 0.7857142857142857,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Mitchell Hoffman",
+    "label": "Mitchell Hoffman",
+    "sublabel": "",
+    "score": 0.7857142857142857,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Mitchell VanVuren",
+    "label": "Mitchell VanVuren",
+    "sublabel": "",
+    "score": 0.7727272727272727,
+    "aliases": []
+  },
+  {
+    "entity_type": "institution",
+    "entity_id": "inst_fb7818eb8590f836afb8",
+    "label": "MITRE Corporation",
+    "sublabel": "",
+    "score": 0.7727272727272727,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Mitchell O’hara-Wild",
+    "label": "Mitchell O’hara-Wild",
+    "sublabel": "",
+    "score": 0.74,
+    "aliases": []
+  },
+  {
+    "entity_type": "institution",
+    "entity_id": "ror_00e2e3n51",
+    "label": "Mitsubishi Electric Research Laboratories (United States)",
+    "sublabel": "United States",
+    "score": 0.5967741935483871,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Mamit Deme",
+    "label": "Mamit Deme",
+    "sublabel": "",
+    "score": 0.4,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Mark Mitchell",
+    "label": "Mark Mitchell",
+    "sublabel": "",
+    "score": 0.3333333333333333,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Amit Seru",
+    "label": "Amit Seru",
+    "sublabel": "",
+    "score": 0.2857142857142857,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Michael Mitchell",
+    "label": "Michael Mitchell",
+    "sublabel": "",
+    "score": 0.2857142857142857,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Smit Gade",
+    "label": "Smit Gade",
+    "sublabel": "",
+    "score": 0.2857142857142857,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Amit Dekel",
+    "label": "Amit Dekel",
+    "sublabel": "",
+    "score": 0.26666666666666666,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Amit Ghosh",
+    "label": "Amit Ghosh",
+    "sublabel": "",
+    "score": 0.26666666666666666,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Amit Goyal",
+    "label": "Amit Goyal",
+    "sublabel": "",
+    "score": 0.26666666666666666,
+    "aliases": []
+  },
+  {
+    "entity_type": "author",
+    "entity_id": "Amit GOYAL",
+    "label": "Amit GOYAL",
+    "sublabel": "",
+    "score": 0.26666666666666666,
+    "aliases": []
+  }
+]

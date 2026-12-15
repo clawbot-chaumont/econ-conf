@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { supabase } from "@/lib/supabase";
+import { repository } from "@/lib/repository";
 import { getJelDescriptions } from "@/lib/data";
 import { isJelCode } from "@/lib/jel";
 import { authorSlug } from "@/lib/slug";
@@ -30,7 +30,7 @@ async function searchPapers(
   offset: number,
   limit: number,
 ): Promise<PaperSearchRow[]> {
-  const { data } = await supabase().rpc("search_papers", {
+  const { data } = await repository().rpc<PaperSearchRow[]>("search_papers", {
     p_q: q,
     p_year: year,
     p_jel_codes: jelCodes && jelCodes.length ? jelCodes : null,
@@ -39,12 +39,12 @@ async function searchPapers(
     p_limit: limit,
     p_offset: offset,
   });
-  return (data ?? []) as PaperSearchRow[];
+  return data ?? [];
 }
 
 async function searchEntities(q: string, limit: number): Promise<SearchEntity[]> {
-  const { data } = await supabase().rpc("search_entities", { p_q: q, p_limit: limit });
-  return (data ?? []) as SearchEntity[];
+  const { data } = await repository().rpc<SearchEntity[]>("search_entities", { p_q: q, p_limit: limit });
+  return data ?? [];
 }
 
 
@@ -80,7 +80,7 @@ export default async function SearchPage({
   searchParams: Promise<SearchParams>;
 }) {
   const params = await searchParams;
-  const sb = supabase();
+  const repo = repository();
 
   const q = params.q?.trim() || null;
   const year = params.year ? Number(params.year) : null;
@@ -93,16 +93,12 @@ export default async function SearchPage({
         .filter((code) => isJelCode(code))
     : null;
 
-  const yearsPromise = sb.from("edition").select("year");
+  const yearsPromise = repo.getEditionYears().then((data) => ({ data }));
   const entitiesPromise = q
     ? searchEntities(q, 10)
     : Promise.resolve([] as SearchEntity[]);
   const editionPromise = edition
-    ? sb
-        .from("edition")
-        .select("edition_id, year, series(name, short_name)")
-        .eq("edition_id", edition)
-        .maybeSingle()
+    ? repo.getEditionWithSeries(edition).then((data) => ({ data }))
     : Promise.resolve({ data: null });
 
   const requestedInstitution = params.institution?.trim() || null;
@@ -112,15 +108,10 @@ export default async function SearchPage({
   }> => {
     if (!requestedInstitution) return { id: null, label: null };
     if (/^(ror_|inst_|institution_)/i.test(requestedInstitution)) {
-      const { data } = await sb
-        .from("mv_institution_summary")
-        .select("canonical_name")
-        .eq("institution_id", requestedInstitution)
-        .maybeSingle();
+      const name = await repo.getInstitutionSummaryName(requestedInstitution);
       return {
         id: requestedInstitution,
-        label:
-          (data as { canonical_name?: string } | null)?.canonical_name ?? requestedInstitution,
+        label: name ?? requestedInstitution,
       };
     }
     const entities = await searchEntities(requestedInstitution, 20);
@@ -129,16 +120,8 @@ export default async function SearchPage({
       .slice(0, 10)
       .map((entity) => entity.entity_id);
     if (!candidateIds.length) return { id: null, label: requestedInstitution };
-    const { data: candidates } = await sb
-      .from("mv_institution_summary")
-      .select("institution_id, canonical_name")
-      .in("institution_id", candidateIds)
-      .order("papers", { ascending: false })
-      .limit(1);
-    const best = ((candidates ?? []) as {
-      institution_id: string;
-      canonical_name: string;
-    }[])[0];
+    const candidates = await repo.getInstitutionSummaries({ ids: candidateIds, limit: 1 });
+    const best = candidates[0];
     return best
       ? { id: best.institution_id, label: best.canonical_name }
       : { id: null, label: requestedInstitution };

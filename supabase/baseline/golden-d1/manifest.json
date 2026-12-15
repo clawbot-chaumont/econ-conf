@@ -1,0 +1,662 @@
+{
+  "rpc_get_jel_descriptions": {
+    "rpc": "get_jel_descriptions",
+    "args": {},
+    "file": "rpc_get_jel_descriptions.json",
+    "sha256": "72ab7a2454318cc16080b6e6acfdc1f12c733369631562c0973e05e32e8eb978",
+    "bytes": 116969
+  },
+  "rpc_get_home_deadlines": {
+    "rpc": "get_home_deadlines",
+    "args": {
+      "p_limit": 6
+    },
+    "file": "rpc_get_home_deadlines.json",
+    "sha256": "17220f2b19b54b781cf5efd860d8ca09298a919be51878a0ca09d205fbec3237",
+    "bytes": 3537
+  },
+  "rpc_get_home_corpus_cards": {
+    "rpc": "get_home_corpus_cards",
+    "args": {
+      "p_limit": 3
+    },
+    "file": "rpc_get_home_corpus_cards.json",
+    "sha256": "fea0790a967ddef4e36350203f46af42763888d43f801290c4ba8fa1fe6d963f",
+    "bytes": 3343
+  },
+  "rpc_get_edition_last_updated": {
+    "rpc": "get_edition_last_updated",
+    "args": {},
+    "file": "rpc_get_edition_last_updated.json",
+    "sha256": "76704fba0e8c879901ec3caf0514fa3c730b44adc9b3d1a15b9520312e72e628",
+    "bytes": 7186
+  },
+  "rpc_get_conferences_by_jel": {
+    "rpc": "get_conferences_by_jel",
+    "args": {
+      "p_code": "E"
+    },
+    "file": "rpc_get_conferences_by_jel.json",
+    "sha256": "6d429516ade3264a1eba9ddc9699ba701a9bdc6e66c26fbed04b1ee8f765f638",
+    "bytes": 19586
+  },
+  "rpc_get_jel_subcodes": {
+    "rpc": "get_jel_subcodes",
+    "args": {
+      "p_code": "E"
+    },
+    "file": "rpc_get_jel_subcodes.json",
+    "sha256": "b912c0921649e44a15cc76d0f4e4c29e6987f37a7ab4b86e24d6af60bb26a728",
+    "bytes": 744
+  },
+  "rpc_get_jel_conferences": {
+    "rpc": "get_jel_conferences",
+    "args": {
+      "p_code": "E",
+      "p_limit": 5
+    },
+    "file": "rpc_get_jel_conferences.json",
+    "sha256": "eda08be7e755ef4097f8cbd0a881bdbe12cfc9f42ab67acd984069a3fbdf0841",
+    "bytes": 1953
+  },
+  "rpc_get_jel_institutions": {
+    "rpc": "get_jel_institutions",
+    "args": {
+      "p_code": "E",
+      "p_limit": 5
+    },
+    "file": "rpc_get_jel_institutions.json",
+    "sha256": "767c07019b869dc3cb4441a182fd28b74e7b657deb07637d873fd311de0bbe25",
+    "bytes": 741
+  },
+  "rpc_get_conference_page": {
+    "rpc": "get_conference_page",
+    "args": {
+      "p_edition_id": "afse-2026"
+    },
+    "file": "rpc_get_conference_page.json",
+    "sha256": "79a5220612a14ef0cb4c62b41deec015efb2a8166609de703bcc57697b352434",
+    "bytes": 32675
+  },
+  "rpc_get_conference_edition": {
+    "rpc": "get_conference_edition",
+    "args": {
+      "p_edition_id": "afse-2026"
+    },
+    "file": "rpc_get_conference_edition.json",
+    "sha256": "15de978d855e25ca52c8f0dc90d28f854bc52d0d160013bcc251a1e37b54bbf0",
+    "bytes": 36121
+  },
+  "rpc_get_edition_papers": {
+    "rpc": "get_edition_papers",
+    "args": {
+      "p_edition_id": "afse-2026",
+      "p_limit": 20,
+      "p_offset": 0
+    },
+    "file": "rpc_get_edition_papers.json",
+    "sha256": "971c16cbc6d1d4da1d5d8d05b1a0238749bcc04ef68c5928e027e35d575da39f",
+    "bytes": 13186
+  },
+  "rpc_get_edition_papers_compact": {
+    "rpc": "get_edition_papers_compact",
+    "args": {
+      "p_edition_id": "afse-2026",
+      "p_limit": 20,
+      "p_offset": 0
+    },
+    "file": "rpc_get_edition_papers_compact.json",
+    "sha256": "449a5038439c5238226b50ff852a04f73e4387b058608a027d44be8c4baf2d44",
+    "bytes": 12522
+  },
+  "rpc_get_edition_paper_facets": {
+    "rpc": "get_edition_paper_facets",
+    "args": {
+      "p_edition_id": "afse-2026"
+    },
+    "file": "rpc_get_edition_paper_facets.json",
+    "sha256": "e9568ded7dd56a721bb789db2a46eadcabff2bf925194653c3f7c3ab21f4c0d5",
+    "bytes": 9331
+  },
+  "rpc_get_institution_page": {
+    "rpc": "get_institution_page",
+    "args": {
+      "p_id": "ror_053ez2v94"
+    },
+    "file": "rpc_get_institution_page.json",
+    "sha256": "971995bd571de5ed99f3968d1c5189abdd2c68bd1b0563e6b6216e45845b9f1a",
+    "bytes": 696
+  },
+  "rpc_get_institution_page_parallel": {
+    "rpc": "get_institution_page_parallel",
+    "args": {
+      "p_id": "ror_053ez2v94",
+      "p_jel_codes": null,
+      "p_series_id": null,
+      "p_q": null,
+      "p_offset": 0,
+      "p_limit": 20
+    },
+    "file": "rpc_get_institution_page_parallel.json",
+    "sha256": "4900ae24aad82a8359d91f6d032fa247c37c5901137acc57cbf884cb706587d0",
+    "bytes": 3088
+  },
+  "rpc_get_institution_paper_facets": {
+    "rpc": "get_institution_paper_facets",
+    "args": {
+      "p_id": "ror_053ez2v94"
+    },
+    "file": "rpc_get_institution_paper_facets.json",
+    "sha256": "18845e30e4f34dd91dac7604c38551e2aed583459c86965921b274fda110bf4f",
+    "bytes": 250
+  },
+  "rpc_get_institution_countries": {
+    "rpc": "get_institution_countries",
+    "args": {},
+    "file": "rpc_get_institution_countries.json",
+    "sha256": "3968e18b1b038861fae9ae1cbd9f977c8d86645f5f8ebfd59bdc83df7cea9b68",
+    "bytes": 7601
+  },
+  "rpc_get_institution_series_counts": {
+    "rpc": "get_institution_series_counts",
+    "args": {
+      "p_institution_ids": [
+        "ror_053ez2v94"
+      ],
+      "p_series_ids": [
+        "afse",
+        "aea",
+        "eea"
+      ],
+      "p_edition_ids": null
+    },
+    "file": "rpc_get_institution_series_counts.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "rpc_search_papers": {
+    "rpc": "search_papers",
+    "args": {
+      "p_q": "monetary policy",
+      "p_limit": 10,
+      "p_offset": 0
+    },
+    "file": "rpc_search_papers.json",
+    "sha256": "e0d4ae26b4d38130a3dc5ef43c7c92ba87c107d209e1eddfee0d403f7ab49b32",
+    "bytes": 14966
+  },
+  "rpc_search_entities": {
+    "rpc": "search_entities",
+    "args": {
+      "p_q": "london school",
+      "p_limit": 10
+    },
+    "file": "rpc_search_entities.json",
+    "sha256": "a33e5f38a6d03359d8f9426daafd0d11148df27223aad3096be3ef4e2daf1443",
+    "bytes": 1079
+  },
+  "rpc_search_institutions": {
+    "rpc": "search_institutions",
+    "args": {
+      "p_q": "london",
+      "p_limit": 10
+    },
+    "file": "rpc_search_institutions.json",
+    "sha256": "ee0054f39bd0057a4a8132e670a23369c5bee320b26b34a180c26333a9aa9545",
+    "bytes": 1434
+  },
+  "rpc_get_author_appearances": {
+    "rpc": "get_author_appearances",
+    "args": {
+      "p_name": "Robert Hall",
+      "p_limit": 10
+    },
+    "file": "rpc_get_author_appearances.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "rpc_similar_conferences": {
+    "rpc": "similar_conferences",
+    "args": {
+      "p_edition_id": "afse-2026",
+      "p_limit": 3
+    },
+    "file": "rpc_similar_conferences.json",
+    "sha256": "12d033b0f68eb865edf8687ac6d7d0916051274a6b14762c1df8f8cd3deeb112",
+    "bytes": 1066
+  },
+  "rpc_get_series_hub": {
+    "rpc": "get_series_hub",
+    "args": {
+      "p_series_id": "afse"
+    },
+    "file": "rpc_get_series_hub.json",
+    "sha256": "7e006a5089cd7792a0da88230f9daea548f644a1f82c30e67ef3e6b8acf69ece",
+    "bytes": 2766
+  },
+  "rpc_get_series_distinct_counts": {
+    "rpc": "get_series_distinct_counts",
+    "args": {
+      "p_series_id": "afse"
+    },
+    "file": "rpc_get_series_distinct_counts.json",
+    "sha256": "3927734e697d29c273f440f08caf6db75281e330248a24aac87b4fa8f99295a2",
+    "bytes": 57
+  },
+  "rpc_get_deadlines": {
+    "rpc": "get_deadlines",
+    "args": {
+      "p_jel": null,
+      "p_include_closed": false,
+      "p_limit": 10
+    },
+    "file": "rpc_get_deadlines.json",
+    "sha256": "5704a515401495882a7e4ead2940f0edb47279232e0e4f0c019ae45bdd151c1e",
+    "bytes": 5928
+  },
+  "rpc_get_conference_wrapped": {
+    "rpc": "get_conference_wrapped",
+    "args": {
+      "p_series": "afse",
+      "p_year": 2026
+    },
+    "file": "rpc_get_conference_wrapped.json",
+    "sha256": "17fbdb395ac9828ddeb1ccba7518a8d4601a02ff1f3acca4231937e43e713a9e",
+    "bytes": 1998
+  },
+  "rpc_series_latest_edition": {
+    "rpc": "series_latest_edition",
+    "args": {},
+    "file": "rpc_series_latest_edition.json",
+    "sha256": "06dfe1035314676f358d0e8a710d6fa1233f1d4121a809d8be2b09ff98c88bb8",
+    "bytes": 7523
+  },
+  "rpc_list_authors_page0": {
+    "rpc": "list_authors",
+    "args": {
+      "offset": 0,
+      "limit": 100
+    },
+    "file": "rpc_list_authors_page0.json",
+    "sha256": "f12376be09e3584aba8d347b9c9a799c7bf20d8bfcaf104d85c3c5e2a654611a",
+    "bytes": 2167410
+  },
+  "rpc_get_alert_signals": {
+    "rpc": "get_alert_signals",
+    "args": {
+      "p_target_date": "2026-12-28"
+    },
+    "file": "rpc_get_alert_signals.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "rpc_resolve_institution_slug": {
+    "rpc": "resolve_institution_slug",
+    "args": {
+      "p_slug": "london-school-of-economics-and-political-science"
+    },
+    "file": "rpc_resolve_institution_slug.json",
+    "sha256": "1a0890de3ec06bcf14540b692fb0081e124a643ef22f38ff360ff9f6cf93a011",
+    "bytes": 114
+  },
+  "rpc_institution_slugs_for": {
+    "rpc": "institution_slugs_for",
+    "args": {
+      "p_ids": [
+        "ror_053ez2v94",
+        "ror_04m5j1k67"
+      ]
+    },
+    "file": "rpc_institution_slugs_for.json",
+    "sha256": "ac777ab3d3c19069996963f1d2083ef8b738a2acc675039a44802b848b910abd",
+    "bytes": 161
+  },
+  "rpc_resolve_author_slug": {
+    "rpc": "resolve_author_slug",
+    "args": {
+      "p_slug": "michael-weber"
+    },
+    "file": "rpc_resolve_author_slug.json",
+    "sha256": "f4408dfdd8cffc58bae098eb2def7986bf04110a78b3543dc2158511af798aae",
+    "bytes": 115
+  },
+  "rpc_author_slugs_for": {
+    "rpc": "author_slugs_for",
+    "args": {
+      "p_keys": [
+        "michael weber"
+      ]
+    },
+    "file": "rpc_author_slugs_for.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "rpc_get_jel_page": {
+    "rpc": "get_jel_page",
+    "args": {
+      "p_code": "E"
+    },
+    "file": "rpc_get_jel_page.json",
+    "sha256": "a28d7eb01b40ce0cf58265640794542f98beeb9b4f7471e92c9452ea94beee1d",
+    "bytes": 207
+  },
+  "rpc_get_jel_paper_facets": {
+    "rpc": "get_jel_paper_facets",
+    "args": {
+      "p_code": "E"
+    },
+    "file": "rpc_get_jel_paper_facets.json",
+    "sha256": "fced6c75162f0af1c1f06ec570d4beddd5d722709d445b34e01a3f4489529ef4",
+    "bytes": 108987
+  },
+  "rpc_short_search_entities_mit": {
+    "rpc": "search_entities",
+    "args": {
+      "p_q": "MIT",
+      "p_limit": 20
+    },
+    "file": "rpc_short_search_entities_mit.json",
+    "sha256": "c93e310a01fdd9791bcf7d0522f7a9bd0174f4c82a342714429a2f17c00ede16",
+    "bytes": 3505
+  },
+  "rpc_short_search_institutions_mit": {
+    "rpc": "search_institutions",
+    "args": {
+      "p_q": "MIT",
+      "p_limit": 20
+    },
+    "file": "rpc_short_search_institutions_mit.json",
+    "sha256": "e486ccd796941fb24e6f47eafb374a31fb0cc4180525165603d02cc2fc3545b0",
+    "bytes": 2020
+  },
+  "rpc_short_search_papers_mit": {
+    "rpc": "search_papers",
+    "args": {
+      "p_q": "MIT",
+      "p_limit": 20,
+      "p_offset": 0
+    },
+    "file": "rpc_short_search_papers_mit.json",
+    "sha256": "53178bf903495188448532acb439f564c88b6cfce177d5525768b1ce9f6bd803",
+    "bytes": 31002
+  },
+  "rpc_short_search_entities_ecb": {
+    "rpc": "search_entities",
+    "args": {
+      "p_q": "ECB",
+      "p_limit": 20
+    },
+    "file": "rpc_short_search_entities_ecb.json",
+    "sha256": "fe1d3efcb77f83750e9e5f87f0905f544d70c26557cae2aa15ab450aa099baa7",
+    "bytes": 781
+  },
+  "rpc_short_search_institutions_ecb": {
+    "rpc": "search_institutions",
+    "args": {
+      "p_q": "ECB",
+      "p_limit": 20
+    },
+    "file": "rpc_short_search_institutions_ecb.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "rpc_short_search_papers_ecb": {
+    "rpc": "search_papers",
+    "args": {
+      "p_q": "ECB",
+      "p_limit": 20,
+      "p_offset": 0
+    },
+    "file": "rpc_short_search_papers_ecb.json",
+    "sha256": "b8a6b0908eaecf36e1a80aa87b167c93968440751fae9b0d91ad7bb607bac731",
+    "bytes": 15776
+  },
+  "rpc_short_search_entities_lse": {
+    "rpc": "search_entities",
+    "args": {
+      "p_q": "LSE",
+      "p_limit": 20
+    },
+    "file": "rpc_short_search_entities_lse.json",
+    "sha256": "5f9cdf37c794f7b5a5eca1bd82ebfb521d9e0d17ae9e6bae3c701fd784b49ba8",
+    "bytes": 3504
+  },
+  "rpc_short_search_institutions_lse": {
+    "rpc": "search_institutions",
+    "args": {
+      "p_q": "LSE",
+      "p_limit": 20
+    },
+    "file": "rpc_short_search_institutions_lse.json",
+    "sha256": "e3fcb298fb10be75a589e062b76653eca11ebf9000a5611075c79d3b370a775f",
+    "bytes": 864
+  },
+  "rpc_short_search_papers_lse": {
+    "rpc": "search_papers",
+    "args": {
+      "p_q": "LSE",
+      "p_limit": 20,
+      "p_offset": 0
+    },
+    "file": "rpc_short_search_papers_lse.json",
+    "sha256": "c9c54b0f71966e7661d24b700e56deae197ef763794048de8462964215bf24a9",
+    "bytes": 38731
+  },
+  "rpc_short_search_entities_ai": {
+    "rpc": "search_entities",
+    "args": {
+      "p_q": "AI",
+      "p_limit": 20
+    },
+    "file": "rpc_short_search_entities_ai.json",
+    "sha256": "6c59b0209391abd4d5e8329b0acfa42984010298eb4ec21033ab8a8ac80087bc",
+    "bytes": 3323
+  },
+  "rpc_short_search_institutions_ai": {
+    "rpc": "search_institutions",
+    "args": {
+      "p_q": "AI",
+      "p_limit": 20
+    },
+    "file": "rpc_short_search_institutions_ai.json",
+    "sha256": "18470ba22356936b45ab06593029bfa893d8332d6eb77b150a7858a43f25eed8",
+    "bytes": 2705
+  },
+  "rpc_short_search_papers_ai": {
+    "rpc": "search_papers",
+    "args": {
+      "p_q": "AI",
+      "p_limit": 20,
+      "p_offset": 0
+    },
+    "file": "rpc_short_search_papers_ai.json",
+    "sha256": "505f59758293d1ea8da9f53c924e568d5cde655340a68db509c25e170b372e3a",
+    "bytes": 31600
+  },
+  "rpc_short_search_entities_e5": {
+    "rpc": "search_entities",
+    "args": {
+      "p_q": "E5",
+      "p_limit": 20
+    },
+    "file": "rpc_short_search_entities_e5.json",
+    "sha256": "6cc75dcb68d2dfa7bb0119e3122fd3d3a1dcf859f774d472a358278df97f4bfa",
+    "bytes": 1462
+  },
+  "rpc_short_search_institutions_e5": {
+    "rpc": "search_institutions",
+    "args": {
+      "p_q": "E5",
+      "p_limit": 20
+    },
+    "file": "rpc_short_search_institutions_e5.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "rpc_short_search_papers_e5": {
+    "rpc": "search_papers",
+    "args": {
+      "p_q": "E5",
+      "p_limit": 20,
+      "p_offset": 0
+    },
+    "file": "rpc_short_search_papers_e5.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "rpc_short_search_entities_g1": {
+    "rpc": "search_entities",
+    "args": {
+      "p_q": "G1",
+      "p_limit": 20
+    },
+    "file": "rpc_short_search_entities_g1.json",
+    "sha256": "8fc53068e835fdedf7d0a3e3423c6ee7bbeb568008aaf7033ead28ed42a7da0c",
+    "bytes": 2196
+  },
+  "rpc_short_search_institutions_g1": {
+    "rpc": "search_institutions",
+    "args": {
+      "p_q": "G1",
+      "p_limit": 20
+    },
+    "file": "rpc_short_search_institutions_g1.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "rpc_short_search_papers_g1": {
+    "rpc": "search_papers",
+    "args": {
+      "p_q": "G1",
+      "p_limit": 20,
+      "p_offset": 0
+    },
+    "file": "rpc_short_search_papers_g1.json",
+    "sha256": "e9b10b781695c69bbd6242b65dabaaad4c2ed53ba05a019dc02dfa3051631c80",
+    "bytes": 1494
+  },
+  "rpc_home_example_search_entities_which_conferences_host_presenters_from_the_europ": {
+    "rpc": "search_entities",
+    "args": {
+      "p_q": "Which conferences host presenters from the European Central Bank?",
+      "p_limit": 20
+    },
+    "file": "rpc_home_example_search_entities_which_conferences_host_presenters_from_the_europ.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "rpc_home_example_search_institutions_which_conferences_host_presenters_from_the_europ": {
+    "rpc": "search_institutions",
+    "args": {
+      "p_q": "Which conferences host presenters from the European Central Bank?",
+      "p_limit": 20
+    },
+    "file": "rpc_home_example_search_institutions_which_conferences_host_presenters_from_the_europ.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "rpc_home_example_search_papers_which_conferences_host_presenters_from_the_europ": {
+    "rpc": "search_papers",
+    "args": {
+      "p_q": "Which conferences host presenters from the European Central Bank?",
+      "p_limit": 20,
+      "p_offset": 0
+    },
+    "file": "rpc_home_example_search_papers_which_conferences_host_presenters_from_the_europ.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "rpc_home_example_search_entities_which_economists_work_on_inflation": {
+    "rpc": "search_entities",
+    "args": {
+      "p_q": "Which economists work on inflation?",
+      "p_limit": 20
+    },
+    "file": "rpc_home_example_search_entities_which_economists_work_on_inflation.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "rpc_home_example_search_institutions_which_economists_work_on_inflation": {
+    "rpc": "search_institutions",
+    "args": {
+      "p_q": "Which economists work on inflation?",
+      "p_limit": 20
+    },
+    "file": "rpc_home_example_search_institutions_which_economists_work_on_inflation.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "rpc_home_example_search_papers_which_economists_work_on_inflation": {
+    "rpc": "search_papers",
+    "args": {
+      "p_q": "Which economists work on inflation?",
+      "p_limit": 20,
+      "p_offset": 0
+    },
+    "file": "rpc_home_example_search_papers_which_economists_work_on_inflation.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "rpc_home_example_search_entities_who_is_presenting_at_the_american_economic_assoc": {
+    "rpc": "search_entities",
+    "args": {
+      "p_q": "Who is presenting at the American Economic Association meeting?",
+      "p_limit": 20
+    },
+    "file": "rpc_home_example_search_entities_who_is_presenting_at_the_american_economic_assoc.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "rpc_home_example_search_institutions_who_is_presenting_at_the_american_economic_assoc": {
+    "rpc": "search_institutions",
+    "args": {
+      "p_q": "Who is presenting at the American Economic Association meeting?",
+      "p_limit": 20
+    },
+    "file": "rpc_home_example_search_institutions_who_is_presenting_at_the_american_economic_assoc.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "rpc_home_example_search_papers_who_is_presenting_at_the_american_economic_assoc": {
+    "rpc": "search_papers",
+    "args": {
+      "p_q": "Who is presenting at the American Economic Association meeting?",
+      "p_limit": 20,
+      "p_offset": 0
+    },
+    "file": "rpc_home_example_search_papers_who_is_presenting_at_the_american_economic_assoc.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "rpc_home_example_search_entities_which_institutions_present_the_most_papers": {
+    "rpc": "search_entities",
+    "args": {
+      "p_q": "Which institutions present the most papers?",
+      "p_limit": 20
+    },
+    "file": "rpc_home_example_search_entities_which_institutions_present_the_most_papers.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "rpc_home_example_search_institutions_which_institutions_present_the_most_papers": {
+    "rpc": "search_institutions",
+    "args": {
+      "p_q": "Which institutions present the most papers?",
+      "p_limit": 20
+    },
+    "file": "rpc_home_example_search_institutions_which_institutions_present_the_most_papers.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "rpc_home_example_search_papers_which_institutions_present_the_most_papers": {
+    "rpc": "search_papers",
+    "args": {
+      "p_q": "Which institutions present the most papers?",
+      "p_limit": 20,
+      "p_offset": 0
+    },
+    "file": "rpc_home_example_search_papers_which_institutions_present_the_most_papers.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  }
+}

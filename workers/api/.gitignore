@@ -1,0 +1,5 @@
+node_modules/
+.wrangler/
+src/corpus/seed.sqlite*
+src/corpus/seed-chunks/
+src/corpus/base_data.json

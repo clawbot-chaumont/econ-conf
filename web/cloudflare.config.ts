@@ -1,0 +1,46 @@
+import { bindings, defineConfig, defineWorker } from "cf/config";
+import { createWorkersCacheConfig } from "@vinext/cloudflare/cache/config";
+
+const cache = await createWorkersCacheConfig();
+
+export default defineConfig({
+  accountId: "faa0e6477b1406bc058013989246a2b2",
+  worker: defineWorker({
+    ...cache,
+    name: "econ-conf-web",
+    entrypoint: "worker-entry.ts",
+    compatibilityDate: "2026-12-14",
+    assets: {
+      htmlHandling: "none",
+      notFoundHandling: "none",
+      runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*", "!/payloads/*"],
+    },
+    env: {
+      ...cache.env,
+      ASSETS: bindings.assets(),
+      // Canonical production origin used for sitemaps, canonicals and OG URLs.
+      NEXT_PUBLIC_SITE_URL: bindings.text("https://www.econwip.eu"),
+      NEXT_PUBLIC_API_BASE_URL: bindings.text("https://econ-conf-api.economicsconferences-app.workers.dev"),
+      // Service binding to the API Worker (avoids same-zone Worker-to-Worker
+      // fetch restrictions; used by /api/alerts/* proxies).
+      API: bindings.worker({ worker: "econ-conf-api" }),
+      // Cloudflare D1 corpus read replica (serving data only; user/alert
+      // tables live in the separate DB_ALERTS database on econ-conf-api).
+      // Slim v2 corpus DB (blue-green target): paper search/sort/FTS only.
+      DB_CORPUS: bindings.d1({ id: "5e74f9d3-bf52-48ba-a1e2-062c31537d4c" }),
+      // Legacy full corpus DB: only for rare un-precomputed RPC fallback.
+      DB_CORPUS_LEGACY: bindings.d1({ id: "eaef7d7b-98f9-4a80-ba57-8419d744450f" }),
+      PAYLOAD_PUBLISH_ID: bindings.text("v1"),
+      DATA_BACKEND: bindings.text("d1"),
+      // Per-request D1 instrumentation headers (set "0" to disable overhead).
+      D1_DIAGNOSTICS: bindings.text("1"),
+      // Legacy Supabase fallback / edge-function calls until econ-conf-api is live.
+      SUPABASE_SERVICE_ROLE_KEY: bindings.secret(),
+      REVALIDATE_SECRET: bindings.secret(),
+      CRON_SECRET: bindings.secret(),
+    },
+    exports: {
+      ...cache.exports,
+    },
+  }),
+});

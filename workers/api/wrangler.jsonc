@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "econ-conf-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-14",
+  "compatibility_flags": ["nodejs_compat"],
+  "account_id": "faa0e6477b1406bc058013989246a2b2",
+  "d1_databases": [
+    {
+      "binding": "DB_CORPUS",
+      "database_name": "econ-conf-corpus",
+      "database_id": "eaef7d7b-98f9-4a80-ba57-8419d744450f"
+    },
+    {
+      "binding": "DB_ALERTS",
+      "database_name": "econ-conf-alerts",
+      "database_id": "c20663c0-1aad-437b-b549-7cabdef66a32"
+    }
+  ],
+  "vars": {
+    "PUBLIC_SITE_URL": "https://www.econwip.eu",
+    "ALLOWED_ORIGINS": "https://www.econwip.eu,https://econwip.eu,https://econ-conf-web.economicsconferences-app.workers.dev"
+  },
+  "triggers": {
+    "crons": ["0 6 * * *"]
+  },
+  "observability": {
+    "enabled": true
+  }
+}

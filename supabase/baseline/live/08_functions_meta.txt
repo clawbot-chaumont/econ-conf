@@ -1,0 +1,47 @@
+signature	proname	security_definer	provolatile	proconfig	acl
+audit_change()	audit_change	False	v	['search_path=pg_catalog, public']	{postgres=X/postgres,service_role=X/postgres}
+author_key_of(text)	author_key_of	False	i		{=X/postgres,postgres=X/postgres,service_role=X/postgres}
+author_slugs_for(text[])	author_slugs_for	True	s	['search_path=public, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+bump_rate_limit(text,timestamp with time zone)	bump_rate_limit	True	v	['search_path=public, pg_temp']	{postgres=X/postgres,service_role=X/postgres}
+get_alert_signals(date)	get_alert_signals	True	s	['search_path=public, pg_temp']	{postgres=X/postgres,service_role=X/postgres}
+get_author_appearances(text,integer)	get_author_appearances	True	s	['search_path=public, extensions, pg_temp', 'statement_timeout=10s']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_conference_edition(text)	get_conference_edition	True	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_conference_page(text)	get_conference_page	True	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_conference_wrapped(text,integer)	get_conference_wrapped	True	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_conferences_by_jel(text,integer)	get_conferences_by_jel	True	s	['search_path=public, extensions, pg_temp']	{=X/postgres,postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_deadlines(text,boolean,integer)	get_deadlines	True	s	['search_path=public, extensions, pg_temp']	{=X/postgres,postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_edition_last_updated()	get_edition_last_updated	False	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_edition_paper_facets(text)	get_edition_paper_facets	True	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_edition_papers(text,text,text[],text,integer,integer)	get_edition_papers	True	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_edition_papers_compact(text,text,text[],text,integer,integer)	get_edition_papers_compact	True	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_home_corpus_cards(integer)	get_home_corpus_cards	True	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres}
+get_home_deadlines(integer)	get_home_deadlines	True	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_institution_countries()	get_institution_countries	True	s	['search_path=public, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_institution_page(text)	get_institution_page	True	s	['search_path=public, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_institution_page_parallel(text,text[],text,text,integer,integer)	get_institution_page_parallel	True	s	['search_path=public, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_institution_paper_facets(text)	get_institution_paper_facets	True	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_institution_series_counts(text[],text[],text[])	get_institution_series_counts	True	s	['search_path=public, pg_temp']	{=X/postgres,postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_jel_conferences(text,integer)	get_jel_conferences	True	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_jel_descriptions()	get_jel_descriptions	True	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_jel_institutions(text,integer)	get_jel_institutions	True	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_jel_page(text)	get_jel_page	True	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_jel_paper_facets(text)	get_jel_paper_facets	True	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_jel_subcodes(text)	get_jel_subcodes	True	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_paper_authors_detail(text[])	get_paper_authors_detail	True	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_series_distinct_counts(text)	get_series_distinct_counts	True	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+get_series_hub(text)	get_series_hub	True	s	['search_path=public, extensions, pg_temp']	{=X/postgres,postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+institution_slugs_for(text[])	institution_slugs_for	True	s	['search_path=public, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+list_authors()	list_authors	True	s	['search_path=public, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+open_hhi(text,text)	open_hhi	False	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres}
+refresh_analytics()	refresh_analytics	True	v	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres}
+reject_mutation()	reject_mutation	False	v	['search_path=pg_catalog, public']	{postgres=X/postgres,service_role=X/postgres}
+resolve_author_slug(text)	resolve_author_slug	True	s	['search_path=public, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+resolve_institution_slug(text)	resolve_institution_slug	True	s	['search_path=public, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+search_entities(text,integer)	search_entities	False	s	['search_path=public, extensions, pg_temp', 'statement_timeout=10s']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+search_fold(text)	search_fold	False	i		{=X/postgres,postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+search_institutions(text,integer)	search_institutions	True	s	['search_path=public, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+search_papers(text,text,text,integer,text[],text,integer,integer)	search_papers	True	s	['search_path=public, extensions, pg_temp', 'statement_timeout=20s']	{=X/postgres,postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+search_words(text)	search_words	False	i		{=X/postgres,postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+series_latest_edition()	series_latest_edition	True	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+similar_conferences(text,integer)	similar_conferences	True	s	['search_path=public, extensions, pg_temp']	{postgres=X/postgres,service_role=X/postgres,anon=X/postgres,authenticated=X/postgres}
+trg_paper_jel_refresh_analytics()	trg_paper_jel_refresh_analytics	True	v	['search_path=public, extensions, pg_temp']	{=X/postgres,postgres=X/postgres,service_role=X/postgres}

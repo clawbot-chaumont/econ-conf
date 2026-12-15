@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
-import { supabase } from "@/lib/supabase";
+import { repository } from "@/lib/repository";
 import { pct, plural } from "@/lib/format";
 import { CountryFlag } from "@/components/CountryFlag";
 import { createJelNamer, trimJelDescriptions } from "@/lib/jel";
@@ -115,7 +115,7 @@ export default async function InstitutionPage({
 }) {
   const { slug } = await params;
   const sp = await searchParams;
-  const sb = supabase();
+  const repo = repository();
 
   const entry = await resolveInstitutionSlug(slug);
   if (!entry) notFound();
@@ -147,11 +147,7 @@ export default async function InstitutionPage({
       compareId && compareId !== id ? getInstitutionPage(compareId) : Promise.resolve(null),
       getSeriesIndex(),
       getJelDescriptions(),
-      sb
-        .from("mv_institution_summary")
-        .select("institution_id, canonical_name")
-        .order("papers", { ascending: false })
-        .limit(25),
+      repo.getInstitutionOptions(25),
       getSeriesSlugIndex(),
       getInstitutionPaperFacets(id),
     ]);
@@ -289,8 +285,7 @@ export default async function InstitutionPage({
   });
 
   const kind = institutionKind(inst.canonical_name);
-  const compareOptions = ((pickerResult.data ?? []) as { institution_id: string; canonical_name: string }[])
-    .filter((row) => row.institution_id !== inst.institution_id);
+  const compareOptions = pickerResult.filter((row) => row.institution_id !== inst.institution_id);
 
   const canonical = canonicalUrl(canonicalPath);
   const knowsAbout = [...new Set(

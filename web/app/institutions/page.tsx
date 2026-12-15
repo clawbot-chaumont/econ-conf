@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { supabase } from "@/lib/supabase";
-import { rowsOrThrow, rpcRowsOrThrow } from "@/lib/db";
+import { repository } from "@/lib/repository";
+import { rpcRowsOrThrow } from "@/lib/db";
 import { getAllInstitutions } from "@/lib/data";
 import type { InstitutionSummary, SearchEntity } from "@/lib/types";
 import { institutionKind, kindLabel } from "@/lib/institution";
@@ -71,9 +71,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const revalidate = 300;
 
-const COLUMNS =
-  "institution_id, canonical_name, ror_id, country, papers, appearances, conferences, editions";
-
 /** Rows shown per page when a country filter is active (its full population). */
 const COUNTRY_PAGE_SIZE = 100;
 
@@ -88,14 +85,14 @@ export default async function InstitutionsPage({
   const term = sp.q?.trim() ?? "";
   const country = sp.country?.trim() ?? "";
   const page = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
-  const sb = supabase();
+  const repo = repository();
 
   // Every country with at least one institution (all ~100), with counts, so the
   // dropdown is complete regardless of which institutions the list shows.
   const [countries, totals] = await Promise.all([
     rpcRowsOrThrow<CountryOption>(
       "get_institution_countries",
-      sb.rpc("get_institution_countries"),
+      repo.rpc("get_institution_countries"),
     ),
     institutionTotals(),
   ]);
@@ -109,46 +106,27 @@ export default async function InstitutionsPage({
     if (total > 0) {
       const pageClamped = Math.min(page, Math.max(1, Math.ceil(total / COUNTRY_PAGE_SIZE)));
       const from = (pageClamped - 1) * COUNTRY_PAGE_SIZE;
-      institutions = await rowsOrThrow<InstitutionSummary>(
-        "mv_institution_summary",
-        sb
-          .from("mv_institution_summary")
-          .select(COLUMNS)
-          .eq("country", country)
-          .order("papers", { ascending: false })
-          .order("canonical_name")
-          .range(from, from + COUNTRY_PAGE_SIZE - 1),
-      );
+      institutions = await repo.getInstitutionSummaries({
+        country,
+        orderBy: "papers_name",
+        offset: from,
+        limit: COUNTRY_PAGE_SIZE,
+      });
     }
   } else if (term) {
     const entities = await rpcRowsOrThrow<SearchEntity>(
       "search_entities",
-      sb.rpc("search_entities", { p_q: term, p_limit: 60 }),
+      repo.rpc("search_entities", { p_q: term, p_limit: 60 }),
     );
     const ids = entities
       .filter((entity) => entity.entity_type === "institution")
       .map((entity) => entity.entity_id);
     if (ids.length) {
-      let query = sb
-        .from("mv_institution_summary")
-        .select(COLUMNS)
-        .in("institution_id", ids);
-      if (country) query = query.eq("country", country);
-      institutions = await rowsOrThrow<InstitutionSummary>(
-        "mv_institution_summary",
-        query.order("papers", { ascending: false }),
-      );
+      institutions = await repo.getInstitutionSummaries({ ids, country });
     }
     total = institutions.length;
   } else {
-    institutions = await rowsOrThrow<InstitutionSummary>(
-      "mv_institution_summary",
-      sb
-        .from("mv_institution_summary")
-        .select(COLUMNS)
-        .order("papers", { ascending: false })
-        .limit(100),
-    );
+    institutions = await repo.getInstitutionSummaries({ limit: 100 });
     total = institutions.length;
   }
 

@@ -1,0 +1,4987 @@
+{
+  "conferences": [
+    {
+      "edition_id": "aea-2027",
+      "series_id": "aea",
+      "name": "American Economic Association Annual Meeting",
+      "year": 2027,
+      "papers": 183
+    },
+    {
+      "edition_id": "afa-2027",
+      "series_id": "afa",
+      "name": "American Finance Association Annual Meeting",
+      "year": 2027,
+      "papers": 5
+    },
+    {
+      "edition_id": "freda-2027",
+      "series_id": "freda",
+      "name": "Federal Reserve Day-After Conference on Financial Markets and Institutions",
+      "year": 2027,
+      "papers": 3
+    },
+    {
+      "edition_id": "ec2-2026",
+      "series_id": "ec2",
+      "name": "(EC)^2 Conference",
+      "year": 2026,
+      "papers": 1
+    },
+    {
+      "edition_id": "scficf-2026",
+      "series_id": "scficf",
+      "name": "8th Summer Conference on Financial Intermediation and Corporate Finance",
+      "year": 2026,
+      "papers": 2
+    },
+    {
+      "edition_id": "aea-2026",
+      "series_id": "aea",
+      "name": "American Economic Association Annual Meeting",
+      "year": 2026,
+      "papers": 170
+    },
+    {
+      "edition_id": "afa-2026",
+      "series_id": "afa",
+      "name": "American Finance Association Annual Meeting",
+      "year": 2026,
+      "papers": 32
+    },
+    {
+      "edition_id": "acmfr-2026",
+      "series_id": "acmfr",
+      "name": "Annual Conference on Macro-Finance Research",
+      "year": 2026,
+      "papers": 2
+    },
+    {
+      "edition_id": "ssfmr-2026",
+      "series_id": "ssfmr",
+      "name": "Annual Meeting of the Swiss Society for Financial Market Research (SGF)",
+      "year": 2026,
+      "papers": 5
+    },
+    {
+      "edition_id": "afse-2026",
+      "series_id": "afse",
+      "name": "Association Francaise de Sciences Economiques (AFSE)",
+      "year": 2026,
+      "papers": 13
+    },
+    {
+      "edition_id": "swcfi-2026",
+      "series_id": "swcfi",
+      "name": "BIS-CEPR Conference on Financial Intermediation",
+      "year": 2026,
+      "papers": 5
+    },
+    {
+      "edition_id": "sfwfir-2026",
+      "series_id": "sfwfir",
+      "name": "BSE Summer Forum - Financial Intermediation and Risk",
+      "year": 2026,
+      "papers": 1
+    },
+    {
+      "edition_id": "bde-2026",
+      "series_id": "bde",
+      "name": "Banco de España Annual Research Conference",
+      "year": 2026,
+      "papers": 2
+    },
+    {
+      "edition_id": "bfsr-2026",
+      "series_id": "bfsr",
+      "name": "Bocconi Financial Stability and Regulation Conference",
+      "year": 2026,
+      "papers": 4
+    },
+    {
+      "edition_id": "bdpcepr-2026",
+      "series_id": "bdpcepr",
+      "name": "CEPR Conference on Financial Intermediation",
+      "year": 2026,
+      "papers": 1
+    },
+    {
+      "edition_id": "essim-2026",
+      "series_id": "essim",
+      "name": "CEPR European Summer Symposium in International Macroeconomics",
+      "year": 2026,
+      "papers": 12
+    },
+    {
+      "edition_id": "ceprps-2026",
+      "series_id": "ceprps",
+      "name": "CEPR Paris Symposium",
+      "year": 2026,
+      "papers": 6
+    },
+    {
+      "edition_id": "cesee-2026",
+      "series_id": "cesee",
+      "name": "CESEE.net Workshop",
+      "year": 2026,
+      "papers": 6
+    },
+    {
+      "edition_id": "cea-2026",
+      "series_id": "cea",
+      "name": "Canadian Economic Association Annual Conference",
+      "year": 2026,
+      "papers": 70
+    },
+    {
+      "edition_id": "cebra-2026",
+      "series_id": "cebra",
+      "name": "Central Bank Research Association Annual Meeting",
+      "year": 2026,
+      "papers": 92
+    },
+    {
+      "edition_id": "cnbw-2026",
+      "series_id": "cnbw",
+      "name": "Czech National Bank Workshop on Financial Stability and Macroprudential Policy",
+      "year": 2026,
+      "papers": 7
+    },
+    {
+      "edition_id": "dnbarc-2026",
+      "series_id": "dnbarc",
+      "name": "DNB Annual Research Conference",
+      "year": 2026,
+      "papers": 10
+    },
+    {
+      "edition_id": "des-2026",
+      "series_id": "des",
+      "name": "Danish Economic Society Annual Meeting",
+      "year": 2026,
+      "papers": 5
+    },
+    {
+      "edition_id": "mye-2026",
+      "series_id": "mye",
+      "name": "EAYE Annual Meeting (European Association of Young Economists)",
+      "year": 2026,
+      "papers": 10
+    },
+    {
+      "edition_id": "mprc-2026",
+      "series_id": "mprc",
+      "name": "ECB/IMF Macroprudential Policy and Research Conference",
+      "year": 2026,
+      "papers": 3
+    },
+    {
+      "edition_id": "eep-2026",
+      "series_id": "eep",
+      "name": "Encuentro de Economía Pública (Public Economics Meeting)",
+      "year": 2026,
+      "papers": 8
+    },
+    {
+      "edition_id": "eea-2026",
+      "series_id": "eea",
+      "name": "European Economic Association Congress",
+      "year": 2026,
+      "papers": 112
+    },
+    {
+      "edition_id": "efa-2026",
+      "series_id": "efa",
+      "name": "European Finance Association Annual Meeting",
+      "year": 2026,
+      "papers": 23
+    },
+    {
+      "edition_id": "gfa-2026",
+      "series_id": "gfa",
+      "name": "German Finance Association / DGF Jahrestagung",
+      "year": 2026,
+      "papers": 4
+    },
+    {
+      "edition_id": "gfra-2026",
+      "series_id": "gfra",
+      "name": "Green Finance Research Advances",
+      "year": 2026,
+      "papers": 5
+    },
+    {
+      "edition_id": "iwhw-2026",
+      "series_id": "iwhw",
+      "name": "IWH-CIREQ-GW Macroeconometric Workshop",
+      "year": 2026,
+      "papers": 23
+    },
+    {
+      "edition_id": "iaae-2026",
+      "series_id": "iaae",
+      "name": "International Association for Applied Econometrics Annual Conference",
+      "year": 2026,
+      "papers": 141
+    },
+    {
+      "edition_id": "affi-2026",
+      "series_id": "affi",
+      "name": "International Conference of the French Finance Association",
+      "year": 2026,
+      "papers": 6
+    },
+    {
+      "edition_id": "icmaif-2026",
+      "series_id": "icmaif",
+      "name": "International Conference on Macroeconomic Analysis and International Finance",
+      "year": 2026,
+      "papers": 79
+    },
+    {
+      "edition_id": "sbm-2026",
+      "series_id": "sbm",
+      "name": "International Conference on Sovereign Bond Markets",
+      "year": 2026,
+      "papers": 3
+    },
+    {
+      "edition_id": "3cmfi-2026",
+      "series_id": "3cmfi",
+      "name": "International Conference on the Climate-Macro-Finance Interface",
+      "year": 2026,
+      "papers": 24
+    },
+    {
+      "edition_id": "ifabs-2026",
+      "series_id": "ifabs",
+      "name": "International Finance and Banking Society (IFABS) Annual Conference",
+      "year": 2026,
+      "papers": 23
+    },
+    {
+      "edition_id": "irmc-2026",
+      "series_id": "irmc",
+      "name": "International Risk Management Conference",
+      "year": 2026,
+      "papers": 4
+    },
+    {
+      "edition_id": "isf-2026",
+      "series_id": "isf",
+      "name": "International Symposium on Forecasting",
+      "year": 2026,
+      "papers": 29
+    },
+    {
+      "edition_id": "mofir-2026",
+      "series_id": "mofir",
+      "name": "Money and Finance Research Group - 15th MoFiR Workshop on Banking",
+      "year": 2026,
+      "papers": 7
+    },
+    {
+      "edition_id": "sic-2026",
+      "series_id": "sic",
+      "name": "NBER Summer Institute",
+      "year": 2026,
+      "papers": 102
+    },
+    {
+      "edition_id": "nbb-2026",
+      "series_id": "nbb",
+      "name": "National Bank of Belgium Biennial International Research Conference",
+      "year": 2026,
+      "papers": 11
+    },
+    {
+      "edition_id": "pdfm-2026",
+      "series_id": "pdfm",
+      "name": "Paris December Finance Meeting (EUROFIDAI-ESSEC)",
+      "year": 2026,
+      "papers": 5
+    },
+    {
+      "edition_id": "rcea-2026",
+      "series_id": "rcea",
+      "name": "RCEA International Conference in Economics, Econometrics, and Finance",
+      "year": 2026,
+      "papers": 75
+    },
+    {
+      "edition_id": "res-2026",
+      "series_id": "res",
+      "name": "Royal Economic Society Annual Conference",
+      "year": 2026,
+      "papers": 58
+    },
+    {
+      "edition_id": "suerf-2026",
+      "series_id": "suerf",
+      "name": "SUERF Colloquium",
+      "year": 2026,
+      "papers": 14
+    },
+    {
+      "edition_id": "sfs-2026",
+      "series_id": "sfs",
+      "name": "Society for Financial Studies Cavalcade North America",
+      "year": 2026,
+      "papers": 13
+    },
+    {
+      "edition_id": "gdre-2026",
+      "series_id": "gdre",
+      "name": "Symposium on Money Banking and Finance (GDR Economie Monetaire)",
+      "year": 2026,
+      "papers": 18
+    },
+    {
+      "edition_id": "weai-2026",
+      "series_id": "weai",
+      "name": "Western Economics Association International Annual Conference",
+      "year": 2026,
+      "papers": 80
+    },
+    {
+      "edition_id": "wfa-2026",
+      "series_id": "wfa",
+      "name": "Western Finance Association Annual Meeting",
+      "year": 2026,
+      "papers": 23
+    },
+    {
+      "edition_id": "wciea-2026",
+      "series_id": "wciea",
+      "name": "World Congress of the International Economic Association",
+      "year": 2026,
+      "papers": 2
+    },
+    {
+      "edition_id": "ec2-2025",
+      "series_id": "ec2",
+      "name": "(EC)^2 Conference",
+      "year": 2025,
+      "papers": 4
+    },
+    {
+      "edition_id": "aea-2025",
+      "series_id": "aea",
+      "name": "American Economic Association Annual Meeting",
+      "year": 2025,
+      "papers": 161
+    },
+    {
+      "edition_id": "essim-2025",
+      "series_id": "essim",
+      "name": "CEPR European Summer Symposium in International Macroeconomics",
+      "year": 2025,
+      "papers": 14
+    },
+    {
+      "edition_id": "isf-2025",
+      "series_id": "isf",
+      "name": "International Symposium on Forecasting",
+      "year": 2025,
+      "papers": 15
+    },
+    {
+      "edition_id": "snbgruv-2025",
+      "series_id": "snbgruv",
+      "name": "SNB-FRB-BIS High-Level Conference on Global Risk, Uncertainty, and Volatility",
+      "year": 2025,
+      "papers": 7
+    },
+    {
+      "edition_id": "aea-2024",
+      "series_id": "aea",
+      "name": "American Economic Association Annual Meeting",
+      "year": 2024,
+      "papers": 159
+    },
+    {
+      "edition_id": "aea-2023",
+      "series_id": "aea",
+      "name": "American Economic Association Annual Meeting",
+      "year": 2023,
+      "papers": 181
+    }
+  ],
+  "institutions": [
+    {
+      "id": "ror_04grmx538",
+      "name": "National Bureau of Economic Research",
+      "papers": 100
+    },
+    {
+      "id": "ror_00ajckn66",
+      "name": "European Central Bank",
+      "papers": 85
+    },
+    {
+      "id": "ror_00v448643",
+      "name": "Federal Reserve Board of Governors",
+      "papers": 81
+    },
+    {
+      "id": "ror_04p3y0q03",
+      "name": "Bank of England",
+      "papers": 69
+    },
+    {
+      "id": "ror_024mw5h28",
+      "name": "University of Chicago",
+      "papers": 54
+    },
+    {
+      "id": "ror_05m4rmw09",
+      "name": "International Monetary Fund",
+      "papers": 53
+    },
+    {
+      "id": "ror_00f54p054",
+      "name": "Stanford University",
+      "papers": 50
+    },
+    {
+      "id": "ror_0190ak572",
+      "name": "New York University",
+      "papers": 47
+    },
+    {
+      "id": "ror_05cc98565",
+      "name": "Bank of Canada",
+      "papers": 45
+    },
+    {
+      "id": "ror_03vek6s52",
+      "name": "Harvard University",
+      "papers": 45
+    },
+    {
+      "id": "ror_01an7q238",
+      "name": "University of California, Berkeley",
+      "papers": 45
+    },
+    {
+      "id": "ror_000e0be47",
+      "name": "Northwestern University",
+      "papers": 43
+    },
+    {
+      "id": "ror_00b30xv10",
+      "name": "University of Pennsylvania",
+      "papers": 42
+    },
+    {
+      "id": "ror_03jvfq589",
+      "name": "Deutsche Bundesbank",
+      "papers": 40
+    },
+    {
+      "id": "ror_052gg0110",
+      "name": "University of Oxford",
+      "papers": 39
+    },
+    {
+      "id": "ror_04jzmdh37",
+      "name": "Centre for Economic Policy Research",
+      "papers": 37
+    },
+    {
+      "id": "ror_00hj8s172",
+      "name": "Columbia University",
+      "papers": 37
+    },
+    {
+      "id": "ror_00d062t77",
+      "name": "Bank for International Settlements",
+      "papers": 35
+    },
+    {
+      "id": "ror_042nb2s44",
+      "name": "Massachusetts Institute of Technology",
+      "papers": 34
+    },
+    {
+      "id": "ror_00hx57361",
+      "name": "Princeton University",
+      "papers": 34
+    },
+    {
+      "id": "ror_03v76x132",
+      "name": "Yale University",
+      "papers": 33
+    },
+    {
+      "id": "ror_0090zs177",
+      "name": "London School of Economics and Political Science",
+      "papers": 32
+    },
+    {
+      "id": "ror_05p5xsx92",
+      "name": "Federal Reserve Bank of San Francisco",
+      "papers": 29
+    },
+    {
+      "id": "ror_0088v6m32",
+      "name": "Banque de France",
+      "papers": 28
+    },
+    {
+      "id": "ror_02f26yq04",
+      "name": "Bank of Spain",
+      "papers": 24
+    },
+    {
+      "id": "ror_046rm7j60",
+      "name": "University of California, Los Angeles",
+      "papers": 23
+    },
+    {
+      "id": "ror_05hwvzg47",
+      "name": "Federal Reserve Bank of New York",
+      "papers": 22
+    },
+    {
+      "id": "ror_00hj54h04",
+      "name": "The University of Texas at Austin",
+      "papers": 22
+    },
+    {
+      "id": "ror_03v2nbx43",
+      "name": "Bank of Italy",
+      "papers": 21
+    },
+    {
+      "id": "ror_00py81415",
+      "name": "Duke University",
+      "papers": 21
+    },
+    {
+      "id": "ror_015h21b91",
+      "name": "Federal Reserve Bank of Kansas City",
+      "papers": 21
+    },
+    {
+      "id": "ror_00za53h95",
+      "name": "Johns Hopkins University",
+      "papers": 21
+    },
+    {
+      "id": "ror_05crjpb27",
+      "name": "Bocconi University",
+      "papers": 20
+    },
+    {
+      "id": "ror_05fk5tr28",
+      "name": "Federal Reserve",
+      "papers": 20
+    },
+    {
+      "id": "ror_02crff812",
+      "name": "University of Zurich",
+      "papers": 20
+    },
+    {
+      "id": "ror_02n2fzt79",
+      "name": "Boston College",
+      "papers": 19
+    },
+    {
+      "id": "ror_01wxdvj03",
+      "name": "Federal Reserve Bank of Cleveland",
+      "papers": 19
+    },
+    {
+      "id": "ror_04cvxnb49",
+      "name": "Goethe University Frankfurt",
+      "papers": 19
+    },
+    {
+      "id": "ror_02jx3x895",
+      "name": "University College London",
+      "papers": 19
+    },
+    {
+      "id": "ror_05vzafd60",
+      "name": "Georgetown University",
+      "papers": 16
+    },
+    {
+      "id": "ror_047s2c258",
+      "name": "University of Maryland, College Park",
+      "papers": 16
+    },
+    {
+      "id": "ror_00jmfr291",
+      "name": "University of Michigan",
+      "papers": 16
+    },
+    {
+      "id": "ror_05gxyna29",
+      "name": "Frankfurt School of Finance & Management",
+      "papers": 15
+    },
+    {
+      "id": "ror_001c2sn75",
+      "name": "London Business School",
+      "papers": 15
+    },
+    {
+      "id": "ror_047426m28",
+      "name": "University of Illinois Urbana-Champaign",
+      "papers": 15
+    },
+    {
+      "id": "ror_03dbr7087",
+      "name": "University of Toronto",
+      "papers": 15
+    },
+    {
+      "id": "ror_04n0g0b29",
+      "name": "Universitat Pompeu Fabra",
+      "papers": 14
+    },
+    {
+      "id": "ror_041nas322",
+      "name": "University of Bonn",
+      "papers": 14
+    },
+    {
+      "id": "ror_00mkhxb43",
+      "name": "University of Notre Dame",
+      "papers": 14
+    },
+    {
+      "id": "ror_03taz7m60",
+      "name": "University of Southern California",
+      "papers": 14
+    },
+    {
+      "id": "ror_058pmah25",
+      "name": "Federal Reserve Bank of Richmond",
+      "papers": 13
+    },
+    {
+      "id": "ror_05f950310",
+      "name": "KU Leuven",
+      "papers": 13
+    },
+    {
+      "id": "ror_01a77tt86",
+      "name": "University of Warwick",
+      "papers": 13
+    },
+    {
+      "id": "ror_052w4zt36",
+      "name": "American University",
+      "papers": 12
+    },
+    {
+      "id": "ror_05gq02987",
+      "name": "Brown University",
+      "papers": 12
+    },
+    {
+      "id": "ror_02skhjj30",
+      "name": "Federal Reserve Bank of St. Louis",
+      "papers": 12
+    },
+    {
+      "id": "ror_054jfj847",
+      "name": "National Bank of Belgium",
+      "papers": 12
+    },
+    {
+      "id": "ror_01y2jtd41",
+      "name": "University of Wisconsin–Madison",
+      "papers": 12
+    },
+    {
+      "id": "ror_00fn7gb05",
+      "name": "Wilfrid Laurier University",
+      "papers": 12
+    },
+    {
+      "id": "ror_05abbep66",
+      "name": "Brandeis University",
+      "papers": 11
+    },
+    {
+      "id": "ror_03n7scr80",
+      "name": "Federal Reserve Bank of Chicago",
+      "papers": 11
+    },
+    {
+      "id": "ror_02v51f717",
+      "name": "Peking University",
+      "papers": 11
+    },
+    {
+      "id": "ror_03rmrcq20",
+      "name": "University of British Columbia",
+      "papers": 11
+    },
+    {
+      "id": "ror_0168r3w48",
+      "name": "University of California San Diego",
+      "papers": 11
+    },
+    {
+      "id": "ror_04gyf1771",
+      "name": "University of California, Irvine",
+      "papers": 11
+    },
+    {
+      "id": "ror_013meh722",
+      "name": "University of Cambridge",
+      "papers": 11
+    },
+    {
+      "id": "ror_04j3r8z61",
+      "name": "Bank of Finland",
+      "papers": 10
+    },
+    {
+      "id": "ror_00j0ctk30",
+      "name": "Central Bank of Ireland",
+      "papers": 10
+    },
+    {
+      "id": "ror_0241avf06",
+      "name": "Centre de Recerca en Economia Internacional",
+      "papers": 10
+    },
+    {
+      "id": "ror_04sppb023",
+      "name": "Copenhagen Business School",
+      "papers": 10
+    },
+    {
+      "id": "ror_01hh2jh68",
+      "name": "Danmarks Nationalbank",
+      "papers": 10
+    },
+    {
+      "id": "ror_0031wrj91",
+      "name": "European University Institute",
+      "papers": 10
+    },
+    {
+      "id": "ror_02gsb6172",
+      "name": "Federal Reserve Bank of Philadelphia",
+      "papers": 10
+    },
+    {
+      "id": "ror_0213rcc28",
+      "name": "Simon Fraser University",
+      "papers": 10
+    },
+    {
+      "id": "ror_05f0yaq80",
+      "name": "Stockholm University",
+      "papers": 10
+    },
+    {
+      "id": "ror_05rrcem69",
+      "name": "University of California, Davis",
+      "papers": 10
+    },
+    {
+      "id": "ror_017zqws13",
+      "name": "University of Minnesota",
+      "papers": 10
+    },
+    {
+      "id": "ror_005fmqz30",
+      "name": "Banco Central de Chile",
+      "papers": 9
+    },
+    {
+      "id": "ror_05hz4mv11",
+      "name": "Banco de Portugal",
+      "papers": 9
+    },
+    {
+      "id": "ror_03b17a012",
+      "name": "Bureau of Economic Analysis",
+      "papers": 9
+    },
+    {
+      "id": "ror_02r4hqj19",
+      "name": "CESifo",
+      "papers": 9
+    },
+    {
+      "id": "ror_05qg1tz58",
+      "name": "Federal Reserve Bank of Atlanta",
+      "papers": 9
+    },
+    {
+      "id": "ror_01djrhs97",
+      "name": "Federal Reserve Bank of Boston",
+      "papers": 9
+    },
+    {
+      "id": "ror_041kmwe10",
+      "name": "Imperial College London",
+      "papers": 9
+    },
+    {
+      "id": "ror_057j7ch92",
+      "name": "National Bank of Greece (Greece)",
+      "papers": 9
+    },
+    {
+      "id": "ror_00t7bjm27",
+      "name": "National Bank of Slovakia",
+      "papers": 9
+    },
+    {
+      "id": "ror_01v408m73",
+      "name": "Norges Bank",
+      "papers": 9
+    },
+    {
+      "id": "ror_01n28jn45",
+      "name": "Swedish National Bank",
+      "papers": 9
+    },
+    {
+      "id": "ror_01f5ytq51",
+      "name": "Texas A&M University",
+      "papers": 9
+    },
+    {
+      "id": "ror_02zhqgq86",
+      "name": "University of Hong Kong",
+      "papers": 9
+    },
+    {
+      "id": "ror_03k1gpj17",
+      "name": "Colorado State University",
+      "papers": 8
+    },
+    {
+      "id": "ror_05ks2fq79",
+      "name": "Federal Reserve Bank of Dallas",
+      "papers": 8
+    },
+    {
+      "id": "ror_00ghzk478",
+      "name": "INSEAD",
+      "papers": 8
+    },
+    {
+      "id": "ror_01kg8sb98",
+      "name": "Indiana University",
+      "papers": 8
+    },
+    {
+      "id": "ror_02dqehb95",
+      "name": "Purdue University West Lafayette",
+      "papers": 8
+    },
+    {
+      "id": "ror_026zzn846",
+      "name": "Queen Mary University of London",
+      "papers": 8
+    },
+    {
+      "id": "ror_032cph770",
+      "name": "SGH Warsaw School of Economics",
+      "papers": 8
+    },
+    {
+      "id": "ror_031x4qe27",
+      "name": "Swiss National Bank",
+      "papers": 8
+    },
+    {
+      "id": "ror_03cve4549",
+      "name": "Tsinghua University",
+      "papers": 8
+    },
+    {
+      "id": "ror_031bsb921",
+      "name": "University of Mannheim",
+      "papers": 8
+    },
+    {
+      "id": "ror_0072zz521",
+      "name": "University of Massachusetts Amherst",
+      "papers": 8
+    },
+    {
+      "id": "ror_011vxgd24",
+      "name": "West Virginia University",
+      "papers": 8
+    },
+    {
+      "id": "ror_03ez40v33",
+      "name": "BI Norwegian Business School",
+      "papers": 7
+    },
+    {
+      "id": "ror_05bnh6r87",
+      "name": "Cornell University",
+      "papers": 7
+    },
+    {
+      "id": "ror_01pxwe438",
+      "name": "McGill University",
+      "papers": 7
+    },
+    {
+      "id": "ror_01tgyzw49",
+      "name": "National University of Singapore",
+      "papers": 7
+    },
+    {
+      "id": "ror_04p491231",
+      "name": "Pennsylvania State University",
+      "papers": 7
+    },
+    {
+      "id": "ror_01s5jzh92",
+      "name": "Stockholm School of Economics",
+      "papers": 7
+    },
+    {
+      "id": "ror_02cgn2a44",
+      "name": "Swiss Finance Institute",
+      "papers": 7
+    },
+    {
+      "id": "ror_02y3ad647",
+      "name": "University of Florida",
+      "papers": 7
+    },
+    {
+      "id": "ror_03a1kwz48",
+      "name": "University of Tübingen",
+      "papers": 7
+    },
+    {
+      "id": "ror_008xxew50",
+      "name": "Vrije Universiteit Amsterdam",
+      "papers": 7
+    },
+    {
+      "id": "ror_03kre0g15",
+      "name": "Bank of Israel",
+      "papers": 6
+    },
+    {
+      "id": "ror_02xp9d883",
+      "name": "Bank of Mexico",
+      "papers": 6
+    },
+    {
+      "id": "ror_02k09n368",
+      "name": "Barcelona School of Economics",
+      "papers": 6
+    },
+    {
+      "id": "ror_035h6g182",
+      "name": "Centro de Estudios Monetarios y Financieros",
+      "papers": 6
+    },
+    {
+      "id": "ror_04bdffz58",
+      "name": "Drexel University",
+      "papers": 6
+    },
+    {
+      "id": "ror_03czfpz43",
+      "name": "Emory University",
+      "papers": 6
+    },
+    {
+      "id": "ror_00k4n6c32",
+      "name": "European Commission",
+      "papers": 6
+    },
+    {
+      "id": "ror_03gjpvv92",
+      "name": "Halle Institute for Economic Research",
+      "papers": 6
+    },
+    {
+      "id": "ror_038t36y30",
+      "name": "Heidelberg University",
+      "papers": 6
+    },
+    {
+      "id": "ror_05fe7ax82",
+      "name": "Institut d'Etudes Politiques de Paris",
+      "papers": 6
+    },
+    {
+      "id": "ror_0304hq317",
+      "name": "Leibniz University Hannover",
+      "papers": 6
+    },
+    {
+      "id": "ror_01qtp1053",
+      "name": "Paris School of Economics",
+      "papers": 6
+    },
+    {
+      "id": "ror_0384j8v12",
+      "name": "The University of Sydney",
+      "papers": 6
+    },
+    {
+      "id": "ror_00ff5f522",
+      "name": "Toulouse School of Economics",
+      "papers": 6
+    },
+    {
+      "id": "ror_03ths8210",
+      "name": "Universidad Carlos III de Madrid",
+      "papers": 6
+    },
+    {
+      "id": "ror_02k7v4d05",
+      "name": "University of Bern",
+      "papers": 6
+    },
+    {
+      "id": "ror_012p63287",
+      "name": "University of Groningen",
+      "papers": 6
+    },
+    {
+      "id": "ror_019whta54",
+      "name": "University of Lausanne",
+      "papers": 6
+    },
+    {
+      "id": "ror_01ee9ar58",
+      "name": "University of Nottingham",
+      "papers": 6
+    },
+    {
+      "id": "ror_03r0ha626",
+      "name": "University of Utah",
+      "papers": 6
+    },
+    {
+      "id": "ror_00cvxb145",
+      "name": "University of Washington",
+      "papers": 6
+    },
+    {
+      "id": "ror_03efmqc40",
+      "name": "Arizona State University",
+      "papers": 5
+    },
+    {
+      "id": "ror_04zmdqe71",
+      "name": "Bank of Japan",
+      "papers": 5
+    },
+    {
+      "id": "ror_03qtzdh23",
+      "name": "Central Bank of Malta",
+      "papers": 5
+    },
+    {
+      "id": "ror_04qwk9b58",
+      "name": "Central Bank of the Russian Federation",
+      "papers": 5
+    },
+    {
+      "id": "ror_008e3hf02",
+      "name": "Central University of Finance and Economics",
+      "papers": 5
+    },
+    {
+      "id": "ror_02fabx761",
+      "name": "De Nederlandsche Bank",
+      "papers": 5
+    },
+    {
+      "id": "ror_05a28rw58",
+      "name": "ETH Zurich",
+      "papers": 5
+    },
+    {
+      "id": "ror_0380n5h16",
+      "name": "Federal Reserve Bank of Minneapolis",
+      "papers": 5
+    },
+    {
+      "id": "ror_00y4zzh67",
+      "name": "George Washington University",
+      "papers": 5
+    },
+    {
+      "id": "ror_0050vmv35",
+      "name": "German Institute for Economic Research",
+      "papers": 5
+    },
+    {
+      "id": "ror_007ygn379",
+      "name": "Graduate Institute of International and Development Studies",
+      "papers": 5
+    },
+    {
+      "id": "ror_05ww3wq27",
+      "name": "HEC Montréal",
+      "papers": 5
+    },
+    {
+      "id": "ror_024z2rq82",
+      "name": "Heinrich Heine University Düsseldorf",
+      "papers": 5
+    },
+    {
+      "id": "ror_029s44460",
+      "name": "IZA - Institute of Labor Economics",
+      "papers": 5
+    },
+    {
+      "id": "ror_02gjn4306",
+      "name": "Inter-American Development Bank",
+      "papers": 5
+    },
+    {
+      "id": "ror_00e5k0821",
+      "name": "New York University Abu Dhabi",
+      "papers": 5
+    },
+    {
+      "id": "ror_02be6w209",
+      "name": "Sapienza University of Rome",
+      "papers": 5
+    },
+    {
+      "id": "ror_01k97gp34",
+      "name": "TU Dortmund University",
+      "papers": 5
+    },
+    {
+      "id": "ror_00rs6vg23",
+      "name": "The Ohio State University",
+      "papers": 5
+    },
+    {
+      "id": "inst_739e9020d6f884095fdc",
+      "name": "U.S. Bureau of Labor Statistics",
+      "papers": 5
+    },
+    {
+      "id": "ror_03r8z3t63",
+      "name": "UNSW Sydney",
+      "papers": 5
+    },
+    {
+      "id": "ror_012a91z28",
+      "name": "Universidad de Zaragoza",
+      "papers": 5
+    },
+    {
+      "id": "ror_03s65by71",
+      "name": "University of California, Santa Cruz",
+      "papers": 5
+    },
+    {
+      "id": "ror_0130frc33",
+      "name": "University of North Carolina at Chapel Hill",
+      "papers": 5
+    },
+    {
+      "id": "ror_01xtthb56",
+      "name": "University of Oslo",
+      "papers": 5
+    },
+    {
+      "id": "ror_022kthw22",
+      "name": "University of Rochester",
+      "papers": 5
+    },
+    {
+      "id": "ror_048tbm396",
+      "name": "University of Turin",
+      "papers": 5
+    },
+    {
+      "id": "ror_0153tk833",
+      "name": "University of Virginia",
+      "papers": 5
+    },
+    {
+      "id": "ror_052bz7812",
+      "name": "Université Paris Dauphine-PSL",
+      "papers": 5
+    },
+    {
+      "id": "ror_002rjbv21",
+      "name": "Université du Québec à Montréal",
+      "papers": 5
+    },
+    {
+      "id": "ror_04avkmd49",
+      "name": "Williams College",
+      "papers": 5
+    },
+    {
+      "id": "ror_00ae7jd04",
+      "name": "World Bank",
+      "papers": 5
+    },
+    {
+      "id": "ror_02m9sez84",
+      "name": "Bangko Sentral ng Pilipinas",
+      "papers": 4
+    },
+    {
+      "id": "ror_057w15z03",
+      "name": "Erasmus University Rotterdam",
+      "papers": 4
+    },
+    {
+      "id": "ror_046ak2485",
+      "name": "Freie Universität Berlin",
+      "papers": 4
+    },
+    {
+      "id": "ror_00cv9y106",
+      "name": "Ghent University",
+      "papers": 4
+    },
+    {
+      "id": "ror_0423jsj19",
+      "name": "HEC Paris",
+      "papers": 4
+    },
+    {
+      "id": "ror_02k40bc56",
+      "name": "Indiana University Bloomington",
+      "papers": 4
+    },
+    {
+      "id": "ror_032yym934",
+      "name": "Kiel Institute for the World Economy",
+      "papers": 4
+    },
+    {
+      "id": "ror_0220mzb33",
+      "name": "King's College London",
+      "papers": 4
+    },
+    {
+      "id": "ror_02jz4aj89",
+      "name": "Maastricht University",
+      "papers": 4
+    },
+    {
+      "id": "ror_03nr2fs68",
+      "name": "NOVA School of Business and Economics",
+      "papers": 4
+    },
+    {
+      "id": "ror_02e7b5302",
+      "name": "Nanyang Technological University",
+      "papers": 4
+    },
+    {
+      "id": "ror_00tystp70",
+      "name": "National Bank of Poland",
+      "papers": 4
+    },
+    {
+      "id": "ror_01kj2bm70",
+      "name": "Newcastle University",
+      "papers": 4
+    },
+    {
+      "id": "ror_05ac26z88",
+      "name": "Oberlin College",
+      "papers": 4
+    },
+    {
+      "id": "ror_041pakw92",
+      "name": "Renmin University of China",
+      "papers": 4
+    },
+    {
+      "id": "ror_056tn4839",
+      "name": "Sogang University",
+      "papers": 4
+    },
+    {
+      "id": "ror_054xxtt73",
+      "name": "Tinbergen Institute",
+      "papers": 4
+    },
+    {
+      "id": "ror_02495e989",
+      "name": "UCLouvain",
+      "papers": 4
+    },
+    {
+      "id": "ror_043nxc105",
+      "name": "Universitat de València",
+      "papers": 4
+    },
+    {
+      "id": "ror_01111rn36",
+      "name": "University of Bologna",
+      "papers": 4
+    },
+    {
+      "id": "ror_0524sp257",
+      "name": "University of Bristol",
+      "papers": 4
+    },
+    {
+      "id": "ror_035b05819",
+      "name": "University of Copenhagen",
+      "papers": 4
+    },
+    {
+      "id": "ror_02nkf1q06",
+      "name": "University of Essex",
+      "papers": 4
+    },
+    {
+      "id": "ror_024mrxd33",
+      "name": "University of Leeds",
+      "papers": 4
+    },
+    {
+      "id": "ror_01r4q9n85",
+      "name": "University of Macau",
+      "papers": 4
+    },
+    {
+      "id": "ror_027m9bs27",
+      "name": "University of Manchester",
+      "papers": 4
+    },
+    {
+      "id": "ror_02gfys938",
+      "name": "University of Manitoba",
+      "papers": 4
+    },
+    {
+      "id": "ror_01ynf4891",
+      "name": "University of Milano-Bicocca",
+      "papers": 4
+    },
+    {
+      "id": "ror_01ryk1543",
+      "name": "University of Southampton",
+      "papers": 4
+    },
+    {
+      "id": "ror_01yc7t268",
+      "name": "Washington University in St. Louis",
+      "papers": 4
+    },
+    {
+      "id": "ror_02grkyz14",
+      "name": "Western University",
+      "papers": 4
+    },
+    {
+      "id": "ror_01wjejq96",
+      "name": "Yonsei University",
+      "papers": 4
+    },
+    {
+      "id": "ror_01aj84f44",
+      "name": "Aarhus University",
+      "papers": 3
+    },
+    {
+      "id": "ror_000cf1839",
+      "name": "Bank of Latvia",
+      "papers": 3
+    },
+    {
+      "id": "ror_02vh8a032",
+      "name": "Bilkent University",
+      "papers": 3
+    },
+    {
+      "id": "ror_05qwgg493",
+      "name": "Boston University",
+      "papers": 3
+    },
+    {
+      "id": "ror_00fc1qt65",
+      "name": "Bucknell University",
+      "papers": 3
+    },
+    {
+      "id": "ror_02web8j86",
+      "name": "CUNEF Universidad",
+      "papers": 3
+    },
+    {
+      "id": "ror_02qtvee93",
+      "name": "Carleton University",
+      "papers": 3
+    },
+    {
+      "id": "ror_024d6js02",
+      "name": "Charles University",
+      "papers": 3
+    },
+    {
+      "id": "ror_00c3bg218",
+      "name": "China Europe International Business School",
+      "papers": 3
+    },
+    {
+      "id": "ror_00t33hh48",
+      "name": "Chinese University of Hong Kong",
+      "papers": 3
+    },
+    {
+      "id": "ror_047ybhc09",
+      "name": "City St George's, University of London",
+      "papers": 3
+    },
+    {
+      "id": "ror_01vxfm326",
+      "name": "Corvinus University of Budapest",
+      "papers": 3
+    },
+    {
+      "id": "ror_05n31vd29",
+      "name": "Czech National Bank",
+      "papers": 3
+    },
+    {
+      "id": "ror_049s0rh22",
+      "name": "Dartmouth College",
+      "papers": 3
+    },
+    {
+      "id": "inst_ac3d56f1f03e1a165624",
+      "name": "ECONtribute",
+      "papers": 3
+    },
+    {
+      "id": "ror_002ejcv64",
+      "name": "European Stability Mechanism",
+      "papers": 3
+    },
+    {
+      "id": "ror_013q1eq08",
+      "name": "Fudan University",
+      "papers": 3
+    },
+    {
+      "id": "ror_00q4vv597",
+      "name": "Hong Kong University of Science and Technology",
+      "papers": 3
+    },
+    {
+      "id": "ror_00v9d4z37",
+      "name": "IESE Business School",
+      "papers": 3
+    },
+    {
+      "id": "ror_02nmavx05",
+      "name": "Insper",
+      "papers": 3
+    },
+    {
+      "id": "ror_04jqeag92",
+      "name": "Institut d'Economie Scientifique Et de Gestion",
+      "papers": 3
+    },
+    {
+      "id": "ror_02qcqwf93",
+      "name": "Institut für Arbeitsmarkt und Berufsforschung",
+      "papers": 3
+    },
+    {
+      "id": "ror_04t3en479",
+      "name": "Karlsruhe Institute of Technology",
+      "papers": 3
+    },
+    {
+      "id": "ror_00hqkan37",
+      "name": "Lebanese American University",
+      "papers": 3
+    },
+    {
+      "id": "ror_01q8b6q23",
+      "name": "Libera Università Internazionale degli Studi Sociali Guido Carli",
+      "papers": 3
+    },
+    {
+      "id": "ror_05591te55",
+      "name": "Ludwig-Maximilians-Universität München",
+      "papers": 3
+    },
+    {
+      "id": "ror_03grc6f14",
+      "name": "Mount Allison University",
+      "papers": 3
+    },
+    {
+      "id": "inst_bb09585ba816bf4941bb",
+      "name": "NOVA University Lisbon",
+      "papers": 3
+    },
+    {
+      "id": "ror_00nkcmy90",
+      "name": "National Bank of Austria",
+      "papers": 3
+    },
+    {
+      "id": "ror_055f7t516",
+      "name": "National Research University Higher School of Economics",
+      "papers": 3
+    },
+    {
+      "id": "inst_fe033544ad13a4adc463",
+      "name": "New York University Stern",
+      "papers": 3
+    },
+    {
+      "id": "ror_0438wbg98",
+      "name": "Organisation de Coopération et de Développement Economiques",
+      "papers": 3
+    },
+    {
+      "id": "ror_0197nmd03",
+      "name": "Ritsumeikan University",
+      "papers": 3
+    },
+    {
+      "id": "ror_05vt9qd57",
+      "name": "Rutgers, The State University of New Jersey",
+      "papers": 3
+    },
+    {
+      "id": "ror_0220qvk04",
+      "name": "Shanghai Jiao Tong University",
+      "papers": 3
+    },
+    {
+      "id": "ror_00wtvfq62",
+      "name": "Shanghai University of Finance and Economics",
+      "papers": 3
+    },
+    {
+      "id": "ror_050qmg959",
+      "name": "Singapore Management University",
+      "papers": 3
+    },
+    {
+      "id": "inst_c440bc9d974733e4a0b2",
+      "name": "Study Center Gerzensee",
+      "papers": 3
+    },
+    {
+      "id": "ror_05h9q1g27",
+      "name": "Texas State University",
+      "papers": 3
+    },
+    {
+      "id": "ror_049emcs32",
+      "name": "The University of Texas at Dallas",
+      "papers": 3
+    },
+    {
+      "id": "ror_057zh3y96",
+      "name": "The University of Tokyo",
+      "papers": 3
+    },
+    {
+      "id": "ror_047272k79",
+      "name": "The University of Western Australia",
+      "papers": 3
+    },
+    {
+      "id": "ror_02tyrky19",
+      "name": "Trinity College Dublin",
+      "papers": 3
+    },
+    {
+      "id": "inst_dfa92e931406ee1e60ea",
+      "name": "U.S. Census Bureau;",
+      "papers": 3
+    },
+    {
+      "id": "ror_02p0gd045",
+      "name": "Universidad Complutense de Madrid",
+      "papers": 3
+    },
+    {
+      "id": "ror_05m7pjf47",
+      "name": "University College Dublin",
+      "papers": 3
+    },
+    {
+      "id": "ror_04dkp9463",
+      "name": "University of Amsterdam",
+      "papers": 3
+    },
+    {
+      "id": "ror_002h8g185",
+      "name": "University of Bath",
+      "papers": 3
+    },
+    {
+      "id": "ror_03angcq70",
+      "name": "University of Birmingham",
+      "papers": 3
+    },
+    {
+      "id": "ror_04w7skc03",
+      "name": "University of Denver",
+      "papers": 3
+    },
+    {
+      "id": "ror_01nrxwf90",
+      "name": "University of Edinburgh",
+      "papers": 3
+    },
+    {
+      "id": "ror_040af2s02",
+      "name": "University of Helsinki",
+      "papers": 3
+    },
+    {
+      "id": "ror_001tmjg57",
+      "name": "University of Kansas",
+      "papers": 3
+    },
+    {
+      "id": "ror_04xs57h96",
+      "name": "University of Liverpool",
+      "papers": 3
+    },
+    {
+      "id": "ror_01w0d5g70",
+      "name": "University of Missouri–Kansas City",
+      "papers": 3
+    },
+    {
+      "id": "ror_00pd74e08",
+      "name": "University of Münster",
+      "papers": 3
+    },
+    {
+      "id": "ror_043mer456",
+      "name": "University of Nebraska–Lincoln",
+      "papers": 3
+    },
+    {
+      "id": "ror_0293rh119",
+      "name": "University of Oregon",
+      "papers": 3
+    },
+    {
+      "id": "ror_00240q980",
+      "name": "University of Padua",
+      "papers": 3
+    },
+    {
+      "id": "ror_00g0p6g84",
+      "name": "University of Pretoria",
+      "papers": 3
+    },
+    {
+      "id": "ror_03zdwsf69",
+      "name": "University of Rostock",
+      "papers": 3
+    },
+    {
+      "id": "ror_02b6qw903",
+      "name": "University of South Carolina",
+      "papers": 3
+    },
+    {
+      "id": "ror_045wgfr59",
+      "name": "University of Stirling",
+      "papers": 3
+    },
+    {
+      "id": "ror_00ks66431",
+      "name": "University of Surrey",
+      "papers": 3
+    },
+    {
+      "id": "ror_00g30e956",
+      "name": "Universität Hamburg",
+      "papers": 3
+    },
+    {
+      "id": "ror_054pv6659",
+      "name": "Universität Innsbruck",
+      "papers": 3
+    },
+    {
+      "id": "ror_02kzqn938",
+      "name": "Université de Lille",
+      "papers": 3
+    },
+    {
+      "id": "ror_02vm5rt34",
+      "name": "Vanderbilt University",
+      "papers": 3
+    },
+    {
+      "id": "inst_e290c0031dff7f41a3b7",
+      "name": "Vienna Graduate School of Finance",
+      "papers": 3
+    },
+    {
+      "id": "ror_03yn8s215",
+      "name": "Vienna University of Economics and Business",
+      "papers": 3
+    },
+    {
+      "id": "ror_05hy3tk52",
+      "name": "École Polytechnique",
+      "papers": 3
+    },
+    {
+      "id": "inst_a95ad323a9dee310cd2e",
+      "name": "AMSS Center for Forecasting Science, Chinese",
+      "papers": 2
+    },
+    {
+      "id": "ror_05bxb3784",
+      "name": "Academia Sinica",
+      "papers": 2
+    },
+    {
+      "id": "inst_eee58fab8ac647efa791",
+      "name": "Alexandru Ioan Cuza University of Iași",
+      "papers": 2
+    },
+    {
+      "id": "ror_03s262162",
+      "name": "Athens University of Economics and Business",
+      "papers": 2
+    },
+    {
+      "id": "ror_02v80fc35",
+      "name": "Auburn University",
+      "papers": 2
+    },
+    {
+      "id": "ror_03s7h1x17",
+      "name": "Bank of Korea",
+      "papers": 2
+    },
+    {
+      "id": "ror_04qyaj696",
+      "name": "Banka e Shqipërisë",
+      "papers": 2
+    },
+    {
+      "id": "ror_03kgsv495",
+      "name": "Bar-Ilan University",
+      "papers": 2
+    },
+    {
+      "id": "ror_04rt94r53",
+      "name": "Barnard College",
+      "papers": 2
+    },
+    {
+      "id": "inst_3e299c0a400226f87e4d",
+      "name": "Ben Gurion University",
+      "papers": 2
+    },
+    {
+      "id": "ror_008rmbt77",
+      "name": "Binghamton University",
+      "papers": 2
+    },
+    {
+      "id": "ror_02mb95055",
+      "name": "Birkbeck, University of London",
+      "papers": 2
+    },
+    {
+      "id": "inst_d8a77b11ba2ffbe6658f",
+      "name": "CFS",
+      "papers": 2
+    },
+    {
+      "id": "ror_00nqxe643",
+      "name": "Cama and Albless Hospital",
+      "papers": 2
+    },
+    {
+      "id": "inst_790c4d5f957eed3d2448",
+      "name": "Canada CLEA: Online",
+      "papers": 2
+    },
+    {
+      "id": "inst_a9a7eb0e405054ee75b2",
+      "name": "Canada CREEA: Electricity Markets: Demand Pricing",
+      "papers": 2
+    },
+    {
+      "id": "ror_05x2bcf33",
+      "name": "Carnegie Mellon University",
+      "papers": 2
+    },
+    {
+      "id": "ror_0362ttz08",
+      "name": "Center for Economic Research and Graduate Education – Economics Institute",
+      "papers": 2
+    },
+    {
+      "id": "ror_006shqv80",
+      "name": "Centre d'Économie de la Sorbonne",
+      "papers": 2
+    },
+    {
+      "id": "ror_00a208s56",
+      "name": "Chemnitz University of Technology",
+      "papers": 2
+    },
+    {
+      "id": "ror_03q8dnn23",
+      "name": "City University of Hong Kong",
+      "papers": 2
+    },
+    {
+      "id": "ror_04n1me355",
+      "name": "Claremont McKenna College",
+      "papers": 2
+    },
+    {
+      "id": "ror_05d23ve83",
+      "name": "Colgate University",
+      "papers": 2
+    },
+    {
+      "id": "ror_0397knh37",
+      "name": "Collegio Carlo Alberto",
+      "papers": 2
+    },
+    {
+      "id": "ror_03tg3h819",
+      "name": "Colorado College",
+      "papers": 2
+    },
+    {
+      "id": "ror_020v07z27",
+      "name": "Directorate-General for Economic and Financial Affairs",
+      "papers": 2
+    },
+    {
+      "id": "inst_4a609f87d4ebff8bb17b",
+      "name": "EVs",
+      "papers": 2
+    },
+    {
+      "id": "inst_ae05706373b65f9dbbe9",
+      "name": "Economie financiere : cours general II",
+      "papers": 2
+    },
+    {
+      "id": "ror_04e874t64",
+      "name": "Einaudi Institute for Economics and Finance",
+      "papers": 2
+    },
+    {
+      "id": "inst_3cd57b84c3cb3ed62e9c",
+      "name": "En ligne",
+      "papers": 2
+    },
+    {
+      "id": "ror_04egehb02",
+      "name": "European Corporate Governance Institute",
+      "papers": 2
+    },
+    {
+      "id": "ror_024xejm70",
+      "name": "European School of Management and Technology",
+      "papers": 2
+    },
+    {
+      "id": "inst_f12e9485fdf64a8f4273",
+      "name": "Fort Collins",
+      "papers": 2
+    },
+    {
+      "id": "ror_05qpz1x62",
+      "name": "Friedrich Schiller University Jena",
+      "papers": 2
+    },
+    {
+      "id": "ror_00f7hpc57",
+      "name": "Friedrich-Alexander-Universität Erlangen-Nürnberg",
+      "papers": 2
+    },
+    {
+      "id": "ror_01zkghx44",
+      "name": "Georgia Institute of Technology",
+      "papers": 2
+    },
+    {
+      "id": "ror_043bj9t05",
+      "name": "Hong Kong Institute for Monetary and Financial Research",
+      "papers": 2
+    },
+    {
+      "id": "ror_02awmn551",
+      "name": "Hungarian National Bank",
+      "papers": 2
+    },
+    {
+      "id": "ror_045495t75",
+      "name": "Ifo Institute for Economic Research",
+      "papers": 2
+    },
+    {
+      "id": "ror_02egcpy68",
+      "name": "Indian Institute of Management Ahmedabad",
+      "papers": 2
+    },
+    {
+      "id": "ror_027t6ka17",
+      "name": "Indian School of Business",
+      "papers": 2
+    },
+    {
+      "id": "ror_029md1766",
+      "name": "Instituto Tecnológico Autónomo de México",
+      "papers": 2
+    },
+    {
+      "id": "ror_028pmsz77",
+      "name": "James Madison University",
+      "papers": 2
+    },
+    {
+      "id": "ror_00js3aw79",
+      "name": "Jilin University",
+      "papers": 2
+    },
+    {
+      "id": "ror_02ptz5951",
+      "name": "Joint Research Centre",
+      "papers": 2
+    },
+    {
+      "id": "ror_035g89j34",
+      "name": "KDI School of Public Policy and Management",
+      "papers": 2
+    },
+    {
+      "id": "ror_05gzceg21",
+      "name": "Kasetsart University",
+      "papers": 2
+    },
+    {
+      "id": "ror_02h7vzs32",
+      "name": "Korea Development Institute",
+      "papers": 2
+    },
+    {
+      "id": "ror_05b5x4a35",
+      "name": "Lahore University of Management Sciences",
+      "papers": 2
+    },
+    {
+      "id": "ror_05wxywg93",
+      "name": "Leibniz Institute for Financial Research SAFE",
+      "papers": 2
+    },
+    {
+      "id": "ror_03s7gtk40",
+      "name": "Leipzig University",
+      "papers": 2
+    },
+    {
+      "id": "ror_02v7y7w12",
+      "name": "Liechtenstein Institute",
+      "papers": 2
+    },
+    {
+      "id": "inst_2d79aa2c0243b08f78c0",
+      "name": "Luiss Guido Carli University",
+      "papers": 2
+    },
+    {
+      "id": "ror_05hs6h993",
+      "name": "Michigan State University",
+      "papers": 2
+    },
+    {
+      "id": "ror_04wn7wc95",
+      "name": "Nagoya City University",
+      "papers": 2
+    },
+    {
+      "id": "inst_cfb96acf09f14b3cf03b",
+      "name": "New York University Department of Economics and NBER",
+      "papers": 2
+    },
+    {
+      "id": "ror_04t5xt781",
+      "name": "Northeastern University",
+      "papers": 2
+    },
+    {
+      "id": "ror_021fhft25",
+      "name": "Office for National Statistics",
+      "papers": 2
+    },
+    {
+      "id": "ror_01dr6c206",
+      "name": "Polish Academy of Sciences",
+      "papers": 2
+    },
+    {
+      "id": "ror_01dg47b60",
+      "name": "Pontifícia Universidade Católica do Rio de Janeiro",
+      "papers": 2
+    },
+    {
+      "id": "ror_036h8vg94",
+      "name": "SKEMA Business School",
+      "papers": 2
+    },
+    {
+      "id": "ror_029gwvs11",
+      "name": "Salisbury University",
+      "papers": 2
+    },
+    {
+      "id": "ror_00yh3cz06",
+      "name": "Sam Houston State University",
+      "papers": 2
+    },
+    {
+      "id": "ror_04h9pn542",
+      "name": "Seoul National University",
+      "papers": 2
+    },
+    {
+      "id": "ror_01vy4gh70",
+      "name": "Shenzhen University",
+      "papers": 2
+    },
+    {
+      "id": "ror_042tdr378",
+      "name": "Southern Methodist University",
+      "papers": 2
+    },
+    {
+      "id": "ror_02e50va28",
+      "name": "Statistics Norway",
+      "papers": 2
+    },
+    {
+      "id": "inst_28f9fcf8e6d91a5c516c",
+      "name": "Tac Economics",
+      "papers": 2
+    },
+    {
+      "id": "ror_01mrfdz82",
+      "name": "Texas A&M University – Corpus Christi",
+      "papers": 2
+    },
+    {
+      "id": "ror_0405mnx93",
+      "name": "Texas Tech University",
+      "papers": 2
+    },
+    {
+      "id": "ror_050h0vm43",
+      "name": "The Hong Kong University of Science and Technology (Guangzhou)",
+      "papers": 2
+    },
+    {
+      "id": "ror_05g13zd79",
+      "name": "Toronto Metropolitan University",
+      "papers": 2
+    },
+    {
+      "id": "ror_01tmp8f25",
+      "name": "Universidad Nacional Autónoma de México",
+      "papers": 2
+    },
+    {
+      "id": "ror_017mdc710",
+      "name": "Universidad Pontificia Comillas",
+      "papers": 2
+    },
+    {
+      "id": "ror_036rp1748",
+      "name": "Universidade de São Paulo",
+      "papers": 2
+    },
+    {
+      "id": "ror_052g8jq94",
+      "name": "Universitat Autònoma de Barcelona",
+      "papers": 2
+    },
+    {
+      "id": "inst_adba6c0ec8a8d89efb03",
+      "name": "University",
+      "papers": 2
+    },
+    {
+      "id": "ror_0160cpw27",
+      "name": "University of Alberta",
+      "papers": 2
+    },
+    {
+      "id": "ror_02s6k3f65",
+      "name": "University of Basel",
+      "papers": 2
+    },
+    {
+      "id": "ror_02mbd5571",
+      "name": "University of Bergamo",
+      "papers": 2
+    },
+    {
+      "id": "ror_02t274463",
+      "name": "University of California, Santa Barbara",
+      "papers": 2
+    },
+    {
+      "id": "ror_00rcxh774",
+      "name": "University of Cologne",
+      "papers": 2
+    },
+    {
+      "id": "ror_03yghzc09",
+      "name": "University of Exeter",
+      "papers": 2
+    },
+    {
+      "id": "ror_01swzsf04",
+      "name": "University of Geneva",
+      "papers": 2
+    },
+    {
+      "id": "ror_00vtgdb53",
+      "name": "University of Glasgow",
+      "papers": 2
+    },
+    {
+      "id": "ror_01y9bpm73",
+      "name": "University of Göttingen",
+      "papers": 2
+    },
+    {
+      "id": "ror_048sx0r50",
+      "name": "University of Houston",
+      "papers": 2
+    },
+    {
+      "id": "ror_05khqpb71",
+      "name": "University of International Business and Economics",
+      "papers": 2
+    },
+    {
+      "id": "ror_04zc7p361",
+      "name": "University of Kassel",
+      "papers": 2
+    },
+    {
+      "id": "ror_0001fmy77",
+      "name": "University of Macerata",
+      "papers": 2
+    },
+    {
+      "id": "ror_02dgjyy92",
+      "name": "University of Miami",
+      "papers": 2
+    },
+    {
+      "id": "ror_00wjc7c48",
+      "name": "University of Milan",
+      "papers": 2
+    },
+    {
+      "id": "ror_02teq1165",
+      "name": "University of Mississippi",
+      "papers": 2
+    },
+    {
+      "id": "ror_00xa57a59",
+      "name": "University of Novi Sad",
+      "papers": 2
+    },
+    {
+      "id": "ror_03c4mmv16",
+      "name": "University of Ottawa",
+      "papers": 2
+    },
+    {
+      "id": "inst_2735d828ef02fa447090",
+      "name": "University of Palermo, Italy CMSG: Business Cycles",
+      "papers": 2
+    },
+    {
+      "id": "ror_01an3r305",
+      "name": "University of Pittsburgh",
+      "papers": 2
+    },
+    {
+      "id": "ror_03bnmw459",
+      "name": "University of Potsdam",
+      "papers": 2
+    },
+    {
+      "id": "ror_02p77k626",
+      "name": "University of Rome Tor Vergata",
+      "papers": 2
+    },
+    {
+      "id": "ror_05gs8cd61",
+      "name": "University of Salzburg",
+      "papers": 2
+    },
+    {
+      "id": "ror_010x8gc63",
+      "name": "University of Saskatchewan",
+      "papers": 2
+    },
+    {
+      "id": "ror_02pkt3s45",
+      "name": "University of St. Thomas - Texas",
+      "papers": 2
+    },
+    {
+      "id": "ror_0561a3s31",
+      "name": "University of St.Gallen",
+      "papers": 2
+    },
+    {
+      "id": "ror_00ayhx656",
+      "name": "University of Sussex",
+      "papers": 2
+    },
+    {
+      "id": "ror_04s5mat29",
+      "name": "University of Victoria",
+      "papers": 2
+    },
+    {
+      "id": "ror_039bjqg32",
+      "name": "University of Warsaw",
+      "papers": 2
+    },
+    {
+      "id": "ror_03c4atk17",
+      "name": "Università della Svizzera italiana",
+      "papers": 2
+    },
+    {
+      "id": "ror_04sjchr03",
+      "name": "Université Laval",
+      "papers": 2
+    },
+    {
+      "id": "ror_013bkhk48",
+      "name": "Université Paris Nanterre",
+      "papers": 2
+    },
+    {
+      "id": "ror_014zrew76",
+      "name": "Université d'Orléans",
+      "papers": 2
+    },
+    {
+      "id": "ror_01gyxrk03",
+      "name": "Université de Picardie Jules Verne",
+      "papers": 2
+    },
+    {
+      "id": "ror_048a87296",
+      "name": "Uppsala University",
+      "papers": 2
+    },
+    {
+      "id": "ror_0207ad724",
+      "name": "Wake Forest University",
+      "papers": 2
+    },
+    {
+      "id": "ror_00ntfnx83",
+      "name": "Waseda University",
+      "papers": 2
+    },
+    {
+      "id": "inst_311ff2d71234e230eb55",
+      "name": "Wells Fargo",
+      "papers": 2
+    },
+    {
+      "id": "ror_00mcjh785",
+      "name": "Xiamen University",
+      "papers": 2
+    },
+    {
+      "id": "inst_7cb46d12f561522953df",
+      "name": "ABFER",
+      "papers": 1
+    },
+    {
+      "id": "inst_667974cf1bf45fd33c4b",
+      "name": "ADP Research",
+      "papers": 1
+    },
+    {
+      "id": "inst_90fc2dda5a3797371bce",
+      "name": "AI Econometrics",
+      "papers": 1
+    },
+    {
+      "id": "inst_60501b0f1c38505523db",
+      "name": "AMSS Center for Forecasting Science",
+      "papers": 1
+    },
+    {
+      "id": "inst_2eb51818af5a6dd2a56c",
+      "name": "ASEAN+3 Macroeconomic Research Office (AMRO)",
+      "papers": 1
+    },
+    {
+      "id": "ror_020hwjq30",
+      "name": "Aalto University",
+      "papers": 1
+    },
+    {
+      "id": "ror_02jkmyk67",
+      "name": "Academy of Mathematics and Systems Science",
+      "papers": 1
+    },
+    {
+      "id": "inst_2fe1d615f7fb24b99fb8",
+      "name": "Adaptation",
+      "papers": 1
+    },
+    {
+      "id": "ror_02swff503",
+      "name": "Ahmedabad University",
+      "papers": 1
+    },
+    {
+      "id": "ror_0172hvg27",
+      "name": "Aichi University",
+      "papers": 1
+    },
+    {
+      "id": "ror_02ek9wp67",
+      "name": "Aix-Marseille Sciences Economiques",
+      "papers": 1
+    },
+    {
+      "id": "ror_0131d6623",
+      "name": "Algoma University",
+      "papers": 1
+    },
+    {
+      "id": "inst_cbc62794911ff31b2864",
+      "name": "Amazon",
+      "papers": 1
+    },
+    {
+      "id": "inst_517ab21bded233234fe5",
+      "name": "American University and Democracy Collaborative",
+      "papers": 1
+    },
+    {
+      "id": "ror_00w73cg32",
+      "name": "American University of Kuwait",
+      "papers": 1
+    },
+    {
+      "id": "ror_0004vyj87",
+      "name": "Arab Academy for Science, Technology, and Maritime Transport",
+      "papers": 1
+    },
+    {
+      "id": "inst_d5a3cdb1d5c109d31925",
+      "name": "Arbejderbevægelsens Erhvervsrad",
+      "papers": 1
+    },
+    {
+      "id": "ror_02j61yw88",
+      "name": "Aristotle University of Thessaloniki",
+      "papers": 1
+    },
+    {
+      "id": "inst_784e24d9a292c6e34fd2",
+      "name": "Arizona State University & Gallup",
+      "papers": 1
+    },
+    {
+      "id": "ror_028kehd60",
+      "name": "Ashesi University",
+      "papers": 1
+    },
+    {
+      "id": "ror_036bcm133",
+      "name": "Asian Development Bank",
+      "papers": 1
+    },
+    {
+      "id": "inst_c0fed03b2c8218145942",
+      "name": "Associate Fellow",
+      "papers": 1
+    },
+    {
+      "id": "ror_01zvqw119",
+      "name": "Auckland University of Technology",
+      "papers": 1
+    },
+    {
+      "id": "ror_000axn811",
+      "name": "Audencia Business School",
+      "papers": 1
+    },
+    {
+      "id": "inst_a254b25fd915d92ec0c9",
+      "name": "Aukland University of Technology",
+      "papers": 1
+    },
+    {
+      "id": "ror_019wvm592",
+      "name": "Australian National University",
+      "papers": 1
+    },
+    {
+      "id": "ror_0515pjs57",
+      "name": "Austrian Institute of Economic Research",
+      "papers": 1
+    },
+    {
+      "id": "inst_4974906031b68cbd555e",
+      "name": "Autonomous Metropolitan University",
+      "papers": 1
+    },
+    {
+      "id": "ror_000y2g343",
+      "name": "Azerbaijan State University of Economics",
+      "papers": 1
+    },
+    {
+      "id": "inst_be8858e01c3cd2351800",
+      "name": "BBVA Research",
+      "papers": 1
+    },
+    {
+      "id": "inst_91bc67869293c7f5b43d",
+      "name": "BI Norwegian Business School and CogniFrame",
+      "papers": 1
+    },
+    {
+      "id": "inst_56046651cb41a568d41c",
+      "name": "BNP Paribas",
+      "papers": 1
+    },
+    {
+      "id": "ror_01f0syq13",
+      "name": "Babson College",
+      "papers": 1
+    },
+    {
+      "id": "ror_00yze4d93",
+      "name": "Bahçeşehir University",
+      "papers": 1
+    },
+    {
+      "id": "inst_a5071a2d6d75b0a2383e",
+      "name": "Balliol College Oxford",
+      "papers": 1
+    },
+    {
+      "id": "inst_9efb66102877f802e5af",
+      "name": "Banca Nationala a Românie",
+      "papers": 1
+    },
+    {
+      "id": "ror_02fqy6981",
+      "name": "Banco Central de Reserva del Perú",
+      "papers": 1
+    },
+    {
+      "id": "ror_01shra089",
+      "name": "Banco de la República Colombia",
+      "papers": 1
+    },
+    {
+      "id": "ror_01ywdxb33",
+      "name": "Bank of Estonia",
+      "papers": 1
+    },
+    {
+      "id": "inst_a38c033a2d37c56660e2",
+      "name": "Bank of Malta",
+      "papers": 1
+    },
+    {
+      "id": "inst_490da1ffbe8d6756caf5",
+      "name": "Bank of Thailand",
+      "papers": 1
+    },
+    {
+      "id": "ror_04yrgt058",
+      "name": "Bard College",
+      "papers": 1
+    },
+    {
+      "id": "inst_0d0d817fe83f04b81a8b",
+      "name": "Berlin School of Economics",
+      "papers": 1
+    },
+    {
+      "id": "ror_00t67pt25",
+      "name": "Birmingham City University",
+      "papers": 1
+    },
+    {
+      "id": "inst_519499df6050cfde99eb",
+      "name": "BlackEconomics.org®, LLC",
+      "papers": 1
+    },
+    {
+      "id": "inst_cd9c03e00a1546882b27",
+      "name": "Bloomberg LP",
+      "papers": 1
+    },
+    {
+      "id": "ror_04x02q560",
+      "name": "Bochum University of Applied Sciences",
+      "papers": 1
+    },
+    {
+      "id": "ror_014vz2d20",
+      "name": "Bordeaux Sciences Économiques",
+      "papers": 1
+    },
+    {
+      "id": "ror_00ay7va13",
+      "name": "Bowling Green State University",
+      "papers": 1
+    },
+    {
+      "id": "ror_047rhhm47",
+      "name": "Brigham Young University",
+      "papers": 1
+    },
+    {
+      "id": "ror_04aj4sh46",
+      "name": "Brookings Institution",
+      "papers": 1
+    },
+    {
+      "id": "ror_04yvncj21",
+      "name": "Bucharest University of Economic Studies",
+      "papers": 1
+    },
+    {
+      "id": "ror_02w42ss30",
+      "name": "Budapest University of Technology and Economics",
+      "papers": 1
+    },
+    {
+      "id": "inst_ad9f9913be36151c5a8e",
+      "name": "Bulgarska narodna banka",
+      "papers": 1
+    },
+    {
+      "id": "ror_03z2d7y96",
+      "name": "Bureau of Labor Statistics",
+      "papers": 1
+    },
+    {
+      "id": "inst_c7ca08df5632b5268b23",
+      "name": "Business Administration",
+      "papers": 1
+    },
+    {
+      "id": "inst_8e5b591c5cf5358b5dd0",
+      "name": "C.D. Howe Institute",
+      "papers": 1
+    },
+    {
+      "id": "inst_54f0f32d00eedf0b07c8",
+      "name": "CEPN-CNRS",
+      "papers": 1
+    },
+    {
+      "id": "inst_7b175358df2dfe636dda",
+      "name": "CEPR and CfM",
+      "papers": 1
+    },
+    {
+      "id": "inst_ac5d3111a3f53b35f1ff",
+      "name": "CESG: Causal Inference and Identification",
+      "papers": 1
+    },
+    {
+      "id": "inst_94d1462380bb26649145",
+      "name": "CESifo, Munich",
+      "papers": 1
+    },
+    {
+      "id": "inst_a6271e81317a591ac064",
+      "name": "CMU",
+      "papers": 1
+    },
+    {
+      "id": "inst_4643341b144409360ebd",
+      "name": "CUNY-Lehman College",
+      "papers": 1
+    },
+    {
+      "id": "ror_03q21mh05",
+      "name": "Cairo University",
+      "papers": 1
+    },
+    {
+      "id": "inst_8b8ebaa890216b141766",
+      "name": "California State Polytechnic University-Pomona and Forensic Economic Services",
+      "papers": 1
+    },
+    {
+      "id": "ror_02avqqw26",
+      "name": "California State University, Fullerton",
+      "papers": 1
+    },
+    {
+      "id": "ror_0080fxk18",
+      "name": "California State University, Long Beach",
+      "papers": 1
+    },
+    {
+      "id": "ror_00ejm2g54",
+      "name": "California State University, Stanislaus",
+      "papers": 1
+    },
+    {
+      "id": "inst_83d004f6c39a049d5da2",
+      "name": "Canada CMSG: Development Economics",
+      "papers": 1
+    },
+    {
+      "id": "inst_ce3f12597b6198ae7eb0",
+      "name": "Canada CMSG: Firm Dynamics",
+      "papers": 1
+    },
+    {
+      "id": "inst_6711602f76ea1df66548",
+      "name": "Canada CMSG: International Macroeconomics",
+      "papers": 1
+    },
+    {
+      "id": "inst_b5d400fafc2b276d1ddf",
+      "name": "Canada CMSG: Sovereign Debt",
+      "papers": 1
+    },
+    {
+      "id": "inst_dbf2c2feae1c9ffe86c7",
+      "name": "Canada CNEH: Information and Inequality in US Economic History",
+      "papers": 1
+    },
+    {
+      "id": "inst_6655b3687081acda4eef",
+      "name": "Canada CREEA: Climate Change Impacts: Migration",
+      "papers": 1
+    },
+    {
+      "id": "inst_0f2c2b02a870e96195eb",
+      "name": "Canada CREEA: Fossil Fuels",
+      "papers": 1
+    },
+    {
+      "id": "inst_540bffd964ad8c96d04e",
+      "name": "Canada Urban",
+      "papers": 1
+    },
+    {
+      "id": "inst_ae1e9227f229415376cf",
+      "name": "Caplight",
+      "papers": 1
+    },
+    {
+      "id": "ror_001rcba92",
+      "name": "Center for Analysis of Economic Reforms and Communication",
+      "papers": 1
+    },
+    {
+      "id": "inst_09de6433c7906fa70e0c",
+      "name": "Central Bank of Austria",
+      "papers": 1
+    },
+    {
+      "id": "ror_01h7jse56",
+      "name": "Central Bank of Brazil",
+      "papers": 1
+    },
+    {
+      "id": "inst_415c8dfc7061a772adcc",
+      "name": "Central Bank of Egypt",
+      "papers": 1
+    },
+    {
+      "id": "inst_917ed982e6bd3e2fa7c8",
+      "name": "Central Bank of Mexico",
+      "papers": 1
+    },
+    {
+      "id": "inst_588f3989254abbcae42a",
+      "name": "Central Bank of Nigeria",
+      "papers": 1
+    },
+    {
+      "id": "inst_6f1bc901bc91c54756d3",
+      "name": "Central Bank of Sri Lanka",
+      "papers": 1
+    },
+    {
+      "id": "ror_01h4f0m46",
+      "name": "Central Bank of the Republic of Turkey",
+      "papers": 1
+    },
+    {
+      "id": "inst_e85072e13bf531b3f240",
+      "name": "Centre For Advanced Financial Research And Learning",
+      "papers": 1
+    },
+    {
+      "id": "ror_02feahw73",
+      "name": "Centre National de la Recherche Scientifique",
+      "papers": 1
+    },
+    {
+      "id": "ror_03vj88s15",
+      "name": "Centre d'Etudes Prospectives et d'Informations Internationales",
+      "papers": 1
+    },
+    {
+      "id": "ror_0047rmf80",
+      "name": "Centre de Recherche en Économie et Management",
+      "papers": 1
+    },
+    {
+      "id": "ror_04ch3q361",
+      "name": "Centre for Economic and Social Studies",
+      "papers": 1
+    },
+    {
+      "id": "inst_9c2c07efcce62b1fccdd",
+      "name": "Centre for Social and Economic Progress",
+      "papers": 1
+    },
+    {
+      "id": "inst_3d7eb3d3dab17ee509a6",
+      "name": "Chair",
+      "papers": 1
+    },
+    {
+      "id": "ror_01cb10c90",
+      "name": "Cheung Kong Graduate School of Business",
+      "papers": 1
+    },
+    {
+      "id": "ror_03qvqb743",
+      "name": "Chuo University",
+      "papers": 1
+    },
+    {
+      "id": "inst_525bd620d1db13a665e7",
+      "name": "Circana",
+      "papers": 1
+    },
+    {
+      "id": "ror_0157pnt69",
+      "name": "Claremont Graduate University",
+      "papers": 1
+    },
+    {
+      "id": "inst_54e685853630a8e05d22",
+      "name": "Claremont Institute for Economic Policy Studies",
+      "papers": 1
+    },
+    {
+      "id": "ror_037s24f05",
+      "name": "Clemson University",
+      "papers": 1
+    },
+    {
+      "id": "ror_02141gz69",
+      "name": "Clermont School of Business",
+      "papers": 1
+    },
+    {
+      "id": "ror_01621q256",
+      "name": "Coastal Carolina University",
+      "papers": 1
+    },
+    {
+      "id": "ror_0405c6r31",
+      "name": "College Board",
+      "papers": 1
+    },
+    {
+      "id": "inst_5f8c07fc4e001b00533f",
+      "name": "College of William; Mary",
+      "papers": 1
+    },
+    {
+      "id": "ror_029zqs055",
+      "name": "College of Wooster",
+      "papers": 1
+    },
+    {
+      "id": "inst_19545bbbd8ada96ab495",
+      "name": "Community Health & Epidemiology",
+      "papers": 1
+    },
+    {
+      "id": "inst_5625cb8ebd1bb077b237",
+      "name": "Concordia University, Canada CMSG: Wealth Inequality",
+      "papers": 1
+    },
+    {
+      "id": "ror_01hpqfm28",
+      "name": "Connecticut College",
+      "papers": 1
+    },
+    {
+      "id": "ror_03qtyy447",
+      "name": "Consumer Financial Protection Bureau",
+      "papers": 1
+    },
+    {
+      "id": "ror_05s96xm34",
+      "name": "Council on Foreign Relations",
+      "papers": 1
+    },
+    {
+      "id": "ror_03h1hsz49",
+      "name": "Czech Academy of Sciences, Institute of Information Theory and Automation",
+      "papers": 1
+    },
+    {
+      "id": "inst_0e0a388c440466fe1252",
+      "name": "DATEV eG",
+      "papers": 1
+    },
+    {
+      "id": "inst_77ea0bd20f7ac999786b",
+      "name": "DEMS University of Milan Bicocca",
+      "papers": 1
+    },
+    {
+      "id": "inst_8095a532c2766870e235",
+      "name": "DIW Berlin & Berlin School of Economics",
+      "papers": 1
+    },
+    {
+      "id": "inst_a8c069e81f98b2b30084",
+      "name": "DNB",
+      "papers": 1
+    },
+    {
+      "id": "inst_a5a97d37672b0dc520c4",
+      "name": "David Rosenbaum Forensic Economics",
+      "papers": 1
+    },
+    {
+      "id": "inst_6c373f99258c6a6d7328",
+      "name": "Delhi School of Economics",
+      "papers": 1
+    },
+    {
+      "id": "inst_32b78fdb4c7fe11d53fa",
+      "name": "Deltablock",
+      "papers": 1
+    },
+    {
+      "id": "ror_05pqx1c24",
+      "name": "Denison University",
+      "papers": 1
+    },
+    {
+      "id": "inst_7e5256fa3c8eeae0e758",
+      "name": "Denmark National Bank",
+      "papers": 1
+    },
+    {
+      "id": "inst_ddd105723b3adff459b1",
+      "name": "Department of Social Services-Australia",
+      "papers": 1
+    },
+    {
+      "id": "inst_3a27b7b297383b9e356a",
+      "name": "Deputy Head of Monetary",
+      "papers": 1
+    },
+    {
+      "id": "inst_8ba2cea764da318dc6cd",
+      "name": "Deutsche Bundesbank Research Center",
+      "papers": 1
+    },
+    {
+      "id": "inst_7e66bfbf4c6cb4b8e595",
+      "name": "Development Bank of Nigeria Plc",
+      "papers": 1
+    },
+    {
+      "id": "inst_a94d2594d99263a5f668",
+      "name": "Deven Azevedo1",
+      "papers": 1
+    },
+    {
+      "id": "ror_01s3pkg06",
+      "name": "Diplomatic Academy of Vienna",
+      "papers": 1
+    },
+    {
+      "id": "ror_04gds4h28",
+      "name": "Drew University",
+      "papers": 1
+    },
+    {
+      "id": "inst_ee7a17ae7e32b6f68676",
+      "name": "Duke Kunshan",
+      "papers": 1
+    },
+    {
+      "id": "ror_01v29qb04",
+      "name": "Durham University",
+      "papers": 1
+    },
+    {
+      "id": "ror_01js9jv94",
+      "name": "EBS University of Business and Law",
+      "papers": 1
+    },
+    {
+      "id": "inst_e6b76c696047af5768a5",
+      "name": "EIOPA",
+      "papers": 1
+    },
+    {
+      "id": "ror_051ea1411",
+      "name": "ELTE Centre for Economic and Regional Studies",
+      "papers": 1
+    },
+    {
+      "id": "ror_052xwpe12",
+      "name": "EM Normandie Business School",
+      "papers": 1
+    },
+    {
+      "id": "inst_01ec53b6dff47afa4646",
+      "name": "ESCP Europe",
+      "papers": 1
+    },
+    {
+      "id": "ror_04be2h179",
+      "name": "ESSEC Business School",
+      "papers": 1
+    },
+    {
+      "id": "ror_01mjdf856",
+      "name": "EarthTech International (United States)",
+      "papers": 1
+    },
+    {
+      "id": "ror_02ehshm78",
+      "name": "Eastern Michigan University",
+      "papers": 1
+    },
+    {
+      "id": "inst_4a78883f13948e9a0d08",
+      "name": "Economic Department at the Bank of International Settlements",
+      "papers": 1
+    },
+    {
+      "id": "ror_05ycxzd89",
+      "name": "Economic Research Service",
+      "papers": 1
+    },
+    {
+      "id": "inst_e9aa791a79749e735f10",
+      "name": "Economic Statistics Centre of Excellence",
+      "papers": 1
+    },
+    {
+      "id": "inst_3700c4fb42635d4d0859",
+      "name": "Economie financiere : cours general I",
+      "papers": 1
+    },
+    {
+      "id": "inst_0888f3c6d431a9090d08",
+      "name": "Economie publique",
+      "papers": 1
+    },
+    {
+      "id": "ror_02dqztz06",
+      "name": "Electric Power Research Institute",
+      "papers": 1
+    },
+    {
+      "id": "ror_018rbev86",
+      "name": "Emory and Henry College",
+      "papers": 1
+    },
+    {
+      "id": "inst_7ef96b95fea014c3ddda",
+      "name": "Energy Networks",
+      "papers": 1
+    },
+    {
+      "id": "ror_01v2m4n16",
+      "name": "Erasmus+",
+      "papers": 1
+    },
+    {
+      "id": "inst_3b53282506a57e360add",
+      "name": "Etla Economic Research",
+      "papers": 1
+    },
+    {
+      "id": "inst_60d9c46a45f87695bc9e",
+      "name": "European Central Bank and Bank of Finnland",
+      "papers": 1
+    },
+    {
+      "id": "ror_00hjhrf26",
+      "name": "European Research University",
+      "papers": 1
+    },
+    {
+      "id": "ror_02msan859",
+      "name": "European University Viadrina",
+      "papers": 1
+    },
+    {
+      "id": "inst_01ed4be3f31938d163f7",
+      "name": "FRB Chicago",
+      "papers": 1
+    },
+    {
+      "id": "ror_04wkzvc75",
+      "name": "Fairleigh Dickinson University",
+      "papers": 1
+    },
+    {
+      "id": "inst_9b29ffe2d990ef50142f",
+      "name": "Farouk Abdul-Salam",
+      "papers": 1
+    },
+    {
+      "id": "inst_3bb7a5953916633b35db",
+      "name": "Federeal Reserve Board",
+      "papers": 1
+    },
+    {
+      "id": "ror_05vhczg54",
+      "name": "Feng Chia University",
+      "papers": 1
+    },
+    {
+      "id": "ror_04tkkr536",
+      "name": "FernUniversität in Hagen",
+      "papers": 1
+    },
+    {
+      "id": "inst_c63d7dc67765e9fad5c8",
+      "name": "Finance for Development Lab",
+      "papers": 1
+    },
+    {
+      "id": "inst_900725fd0d2c2d091170",
+      "name": "Finance, Utah",
+      "papers": 1
+    },
+    {
+      "id": "inst_dae24d94c222744f35a6",
+      "name": "Financial Resilience: How Households Navigate Economic Uncertainty",
+      "papers": 1
+    },
+    {
+      "id": "inst_043e0be653b8232ab979",
+      "name": "Financial Stability Oversight Council",
+      "papers": 1
+    },
+    {
+      "id": "inst_ecf172f4e83bcbb9b535",
+      "name": "Financial Times",
+      "papers": 1
+    },
+    {
+      "id": "inst_c3c1e12d4d3a5f82d873",
+      "name": "Fiscal Council in Poland",
+      "papers": 1
+    },
+    {
+      "id": "inst_7a78a7c62c04bcb514c8",
+      "name": "Fitch",
+      "papers": 1
+    },
+    {
+      "id": "ror_04atsbb87",
+      "name": "Florida Institute of Technology",
+      "papers": 1
+    },
+    {
+      "id": "ror_02gz6gg07",
+      "name": "Florida International University",
+      "papers": 1
+    },
+    {
+      "id": "ror_03bvx5w91",
+      "name": "Fondazione Eni Enrico Mattei",
+      "papers": 1
+    },
+    {
+      "id": "ror_03qnxaf80",
+      "name": "Fordham University",
+      "papers": 1
+    },
+    {
+      "id": "ror_00zq1dy58",
+      "name": "Forecasting Research Institute",
+      "papers": 1
+    },
+    {
+      "id": "inst_859f81b6af4dd4e8beaf",
+      "name": "France ISED-Partnership: Green Transition: Clean Tech",
+      "papers": 1
+    },
+    {
+      "id": "inst_c2d0484d1a7ce7ebd12b",
+      "name": "France Tresor Agency",
+      "papers": 1
+    },
+    {
+      "id": "ror_05ctx1h60",
+      "name": "Franklin Templeton (United States)",
+      "papers": 1
+    },
+    {
+      "id": "ror_012ajp527",
+      "name": "Free University of Bozen-Bolzano",
+      "papers": 1
+    },
+    {
+      "id": "inst_c2951db54fcf62cda35e",
+      "name": "Free University of Brussels and CEPR",
+      "papers": 1
+    },
+    {
+      "id": "ror_04je98850",
+      "name": "Fu Jen Catholic University",
+      "papers": 1
+    },
+    {
+      "id": "ror_01hpbhh43",
+      "name": "Fundación de Estudios de Economía Aplicada",
+      "papers": 1
+    },
+    {
+      "id": "ror_01evzkn27",
+      "name": "Fundação Getulio Vargas",
+      "papers": 1
+    },
+    {
+      "id": "inst_0f78fcc486f5315418fb",
+      "name": "GRAPE",
+      "papers": 1
+    },
+    {
+      "id": "inst_0c40352ee1800769f2fe",
+      "name": "General Economics at Banco de España",
+      "papers": 1
+    },
+    {
+      "id": "ror_02jqj7156",
+      "name": "George Mason University",
+      "papers": 1
+    },
+    {
+      "id": "ror_04agmb972",
+      "name": "Georgia Southern University",
+      "papers": 1
+    },
+    {
+      "id": "ror_03qt6ba18",
+      "name": "Georgia State University",
+      "papers": 1
+    },
+    {
+      "id": "ror_03ftb9350",
+      "name": "Government of Japan",
+      "papers": 1
+    },
+    {
+      "id": "ror_04tmmky42",
+      "name": "Grinnell College",
+      "papers": 1
+    },
+    {
+      "id": "inst_e5770d70e56fc35b7eb6",
+      "name": "HEC Lausanne",
+      "papers": 1
+    },
+    {
+      "id": "inst_edcd43eb5e12ce0a8c7b",
+      "name": "HEC and CenTax",
+      "papers": 1
+    },
+    {
+      "id": "ror_05709zb94",
+      "name": "Hamilton College",
+      "papers": 1
+    },
+    {
+      "id": "inst_fd51def03a3c2053de4a",
+      "name": "Hang Seng University",
+      "papers": 1
+    },
+    {
+      "id": "ror_04fa64g55",
+      "name": "Hang Seng University of Hong Kong",
+      "papers": 1
+    },
+    {
+      "id": "ror_026086s92",
+      "name": "Hanken School of Economics",
+      "papers": 1
+    },
+    {
+      "id": "ror_022b5tw91",
+      "name": "Hans Böckler Foundation",
+      "papers": 1
+    },
+    {
+      "id": "ror_046865y68",
+      "name": "Hanyang University",
+      "papers": 1
+    },
+    {
+      "id": "ror_004majf41",
+      "name": "Hobart and William Smith Colleges",
+      "papers": 1
+    },
+    {
+      "id": "inst_532cae7b5d5e6f7ec080",
+      "name": "Hofstra University Hempstead",
+      "papers": 1
+    },
+    {
+      "id": "ror_02e16g702",
+      "name": "Hokkaido University",
+      "papers": 1
+    },
+    {
+      "id": "ror_04ce9mt19",
+      "name": "Hoover Institution",
+      "papers": 1
+    },
+    {
+      "id": "inst_d005d6c459a8a9f40f64",
+      "name": "Housing",
+      "papers": 1
+    },
+    {
+      "id": "inst_7e74a9266fc36cf07e71",
+      "name": "IA Analytics",
+      "papers": 1
+    },
+    {
+      "id": "inst_87a9b4ed0dee1a33144f",
+      "name": "IBRE-FGV and EPGE-FGV",
+      "papers": 1
+    },
+    {
+      "id": "inst_2dcebb9f2ebc50b459b8",
+      "name": "IGIER",
+      "papers": 1
+    },
+    {
+      "id": "inst_9aa08f8277bf8ca369b1",
+      "name": "IGIER and BAFFI",
+      "papers": 1
+    },
+    {
+      "id": "inst_4d8359768c4035a091d9",
+      "name": "INET Center on Knightian Uncertainty",
+      "papers": 1
+    },
+    {
+      "id": "ror_035zg3a51",
+      "name": "ISCTE Business School",
+      "papers": 1
+    },
+    {
+      "id": "inst_1813a4e691ee36acb8d2",
+      "name": "Independent Researcher",
+      "papers": 1
+    },
+    {
+      "id": "inst_dc4c1bbb1c594e8441df",
+      "name": "Indian Institute of Management",
+      "papers": 1
+    },
+    {
+      "id": "ror_02xxpjq61",
+      "name": "Indian Institute of Management Bangalore",
+      "papers": 1
+    },
+    {
+      "id": "ror_02j8pmw82",
+      "name": "Indian Institute of Management Indore",
+      "papers": 1
+    },
+    {
+      "id": "ror_00q2w1j53",
+      "name": "Indian Statistical Institute",
+      "papers": 1
+    },
+    {
+      "id": "inst_0d11843c35fc906a1349",
+      "name": "Indian Statistical Institute Delhi",
+      "papers": 1
+    },
+    {
+      "id": "ror_0511cmw96",
+      "name": "Indiana University of Pennsylvania",
+      "papers": 1
+    },
+    {
+      "id": "ror_034jn5z48",
+      "name": "Indira Gandhi Institute of Development Research",
+      "papers": 1
+    },
+    {
+      "id": "inst_683141f978f717631beb",
+      "name": "Insper Institute for Education and Research",
+      "papers": 1
+    },
+    {
+      "id": "ror_0371hy230",
+      "name": "Institució Catalana de Recerca i Estudis Avançats",
+      "papers": 1
+    },
+    {
+      "id": "ror_02pfge856",
+      "name": "Institut d'Anàlisi Econòmica",
+      "papers": 1
+    },
+    {
+      "id": "ror_04r1cjx59",
+      "name": "Institute for Fiscal Studies",
+      "papers": 1
+    },
+    {
+      "id": "inst_b5be24f6c20285e357d7",
+      "name": "Institute for International Economic Studies",
+      "papers": 1
+    },
+    {
+      "id": "ror_05rshs160",
+      "name": "Instituto Federal do Espírito Santo",
+      "papers": 1
+    },
+    {
+      "id": "inst_740451fe1011784913ec",
+      "name": "Interdisciplinary Sciences",
+      "papers": 1
+    },
+    {
+      "id": "ror_01r779962",
+      "name": "International Association of Research in Income and Wealth",
+      "papers": 1
+    },
+    {
+      "id": "inst_6e25affda88ae332edba",
+      "name": "International Business School Suzhou",
+      "papers": 1
+    },
+    {
+      "id": "inst_54a1b1577dd5c582bb34",
+      "name": "International Energy Policy",
+      "papers": 1
+    },
+    {
+      "id": "ror_002rc4w13",
+      "name": "Islamia University of Bahawalpur",
+      "papers": 1
+    },
+    {
+      "id": "inst_50f2384ba96fb97aa501",
+      "name": "Itaú Asset Management",
+      "papers": 1
+    },
+    {
+      "id": "ror_05p5v2j38",
+      "name": "Jane Street (United States)",
+      "papers": 1
+    },
+    {
+      "id": "ror_05q92br09",
+      "name": "Jeonbuk National University",
+      "papers": 1
+    },
+    {
+      "id": "ror_023b0x485",
+      "name": "Johannes Gutenberg University Mainz",
+      "papers": 1
+    },
+    {
+      "id": "ror_02wt5sv47",
+      "name": "Johns Hopkins University School of Advanced International Studies",
+      "papers": 1
+    },
+    {
+      "id": "inst_0b40d2d58ae5c453dabf",
+      "name": "Joint Committee on Taxation",
+      "papers": 1
+    },
+    {
+      "id": "inst_b1cc950fdd5fd43bc4f4",
+      "name": "Joint Vienna Institute",
+      "papers": 1
+    },
+    {
+      "id": "inst_a763074762a5a4e10f32",
+      "name": "Jonas Kraasch1",
+      "papers": 1
+    },
+    {
+      "id": "inst_07dae1c601698e8b4cb1",
+      "name": "Jose Moran3",
+      "papers": 1
+    },
+    {
+      "id": "inst_2549326deb2ed144bac6",
+      "name": "KOF ETH Zurich",
+      "papers": 1
+    },
+    {
+      "id": "inst_dd678fac25fa016796a1",
+      "name": "KOF Swiss Economic Institute",
+      "papers": 1
+    },
+    {
+      "id": "ror_02kn6nx58",
+      "name": "Keio University",
+      "papers": 1
+    },
+    {
+      "id": "ror_0049erg63",
+      "name": "Kookmin University",
+      "papers": 1
+    },
+    {
+      "id": "ror_05t70xh16",
+      "name": "Kyoto Sangyo University",
+      "papers": 1
+    },
+    {
+      "id": "inst_c2353c3375725acd3fc2",
+      "name": "København Universitet",
+      "papers": 1
+    },
+    {
+      "id": "inst_f21b8419cb64b5d23975",
+      "name": "LIUC Universita Cattaneo",
+      "papers": 1
+    },
+    {
+      "id": "ror_034mtvk83",
+      "name": "LSU New Orleans",
+      "papers": 1
+    },
+    {
+      "id": "ror_04mv1z119",
+      "name": "La Rochelle Université",
+      "papers": 1
+    },
+    {
+      "id": "ror_05c0n7t28",
+      "name": "Laboratoire d'Analyse et de Prospective Economiques",
+      "papers": 1
+    },
+    {
+      "id": "ror_00cctyp65",
+      "name": "Laboratoire d'Economie, Finance, Management et Innovation",
+      "papers": 1
+    },
+    {
+      "id": "inst_c806dc94decb358efc49",
+      "name": "Laboratoire de Recherche en Economie de Saint-Louis",
+      "papers": 1
+    },
+    {
+      "id": "ror_028nd8457",
+      "name": "Laboratoire de recherche en gestion et économie",
+      "papers": 1
+    },
+    {
+      "id": "ror_036n0x007",
+      "name": "Lafayette College",
+      "papers": 1
+    },
+    {
+      "id": "ror_023ag6d08",
+      "name": "Lakeland Community College",
+      "papers": 1
+    },
+    {
+      "id": "ror_04f2nsd36",
+      "name": "Lancaster University",
+      "papers": 1
+    },
+    {
+      "id": "ror_01g3dya06",
+      "name": "Lancaster University Ghana",
+      "papers": 1
+    },
+    {
+      "id": "ror_03rcwtr18",
+      "name": "Laurentian University",
+      "papers": 1
+    },
+    {
+      "id": "ror_00q369629",
+      "name": "Le Moyne College",
+      "papers": 1
+    },
+    {
+      "id": "inst_dcc6d619d018473da36e",
+      "name": "Leiden Institute for Advanced Computer Science",
+      "papers": 1
+    },
+    {
+      "id": "inst_55db9a13a6dcdd16cc02",
+      "name": "Levy Institute of Bard College",
+      "papers": 1
+    },
+    {
+      "id": "inst_5d4e4dd77b1978cbb8ac",
+      "name": "Liberal Arts University in Yekaterinburg",
+      "papers": 1
+    },
+    {
+      "id": "ror_035mh1293",
+      "name": "Link Campus University",
+      "papers": 1
+    },
+    {
+      "id": "inst_5c01dba99571b10afc2a",
+      "name": "London School of Economcs",
+      "papers": 1
+    },
+    {
+      "id": "inst_7b981ba8ee6f3b94963f",
+      "name": "London School of Economics and CenTax",
+      "papers": 1
+    },
+    {
+      "id": "ror_059j9s184",
+      "name": "Lone Star College",
+      "papers": 1
+    },
+    {
+      "id": "ror_04vg4w365",
+      "name": "Loughborough University",
+      "papers": 1
+    },
+    {
+      "id": "ror_00xhj8c72",
+      "name": "Loyola Marymount University",
+      "papers": 1
+    },
+    {
+      "id": "inst_5600b044aea7d2fefa3b",
+      "name": "Luiz de Queiroz College of Agriculture",
+      "papers": 1
+    },
+    {
+      "id": "inst_55663cc167b1abbb015d",
+      "name": "Luke Stern1",
+      "papers": 1
+    },
+    {
+      "id": "ror_012a77v79",
+      "name": "Lund University",
+      "papers": 1
+    },
+    {
+      "id": "inst_88973d01b17dfd817de7",
+      "name": "LéP",
+      "papers": 1
+    },
+    {
+      "id": "ror_04fceqm38",
+      "name": "Macalester College",
+      "papers": 1
+    },
+    {
+      "id": "inst_c751adc5094855d83c73",
+      "name": "Macroeconomic Policy Institute",
+      "papers": 1
+    },
+    {
+      "id": "inst_fdea9f17a337b7c1a667",
+      "name": "Macroeconomic Policy Institute (IMK)",
+      "papers": 1
+    },
+    {
+      "id": "ror_0539c7x88",
+      "name": "Madeleine Pharmaceuticals (United States)",
+      "papers": 1
+    },
+    {
+      "id": "ror_04f7q0n30",
+      "name": "Mainz Institute for Theoretical Physics",
+      "papers": 1
+    },
+    {
+      "id": "inst_6c6948d75b800d135f24",
+      "name": "Markets",
+      "papers": 1
+    },
+    {
+      "id": "ror_04gr4te78",
+      "name": "Marquette University",
+      "papers": 1
+    },
+    {
+      "id": "ror_05gqaka33",
+      "name": "Martin Luther University Halle-Wittenberg",
+      "papers": 1
+    },
+    {
+      "id": "ror_02fa3aq29",
+      "name": "McMaster University",
+      "papers": 1
+    },
+    {
+      "id": "ror_01zbnvs85",
+      "name": "Meta (United States)",
+      "papers": 1
+    },
+    {
+      "id": "inst_090c8720392577b96692",
+      "name": "Metropolitan Autonomous University-Mexico",
+      "papers": 1
+    },
+    {
+      "id": "ror_03mnxwj46",
+      "name": "Metropolitan State University of Denver",
+      "papers": 1
+    },
+    {
+      "id": "ror_05nbqxr67",
+      "name": "Miami University",
+      "papers": 1
+    },
+    {
+      "id": "ror_0217hb928",
+      "name": "Middlebury College",
+      "papers": 1
+    },
+    {
+      "id": "inst_d414287e12c08fa19cd8",
+      "name": "Minerals Development Fund",
+      "papers": 1
+    },
+    {
+      "id": "inst_d634591085c77bafc6b5",
+      "name": "MinervaLab - Sapienza Università di Roma",
+      "papers": 1
+    },
+    {
+      "id": "ror_0432jq872",
+      "name": "Mississippi State University",
+      "papers": 1
+    },
+    {
+      "id": "ror_02bfwt286",
+      "name": "Monash University",
+      "papers": 1
+    },
+    {
+      "id": "ror_01d6qxv05",
+      "name": "Monmouth University",
+      "papers": 1
+    },
+    {
+      "id": "ror_0100zmm86",
+      "name": "Montpellier Recherche en Economie",
+      "papers": 1
+    },
+    {
+      "id": "ror_02y9g2b52",
+      "name": "Morehouse College",
+      "papers": 1
+    },
+    {
+      "id": "inst_a5ca833f4b764a459ae5",
+      "name": "Morning Consult",
+      "papers": 1
+    },
+    {
+      "id": "ror_04evsam41",
+      "name": "Mount Royal University",
+      "papers": 1
+    },
+    {
+      "id": "ror_05v0p1f11",
+      "name": "Munzur University",
+      "papers": 1
+    },
+    {
+      "id": "ror_03rs37749",
+      "name": "Métis-Lab",
+      "papers": 1
+    },
+    {
+      "id": "ror_01g1pe685",
+      "name": "NEOMA Business School",
+      "papers": 1
+    },
+    {
+      "id": "inst_00d4310e7c0bab444ce1",
+      "name": "NTNU Business School",
+      "papers": 1
+    },
+    {
+      "id": "inst_002c569b0078d8fc6057",
+      "name": "NTNU Business School and CEPR",
+      "papers": 1
+    },
+    {
+      "id": "ror_01rxvg760",
+      "name": "Nanjing University",
+      "papers": 1
+    },
+    {
+      "id": "ror_03rqk8h36",
+      "name": "National Chengchi University",
+      "papers": 1
+    },
+    {
+      "id": "ror_0028v3876",
+      "name": "National Chung Cheng University",
+      "papers": 1
+    },
+    {
+      "id": "ror_048m81442",
+      "name": "National Institute of Economic and Social Research",
+      "papers": 1
+    },
+    {
+      "id": "inst_f01851d596b20af08cda",
+      "name": "National Pension Research Institute",
+      "papers": 1
+    },
+    {
+      "id": "ror_00mjawt10",
+      "name": "National Sun Yat-sen University",
+      "papers": 1
+    },
+    {
+      "id": "ror_00zdnkx70",
+      "name": "National Tsing Hua University",
+      "papers": 1
+    },
+    {
+      "id": "ror_04gnjpq42",
+      "name": "National and Kapodistrian University of Athens",
+      "papers": 1
+    },
+    {
+      "id": "ror_0197qw696",
+      "name": "Netflix (United States)",
+      "papers": 1
+    },
+    {
+      "id": "ror_033904843",
+      "name": "New Economic School",
+      "papers": 1
+    },
+    {
+      "id": "inst_f1327f42a12ec0542692",
+      "name": "New York University Department of Economics",
+      "papers": 1
+    },
+    {
+      "id": "inst_ab4b74f59eb093fe42ca",
+      "name": "New York University Stern School of Business",
+      "papers": 1
+    },
+    {
+      "id": "ror_05saqv884",
+      "name": "Nile University of Nigeria",
+      "papers": 1
+    },
+    {
+      "id": "ror_030mwrt98",
+      "name": "Nord University",
+      "papers": 1
+    },
+    {
+      "id": "ror_02aze4h65",
+      "name": "North Carolina Agricultural and Technical State University",
+      "papers": 1
+    },
+    {
+      "id": "ror_05h1bnb22",
+      "name": "North Dakota State University",
+      "papers": 1
+    },
+    {
+      "id": "inst_2bde7e6900ab1b33770e",
+      "name": "Norwegian Ministry of Finance",
+      "papers": 1
+    },
+    {
+      "id": "ror_04v53s997",
+      "name": "Norwegian School of Economics",
+      "papers": 1
+    },
+    {
+      "id": "ror_009yjbg58",
+      "name": "Notre Dame of Dadiangas University",
+      "papers": 1
+    },
+    {
+      "id": "ror_04xyxjd90",
+      "name": "Nottingham Trent University",
+      "papers": 1
+    },
+    {
+      "id": "ror_01ythxj32",
+      "name": "Oakland University",
+      "papers": 1
+    },
+    {
+      "id": "ror_05pcexm21",
+      "name": "Office of Financial Research",
+      "papers": 1
+    },
+    {
+      "id": "inst_85d720c694fce3633bd8",
+      "name": "Oil Markets",
+      "papers": 1
+    },
+    {
+      "id": "ror_02pc6pc55",
+      "name": "Okayama University",
+      "papers": 1
+    },
+    {
+      "id": "ror_033sm2k57",
+      "name": "Open University of Cyprus",
+      "papers": 1
+    },
+    {
+      "id": "ror_01hvx5h04",
+      "name": "Osaka Metropolitan University",
+      "papers": 1
+    },
+    {
+      "id": "inst_5e263b288afc7d21df41",
+      "name": "PSE/INSEE",
+      "papers": 1
+    },
+    {
+      "id": "inst_703fef94cc831910ffa5",
+      "name": "PUC-Chile",
+      "papers": 1
+    },
+    {
+      "id": "ror_056ddyv20",
+      "name": "Panteion University",
+      "papers": 1
+    },
+    {
+      "id": "inst_3af104e0d49b211ddf4f",
+      "name": "Penn State-Harrisburg",
+      "papers": 1
+    },
+    {
+      "id": "ror_04m6zg706",
+      "name": "Pinterest (United States)",
+      "papers": 1
+    },
+    {
+      "id": "ror_02eq60031",
+      "name": "Piri Reis University",
+      "papers": 1
+    },
+    {
+      "id": "ror_01nffqt88",
+      "name": "Politecnico di Milano",
+      "papers": 1
+    },
+    {
+      "id": "ror_00bgk9508",
+      "name": "Politecnico di Torino",
+      "papers": 1
+    },
+    {
+      "id": "inst_8d53276cebe582618d08",
+      "name": "Polytechnic of Porto",
+      "papers": 1
+    },
+    {
+      "id": "ror_05f8d4e86",
+      "name": "Polytechnique Montréal",
+      "papers": 1
+    },
+    {
+      "id": "inst_9a41f20cf4336d430f64",
+      "name": "Pompeu",
+      "papers": 1
+    },
+    {
+      "id": "ror_04teye511",
+      "name": "Pontificia Universidad Católica de Chile",
+      "papers": 1
+    },
+    {
+      "id": "ror_00013q465",
+      "name": "Pontificia Universidad Católica del Perú",
+      "papers": 1
+    },
+    {
+      "id": "inst_fc47adeb16bf03fffdcb",
+      "name": "Prince Mohammad University",
+      "papers": 1
+    },
+    {
+      "id": "ror_02y72wh86",
+      "name": "Queen's University",
+      "papers": 1
+    },
+    {
+      "id": "ror_052tfza37",
+      "name": "RTI International",
+      "papers": 1
+    },
+    {
+      "id": "inst_9e8ecd99c625739a3b88",
+      "name": "RWI Essen",
+      "papers": 1
+    },
+    {
+      "id": "ror_02pse8162",
+      "name": "RWI – Leibniz Institute for Economic Research",
+      "papers": 1
+    },
+    {
+      "id": "inst_22439914660551c80f6d",
+      "name": "Reetik Sahu1",
+      "papers": 1
+    },
+    {
+      "id": "inst_e3a5741a84054b2e1c91",
+      "name": "Regional",
+      "papers": 1
+    },
+    {
+      "id": "ror_0311gd774",
+      "name": "Research Institute of Industrial Economics",
+      "papers": 1
+    },
+    {
+      "id": "ror_049cvkb03",
+      "name": "Reserve Bank of Australia",
+      "papers": 1
+    },
+    {
+      "id": "ror_04w0b7z78",
+      "name": "Reserve Bank of India",
+      "papers": 1
+    },
+    {
+      "id": "ror_008zs3103",
+      "name": "Rice University",
+      "papers": 1
+    },
+    {
+      "id": "ror_00jtk7j90",
+      "name": "Roanoke College",
+      "papers": 1
+    },
+    {
+      "id": "ror_00v4yb702",
+      "name": "Rochester Institute of Technology",
+      "papers": 1
+    },
+    {
+      "id": "inst_4a21e544354d10cb9c6d",
+      "name": "Rome - RM",
+      "papers": 1
+    },
+    {
+      "id": "inst_9322e8f416a43b5ced57",
+      "name": "Royal Military College",
+      "papers": 1
+    },
+    {
+      "id": "inst_7920c6d872184dfcc548",
+      "name": "SAFE at Goethe University",
+      "papers": 1
+    },
+    {
+      "id": "inst_f4ac204211835163ccc5",
+      "name": "SEACEN Centre",
+      "papers": 1
+    },
+    {
+      "id": "ror_049asqa32",
+      "name": "Sabancı Üniversitesi",
+      "papers": 1
+    },
+    {
+      "id": "ror_02evnh647",
+      "name": "Saitama University",
+      "papers": 1
+    },
+    {
+      "id": "inst_fa26117ea137afa46ef4",
+      "name": "Salesforce Research Singapore",
+      "papers": 1
+    },
+    {
+      "id": "inst_044a74bb2ee5e2a9fe94",
+      "name": "San Diego",
+      "papers": 1
+    },
+    {
+      "id": "ror_03ypqe447",
+      "name": "Santa Clara University",
+      "papers": 1
+    },
+    {
+      "id": "inst_3acc0da2e22dadeb74ee",
+      "name": "Saudi Central Bank",
+      "papers": 1
+    },
+    {
+      "id": "inst_65fbfa52b3538141187e",
+      "name": "Sciences Pro",
+      "papers": 1
+    },
+    {
+      "id": "ror_025602r80",
+      "name": "Scuola Superiore Sant'Anna",
+      "papers": 1
+    },
+    {
+      "id": "inst_74858d0bf92370595a67",
+      "name": "Second Deputy Governor of the Banque de France",
+      "papers": 1
+    },
+    {
+      "id": "ror_007tn5k56",
+      "name": "Seton Hall University",
+      "papers": 1
+    },
+    {
+      "id": "inst_3559e92ea45147ce4f4a",
+      "name": "Shanghai Institute for Mathematics",
+      "papers": 1
+    },
+    {
+      "id": "ror_031chmq77",
+      "name": "Somaiya Vidyavihar University",
+      "papers": 1
+    },
+    {
+      "id": "inst_dd477d3571846ed5bc6c",
+      "name": "Sorbonne Economics Centre",
+      "papers": 1
+    },
+    {
+      "id": "ror_03ac3bx22",
+      "name": "South African Reserve Bank",
+      "papers": 1
+    },
+    {
+      "id": "ror_04ewct822",
+      "name": "Southwestern University of Finance and Economics",
+      "papers": 1
+    },
+    {
+      "id": "inst_8a0f0156e4b0b63c287e",
+      "name": "Sovereign Fund of Egypt",
+      "papers": 1
+    },
+    {
+      "id": "inst_48b823b4ae501883baa4",
+      "name": "Spatial Economics: Housing Affordability",
+      "papers": 1
+    },
+    {
+      "id": "ror_01q7w1f47",
+      "name": "St. Olaf College",
+      "papers": 1
+    },
+    {
+      "id": "inst_e8108ccb98c728f4dda6",
+      "name": "State University",
+      "papers": 1
+    },
+    {
+      "id": "inst_482c8917cdb0994ed88c",
+      "name": "State University of New York-Buffalo",
+      "papers": 1
+    },
+    {
+      "id": "ror_05bk57929",
+      "name": "Stellenbosch University",
+      "papers": 1
+    },
+    {
+      "id": "ror_05qghxh33",
+      "name": "Stony Brook University",
+      "papers": 1
+    },
+    {
+      "id": "ror_0064kty71",
+      "name": "Sun Yat-sen University",
+      "papers": 1
+    },
+    {
+      "id": "inst_e1286dbbffe99dbea235",
+      "name": "Supervisory Board",
+      "papers": 1
+    },
+    {
+      "id": "inst_4e89c36272d38932ef38",
+      "name": "Sveriges Riksbank and BIS Innovation Hub",
+      "papers": 1
+    },
+    {
+      "id": "ror_025r5qe02",
+      "name": "Syracuse University",
+      "papers": 1
+    },
+    {
+      "id": "ror_04091f946",
+      "name": "Széchenyi István University",
+      "papers": 1
+    },
+    {
+      "id": "ror_00d973h41",
+      "name": "Södertörn University",
+      "papers": 1
+    },
+    {
+      "id": "ror_0349y2q65",
+      "name": "TBS Education",
+      "papers": 1
+    },
+    {
+      "id": "ror_04d836q62",
+      "name": "TU Wien",
+      "papers": 1
+    },
+    {
+      "id": "ror_0443cwa12",
+      "name": "Tallinn University of Technology",
+      "papers": 1
+    },
+    {
+      "id": "inst_c28cccaf8d493824c32b",
+      "name": "Technical University Vienna",
+      "papers": 1
+    },
+    {
+      "id": "ror_042aqky30",
+      "name": "Technische Universität Dresden",
+      "papers": 1
+    },
+    {
+      "id": "ror_04mhzgx49",
+      "name": "Tel Aviv University",
+      "papers": 1
+    },
+    {
+      "id": "inst_f8afe9cb7e88ea7909bf",
+      "name": "Texas A&M",
+      "papers": 1
+    },
+    {
+      "id": "ror_03vkake80",
+      "name": "The American College of Greece",
+      "papers": 1
+    },
+    {
+      "id": "ror_00awd9g61",
+      "name": "The Graduate Center, CUNY",
+      "papers": 1
+    },
+    {
+      "id": "ror_02tvcev59",
+      "name": "The New School",
+      "papers": 1
+    },
+    {
+      "id": "ror_01ej9dk98",
+      "name": "The University of Melbourne",
+      "papers": 1
+    },
+    {
+      "id": "ror_01v9wj339",
+      "name": "Thompson Rivers University",
+      "papers": 1
+    },
+    {
+      "id": "inst_c4c220401260660ebab4",
+      "name": "Tidligere Arbejderbevægelsens Erhvervsrad",
+      "papers": 1
+    },
+    {
+      "id": "ror_04b8v1s79",
+      "name": "Tilburg University",
+      "papers": 1
+    },
+    {
+      "id": "inst_79419f8c434675650fc1",
+      "name": "U.S. Census Bureau (retired)",
+      "papers": 1
+    },
+    {
+      "id": "inst_017c310de2e84baf73be",
+      "name": "U.S. Department of the Treasury",
+      "papers": 1
+    },
+    {
+      "id": "inst_b1cebef057d327131e63",
+      "name": "U.S. Treasury Office of Financial Research",
+      "papers": 1
+    },
+    {
+      "id": "inst_d54e37d0c537ed5e8497",
+      "name": "UN Economic Commission for Latin America and the Caribbean",
+      "papers": 1
+    },
+    {
+      "id": "inst_47a3f66099c7bdd54267",
+      "name": "UN-ECLAC",
+      "papers": 1
+    },
+    {
+      "id": "inst_146b3cb24ebbed83d9d0",
+      "name": "UNamur",
+      "papers": 1
+    },
+    {
+      "id": "inst_79adb2a2fce5c6ba215f",
+      "name": "US",
+      "papers": 1
+    },
+    {
+      "id": "inst_1ba5fd73ff66abc1ff6d",
+      "name": "USA CIRANO-JDI-Phelps-RIIB: Competition",
+      "papers": 1
+    },
+    {
+      "id": "inst_95dcfcdb5374bb9babbf",
+      "name": "USA Policy",
+      "papers": 1
+    },
+    {
+      "id": "inst_1f3da5dfe9dc3813c014",
+      "name": "USP",
+      "papers": 1
+    },
+    {
+      "id": "ror_03hab3x36",
+      "name": "Ulster University, Derry-Londonderry Campus",
+      "papers": 1
+    },
+    {
+      "id": "inst_769fd5570a446e362023",
+      "name": "Unaffiliated",
+      "papers": 1
+    },
+    {
+      "id": "ror_015ggv447",
+      "name": "United Nations Economic Commission for Latin America and the Caribbean",
+      "papers": 1
+    },
+    {
+      "id": "ror_053zwxr79",
+      "name": "United Nations University – Maastricht Economic and Social Research Institute on Innovation and Technology",
+      "papers": 1
+    },
+    {
+      "id": "ror_00ymj2634",
+      "name": "United Services Automobile Association",
+      "papers": 1
+    },
+    {
+      "id": "ror_01cby8j38",
+      "name": "Universidad Autónoma de Madrid",
+      "papers": 1
+    },
+    {
+      "id": "inst_f1b93f761024b7152956",
+      "name": "Universidad Iberoamericana Mexico City",
+      "papers": 1
+    },
+    {
+      "id": "ror_02z0cah89",
+      "name": "Universidad Pública de Navarra (UPNA)",
+      "papers": 1
+    },
+    {
+      "id": "ror_0081fs513",
+      "name": "Universidad de Buenos Aires",
+      "papers": 1
+    },
+    {
+      "id": "ror_047gc3g35",
+      "name": "Universidad de Chile",
+      "papers": 1
+    },
+    {
+      "id": "ror_01751w114",
+      "name": "Universidad de Lima",
+      "papers": 1
+    },
+    {
+      "id": "ror_036b2ww28",
+      "name": "Universidad de Málaga",
+      "papers": 1
+    },
+    {
+      "id": "ror_006gksa02",
+      "name": "Universidad de Oviedo",
+      "papers": 1
+    },
+    {
+      "id": "ror_04wffgt70",
+      "name": "Universidade Estadual de Campinas (UNICAMP)",
+      "papers": 1
+    },
+    {
+      "id": "ror_05sxf4h28",
+      "name": "Universidade Federal do Espírito Santo",
+      "papers": 1
+    },
+    {
+      "id": "ror_03490as77",
+      "name": "Universidade Federal do Rio de Janeiro",
+      "papers": 1
+    },
+    {
+      "id": "ror_02xankh89",
+      "name": "Universidade Nova de Lisboa",
+      "papers": 1
+    },
+    {
+      "id": "ror_02xfp8v59",
+      "name": "Universidade de Brasília",
+      "papers": 1
+    },
+    {
+      "id": "ror_043pwc612",
+      "name": "Universidade do Porto",
+      "papers": 1
+    },
+    {
+      "id": "inst_37bb8b94294a61a4cc6f",
+      "name": "Universita Milano-Bicocca",
+      "papers": 1
+    },
+    {
+      "id": "inst_b9bd1bf70a9c29b76f45",
+      "name": "Universita' Commerciale L. Bocconi",
+      "papers": 1
+    },
+    {
+      "id": "ror_021018s57",
+      "name": "Universitat de Barcelona",
+      "papers": 1
+    },
+    {
+      "id": "ror_03265fv13",
+      "name": "University College Cork",
+      "papers": 1
+    },
+    {
+      "id": "inst_1f4afd6f475568f645bb",
+      "name": "University Halle-Wittenberg",
+      "papers": 1
+    },
+    {
+      "id": "inst_6e3821321a9f21514205",
+      "name": "University St.Gallen",
+      "papers": 1
+    },
+    {
+      "id": "inst_59d6c96c4579476f68a5",
+      "name": "University Western Australia",
+      "papers": 1
+    },
+    {
+      "id": "ror_05t8bcz72",
+      "name": "University of Alicante",
+      "papers": 1
+    },
+    {
+      "id": "ror_05jbt9m15",
+      "name": "University of Arkansas at Fayetteville",
+      "papers": 1
+    },
+    {
+      "id": "ror_04241wz75",
+      "name": "University of British Columbia, Okanagan Campus",
+      "papers": 1
+    },
+    {
+      "id": "inst_53f6f7107584335926b3",
+      "name": "University of British Columbia-Sauder",
+      "papers": 1
+    },
+    {
+      "id": "ror_03yjb2x39",
+      "name": "University of Calgary",
+      "papers": 1
+    },
+    {
+      "id": "ror_00pjdza24",
+      "name": "University of California System",
+      "papers": 1
+    },
+    {
+      "id": "ror_00d9ah105",
+      "name": "University of California, Merced",
+      "papers": 1
+    },
+    {
+      "id": "ror_03nawhv43",
+      "name": "University of California, Riverside",
+      "papers": 1
+    },
+    {
+      "id": "ror_03y7q9t39",
+      "name": "University of Canterbury",
+      "papers": 1
+    },
+    {
+      "id": "ror_05qbk4x57",
+      "name": "University of Chinese Academy of Sciences",
+      "papers": 1
+    },
+    {
+      "id": "ror_02der9h97",
+      "name": "University of Connecticut",
+      "papers": 1
+    },
+    {
+      "id": "ror_00dr28g20",
+      "name": "University of Crete",
+      "papers": 1
+    },
+    {
+      "id": "ror_01sbq1a82",
+      "name": "University of Delaware",
+      "papers": 1
+    },
+    {
+      "id": "ror_04mz5ra38",
+      "name": "University of Duisburg-Essen",
+      "papers": 1
+    },
+    {
+      "id": "ror_026k5mg93",
+      "name": "University of East Anglia",
+      "papers": 1
+    },
+    {
+      "id": "ror_01vxt3d40",
+      "name": "University of Economics in Katowice",
+      "papers": 1
+    },
+    {
+      "id": "ror_03606hw36",
+      "name": "University of Erfurt",
+      "papers": 1
+    },
+    {
+      "id": "ror_005d8s603",
+      "name": "University of Finance and Economics",
+      "papers": 1
+    },
+    {
+      "id": "ror_00te3t702",
+      "name": "University of Georgia",
+      "papers": 1
+    },
+    {
+      "id": "ror_00bmj0a71",
+      "name": "University of Greenwich",
+      "papers": 1
+    },
+    {
+      "id": "ror_01r7awg59",
+      "name": "University of Guelph",
+      "papers": 1
+    },
+    {
+      "id": "inst_09d3151cf8e69da41e6b",
+      "name": "University of Haute-Alsace",
+      "papers": 1
+    },
+    {
+      "id": "ror_04nkhwh30",
+      "name": "University of Hull",
+      "papers": 1
+    },
+    {
+      "id": "ror_02mpq6x41",
+      "name": "University of Illinois Chicago",
+      "papers": 1
+    },
+    {
+      "id": "ror_04z6c2n17",
+      "name": "University of Johannesburg",
+      "papers": 1
+    },
+    {
+      "id": "ror_0546hnb39",
+      "name": "University of Konstanz",
+      "papers": 1
+    },
+    {
+      "id": "ror_04h699437",
+      "name": "University of Leicester",
+      "papers": 1
+    },
+    {
+      "id": "inst_20a263ecabc953e33a53",
+      "name": "University of Lyon 2",
+      "papers": 1
+    },
+    {
+      "id": "inst_67cdecd1d7931d67aaed",
+      "name": "University of MA1⁄4nster",
+      "papers": 1
+    },
+    {
+      "id": "ror_01w1pbe36",
+      "name": "University of Maryland Global Campus",
+      "papers": 1
+    },
+    {
+      "id": "ror_02qskvh78",
+      "name": "University of Maryland, Baltimore County",
+      "papers": 1
+    },
+    {
+      "id": "ror_04ydmy275",
+      "name": "University of Massachusetts Boston",
+      "papers": 1
+    },
+    {
+      "id": "inst_9fe8b782abc87596d7fb",
+      "name": "University of Miami-Ohio",
+      "papers": 1
+    },
+    {
+      "id": "ror_037wpkx04",
+      "name": "University of Minho",
+      "papers": 1
+    },
+    {
+      "id": "ror_02ymw8z06",
+      "name": "University of Missouri",
+      "papers": 1
+    },
+    {
+      "id": "ror_03d1maw17",
+      "name": "University of Namur",
+      "papers": 1
+    },
+    {
+      "id": "ror_05290cv24",
+      "name": "University of Naples Federico II",
+      "papers": 1
+    },
+    {
+      "id": "ror_00vasag41",
+      "name": "University of Neuchâtel",
+      "papers": 1
+    },
+    {
+      "id": "ror_01rmh9n78",
+      "name": "University of New Hampshire",
+      "papers": 1
+    },
+    {
+      "id": "ror_04fnxsj42",
+      "name": "University of North Carolina at Greensboro",
+      "papers": 1
+    },
+    {
+      "id": "ror_016bysn57",
+      "name": "University of Northern Colorado",
+      "papers": 1
+    },
+    {
+      "id": "ror_02aqsxs83",
+      "name": "University of Oklahoma",
+      "papers": 1
+    },
+    {
+      "id": "ror_03yj89h83",
+      "name": "University of Oulu",
+      "papers": 1
+    },
+    {
+      "id": "inst_380438b7cfd6830f7172",
+      "name": "University of Oxford, Department of Economics and Nuﬀield College",
+      "papers": 1
+    },
+    {
+      "id": "ror_00s6t1f81",
+      "name": "University of Pavia",
+      "papers": 1
+    },
+    {
+      "id": "ror_00x27da85",
+      "name": "University of Perugia",
+      "papers": 1
+    },
+    {
+      "id": "ror_02qs84g94",
+      "name": "University of Piraeus",
+      "papers": 1
+    },
+    {
+      "id": "ror_03ad39j10",
+      "name": "University of Pisa",
+      "papers": 1
+    },
+    {
+      "id": "ror_01q6pmm96",
+      "name": "University of Portland",
+      "papers": 1
+    },
+    {
+      "id": "inst_a9fa8e73e97015e507b6",
+      "name": "University of Quebec-Montreal and CIRANO",
+      "papers": 1
+    },
+    {
+      "id": "inst_ca71e17f5a07136451ec",
+      "name": "University of Rome-La Sapienza",
+      "papers": 1
+    },
+    {
+      "id": "ror_0192m2k53",
+      "name": "University of Salerno",
+      "papers": 1
+    },
+    {
+      "id": "inst_9f8aa8326f5a72b4e96c",
+      "name": "University of Sao Paulo ESALQ",
+      "papers": 1
+    },
+    {
+      "id": "ror_02egmk993",
+      "name": "University of Science and Technology Beijing",
+      "papers": 1
+    },
+    {
+      "id": "ror_05krs5044",
+      "name": "University of Sheffield",
+      "papers": 1
+    },
+    {
+      "id": "ror_02azyry73",
+      "name": "University of Siegen",
+      "papers": 1
+    },
+    {
+      "id": "ror_02wn5qz54",
+      "name": "University of St Andrews",
+      "papers": 1
+    },
+    {
+      "id": "ror_020f3ap87",
+      "name": "University of Tennessee at Knoxville",
+      "papers": 1
+    },
+    {
+      "id": "inst_ff5d09fcfb2d4e6154a0",
+      "name": "University of Texas Dallas",
+      "papers": 1
+    },
+    {
+      "id": "inst_d915b90eb14f7d27e8b0",
+      "name": "University of Texas-Arlington",
+      "papers": 1
+    },
+    {
+      "id": "ror_05trd4x28",
+      "name": "University of Trento",
+      "papers": 1
+    },
+    {
+      "id": "inst_c0b9eb00f94e136709c4",
+      "name": "University of Tübignen",
+      "papers": 1
+    },
+    {
+      "id": "inst_e798693fecf07364dfbc",
+      "name": "University of Warwick and CenTax",
+      "papers": 1
+    },
+    {
+      "id": "ror_02ep9vf55",
+      "name": "University of Wisconsin–River Falls",
+      "papers": 1
+    },
+    {
+      "id": "ror_04m01e293",
+      "name": "University of York",
+      "papers": 1
+    },
+    {
+      "id": "ror_00mv6sv71",
+      "name": "University of Zagreb",
+      "papers": 1
+    },
+    {
+      "id": "inst_fc0cab896bd2abdea5f0",
+      "name": "Università Bocconi",
+      "papers": 1
+    },
+    {
+      "id": "ror_03h7r5v07",
+      "name": "Università Cattolica del Sacro Cuore",
+      "papers": 1
+    },
+    {
+      "id": "ror_0306pcd50",
+      "name": "Université Evangélique en Afrique",
+      "papers": 1
+    },
+    {
+      "id": "ror_05v509s40",
+      "name": "Université Le Havre Normandie",
+      "papers": 1
+    },
+    {
+      "id": "ror_002t25c44",
+      "name": "Université Paris 1 Panthéon-Sorbonne",
+      "papers": 1
+    },
+    {
+      "id": "inst_311b87eda2cf05b2b0fb",
+      "name": "Université Paris-Ouest",
+      "papers": 1
+    },
+    {
+      "id": "ror_03xjwb503",
+      "name": "Université Paris-Saclay",
+      "papers": 1
+    },
+    {
+      "id": "ror_0199hds37",
+      "name": "Université Sorbonne Paris Nord",
+      "papers": 1
+    },
+    {
+      "id": "ror_00e96v939",
+      "name": "Université d'Évry Val-d'Essonne",
+      "papers": 1
+    },
+    {
+      "id": "ror_057qpr032",
+      "name": "Université de Bordeaux",
+      "papers": 1
+    },
+    {
+      "id": "ror_04xhy8q59",
+      "name": "Université de Poitiers",
+      "papers": 1
+    },
+    {
+      "id": "ror_015m7wh34",
+      "name": "Université de Rennes",
+      "papers": 1
+    },
+    {
+      "id": "ror_00pg6eq24",
+      "name": "Université de Strasbourg",
+      "papers": 1
+    },
+    {
+      "id": "ror_04pp8hn57",
+      "name": "Utrecht University",
+      "papers": 1
+    },
+    {
+      "id": "inst_66a28c6d4145716ad536",
+      "name": "Utrect University",
+      "papers": 1
+    },
+    {
+      "id": "inst_f72e04d3578d4e1a5fe9",
+      "name": "Valkanov: Rady School of Management",
+      "papers": 1
+    },
+    {
+      "id": "ror_022x6qg61",
+      "name": "Vassar College",
+      "papers": 1
+    },
+    {
+      "id": "inst_46cb1fc9adb95b117294",
+      "name": "Vienna Graduate School of Finance (VGSF)",
+      "papers": 1
+    },
+    {
+      "id": "inst_5cc296a241c7358ec11f",
+      "name": "Vienna School of International Studies & OeNB",
+      "papers": 1
+    },
+    {
+      "id": "ror_02smfhw86",
+      "name": "Virginia Tech",
+      "papers": 1
+    },
+    {
+      "id": "ror_02y28sc20",
+      "name": "Visva-Bharati University",
+      "papers": 1
+    },
+    {
+      "id": "ror_01yhahq71",
+      "name": "WHU – Otto Beisheim School of Management",
+      "papers": 1
+    },
+    {
+      "id": "inst_6168e503869cbd4c7545",
+      "name": "Warsaw School of Economics",
+      "papers": 1
+    },
+    {
+      "id": "inst_b337951cb83ffa44423d",
+      "name": "Wayfair",
+      "papers": 1
+    },
+    {
+      "id": "ror_01epn2q93",
+      "name": "Weber State University",
+      "papers": 1
+    },
+    {
+      "id": "inst_25c15cb3e646171942c9",
+      "name": "Wellbeing",
+      "papers": 1
+    },
+    {
+      "id": "ror_059rnte75",
+      "name": "Westminster University",
+      "papers": 1
+    },
+    {
+      "id": "ror_03hsf0573",
+      "name": "William & Mary",
+      "papers": 1
+    },
+    {
+      "id": "inst_5fbeddf35e6f0d389c72",
+      "name": "Wolfson College",
+      "papers": 1
+    },
+    {
+      "id": "ror_04qk6pt94",
+      "name": "Wright State University",
+      "papers": 1
+    },
+    {
+      "id": "ror_03zmrmn05",
+      "name": "Xi’an Jiaotong-Liverpool University",
+      "papers": 1
+    },
+    {
+      "id": "ror_0547yzj13",
+      "name": "Yıldız Technical University",
+      "papers": 1
+    },
+    {
+      "id": "inst_f421567d5da8e248cf18",
+      "name": "Zachary Gould2",
+      "papers": 1
+    },
+    {
+      "id": "ror_01vwvvq12",
+      "name": "Zhejiang International Studies University",
+      "papers": 1
+    },
+    {
+      "id": "inst_bd5a1a700ffdc59b80a1",
+      "name": "Zurich UZH",
+      "papers": 1
+    },
+    {
+      "id": "inst_477f9e901deadfd721ec",
+      "name": "Zurich ZHAW",
+      "papers": 1
+    },
+    {
+      "id": "inst_16b4c17d0679e4cfb38a",
+      "name": "Zurich university of applied sciences",
+      "papers": 1
+    },
+    {
+      "id": "inst_553829171eb5f547604a",
+      "name": "cefUP",
+      "papers": 1
+    },
+    {
+      "id": "inst_f70b90e06dded3ff3471",
+      "name": "ifo Institute Munich",
+      "papers": 1
+    },
+    {
+      "id": "inst_7d884bb046c78e1d1360",
+      "name": "katja.heinisch@iwh-halle.de",
+      "papers": 1
+    },
+    {
+      "id": "inst_720f06032fee9638f055",
+      "name": "of the Banque de France",
+      "papers": 1
+    },
+    {
+      "id": "ror_02s376052",
+      "name": "École Polytechnique Fédérale de Lausanne",
+      "papers": 1
+    },
+    {
+      "id": "inst_a9468272337571736cb1",
+      "name": "Økonomisk Institut",
+      "papers": 1
+    }
+  ]
+}

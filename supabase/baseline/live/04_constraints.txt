@@ -1,0 +1,48 @@
+table_name	conname	contype	definition	convalidated
+affiliation_match	affiliation_match_pkey	p	PRIMARY KEY (affiliation_match_id)	True
+affiliation_match	fk_affiliation_match_11	f	FOREIGN KEY (paper_author_id) REFERENCES paper_author(paper_author_id)	True
+affiliation_match	fk_affiliation_match_12	f	FOREIGN KEY (raw_file_id) REFERENCES raw_file(raw_file_id)	True
+affiliation_match	fk_affiliation_match_13	f	FOREIGN KEY (institution_id) REFERENCES institution(institution_id)	True
+affiliation_match	fk_affiliation_match_14	f	FOREIGN KEY (supersedes) REFERENCES affiliation_match(affiliation_match_id)	True
+alert_logs	alert_logs_pkey	p	PRIMARY KEY (id)	True
+alert_logs	alert_logs_subscriber_id_fkey	f	FOREIGN KEY (subscriber_id) REFERENCES subscribers(id) ON DELETE CASCADE	True
+audit_event	audit_event_pkey	p	PRIMARY KEY (event_id)	True
+correction_requests	correction_requests_pkey	p	PRIMARY KEY (id)	True
+correction_requests	correction_requests_status_check	c	CHECK ((status = ANY (ARRAY['open'::text, 'verified'::text, 'applied'::text, 'rejected'::text])))	True
+correction_requests	correction_requests_type_check	c	CHECK ((type = ANY (ARRAY['remove_name'::text, 'deadline_fix'::text, 'affiliation_fix'::text, 'other'::text])))	True
+edition	edition_pkey	p	PRIMARY KEY (edition_id)	True
+edition	fk_edition_1	f	FOREIGN KEY (series_id) REFERENCES series(series_id)	True
+edition	fk_edition_2	f	FOREIGN KEY (status_evidence_raw_file_id) REFERENCES raw_file(raw_file_id)	True
+entity_slug_author	entity_slug_author_pkey	p	PRIMARY KEY (author_key)	True
+entity_slug_institution	entity_slug_institution_pkey	p	PRIMARY KEY (institution_id)	True
+extraction_run	extraction_run_pkey	p	PRIMARY KEY (run_id)	True
+extraction_run	fk_extraction_run_15	f	FOREIGN KEY (edition_id) REFERENCES edition(edition_id)	True
+extraction_run	fk_extraction_run_16	f	FOREIGN KEY (raw_file_id) REFERENCES raw_file(raw_file_id)	True
+institution	institution_pkey	p	PRIMARY KEY (institution_id)	True
+institution_alias	fk_institution_alias_10	f	FOREIGN KEY (institution_id) REFERENCES institution(institution_id)	True
+institution_alias	institution_alias_pkey	p	PRIMARY KEY (alias)	True
+paper	fk_paper_6	f	FOREIGN KEY (session_id) REFERENCES session(session_id)	True
+paper	fk_paper_7	f	FOREIGN KEY (raw_file_id) REFERENCES raw_file(raw_file_id)	True
+paper	paper_pkey	p	PRIMARY KEY (paper_id)	True
+paper_author	fk_paper_author_8	f	FOREIGN KEY (paper_id) REFERENCES paper(paper_id)	True
+paper_author	fk_paper_author_9	f	FOREIGN KEY (raw_file_id) REFERENCES raw_file(raw_file_id)	True
+paper_author	paper_author_pkey	p	PRIMARY KEY (paper_author_id)	True
+paper_jel	fk_paper_jel_17	f	FOREIGN KEY (paper_id) REFERENCES paper(paper_id)	True
+paper_jel	fk_paper_jel_18	f	FOREIGN KEY (supersedes) REFERENCES paper_jel(paper_jel_id)	True
+paper_jel	paper_jel_pkey	p	PRIMARY KEY (paper_jel_id)	True
+rate_limits	rate_limits_pkey	p	PRIMARY KEY (bucket, window_start)	True
+raw_file	fk_raw_file_3	f	FOREIGN KEY (edition_id) REFERENCES edition(edition_id)	True
+raw_file	raw_file_pkey	p	PRIMARY KEY (raw_file_id)	True
+schema_migration	schema_migration_pkey	p	PRIMARY KEY (version)	True
+series	series_pkey	p	PRIMARY KEY (series_id)	True
+series_alias	fk_series_alias_0	f	FOREIGN KEY (series_id) REFERENCES series(series_id)	True
+series_alias	series_alias_pkey	p	PRIMARY KEY (series_id, alias)	True
+series_cycle_ref	series_cycle_ref_pkey	p	PRIMARY KEY (series_id)	True
+session	fk_session_4	f	FOREIGN KEY (edition_id) REFERENCES edition(edition_id)	True
+session	fk_session_5	f	FOREIGN KEY (raw_file_id) REFERENCES raw_file(raw_file_id)	True
+session	session_pkey	p	PRIMARY KEY (session_id)	True
+subscribers	subscribers_institution_ids_max1	c	CHECK ((cardinality(institution_ids) <= 1))	True
+subscribers	subscribers_jel_letters_max1	c	CHECK ((cardinality(jel_letters) <= 1))	True
+subscribers	subscribers_pkey	p	PRIMARY KEY (id)	True
+subscribers	subscribers_status_check	c	CHECK ((status = ANY (ARRAY['pending'::text, 'confirmed'::text, 'unsubscribed'::text])))	True
+subscribers	subscribers_token_key	u	UNIQUE (token)	True

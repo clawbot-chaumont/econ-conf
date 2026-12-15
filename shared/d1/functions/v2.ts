@@ -1,0 +1,407 @@
+import { type AnyRow, type DB, clamp, parseJsonArray, placeholders, searchWords } from "./shared";
+
+/**
+ * Phase 2 slim D1 (`econ-conf-corpus-v2`) query implementations.
+ *
+ * Tables: paper_search (slug identity, scalar jel_code, embedded authors_detail),
+ * paper_institution_sort / paper_edition_sort / paper_jel_sort (narrow
+ * WITHOUT ROWID covering sort tables using integer paper_rowid), and paper_fts
+ * (external-content FTS5 over paper_search.search_text).
+ */
+
+type V2Row = {
+  id: number;
+  paper_id: string;
+  edition_id: string;
+  series_id: string | null;
+  series_name: string | null;
+  year: number | null;
+  title: string | null;
+  session_name: string | null;
+  authors: string | null;
+  institutions: string | null;
+  institution_slugs: string | null;
+  jel_code: string | null;
+  authors_detail: string | null;
+};
+
+function shapeRow(row: V2Row, total: number): AnyRow {
+  const slugs = (parseJsonArray(row.institution_slugs) ?? []).filter((s): s is string => typeof s === "string" && Boolean(s));
+  const jel = row.jel_code ? [row.jel_code] : [];
+  let detail: AnyRow[] = [];
+  try {
+    detail = JSON.parse(row.authors_detail || "[]");
+  } catch {
+    detail = [];
+  }
+  return {
+    paper_id: row.paper_id,
+    title: row.title,
+    edition_id: row.edition_id,
+    series_id: row.series_id,
+    series_name: row.series_name,
+    year: Number(row.year),
+    session_name: row.session_name,
+    authors: row.authors,
+    institutions: row.institutions,
+    // The slim schema uses slugs as identity. Keep legacy field names so the
+    // existing UI/type contracts keep working without a second mapping table.
+    institution_ids: slugs,
+    institution_slugs: Object.fromEntries(slugs.map((s) => [s, s])),
+    jel_codes: jel,
+    authors_detail: detail,
+    total,
+  };
+}
+
+function normalizeJelCodes(input: unknown): string[] {
+  const arr = Array.isArray(input) ? input : input == null ? [] : [input];
+  return arr
+    .map((c) => String(c ?? "").trim().toUpperCase())
+    .filter(Boolean);
+}
+
+function jelSql(alias: string, codes: string[], params: unknown[]): string | null {
+  if (!codes.length) return null;
+  const ors: string[] = [];
+  for (const c of codes) {
+    if (c.length <= 2) {
+      ors.push(`${alias}.jel_code LIKE ?`);
+      params.push(`${c}%`);
+    } else {
+      ors.push(`${alias}.jel_code = ?`);
+      params.push(c);
+    }
+  }
+  return `(${ors.join(" OR ")})`;
+}
+
+type Filters = {
+  editionId: string | null;
+  seriesId: string | null;
+  year: number | null;
+  institution: string | null;
+  jelCodes: string[];
+};
+
+function parseFilters(args: Record<string, any>): Filters {
+  const yearRaw = args.p_year;
+  const year = yearRaw == null || yearRaw === "" ? null : Number(yearRaw);
+  return {
+    editionId: args.p_edition_id ? String(args.p_edition_id) : null,
+    seriesId: args.p_series_id ? String(args.p_series_id) : null,
+    year: year !== null && Number.isFinite(year) ? year : null,
+    institution: args.p_institution_id ? String(args.p_institution_id) : null,
+    jelCodes: normalizeJelCodes(args.p_jel_codes),
+  };
+}
+
+/** Build WHERE clauses against `paper_search p`. */
+function buildFilters(f: Filters, opts: { skipInstitution?: boolean; skipEdition?: boolean; skipJel?: boolean } = {}): { clauses: string[]; params: unknown[] } {
+  const clauses: string[] = [];
+  const params: unknown[] = [];
+  if (f.editionId && !opts.skipEdition) {
+    clauses.push("p.edition_id = ?");
+    params.push(f.editionId);
+  }
+  if (f.seriesId) {
+    clauses.push("p.series_id = ?");
+    params.push(f.seriesId);
+  }
+  if (f.year !== null && !(opts.skipEdition && f.editionId)) {
+    clauses.push("p.year = ?");
+    params.push(f.year);
+  }
+  if (f.institution && !opts.skipInstitution) {
+    clauses.push("EXISTS (SELECT 1 FROM json_each(p.institution_slugs) WHERE value = ?)");
+    params.push(f.institution);
+  }
+  if (f.jelCodes.length && !opts.skipJel) {
+    const j = jelSql("p", f.jelCodes, params);
+    if (j) clauses.push(j);
+  }
+  return { clauses, params };
+}
+
+function whereSql(clauses: string[]): string {
+  return clauses.length ? `WHERE ${clauses.join(" AND ")}` : "";
+}
+
+function ftsQuery(words: string[]): string | null {
+  const terms = words
+    .map((w) => w.replace(/[^a-z0-9_]/gi, ""))
+    .filter(Boolean)
+    .map((w) => `${w}*`);
+  return terms.length ? terms.join(" AND ") : null;
+}
+
+async function countJoin(
+  db: DB,
+  joinSql: string,
+  clauses: string[],
+  params: unknown[],
+): Promise<number> {
+  const row = await db
+    .prepare(`SELECT COUNT(*) AS n FROM ${joinSql} ${whereSql(clauses)}`)
+    .bind(...params)
+    .first<{ n: number }>();
+  return Number(row?.n ?? 0);
+}
+
+/**
+ * `search_papers` on the slim v2 schema. Handles the default single-dimension
+ * paths with narrow sort-table CTEs (edition, institution, exact JEL) and uses
+ * FTS5 candidates / bounded join paths for text and combined filters.
+ */
+export async function searchPapersV2(db: DB, args: Record<string, any> = {}): Promise<AnyRow[]> {
+  const f = parseFilters(args);
+  const q = args.p_q == null ? "" : String(args.p_q).trim();
+  const words = q ? searchWords(q) : [];
+  const limit = clamp(args.p_limit, 50, 1, 500);
+  const offset = Math.max(0, Number(args.p_offset ?? 0) || 0);
+  const knownTotal = args.p_known_total == null || args.p_known_total === "" ? null : Number(args.p_known_total);
+
+  // ---- FTS / text-qualified search ------------------------------------
+  if (words.length && q) {
+    const match = ftsQuery(words);
+    if (!match) return [];
+    const { clauses, params } = buildFilters(f);
+    const where = whereSql(clauses);
+    const filtersParams = params;
+    const countRow = await db
+      .prepare(
+        `WITH hits AS MATERIALIZED (SELECT rowid FROM paper_fts WHERE paper_fts MATCH ?)
+         SELECT COUNT(*) AS n FROM hits CROSS JOIN paper_search p ON p.id = hits.rowid ${where}`,
+      )
+      .bind(match, ...filtersParams)
+      .first<{ n: number }>();
+    const total = Number(countRow?.n ?? 0);
+    if (!total) return [];
+    const { results } = await db
+      .prepare(
+        `WITH hits AS MATERIALIZED (SELECT rowid FROM paper_fts WHERE paper_fts MATCH ?),
+         page AS MATERIALIZED (
+           SELECT p.* FROM hits CROSS JOIN paper_search p ON p.id = hits.rowid
+           ${where}
+           ORDER BY p.year DESC, p.edition_id, p.title, p.id
+           LIMIT ? OFFSET ?
+         )
+         SELECT * FROM page`,
+      )
+      .bind(match, ...filtersParams, limit, offset)
+      .all<V2Row>();
+    return results.map((r) => shapeRow(r, total));
+  }
+
+  const hasOtherFilter = Boolean(f.seriesId || f.year !== null || f.institution || f.jelCodes.length);
+  const exactJel = f.jelCodes.length > 0 && f.jelCodes.every((c) => c.length === 3);
+  const singleJel = f.jelCodes.length === 1 && exactJel ? f.jelCodes[0] : null;
+
+  // ---- edition-only path ----------------------------------------------
+  if (f.editionId && !f.institution && !f.jelCodes.length && (!f.seriesId || true)) {
+    // series is implied by edition; if a caller passes a conflicting series we
+    // still verify it through paper_search.
+    const countClauses = ["s.edition_id = ?"];
+    const countParams: unknown[] = [f.editionId];
+    if (f.year !== null) {
+      countClauses.push("s.year = ?");
+      countParams.push(f.year);
+    }
+    if (!f.seriesId) {
+      let total: number;
+      if (knownTotal !== null && Number.isFinite(knownTotal) && knownTotal >= 0) {
+        total = knownTotal;
+      } else {
+        const n = await db
+          .prepare(`SELECT COUNT(*) AS n FROM paper_edition_sort s ${whereSql(countClauses)}`)
+          .bind(...countParams)
+          .first<{ n: number }>();
+        total = Number(n?.n ?? 0);
+      }
+      if (!total) return [];
+      const { results } = await db
+        .prepare(
+          `WITH page AS MATERIALIZED (
+             SELECT s.paper_rowid FROM paper_edition_sort s ${whereSql(countClauses)}
+             ORDER BY s.year DESC, s.title, s.paper_rowid
+             LIMIT ? OFFSET ?
+           )
+           SELECT p.* FROM page CROSS JOIN paper_search p ON p.id = page.paper_rowid`,
+        )
+        .bind(...countParams, limit, offset)
+        .all<V2Row>();
+      return results.map((r) => shapeRow(r, total));
+    }
+  }
+
+  // ---- institution-only path ------------------------------------------
+  if (f.institution && !f.editionId && !f.jelCodes.length && !f.seriesId) {
+    const countClauses = ["s.institution_slug = ?"];
+    const countParams: unknown[] = [f.institution];
+    if (f.year !== null) {
+      countClauses.push("s.year = ?");
+      countParams.push(f.year);
+    }
+    let total: number;
+    if (knownTotal !== null && Number.isFinite(knownTotal) && knownTotal >= 0) {
+      total = knownTotal;
+    } else {
+      const n = await db
+        .prepare(`SELECT COUNT(*) AS n FROM paper_institution_sort s ${whereSql(countClauses)}`)
+        .bind(...countParams)
+        .first<{ n: number }>();
+      total = Number(n?.n ?? 0);
+    }
+    if (!total) return [];
+    const { results } = await db
+      .prepare(
+        `WITH page AS MATERIALIZED (
+           SELECT s.paper_rowid FROM paper_institution_sort s ${whereSql(countClauses)}
+           ORDER BY s.year DESC, s.edition_id, s.title, s.paper_rowid
+           LIMIT ? OFFSET ?
+         )
+         SELECT p.* FROM page CROSS JOIN paper_search p ON p.id = page.paper_rowid`,
+      )
+      .bind(...countParams, limit, offset)
+      .all<V2Row>();
+    return results.map((r) => shapeRow(r, total));
+  }
+
+  // ---- exact single JEL-only path -------------------------------------
+  if (singleJel && !f.editionId && !f.institution && !f.seriesId && f.year === null) {
+    let total: number;
+    if (knownTotal !== null && Number.isFinite(knownTotal) && knownTotal >= 0) {
+      total = knownTotal;
+    } else {
+      const n = await db
+        .prepare("SELECT COUNT(*) AS n FROM paper_jel_sort WHERE jel_code = ?")
+        .bind(singleJel)
+        .first<{ n: number }>();
+      total = Number(n?.n ?? 0);
+    }
+    if (!total) return [];
+    const { results } = await db
+      .prepare(
+        `WITH page AS MATERIALIZED (
+           SELECT s.paper_rowid FROM paper_jel_sort s
+           WHERE s.jel_code = ?
+           ORDER BY s.year DESC, s.edition_id, s.title, s.paper_rowid
+           LIMIT ? OFFSET ?
+         )
+         SELECT p.* FROM page CROSS JOIN paper_search p ON p.id = page.paper_rowid`,
+      )
+      .bind(singleJel, limit, offset)
+      .all<V2Row>();
+    return results.map((r) => shapeRow(r, total));
+  }
+
+  // ---- generic bounded path -------------------------------------------
+  // Pick the narrowest available driving table, then apply the remaining
+  // predicates against paper_search p. All listings share the global order
+  // (year DESC, edition_id, title).
+  let joinSql: string;
+  let clauses: string[];
+  let params: unknown[];
+  let orderBy: string;
+  const pf = buildFilters(f);
+
+  if (f.editionId) {
+    const base: unknown[] = [f.editionId];
+    const j = ["s.edition_id = ?"];
+    if (f.year !== null) {
+      j.push("s.year = ?");
+      base.push(f.year);
+    }
+    const extra = buildFilters(f, { skipEdition: true });
+    joinSql = "paper_edition_sort s CROSS JOIN paper_search p ON p.id = s.paper_rowid";
+    clauses = [...j, ...extra.clauses];
+    params = [...base, ...extra.params];
+    orderBy = "s.year DESC, s.edition_id, s.title, s.paper_rowid";
+  } else if (f.institution) {
+    const base: unknown[] = [f.institution];
+    const j = ["s.institution_slug = ?"];
+    if (f.year !== null) {
+      j.push("s.year = ?");
+      base.push(f.year);
+    }
+    const extra = buildFilters(f, { skipInstitution: true, skipEdition: false });
+    joinSql = "paper_institution_sort s CROSS JOIN paper_search p ON p.id = s.paper_rowid";
+    clauses = [...j, ...extra.clauses];
+    params = [...base, ...extra.params];
+    orderBy = "s.year DESC, s.edition_id, s.title, s.paper_rowid";
+  } else if (singleJel) {
+    const extra = buildFilters(f, { skipJel: true });
+    joinSql = "paper_jel_sort s CROSS JOIN paper_search p ON p.id = s.paper_rowid";
+    clauses = ["s.jel_code = ?", ...extra.clauses];
+    params = [singleJel, ...extra.params];
+    orderBy = "s.year DESC, s.edition_id, s.title, s.paper_rowid";
+  } else if (f.jelCodes.length && f.jelCodes.every((c) => c.length <= 2)) {
+    // Prefix JEL: derive index ranges for 1/2-char prefixes on the leading
+    // key, then filter/sort (static JEL shards normally serve this default).
+    const extra = buildFilters(f, { skipJel: true, skipInstitution: true });
+    const ranges: string[] = [];
+    const rangeParams: unknown[] = [];
+    for (const c of f.jelCodes) {
+      const upper =
+        c.length === 1
+          ? String.fromCharCode(c.charCodeAt(0) + 1)
+          : `${c[0]}${String.fromCharCode(c.charCodeAt(1) + 1)}`;
+      ranges.push("(s.jel_code >= ? AND s.jel_code < ?)");
+      rangeParams.push(c, upper);
+    }
+    joinSql = "paper_jel_sort s CROSS JOIN paper_search p ON p.id = s.paper_rowid";
+    clauses = [`(${ranges.join(" OR ")})`, ...extra.clauses];
+    params = [...rangeParams, ...extra.params];
+    orderBy = "s.year DESC, s.edition_id, s.title, s.paper_rowid";
+  } else {
+    joinSql = "paper_search p";
+    clauses = pf.clauses;
+    params = pf.params;
+    orderBy = "p.year DESC, p.edition_id, p.title, p.id";
+  }
+
+  let total: number;
+  if (knownTotal !== null && Number.isFinite(knownTotal) && knownTotal >= 0) {
+    total = knownTotal;
+  } else {
+    total = await countJoin(db, joinSql, clauses, params);
+  }
+  if (!total) return [];
+  const { results } = await db
+    .prepare(
+      `SELECT p.* FROM ${joinSql}
+       ${whereSql(clauses)}
+       ORDER BY ${orderBy}
+       LIMIT ? OFFSET ?`,
+    )
+    .bind(...params, limit, offset)
+    .all<V2Row>();
+  return results.map((r) => shapeRow(r, total));
+}
+
+/** `get_paper_authors_detail(p_paper_ids)` on v2 (uses the paper_id UNIQUE index). */
+export async function getPaperAuthorsDetailV2(
+  db: DB,
+  args: Record<string, any> = {},
+): Promise<Record<string, AnyRow[]>> {
+  const ids = ((args.p_paper_ids ?? []) as unknown[])
+    .map((v) => String(v ?? "").trim())
+    .filter(Boolean);
+  const uniq = [...new Set(ids)];
+  const out: Record<string, AnyRow[]> = {};
+  for (let i = 0; i < uniq.length; i += 100) {
+    const batch = uniq.slice(i, i + 100);
+    const { results } = await db
+      .prepare(`SELECT paper_id, authors_detail FROM paper_search WHERE paper_id IN (${placeholders(batch.length)})`)
+      .bind(...batch)
+      .all<{ paper_id: string; authors_detail: string | null }>();
+    for (const r of results) {
+      try {
+        out[r.paper_id] = JSON.parse(r.authors_detail || "[]");
+      } catch {
+        out[r.paper_id] = [];
+      }
+    }
+  }
+  return out;
+}

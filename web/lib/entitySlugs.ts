@@ -1,8 +1,7 @@
 import "server-only";
 import { cache } from "react";
-import { unstable_cache } from "next/cache";
-import { supabase } from "@/lib/supabase";
-import { rowsOrThrow, rpcRowsOrThrow } from "@/lib/db";
+import { unstable_cache } from "@/lib/unstableCache";
+import { getAuthorPayloadBySlug, getTable } from "@/lib/payloads";
 import { authorSlug, institutionShortId, institutionSlug } from "@/lib/slug";
 import type { PaperSearchRow } from "@/lib/types";
 
@@ -31,10 +30,7 @@ export type InstitutionSlugEntry = { id: string; name: string; papers: number; s
  */
 const institutionSlugMapData = unstable_cache(
   async (): Promise<Record<string, string>> => {
-    const rows = await rowsOrThrow<{ institution_id: string; slug: string }>(
-      "entity_slug_institution",
-      supabase().from("entity_slug_institution").select("institution_id, slug"),
-    );
+    const rows = (await getTable<{ institution_id: string; slug: string }[]>("slug_institution")) ?? [];
     const map: Record<string, string> = {};
     for (const row of rows) map[row.institution_id] = row.slug;
     return map;
@@ -68,27 +64,15 @@ export const getInstitutionSlugIndexOf = cache(async (): Promise<(id: string) =>
   return (id: string) => map[id];
 });
 
-/** Resolve an institution slug (or id) to its entry. One indexed lookup. */
+/** Resolve an institution slug (or id/ror) to its entry from the static map. */
 export const resolveInstitutionSlug = cache(
   async (slugOrId: string): Promise<InstitutionSlugEntry | null> => {
     const raw = decodeURIComponent(slugOrId);
-    const bySlug = await rpcRowsOrThrow<{ institution_id: string; slug: string }>(
-      "resolve_institution_slug",
-      supabase().rpc("resolve_institution_slug", { p_slug: raw }),
-    );
-    if (bySlug.length) {
-      const { institution_id, slug } = bySlug[0];
-      return { id: institution_id, name: "", papers: 0, slug };
+    const map = await getInstitutionSlugMap();
+    for (const [id, slug] of Object.entries(map)) {
+      if (slug === raw) return { id, name: "", papers: 0, slug };
     }
-    // Fall back to a bare id (legacy/share URLs): look up its canonical slug.
-    const byId = await rpcRowsOrThrow<{ institution_id: string; slug: string }>(
-      "institution_slugs_for",
-      supabase().rpc("institution_slugs_for", { p_ids: [raw] }),
-    );
-    if (byId.length) {
-      const { institution_id, slug } = byId[0];
-      return { id: institution_id, name: "", papers: 0, slug };
-    }
+    if (map[raw]) return { id: raw, name: "", papers: 0, slug: map[raw] };
     return null;
   },
 );
@@ -101,16 +85,12 @@ export const institutionSlugForId = cache(async (id: string): Promise<string> =>
 
 export type AuthorSlugEntry = { raw: string; key: string; appearances: number; slug: string };
 
-/** Resolve an author slug to its raw name (single indexed lookup). */
+/** Resolve an author slug to its raw name from the static author bucket. */
 export const resolveAuthorSlug = cache(async (slug: string): Promise<AuthorSlugEntry | null> => {
   const raw = decodeURIComponent(slug);
-  const rows = await rpcRowsOrThrow<{ author_name_raw: string; author_key: string; slug: string }>(
-    "resolve_author_slug",
-    supabase().rpc("resolve_author_slug", { p_slug: raw }),
-  );
-  if (!rows.length) return null;
-  const { author_name_raw, author_key, slug: canonical } = rows[0];
-  return { raw: author_name_raw, key: author_key, appearances: 0, slug: canonical };
+  const entry = await getAuthorPayloadBySlug(raw);
+  if (!entry) return null;
+  return { raw: entry.raw, key: entry.raw.trim().toLowerCase(), appearances: entry.appearances.length, slug: entry.slug };
 });
 
 /**

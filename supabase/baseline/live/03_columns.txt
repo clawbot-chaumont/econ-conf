@@ -1,0 +1,265 @@
+table_name	ordinal_position	column_name	data_type	udt_name	is_nullable	column_default	character_maximum_length	is_identity	is_generated	generation_expression
+affiliation_match	1	affiliation_match_id	text	text	NO			NO	NEVER	
+affiliation_match	2	paper_author_id	text	text	NO			NO	NEVER	
+affiliation_match	3	raw_file_id	text	text	NO			NO	NEVER	
+affiliation_match	4	affiliation_raw	text	text	NO			NO	NEVER	
+affiliation_match	5	institution_id	text	text	YES			NO	NEVER	
+affiliation_match	6	method	text	text	NO			NO	NEVER	
+affiliation_match	7	confidence	double precision	float8	NO			NO	NEVER	
+affiliation_match	8	status	text	text	NO			NO	NEVER	
+affiliation_match	9	evidence_json	text	text	YES			NO	NEVER	
+affiliation_match	10	supersedes	text	text	YES			NO	NEVER	
+affiliation_match	11	created_at	timestamp with time zone	timestamptz	NO			NO	NEVER	
+alert_logs	1	id	bigint	int8	NO			YES	NEVER	
+alert_logs	2	subscriber_id	uuid	uuid	NO			NO	NEVER	
+alert_logs	3	conference_id	text	text	NO			NO	NEVER	
+alert_logs	4	cycle_year	integer	int4	NO			NO	NEVER	
+alert_logs	5	sent_at	timestamp with time zone	timestamptz	NO	now()		NO	NEVER	
+alert_logs	6	institution_id	text	text	YES			NO	NEVER	
+audit_event	1	event_id	bigint	int8	NO			YES	NEVER	
+audit_event	2	entity	text	text	NO			NO	NEVER	
+audit_event	3	entity_id	text	text	NO			NO	NEVER	
+audit_event	4	field	text	text	NO			NO	NEVER	
+audit_event	5	old_value	text	text	YES			NO	NEVER	
+audit_event	6	new_value	text	text	YES			NO	NEVER	
+audit_event	7	actor	text	text	NO			NO	NEVER	
+audit_event	8	created_at	timestamp with time zone	timestamptz	NO			NO	NEVER	
+correction_requests	1	id	uuid	uuid	NO	gen_random_uuid()		NO	NEVER	
+correction_requests	2	type	text	text	NO			NO	NEVER	
+correction_requests	3	entity_ref	text	text	NO			NO	NEVER	
+correction_requests	4	requester_email	text	text	NO			NO	NEVER	
+correction_requests	5	message	text	text	NO			NO	NEVER	
+correction_requests	6	status	text	text	NO	'open'::text		NO	NEVER	
+correction_requests	7	created_at	timestamp with time zone	timestamptz	NO	now()		NO	NEVER	
+correction_requests	8	resolved_at	timestamp with time zone	timestamptz	YES			NO	NEVER	
+edition	1	edition_id	text	text	NO			NO	NEVER	
+edition	2	series_id	text	text	NO			NO	NEVER	
+edition	3	year	bigint	int8	NO			NO	NEVER	
+edition	4	status	text	text	NO			NO	NEVER	
+edition	5	status_reason	text	text	YES			NO	NEVER	
+edition	6	status_evidence_raw_file_id	text	text	YES			NO	NEVER	
+edition	7	program_url	text	text	YES			NO	NEVER	
+edition	8	website_url	text	text	YES			NO	NEVER	
+edition	9	host_institution	text	text	YES			NO	NEVER	
+edition	10	city	text	text	YES			NO	NEVER	
+edition	11	country	text	text	YES			NO	NEVER	
+edition	12	start_date	text	text	YES			NO	NEVER	
+edition	13	end_date	text	text	YES			NO	NEVER	
+edition	14	last_scanned_at	text	text	YES			NO	NEVER	
+edition	15	created_at	timestamp with time zone	timestamptz	NO			NO	NEVER	
+edition	16	cfp_deadline	date	date	YES			NO	NEVER	
+edition	17	registration_deadline	date	date	YES			NO	NEVER	
+edition	18	cfp_status	text	text	YES			NO	NEVER	
+edition	19	cfp_verified_at	date	date	YES			NO	NEVER	
+edition	20	acceptance_date	date	date	YES			NO	NEVER	
+edition	21	program_publication	date	date	YES			NO	NEVER	
+entity_slug_author	1	author_key	text	text	NO			NO	NEVER	
+entity_slug_author	2	author_name_raw	text	text	NO			NO	NEVER	
+entity_slug_author	3	slug	text	text	NO			NO	NEVER	
+entity_slug_author	4	updated_at	timestamp with time zone	timestamptz	NO	now()		NO	NEVER	
+entity_slug_institution	1	institution_id	text	text	NO			NO	NEVER	
+entity_slug_institution	2	slug	text	text	NO			NO	NEVER	
+entity_slug_institution	3	updated_at	timestamp with time zone	timestamptz	NO	now()		NO	NEVER	
+extraction_run	1	run_id	text	text	NO			NO	NEVER	
+extraction_run	2	edition_id	text	text	NO			NO	NEVER	
+extraction_run	3	raw_file_id	text	text	NO			NO	NEVER	
+extraction_run	4	extractor_name	text	text	NO			NO	NEVER	
+extraction_run	5	extractor_version	text	text	NO			NO	NEVER	
+extraction_run	6	status	text	text	NO			NO	NEVER	
+extraction_run	7	metrics_json	text	text	YES			NO	NEVER	
+extraction_run	8	started_at	timestamp with time zone	timestamptz	NO			NO	NEVER	
+extraction_run	9	finished_at	timestamp with time zone	timestamptz	YES			NO	NEVER	
+extraction_run	10	error	text	text	YES			NO	NEVER	
+institution	1	institution_id	text	text	NO			NO	NEVER	
+institution	2	ror_id	text	text	YES			NO	NEVER	
+institution	3	canonical_name	text	text	NO			NO	NEVER	
+institution	4	country	text	text	YES			NO	NEVER	
+institution	5	source	text	text	NO			NO	NEVER	
+institution	6	created_at	timestamp with time zone	timestamptz	NO			NO	NEVER	
+institution	7	ror_status	text	text	NO	'unmatched'::text		NO	NEVER	
+institution_alias	1	alias	USER-DEFINED	citext	NO			NO	NEVER	
+institution_alias	2	institution_id	text	text	NO			NO	NEVER	
+institution_alias	3	source	text	text	NO			NO	NEVER	
+institution_alias	4	created_at	timestamp with time zone	timestamptz	NO			NO	NEVER	
+paper	1	paper_id	text	text	NO			NO	NEVER	
+paper	2	session_id	text	text	NO			NO	NEVER	
+paper	3	raw_file_id	text	text	NO			NO	NEVER	
+paper	4	title	text	text	NO			NO	NEVER	
+paper	5	abstract	text	text	YES			NO	NEVER	
+paper	6	verify_status	text	text	NO	'verified'::text		NO	NEVER	
+paper	7	extractor_name	text	text	NO			NO	NEVER	
+paper	8	extractor_version	text	text	NO			NO	NEVER	
+paper	9	extracted_at	timestamp with time zone	timestamptz	NO			NO	NEVER	
+paper	10	paper_url	text	text	YES			NO	NEVER	
+paper	11	doi	text	text	YES			NO	NEVER	
+paper	12	external_paper_id	text	text	YES			NO	NEVER	
+paper_author	1	paper_author_id	text	text	NO			NO	NEVER	
+paper_author	2	paper_id	text	text	NO			NO	NEVER	
+paper_author	3	raw_file_id	text	text	NO			NO	NEVER	
+paper_author	4	author_name_raw	text	text	NO			NO	NEVER	
+paper_author	5	affiliation_raw	text	text	YES			NO	NEVER	
+paper_author	6	position	bigint	int8	NO			NO	NEVER	
+paper_author	7	is_presenter	boolean	bool	YES			NO	NEVER	
+paper_author	8	role	text	text	YES			NO	NEVER	
+paper_author	9	extractor_name	text	text	NO			NO	NEVER	
+paper_author	10	extractor_version	text	text	NO			NO	NEVER	
+paper_author	11	extracted_at	timestamp with time zone	timestamptz	NO			NO	NEVER	
+paper_jel	1	paper_jel_id	text	text	NO			NO	NEVER	
+paper_jel	2	paper_id	text	text	NO			NO	NEVER	
+paper_jel	3	letter	text	text	NO			NO	NEVER	
+paper_jel	4	code	text	text	NO			NO	NEVER	
+paper_jel	5	code_description	text	text	NO			NO	NEVER	
+paper_jel	6	confidence	double precision	float8	YES			NO	NEVER	
+paper_jel	7	letter_confidence	double precision	float8	YES			NO	NEVER	
+paper_jel	8	program_jel	text	text	YES			NO	NEVER	
+paper_jel	9	program_jel_source	text	text	YES			NO	NEVER	
+paper_jel	10	model	text	text	NO			NO	NEVER	
+paper_jel	11	classified_at	timestamp with time zone	timestamptz	NO			NO	NEVER	
+paper_jel	12	supersedes	text	text	YES			NO	NEVER	
+rate_limits	1	bucket	text	text	NO			NO	NEVER	
+rate_limits	2	window_start	timestamp with time zone	timestamptz	NO			NO	NEVER	
+rate_limits	3	count	integer	int4	NO	1		NO	NEVER	
+raw_file	1	raw_file_id	text	text	NO			NO	NEVER	
+raw_file	2	edition_id	text	text	NO			NO	NEVER	
+raw_file	3	source_url	text	text	NO			NO	NEVER	
+raw_file	4	final_url	text	text	YES			NO	NEVER	
+raw_file	5	captured_at	timestamp with time zone	timestamptz	NO			NO	NEVER	
+raw_file	6	http_status	bigint	int8	YES			NO	NEVER	
+raw_file	7	content_type	text	text	YES			NO	NEVER	
+raw_file	8	sha256	text	text	NO			NO	NEVER	
+raw_file	9	storage_path	text	text	NO			NO	NEVER	
+raw_file	10	byte_size	bigint	int8	YES			NO	NEVER	
+raw_file	11	headers_json	text	text	YES			NO	NEVER	
+raw_file	12	fetch_method	text	text	YES			NO	NEVER	
+schema_migration	1	version	text	text	NO			NO	NEVER	
+schema_migration	2	name	text	text	NO			NO	NEVER	
+schema_migration	3	applied_at	text	text	NO			NO	NEVER	
+schema_migration	4	checksum	text	text	NO			NO	NEVER	
+series	1	series_id	text	text	NO			NO	NEVER	
+series	2	name	text	text	NO			NO	NEVER	
+series	3	short_name	text	text	NO			NO	NEVER	
+series	4	notes	text	text	YES			NO	NEVER	
+series	5	created_at	timestamp with time zone	timestamptz	NO			NO	NEVER	
+series_alias	1	series_id	text	text	NO			NO	NEVER	
+series_alias	2	alias	text	text	NO			NO	NEVER	
+series_cycle_ref	1	series_id	text	text	NO			NO	NEVER	
+series_cycle_ref	2	year	integer	int4	NO			NO	NEVER	
+series_cycle_ref	3	start_date	date	date	YES			NO	NEVER	
+series_cycle_ref	4	end_date	date	date	YES			NO	NEVER	
+series_cycle_ref	5	cfp_deadline	date	date	YES			NO	NEVER	
+series_cycle_ref	6	acceptance_date	date	date	YES			NO	NEVER	
+series_cycle_ref	7	registration_deadline	date	date	YES			NO	NEVER	
+series_cycle_ref	8	source_url	text	text	YES			NO	NEVER	
+series_cycle_ref	9	updated_at	timestamp with time zone	timestamptz	NO	now()		NO	NEVER	
+session	1	session_id	text	text	NO			NO	NEVER	
+session	2	edition_id	text	text	NO			NO	NEVER	
+session	3	raw_file_id	text	text	NO			NO	NEVER	
+session	4	name	text	text	NO			NO	NEVER	
+session	5	starts_at	text	text	YES			NO	NEVER	
+session	6	room	text	text	YES			NO	NEVER	
+session	7	ordinal	bigint	int8	YES			NO	NEVER	
+session	8	extractor_name	text	text	NO			NO	NEVER	
+session	9	extractor_version	text	text	NO			NO	NEVER	
+session	10	extracted_at	timestamp with time zone	timestamptz	NO			NO	NEVER	
+subscribers	1	id	uuid	uuid	NO	gen_random_uuid()		NO	NEVER	
+subscribers	2	email	text	text	NO			NO	NEVER	
+subscribers	3	status	text	text	NO	'pending'::text		NO	NEVER	
+subscribers	4	token	text	text	NO			NO	NEVER	
+subscribers	8	created_at	timestamp with time zone	timestamptz	NO	now()		NO	NEVER	
+subscribers	9	confirmed_at	timestamp with time zone	timestamptz	YES			NO	NEVER	
+subscribers	10	unsubscribed_at	timestamp with time zone	timestamptz	YES			NO	NEVER	
+subscribers	12	token_expires_at	timestamp with time zone	timestamptz	NO	(now() + '30 days'::interval)		NO	NEVER	
+subscribers	15	institution_ids	ARRAY	_text	NO	'{}'::text[]		NO	NEVER	
+subscribers	16	jel_letters	ARRAY	_text	NO	'{}'::text[]		NO	NEVER	
+subscribers	17	manage_token	text	text	YES			NO	NEVER	
+subscribers	18	source_page	text	text	YES			NO	NEVER	
+v_approved_match	1	affiliation_match_id	text	text	YES			NO	NEVER	
+v_approved_match	2	paper_author_id	text	text	YES			NO	NEVER	
+v_approved_match	3	raw_file_id	text	text	YES			NO	NEVER	
+v_approved_match	4	affiliation_raw	text	text	YES			NO	NEVER	
+v_approved_match	5	institution_id	text	text	YES			NO	NEVER	
+v_approved_match	6	method	text	text	YES			NO	NEVER	
+v_approved_match	7	confidence	double precision	float8	YES			NO	NEVER	
+v_approved_match	8	status	text	text	YES			NO	NEVER	
+v_approved_match	9	evidence_json	text	text	YES			NO	NEVER	
+v_approved_match	10	supersedes	text	text	YES			NO	NEVER	
+v_approved_match	11	created_at	timestamp with time zone	timestamptz	YES			NO	NEVER	
+v_current_paper_jel	1	paper_jel_id	text	text	YES			NO	NEVER	
+v_current_paper_jel	2	paper_id	text	text	YES			NO	NEVER	
+v_current_paper_jel	3	letter	text	text	YES			NO	NEVER	
+v_current_paper_jel	4	code	text	text	YES			NO	NEVER	
+v_current_paper_jel	5	code_description	text	text	YES			NO	NEVER	
+v_current_paper_jel	6	confidence	double precision	float8	YES			NO	NEVER	
+v_current_paper_jel	7	letter_confidence	double precision	float8	YES			NO	NEVER	
+v_current_paper_jel	8	program_jel	text	text	YES			NO	NEVER	
+v_current_paper_jel	9	program_jel_source	text	text	YES			NO	NEVER	
+v_current_paper_jel	10	model	text	text	YES			NO	NEVER	
+v_current_paper_jel	11	classified_at	timestamp with time zone	timestamptz	YES			NO	NEVER	
+v_current_paper_jel	12	supersedes	text	text	YES			NO	NEVER	
+v_edition_summaries	1	series_id	text	text	YES			NO	NEVER	
+v_edition_summaries	2	edition_id	text	text	YES			NO	NEVER	
+v_edition_summaries	3	year	bigint	int8	YES			NO	NEVER	
+v_edition_summaries	4	status	text	text	YES			NO	NEVER	
+v_edition_summaries	5	sessions	bigint	int8	YES			NO	NEVER	
+v_edition_summaries	6	papers	bigint	int8	YES			NO	NEVER	
+v_edition_summaries	7	authorships	bigint	int8	YES			NO	NEVER	
+v_institution_aliases	1	alias	USER-DEFINED	citext	YES			NO	NEVER	
+v_institution_aliases	2	institution_id	text	text	YES			NO	NEVER	
+v_institution_aliases	3	canonical_name	text	text	YES			NO	NEVER	
+v_institution_aliases	4	ror_id	text	text	YES			NO	NEVER	
+v_institution_aliases	5	ror_status	text	text	YES			NO	NEVER	
+v_institution_aliases	6	source	text	text	YES			NO	NEVER	
+v_institution_papers	1	institution_id	text	text	YES			NO	NEVER	
+v_institution_papers	2	canonical_name	text	text	YES			NO	NEVER	
+v_institution_papers	3	ror_id	text	text	YES			NO	NEVER	
+v_institution_papers	4	ror_status	text	text	YES			NO	NEVER	
+v_institution_papers	5	series_id	text	text	YES			NO	NEVER	
+v_institution_papers	6	edition_id	text	text	YES			NO	NEVER	
+v_institution_papers	7	year	bigint	int8	YES			NO	NEVER	
+v_institution_papers	8	session_id	text	text	YES			NO	NEVER	
+v_institution_papers	9	session_name	text	text	YES			NO	NEVER	
+v_institution_papers	10	paper_id	text	text	YES			NO	NEVER	
+v_institution_papers	11	paper_title	text	text	YES			NO	NEVER	
+v_institution_papers	12	paper_author_id	text	text	YES			NO	NEVER	
+v_institution_papers	13	author_name_raw	text	text	YES			NO	NEVER	
+v_institution_papers	14	position	bigint	int8	YES			NO	NEVER	
+v_institution_papers	15	is_presenter	boolean	bool	YES			NO	NEVER	
+v_institution_papers	16	role	text	text	YES			NO	NEVER	
+v_institution_papers	17	affiliation_raw	text	text	YES			NO	NEVER	
+v_paper_author_institutions	1	series_id	text	text	YES			NO	NEVER	
+v_paper_author_institutions	2	edition_id	text	text	YES			NO	NEVER	
+v_paper_author_institutions	3	year	bigint	int8	YES			NO	NEVER	
+v_paper_author_institutions	4	session_id	text	text	YES			NO	NEVER	
+v_paper_author_institutions	5	session_name	text	text	YES			NO	NEVER	
+v_paper_author_institutions	6	paper_id	text	text	YES			NO	NEVER	
+v_paper_author_institutions	7	paper_title	text	text	YES			NO	NEVER	
+v_paper_author_institutions	8	paper_author_id	text	text	YES			NO	NEVER	
+v_paper_author_institutions	9	author_name_raw	text	text	YES			NO	NEVER	
+v_paper_author_institutions	10	position	bigint	int8	YES			NO	NEVER	
+v_paper_author_institutions	11	is_presenter	boolean	bool	YES			NO	NEVER	
+v_paper_author_institutions	12	role	text	text	YES			NO	NEVER	
+v_paper_author_institutions	13	affiliation_raw	text	text	YES			NO	NEVER	
+v_paper_author_institutions	14	method	text	text	YES			NO	NEVER	
+v_paper_author_institutions	15	confidence	double precision	float8	YES			NO	NEVER	
+v_paper_author_institutions	16	institution_id	text	text	YES			NO	NEVER	
+v_paper_author_institutions	17	canonical_name	text	text	YES			NO	NEVER	
+v_paper_author_institutions	18	ror_id	text	text	YES			NO	NEVER	
+v_paper_author_institutions	19	ror_status	text	text	YES			NO	NEVER	
+v_paper_authors	1	series_id	text	text	YES			NO	NEVER	
+v_paper_authors	2	edition_id	text	text	YES			NO	NEVER	
+v_paper_authors	3	year	bigint	int8	YES			NO	NEVER	
+v_paper_authors	4	session_id	text	text	YES			NO	NEVER	
+v_paper_authors	5	session_name	text	text	YES			NO	NEVER	
+v_paper_authors	6	starts_at	text	text	YES			NO	NEVER	
+v_paper_authors	7	room	text	text	YES			NO	NEVER	
+v_paper_authors	8	paper_id	text	text	YES			NO	NEVER	
+v_paper_authors	9	paper_title	text	text	YES			NO	NEVER	
+v_paper_authors	10	paper_author_id	text	text	YES			NO	NEVER	
+v_paper_authors	11	author_name_raw	text	text	YES			NO	NEVER	
+v_paper_authors	12	position	bigint	int8	YES			NO	NEVER	
+v_paper_authors	13	is_presenter	boolean	bool	YES			NO	NEVER	
+v_paper_authors	14	role	text	text	YES			NO	NEVER	
+v_paper_authors	15	affiliation_raw	text	text	YES			NO	NEVER	
+v_paper_authors	16	institution_names	text	text	YES			NO	NEVER	
+v_paper_authors	17	institution_ids	text	text	YES			NO	NEVER	
+v_paper_authors	18	pending_review_matches	bigint	int8	YES			NO	NEVER	

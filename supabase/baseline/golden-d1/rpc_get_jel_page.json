@@ -1,0 +1,14 @@
+{
+  "code": "E",
+  "level": "level1",
+  "baseline": [
+    {
+      "level": "level1",
+      "code": "E",
+      "level2": null,
+      "papers": 2083,
+      "share": 0.107227
+    }
+  ],
+  "by_conference": []
+}

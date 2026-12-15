@@ -1,0 +1,593 @@
+[
+  {
+    "paper_id": "paper_118dc417cdcaca2c82a0",
+    "title": "The ECB’s Green Put: From Cheap Talk to Priced Action",
+    "edition_id": "3cmfi-2026",
+    "series_id": "3cmfi",
+    "series_name": "International Conference on the Climate-Macro-Finance Interface",
+    "year": 2026,
+    "session_name": "CARBON EMISSIONS AND MONETARY POLICY",
+    "authors": "Tristan Jourde; Urszula Szczerbowicz; Floris Van Dijk",
+    "institutions": "Banque de France; SKEMA Business School",
+    "institution_ids": [
+      "ror_0088v6m32",
+      "ror_036h8vg94"
+    ],
+    "jel_codes": [
+      "E58"
+    ],
+    "total": 13,
+    "authors_detail": [
+      {
+        "name": "Tristan Jourde",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_0088v6m32",
+            "name": "Banque de France",
+            "slug": "banque-de-france"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Urszula Szczerbowicz",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_036h8vg94",
+            "name": "SKEMA Business School",
+            "slug": "skema-business-school"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Floris Van Dijk",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_0088v6m32",
+            "name": "Banque de France",
+            "slug": "banque-de-france"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_0088v6m32": "banque-de-france",
+      "ror_036h8vg94": "skema-business-school"
+    }
+  },
+  {
+    "paper_id": "paper_7867ebf68810776181c4",
+    "title": "Credit Strikes Back: The Macroeconomic Impact of the 2022-23 ECB Monetary Tightening and the Role of Lending Rates",
+    "edition_id": "aea-2026",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2026,
+    "session_name": "AEA Poster Session",
+    "authors": "Antonio Conti",
+    "institutions": "Bank of Italy",
+    "institution_ids": [
+      "ror_03v2nbx43"
+    ],
+    "jel_codes": [
+      "E52"
+    ],
+    "total": 13,
+    "authors_detail": [
+      {
+        "name": "Antonio Conti",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_03v2nbx43",
+            "name": "Bank of Italy",
+            "slug": "bank-of-italy"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_03v2nbx43": "bank-of-italy"
+    }
+  },
+  {
+    "paper_id": "paper_e62718b7bb7b779d4532",
+    "title": "Depending on the Fed? US state-dependence in ECB monetary policy transmission",
+    "edition_id": "cebra-2026",
+    "series_id": "cebra",
+    "series_name": "Central Bank Research Association Annual Meeting",
+    "year": 2026,
+    "session_name": "State-Dependence in Monetary Policy Transmission",
+    "authors": "Sorcha Foster; David Byrne",
+    "institutions": "Central Bank of Ireland",
+    "institution_ids": [
+      "ror_00j0ctk30"
+    ],
+    "jel_codes": [
+      "E52"
+    ],
+    "total": 13,
+    "authors_detail": [
+      {
+        "name": "Sorcha Foster",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_00j0ctk30",
+            "name": "Central Bank of Ireland",
+            "slug": "central-bank-of-ireland"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "David Byrne",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_00j0ctk30",
+            "name": "Central Bank of Ireland",
+            "slug": "central-bank-of-ireland"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_00j0ctk30": "central-bank-of-ireland"
+    }
+  },
+  {
+    "paper_id": "paper_c5df0eb014c498dba213",
+    "title": "Interpreting the Interpreter: Can We Model Post-ECB Conference Volatility with LLM Agents",
+    "edition_id": "cebra-2026",
+    "series_id": "cebra",
+    "series_name": "Central Bank Research Association Annual Meeting",
+    "year": 2026,
+    "session_name": "Poster Session for Early-Career Economists",
+    "authors": "Umberto Collodel",
+    "institutions": "Central Bank of Malta",
+    "institution_ids": [
+      "ror_03qtzdh23"
+    ],
+    "jel_codes": [
+      "E17"
+    ],
+    "total": 13,
+    "authors_detail": [
+      {
+        "name": "Umberto Collodel",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_03qtzdh23",
+            "name": "Central Bank of Malta",
+            "slug": "central-bank-of-malta"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_03qtzdh23": "central-bank-of-malta"
+    }
+  },
+  {
+    "paper_id": "paper_67663161298993dba068",
+    "title": "The Challenges Facing the New ECB President and the Euro Area",
+    "edition_id": "ceprps-2026",
+    "series_id": "ceprps",
+    "series_name": "CEPR Paris Symposium",
+    "year": 2026,
+    "session_name": "The Challenges Facing the New ECB President and the Euro Area",
+    "authors": "Chris Giles; Klaus Adam; Athanasios Orphanides; Lucrezia Reichlin",
+    "institutions": "Financial Times; London Business School; Massachusetts Institute of Technology; University of Mannheim",
+    "institution_ids": [
+      "inst_ecf172f4e83bcbb9b535",
+      "ror_001c2sn75",
+      "ror_031bsb921",
+      "ror_042nb2s44"
+    ],
+    "jel_codes": [
+      "E58"
+    ],
+    "total": 13,
+    "authors_detail": [
+      {
+        "name": "Chris Giles",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "inst_ecf172f4e83bcbb9b535",
+            "name": "Financial Times",
+            "slug": "financial-times"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Klaus Adam",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_031bsb921",
+            "name": "University of Mannheim",
+            "slug": "university-of-mannheim"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Athanasios Orphanides",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_042nb2s44",
+            "name": "Massachusetts Institute of Technology",
+            "slug": "massachusetts-institute-of-technology"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Lucrezia Reichlin",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_001c2sn75",
+            "name": "London Business School",
+            "slug": "london-business-school"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "inst_ecf172f4e83bcbb9b535": "financial-times",
+      "ror_001c2sn75": "london-business-school",
+      "ror_031bsb921": "university-of-mannheim",
+      "ror_042nb2s44": "massachusetts-institute-of-technology"
+    }
+  },
+  {
+    "paper_id": "paper_7fe7333a2c3fb07623f6",
+    "title": "A SPOT in the dark: Using AI to assess financial stability risks",
+    "edition_id": "csra-2026",
+    "series_id": "csra",
+    "series_name": "11th Bank of Finland and ESRB Joint Conference on AI and Systemic Risk Analytics",
+    "year": 2026,
+    "session_name": "Session 2: Financial Stability and AI",
+    "authors": "Kellner (ECB)",
+    "institutions": null,
+    "institution_ids": [],
+    "jel_codes": [
+      "G01"
+    ],
+    "total": 13,
+    "authors_detail": [
+      {
+        "name": "Kellner (ECB)",
+        "position": 1,
+        "institutions": [],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {}
+  },
+  {
+    "paper_id": "paper_eb6c7e5485fb834e0e86",
+    "title": "ECB's evolving communication and policy preferences since 2021 strategy review",
+    "edition_id": "eea-2026",
+    "series_id": "eea",
+    "series_name": "European Economic Association Congress",
+    "year": 2026,
+    "session_name": "Central Bank Communication",
+    "authors": "Joni Heikkinen",
+    "institutions": "Bank of Finland",
+    "institution_ids": [
+      "ror_04j3r8z61"
+    ],
+    "jel_codes": [
+      "E58"
+    ],
+    "total": 13,
+    "authors_detail": [
+      {
+        "name": "Joni Heikkinen",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_04j3r8z61",
+            "name": "Bank of Finland",
+            "slug": "bank-of-finland"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_04j3r8z61": "bank-of-finland"
+    }
+  },
+  {
+    "paper_id": "paper_705a8fd0e7c87c2f7426",
+    "title": "ECB’s spillovers of unconventional monetary policies in Nordic countries: An event study approach",
+    "edition_id": "irmc-2026",
+    "series_id": "irmc",
+    "series_name": "International Risk Management Conference",
+    "year": 2026,
+    "session_name": "Poster Session",
+    "authors": "Adelajda Matuka; Luca Riccetti",
+    "institutions": "University of Bologna; University of Macerata",
+    "institution_ids": [
+      "ror_0001fmy77",
+      "ror_01111rn36"
+    ],
+    "jel_codes": [
+      "E52"
+    ],
+    "total": 13,
+    "authors_detail": [
+      {
+        "name": "Adelajda Matuka",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_01111rn36",
+            "name": "University of Bologna",
+            "slug": "university-of-bologna"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Luca Riccetti",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_0001fmy77",
+            "name": "University of Macerata",
+            "slug": "university-of-macerata"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_0001fmy77": "university-of-macerata",
+      "ror_01111rn36": "university-of-bologna"
+    }
+  },
+  {
+    "paper_id": "paper_aac28f412e520cbc0d79",
+    "title": "Interpreting the Interpreter: Can We Model Post-ECB Conference Volatility with LLM Agents?",
+    "edition_id": "rcea-2026",
+    "series_id": "rcea",
+    "series_name": "RCEA International Conference in Economics, Econometrics, and Finance",
+    "year": 2026,
+    "session_name": "MONETARY POLICY 3",
+    "authors": "Umberto Collodel",
+    "institutions": "Central Bank of Malta",
+    "institution_ids": [
+      "ror_03qtzdh23"
+    ],
+    "jel_codes": [
+      "E58"
+    ],
+    "total": 13,
+    "authors_detail": [
+      {
+        "name": "Umberto Collodel",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_03qtzdh23",
+            "name": "Central Bank of Malta",
+            "slug": "central-bank-of-malta"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_03qtzdh23": "central-bank-of-malta"
+    }
+  },
+  {
+    "paper_id": "paper_13336ab2bfe22a97a92b",
+    "title": "Is the ECB Well-Equipped to Deal with Upcoming Financial Instability and Crises?",
+    "edition_id": "aea-2025",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2025,
+    "session_name": "Global Finance and Financial Instability",
+    "authors": "Emanuele Citera; Lino Sau; Domenica Tropeano",
+    "institutions": "Bard College; University of Macerata; University of Turin",
+    "institution_ids": [
+      "ror_0001fmy77",
+      "ror_048tbm396",
+      "ror_04yrgt058"
+    ],
+    "jel_codes": [
+      "G28"
+    ],
+    "total": 13,
+    "authors_detail": [
+      {
+        "name": "Emanuele Citera",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_04yrgt058",
+            "name": "Bard College",
+            "slug": "bard-college"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Lino Sau",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_048tbm396",
+            "name": "University of Turin",
+            "slug": "university-of-turin"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Domenica Tropeano",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_0001fmy77",
+            "name": "University of Macerata",
+            "slug": "university-of-macerata"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_0001fmy77": "university-of-macerata",
+      "ror_048tbm396": "university-of-turin",
+      "ror_04yrgt058": "bard-college"
+    }
+  },
+  {
+    "paper_id": "paper_4463ad6cc10c281f64a3",
+    "title": "Inflation Anchoring and Markets’ Perception about the ECB’s Aggressiveness toward Inflation",
+    "edition_id": "aea-2024",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2024,
+    "session_name": "AEA Poster Session",
+    "authors": "Vincenzo Cuciniello",
+    "institutions": "Bank of Italy",
+    "institution_ids": [
+      "ror_03v2nbx43"
+    ],
+    "jel_codes": [
+      "E58"
+    ],
+    "total": 13,
+    "authors_detail": [
+      {
+        "name": "Vincenzo Cuciniello",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_03v2nbx43",
+            "name": "Bank of Italy",
+            "slug": "bank-of-italy"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_03v2nbx43": "bank-of-italy"
+    }
+  },
+  {
+    "paper_id": "paper_cfa5beded27e5cb0f1f1",
+    "title": "Heterogeneous Macro and Financial Effects of ECB Asset Purchase Programs",
+    "edition_id": "aea-2023",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2023,
+    "session_name": "AFA PhD Student Poster Session",
+    "authors": "Terri van der Zwan; Erik Kole; Michel van der Wel",
+    "institutions": "Erasmus University Rotterdam",
+    "institution_ids": [
+      "ror_057w15z03"
+    ],
+    "jel_codes": [
+      "E58"
+    ],
+    "total": 13,
+    "authors_detail": [
+      {
+        "name": "Terri van der Zwan",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_057w15z03",
+            "name": "Erasmus University Rotterdam",
+            "slug": "erasmus-university-rotterdam"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Erik Kole",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_057w15z03",
+            "name": "Erasmus University Rotterdam",
+            "slug": "erasmus-university-rotterdam"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Michel van der Wel",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_057w15z03",
+            "name": "Erasmus University Rotterdam",
+            "slug": "erasmus-university-rotterdam"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_057w15z03": "erasmus-university-rotterdam"
+    }
+  },
+  {
+    "paper_id": "paper_ea196ecd6ccab64751ce",
+    "title": "The Post-ECB Announcement Drift",
+    "edition_id": "aea-2023",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2023,
+    "session_name": "AFA PhD Student Poster Session",
+    "authors": "Alexander Valentin",
+    "institutions": "Goethe University Frankfurt",
+    "institution_ids": [
+      "ror_04cvxnb49"
+    ],
+    "jel_codes": [
+      "G14"
+    ],
+    "total": 13,
+    "authors_detail": [
+      {
+        "name": "Alexander Valentin",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_04cvxnb49",
+            "name": "Goethe University Frankfurt",
+            "slug": "goethe-university-frankfurt"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_04cvxnb49": "goethe-university-frankfurt"
+    }
+  }
+]

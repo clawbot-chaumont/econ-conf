@@ -1,0 +1,41 @@
+[
+  {
+    "edition_id": "weai-2026",
+    "series_id": "weai",
+    "name": "Western Economics Association International Annual Conference",
+    "short_name": "WEAI",
+    "year": 2026,
+    "city": "Denver",
+    "country": "USA",
+    "cfp_deadline": "2026-01-15",
+    "cfp_status": "confirmed",
+    "cfp_verified_at": "2026-12-07",
+    "similarity": 0.7694471744931816
+  },
+  {
+    "edition_id": "cea-2026",
+    "series_id": "cea",
+    "name": "Canadian Economic Association Annual Conference",
+    "short_name": "CEA",
+    "year": 2026,
+    "city": "Montreal",
+    "country": "Canada",
+    "cfp_deadline": "2026-02-28",
+    "cfp_status": "confirmed",
+    "cfp_verified_at": "2026-12-07",
+    "similarity": 0.7547288402846923
+  },
+  {
+    "edition_id": "aea-2025",
+    "series_id": "aea",
+    "name": "American Economic Association Annual Meeting",
+    "short_name": "AEA",
+    "year": 2025,
+    "city": "San Francisco, CA",
+    "country": "USA",
+    "cfp_deadline": null,
+    "cfp_status": null,
+    "cfp_verified_at": null,
+    "similarity": 0.7269514658691716
+  }
+]

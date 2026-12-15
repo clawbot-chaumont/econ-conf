@@ -11,10 +11,10 @@ import { parseScopeKey, type PaperScopeParams } from "@/lib/paperScope";
 export const revalidate = 600;
 
 const PAPERS_CACHE = "public, s-maxage=3600, stale-while-revalidate=604800";
+// Cloudflare provider edge policy: served from the shared response cache for a
+// day, refreshed in the background. revalidateTag / revalidatePath invalidate
+// these tagged entries through the Response Store cache adapter.
 const PAPERS_CDN_CACHE = "public, s-maxage=86400, stale-while-revalidate=604800";
-// Shared with next.config.ts + /api/revalidate so a data refresh purges these
-// edge entries (revalidateTag does not touch Vercel-CDN-Cache-Control responses).
-const EDGE_CACHE_TAG = "econwip-edge";
 
 // Guard rails that keep the public cache-key space bounded: a very long `q`
 // would both slow the DB search and mint an unbounded number of cache entries.
@@ -40,8 +40,7 @@ export async function GET(request: Request) {
     return NextResponse.json(Object.fromEntries(detail), {
       headers: {
         "Cache-Control": PAPERS_CACHE,
-        "Vercel-CDN-Cache-Control": PAPERS_CDN_CACHE,
-        "Vercel-Cache-Tag": EDGE_CACHE_TAG,
+        "Cloudflare-CDN-Cache-Control": PAPERS_CDN_CACHE,
         "Vary": "Accept-Encoding",
       },
     });
@@ -62,8 +61,7 @@ export async function GET(request: Request) {
 
   const headers = {
     "Cache-Control": PAPERS_CACHE,
-    "Vercel-CDN-Cache-Control": PAPERS_CDN_CACHE,
-    "Vercel-Cache-Tag": EDGE_CACHE_TAG,
+    "Cloudflare-CDN-Cache-Control": PAPERS_CDN_CACHE,
     Vary: "Accept-Encoding",
   };
 

@@ -1,59 +1,32 @@
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { unstable_cache } from "next/cache";
 import type { Metadata } from "next";
-import { supabase } from "@/lib/supabase";
+import { repository } from "@/lib/repository";
 import { getJelDescriptions } from "@/lib/data";
 import type { AuthorAppearance, PaperSearchRow } from "@/lib/types";
 import { PaperList } from "@/components/PaperList";
 import { Breadcrumb, Kicker, PageFooter, SectionHead, StatRibbon } from "@/components/ui";
 import { authorSlug } from "@/lib/slug";
-import { resolveAuthorSlug } from "@/lib/entitySlugs";
+import { getAuthorPayloadBySlug } from "@/lib/payloads";
 import { authorPath, canonicalUrl } from "@/lib/urls";
 import { trimWords } from "@/lib/seo";
 import { institutionShortLabel } from "@/lib/institution";
 import { ogImage } from "@/lib/og";
-import { JsonLd, graph } from "@/components/JsonLd";
-import { breadcrumbList, isAuthorIndexable } from "@/lib/seo";
 
 export const revalidate = 600;
 
-// Author appearances are occurrence-level and effectively immutable between
-// ingestion runs; cache them so repeat loads (and bots) don't re-hit the RPC.
-const loadAppearancesCached = unstable_cache(
-  async (name: string): Promise<AuthorAppearance[]> => {
-    const { data } = await supabase().rpc("get_author_appearances", { p_name: name, p_limit: 200 });
-    return (data ?? []) as AuthorAppearance[];
-  },
-  ["author-appearances"],
-  { revalidate: 86400, tags: ["conference-pages"] },
-);
-
-async function loadAppearances(name: string): Promise<AuthorAppearance[]> {
-  return loadAppearancesCached(name);
-}
-
-/**
- * Resolve a URL segment to one raw author name via the collision-aware slug
- * index (built from `mv_author_summary`). This is a pure lookup — no RPC — so a
- * slug maps to exactly the author whose canonical URL it is. A raw spaced name
- * (old `%20` links) falls back to the appearances RPC.
- */
+/** Load one author from the static hash-bucketed payload (0 D1 reads). */
 async function resolveAuthor(segment: string): Promise<{ name: string; slug: string; rows: AuthorAppearance[] } | null> {
   const decoded = decodeURIComponent(segment);
-  const entry = await resolveAuthorSlug(decoded);
-  if (entry) {
-    const rows = await loadAppearances(entry.raw);
-    if (rows.length) return { name: entry.raw, slug: entry.slug, rows };
-  }
-  // Fallback for a raw name not in the index: find the raw name via the RPC.
-  const candidate = decoded.replace(/-/g, " ");
-  for (const name of new Set([decoded, candidate])) {
-    const rows = await loadAppearances(name);
-    if (rows.length) {
-      const raw = rows[0].author_name_raw ?? name;
-      const resolved = await resolveAuthorSlug(authorSlug(raw));
-      return { name: raw, slug: resolved?.slug ?? authorSlug(raw), rows };
+  const tries = [...new Set([decoded, decoded.toLowerCase(), authorSlug(decoded), authorSlug(decoded.replace(/-/g, " "))])];
+  for (const key of tries) {
+    const entry = await getAuthorPayloadBySlug(key);
+    if (entry && entry.appearances.length) {
+      return {
+        name: entry.raw,
+        slug: entry.slug,
+        rows: entry.appearances as unknown as AuthorAppearance[],
+      };
     }
   }
   return null;
@@ -79,9 +52,9 @@ export async function generateMetadata({
   const { name, slug: canonicalSlug, rows } = resolved;
 
   // Author pages are occurrence-level raw-name strings, not merged identities
-  // (ADR-024). Index only those with enough depth (>= 3 appearances); thinner
-  // stubs stay crawlable (`follow`) but out of the index. Canonical is the
-  // single readable slug URL.
+  // (ADR-024) and are disallowed in robots.ts, so they are never indexed. Keep
+  // `follow` so in-app links from them remain useful to any crawler that does
+  // land here. Canonical is the single readable slug URL.
   const editions = new Set(rows.map((row) => row.edition_id)).size;
   const affiliation = topAffiliation(rows);
   const shortAffiliation = affiliation ? institutionShortLabel(affiliation) : null;
@@ -101,9 +74,7 @@ export async function generateMetadata({
       : `${name} — conference papers and topics`,
     description,
     alternates: { canonical: url },
-    robots: isAuthorIndexable(rows.length)
-      ? { index: true, follow: true }
-      : { index: false, follow: true },
+    robots: { index: false, follow: true },
     openGraph: {
       type: "profile",
       title: `${name} — conference papers`,
@@ -148,7 +119,6 @@ export default async function AuthorPage({
   const institutions = new Set(
     rows.flatMap((row) => (row.institutions ?? "").split("; ").filter(Boolean)),
   );
-  const affiliation = topAffiliation(rows);
 
   const papers: PaperSearchRow[] = rows.map((row) => ({
     paper_id: row.paper_id,
@@ -165,31 +135,11 @@ export default async function AuthorPage({
     total: rows.length,
   }));
 
-  // Person JSON-LD only when indexable, so it never contradicts a noindex page.
-  const indexable = isAuthorIndexable(rows.length);
-  const canonicalUrlStr = canonicalUrl(authorPath(canonicalSlug));
-  const jsonLd = indexable
-    ? graph([
-        {
-          "@type": "Person",
-          "@id": `${canonicalUrlStr}#person`,
-          name: canonical,
-          url: canonicalUrlStr,
-          ...(affiliation
-            ? { affiliation: { "@type": "Organization", name: affiliation } }
-            : {}),
-        },
-        breadcrumbList([
-          { name: "Home", path: "/" },
-          { name: "Search", path: "/search" },
-          { name: canonical },
-        ]),
-      ])
-    : null;
+  // Author pages are always noindex (robots.ts / this route's metadata), so no
+  // Person JSON-LD is emitted — it would contradict the noindex directive.
 
   return (
     <div className="space-y-10">
-      {jsonLd ? <JsonLd data={jsonLd} /> : null}
       <header className="space-y-4">
         <Breadcrumb
           items={[

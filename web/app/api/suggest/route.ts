@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase";
+import { repository } from "@/lib/repository";
 import { createJelNamer } from "@/lib/jel";
 import { getJelDescriptions } from "@/lib/data";
 import { authorSlug } from "@/lib/slug";
@@ -84,14 +84,17 @@ export async function GET(request: Request) {
   const lower = q.toLowerCase();
 
   const [entitiesResult, aliasResult] = await Promise.all([
-    supabase().rpc("search_entities", { p_q: q, p_limit: 100 }),
+    repository().rpc("search_entities", { p_q: q, p_limit: 100 }),
     // The entity RPC caps and scores by name similarity, which can push strong
     // alias matches (e.g. "MIT") out. Pull institution name/alias hits directly.
     wantsInstitutions
-      ? supabase()
-          .rpc("search_institutions", { p_q: q, p_limit: 60 })
+      ? repository()
+          .rpc<{ entity_id: string; label: string; sublabel: string; aliases: string[] }[]>(
+            "search_institutions",
+            { p_q: q, p_limit: 60 },
+          )
           .then((res) =>
-            ((res.data ?? []) as { entity_id: string; label: string; sublabel: string; aliases: string[] }[]).map(
+            (res.data ?? []).map(
               (row): EntityRow => ({ entity_type: "institution", ...row }),
             ),
           )

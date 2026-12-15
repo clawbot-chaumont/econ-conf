@@ -1,0 +1,550 @@
+[
+  {
+    "paper_id": "paper_028f23994c770faf7e8a",
+    "title": "A Geopolitical Shock to Bank Assets and Monetary Policy Transmission",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Monetary Policy Transmission Through Banks and Markets",
+    "authors": "Falko Fecht; Stefan Greppmair; Björn Imbierowicz",
+    "institutions": "Deutsche Bundesbank",
+    "institution_ids": [
+      "ror_03jvfq589"
+    ],
+    "jel_codes": [
+      "E52"
+    ],
+    "total": 502,
+    "authors_detail": [
+      {
+        "name": "Falko Fecht",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_03jvfq589",
+            "name": "Deutsche Bundesbank",
+            "slug": "deutsche-bundesbank"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Stefan Greppmair",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_03jvfq589",
+            "name": "Deutsche Bundesbank",
+            "slug": "deutsche-bundesbank"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Björn Imbierowicz",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_03jvfq589",
+            "name": "Deutsche Bundesbank",
+            "slug": "deutsche-bundesbank"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_03jvfq589": "deutsche-bundesbank"
+    }
+  },
+  {
+    "paper_id": "paper_13c5e7c3f4a13e140aa9",
+    "title": "A Model of U.S. Monetary Policy and the Global Financial Cycle",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Asset Pricing: Monetary Policy and Markets",
+    "authors": "Rohan Kekre; Moritz Lenel",
+    "institutions": "Princeton University; University of California, Berkeley",
+    "institution_ids": [
+      "ror_00hx57361",
+      "ror_01an7q238"
+    ],
+    "jel_codes": [
+      "E52"
+    ],
+    "total": 502,
+    "authors_detail": [
+      {
+        "name": "Rohan Kekre",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_01an7q238",
+            "name": "University of California, Berkeley",
+            "slug": "university-of-california-berkeley"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Moritz Lenel",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_00hx57361",
+            "name": "Princeton University",
+            "slug": "princeton-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_00hx57361": "princeton-university",
+      "ror_01an7q238": "university-of-california-berkeley"
+    }
+  },
+  {
+    "paper_id": "paper_8a818c8428db95802e66",
+    "title": "Asset Market Participation, Liquidity, and Monetary Policy",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "AEA Poster Session",
+    "authors": "Aaron Sullivan; Lu Wang; Sarah Xiao",
+    "institutions": "California State University, Fullerton; The University of Western Australia; University of California, Irvine",
+    "institution_ids": [
+      "ror_02avqqw26",
+      "ror_047272k79",
+      "ror_04gyf1771"
+    ],
+    "jel_codes": [
+      "E52"
+    ],
+    "total": 502,
+    "authors_detail": [
+      {
+        "name": "Aaron Sullivan",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_02avqqw26",
+            "name": "California State University, Fullerton",
+            "slug": "california-state-university-fullerton"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Lu Wang",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_047272k79",
+            "name": "The University of Western Australia",
+            "slug": "the-university-of-western-australia"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Sarah Xiao",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_04gyf1771",
+            "name": "University of California, Irvine",
+            "slug": "university-of-california-irvine"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_02avqqw26": "california-state-university-fullerton",
+      "ror_047272k79": "the-university-of-western-australia",
+      "ror_04gyf1771": "university-of-california-irvine"
+    }
+  },
+  {
+    "paper_id": "paper_4873980911b6c63a4b9f",
+    "title": "Beyond the Short Run: Monetary Policy and Innovation Investment",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Monetary Policy and Investment",
+    "authors": "Olga Goldfayn-Frank; Michaela Elfsbacka-Schmöller; Tobias Schmidt",
+    "institutions": "Deutsche Bundesbank; European Central Bank and Bank of Finnland",
+    "institution_ids": [
+      "inst_60d9c46a45f87695bc9e",
+      "ror_03jvfq589"
+    ],
+    "jel_codes": [
+      "E52"
+    ],
+    "total": 502,
+    "authors_detail": [
+      {
+        "name": "Olga Goldfayn-Frank",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_03jvfq589",
+            "name": "Deutsche Bundesbank",
+            "slug": "deutsche-bundesbank"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Michaela Elfsbacka-Schmöller",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "inst_60d9c46a45f87695bc9e",
+            "name": "European Central Bank and Bank of Finnland",
+            "slug": "european-central-bank-and-bank-of-finnland"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Tobias Schmidt",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_03jvfq589",
+            "name": "Deutsche Bundesbank",
+            "slug": "deutsche-bundesbank"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "inst_60d9c46a45f87695bc9e": "european-central-bank-and-bank-of-finnland",
+      "ror_03jvfq589": "deutsche-bundesbank"
+    }
+  },
+  {
+    "paper_id": "paper_80873f05fe966ddad777",
+    "title": "Can Demand Shocks For Treasuries Inform Us About Monetary Policy?",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Nonlinear Dynamics of Macroeconomic Instability, Uncertainty, and Asset Markets",
+    "authors": "Pratiti Chatterjee",
+    "institutions": "The University of Western Australia",
+    "institution_ids": [
+      "ror_047272k79"
+    ],
+    "jel_codes": [
+      "E52"
+    ],
+    "total": 502,
+    "authors_detail": [
+      {
+        "name": "Pratiti Chatterjee",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_047272k79",
+            "name": "The University of Western Australia",
+            "slug": "the-university-of-western-australia"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_047272k79": "the-university-of-western-australia"
+    }
+  },
+  {
+    "paper_id": "paper_1c4a0e31a219a1d234ae",
+    "title": "Corporate Effects of Monetary Policy: Evidence from Central Bank Liquidity Lines",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Central Banks and Frictions",
+    "authors": "Victor Orestes; Henry Zhang; Thiago Silva",
+    "institutions": "Chinese University of Hong Kong; International Monetary Fund; University of Pennsylvania",
+    "institution_ids": [
+      "ror_00b30xv10",
+      "ror_00t33hh48",
+      "ror_05m4rmw09"
+    ],
+    "jel_codes": [
+      "E58"
+    ],
+    "total": 502,
+    "authors_detail": [
+      {
+        "name": "Victor Orestes",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_00b30xv10",
+            "name": "University of Pennsylvania",
+            "slug": "university-of-pennsylvania"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Henry Zhang",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_00t33hh48",
+            "name": "Chinese University of Hong Kong",
+            "slug": "chinese-university-of-hong-kong"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Thiago Silva",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_05m4rmw09",
+            "name": "International Monetary Fund",
+            "slug": "international-monetary-fund"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_00b30xv10": "university-of-pennsylvania",
+      "ror_00t33hh48": "chinese-university-of-hong-kong",
+      "ror_05m4rmw09": "international-monetary-fund"
+    }
+  },
+  {
+    "paper_id": "paper_618e9c7eba9bc2da2a14",
+    "title": "Cyclical Inflation Inequality and Monetary Policy",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Inflation and Monetary Policy",
+    "authors": "Sophia Chen; Ting Lan; Yang Liu",
+    "institutions": "International Monetary Fund",
+    "institution_ids": [
+      "ror_05m4rmw09"
+    ],
+    "jel_codes": [
+      "E52"
+    ],
+    "total": 502,
+    "authors_detail": [
+      {
+        "name": "Sophia Chen",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_05m4rmw09",
+            "name": "International Monetary Fund",
+            "slug": "international-monetary-fund"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Ting Lan",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_05m4rmw09",
+            "name": "International Monetary Fund",
+            "slug": "international-monetary-fund"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Yang Liu",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_05m4rmw09",
+            "name": "International Monetary Fund",
+            "slug": "international-monetary-fund"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_05m4rmw09": "international-monetary-fund"
+    }
+  },
+  {
+    "paper_id": "paper_b1d3bbcf57c5d92b1a1a",
+    "title": "Decoding Unconventional Monetary Policy: The Role of Firm-Level Heterogeneity",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Inflation and Monetary Policy",
+    "authors": "Jorge Hirs Garzon",
+    "institutions": "Texas A&M University",
+    "institution_ids": [
+      "ror_01f5ytq51"
+    ],
+    "jel_codes": [
+      "E52"
+    ],
+    "total": 502,
+    "authors_detail": [
+      {
+        "name": "Jorge Hirs Garzon",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_01f5ytq51",
+            "name": "Texas A&M University",
+            "slug": "texas-a-and-m-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_01f5ytq51": "texas-a-and-m-university"
+    }
+  },
+  {
+    "paper_id": "paper_372ff4720d85dabdd3c8",
+    "title": "Decomposing the Investment Channel of Monetary Policy",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Monetary Policy and Investment",
+    "authors": "Lennart Niermann; Mathis Momm",
+    "institutions": "University of Cambridge",
+    "institution_ids": [
+      "ror_013meh722"
+    ],
+    "jel_codes": [
+      "E52"
+    ],
+    "total": 502,
+    "authors_detail": [
+      {
+        "name": "Lennart Niermann",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_013meh722",
+            "name": "University of Cambridge",
+            "slug": "university-of-cambridge"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Mathis Momm",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_013meh722",
+            "name": "University of Cambridge",
+            "slug": "university-of-cambridge"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_013meh722": "university-of-cambridge"
+    }
+  },
+  {
+    "paper_id": "paper_29ad2e06e03cf668ddc6",
+    "title": "Dollar Debt and Monetary Policy Transmission in Emerging Markets",
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "series_name": "American Economic Association Annual Meeting",
+    "year": 2027,
+    "session_name": "Monetary Policy Transmission in Open Economies",
+    "authors": "Minjie Deng; Junhyong Kim; Annie Soyean Lee; Chang Liu",
+    "institutions": "Johns Hopkins University; Korea Development Institute; Simon Fraser University; Stony Brook University",
+    "institution_ids": [
+      "ror_00za53h95",
+      "ror_0213rcc28",
+      "ror_02h7vzs32",
+      "ror_05qghxh33"
+    ],
+    "jel_codes": [
+      "E52"
+    ],
+    "total": 502,
+    "authors_detail": [
+      {
+        "name": "Minjie Deng",
+        "position": 1,
+        "institutions": [
+          {
+            "id": "ror_0213rcc28",
+            "name": "Simon Fraser University",
+            "slug": "simon-fraser-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Junhyong Kim",
+        "position": 2,
+        "institutions": [
+          {
+            "id": "ror_02h7vzs32",
+            "name": "Korea Development Institute",
+            "slug": "korea-development-institute"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Annie Soyean Lee",
+        "position": 3,
+        "institutions": [
+          {
+            "id": "ror_00za53h95",
+            "name": "Johns Hopkins University",
+            "slug": "johns-hopkins-university"
+          }
+        ],
+        "slug": null
+      },
+      {
+        "name": "Chang Liu",
+        "position": 4,
+        "institutions": [
+          {
+            "id": "ror_05qghxh33",
+            "name": "Stony Brook University",
+            "slug": "stony-brook-university"
+          }
+        ],
+        "slug": null
+      }
+    ],
+    "institution_slugs": {
+      "ror_00za53h95": "johns-hopkins-university",
+      "ror_0213rcc28": "simon-fraser-university",
+      "ror_02h7vzs32": "korea-development-institute",
+      "ror_05qghxh33": "stony-brook-university"
+    }
+  }
+]

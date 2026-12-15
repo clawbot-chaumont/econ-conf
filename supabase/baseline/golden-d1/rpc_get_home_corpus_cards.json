@@ -1,0 +1,128 @@
+[
+  {
+    "edition_id": "freda-2027",
+    "series_id": "freda",
+    "name": "Federal Reserve Day-After Conference on Financial Markets and Institutions",
+    "short_name": "FREDA",
+    "year": 2027,
+    "city": "Washington, D.C.",
+    "country": "USA",
+    "start_date": "2027-01-06",
+    "papers": 10,
+    "institutions": 9,
+    "top_institutions": [
+      {
+        "institution_id": "ror_00v448643",
+        "canonical_name": "Federal Reserve Board of Governors",
+        "country": "United States",
+        "papers": 2,
+        "share": 0.2
+      },
+      {
+        "institution_id": "ror_0088v6m32",
+        "canonical_name": "Banque de France",
+        "country": "France",
+        "papers": 1,
+        "share": 0.1
+      },
+      {
+        "institution_id": "ror_008zs3103",
+        "canonical_name": "Rice University",
+        "country": "United States",
+        "papers": 1,
+        "share": 0.1
+      },
+      {
+        "institution_id": "ror_00ajckn66",
+        "canonical_name": "European Central Bank",
+        "country": "Germany",
+        "papers": 1,
+        "share": 0.1
+      }
+    ]
+  },
+  {
+    "edition_id": "afa-2027",
+    "series_id": "afa",
+    "name": "American Finance Association Annual Meeting",
+    "short_name": "AFA",
+    "year": 2027,
+    "city": "Washington, D.C.",
+    "country": "USA",
+    "start_date": "2027-01-03",
+    "papers": 693,
+    "institutions": 219,
+    "top_institutions": [
+      {
+        "institution_id": "ror_024mw5h28",
+        "canonical_name": "University of Chicago",
+        "country": "United States",
+        "papers": 18,
+        "share": 0.025974
+      },
+      {
+        "institution_id": "ror_03v76x132",
+        "canonical_name": "Yale University",
+        "country": "United States",
+        "papers": 14,
+        "share": 0.020202
+      },
+      {
+        "institution_id": "ror_0090zs177",
+        "canonical_name": "London School of Economics and Political Science",
+        "country": "United Kingdom",
+        "papers": 13,
+        "share": 0.018759
+      },
+      {
+        "institution_id": "ror_00hj8s172",
+        "canonical_name": "Columbia University",
+        "country": "United States",
+        "papers": 13,
+        "share": 0.018759
+      }
+    ]
+  },
+  {
+    "edition_id": "aea-2027",
+    "series_id": "aea",
+    "name": "American Economic Association Annual Meeting",
+    "short_name": "AEA",
+    "year": 2027,
+    "city": "Washington, D.C.",
+    "country": "USA",
+    "start_date": "2027-01-02",
+    "papers": 4422,
+    "institutions": 1015,
+    "top_institutions": [
+      {
+        "institution_id": "ror_00f54p054",
+        "canonical_name": "Stanford University",
+        "country": "United States",
+        "papers": 92,
+        "share": 0.020866
+      },
+      {
+        "institution_id": "ror_024mw5h28",
+        "canonical_name": "University of Chicago",
+        "country": "United States",
+        "papers": 84,
+        "share": 0.019052
+      },
+      {
+        "institution_id": "ror_00b30xv10",
+        "canonical_name": "University of Pennsylvania",
+        "country": "United States",
+        "papers": 75,
+        "share": 0.017011
+      },
+      {
+        "institution_id": "ror_03vek6s52",
+        "canonical_name": "Harvard University",
+        "country": "United States",
+        "papers": 75,
+        "share": 0.017011
+      }
+    ]
+  }
+]

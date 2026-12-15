@@ -1,0 +1,491 @@
+{
+  "institutions": [
+    {
+      "id": "ror_052bz7812",
+      "name": "Université Paris Dauphine-PSL",
+      "papers": 11
+    },
+    {
+      "id": "ror_00pg6eq24",
+      "name": "Université de Strasbourg",
+      "papers": 9
+    },
+    {
+      "id": "ror_04qb2qm38",
+      "name": "Université Paris-Panthéon-Assas",
+      "papers": 8
+    },
+    {
+      "id": "ror_02kzqn938",
+      "name": "Université de Lille",
+      "papers": 8
+    },
+    {
+      "id": "ror_0088v6m32",
+      "name": "Banque de France",
+      "papers": 7
+    },
+    {
+      "id": "ror_013bkhk48",
+      "name": "Université Paris Nanterre",
+      "papers": 7
+    },
+    {
+      "id": "ror_002t25c44",
+      "name": "Université Paris 1 Panthéon-Sorbonne",
+      "papers": 6
+    },
+    {
+      "id": "ror_014zrew76",
+      "name": "Université d'Orléans",
+      "papers": 6
+    },
+    {
+      "id": "ror_003vg9w96",
+      "name": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+      "papers": 4
+    },
+    {
+      "id": "ror_03gnr7b55",
+      "name": "Nantes Université",
+      "papers": 4
+    },
+    {
+      "id": "ror_01qtp1053",
+      "name": "Paris School of Economics",
+      "papers": 4
+    },
+    {
+      "id": "ror_02rx3b187",
+      "name": "Université Grenoble Alpes",
+      "papers": 4
+    },
+    {
+      "id": "ror_057qpr032",
+      "name": "Université de Bordeaux",
+      "papers": 4
+    },
+    {
+      "id": "ror_035xkbk20",
+      "name": "Aix-Marseille Université",
+      "papers": 3
+    },
+    {
+      "id": "inst_c19badef816ae5b6bf55",
+      "name": "Ecole Polytechnique -CREST",
+      "papers": 3
+    },
+    {
+      "id": "ror_05v509s40",
+      "name": "Université Le Havre Normandie",
+      "papers": 3
+    },
+    {
+      "id": "ror_05ggc9x40",
+      "name": "Université Paris-Est Créteil",
+      "papers": 3
+    },
+    {
+      "id": "ror_03xjwb503",
+      "name": "Université Paris-Saclay",
+      "papers": 3
+    },
+    {
+      "id": "ror_051escj72",
+      "name": "Université de Montpellier",
+      "papers": 3
+    },
+    {
+      "id": "ror_01fz7mn40",
+      "name": "ENSAE Paris",
+      "papers": 2
+    },
+    {
+      "id": "ror_029brtt94",
+      "name": "Lyon 1 Université",
+      "papers": 2
+    },
+    {
+      "id": "ror_03d1maw17",
+      "name": "University of Namur",
+      "papers": 2
+    },
+    {
+      "id": "ror_03x42jk29",
+      "name": "Université Gustave Eiffel",
+      "papers": 2
+    },
+    {
+      "id": "ror_04gqg1a07",
+      "name": "Université Savoie Mont Blanc",
+      "papers": 2
+    },
+    {
+      "id": "ror_04vfs2w97",
+      "name": "Université de Lorraine",
+      "papers": 2
+    },
+    {
+      "id": "ror_03nhjew95",
+      "name": "Université de Rouen Normandie",
+      "papers": 2
+    },
+    {
+      "id": "ror_020hwjq30",
+      "name": "Aalto University",
+      "papers": 1
+    },
+    {
+      "id": "inst_aa64a135e51b20d9e57e",
+      "name": "Avignon Université",
+      "papers": 1
+    },
+    {
+      "id": "ror_008zkt807",
+      "name": "Bpifrance",
+      "papers": 1
+    },
+    {
+      "id": "ror_01b436806",
+      "name": "CIRED",
+      "papers": 1
+    },
+    {
+      "id": "ror_043htjv09",
+      "name": "CY Cergy Paris Université",
+      "papers": 1
+    },
+    {
+      "id": "ror_02feahw73",
+      "name": "Centre National de la Recherche Scientifique",
+      "papers": 1
+    },
+    {
+      "id": "ror_0449khs19",
+      "name": "Centre de Recherche en Économie et Statistique",
+      "papers": 1
+    },
+    {
+      "id": "ror_02qnsw591",
+      "name": "Centre for European Economic Research",
+      "papers": 1
+    },
+    {
+      "id": "ror_03tg3h819",
+      "name": "Colorado College",
+      "papers": 1
+    },
+    {
+      "id": "ror_05bnh6r87",
+      "name": "Cornell University",
+      "papers": 1
+    },
+    {
+      "id": "inst_01ec53b6dff47afa4646",
+      "name": "ESCP Europe",
+      "papers": 1
+    },
+    {
+      "id": "inst_2e9abfc7f81ce45c5ad7",
+      "name": "ESPI2R",
+      "papers": 1
+    },
+    {
+      "id": "ror_04be2h179",
+      "name": "ESSEC Business School",
+      "papers": 1
+    },
+    {
+      "id": "ror_02ybv7q93",
+      "name": "Engie (France)",
+      "papers": 1
+    },
+    {
+      "id": "inst_4fcee5d618784afa8c14",
+      "name": "GAINS-TEPP",
+      "papers": 1
+    },
+    {
+      "id": "ror_03zek0r74",
+      "name": "Institut Agro Dijon",
+      "papers": 1
+    },
+    {
+      "id": "ror_00mz87608",
+      "name": "Institut Interdisciplinaire de l'Innovation",
+      "papers": 1
+    },
+    {
+      "id": "ror_00nsf1h45",
+      "name": "Institut Mines-Télécom Business School",
+      "papers": 1
+    },
+    {
+      "id": "ror_05fe7ax82",
+      "name": "Institut d'Etudes Politiques de Paris",
+      "papers": 1
+    },
+    {
+      "id": "ror_05f950310",
+      "name": "KU Leuven",
+      "papers": 1
+    },
+    {
+      "id": "ror_04mv1z119",
+      "name": "La Rochelle Université",
+      "papers": 1
+    },
+    {
+      "id": "ror_010rve435",
+      "name": "Laboratoire d’Économie et de Gestion de l'Ouest",
+      "papers": 1
+    },
+    {
+      "id": "ror_0304hq317",
+      "name": "Leibniz University Hannover",
+      "papers": 1
+    },
+    {
+      "id": "ror_00c1h4g48",
+      "name": "Rockwool Foundation",
+      "papers": 1
+    },
+    {
+      "id": "ror_05f0yaq80",
+      "name": "Stockholm University",
+      "papers": 1
+    },
+    {
+      "id": "inst_28f9fcf8e6d91a5c516c",
+      "name": "Tac Economics",
+      "papers": 1
+    },
+    {
+      "id": "ror_00ff5f522",
+      "name": "Toulouse School of Economics",
+      "papers": 1
+    },
+    {
+      "id": "ror_00dse3307",
+      "name": "Tunisia Polytechnic School",
+      "papers": 1
+    },
+    {
+      "id": "inst_9fc52f36870777e44b70",
+      "name": "University Evry Paris-Saclay",
+      "papers": 1
+    },
+    {
+      "id": "ror_00rcxh774",
+      "name": "University of Cologne",
+      "papers": 1
+    },
+    {
+      "id": "ror_022fs9h90",
+      "name": "University of Fribourg",
+      "papers": 1
+    },
+    {
+      "id": "ror_03zdwsf69",
+      "name": "University of Rostock",
+      "papers": 1
+    },
+    {
+      "id": "ror_02azyry73",
+      "name": "University of Siegen",
+      "papers": 1
+    },
+    {
+      "id": "ror_00g700j37",
+      "name": "Université Bourgogne Europe",
+      "papers": 1
+    },
+    {
+      "id": "ror_019tgvf94",
+      "name": "Université Côte d'Azur",
+      "papers": 1
+    },
+    {
+      "id": "ror_03rth4p18",
+      "name": "Université Lumière Lyon 2",
+      "papers": 1
+    },
+    {
+      "id": "inst_ce96decaa12f5919bf6e",
+      "name": "Université Nice Sophia Antipolis",
+      "papers": 1
+    },
+    {
+      "id": "ror_04yrqp957",
+      "name": "Université d'Angers",
+      "papers": 1
+    },
+    {
+      "id": "ror_00e96v939",
+      "name": "Université d'Évry Val-d'Essonne",
+      "papers": 1
+    },
+    {
+      "id": "inst_f9f98261855b33efa3c4",
+      "name": "Université de Bourgogne",
+      "papers": 1
+    },
+    {
+      "id": "ror_0372th171",
+      "name": "Université de Bretagne Occidentale",
+      "papers": 1
+    },
+    {
+      "id": "inst_cdd1121cfded60056ba7",
+      "name": "Université de Grenoble",
+      "papers": 1
+    },
+    {
+      "id": "ror_03am2jy38",
+      "name": "Université de Perpignan",
+      "papers": 1
+    },
+    {
+      "id": "ror_01gyxrk03",
+      "name": "Université de Picardie Jules Verne",
+      "papers": 1
+    },
+    {
+      "id": "ror_04xhy8q59",
+      "name": "Université de Poitiers",
+      "papers": 1
+    },
+    {
+      "id": "ror_015m7wh34",
+      "name": "Université de Rennes",
+      "papers": 1
+    },
+    {
+      "id": "ror_02m9kbe37",
+      "name": "Université de Toulon",
+      "papers": 1
+    },
+    {
+      "id": "ror_0479azd18",
+      "name": "Université de Yaoundé II",
+      "papers": 1
+    },
+    {
+      "id": "inst_bd7e02aada86b4f452aa",
+      "name": "Université du Mans",
+      "papers": 1
+    },
+    {
+      "id": "inst_1f47707ab12eb33f7d2f",
+      "name": "Universté Franche-Comté",
+      "papers": 1
+    },
+    {
+      "id": "ror_05r0ccb59",
+      "name": "École Nationale des Travaux Publics de l'État",
+      "papers": 1
+    },
+    {
+      "id": "ror_008kvxw43",
+      "name": "École Supérieure des Technologies Industrielles Avancées",
+      "papers": 1
+    }
+  ],
+  "jel": [
+    "A23",
+    "B00",
+    "B20",
+    "B31",
+    "C25",
+    "C61",
+    "D64",
+    "D83",
+    "D91",
+    "E25",
+    "E31",
+    "E32",
+    "E52",
+    "E58",
+    "E63",
+    "E66",
+    "F14",
+    "F22",
+    "F23",
+    "F34",
+    "F42",
+    "F47",
+    "F51",
+    "F52",
+    "F62",
+    "G01",
+    "G11",
+    "G12",
+    "G13",
+    "G15",
+    "G17",
+    "G21",
+    "G22",
+    "G23",
+    "G32",
+    "H24",
+    "H25",
+    "H41",
+    "H57",
+    "H87",
+    "I11",
+    "I12",
+    "I18",
+    "I21",
+    "I23",
+    "I24",
+    "I31",
+    "J12",
+    "J16",
+    "J23",
+    "J24",
+    "J31",
+    "J46",
+    "J48",
+    "J61",
+    "J62",
+    "J64",
+    "J65",
+    "J71",
+    "K13",
+    "K25",
+    "L26",
+    "L40",
+    "L41",
+    "L82",
+    "L94",
+    "M41",
+    "N00",
+    "N63",
+    "N94",
+    "O13",
+    "O15",
+    "O16",
+    "O17",
+    "O43",
+    "P00",
+    "Q12",
+    "Q15",
+    "Q33",
+    "Q42",
+    "Q43",
+    "Q47",
+    "Q48",
+    "Q51",
+    "Q52",
+    "Q53",
+    "Q54",
+    "Q56",
+    "Q57",
+    "R11",
+    "R23",
+    "R31",
+    "R41",
+    "R48",
+    "R52"
+  ]
+}

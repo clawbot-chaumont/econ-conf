@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { supabase } from "@/lib/supabase";
-import { rowsOrThrow } from "@/lib/db";
+import { repository } from "@/lib/repository";
 import { getInstitutionOptions, getJelLevel2Options } from "@/lib/data";
 import type { DeadlineRow, TopInstitution } from "@/lib/types";
 import { conferenceEditionPath, canonicalUrl } from "@/lib/urls";
@@ -37,11 +36,6 @@ export const metadata: Metadata = {
   },
 };
 
-type SummaryRow = {
-  edition_id: string;
-  papers: number;
-  institutions: number;
-};
 type EditionRow = {
   edition_id: string;
   series_id: string;
@@ -56,31 +50,11 @@ type EditionRow = {
 const num = (value: number | null | undefined) => (value ?? 0).toLocaleString("en");
 
 async function counts() {
-  const sb = supabase();
-  const [papers, editions, institutions, jel] = await Promise.all([
-    sb.from("mv_paper_facts").select("*", { count: "exact", head: true }),
-    sb.from("edition").select("*", { count: "exact", head: true }),
-    sb.from("mv_institution_summary").select("*", { count: "exact", head: true }),
-    sb.from("mv_global_jel_baseline").select("*", { count: "exact", head: true }).eq("level", "level2"),
-  ]);
-  return {
-    papers: papers.count ?? 0,
-    editions: editions.count ?? 0,
-    institutions: institutions.count ?? 0,
-    jelFields: jel.count ?? 0,
-  };
+  return repository().getHomeCounts();
 }
 
-type TopInstitutionRow = {
-  edition_id: string;
-  institution_id: string;
-  canonical_name: string;
-  papers: number;
-  share: number;
-};
-
 /** PostgREST caps URL size; resolve institution countries in batches. */
-const COUNTRY_LOOKUP_BATCH = 200;
+const COUNTRY_LOOKUP_BATCH = 50;
 
 /**
  * Country per institution from `mv_institution_summary`, the summary view the
@@ -91,14 +65,10 @@ async function countryLookup(ids: string[]): Promise<Map<string, string | null>>
   const unique = [...new Set(ids)];
   const country = new Map<string, string | null>();
   if (!unique.length) return country;
-  const sb = supabase();
+  const repo = repository();
   for (let start = 0; start < unique.length; start += COUNTRY_LOOKUP_BATCH) {
-    const rows = await rowsOrThrow<{ institution_id: string; country: string | null }>(
-      "mv_institution_summary",
-      sb
-        .from("mv_institution_summary")
-        .select("institution_id, country")
-        .in("institution_id", unique.slice(start, start + COUNTRY_LOOKUP_BATCH)),
+    const rows = await repo.getInstitutionCountriesFromSummary(
+      unique.slice(start, start + COUNTRY_LOOKUP_BATCH),
     );
     for (const row of rows) country.set(row.institution_id, row.country);
   }
@@ -130,8 +100,7 @@ type CorpusCardRpcRow = {
  * them in JS. Falls back to the row-by-row path if that RPC is not deployed yet.
  */
 async function corpusCards(limit = 3): Promise<CorpusCard[]> {
-  const sb = supabase();
-  const { data, error } = await sb.rpc("get_home_corpus_cards", { p_limit: limit });
+  const { data, error } = await repository().rpc<CorpusCardRpcRow[]>("get_home_corpus_cards", { p_limit: limit });
   if (error) {
     // Fall back only when the RPC is not deployed yet (pre-migration 0072).
     // Any other error (timeout, pool exhaustion, 5xx) is rethrown so the ISR
@@ -143,7 +112,7 @@ async function corpusCards(limit = 3): Promise<CorpusCard[]> {
     }
     throw new Error(`get_home_corpus_cards failed (${error.code ?? "no code"}): ${error.message}`);
   }
-  return ((data ?? []) as unknown as CorpusCardRpcRow[]).map((row) => ({
+  return (data ?? []).map((row) => ({
     edition_id: row.edition_id,
     series_id: row.series_id,
     name: row.name || row.edition_id,
@@ -160,36 +129,14 @@ async function corpusCards(limit = 3): Promise<CorpusCard[]> {
 
 /** Legacy selection path, used only before migration 0072 is deployed. */
 async function corpusCardsFallback(limit = 3): Promise<CorpusCard[]> {
-  const sb = supabase();
-  const editionsResult = await sb
-    .from("edition")
-    .select("edition_id, series_id, year, city, country, start_date, series(name, short_name)")
-    .not("start_date", "is", null)
-    .order("start_date", { ascending: false })
-    .limit(60);
-  const editions = (editionsResult.data ?? []) as unknown as EditionRow[];
+  const repo = repository();
+  const editions = (await repo.getCorpusFallbackEditions()) as unknown as EditionRow[];
   if (!editions.length) return [];
 
   const editionIds = editions.map((row) => row.edition_id);
-  // `country` is resolved from mv_institution_summary below, not selected here:
-  // the aggregate only carries it after migration 0046, and selecting a missing
-  // column makes PostgREST reject the whole read (every card then renders empty).
   const [summaries, instRows] = await Promise.all([
-    rowsOrThrow<SummaryRow>(
-      "mv_conference_summary",
-      sb
-        .from("mv_conference_summary")
-        .select("edition_id, papers, institutions")
-        .in("edition_id", editionIds),
-    ),
-    rowsOrThrow<TopInstitutionRow>(
-      "mv_conference_top_institutions",
-      sb
-        .from("mv_conference_top_institutions")
-        .select("edition_id, institution_id, canonical_name, papers, share")
-        .in("edition_id", editionIds)
-        .order("papers", { ascending: false }),
-    ),
+    repo.getConferenceSummaries(editionIds),
+    repo.getConferenceTopInstitutions(editionIds),
   ]);
   const summaryByEdition = new Map(summaries.map((row) => [row.edition_id, row]));
 
@@ -241,11 +188,10 @@ function annotateDeadlines(rows: DeadlineRow[]): DeadlineRow[] {
 }
 
 export default async function HomePage() {
-  const sb = supabase();
   const [stats, deadlinesResult, jelOptions, institutionOptions, cards, seriesSlugById, institutionSlugOf] =
     await Promise.all([
       counts(),
-      sb.rpc("get_home_deadlines", { p_limit: 6 }),
+      repository().rpc<DeadlineRow[]>("get_home_deadlines", { p_limit: 6 }),
       getJelLevel2Options(),
       getInstitutionOptions(),
       corpusCards(3),

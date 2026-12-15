@@ -22,6 +22,13 @@ export default function Error({
     console.error(error);
   }, [error]);
 
+  // A read that aborted against its request budget (Supabase overloaded) is a
+  // transient load signal, not a broken deployment — say so, and make clear a
+  // retry is likely to succeed once the burst passes.
+  const timedOut =
+    error.name === "SupabaseTimeoutError" ||
+    /timed out|timeout|abort/i.test(error.message);
+
   return (
     <div className="mx-auto max-w-xl space-y-4 py-16 text-center">
       <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta">
@@ -29,8 +36,9 @@ export default function Error({
       </p>
       <h1 className="font-serif text-3xl text-ink">This page could not be loaded</h1>
       <p className="text-sm text-muted">
-        A data request failed. This is usually temporary; retry in a moment. If it persists,
-        the deployment may be missing its database credentials.
+        {timedOut
+          ? "The database is under heavy load right now and the request timed out. This is usually brief; retry in a moment."
+          : "A data request failed. This is usually temporary; retry in a moment. If it persists, the deployment may be missing its database credentials."}
       </p>
       {error.digest ? (
         <p className="font-mono text-xs text-muted">Reference: {error.digest}</p>

@@ -1,0 +1,38 @@
+[
+  {
+    "entity_id": "inst_d5a3cdb1d5c109d31925",
+    "label": "Arbejderbevægelsens Erhvervsrad",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_fab94bb4281aa9e1df6a",
+    "label": "CEPR and CEP-LSE",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "ror_02w7rbf39",
+    "label": "Chr. Michelsen Institute",
+    "sublabel": "Norway",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_e9cea850fa4c52cd6f50",
+    "label": "GATE London School of Economics and Political Science (LSE)",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_b4ac66d3dc1c5da19215",
+    "label": "Konkurrence- og Forbrugerstyrelsen",
+    "sublabel": "",
+    "aliases": []
+  },
+  {
+    "entity_id": "inst_c4c220401260660ebab4",
+    "label": "Tidligere Arbejderbevægelsens Erhvervsrad",
+    "sublabel": "",
+    "aliases": []
+  }
+]

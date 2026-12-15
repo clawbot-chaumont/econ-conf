@@ -1,0 +1,74 @@
+[
+  {
+    "entity_type": "jel",
+    "entity_id": "G19",
+    "label": "G19",
+    "sublabel": "G. Financial Economics, G1. General Financial Markets, G19. Other",
+    "score": 0.5547945205479452,
+    "aliases": []
+  },
+  {
+    "entity_type": "jel",
+    "entity_id": "G10",
+    "label": "G10",
+    "sublabel": "G. Financial Economics, G1. General Financial Markets, G10. General",
+    "score": 0.5533333333333333,
+    "aliases": []
+  },
+  {
+    "entity_type": "jel",
+    "entity_id": "G15",
+    "label": "G15",
+    "sublabel": "G. Financial Economics, G1. General Financial Markets, G15. International Financial Markets",
+    "score": 0.5404040404040404,
+    "aliases": []
+  },
+  {
+    "entity_type": "jel",
+    "entity_id": "G18",
+    "label": "G18",
+    "sublabel": "G. Financial Economics, G1. General Financial Markets, G18. Government Policy and Regulation",
+    "score": 0.54,
+    "aliases": []
+  },
+  {
+    "entity_type": "jel",
+    "entity_id": "G13",
+    "label": "G13",
+    "sublabel": "G. Financial Economics, G1. General Financial Markets, G13. Contingent Pricing • Futures Pricing",
+    "score": 0.5384615384615384,
+    "aliases": []
+  },
+  {
+    "entity_type": "jel",
+    "entity_id": "G17",
+    "label": "G17",
+    "sublabel": "G. Financial Economics, G1. General Financial Markets, G17. Financial Forecasting and Simulation",
+    "score": 0.5384615384615384,
+    "aliases": []
+  },
+  {
+    "entity_type": "jel",
+    "entity_id": "G11",
+    "label": "G11",
+    "sublabel": "G. Financial Economics, G1. General Financial Markets, G11. Portfolio Choice • Investment Decisions",
+    "score": 0.5373831775700935,
+    "aliases": []
+  },
+  {
+    "entity_type": "jel",
+    "entity_id": "G12",
+    "label": "G12",
+    "sublabel": "G. Financial Economics, G1. General Financial Markets, G12. Asset Pricing • Trading Volume • Bond Interest Rates",
+    "score": 0.5333333333333333,
+    "aliases": []
+  },
+  {
+    "entity_type": "jel",
+    "entity_id": "G14",
+    "label": "G14",
+    "sublabel": "G. Financial Economics, G1. General Financial Markets, G14. Information and Market Efficiency • Event Studies • Insider Trading",
+    "score": 0.5296296296296297,
+    "aliases": []
+  }
+]

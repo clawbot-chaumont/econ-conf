@@ -3,9 +3,8 @@
  *
  * Resolution order:
  *   1. `NEXT_PUBLIC_SITE_URL` — explicit production domain (e.g. https://www.econwip.eu).
- *   2. `VERCEL_PROJECT_PRODUCTION_URL` — Vercel-injected stable production host; so a
- *      deployed build never falls back to localhost even if the explicit var is missing.
- *   3. `http://localhost:3000` — local dev only.
+ *      Declared on the Worker in `cloudflare.config.ts` and inlined at build time.
+ *   2. `http://localhost:3000` — local dev only.
  *
  * THIS MUST NEVER RESOLVE TO LOCALHOST IN PRODUCTION: sitemaps, canonical tags and
  * OpenGraph URLs all derive from it.
@@ -13,8 +12,6 @@
 export const siteUrl = () => {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (explicit) return explicit.replace(/\/$/, "");
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  if (vercel) return `https://${vercel.replace(/^https?:\/\//, "").replace(/\/$/, "")}`;
   return "http://localhost:3000";
 };
 
@@ -49,9 +46,12 @@ export const conferenceEditionPath = (seriesSlug: string, year: number | string)
  */
 export const authorPath = (slug: string): string => `/author/${slug || "author"}`;
 
-/** Absolute URL for a deployed Supabase Edge Function. */
-export const functionsUrl = (name: string) =>
-  `${(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/$/, "")}/functions/v1/${name}`;
+/** Base URL of the Cloudflare `econ-conf-api` Worker (ported Edge Functions). */
+export const apiBaseUrl = (): string =>
+  (process.env.NEXT_PUBLIC_API_BASE_URL ?? "https://econ-conf-api.economicsconferences-app.workers.dev").replace(/\/$/, "");
+
+/** Absolute URL for a ported edge function on the Cloudflare API Worker. */
+export const functionsUrl = (name: string) => `${apiBaseUrl()}/functions/v1/${name}`;
 
 /**
  * Headers required to invoke an Edge Function from the browser.
@@ -62,11 +62,6 @@ export const functionsUrl = (name: string) =>
  * key is "powerless" for the database — it can only reach the Edge Functions,
  * which validate their own inputs/secrets server-side. Reads never use it.
  */
-export const functionsHeaders = (): Record<string, string> => {
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
-  return {
-    "Content-Type": "application/json",
-    apikey: key,
-    Authorization: `Bearer ${key}`,
-  };
-};
+export const functionsHeaders = (): Record<string, string> => ({
+  "Content-Type": "application/json",
+});
