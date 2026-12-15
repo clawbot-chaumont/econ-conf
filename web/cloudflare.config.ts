@@ -1,4 +1,4 @@
-import { bindings, defineConfig, defineWorker } from "cf/config";
+import { bindings, defineConfig, defineWorker, triggers } from "cf/config";
 import { createWorkersCacheConfig } from "@vinext/cloudflare/cache/config";
 
 const cache = await createWorkersCacheConfig();
@@ -39,6 +39,10 @@ export default defineConfig({
       REVALIDATE_SECRET: bindings.secret(),
       CRON_SECRET: bindings.secret(),
     },
+    triggers: [
+      triggers.fetch({ pattern: "econwip.eu/*", zone: "econwip.eu" }),
+      triggers.fetch({ pattern: "*.econwip.eu/*", zone: "econwip.eu" }),
+    ],
     exports: {
       ...cache.exports,
     },
