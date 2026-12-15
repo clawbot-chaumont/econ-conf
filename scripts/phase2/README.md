@@ -74,6 +74,51 @@ node scripts/phase2/benchmark_actions.mjs https://econ-conf-web.economicsconfere
 ```
 Offline plan verification: `scripts/phase2/verify_slim_v2.py` and `STEP1.md`.
 
+## Performance before / after (production `econ-conf-web` + local D1 meta.rows_read)
+
+Before numbers are the Phase 1 baseline (`supabase/baseline/golden-d1/baseline-rpc.json`
+and local SQLite `.scanstats` on the old full schema); after numbers are measured
+from the deployed Worker (wall ms, `scripts/phase2/benchmark_actions.mjs`) and
+local `x-d1-rows-read` (D1 `meta.rows_read`) for dynamic requests.
+
+| Action | Before (old D1 schema) | After (v2 + ASSETS) |
+|---|---|---|
+| Home page | home deadlines 4q/2340 rows + cards 2q/1246 + taxonomy/options queries | **0 D1 queries / 0 rowsRead** (static), 0.56s cold → 0.12s warm |
+| Conferences hub | several MV reads per render | **0 D1**, 0.27s cold |
+| Series hub (aea) | `get_series_hub` + aggregates + facets + papers | **0 D1**, 0.83s cold → 0.54s warm |
+| Conference edition (aea 2026) | `get_conference_edition` 35q / 2,991 rows returned + papers/facets | **0 D1**, 0.58s cold → 0.20s warm |
+| Institution page (MIT) | culprit pagination scan 58,889 rows + temp B-tree; parallel bundle 12q / 170ms | **0 D1** (static page profile/facets/first page), 0.91s cold → 0.20s warm |
+| JEL field (E) | `get_jel_paper_facets` 2q / 973 rows returned + institutions/papers/deadlines | **0 D1**, 0.82s cold → 0.32s warm |
+| Author page (Michael Weber) | `get_author_appearances`: scan 42,567 `paper_author` rows | **0 D1** (hash-bucket author payload), 0.39s cold → 0.12s warm |
+| Search page / API text search (“monetary policy”) | `search_papers`: ~80k rows visited locally, 6 queries / 298ms | 2 queries, **2,049 rowsRead** (`meta.rows_read`), cached by Worker Cache API |
+| API papers page 2 (edition, offset 40) | `search_papers` scan/temp sort (~58k–80k rows) | 1 query, **160 rowsRead** (skip COUNT via static scope hint), cached |
+| API papers page 2 (institution, offset 40) | same culprit pattern | 1 query, **160 rowsRead**, cached |
+| API papers page 2 (JEL E5) | 1j–2j JEL filter scanned/sorted | **0 D1** (precomputed JEL code pages), cached |
+| API suggest (`MIT/LSE/AI/E5/G1`) | `mv_search_entities` scan 5,942 rows for `AI` | **0 D1** (2-char prefix shards) |
+| Repeated API/search request | D1 queried every time | **0 D1** (`x-edge-cache: HIT`) |
+
+D1 read weight after: static page/payload/suggestion/author/JEL/shared-route traffic
+is **~100% off D1 (0 rowsRead)**. The only remaining dynamic D1 weight in main
+actions is full-text search (~2k rowsRead per uncached query, bounded by FTS hit
+count) and deep page-2+ dynamic API pages (~160 rowsRead per request); both are
+covered by `caches.default` so repeat/bot traffic costs 0 D1 reads.
+
+Note: the deployed D1 diagnostics headers currently report 0 queries on
+dynamic API calls because production splits the RSC/SSR bundles (separate
+AsyncLocalStorage instances); the accurate `rowsRead` weights above were measured
+locally with the same v2 SQL against the slim DB via `meta.rows_read`
+(`x-d1-rows-read`). Set `D1_DIAGNOSTICS=0` in production if you want to remove
+the header instrumentation overhead/noise.
+
+## Cloudflare build / deploy
+
+- **Build command** (run in `web/`): `npm run build:vinext`
+  (expands to `NEXT_PUBLIC_SITE_URL=https://www.econwip.eu NEXT_PUBLIC_API_BASE_URL=https://econ-conf-api.economicsconferences-app.workers.dev vite build`).
+- Deploy command: `npx cf deploy --prebuilt --mode production --secrets-file /tmp/cf-econ-secrets.env`
+  (in Cloudflare Workers Builds configure the required secrets in the dashboard;
+  omit `--secrets-file`).
+- Output: `.cloudflare/output` (~31 MB gzipped, 1,897 files including all payloads).
+
 ## Incremental publish/loader plan
 The static payload files and slim seed are derived from the canonical seed at
 publish time. `scripts/phase2/dump_v2_chunks.py` emits the v2 SQL chunks. A
