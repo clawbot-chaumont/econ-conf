@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { captureClientException } from "@/lib/posthog";
 
 /**
  * Route-level error boundary. A Supabase read that fails now throws (see
@@ -20,6 +21,7 @@ export default function Error({
     // is visible in browser devtools and real-user monitoring alongside the
     // digest that maps to the server log.
     console.error(error);
+    captureClientException(error, { source: "app/error.tsx" });
   }, [error]);
 
   // A read that aborted against its request budget (Supabase overloaded) is a

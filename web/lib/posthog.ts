@@ -1,0 +1,19 @@
+type PostHogBrowserClient = {
+  captureException?: (error: unknown, properties?: Record<string, unknown>) => void;
+};
+
+declare global {
+  interface Window {
+    posthog?: PostHogBrowserClient;
+  }
+}
+
+/**
+ * Report a handled exception to PostHog from a client error boundary.
+ * The snippet in app/layout.tsx installs `window.posthog` (or its stub) in
+ * <head>, so calls here are queued and sent once the SDK loads.
+ */
+export function captureClientException(error: unknown, properties?: Record<string, unknown>): void {
+  if (typeof window === "undefined") return;
+  window.posthog?.captureException?.(error, properties);
+}
