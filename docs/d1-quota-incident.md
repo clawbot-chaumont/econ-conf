@@ -58,7 +58,11 @@ the exact JEL / institution / edition paths could fall back to a bare
   - down: `0002_listing_totals.down.sql`
 
 `scripts/phase2/build_slim_v2.py` now creates the same indexes and populates
-`paper_listing_totals` on every future rebuild.
+`paper_listing_totals` on every future rebuild. `0002` was applied to the live
+v2 database on Dec 15; `0001` (~73k index rows written) is shipped as a
+reversible migration and should be applied when the daily write budget is fresh
+(the runtime is already correct without it: the sort-table WITHOUT ROWID PKs
+cover the same order).
 
 ### Query rewrites — before / after EXPLAIN QUERY PLAN
 
@@ -147,6 +151,20 @@ Dynamic v2 listing fallback rows stay bounded by the covering index
 (limit + offset rows on the sort table + PK lookups on `paper_search`); the
 5.29M-row legacy OG count is reduced to ≤ ~1,018 indexed sort rows per OG card
 (cached PNG for 24h).
+
+### Live verification (after deploy)
+
+- Cold `GET /jel/g12-asset-pricing-trading-volume-bond-interest-rates/` → **200**,
+  title `JEL G12: Asset Pricing (1,813 papers) · Econ WIP`, no error shell.
+- Repeat request → Worker cache **HIT**, `x-edge-cache: HIT`,
+  `x-d1-rows-read: 0` (also on a cache-busted cold miss: `x-d1-rows-read: 0`).
+- OG card `GET /functions/v1/og-image?type=jel&id=G12` → **200** image/png.
+- Workers Logs now reported enabled (`observability.enabled=true`,
+  `logs.enabled=true`, `persist=true`) on `econ-conf-web`.
+- Migration `0002_listing_totals` was applied live (13,952 total rows). Migration
+  `0001_listing_covering_indexes` is shipped but not applied in the same daily
+  write window because it builds ~73k index rows; the WITHOUT ROWID PKs already
+  cover the listing queries until it is applied on a fresh budget day.
 
 ## Task 2 — listing page caching
 
