@@ -26,6 +26,8 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: faa0e6477b1406bc058013989246a2b2
+      NEXT_PUBLIC_POSTHOG_KEY: phc_wczZKdebw8PS6Zm5k7esorQsK7mduz3eXZWj7eJPccfe
+      NEXT_PUBLIC_POSTHOG_HOST: https://econwip.eu
     steps:
       - name: Checkout
         uses: actions/checkout@v4
