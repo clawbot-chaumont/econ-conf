@@ -10,6 +10,20 @@ export default defineConfig({
     name: "econ-conf-web",
     entrypoint: "worker-entry.ts",
     compatibilityDate: "2026-12-14",
+    // Workers Logs were disabled on econ-conf-web, leaving the D1 quota incident
+    // with no server-side diagnostics. Persist logs + invocation logs so the
+    // structured `d1_quota_exceeded` entries (error code + failing query name)
+    // from lib/db.ts are searchable in the dashboard.
+    observability: {
+      enabled: true,
+      headSamplingRate: 1,
+      logs: {
+        enabled: true,
+        headSamplingRate: 1,
+        invocationLogs: true,
+        persist: true,
+      },
+    },
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",

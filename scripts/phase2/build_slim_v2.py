@@ -80,6 +80,25 @@ CREATE TABLE paper_jel_sort (
   PRIMARY KEY (jel_code, year DESC, edition_id, title, paper_rowid)
 ) WITHOUT ROWID;
 
+-- Explicit covering indexes (same shape as the WITHOUT ROWID PKs) so plans
+-- report USING COVERING INDEX; migration 0001_listing_covering_indexes.sql.
+CREATE INDEX idx_paper_jel_sort_listing
+  ON paper_jel_sort (jel_code, year DESC, edition_id, title, paper_rowid);
+CREATE INDEX idx_paper_institution_sort_listing
+  ON paper_institution_sort (institution_slug, year DESC, edition_id, title, paper_rowid);
+CREATE INDEX idx_paper_edition_sort_listing
+  ON paper_edition_sort (edition_id, year DESC, title, paper_rowid);
+
+-- Precomputed listing totals (migration 0002_listing_totals.sql): removes
+-- COUNT(*) from the JEL / institution / edition listing request paths.
+CREATE TABLE paper_listing_totals (
+  scope TEXT NOT NULL,
+  key TEXT NOT NULL,
+  year INTEGER NOT NULL,
+  n INTEGER NOT NULL,
+  PRIMARY KEY (scope, key, year)
+) WITHOUT ROWID;
+
 CREATE VIRTUAL TABLE paper_fts USING fts5(
   search_text,
   content='paper_search',
@@ -233,6 +252,22 @@ def main() -> int:
             if r["paper_id"] in jel_by_paper
         ],
     )
+
+    # ---- precomputed listing totals ------------------------------------
+    for scope, table, key_col, has_year in (
+        ("jel", "paper_jel_sort", "jel_code", True),
+        ("institution", "paper_institution_sort", "institution_slug", True),
+        ("edition", "paper_edition_sort", "edition_id", True),
+    ):
+        out.execute(
+            f"insert or replace into paper_listing_totals (scope, key, year, n) "
+            f"select '{scope}', {key_col}, -9999, count(*) from {table} group by {key_col}"
+        )
+        if has_year:
+            out.execute(
+                f"insert or replace into paper_listing_totals (scope, key, year, n) "
+                f"select '{scope}', {key_col}, year, count(*) from {table} group by {key_col}, year"
+            )
     out.commit()
 
     # ---- write-count report --------------------------------------------

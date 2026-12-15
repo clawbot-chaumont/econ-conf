@@ -19,6 +19,11 @@ export default function GlobalError({
     captureClientException(error, { source: "app/global-error.tsx" });
   }, [error]);
 
+  const quota =
+    error.name === "D1QuotaError" ||
+    /D1_QUOTA_(READ|WRITE)/.test(error.message) ||
+    /exceeded D1'?s free tier daily row (read|write) limit/i.test(error.message);
+
   return (
     <html lang="en">
       <body className="flex min-h-screen items-center justify-center bg-[#faf9f6] px-4 font-sans text-[#1a1a1a] antialiased">
@@ -28,8 +33,9 @@ export default function GlobalError({
           </p>
           <h1 className="font-serif text-3xl">This page could not be loaded</h1>
           <p className="text-sm text-[#6b6b6b]">
-            An unexpected error occurred. Retry in a moment; if it persists, the deployment may be
-            missing its configuration.
+            {quota
+              ? "Daily database limit reached — back at 00:00 UTC."
+              : "An unexpected error occurred. Retry in a moment; if it persists, the deployment may be missing its configuration."}
           </p>
           {error.digest ? (
             <p className="font-mono text-xs text-[#6b6b6b]">Reference: {error.digest}</p>

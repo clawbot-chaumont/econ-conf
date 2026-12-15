@@ -25,6 +25,10 @@ export default defineConfig({
 				name: "econ-conf-corpus",
 				id: "eaef7d7b-98f9-4a80-ba57-8419d744450f",
 			}),
+			DB_CORPUS_V2: bindings.d1({
+				name: "econ-conf-corpus-v2",
+				id: "5e74f9d3-bf52-48ba-a1e2-062c31537d4c",
+			}),
 		},
 	},
 });

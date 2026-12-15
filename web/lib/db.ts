@@ -39,6 +39,95 @@ export class SupabaseTimeoutError extends Error {
   }
 }
 
+export type D1QuotaKind = "read" | "write";
+
+/**
+ * Raised when D1 rejects a statement because the account has exhausted the
+ * free-tier daily row-read or row-write allowance. The message is a stable,
+ * non-sensitive sentinel (`D1_QUOTA_READ` / `D1_QUOTA_WRITE`) so the error
+ * boundary can render an accurate user-facing message without ever echoing
+ * Cloudflare's raw error text. Server logs carry the raw code + query name.
+ */
+export class D1QuotaError extends Error {
+  readonly kind: D1QuotaKind;
+  readonly query?: string;
+  readonly rawCode?: string | null;
+
+  constructor(kind: D1QuotaKind, query?: string, rawCode?: string | null, cause?: unknown) {
+    super(`D1_QUOTA_${kind.toUpperCase()}${query ? ` (${query})` : ""}`);
+    this.name = "D1QuotaError";
+    this.kind = kind;
+    this.query = query;
+    this.rawCode = rawCode ?? null;
+    (this as Error & { cause?: unknown }).cause = cause;
+  }
+}
+
+function errorChain(err: unknown): { text: string; code: string | null } {
+  const parts: string[] = [];
+  let code: string | null = null;
+  let current: unknown = err;
+  for (let depth = 0; depth < 5 && current != null; depth += 1) {
+    if (typeof current === "string") {
+      parts.push(current);
+      break;
+    }
+    if (typeof current === "object") {
+      const obj = current as { message?: unknown; name?: unknown; code?: unknown; cause?: unknown; error?: unknown };
+      if (typeof obj.message === "string") parts.push(obj.message);
+      else if (typeof obj.name === "string") parts.push(obj.name);
+      if (code === null && (typeof obj.code === "string" || typeof obj.code === "number")) {
+        code = String(obj.code);
+      }
+      current = obj.cause ?? obj.error ?? null;
+    } else {
+      parts.push(String(current));
+      break;
+    }
+  }
+  return { text: parts.join(" | "), code };
+}
+
+/** Detect both D1 free-tier quota error variants (row reads and row writes). */
+export function detectD1Quota(err: unknown): { kind: D1QuotaKind; rawCode: string | null; message: string } | null {
+  const { text, code } = errorChain(err);
+  const message = text || (typeof err === "string" ? err : "");
+  if (!message) return null;
+  // Cloudflare wording: "Your account has exceeded D1's free tier daily row
+  // read limit." / "… daily row write limit." Also accept the shorter variants
+  // surfaced through D1 bindings / http errors.
+  const read = /daily\s+row\s+read\s+limit|row\s+read\s+limit|rows?\s+read.*(exceed|limit)|exceed(?:ed|s)?.{0,40}row\s+read/i.test(message);
+  const write = /daily\s+row\s+write\s+limit|row\s+write\s+limit|rows?\s+written.*(exceed|limit)|exceed(?:ed|s)?.{0,40}row\s+write/i.test(message);
+  if (read) return { kind: "read", rawCode: code, message };
+  if (write) return { kind: "write", rawCode: code, message };
+  return null;
+}
+
+/** Turn any D1 quota failure into the sanitized error, preserving the raw one as cause. */
+export function asD1QuotaError(err: unknown, query?: string): D1QuotaError | null {
+  if (err instanceof D1QuotaError) return err;
+  const quota = detectD1Quota(err);
+  if (!quota) return null;
+  return new D1QuotaError(quota.kind, query, quota.rawCode, err);
+}
+
+/**
+ * Structured server log for a D1 quota incident. Workers Logs captures this;
+ * the query name (RPC name or SQL label) and error code make the next incident
+ * diagnosable without exposing anything to the browser.
+ */
+export function logD1Quota(error: D1QuotaError, rawMessage?: string): void {
+  const cause = (error as Error & { cause?: unknown }).cause;
+  const payload = {
+    event: "d1_quota_exceeded",
+    classification: `D1_QUOTA_${error.kind.toUpperCase()}`,
+    errorCode: error.rawCode ?? "D1_QUOTA",
+    query: error.query ?? "unknown",
+    raw: rawMessage ?? (cause instanceof Error ? cause.message : undefined),
+  };
+  console.error(JSON.stringify(payload));
+}
+
 function isTimeout(error: DbError): boolean {
   // PostgREST surfaces an aborted fetch as a fetch/abort error with no SQL code;
   // statements cancelled server-side come back as 57014.

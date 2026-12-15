@@ -2,6 +2,7 @@ import "server-only";
 import { env } from "cloudflare:workers";
 import { callRpc } from "../../../shared/d1/functions/index";
 import { getPaperAuthorsDetailV2, searchPapersV2 } from "../../../shared/d1/functions/v2";
+import { D1QuotaError, asD1QuotaError, logD1Quota } from "@/lib/db";
 import { instrumentForDiag } from "@/lib/diag";
 import {
   getTable,
@@ -44,6 +45,58 @@ type D1Like = {
   batch?(stmts: unknown[]): Promise<unknown>;
 };
 
+/**
+ * Wrap D1 statements so any quota failure is classified (row-read or
+ * row-write), logged with the failing SQL label, and rethrown as a sanitized
+ * D1QuotaError instead of leaking Cloudflare's raw message to the page.
+ */
+function guardStmt(stmt: D1Stmt, queryLabel: string): D1Stmt {
+  const fail = (err: unknown): never => {
+    const quota = asD1QuotaError(err, queryLabel);
+    if (quota) {
+      logD1Quota(quota, err instanceof Error ? err.message : String(err));
+      throw quota;
+    }
+    throw err;
+  };
+  return {
+    bind(...values: unknown[]): D1Stmt {
+      return guardStmt(stmt.bind(...values), queryLabel);
+    },
+    async all<T = Record<string, any>>(): Promise<{ results: T[] }> {
+      try {
+        return await stmt.all<T>();
+      } catch (err) {
+        return fail(err);
+      }
+    },
+    async first<T = Record<string, any>>(): Promise<T | null> {
+      try {
+        return await stmt.first<T>();
+      } catch (err) {
+        return fail(err);
+      }
+    },
+    async run(): Promise<unknown> {
+      try {
+        return await stmt.run();
+      } catch (err) {
+        return fail(err);
+      }
+    },
+  };
+}
+
+function guardBinding(db: D1Like, label: string): D1Like {
+  return {
+    prepare(sql: string): D1Stmt {
+      const short = sql.replace(/\s+/g, " ").trim().slice(0, 160);
+      return guardStmt(db.prepare(sql), `${label}: ${short}`);
+    },
+    ...(db.batch ? { batch: (stmts: unknown[]) => db.batch!(stmts) } : {}),
+  };
+}
+
 function envRecord(): Record<string, unknown> {
   return env as unknown as Record<string, unknown>;
 }
@@ -53,7 +106,7 @@ function dbV2(): D1Like {
   const e = envRecord();
   const binding = e.DB_CORPUS as D1Like | undefined;
   if (!binding) throw new Error("D1 backend: DB_CORPUS binding is missing on this Worker");
-  return instrumentForDiag(binding, e.D1_DIAGNOSTICS === "1");
+  return instrumentForDiag(guardBinding(binding, "DB_CORPUS"), e.D1_DIAGNOSTICS === "1");
 }
 
 /** Legacy full corpus DB: only a fallback for rare un-precomputed RPC shapes. */
@@ -61,10 +114,19 @@ function dbLegacy(): D1Like {
   const e = envRecord();
   const binding = (e.DB_CORPUS_LEGACY ?? e.DB_CORPUS) as D1Like | undefined;
   if (!binding) throw new Error("D1 backend: DB_CORPUS_LEGACY binding is missing on this Worker");
-  return binding;
+  return guardBinding(binding, "DB_CORPUS_LEGACY");
 }
 
-function repoError(err: unknown): RepoError {
+function repoError(err: unknown, query?: string): RepoError {
+  const quota = asD1QuotaError(err, query);
+  if (quota) {
+    const named = query
+      ? new D1QuotaError(quota.kind, query, quota.rawCode, (quota as Error & { cause?: unknown }).cause)
+      : quota;
+    logD1Quota(named, err instanceof Error ? err.message : String(err));
+    // Sanitized sentinel only: the raw D1 message stays in server logs.
+    return { message: `D1_QUOTA_${named.kind.toUpperCase()}`, code: `D1_QUOTA_${named.kind.toUpperCase()}` };
+  }
   return { message: err instanceof Error ? err.message : String(err), code: "D1_ERROR" };
 }
 
@@ -204,7 +266,7 @@ export class D1Repository implements DataRepository {
       const data = (await callRpc(dbLegacy() as never, name, effective)) as T;
       return { data: data ?? null, error: null };
     } catch (err) {
-      return { data: null, error: repoError(err) };
+      return { data: null, error: repoError(err, name) };
     }
   }
 

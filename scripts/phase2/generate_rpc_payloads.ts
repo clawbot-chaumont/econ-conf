@@ -120,6 +120,16 @@ async function main() {
     if (row.level === "level1" && row.code) jelCodes.add(row.code);
     if (row.level === "level2" && row.level2) jelCodes.add(row.level2);
   }
+  // Deep (3-char) leaf codes are reachable via `/jel/<code-slug>` even though the
+  // global baseline only carries level-1/level-2 rows. Include the full taxonomy
+  // and every JEL code present in the corpus so their pages hit static payloads
+  // (0 D1 reads) instead of falling back to legacy full scans.
+  for (const row of all("select code from mv_jel_descriptions order by code")) {
+    if (row.code) jelCodes.add(String(row.code).toUpperCase());
+  }
+  for (const row of all("select distinct code from mv_current_paper_jel where code is not null")) {
+    if (row.code) jelCodes.add(String(row.code).toUpperCase());
+  }
   const codes = [...jelCodes].sort();
 
   const progress = (label: string, n: number) => console.log(`[rpc] ${label}: ${n}`);

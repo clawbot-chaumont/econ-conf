@@ -11,6 +11,7 @@
  */
 import { ImageResponse } from "workers-og";
 import { callRpc, callRpcMeasured } from "../../../shared/d1/functions/index";
+import { getPaperAuthorsDetailV2, searchPapersV2 } from "../../../shared/d1/functions/v2";
 import {
   bumpRateLimit,
   claimAlertLog,
@@ -27,6 +28,7 @@ import {
 
 interface Env {
   DB_CORPUS: D1Database;
+  DB_CORPUS_V2?: D1Database;
   SUPABASE_URL?: string;
   SUPABASE_SERVICE_ROLE_KEY?: string;
   PUBLIC_SITE_URL?: string;
@@ -609,9 +611,30 @@ async function buildOgCard(env: Env, type: string, id: string): Promise<Card | n
       };
     }
     if (type === "jel") {
-      const rows = await callRpc(env.DB_CORPUS as never, "search_papers", { p_jel_codes: [id], p_limit: 1 }) as any[];
-      if (!rows?.length) return null;
-      return { kicker: `JEL ${id}`, title: `Economics papers in ${id}`, stats: [`${rows[0].total ?? rows.length} papers`, "Explore conferences, authors and institutions"], accent: "#0f766e" };
+      const code = String(id).trim().toUpperCase();
+      if (!code) return null;
+      // Use the slim v2 covering sort index for the count (previously this went
+      // through the legacy search_papers COUNT which scanned ~5M rows per OG
+      // card). Fall back to the legacy indexed JEL table if v2 is unavailable.
+      let n = 0;
+      if (env.DB_CORPUS_V2) {
+        const v2 = env.DB_CORPUS_V2;
+        if (code.length <= 2) {
+          const upper = code.length === 1 ? String.fromCharCode(code.charCodeAt(0) + 1) : `${code[0]}${String.fromCharCode(code.charCodeAt(1) + 1)}`;
+          const row = await v2.prepare("SELECT COUNT(*) AS n FROM paper_jel_sort WHERE jel_code >= ? AND jel_code < ?").bind(code, upper).first<{ n: number }>();
+          n = Number(row?.n ?? 0);
+        } else {
+          const row = await v2.prepare("SELECT COUNT(*) AS n FROM paper_jel_sort WHERE jel_code = ?").bind(code).first<{ n: number }>();
+          n = Number(row?.n ?? 0);
+        }
+      } else {
+        const row = code.length === 3
+          ? await env.DB_CORPUS.prepare("SELECT COUNT(*) AS n FROM mv_current_paper_jel WHERE code = ?").bind(code).first<{ n: number }>()
+          : await env.DB_CORPUS.prepare("SELECT COUNT(*) AS n FROM mv_current_paper_jel WHERE code LIKE ?").bind(`${code}%`).first<{ n: number }>();
+        n = Number(row?.n ?? 0);
+      }
+      if (!n) return null;
+      return { kicker: `JEL ${code}`, title: `Economics papers in ${code}`, stats: [`${n} papers`, "Explore conferences, authors and institutions"], accent: "#0f766e" };
     }
     return null;
   } catch (err) {
@@ -713,10 +736,19 @@ async function route(req: Request, env: Env, ctx: Ctx): Promise<Response> {
   }
   // Server-side service endpoints (used by econ-conf-web via service binding / internal calls).
   if (path === "/v1/rpc" && req.method === "POST") {
-    // Optional internal read endpoint for future service-binding calls.
+    // Optional internal read endpoint for service-binding calls. Paper-listing
+    // RPCs use the slim v2 database so they never trigger legacy full scans.
     try {
       const body = await req.json() as { name?: string; args?: Record<string, any> };
       if (!body.name) return json(env, { error: "missing_name" }, 400);
+      if (env.DB_CORPUS_V2 && (body.name === "search_papers" || body.name === "get_edition_papers" || body.name === "get_paper_authors_detail")) {
+        const v2 = env.DB_CORPUS_V2 as never;
+        const args = body.args ?? {};
+        const data = body.name === "get_paper_authors_detail"
+          ? await getPaperAuthorsDetailV2(v2, args)
+          : await searchPapersV2(v2, args);
+        return json(env, { data });
+      }
       if (url.searchParams.get("measure") === "1") {
         const measured = await callRpcMeasured(env.DB_CORPUS as never, body.name, body.args ?? {});
         return json(env, measured, 200, null, { "Cache-Control": "no-store" });
@@ -740,6 +772,11 @@ export default {
     }
   },
   async scheduled(_event: ScheduledEvent, env: Env, _ctx: Ctx): Promise<void> {
+    // Nightly cron = deadline reminders only. It reads the corpus and writes
+    // alert_logs to Supabase; it intentionally performs ZERO D1 corpus writes,
+    // so it can never consume the 100k/day D1 row-write allowance. (The large
+    // Dec 14 legacy write count was the one-off initial seed load, run manually
+    // through the budget-gated scripts under scripts/phase2, not this cron.)
     try {
       const result = await runDeadlineReminders(env);
       console.info("deadline reminders cron", JSON.stringify(result));

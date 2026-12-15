@@ -24,6 +24,15 @@ export default function Error({
     captureClientException(error, { source: "app/error.tsx" });
   }, [error]);
 
+  // D1's free-tier daily row-read / row-write allowance is exhausted. This is
+  // not a missing credential or a transient glitch; it resets at 00:00 UTC.
+  // Server logs carry the raw D1 error code and failing query name; the browser
+  // only ever sees this safe message (never Cloudflare's raw error string).
+  const quota =
+    error.name === "D1QuotaError" ||
+    /D1_QUOTA_(READ|WRITE)/.test(error.message) ||
+    /exceeded D1'?s free tier daily row (read|write) limit/i.test(error.message);
+
   // A read that aborted against its request budget (Supabase overloaded) is a
   // transient load signal, not a broken deployment — say so, and make clear a
   // retry is likely to succeed once the burst passes.
@@ -38,9 +47,11 @@ export default function Error({
       </p>
       <h1 className="font-serif text-3xl text-ink">This page could not be loaded</h1>
       <p className="text-sm text-muted">
-        {timedOut
-          ? "The database is under heavy load right now and the request timed out. This is usually brief; retry in a moment."
-          : "A data request failed. This is usually temporary; retry in a moment. If it persists, the deployment may be missing its database credentials."}
+        {quota
+          ? "Daily database limit reached — back at 00:00 UTC."
+          : timedOut
+            ? "The database is under heavy load right now and the request timed out. This is usually brief; retry in a moment."
+            : "A data request failed. This is usually temporary; retry in a moment. If it persists, the deployment may be missing its database credentials."}
       </p>
       {error.digest ? (
         <p className="font-mono text-xs text-muted">Reference: {error.digest}</p>
