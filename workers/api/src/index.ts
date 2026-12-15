@@ -11,10 +11,24 @@
  */
 import { ImageResponse } from "workers-og";
 import { callRpc, callRpcMeasured } from "../../../shared/d1/functions/index";
+import {
+  bumpRateLimit,
+  claimAlertLog,
+  deleteAlertLogs,
+  findSubscriberByAnyToken,
+  findSubscriberByEmail,
+  findSubscriberByManageToken,
+  findSubscriberByToken,
+  insertCorrectionRequest,
+  insertSubscriber,
+  listConfirmedSubscribers,
+  updateSubscriber,
+} from "./supabaseAlerts";
 
 interface Env {
-  DB_ALERTS: D1Database;
   DB_CORPUS: D1Database;
+  SUPABASE_URL?: string;
+  SUPABASE_SERVICE_ROLE_KEY?: string;
   PUBLIC_SITE_URL?: string;
   ALLOWED_ORIGINS?: string;
   DEV_EMAIL_MODE?: string;
@@ -175,17 +189,13 @@ function escapeHtml(value: string): string {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 }
 
-// ── D1 alerts helpers ───────────────────────────────────────────────────────
+// ── Alerts helpers (Supabase PostgREST) ─────────────────────────────────────
 async function allowRequest(env: Env, key: string, limit: number): Promise<boolean> {
   const windowStart = new Date(Math.floor(Date.now() / 60_000) * 60_000).toISOString();
   const bucket = `${key}:${windowStart}`;
   try {
-    const row = await env.DB_ALERTS.prepare(
-      `INSERT INTO rate_limits (bucket, window_start, count) VALUES (?, ?, 1)
-       ON CONFLICT(bucket, window_start) DO UPDATE SET count = count + 1
-       RETURNING count`,
-    ).bind(bucket, windowStart).first<{ count: number }>();
-    return row ? Number(row.count) <= limit : true;
+    const count = await bumpRateLimit(env, bucket, windowStart);
+    return count === null ? true : count <= limit;
   } catch {
     return true; // fail open like the original limiter
   }
@@ -193,23 +203,38 @@ async function allowRequest(env: Env, key: string, limit: number): Promise<boole
 async function validInstitutionIds(env: Env, ids: string[]): Promise<string[]> {
   if (!ids.length) return [];
   const ph = ids.map(() => "?").join(", ");
-  const { results } = await env.DB_CORPUS.prepare(`SELECT institution_id FROM institution WHERE institution_id IN (${ph})`).bind(...ids).all<{ institution_id: string }>();
-  const known = new Set((results ?? []).map((r) => r.institution_id));
-  return ids.filter((id) => known.has(id));
+  try {
+    const { results } = await env.DB_CORPUS.prepare(`SELECT institution_id FROM institution WHERE institution_id IN (${ph})`).bind(...ids).all<{ institution_id: string }>();
+    const known = new Set((results ?? []).map((r) => r.institution_id));
+    return ids.filter((id) => known.has(id));
+  } catch (err) {
+    // Keep signup working even when the corpus D1 is unavailable/quota-limited.
+    console.error("institution validation failed; accepting submitted ids", err);
+    return ids;
+  }
 }
 async function institutionNames(env: Env, ids: string[]): Promise<string[]> {
   if (!ids.length) return [];
   const ph = ids.map(() => "?").join(", ");
-  const { results } = await env.DB_CORPUS.prepare(`SELECT canonical_name FROM institution WHERE institution_id IN (${ph})`).bind(...ids).all<{ canonical_name: string }>();
-  const map = new Map((results ?? []).map((r) => [r.canonical_name, r.canonical_name]));
-  return (results ?? []).map((r) => r.canonical_name);
+  try {
+    const { results } = await env.DB_CORPUS.prepare(`SELECT canonical_name FROM institution WHERE institution_id IN (${ph})`).bind(...ids).all<{ canonical_name: string }>();
+    return (results ?? []).map((r) => r.canonical_name);
+  } catch (err) {
+    console.error("institution name lookup failed", err);
+    return [];
+  }
 }
 async function institutionDetails(env: Env, ids: string[]): Promise<{ id: string; name: string }[]> {
   if (!ids.length) return [];
   const ph = ids.map(() => "?").join(", ");
-  const { results } = await env.DB_CORPUS.prepare(`SELECT institution_id, canonical_name FROM institution WHERE institution_id IN (${ph})`).bind(...ids).all<{ institution_id: string; canonical_name: string }>();
-  const byId = new Map((results ?? []).map((r) => [r.institution_id, r.canonical_name]));
-  return ids.map((id) => ({ id, name: byId.get(id) ?? id }));
+  try {
+    const { results } = await env.DB_CORPUS.prepare(`SELECT institution_id, canonical_name FROM institution WHERE institution_id IN (${ph})`).bind(...ids).all<{ institution_id: string; canonical_name: string }>();
+    const byId = new Map((results ?? []).map((r) => [r.institution_id, r.canonical_name]));
+    return ids.map((id) => ({ id, name: byId.get(id) ?? id }));
+  } catch (err) {
+    console.error("institution details lookup failed", err);
+    return ids.map((id) => ({ id, name: id }));
+  }
 }
 
 // ── alerts functions ────────────────────────────────────────────────────────
@@ -235,21 +260,34 @@ async function subscribeAlert(env: Env, req: Request): Promise<Response> {
   if (!jelLetters.length && !institutionIds.length) return json(env, { error: "no_selection" }, 400, origin);
   const token = randomToken("rg_");
   const expires = new Date(Date.now() + 30 * 86400000).toISOString();
-  const existing = await env.DB_ALERTS.prepare("SELECT id, status, manage_token FROM subscribers WHERE lower(email) = lower(?)").bind(email).first<{ id: string; status: string; manage_token: string | null }>();
+  const existing = await findSubscriberByEmail(env, email);
   let manageToken: string;
   if (existing) {
     manageToken = existing.manage_token ?? randomToken("mg_");
-    await env.DB_ALERTS.prepare(
-      `UPDATE subscribers SET status = ?, token = ?, token_expires_at = ?, jel_letters = ?, institution_ids = ?,
-         source_page = ?, manage_token = ?, unsubscribed_at = NULL WHERE id = ?`,
-    ).bind(existing.status === "confirmed" ? "confirmed" : "pending", token, expires, JSON.stringify(jelLetters), JSON.stringify(institutionIds), sourcePage, manageToken, existing.id).run();
+    await updateSubscriber(env, existing.id, {
+      status: existing.status === "confirmed" ? "confirmed" : "pending",
+      token,
+      token_expires_at: expires,
+      jel_letters: jelLetters,
+      institution_ids: institutionIds,
+      source_page: sourcePage,
+      manage_token: manageToken,
+      unsubscribed_at: null,
+    });
   } else {
     manageToken = randomToken("mg_");
     const id = crypto.randomUUID();
-    await env.DB_ALERTS.prepare(
-      `INSERT INTO subscribers (id, email, status, token, token_expires_at, institution_ids, jel_letters, manage_token, source_page)
-       VALUES (?, ?, 'pending', ?, ?, ?, ?, ?, ?)`,
-    ).bind(id, email, token, expires, JSON.stringify(institutionIds), JSON.stringify(jelLetters), manageToken, sourcePage).run();
+    await insertSubscriber(env, {
+      id,
+      email,
+      status: "pending",
+      token,
+      token_expires_at: expires,
+      institution_ids: institutionIds,
+      jel_letters: jelLetters,
+      manage_token: manageToken,
+      source_page: sourcePage,
+    });
   }
   const base = apiBase(req, env);
   const confirmUrl = `${base}/functions/v1/manage-alert?action=confirm&token=${encodeURIComponent(token)}`;
@@ -296,9 +334,7 @@ async function alertsPreferences(env: Env, req: Request): Promise<Response> {
   const ip = clientIp(req);
   const [tokenOk, ipOk] = await Promise.all([allowRequest(env, `prefs:token:${token}`, 30), allowRequest(env, `prefs:ip:${ip}`, 60)]);
   if (!tokenOk || !ipOk) return json(env, { error: "rate_limited", retry_after: 60 }, 429, origin);
-  const sub = await env.DB_ALERTS.prepare(
-    "SELECT id, email, status, jel_letters, institution_ids, unsubscribed_at FROM subscribers WHERE manage_token = ?",
-  ).bind(token).first<Record<string, any>>();
+  const sub = await findSubscriberByManageToken(env, token);
   if (!sub) return json(env, { error: "invalid_token" }, 404, origin);
   const rowInst = parseList(sub.institution_ids);
   const rowJel = parseList(sub.jel_letters);
@@ -314,17 +350,14 @@ async function alertsPreferences(env: Env, req: Request): Promise<Response> {
   }
   if (body.unsubscribe) {
     const now = new Date().toISOString();
-    const r = await env.DB_ALERTS.prepare("UPDATE subscribers SET status = 'unsubscribed', unsubscribed_at = ? WHERE id = ?").bind(now, sub.id).run();
-    if (!r.success) return json(env, { error: "update_failed" }, 500, origin);
+    await updateSubscriber(env, sub.id, { status: "unsubscribed", unsubscribed_at: now });
     return json(env, { ok: true, unsubscribed: true }, 200, origin);
   }
   const jel = letterList(body.jel_letters).slice(0, 1);
   const requested = idList(body.institution_ids).slice(0, 1);
   const institutionIds = (await validInstitutionIds(env, requested)).slice(0, 1);
   if (!jel.length && !institutionIds.length) return json(env, { error: "no_selection" }, 400, origin);
-  const r = await env.DB_ALERTS.prepare("UPDATE subscribers SET jel_letters = ?, institution_ids = ? WHERE id = ?")
-    .bind(JSON.stringify(jel), JSON.stringify(institutionIds), sub.id).run();
-  if (!r.success) return json(env, { error: "update_failed" }, 500, origin);
+  await updateSubscriber(env, sub.id, { jel_letters: jel, institution_ids: institutionIds });
   return json(env, snapshot(await institutionDetails(env, institutionIds), jel), 200, origin);
 }
 
@@ -340,24 +373,24 @@ async function manageAlert(env: Env, req: Request): Promise<Response> {
   );
   if (!token) return errPage("Missing token");
   if (action !== "confirm" && action !== "unsubscribe") return errPage("Unknown action");
-  let sub: Record<string, any> | null = null;
-  if (action === "confirm") {
-    sub = await env.DB_ALERTS.prepare("SELECT id, email, status, manage_token FROM subscribers WHERE token = ?").bind(token).first<Record<string, any>>();
-  } else {
-    sub = await env.DB_ALERTS.prepare("SELECT id, email, status, manage_token FROM subscribers WHERE manage_token = ? OR token = ?").bind(token, token).first<Record<string, any>>();
-  }
+  const sub = action === "confirm"
+    ? await findSubscriberByToken(env, token)
+    : await findSubscriberByAnyToken(env, token);
   if (!sub) return errPage("This link is invalid or has expired");
   if (action === "unsubscribe") {
     const now = new Date().toISOString();
-    await env.DB_ALERTS.prepare("UPDATE subscribers SET status = 'unsubscribed', unsubscribed_at = ? WHERE id = ?").bind(now, sub.id).run();
+    await updateSubscriber(env, sub.id, { status: "unsubscribed", unsubscribed_at: now });
     const target = `${site}/unsubscribed`;
     return new Response(null, { status: 302, headers: { ...corsHeaders(env, origin), Location: target } });
   }
-  const manageToken = (sub.manage_token as string | null) ?? `mg_${crypto.randomUUID().replaceAll("-", "")}`;
+  const manageToken = sub.manage_token ?? `mg_${crypto.randomUUID().replaceAll("-", "")}`;
   const wasConfirmed = sub.status === "confirmed";
-  await env.DB_ALERTS.prepare(
-    "UPDATE subscribers SET status = 'confirmed', confirmed_at = ?, unsubscribed_at = NULL, manage_token = ? WHERE id = ?",
-  ).bind(new Date().toISOString(), manageToken, sub.id).run();
+  await updateSubscriber(env, sub.id, {
+    status: "confirmed",
+    confirmed_at: new Date().toISOString(),
+    unsubscribed_at: null,
+    manage_token: manageToken,
+  });
   if (!wasConfirmed) {
     const unsubUrl = `${apiBase(req, env)}/functions/v1/manage-alert?action=unsubscribe&token=${encodeURIComponent(token)}`;
     const prefsUrl = `${site}/alerts?token=${encodeURIComponent(manageToken)}`;
@@ -404,9 +437,13 @@ async function submitCorrection(env: Env, req: Request): Promise<Response> {
   const [ipOk, emailOk] = await Promise.all([allowRequest(env, `correction:ip:${ip}`, 3), allowRequest(env, `correction:email:${email}`, 2)]);
   if (!ipOk || !emailOk) return json(env, { error: "rate_limited", retry_after: 60 }, 429, origin);
   const id = crypto.randomUUID();
-  await env.DB_ALERTS.prepare(
-    "INSERT INTO correction_requests (id, type, entity_ref, requester_email, message) VALUES (?, ?, ?, ?, ?)",
-  ).bind(id, type, entityRef, email, message).run();
+  await insertCorrectionRequest(env, {
+    id,
+    type,
+    entity_ref: entityRef,
+    requester_email: email,
+    message,
+  });
   const admin = env.ADMIN_EMAIL;
   const site = publicSiteUrl(env);
   if (admin) {
@@ -439,9 +476,7 @@ async function runDeadlineReminders(env: Env): Promise<Record<string, any>> {
   const { results: editions } = await env.DB_CORPUS.prepare(
     "SELECT edition_id, series_id, year, city, country, cfp_deadline, start_date FROM edition WHERE cfp_deadline = ? AND status <> 'gone'",
   ).bind(target).all<Record<string, any>>();
-  const { results: subscribers } = await env.DB_ALERTS.prepare(
-    "SELECT id, email, token, manage_token, institution_ids, jel_letters FROM subscribers WHERE status = 'confirmed' LIMIT 50000",
-  ).all<Record<string, any>>();
+  const subscribers = await listConfirmedSubscribers(env);
   if (!editions?.length || !subscribers?.length) return { ok: true, target, editions: editions?.length ?? 0, sent: 0 };
   const { results: seriesRows } = await env.DB_CORPUS.prepare("SELECT series_id, name, short_name FROM series").all<Record<string, any>>();
   const seriesMap = new Map((seriesRows ?? []).map((s) => [s.series_id, s]));
@@ -468,10 +503,11 @@ async function runDeadlineReminders(env: Env): Promise<Record<string, any>> {
   for (let i = 0; i < emails.length; i += 1) {
     const { recipient, edition } = emails[i];
     try {
-      const row = await env.DB_ALERTS.prepare(
-        `INSERT INTO alert_logs (subscriber_id, conference_id, cycle_year) VALUES (?, ?, ?)
-         ON CONFLICT(subscriber_id, conference_id, cycle_year) DO NOTHING RETURNING id`,
-      ).bind(recipient.id, edition.series_id, edition.year).first<{ id: number }>();
+      const row = await claimAlertLog(env, {
+        subscriber_id: recipient.id,
+        conference_id: edition.series_id,
+        cycle_year: edition.year,
+      });
       if (row) claimed.push({ id: row.id, index: i });
     } catch { /* ignore */ }
   }
@@ -498,7 +534,7 @@ async function runDeadlineReminders(env: Env): Promise<Record<string, any>> {
   } catch (err) {
     console.error("batch send failed; releasing claims", err);
     const ids = claimed.map((c) => c.id);
-    if (ids.length) await env.DB_ALERTS.prepare(`DELETE FROM alert_logs WHERE id IN (${ids.map(() => "?").join(", ")})`).bind(...ids).run();
+    if (ids.length) await deleteAlertLogs(env, ids).catch(() => undefined);
     return { error: "email_failed" };
   }
   return { ok: true, target, editions: editions.length, matched: emails.length, sent: claimed.length, skipped_duplicates: emails.length - claimed.length };
@@ -700,7 +736,7 @@ export default {
       return await route(req, env, ctx);
     } catch (err) {
       console.error("econ-conf-api error", err);
-      return json(env, { error: "internal_error" }, 500);
+      return json(env, { error: "internal_error" }, 500, req.headers.get("Origin"));
     }
   },
   async scheduled(_event: ScheduledEvent, env: Env, _ctx: Ctx): Promise<void> {

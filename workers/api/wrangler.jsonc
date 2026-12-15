@@ -10,16 +10,12 @@
       "binding": "DB_CORPUS",
       "database_name": "econ-conf-corpus",
       "database_id": "eaef7d7b-98f9-4a80-ba57-8419d744450f"
-    },
-    {
-      "binding": "DB_ALERTS",
-      "database_name": "econ-conf-alerts",
-      "database_id": "c20663c0-1aad-437b-b549-7cabdef66a32"
     }
   ],
   "vars": {
     "PUBLIC_SITE_URL": "https://www.econwip.eu",
-    "ALLOWED_ORIGINS": "https://www.econwip.eu,https://econwip.eu,https://econ-conf-web.economicsconferences-app.workers.dev"
+    "ALLOWED_ORIGINS": "https://www.econwip.eu,https://econwip.eu,https://econ-conf-web.economicsconferences-app.workers.dev",
+    "SUPABASE_URL": "https://pqumpgxxspnevkpgjlvi.supabase.co"
   },
   "triggers": {
     "crons": ["0 6 * * *"]

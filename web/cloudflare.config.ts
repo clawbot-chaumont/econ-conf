@@ -24,9 +24,9 @@ export default defineConfig({
       // Service binding to the API Worker (avoids same-zone Worker-to-Worker
       // fetch restrictions; used by /api/alerts/* proxies).
       API: bindings.worker({ worker: "econ-conf-api" }),
-      // Cloudflare D1 corpus read replica (serving data only; user/alert
-      // tables live in the separate DB_ALERTS database on econ-conf-api).
-      // Slim v2 corpus DB (blue-green target): paper search/sort/FTS only.
+      // Cloudflare D1 corpus read replica (serving data only; subscriber and
+      // alert tables live in Supabase project pqumpgxxspnevkpgjlvi, accessed by
+      // econ-conf-api). Slim v2 corpus DB: paper search/sort/FTS only.
       DB_CORPUS: bindings.d1({ id: "5e74f9d3-bf52-48ba-a1e2-062c31537d4c" }),
       // Legacy full corpus DB: only for rare un-precomputed RPC fallback.
       DB_CORPUS_LEGACY: bindings.d1({ id: "eaef7d7b-98f9-4a80-ba57-8419d744450f" }),
