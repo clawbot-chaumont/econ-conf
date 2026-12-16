@@ -2,7 +2,7 @@
  * Canonical site origin, without a trailing slash.
  *
  * Resolution order:
- *   1. `NEXT_PUBLIC_SITE_URL` — explicit production domain (e.g. https://www.econwip.eu).
+ *   1. `NEXT_PUBLIC_SITE_URL` — explicit production domain (https://econwip.eu).
  *      Declared on the Worker in `cloudflare.config.ts` and inlined at build time.
  *   2. `http://localhost:3000` — local dev only.
  *

@@ -18,8 +18,8 @@ export default defineConfig({
 			}),
 		],
 		env: {
-			PUBLIC_SITE_URL: bindings.text("https://www.econwip.eu"),
-			ALLOWED_ORIGINS: bindings.text("https://www.econwip.eu,https://econwip.eu,https://econ-conf-web.economicsconferences-app.workers.dev"),
+			PUBLIC_SITE_URL: bindings.text("https://econwip.eu"),
+			ALLOWED_ORIGINS: bindings.text("https://econwip.eu,https://www.econwip.eu,https://econ-conf-web.economicsconferences-app.workers.dev"),
 			SUPABASE_URL: bindings.text("https://pqumpgxxspnevkpgjlvi.supabase.co"),
 			DB_CORPUS: bindings.d1({
 				name: "econ-conf-corpus",

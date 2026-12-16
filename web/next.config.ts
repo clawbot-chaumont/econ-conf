@@ -45,21 +45,17 @@ const nextConfig: NextConfig = {
     cpus: 2,
   },
   async redirects() {
-    // The apex host must not compete with the canonical www origin: every
-    // canonical tag, sitemap URL and OG URL is built on https://www.econwip.eu,
-    // so a request to econwip.eu is sent to the same path on www (one hop,
-    // query preserved). A legacy host (econwip.com) maps page-for-page too.
-    // NOTE: this apex→www hop belongs in a zone-level Single Redirect Rule
-    // (which runs before Workers and does not consume Worker requests). It is
-    // intentionally left in code here; do not change zone settings from this
-    // repository. Internal links/canonicals/fetches now target the canonical
-    // https://www.econwip.eu + trailing-slash URL directly.
-    const hosts = ["econwip.eu", "econwip.com", "www.econwip.com"];
+    // Single canonical origin: https://econwip.eu. Every other hostname that
+    // reaches the app (www.econwip.eu, legacy econwip.com) is permanently
+    // redirected (HTTP 301) to the same path + query on the apex. Host-level
+    // redirects also live in the Cloudflare zone Single Redirect Rule and in
+    // worker-entry.ts, so CDN/server/Next all agree on the same 301.
+    const hosts = ["www.econwip.eu", "econwip.com", "www.econwip.com"];
     return hosts.map((host) => ({
       source: "/:path*",
       has: [{ type: "host" as const, value: host }],
-      destination: "https://www.econwip.eu/:path*",
-      permanent: true,
+      destination: "https://econwip.eu/:path*",
+      statusCode: 301,
     }));
   },
   async rewrites() {

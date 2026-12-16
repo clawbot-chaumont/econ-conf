@@ -55,6 +55,9 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow: DISALLOW },
+      // Image Search must be able to crawl every image asset (share cards,
+      // icons, OG images). Never block Googlebot-Image in robots.txt.
+      { userAgent: "Googlebot-Image", allow: "/" },
       { userAgent: AI_AND_SEARCH_CRAWLERS, allow: "/", disallow: DISALLOW },
     ],
     sitemap: `${base}/sitemap.xml`,

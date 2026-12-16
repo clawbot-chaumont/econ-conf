@@ -204,7 +204,7 @@ export function conferenceDisplayName(slug: string, labels?: Record<string, stri
 }
 
 function siteOrigin(site: string | undefined): string {
-  return (site || "https://www.econwip.eu").replace(/\/+$/, "");
+  return (site || "https://econwip.eu").replace(/\/+$/, "");
 }
 
 function preheaderHtml(text: string): string {

@@ -55,8 +55,8 @@ interface Env {
 type Ctx = ExecutionContext;
 const CACHE_PNG = "public, max-age=86400, s-maxage=86400, immutable";
 const DEFAULT_ORIGINS = [
-  "https://www.econwip.eu",
   "https://econwip.eu",
+  "https://www.econwip.eu",
   "https://econ-conf-web.economicsconferences-app.workers.dev",
   "http://localhost:3000",
   "http://localhost:4173",
@@ -616,7 +616,7 @@ async function runDeadlineReminders(env: Env): Promise<Record<string, any>> {
     } catch { /* ignore */ }
   }
   const site = publicSiteUrl(env);
-  const base = site || "https://www.econwip.eu";
+  const base = site || "https://econwip.eu";
   const emailsToSend: Email[] = claimed.map(({ index }) => {
     const { recipient, edition } = emails[index];
     const se = seriesMap.get(edition.series_id);

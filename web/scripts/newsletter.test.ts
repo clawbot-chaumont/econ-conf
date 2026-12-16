@@ -88,11 +88,11 @@ test("personalized digest email renders four blocks with selected context and li
   assert.equal(programmeBlock.items[0].chart?.jel_codes.length, 5);
   assert.equal(programmeBlock.items[0].chart?.institutions[0].label, "Stanford University");
   const mail = renderDigestEmail({
-    site: "https://www.econwip.eu",
+    site: "https://econwip.eu",
     email: "reader@example.org",
     preferences: prefs,
-    preferencesUrl: "https://www.econwip.eu/preferences/?token=mg_test",
-    unsubscribeUrl: "https://www.econwip.eu/functions/v1/manage-alert?action=unsubscribe&token=rg_test",
+    preferencesUrl: "https://econwip.eu/preferences/?token=mg_test",
+    unsubscribeUrl: "https://econwip.eu/functions/v1/manage-alert?action=unsubscribe&token=rg_test",
     blocks,
   });
   assert.match(mail.subject, /EconWIP Frontier Digest/);
@@ -172,9 +172,9 @@ test("confirmation and welcome emails carry full preference names, cadence and u
   });
   const conferenceLabels = { eea: "European Economic Association Congress" };
   const confirm = renderConfirmationEmail({
-    site: "https://www.econwip.eu",
-    confirmUrl: "https://www.econwip.eu/functions/v1/manage-alert?action=confirm&token=rg_test",
-    unsubscribeUrl: "https://www.econwip.eu/functions/v1/manage-alert?action=unsubscribe&token=rg_test",
+    site: "https://econwip.eu",
+    confirmUrl: "https://econwip.eu/functions/v1/manage-alert?action=confirm&token=rg_test",
+    unsubscribeUrl: "https://econwip.eu/functions/v1/manage-alert?action=unsubscribe&token=rg_test",
     contextLabel: "EconWIP Frontier Digest",
     preferences: prefs,
     conferenceLabels,
@@ -191,9 +191,9 @@ test("confirmation and welcome emails carry full preference names, cadence and u
   assert.match(confirm.html, /Cadence: Monthly digest/);
   assert.match(confirm.html, /Unsubscribe/);
   const welcome = renderWelcomeEmail({
-    site: "https://www.econwip.eu",
-    preferencesUrl: "https://www.econwip.eu/preferences/?token=mg_test",
-    unsubscribeUrl: "https://www.econwip.eu/functions/v1/manage-alert?action=unsubscribe&token=rg_test",
+    site: "https://econwip.eu",
+    preferencesUrl: "https://econwip.eu/preferences/?token=mg_test",
+    unsubscribeUrl: "https://econwip.eu/functions/v1/manage-alert?action=unsubscribe&token=rg_test",
     preferences: prefs,
     email: "reader@example.org",
     conferenceLabels,
@@ -211,9 +211,9 @@ test("confirmation and welcome emails carry full preference names, cadence and u
 test("welcome copy adapts to real-time cadence instead of contradicting it", () => {
   const prefs = normalizePreferences({ jel_codes: ["E", "G"], cadence: "weekly" });
   const welcome = renderWelcomeEmail({
-    site: "https://www.econwip.eu",
-    preferencesUrl: "https://www.econwip.eu/preferences/?token=mg_test",
-    unsubscribeUrl: "https://www.econwip.eu/functions/v1/manage-alert?action=unsubscribe&token=rg_test",
+    site: "https://econwip.eu",
+    preferencesUrl: "https://econwip.eu/preferences/?token=mg_test",
+    unsubscribeUrl: "https://econwip.eu/functions/v1/manage-alert?action=unsubscribe&token=rg_test",
     preferences: prefs,
     email: "reader@example.org",
   });

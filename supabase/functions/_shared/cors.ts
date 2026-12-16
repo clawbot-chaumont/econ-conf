@@ -1,6 +1,6 @@
 // Shared CORS + JSON helpers for the econ-conf Edge Functions.
 //
-// Only the production site (www.econwip.eu, plus the apex and local dev) may
+// Only the production site (https://econwip.eu, plus legacy www and local dev) may
 // call these functions from a browser. `originAllowed`/`corsHeadersFor` drive
 // CORS, and `forbidden` turns the same check into a server-side 403 for any
 // request whose `Origin` header names a foreign site. Requests with no
@@ -8,8 +8,8 @@
 // browser calls always send `Origin` while server clients can spoof headers.
 
 const DEFAULT_ALLOWED_ORIGINS = [
-  "https://www.econwip.eu",
   "https://econwip.eu",
+  "https://www.econwip.eu",
   "http://localhost:3000",
   // Vercel preview deployment (stable URL has an immutable hash per deploy; add
   // the current one and/or the project's stable preview alias here).

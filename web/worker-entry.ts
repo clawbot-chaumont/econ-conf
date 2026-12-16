@@ -13,6 +13,8 @@ import { runWithDiag } from "@/lib/diag";
  *    that id, which invalidates every cached entry.
  *  - when D1_DIAGNOSTICS=1 adds per-request D1 headers
  *    (`x-d1-queries`, `x-d1-rows`, `x-d1-bytes`, `x-d1-ms`)
+ *  - enforces the single canonical origin `https://econwip.eu` with a 301
+ *    redirect for any other zone hostname (www, legacy .com) / plain HTTP.
  */
 type WorkerEnv = {
   D1_DIAGNOSTICS?: string;
@@ -71,9 +73,36 @@ function listingCacheControl(pathname: string): string {
   return SHORT_PAGE_CACHE;
 }
 
+const CANONICAL_HOST = "econwip.eu";
+const CANONICAL_ORIGIN = `https://${CANONICAL_HOST}`;
+
+function canonicalRedirect(url: URL): Response | null {
+  const host = url.hostname.toLowerCase();
+  const isZoneHost =
+    host === CANONICAL_HOST ||
+    host.endsWith(`.${CANONICAL_HOST}`) ||
+    host === "econwip.com" ||
+    host === "www.econwip.com";
+  if (!isZoneHost) return null;
+  if (url.protocol === "https:" && host === CANONICAL_HOST) return null;
+  const target = new URL(url.toString());
+  target.protocol = "https:";
+  target.hostname = CANONICAL_HOST;
+  target.port = "";
+  return new Response(null, {
+    status: 301,
+    headers: {
+      Location: target.toString(),
+      "Cache-Control": "public, max-age=3600",
+    },
+  });
+}
+
 export default {
   async fetch(request: Request, env: WorkerEnv, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+    const redirect = canonicalRedirect(url);
+    if (redirect) return redirect;
     const publishId = env.PAYLOAD_PUBLISH_ID ?? "v1";
     const defaultCache = typeof caches !== "undefined" ? (caches as unknown as { default?: Cache }).default : undefined;
     const apiCacheable = isApiCacheable(request, url);

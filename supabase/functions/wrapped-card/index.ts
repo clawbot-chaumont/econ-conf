@@ -24,7 +24,7 @@ const SCALE = 2;
 const CACHE = "public, max-age=86400, s-maxage=86400";
 
 /** Programmatic-access header for the flag CDN fetch. */
-const FLAG_HEADERS = { "User-Agent": "EconWIP-share-card/1.0 (+https://www.econwip.eu)" };
+const FLAG_HEADERS = { "User-Agent": "EconWIP-share-card/1.0 (+https://econwip.eu)" };
 
 const INK = "#16233a";
 const MUTED = "#4b5565";

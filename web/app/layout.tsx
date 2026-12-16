@@ -29,9 +29,10 @@ const mono = IBM_Plex_Mono({
   preload: false,
 });
 
-// Favicons are provided as metadata files via Next's file conventions:
-// app/favicon.ico (multi-size), app/icon.png (96x96), app/manifest.ts.
-// Google Search requires a square, 48px-multiple icon.
+// Favicons are served from `public/` at clean root paths and declared as
+// absolute PNG/ICO URLs below, so every page emits
+// `<link rel="icon" href="https://econwip.eu/icon.png" type="image/png" ...>`
+// with no hashed query string. Google Search requires a square, 48px-multiple icon.
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -39,6 +40,14 @@ export const metadata: Metadata = {
   title: {
     default: "Econ WIP · Economics Work in Progress",
     template: "%s · Econ WIP",
+  },
+  icons: {
+    icon: [
+      { url: `${siteUrl()}/icon.png`, type: "image/png", sizes: "96x96" },
+      { url: `${siteUrl()}/favicon.ico`, type: "image/x-icon", sizes: "96x96" },
+    ],
+    shortcut: `${siteUrl()}/favicon.ico`,
+    apple: `${siteUrl()}/icon.png`,
   },
   description:
     "See what economists are working on years before publication: conference papers, authors, institutions, JEL topics and submission deadlines.",

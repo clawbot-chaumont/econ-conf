@@ -71,7 +71,7 @@ npx wrangler deploy   # deploy econ-conf-api + cron 0 6 * * *
   `workers/api/src/corpus/seed.sqlite`; load SQL files via `wrangler d1 execute
   econ-conf-corpus --remote --file ...` (schema first, then data), then create
   `search_fts_entities` via FTS5 trigram and populate from `mv_search_entities`.
-- `NEXT_PUBLIC_SITE_URL=https://www.econwip.eu` and
+- `NEXT_PUBLIC_SITE_URL=https://econwip.eu` and
   `NEXT_PUBLIC_API_BASE_URL=https://econ-conf-api.economicsconferences-app.workers.dev`
   are set by the `build:vinext` script (overrides `web/.env.local` localhost).
 - `econ-conf-web` has `DB_CORPUS`, KV, service binding `API` → `econ-conf-api`,
@@ -122,7 +122,7 @@ npx wrangler deploy   # deploy econ-conf-api + cron 0 6 * * *
 See ADR-032 in `docs/decisions.md`. In short:
 
 - **Canonical origin** comes from `siteUrl()` (`lib/urls.ts`): `NEXT_PUBLIC_SITE_URL` →
-  localhost. `NEXT_PUBLIC_SITE_URL=https://www.econwip.eu` is declared in
+  localhost. `NEXT_PUBLIC_SITE_URL=https://econwip.eu` is declared in
   `cloudflare.config.ts` and inlined at build time so canonicals/sitemaps use the
   production host.
 - **Indexable pages** (conference, institution, JEL) set `alternates.canonical` to their

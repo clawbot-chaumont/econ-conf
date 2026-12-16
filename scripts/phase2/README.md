@@ -113,7 +113,7 @@ the header instrumentation overhead/noise.
 ## Cloudflare build / deploy
 
 - **Build command** (run in `web/`): `npm run build:vinext`
-  (expands to `NEXT_PUBLIC_SITE_URL=https://www.econwip.eu NEXT_PUBLIC_API_BASE_URL=https://econ-conf-api.economicsconferences-app.workers.dev vite build`).
+  (expands to `NEXT_PUBLIC_SITE_URL=https://econwip.eu NEXT_PUBLIC_API_BASE_URL=https://econ-conf-api.economicsconferences-app.workers.dev vite build`).
 - Deploy command: `npx cf deploy --prebuilt --mode production --secrets-file /tmp/cf-econ-secrets.env`
   (in Cloudflare Workers Builds configure the required secrets in the dashboard;
   omit `--secrets-file`).

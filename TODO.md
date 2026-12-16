@@ -91,6 +91,7 @@ are contract-quality improvements, not missing editions.
 - [ ] Only then mark the project complete.
 
 ## Recently completed
+- [x] Canonical host + SEO cleanup: single canonical origin `https://econwip.eu` (build env, schema, canonicals, sitemap index/children, robots Host/Sitemap, API/email defaults); strict 301 for `www.econwip.eu` / legacy `.com` / HTTP in `worker-entry.ts` (and Next redirects); absolute clean root favicon PNG from `public/icon.png`; explicit `Googlebot-Image` allow in robots.txt; removed remaining old `econWIP.com` title template; Share snapshot PNG is now generated in-browser on a canvas from the edition page data (no `wrapped-card` fetch).
 - [x] Newsletter polish: `/newsletter` conference picker now searches and stores
       conference series (not editions) and shows full conference names (not
       acronyms/slugs) in chips, sample preview and confirmation/welcome emails

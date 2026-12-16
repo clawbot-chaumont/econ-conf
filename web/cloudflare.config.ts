@@ -33,7 +33,7 @@ export default defineConfig({
       ...cache.env,
       ASSETS: bindings.assets(),
       // Canonical production origin used for sitemaps, canonicals and OG URLs.
-      NEXT_PUBLIC_SITE_URL: bindings.text("https://www.econwip.eu"),
+      NEXT_PUBLIC_SITE_URL: bindings.text("https://econwip.eu"),
       NEXT_PUBLIC_API_BASE_URL: bindings.text("https://econ-conf-api.economicsconferences-app.workers.dev"),
       // Service binding to the API Worker (avoids same-zone Worker-to-Worker
       // fetch restrictions; used by /api/alerts/* proxies).

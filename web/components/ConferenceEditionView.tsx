@@ -34,10 +34,8 @@ import { CfpTimeline } from "@/components/CfpTimeline";
 import { ShareKit } from "@/components/ShareKit";
 import { ALERTS_ENABLED } from "@/lib/features";
 import { canonicalUrl } from "@/lib/urls";
-import { wrappedCardUrl } from "@/lib/og";
 import { JsonLd, graph } from "@/components/JsonLd";
 import { breadcrumbList, conferenceEvent, isConferenceIndexable, itemList, stripTrailingYear, trimWords } from "@/lib/seo";
-import { institutionShortLabel } from "@/lib/institution";
 import { buildProgrammeSlugs } from "@/lib/entitySlugs";
 import { InlineNewsletterBox } from "@/components/InlineNewsletterBox";
 
@@ -114,6 +112,45 @@ async function editionStats(editionId: string | null): Promise<EditionStats | nu
 }
 
 export const editionRevalidate = 600;
+
+/**
+ * One factual sentence (plus follow-up) describing a published programme.
+ * Shared by the visible "At a glance" prose and the meta description so both
+ * state the same facts in the same order — no keyword-only boilerplate.
+ */
+function programmeSummary({
+  name,
+  year,
+  city,
+  papers,
+  institutions,
+  leadInstitution,
+  leadTopicLabel,
+}: {
+  name: string;
+  year: number;
+  city: string | null | undefined;
+  papers: number;
+  institutions: number;
+  leadInstitution: string | null;
+  leadTopicLabel: string | null;
+}): string {
+  const place = city ? `${name} ${year} in ${city}` : `${name} ${year}`;
+  const sentences = [
+    `${place}: ${plural(papers, "paper")} from ${plural(institutions, "institution")}.`,
+  ];
+  if (leadInstitution) {
+    const leaders = `${leadInstitution} has the most papers`;
+    sentences.push(
+      leadTopicLabel
+        ? `${leaders}; the most frequent JEL topic is ${leadTopicLabel}.`
+        : `${leaders}.`,
+    );
+  } else if (leadTopicLabel) {
+    sentences.push(`The most frequent JEL topic is ${leadTopicLabel}.`);
+  }
+  return sentences.join(" ");
+}
 
 /**
  * Programme section, split into its own Suspense boundary so the page header,
@@ -220,7 +257,6 @@ export async function renderConferenceEdition({
   const seriesEditions = page.series_editions;
 
   const wrapped = bundle.wrapped;
-  const cardUrl = wrappedCardUrl(edition.series_id, edition.year, edition.last_updated);
 
   const totalPapers = summary?.papers ?? 0;
   const similar = (similarResult ?? []) as SimilarConferenceRow[];
@@ -269,18 +305,12 @@ export async function renderConferenceEdition({
   const initialParams = jelFilter ? { jel: jelFilter } : {};
 
   const canonical = canonicalUrl(selfHref);
-  const topInstit = page.top_institutions.slice(0, 5);
-  const topJel = [...topics].sort((a, b) => b.papers - a.papers).slice(0, 5);
   // Some series names already embed the edition year ("… Cavalcade North
   // America 2026"); strip it so appending `${edition.year}` never yields "2026
   // 2026" in the heading, the summary or the Structured Data name.
   const seriesName = stripTrailingYear(series.name);
-  const shortName = stripTrailingYear(series.short_name || series.name);
-  const shortInstitution = page.top_institutions[0]
-    ? institutionShortLabel(page.top_institutions[0].canonical_name)
-    : null;
-  const leadInstitution = topInstit[0]?.canonical_name ?? null;
-  const leadTopic = topJel[0];
+  const leadInstitution = page.top_institutions[0]?.canonical_name ?? null;
+  const leadTopic = [...topics].sort((a, b) => b.papers - a.papers)[0];
   const leadTopicLabel = leadTopic
     ? (() => {
         const name = nameFor(leadTopic.jel_level2 as string);
@@ -288,31 +318,26 @@ export async function renderConferenceEdition({
       })()
     : null;
 
-  // The index-page snippet, mirrored here verbatim so the meta description and the
-  // visible body text agree (Google rewrites snippets from body text). Only the
-  // capabilities this page actually has are claimed: a free-text paper search plus
-  // institution and JEL filters — not an "author" filter.
-  const browseSentence = hasProgram
-    ? [
-        `Browse all ${totalPapers.toLocaleString()} papers from ${(summary?.institutions ?? 0).toLocaleString()} institutions at ${shortName} ${edition.year}${edition.city ? ` in ${edition.city}` : ""}.`,
-        `Filter by paper, topic and top institutions${shortInstitution ? ` (${shortInstitution} #1)` : ""}.`,
-      ].join(" ")
-    : null;
-
-  const atAGlance = [
-    `The ${seriesName} ${edition.year} conference`,
-    edition.start_date ? ` takes place ${dates}` : ` runs ${dates}`,
-    location ? ` in ${location}` : "",
-    edition.host_institution ? `, hosted by ${edition.host_institution}` : "",
-    hasProgram
-      ? `. Its programme lists ${totalPapers.toLocaleString()} papers from ${(summary?.institutions ?? 0).toLocaleString()} institutions.`
-      : `. The programme has not been published yet${page.next_open_cfp?.cfp_deadline ? `; the call for papers closes ${fmtDate(page.next_open_cfp.cfp_deadline)}` : ""}.`,
-    // Follow-up sentence (kept short) so the leaders sit in visible prose even
-    // when the opener is truncated in a snippet.
-    hasProgram && leadInstitution
-      ? ` Top presenters include ${leadInstitution}${leadTopicLabel ? `; the leading field is ${leadTopicLabel}` : ""}.`
-      : "",
-  ].join("");
+  const institutionCount = summary?.institutions ?? 0;
+  const atAGlance = hasProgram
+    ? programmeSummary({
+        name: seriesName,
+        year: edition.year,
+        city: edition.city,
+        papers: totalPapers,
+        institutions: institutionCount,
+        leadInstitution,
+        leadTopicLabel,
+      })
+    : `The ${seriesName} ${edition.year} conference has not published its programme yet.${
+        edition.start_date ? ` The conference takes place ${dates}${location ? ` in ${location}` : ""}.` : ""
+      }${
+        edition.host_institution ? ` Hosted by ${edition.host_institution}.` : ""
+      }${
+        page.next_open_cfp?.cfp_deadline
+          ? ` The call for papers closes ${fmtDate(page.next_open_cfp.cfp_deadline)}.`
+          : ""
+      }`;
 
   const jsonLd = graph([
     conferenceEvent({
@@ -370,7 +395,7 @@ export async function renderConferenceEdition({
           <div className="flex flex-col gap-3">
             <h1 className="font-serif text-4xl leading-tight text-ink sm:text-5xl">{seriesName}</h1>
             <div className="flex flex-wrap items-center gap-2">
-              {wrapped ? <ShareKit data={wrapped} cardUrl={cardUrl} /> : null}
+              {wrapped ? <ShareKit data={wrapped} /> : null}
               <EditionSwitcher editions={seriesEditions} currentId={edition.edition_id} paperCounts={paperCounts} hrefForEdition={hrefForEdition} />
             </div>
           </div>
@@ -446,43 +471,14 @@ export async function renderConferenceEdition({
       <CfpNotice edition={edition} nextOpen={page.next_open_cfp} previous={page.previous_edition} nextOpenHref={page.next_open_cfp ? hrefForEdition(page.next_open_cfp.edition_id) : null} />
 
       {/* Server-rendered factual summary. Visible to visitors and to non-JS / AI
-          crawlers, which otherwise only see the streamed client programme. */}
+          crawlers, which otherwise only see the streamed client programme. The
+          detailed breakdown below carries the full institution/topic charts,
+          so this stays to one concise paragraph instead of repeating them. */}
       <section aria-labelledby="at-a-glance" className="border-b border-stone-line py-5">
         <h2 id="at-a-glance" className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
           At a glance
         </h2>
         <p className="mt-2 max-w-prose text-sm leading-relaxed text-ink">{atAGlance}</p>
-        {browseSentence ? (
-          <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted">{browseSentence}</p>
-        ) : null}
-        {hasProgram && (topInstit.length || topJel.length) ? (
-          <dl className="mt-3 grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
-            {topInstit.length ? (
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-                  Most represented institutions
-                </dt>
-                <dd className="mt-0.5 text-muted">{topInstit.map((row) => row.canonical_name).join(", ")}</dd>
-              </div>
-            ) : null}
-            {topJel.length ? (
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-                  Leading research topics (JEL)
-                </dt>
-                <dd className="mt-0.5 text-muted">
-                  {topJel
-                    .map((row) => {
-                      const code = row.jel_level2 as string;
-                      const name = nameFor(code);
-                      return name ? `${name} (${code})` : code;
-                    })
-                    .join(", ")}
-                </dd>
-              </div>
-            ) : null}
-          </dl>
-        ) : null}
       </section>
 
       {hasProgram && page.openness ? <MetricStrip openness={page.openness} /> : null}
@@ -640,19 +636,29 @@ export async function conferenceEditionMetadata(editionId: string, href: string)
       ? `${seriesName} ${edition.year}: CFP deadline (${shortDateLabel(cfpDate)}), dates & location`
       : `${seriesName} ${edition.year}: dates, location & CFP`;
 
-  // Mirrors the visible "At a glance" browse sentence so body text and meta agree:
-  // "Browse all {papers} papers from {institutions} institutions at {short_name}
-  // {year} in {city}. Filter by paper, topic and top institutions ({top} #1)."
+  // Use the same sentence template as the visible "At a glance" summary so body
+  // text and meta agree, with the short series name to keep more facts inside
+  // the snippet limit.
   let description: string;
   if (hasProgram) {
-    const shortInstitution = page.top_institutions[0]
-      ? institutionShortLabel(page.top_institutions[0].canonical_name)
-      : null;
+    const leadTopic = [...page.jel_profile.filter((row) => row.jel_level2)].sort(
+      (a, b) => b.papers - a.papers,
+    )[0];
+    let leadTopicLabel: string | null = null;
+    if (leadTopic) {
+      const name = createJelNamer(await getJelDescriptions())(leadTopic.jel_level2 as string);
+      leadTopicLabel = name ? `${name} (${leadTopic.jel_level2})` : `JEL ${leadTopic.jel_level2}`;
+    }
     description = trimWords(
-      [
-        `Browse all ${papers.toLocaleString()} papers from ${institutions.toLocaleString()} institutions at ${shortName} ${edition.year}${edition.city ? ` in ${edition.city}` : ""}.`,
-        `Filter by paper, topic and top institutions${shortInstitution ? ` (${shortInstitution} #1)` : ""}.`,
-      ].join(" "),
+      programmeSummary({
+        name: shortName,
+        year: edition.year,
+        city: edition.city,
+        papers,
+        institutions,
+        leadInstitution: page.top_institutions[0]?.canonical_name ?? null,
+        leadTopicLabel,
+      }),
     );
   } else {
     const parts: string[] = [
