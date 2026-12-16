@@ -37,11 +37,7 @@ const items: ExploreItem[] = [
         label: "Massachusetts Institute of Technology",
         href: "/institution/massachusetts-institute-of-technology/",
       },
-      { label: "European Central Bank", href: "/institution/european-central-bank/" },
-      {
-        label: "National Bureau of Economic Research",
-        href: "/institution/national-bureau-of-economic-research/",
-      },
+      { label: "Federal Reserve", href: "/institution/federal-reserve/" },
     ],
   },
   {
