@@ -27,7 +27,10 @@ for (let i = 0; i < args.length; i += 1) {
 base = base.replace(/\/+$/, "");
 const expectedOrigin = new URL(base).origin;
 const SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9";
-const CONCURRENCY = 8;
+// Keep concurrency modest: sitemap verification can hit ~2k uncached SSR pages
+// and a single-vCPU origin sheds load with transient 5xx if hammered.
+const CONCURRENCY = Number(process.env.SITEMAP_VERIFY_CONCURRENCY ?? 3);
+const MAX_ATTEMPTS = 4;
 
 const errors = [];
 const fail = (message) => errors.push(message);
@@ -56,8 +59,24 @@ function checkXmlEnvelope(xml, kind, url) {
   if (xml.includes("<changefreq>")) fail(`${url}: contains <changefreq>`);
 }
 
+async function fetchWithRetry(url) {
+  let lastError;
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+    try {
+      const res = await fetch(url, { redirect: "manual" });
+      if (res.status < 500 && res.status !== 429) return res;
+      if (attempt === MAX_ATTEMPTS) return res;
+    } catch (err) {
+      lastError = err;
+      if (attempt === MAX_ATTEMPTS) throw err;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 400 * 2 ** (attempt - 1)));
+  }
+  throw lastError ?? new Error(`fetch failed: ${url}`);
+}
+
 async function fetchXml(url) {
-  const res = await fetch(url, { redirect: "manual" });
+  const res = await fetchWithRetry(url);
   if (res.status !== 200) fail(`${url}: expected 200, got ${res.status}`);
   const contentType = res.headers.get("content-type") ?? "";
   if (!/^application\/xml\b/i.test(contentType)) {
@@ -100,7 +119,7 @@ function robotsMeta(html) {
 }
 
 async function verifyPage(url) {
-  const res = await fetch(url, { redirect: "manual" });
+  const res = await fetchWithRetry(url);
   if (res.status !== 200) {
     fail(`${url}: page returned ${res.status} (redirects/errors not allowed in sitemap)`);
     return;

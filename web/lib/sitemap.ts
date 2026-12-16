@@ -7,6 +7,7 @@ import {
 } from "@/lib/data";
 import { getInstitutionSlugMap } from "@/lib/entitySlugs";
 import { getJelSlugIndex, getSeriesSlugIndex } from "@/lib/slugs";
+import { unstable_cache } from "@/lib/unstableCache";
 import {
   isEditionIndexable,
   isInstitutionIndexable,
@@ -73,7 +74,7 @@ function sortByLoc(entries: SitemapEntry[]): SitemapEntry[] {
   return entries.sort((a, b) => a.loc.localeCompare(b.loc));
 }
 
-export async function getSitemapEntries(id: SitemapId): Promise<SitemapEntry[]> {
+async function getSitemapEntriesUncached(id: SitemapId): Promise<SitemapEntry[]> {
   if (id === "static") {
     return STATIC_PATHS.map((path) => ({ loc: canonicalUrl(path) }));
   }
@@ -155,6 +156,16 @@ export async function getSitemapEntries(id: SitemapId): Promise<SitemapEntry[]> 
   );
 }
 
+const getSitemapEntriesCached = unstable_cache(
+  getSitemapEntriesUncached,
+  ["sitemap-entries"],
+  { revalidate: SITEMAP_REVALIDATE_SECONDS, tags: ["conference-pages", "series-pages", "institutions", "jel"] },
+);
+
+export async function getSitemapEntries(id: SitemapId): Promise<SitemapEntry[]> {
+  return getSitemapEntriesCached(id);
+}
+
 /** Parse `/sitemap-<id>[-<chunk>].xml` (or the internal route segment name). */
 export function parseSitemapSegment(
   segment: string,
@@ -166,7 +177,7 @@ export function parseSitemapSegment(
   return { id: match[1] as SitemapId, chunk };
 }
 
-export async function renderChildSitemap(segment: string): Promise<string | null> {
+async function renderChildSitemapUncached(segment: string): Promise<string | null> {
   const parsed = parseSitemapSegment(segment);
   if (!parsed) return null;
   const entries = await getSitemapEntries(parsed.id);
@@ -183,7 +194,17 @@ export async function renderChildSitemap(segment: string): Promise<string | null
   return renderUrlset(chunk);
 }
 
-export async function buildSitemapIndex(): Promise<string> {
+const renderChildSitemapCached = unstable_cache(
+  renderChildSitemapUncached,
+  ["sitemap-child-xml"],
+  { revalidate: SITEMAP_REVALIDATE_SECONDS, tags: ["conference-pages", "series-pages", "institutions", "jel"] },
+);
+
+export async function renderChildSitemap(segment: string): Promise<string | null> {
+  return renderChildSitemapCached(segment);
+}
+
+async function buildSitemapIndexUncached(): Promise<string> {
   const base = canonicalUrl("/").replace(/\/$/, "");
   const resolved = await Promise.all(
     SITEMAP_IDS.map(async (id) => ({ id, entries: await getSitemapEntries(id) })),
@@ -200,4 +221,14 @@ export async function buildSitemapIndex(): Promise<string> {
     }
   }
   return renderSitemapIndex(children);
+}
+
+const buildSitemapIndexCached = unstable_cache(
+  buildSitemapIndexUncached,
+  ["sitemap-index-xml"],
+  { revalidate: SITEMAP_REVALIDATE_SECONDS, tags: ["conference-pages", "series-pages", "institutions", "jel"] },
+);
+
+export async function buildSitemapIndex(): Promise<string> {
+  return buildSitemapIndexCached();
 }

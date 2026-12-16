@@ -33,6 +33,7 @@ const LISTING_CACHEABLE_PREFIXES = [
   "/conference",
   "/conferences",
   "/deadlines",
+  "/sitemap",
 ];
 
 const SHORT_PAGE_CACHE = "public, s-maxage=600, stale-while-revalidate=86400";
@@ -53,6 +54,7 @@ function isListingCacheable(request: Request, url: URL): boolean {
   if (request.method !== "GET") return false;
   if (request.headers.get("authorization") || request.headers.get("cookie")) return false;
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/payloads/")) return false;
+  if (url.pathname === "/sitemap.xml" || url.pathname.startsWith("/sitemap-")) return true;
   return LISTING_CACHEABLE_PREFIXES.some((prefix) => matchesPrefix(url.pathname, prefix));
 }
 
@@ -69,6 +71,9 @@ function listingCacheControl(pathname: string): string {
   // and author listings use the 10-minute ISR-style window.
   if (pathname.startsWith("/conference/") || pathname.startsWith("/conferences/") || pathname === "/conferences") {
     return LONG_PAGE_CACHE;
+  }
+  if (pathname === "/sitemap.xml" || pathname.startsWith("/sitemap-")) {
+    return "public, s-maxage=3600, stale-while-revalidate=86400";
   }
   return SHORT_PAGE_CACHE;
 }
