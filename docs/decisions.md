@@ -1087,3 +1087,37 @@ all six institution pairs. The label "co-authoring institutions" over-promised.
 - A paper with two authors each holding two affiliations contributes to
   `coaffiliation` per author (up to two partner rows) and to `coauthoring` on
   the four cross-institution pairs, each still counted once per paper.
+
+## ADR-036 — Root-level sitemap children, real lastmod and strict indexability filters
+
+**Status:** accepted (2026-12-16)
+
+**Context.** ADR-032/033 served child sitemaps at `/sitemap/<id>.xml`, listed by a
+`/sitemap.xml` index, with `lastmod` set to request time, `<priority>`/`<changefreq>`
+tags, and thin-content filtering that could drift from the page `noindex` rules.
+Sitemaps.org scopes child sitemaps to URLs below the index's directory, and search
+engines ignore `priority`/`changefreq`. Series hubs are standalone, self-canonical
+`HTTP 200` pages; author pages are intentionally `noindex` (ADR-024).
+
+**Decision.**
+- Children live at root: `/sitemap-static.xml`, `/sitemap-series.xml`,
+  `/sitemap-editions.xml`, `/sitemap-institutions.xml`, `/sitemap-jel.xml`,
+  `/sitemap-deadlines.xml` (old `/sitemap/<id>.xml` 301s to the root form).
+  `/sitemap.xml` lists only non-empty children; >50k URLs split into `-1.xml`, `-2.xml`.
+- All sitemap XML uses the sitemaps.org namespace, XML declaration and
+  `Content-Type: application/xml; charset=utf-8`; no `<priority>`/`<changefreq>`.
+- `<lastmod>` comes only from real data timestamps (currently edition `last_updated`,
+  propagated to a series hub as the max of its editions; omitted elsewhere). Index
+  child `<lastmod>` is the max URL lastmod in that child; never request time.
+- Editions use the same `isEditionIndexable` helper as page robots metadata: include
+  published programmes >=5 papers or editions with verified dates/CFP; omit TBA stubs.
+  Institutions/JEL use the existing >=3 papers-or-2-editions / >=5 papers thresholds;
+  institutions require a persisted canonical slug. Deadline hubs are level-1/2 only.
+  Authors stay out entirely.
+- `scripts/verify-sitemaps.mjs` verifies index/child XML and every URL (200, canonical
+  match, no noindex, canonical origin, no query strings); `scripts/sitemap.test.ts`
+  unit-tests the XML contract.
+
+**Consequences.** Crawlers receive only canonical, indexable, self-consistent URLs with
+accurate freshness signals. Any new indexable page type must add a root-level child and
+update the verifier.

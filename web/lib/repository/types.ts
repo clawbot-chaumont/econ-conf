@@ -52,6 +52,10 @@ export type EditionSitemapRow = {
   year: number;
   series_id: string;
   last_scanned_at: string | null;
+  start_date: string | null;
+  cfp_deadline: string | null;
+  cfp_status: string | null;
+  cfp_verified_at: string | null;
 };
 
 export type SeriesEditionRow = SeriesEdition & { edition_id: string };

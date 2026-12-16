@@ -133,12 +133,20 @@ See ADR-032 in `docs/decisions.md`. In short:
   omit missing fields, never invent data.
 - **Crawlable prose**: keep the server-rendered summary/"at a glance" block in initial
   HTML (not behind a client component) so non-JS crawlers and AI extractors see it.
-- **Sitemaps**: `app/sitemap.ts` (`generateSitemaps` → `static`, `conferences`,
-  `institutions`, `jel`); the `/sitemap.xml` index is `app/sitemap-index/route.ts` via the
-  rewrite in `next.config.ts`. When you add an indexable page type, add it to the matching
-  child.
+- **Sitemaps**: builders in `lib/sitemap.ts` + pure XML helpers in `lib/sitemap-xml.ts`.
+  `/sitemap.xml` (`app/sitemap-index/route.ts`) lists only non-empty root-level children
+  `/sitemap-static.xml`, `/sitemap-series.xml`, `/sitemap-editions.xml`,
+  `/sitemap-institutions.xml`, `/sitemap-jel.xml`, `/sitemap-deadlines.xml` (served via
+  `app/sitemap-data/[name]/route.ts` + rewrites in `next.config.ts`; old
+  `/sitemap/<name>.xml` paths 301 to the root form). Children over 50k URLs split into
+  `-1.xml`, `-2.xml`, … with each index entry's `<lastmod>` set to its max URL lastmod.
+  `lastmod` is emitted only from real data timestamps (never `now()`). When you add an
+  indexable page type, add it to the matching child and the verifier.
 - **Authors are `noindex`** (raw-name occurrences, ADR-024) and never added to a sitemap.
 - `/llms.txt` maps the primary sections for AI crawlers.
+- **Verify**: `npm run test:sitemap` checks the XML contract; `npm run verify:sitemaps`
+  (optional `--base` / `--sample N`) fetches `/sitemap.xml`, every child, and every page
+  URL, checking 200 status, `application/xml`, canonical match and absence of `noindex`.
 
 ### pSEO hubs (ADR-033)
 
@@ -152,6 +160,6 @@ Four high-intent templates, all server-rendered with prose + JSON-LD:
 
 Slugs are cosmetic (`lib/slug.ts`); the stable key is the id (`lib/slugs.ts` resolves both).
 `/conferences?jel=<code>` filters series by top-3 JEL. Thin-content guard: institutions
-`<5p & <2 editions`, JEL `<5p`, programme editions `<5p` are `noindex, follow` and absent
-from sitemaps (`isIndexable` in `lib/seo.ts`). Sitemap children: `static, series, editions,
-institutions, jel, deadlines`.
+`<3 papers & <2 editions`, JEL `<5p`, programme editions `<5p`, and empty TBA edition stubs
+are `noindex, follow` and absent from sitemaps (`lib/seo.ts`). Sitemap children: `static,
+series, editions, institutions, jel, deadlines`.

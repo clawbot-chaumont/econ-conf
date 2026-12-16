@@ -211,7 +211,9 @@ export class SupabaseRepository implements DataRepository {
       "edition",
       this.client("heavy")
         .from("edition")
-        .select("edition_id, year, series_id, last_scanned_at")
+        .select(
+          "edition_id, year, series_id, last_scanned_at, start_date, cfp_deadline, cfp_status, cfp_verified_at",
+        )
         .neq("status", "gone")
         .order("year", { ascending: false }),
     );

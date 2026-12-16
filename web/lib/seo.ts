@@ -236,6 +236,33 @@ export function isConferenceIndexable(papers: number, hasProgramme: boolean): bo
   return !hasProgramme || papers >= INDEX_THRESHOLDS.conferencePapers;
 }
 
+export type EditionSubstance = {
+  papers: number;
+  startDate?: string | null;
+  cfpDeadline?: string | null;
+  cfpStatus?: string | null;
+  cfpVerifiedAt?: string | null;
+};
+
+/**
+ * An edition is worth crawling when it has a published programme or at least a
+ * verified date (conference start date, or a confirmed/verified CFP deadline).
+ * Empty "TBA" stubs are neither useful to readers nor eligible for a sitemap.
+ * Used by both the page's robots meta and the editions sitemap so they agree.
+ */
+export function isEditionSubstantive(input: EditionSubstance): boolean {
+  if (input.papers > 0) return true;
+  if (input.startDate) return true;
+  const hasCfp = Boolean(input.cfpDeadline);
+  return hasCfp && (input.cfpStatus === "confirmed" || Boolean(input.cfpVerifiedAt));
+}
+
+export function isEditionIndexable(input: EditionSubstance): boolean {
+  if (!isEditionSubstantive(input)) return false;
+  if (input.papers > 0) return input.papers >= INDEX_THRESHOLDS.conferencePapers;
+  return true;
+}
+
 /**
  * Author pages are occurrence-level raw-name strings (ADR-024), so only those
  * with enough depth (>= 3 appearances) are indexed; thinner stubs stay crawlable

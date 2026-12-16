@@ -35,7 +35,7 @@ import { ShareKit } from "@/components/ShareKit";
 import { ALERTS_ENABLED } from "@/lib/features";
 import { canonicalUrl } from "@/lib/urls";
 import { JsonLd, graph } from "@/components/JsonLd";
-import { breadcrumbList, conferenceEvent, isConferenceIndexable, itemList, stripTrailingYear, trimWords } from "@/lib/seo";
+import { breadcrumbList, conferenceEvent, isEditionIndexable, itemList, stripTrailingYear, trimWords } from "@/lib/seo";
 import { buildProgrammeSlugs } from "@/lib/entitySlugs";
 import { InlineNewsletterBox } from "@/components/InlineNewsletterBox";
 
@@ -681,9 +681,16 @@ export async function conferenceEditionMetadata(editionId: string, href: string)
     title,
     description,
     alternates: { canonical: url },
-    // Thin-content guard: a programme edition with <5 papers stays crawlable but
-    // out of the index; upcoming editions (no programme yet) remain indexable.
-    robots: isConferenceIndexable(papers, hasProgram)
+    // Thin-content guard shared with the editions sitemap: a programme edition
+    // with <5 papers and an empty TBA stub stay crawlable but out of the index;
+    // upcoming editions with verified dates/CFP remain indexable.
+    robots: isEditionIndexable({
+      papers,
+      startDate: edition.start_date,
+      cfpDeadline: edition.cfp_deadline,
+      cfpStatus: edition.cfp_status,
+      cfpVerifiedAt: edition.cfp_verified_at,
+    })
       ? { index: true, follow: true }
       : { index: false, follow: true },
     openGraph: {

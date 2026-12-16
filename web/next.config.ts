@@ -51,18 +51,30 @@ const nextConfig: NextConfig = {
     // redirects also live in the Cloudflare zone Single Redirect Rule and in
     // worker-entry.ts, so CDN/server/Next all agree on the same 301.
     const hosts = ["www.econwip.eu", "econwip.com", "www.econwip.com"];
-    return hosts.map((host) => ({
-      source: "/:path*",
-      has: [{ type: "host" as const, value: host }],
-      destination: "https://econwip.eu/:path*",
-      statusCode: 301,
-    }));
+    return [
+      ...hosts.map((host) => ({
+        source: "/:path*",
+        has: [{ type: "host" as const, value: host }],
+        destination: "https://econwip.eu/:path*",
+        statusCode: 301,
+      })),
+      // Old Next metadata-sitemap paths (`/sitemap/<id>.xml`) moved to
+      // root-level children to obey the sitemaps.org directory scoping rule.
+      {
+        source: "/sitemap/:name.xml",
+        destination: "/sitemap-:name.xml",
+        statusCode: 301,
+      },
+    ];
   },
   async rewrites() {
-    // `generateSitemaps` does not emit a parent `/sitemap.xml` index, and a route
-    // folder named `sitemap.xml` collides with the sitemap metadata convention.
-    // Serve the index from a neutral path instead.
-    return [{ source: "/sitemap.xml", destination: "/sitemap-index" }];
+    // The sitemap index and root-level children are served from neutral route
+    // paths (a route folder named `sitemap.xml` and dot-suffixed folders collide
+    // with Next's sitemap metadata convention).
+    return [
+      { source: "/sitemap.xml", destination: "/sitemap-index" },
+      { source: "/sitemap-:name.xml", destination: "/sitemap-data/:name" },
+    ];
   },
   async headers() {
     return [

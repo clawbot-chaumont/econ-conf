@@ -490,6 +490,10 @@ export class D1Repository implements DataRepository {
         year: Number(r.year),
         series_id: r.series_id,
         last_scanned_at: r.last_scanned_at ?? null,
+        start_date: r.start_date ?? null,
+        cfp_deadline: r.cfp_deadline ?? null,
+        cfp_status: r.cfp_status ?? null,
+        cfp_verified_at: r.cfp_verified_at ?? null,
       }));
   }
 

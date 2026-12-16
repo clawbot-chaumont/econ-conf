@@ -535,7 +535,18 @@ export const getJelPapers = cache(jelPapersData);
  * indexable).
  */
 const allConferenceEditionsData = unstable_cache(
-  async (): Promise<{ edition_id: string; year: number; series_id: string; last_updated: string | null }[]> => {
+  async (): Promise<
+    {
+      edition_id: string;
+      year: number;
+      series_id: string;
+      last_updated: string | null;
+      start_date: string | null;
+      cfp_deadline: string | null;
+      cfp_status: string | null;
+      cfp_verified_at: string | null;
+    }[]
+  > => {
     const repo = repository();
     const editions = await repo.getLiveEditionsForSitemap();
 
