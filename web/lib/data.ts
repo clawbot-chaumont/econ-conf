@@ -19,9 +19,11 @@ import type {
   ConferenceByJelRow,
   JelConferenceRow,
   JelInstitutionRow,
+  InstitutionRelations,
+  CommonPresenterConferenceRow,
 } from "@/lib/types";
 import { createJelNamer } from "@/lib/jel";
-import { buildPapersFacets, EMPTY_PAPER_FACETS, type PapersFacets } from "@/lib/paperScope";
+import { buildPapersFacets, EMPTY_PAPER_FACETS, PAPERS_PAGE_SIZE, type PapersFacets } from "@/lib/paperScope";
 
 const REVALIDATE_SECONDS = 600;
 
@@ -148,12 +150,79 @@ const conferenceEditionBundleData = unstable_cache(
 );
 export const getConferenceEdition = cache(conferenceEditionBundleData);
 
+/**
+ * Per-country paper counts for one edition (ROR-matched institutions), used by
+ * the "Top presenting countries" bubble chart. Reads the materialised
+ * country_breakdown directly so the edition page doesn't depend on the
+ * stripped `openness` object from get_conference_page.
+ */
+const editionCountryBreakdownData = unstable_cache(
+  async (editionId: string): Promise<{ country: string; papers: number }[]> => {
+    const rows = await repository().getConferenceOpenness([editionId]);
+    const breakdown = rows[0]?.country_breakdown ?? [];
+    return breakdown
+      .map((row) => ({ country: row.country, papers: Number(row.papers) }))
+      .filter((row) => row.country && Number.isFinite(row.papers));
+  },
+  ["edition-country-breakdown"],
+  { revalidate: LONG_REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+export const getEditionCountryBreakdown = cache(editionCountryBreakdownData);
+
 export const getInstitutionPage = cache(
   async (id: string): Promise<InstitutionPageData | null> => {
     const { data } = await repository().rpc<InstitutionPageData>("get_institution_page", { p_id: id }, { timeout: "heavy" });
     return data ?? null;
   },
 );
+
+/**
+ * Closest peer institutions (similar paper volume + JEL topic mix) and
+ * co-authoring institutions (institutions appearing on the same papers).
+ * Optional enhancement: degrades to empty lists when the RPC is unavailable.
+ */
+const institutionRelationsData = unstable_cache(
+  async (id: string): Promise<InstitutionRelations> => {
+    const empty: InstitutionRelations = { peers: [], coauthoring: [] };
+    const { data, error } = await repository().rpc<InstitutionRelations>(
+      "get_institution_relations",
+      { p_id: id },
+      { timeout: "heavy" },
+    );
+    if (error) {
+      if (error.code === "PGRST202" || /could not find the function/i.test(error.message)) return empty;
+      console.error("institution relations failed", error.message);
+      return empty;
+    }
+    return {
+      peers: data?.peers ?? [],
+      coauthoring: data?.coauthoring ?? [],
+    };
+  },
+  ["institution-relations"],
+  { revalidate: REVALIDATE_SECONDS, tags: ["institutions"] },
+);
+export const getInstitutionRelations = cache(institutionRelationsData);
+
+/** Other conference editions (other series) sharing presenters with an edition. */
+const editionCommonPresentersData = unstable_cache(
+  async (editionId: string): Promise<CommonPresenterConferenceRow[]> => {
+    const { data, error } = await repository().rpc<CommonPresenterConferenceRow[]>(
+      "get_edition_common_presenters",
+      { p_edition_id: editionId, p_limit: 5 },
+      { timeout: "heavy" },
+    );
+    if (error) {
+      if (error.code === "PGRST202" || /could not find the function/i.test(error.message)) return [];
+      console.error("edition common presenters failed", error.message);
+      return [];
+    }
+    return data ?? [];
+  },
+  ["edition-common-presenters"],
+  { revalidate: LONG_REVALIDATE_SECONDS, tags: ["conference-pages"] },
+);
+export const getEditionCommonPresenters = cache(editionCommonPresentersData);
 
 /** Read-only taxonomy lookups, reused across requests for a short window. */
 /**
@@ -709,7 +778,7 @@ function stripUnusedPaperFields(rows: PaperSearchRow[]): PaperSearchRow[] {
  * streamed from the CDN-cached /api/papers route right after hydration, so the
  * screen paints with real programme rows without blocking on the whole set.
  */
-export const FIRST_SCREEN_ROWS = 48;
+export const FIRST_SCREEN_ROWS = PAPERS_PAGE_SIZE;
 
 const conferencePapersData = unstable_cache(
   async (editionId: string) => {
@@ -967,6 +1036,7 @@ const seriesAggregatesData = unstable_cache(
       countryTotal: 0,
       jelTotal: 0,
       topInstitutions: [],
+      countryBreakdown: [],
       jelProfile: [],
       classified: 0,
       openness: null,
@@ -1045,6 +1115,21 @@ const seriesAggregatesData = unstable_cache(
         papers: row.papers,
         share: instTotalAcross ? row.papers / instTotalAcross : 0,
       }));
+
+    // Countries summed across editions (from each edition's country_breakdown).
+    const countrySum = new Map<string, number>();
+    for (const row of opennessRows) {
+      for (const entry of row.country_breakdown ?? []) {
+        if (!entry.country) continue;
+        const papers = Number(entry.papers);
+        if (!Number.isFinite(papers)) continue;
+        countrySum.set(entry.country, (countrySum.get(entry.country) ?? 0) + papers);
+      }
+    }
+    aggregates.countryBreakdown = [...countrySum.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 12)
+      .map(([country, papers]) => ({ country, papers }));
 
     // JEL level-2 summed across editions.
     const jelSum = new Map<string, number>();

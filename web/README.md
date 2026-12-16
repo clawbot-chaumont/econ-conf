@@ -16,7 +16,9 @@ public `v_*` views, `mv_*` aggregates and `rpc()` functions created by
 | `/jel`, `/jel/[code]` | `mv_global_jel_baseline`, `rpc get_jel_page` |
 | `/search` | `rpc search_papers` (q, JEL, year, institution, edition) |
 | `/author/[name]` | `rpc get_author_appearances` |
-| `/alerts` | posts to Edge Function `subscribe-alert` |
+| `/newsletter` | personalised newsletter builder + sample digest preview (`subscribe-alert`, `alerts-preferences`) |
+| `/preferences` | token-authenticated preference editor (`alerts-preferences`) |
+| `/alerts` | redirects to `/newsletter` (or `/preferences` when a token is present) |
 
 Social cards use the deployed `og-image` Edge Function via `lib/og.ts`.
 
@@ -75,10 +77,14 @@ npx wrangler deploy   # deploy econ-conf-api + cron 0 6 * * *
 - `econ-conf-web` has `DB_CORPUS`, KV, service binding `API` → `econ-conf-api`,
   and secrets `REVALIDATE_SECRET`, `CRON_SECRET` (legacy `SUPABASE_*` kept only
   as fallback while `DATA_BACKEND=d1` is active).
+- Newsletter preference columns require `supabase/migrations/0076_newsletter_flexible.sql` on the alerts Supabase project (`pqumpgxxspnevkpgjlvi`).
 - `econ-conf-api` secrets: `RESEND_API_KEY`, `EMAIL_FROM`, `ADMIN_EMAIL`,
-  `CRON_SECRET`. `DEV_EMAIL_MODE=1` disables outbound email (logs only) while
-  still collecting subscribers; remove it / set `0` once email delivery is
-  approved. Turnstile stays optional until `TURNSTILE_SECRET` is set.
+  `CRON_SECRET`. `DEV_EMAIL_MODE` is local-only (`PUBLIC_SITE_URL` pointing at
+  localhost logs emails instead of sending); production never silently drops
+  mail — if Resend secrets are missing it returns `email_failed`. Check
+  `GET https://econ-conf-api.economicsconferences-app.workers.dev/health` for
+  `email.configured`, `email.missing` and `email.dev_log_only`. Turnstile stays
+  optional until `TURNSTILE_SECRET` is set.
 - The 7 edge functions live at
   `https://econ-conf-api.economicsconferences-app.workers.dev/functions/v1/<name>`
   (`subscribe-alert`, `alerts-preferences`, `manage-alert`,

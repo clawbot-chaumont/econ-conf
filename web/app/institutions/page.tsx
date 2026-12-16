@@ -111,6 +111,7 @@ export default async function InstitutionsPage({
         orderBy: "papers_name",
         offset: from,
         limit: COUNTRY_PAGE_SIZE,
+        matchedOnly: true,
       });
     }
   } else if (term) {
@@ -122,11 +123,11 @@ export default async function InstitutionsPage({
       .filter((entity) => entity.entity_type === "institution")
       .map((entity) => entity.entity_id);
     if (ids.length) {
-      institutions = await repo.getInstitutionSummaries({ ids, country });
+      institutions = await repo.getInstitutionSummaries({ ids, country, matchedOnly: true });
     }
     total = institutions.length;
   } else {
-    institutions = await repo.getInstitutionSummaries({ limit: 100 });
+    institutions = await repo.getInstitutionSummaries({ limit: 100, matchedOnly: true });
     total = institutions.length;
   }
 
@@ -211,7 +212,7 @@ export default async function InstitutionsPage({
           </select>
           <Button type="submit" className="box-border h-10 shrink-0">Search</Button>
           {term || country ? (
-            <Link
+            <Link prefetch={false}
               href="/institutions/"
               className="inline-flex h-10 box-border shrink-0 items-center rounded-md border border-stone-line px-3.5 text-sm text-muted hover:border-navy hover:text-navy"
             >
@@ -286,7 +287,7 @@ export default async function InstitutionsPage({
                     : country
                       ? `No institutions found in ${country}.`
                       : "No institutions found."}{" "}
-                  <Link href="/institutions/" className="text-navy hover:underline">
+                  <Link prefetch={false} href="/institutions/" className="text-navy hover:underline">
                     Show all institutions.
                   </Link>
                 </td>
@@ -299,7 +300,7 @@ export default async function InstitutionsPage({
       {country && !term && pages > 1 ? (
         <nav className="flex items-center justify-between text-sm" aria-label="Institution pages">
           {pageClamped > 1 ? (
-            <Link href={href({ page: pageClamped - 1 })} className="text-navy hover:underline">
+            <Link prefetch={false} href={href({ page: pageClamped - 1 })} className="text-navy hover:underline">
               ← Previous
             </Link>
           ) : (
@@ -309,7 +310,7 @@ export default async function InstitutionsPage({
             Page {pageClamped.toLocaleString()} of {pages.toLocaleString()}
           </span>
           {pageClamped < pages ? (
-            <Link href={href({ page: pageClamped + 1 })} className="text-navy hover:underline">
+            <Link prefetch={false} href={href({ page: pageClamped + 1 })} className="text-navy hover:underline">
               Next →
             </Link>
           ) : (

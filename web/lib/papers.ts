@@ -21,7 +21,7 @@ import type { PaperSearchRow } from "@/lib/types";
  * so the first Apply/Reset needs no extra query.
  */
 
-const PAGE_SIZE = 40;
+const PAGE_SIZE = PAPERS_PAGE_SIZE;
 const BATCH_CHUNK = 500;
 const NAME_SECONDS = 86400;
 

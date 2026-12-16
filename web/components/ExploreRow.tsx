@@ -68,7 +68,7 @@ export function ExploreRow() {
             <span className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-slate-600">
               {item.eyebrow}
             </span>
-            <Link
+            <Link prefetch={false}
               href={item.href}
               className="mt-1.5 font-serif text-lg text-ink group-hover:text-navy"
             >
@@ -77,7 +77,7 @@ export function ExploreRow() {
             <p className="mt-1 flex-1 text-sm leading-relaxed text-muted">{item.description}</p>
             <div className="mt-3 flex flex-wrap gap-1.5">
               {item.chips.map((chip) => (
-                <Link
+                <Link prefetch={false}
                   key={chip.label}
                   href={chip.href}
                   className="rounded-full border border-stone-line bg-canvas px-2.5 py-1 text-[11px] text-muted hover:border-navy hover:text-navy"
@@ -86,7 +86,7 @@ export function ExploreRow() {
                 </Link>
               ))}
             </div>
-            <Link href={item.href} className="mt-3 text-xs text-navy hover:underline">
+            <Link prefetch={false} href={item.href} className="mt-3 text-xs text-navy hover:underline">
               Open →
             </Link>
           </div>

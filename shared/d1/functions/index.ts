@@ -10,6 +10,10 @@ import {
   searchPapers,
 } from "./search";
 import {
+  getEditionCommonPresenters,
+  getInstitutionRelations,
+} from "./relations";
+import {
   authorSlugsFor,
   getAlertSignals,
   getConferenceEdition,
@@ -51,6 +55,8 @@ export const RPC: Record<string, (db: DB, args: Record<string, any>) => Promise<
   get_institution_page_parallel: getInstitutionPageParallel,
   get_institution_series_counts: getInstitutionSeriesCounts,
   get_institution_countries: getInstitutionCountries,
+  get_institution_relations: getInstitutionRelations,
+  get_edition_common_presenters: getEditionCommonPresenters,
   get_institution_paper_facets: getInstitutionPaperFacets,
   get_edition_paper_facets: getEditionPaperFacets,
   get_jel_paper_facets: getJelPaperFacets,

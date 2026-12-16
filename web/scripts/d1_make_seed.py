@@ -112,7 +112,8 @@ FROM edition e LEFT JOIN series se ON se.series_id = e.series_id;
 INSERT INTO mv_search_entities (entity_type, entity_id, label, sublabel, search_text, aliases, weight)
 SELECT 'institution', i.institution_id, i.canonical_name, COALESCE(i.country, ''),
        lower(i.canonical_name), '[]', 1
-FROM institution i;
+FROM institution i
+WHERE i.ror_status = 'matched';
 INSERT INTO mv_search_entities (entity_type, entity_id, label, sublabel, search_text, aliases, weight)
 SELECT 'jel', d.code, d.code, COALESCE(d.description, ''), lower(d.code || ' ' || COALESCE(d.description, '')), '[]', 1
 FROM mv_jel_descriptions d;
@@ -345,12 +346,12 @@ JOIN mv_paper_facts j ON j.paper_id = pi.paper_id
 WHERE j.jel_level2 IS NOT NULL
 GROUP BY pi.institution_id, j.jel_level2;
 
--- mv_conference_summary
+-- mv_conference_summary (mirrors Supabase migration 0015)
 INSERT INTO mv_conference_summary (edition_id, series_id, year, papers, institutions, policy_papers)
 SELECT f.edition_id, f.series_id, f.year,
-       COUNT(*) AS papers,
-       COUNT(DISTINCT pi.institution_id) AS institutions,
-       COUNT(DISTINCT CASE WHEN i.ror_status = 'matched' THEN pi.paper_id END) AS policy_papers
+       COUNT(DISTINCT f.paper_id) AS papers,
+       COUNT(DISTINCT CASE WHEN i.ror_id IS NOT NULL THEN pi.institution_id END) AS institutions,
+       COUNT(CASE WHEN i.ror_id LIKE '%ror.org%' THEN 1 END) AS policy_papers
 FROM mv_paper_facts f
 LEFT JOIN mv_paper_institutions pi ON pi.paper_id = f.paper_id
 LEFT JOIN institution i ON i.institution_id = pi.institution_id
@@ -382,53 +383,85 @@ FROM mv_conference_jel_profile p
 JOIN edition e ON e.edition_id = p.edition_id
 WHERE p.jel_level2 IS NOT NULL;
 
--- mv_conference_openness
+-- mv_conference_openness (mirrors Supabase migrations 0026/0027/0049)
 WITH p AS (
   SELECT paper_id, edition_id FROM mv_paper_facts
 ),
 inst AS (
-  SELECT p.edition_id, pi.institution_id, COUNT(DISTINCT p.paper_id) AS n
-  FROM p JOIN mv_paper_institutions pi ON pi.paper_id = p.paper_id
-  GROUP BY p.edition_id, pi.institution_id
-),
-ihhi AS (
-  SELECT edition_id, SUM(s * s) AS hhi FROM (
-    SELECT edition_id, n * 1.0 / SUM(n) OVER (PARTITION BY edition_id) AS s FROM inst
-  ) GROUP BY edition_id
-),
-country AS (
-  SELECT p.edition_id, i.country, COUNT(DISTINCT p.paper_id) AS n
+  SELECT p.edition_id, pi.institution_id,
+         COUNT(DISTINCT p.paper_id) AS n,
+         COUNT(DISTINCT p.paper_id) * 1.0
+           / SUM(COUNT(DISTINCT p.paper_id)) OVER (PARTITION BY p.edition_id) AS share
   FROM p JOIN mv_paper_institutions pi ON pi.paper_id = p.paper_id
   JOIN institution i ON i.institution_id = pi.institution_id
-  WHERE i.country IS NOT NULL AND i.country <> ''
+  WHERE i.ror_id IS NOT NULL
+  GROUP BY p.edition_id, pi.institution_id
+),
+inst_ranked AS (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY edition_id ORDER BY share DESC, institution_id) AS rn
+  FROM inst
+),
+inst_stats AS (
+  SELECT edition_id,
+         ROUND(SUM(share * share), 6) AS hhi,
+         ROUND(SUM(CASE WHEN rn <= 3 THEN share ELSE 0 END), 4) AS top3_share
+  FROM inst_ranked GROUP BY edition_id
+),
+country AS (
+  SELECT p.edition_id, i.country,
+         COUNT(DISTINCT p.paper_id) AS n,
+         COUNT(DISTINCT p.paper_id) * 1.0
+           / SUM(COUNT(DISTINCT p.paper_id)) OVER (PARTITION BY p.edition_id) AS share
+  FROM p JOIN mv_paper_institutions pi ON pi.paper_id = p.paper_id
+  JOIN institution i ON i.institution_id = pi.institution_id
+  WHERE i.ror_id IS NOT NULL AND i.country IS NOT NULL AND i.country <> ''
   GROUP BY p.edition_id, i.country
 ),
-chhi AS (
-  SELECT edition_id, SUM(s * s) AS hhi FROM (
-    SELECT edition_id, n * 1.0 / SUM(n) OVER (PARTITION BY edition_id) AS s FROM country
-  ) GROUP BY edition_id
+country_ranked AS (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY edition_id ORDER BY n DESC, country) AS rn
+  FROM country
+),
+country_stats AS (
+  SELECT edition_id,
+         ROUND(SUM(share * share), 6) AS hhi,
+         ROUND(SUM(CASE WHEN rn <= 3 THEN share ELSE 0 END), 4) AS top3_share
+  FROM country_ranked GROUP BY edition_id
 ),
 jel AS (
   SELECT edition_id, jel_level2, COUNT(DISTINCT paper_id) AS n
   FROM mv_paper_facts WHERE jel_level2 IS NOT NULL
   GROUP BY edition_id, jel_level2
 ),
-jhhi AS (
-  SELECT edition_id, SUM(s * s) AS hhi FROM (
-    SELECT edition_id, n * 1.0 / SUM(n) OVER (PARTITION BY edition_id) AS s FROM jel
-  ) GROUP BY edition_id
+jel_ranked AS (
+  SELECT edition_id, jel_level2, n,
+         n * 1.0 / SUM(n) OVER (PARTITION BY edition_id) AS share,
+         ROW_NUMBER() OVER (PARTITION BY edition_id ORDER BY n DESC, jel_level2) AS rn
+  FROM jel
+),
+jel_stats AS (
+  SELECT edition_id,
+         ROUND(SUM(share * share), 6) AS hhi,
+         MAX(CASE WHEN rn = 1 THEN jel_level2 END) AS top_jel,
+         ROUND(MAX(CASE WHEN rn = 1 THEN share END), 4) AS top_jel_share
+  FROM jel_ranked GROUP BY edition_id
 )
 INSERT INTO mv_conference_openness (edition_id, papers, inst_n, country_n, jel_n, inst_hhi, country_hhi, jel_hhi, host_institution, host_share, institution_top3_share, country_top3_share, top_jel, top_jel_share)
 SELECT pc.edition_id, pc.papers,
        COALESCE((SELECT COUNT(DISTINCT institution_id) FROM inst WHERE inst.edition_id = pc.edition_id), 0),
        COALESCE((SELECT COUNT(DISTINCT country) FROM country WHERE country.edition_id = pc.edition_id), 0),
        COALESCE((SELECT COUNT(DISTINCT jel_level2) FROM jel WHERE jel.edition_id = pc.edition_id), 0),
-       ihhi.hhi, chhi.hhi, jhhi.hhi, e.host_institution, NULL, NULL, NULL, NULL, NULL
+       ih.hhi, ch.hhi, jh.hhi, e.host_institution,
+       (SELECT ROUND(SUM(x.share), 4)
+          FROM inst x JOIN institution hi ON hi.institution_id = x.institution_id
+         WHERE x.edition_id = pc.edition_id
+           AND e.host_institution IS NOT NULL
+           AND lower(hi.canonical_name) = lower(e.host_institution)),
+       ih.top3_share, ch.top3_share, jh.top_jel, jh.top_jel_share
 FROM mv_conference_summary pc
 JOIN edition e ON e.edition_id = pc.edition_id
-LEFT JOIN ihhi ON ihhi.edition_id = pc.edition_id
-LEFT JOIN chhi ON chhi.edition_id = pc.edition_id
-LEFT JOIN jhhi ON jhhi.edition_id = pc.edition_id;
+LEFT JOIN inst_stats ih ON ih.edition_id = pc.edition_id
+LEFT JOIN country_stats ch ON ch.edition_id = pc.edition_id
+LEFT JOIN jel_stats jh ON jh.edition_id = pc.edition_id;
 
 -- mv_edition_paper_rows (with authors_detail JSON)
 INSERT INTO mv_edition_paper_rows (edition_id, paper_id, series_id, year, series_name, title, session_name, session_ordinal, authors, institutions, institution_ids, jel_codes, authors_detail)

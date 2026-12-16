@@ -30,7 +30,7 @@ export function DeadlineTable({
     return (
       <p className="px-4 py-10 text-center text-sm text-muted">
         No calls for papers recorded{showClosed ? "" : " yet"} for this field. Check back, or{" "}
-        <Link href="/conferences" className="text-navy hover:underline">
+        <Link prefetch={false} href="/conferences" className="text-navy hover:underline">
           browse all conferences
         </Link>
         .
@@ -71,7 +71,7 @@ export function DeadlineTable({
             return (
               <tr key={row.edition_id} className={past ? "text-muted" : "hover:bg-row-hover"}>
                 <td className="px-4 py-3 align-top">
-                  <Link
+                  <Link prefetch={false}
                     href={seriesHref(row.series_id)}
                     className="font-serif text-[1.02rem] text-ink hover:text-navy hover:underline"
                   >
@@ -88,7 +88,7 @@ export function DeadlineTable({
                       const href = jelHref?.(code) ?? null;
                       const label = jelLabel?.(code);
                       return href ? (
-                        <Link
+                        <Link prefetch={false}
                           key={code}
                           href={href}
                           title={label ? `${code} · ${label}` : code}

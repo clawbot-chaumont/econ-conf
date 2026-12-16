@@ -36,7 +36,7 @@ def write_json(path: Path, value):
     # transparently decompresses .json.gz and falls back to plain JSON.
     data = json.dumps(value, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     out = path.with_name(path.name + ".gz")
-    out.write_bytes(gzip.compress(data, compresslevel=9))
+    out.write_bytes(gzip.compress(data, compresslevel=9, mtime=0))
 
 
 def main() -> int:
@@ -92,7 +92,7 @@ def main() -> int:
     # institutions: summary rows + slug
     inst_rows = []
     for r in db.execute("""
-        select s.institution_id, s.canonical_name, s.ror_id, s.country, s.papers, s.appearances, s.conferences, s.editions
+        select s.institution_id, s.canonical_name, s.ror_id, s.country, s.papers, s.appearances, s.conferences, s.editions, s.ror_status
         from mv_institution_summary s order by s.papers desc, s.institution_id
     """):
         row = dict(r)
@@ -159,7 +159,7 @@ def main() -> int:
 
     fallback_editions = []
     for r in db.execute("""
-        select e.edition_id, e.series_id, e.year, e.city, e.country, e.start_date,
+        select e.edition_id, e.series_id, e.year, e.city, e.country, e.start_date, e.created_at,
                se.name as series_name, se.short_name as series_short_name
         from edition e left join series se on se.series_id = e.series_id
         where e.start_date is not null order by e.start_date desc limit 60
@@ -167,6 +167,7 @@ def main() -> int:
         fallback_editions.append({
             "edition_id": r["edition_id"], "series_id": r["series_id"], "year": int(r["year"] or 0),
             "city": r["city"], "country": r["country"], "start_date": r["start_date"],
+            "created_at": r["created_at"],
             "series": {"name": r["series_name"], "short_name": r["series_short_name"]} if r["series_name"] else None,
         })
     write_json(tables_dir / "corpus_fallback_editions.json", fallback_editions)
@@ -200,7 +201,23 @@ def main() -> int:
         {"edition_id": r["edition_id"], "jel_letter": r["jel_letter"], "jel_level2": r["jel_level2"], "papers": int(r["papers"] or 0)}
         for r in db.execute("select edition_id, jel_letter, jel_level2, papers from mv_conference_jel_profile")
     ])
-    write_json(tables_dir / "conference_openness.json", [dict(r) for r in db.execute("select * from mv_conference_openness")])
+    country_breakdown = defaultdict(list)
+    for r in db.execute("""
+        select f.edition_id, i.country, count(distinct f.paper_id) as papers
+        from mv_paper_facts f
+        join mv_paper_institutions pi on pi.paper_id = f.paper_id
+        join institution i on i.institution_id = pi.institution_id
+        where i.ror_id is not null and i.country is not null
+        group by f.edition_id, i.country
+        order by f.edition_id, papers desc, i.country
+    """):
+        country_breakdown[r["edition_id"]].append({"country": r["country"], "papers": int(r["papers"] or 0)})
+    openness_rows = []
+    for r in db.execute("select * from mv_conference_openness"):
+        row = dict(r)
+        row["country_breakdown"] = country_breakdown.get(r["edition_id"], [])
+        openness_rows.append(row)
+    write_json(tables_dir / "conference_openness.json", openness_rows)
     write_json(tables_dir / "jel_by_conference.json", [
         {"jel_level2": r["jel_level2"], "papers": int(r["papers"] or 0), "edition": {"series_id": r["series_id"], "status": r["status"]}}
         for r in db.execute("""

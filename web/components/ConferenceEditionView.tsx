@@ -3,17 +3,20 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { unstable_cache } from "@/lib/unstableCache";
 import { repository } from "@/lib/repository";
-import { fmtDate, fmtDateRange } from "@/lib/format";
+import { fmtDate, fmtDateRange, plural } from "@/lib/format";
 import { editionLifecycle } from "@/lib/edition-status";
 import { createJelNamer, trimJelDescriptions } from "@/lib/jel";
 import {
   getConferenceEdition,
   getConferencePapers,
+  getEditionCommonPresenters,
+  getEditionCountryBreakdown,
   getEditionPaperFacets,
   getJelDescriptions,
 } from "@/lib/data";
 import type {
   ConferenceOpenness,
+  CommonPresenterConferenceRow,
   ConferencePageData,
   JelProfileRow,
   PaperSearchRow,
@@ -36,6 +39,7 @@ import { JsonLd, graph } from "@/components/JsonLd";
 import { breadcrumbList, conferenceEvent, isConferenceIndexable, itemList, stripTrailingYear, trimWords } from "@/lib/seo";
 import { institutionShortLabel } from "@/lib/institution";
 import { buildProgrammeSlugs } from "@/lib/entitySlugs";
+import { InlineNewsletterBox } from "@/components/InlineNewsletterBox";
 
 /**
  * Shared renderer for a conference edition. Both the evergreen series sub-page
@@ -54,6 +58,7 @@ type EditionStats = {
   institutions: number;
   openness: ConferenceOpenness | null;
   top_institutions: TopInstitution[];
+  country_breakdown: { country: string; papers: number }[];
   jel_profile: JelProfileRow[];
 };
 
@@ -91,6 +96,10 @@ const editionStatsData = unstable_cache(
         papers: row.papers,
         share: row.share,
         country: countryById.get(row.institution_id) ?? null,
+      })),
+      country_breakdown: (opennessRows[0]?.country_breakdown ?? []).map((row) => ({
+        country: row.country,
+        papers: Number(row.papers),
       })),
       jel_profile: jel as JelProfileRow[],
     };
@@ -176,7 +185,7 @@ export async function renderConferenceEdition({
   jelFilter: string | null;
   hrefForEdition: EditionHref;
 }) {
-  const [bundle, descriptions, facetData] = await Promise.all([
+  const [bundle, descriptions, facetData, commonPresentersRaw, editionCountries] = await Promise.all([
     getConferenceEdition(editionId),
     getJelDescriptions(),
     // Facets are optional analytics: fetch them in parallel with the page
@@ -184,6 +193,11 @@ export async function renderConferenceEdition({
     getEditionPaperFacets(editionId).catch((err) => {
       console.error("edition page: facets failed", err);
       return EMPTY_PAPER_FACETS;
+    }),
+    getEditionCommonPresenters(editionId),
+    getEditionCountryBreakdown(editionId).catch((err) => {
+      console.error("edition page: country breakdown failed", err);
+      return [] as { country: string; papers: number }[];
     }),
   ]);
 
@@ -210,10 +224,23 @@ export async function renderConferenceEdition({
 
   const totalPapers = summary?.papers ?? 0;
   const similar = (similarResult ?? []) as SimilarConferenceRow[];
+  const commonPresenters = (commonPresentersRaw ?? []) as CommonPresenterConferenceRow[];
 
   const topics = page.jel_profile.filter((row) => row.jel_level2);
   const classified = topics.reduce((sum, row) => sum + row.papers, 0);
   const hasProgram = totalPapers > 0;
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const cfpClosed = Boolean(edition.cfp_deadline && edition.cfp_deadline.slice(0, 10) < todayIso);
+  const focalNewsletter = !hasProgram || cfpClosed;
+  const newsletterProgrammeYear = hasProgram ? edition.year + 1 : edition.year;
+  // When a published programme already exists for the following edition, skip
+  // past it so the CTA targets the next call for papers rather than a
+  // programme that is already available.
+  const latestKnownEditionYear = Math.max(
+    edition.year,
+    ...page.series_editions.map((row) => row.year),
+  );
+  const newsletterNextCfpYear = latestKnownEditionYear + 1;
 
   let reference: EditionStats | null = null;
   if (!hasProgram) {
@@ -323,15 +350,15 @@ export async function renderConferenceEdition({
       <JsonLd data={jsonLd} />
       <header className="space-y-4 pb-8">
         <nav aria-label="Breadcrumb" className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-          <Link href="/" className="hover:text-navy">
+          <Link prefetch={false} href="/" className="hover:text-navy">
             Home
           </Link>
           <span className="px-1.5 text-stone-400">/</span>
-          <Link href="/conferences" className="hover:text-navy">
+          <Link prefetch={false} href="/conferences" className="hover:text-navy">
             Conferences
           </Link>
           <span className="px-1.5 text-stone-400">/</span>
-          <Link href={seriesHref} className="hover:text-navy">
+          <Link prefetch={false} href={seriesHref} className="hover:text-navy">
             {seriesName}
           </Link>
         </nav>
@@ -387,6 +414,32 @@ export async function renderConferenceEdition({
         </div>
       </header>
 
+      {ALERTS_ENABLED ? (
+        <div className="pb-8">
+          <InlineNewsletterBox
+            eyebrow="Newsletter"
+            title={
+              focalNewsletter
+                ? hasProgram
+                  ? `Notify me when the ${newsletterNextCfpYear} ${seriesName} CFP is published`
+                  : `Notify me when the ${newsletterProgrammeYear} programme is published`
+                : `Track ${seriesName} and be notified of future CFPs and programs`
+            }
+            subtitle={
+              focalNewsletter
+                ? hasProgram
+                  ? `Get an email when ${seriesName} publishes its ${newsletterNextCfpYear} call for papers.`
+                  : `Get an email when ${seriesName} publishes its next programme${page.next_open_cfp?.cfp_deadline ? `, plus the CFP deadline` : ""}.`
+                : `Get an email when ${seriesName} opens its next call for papers or publishes a new programme.`
+            }
+            buttonLabel={focalNewsletter ? "Notify me" : "Track conference"}
+            contextLabel={`${seriesName} ${edition.year}`}
+            context={{ conference_slugs: [edition.series_id] }}
+            sourcePage={selfHref}
+          />
+        </div>
+      ) : null}
+
       {/* Every block below renders a single top rule, so adjacent sections never
           stack two lines. The rule is suppressed when the previous visible block
           already draws its own (the openness strip is bordered y). */}
@@ -439,6 +492,7 @@ export async function renderConferenceEdition({
           <div className="pt-8">
             <AnalyticalBreakdown
               institutions={page.top_institutions}
+              countries={editionCountries}
               jelProfile={page.jel_profile}
               jelNameFor={nameFor}
               classified={classified}
@@ -491,7 +545,7 @@ export async function renderConferenceEdition({
             <ul className="divide-y divide-stone-line">
               {similar.map((row) => (
                 <li key={row.edition_id}>
-                  <Link href={hrefForEdition(row.edition_id)} className="group flex items-baseline justify-between gap-3 py-2">
+                  <Link prefetch={false} href={hrefForEdition(row.edition_id)} className="group flex items-baseline justify-between gap-3 py-2">
                     <div className="min-w-0">
                       <span className="block truncate text-sm text-ink group-hover:text-navy" title={row.name}>
                         {row.name} {row.year}
@@ -511,8 +565,39 @@ export async function renderConferenceEdition({
         )}
       </div>
 
+      {commonPresenters.length ? (
+        <section className="border-t border-stone-line pt-8">
+          <LinkRowHead
+            title="Other conferences with common presenters"
+            subtitle="Other conference series whose programmes share the most presenters with this edition"
+          />
+          <ul className="grid grid-cols-1 divide-y divide-stone-line sm:grid-cols-2 sm:gap-x-8 sm:divide-y-0">
+            {commonPresenters.map((row) => (
+              <li key={row.edition_id} className="sm:border-b sm:border-stone-line">
+                <Link prefetch={false}
+                  href={hrefForEdition(row.edition_id)}
+                  className="group flex items-baseline justify-between gap-3 py-2.5"
+                >
+                  <div className="min-w-0">
+                    <span className="block truncate text-sm text-ink group-hover:text-navy" title={row.name}>
+                      {row.name} {row.year}
+                    </span>
+                    <span className="text-xs text-muted">
+                      {[row.city, row.country].filter(Boolean).join(", ") || "Location TBA"}
+                    </span>
+                  </div>
+                  <span className="shrink-0 font-mono text-[11px] text-terracotta tabular-nums">
+                    {plural(row.common_presenters, "common presenter")}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-stone-line py-3 text-sm">
-        <Link href="/conferences" className="text-navy hover:underline">
+        <Link prefetch={false} href="/conferences" className="text-navy hover:underline">
           ← All conferences
         </Link>
         {hasProgram ? (
@@ -522,17 +607,6 @@ export async function renderConferenceEdition({
         ) : null}
       </div>
 
-      {ALERTS_ENABLED ? (
-        <section className="border-l-[3px] border-terracotta bg-terracotta-soft/50 px-5 py-4">
-          <h2 className="text-base text-ink">Follow the fields you care about</h2>
-          <p className="mt-1 text-sm text-muted">
-            Get a 14-day reminder before each CFP deadline for the institutions and JEL fields you follow.
-          </p>
-          <Link href="/alerts" className="mt-2 inline-block text-sm text-navy hover:underline">
-            Set up alerts →
-          </Link>
-        </section>
-      ) : null}
     </div>
   );
 }
@@ -714,7 +788,7 @@ function ReferenceProfile({
             Reference from previous cycle
           </span>
         </div>
-        <Link href={hrefForEdition(reference.edition.edition_id)} className="text-sm text-navy hover:underline">
+        <Link prefetch={false} href={hrefForEdition(reference.edition.edition_id)} className="text-sm text-navy hover:underline">
           View full {reference.edition.year} edition →
         </Link>
       </div>
@@ -724,6 +798,7 @@ function ReferenceProfile({
       {reference.openness ? <MetricStrip openness={reference.openness} /> : null}
       <AnalyticalBreakdown
         institutions={reference.top_institutions}
+        countries={reference.country_breakdown}
         jelProfile={reference.jel_profile}
         jelNameFor={jelNameFor}
         classified={classified}

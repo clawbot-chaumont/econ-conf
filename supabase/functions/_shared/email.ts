@@ -26,7 +26,7 @@ export function emailConfigured(): boolean {
  * the email instead of failing, so the double-opt-in flow is testable locally.
  */
 function devEmailMode(): boolean {
-  if (Deno.env.get("DEV_EMAIL_MODE") === "1") return true;
+  if (Deno.env.get("DEV_EMAIL_MODE") === "0") return false;
   const site = (Deno.env.get("PUBLIC_SITE_URL") ?? "").toLowerCase();
   return site.includes("localhost") || site.includes("127.0.0.1");
 }

@@ -6,7 +6,7 @@ import { readCappedBody } from "@/lib/routeGuards";
 // GET/PATCH proxy to the `alerts-preferences` Edge Function. Uses the stable
 // manage_token (query for GET, body for PATCH); no login required. The token is
 // validated and secrets/rate limits stay in the Edge Function.
-const MAX_BODY_BYTES = 8 * 1024;
+const MAX_BODY_BYTES = 16 * 1024;
 const TOKEN_RE = /^[A-Za-z0-9_-]{8,256}$/;
 
 function proxyFailure(context: string) {

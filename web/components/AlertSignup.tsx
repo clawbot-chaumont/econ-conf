@@ -193,18 +193,19 @@ export function AlertSignup({
     const jelLettersPayload = normalizeLetters(letters);
     const institutionIds = picked.map((item) => item.id);
 
-    if (jelLettersPayload.length === 0 && institutionIds.length === 0) {
-      setStatus({ kind: "error", message: "Choose at least one JEL field or institution." });
-      return;
-    }
-
     if (manageToken) {
       setStatus({ kind: "loading", message: "Saving…" });
       try {
         const response = await fetch(functionsUrl("alerts-preferences"), {
           method: "PATCH",
           headers: functionsHeaders(),
-          body: JSON.stringify({ token: manageToken, jel_letters: jelLettersPayload, institution_ids: institutionIds }),
+          body: JSON.stringify({
+          token: manageToken,
+          jel_letters: jelLettersPayload,
+          institution_ids: institutionIds,
+          jel_codes: jelLettersPayload.length || institutionIds.length ? jelLettersPayload : ["ALL"],
+          institution_slugs: institutionIds,
+        }),
         });
         if (!response.ok) {
           const body = (await response.json().catch(() => ({}))) as { error?: string };
@@ -230,16 +231,17 @@ export function AlertSignup({
           email: email.trim(),
           jel_letters: jelLettersPayload,
           institution_ids: institutionIds,
+          jel_codes: jelLettersPayload.length || institutionIds.length ? jelLettersPayload : ["ALL"],
+          institution_slugs: institutionIds,
           source_page: sourcePage ?? (typeof window !== "undefined" ? window.location.pathname : null),
           website,
         }),
       });
       if (!response.ok) {
         const body = (await response.json().catch(() => ({}))) as { error?: string };
-        const message =
-          body.error === "no_selection"
-            ? "Choose at least one JEL field or institution."
-            : body.error ?? `Request failed (${response.status})`;
+        const message = body.error === "no_selection"
+          ? "Could not save your preferences. Please try again."
+          : body.error ?? `Request failed (${response.status})`;
         throw new Error(message);
       }
       setDone(true);
@@ -356,7 +358,7 @@ export function AlertSignup({
     done && !manageToken ? (
       <p className="text-xs text-teal">
         Want to change your institution or JEL field?{" "}
-        <Link href="/alerts" className="text-navy underline">
+        <Link prefetch={false} href="/alerts" className="text-navy underline">
           Manage your alerts →
         </Link>
       </p>

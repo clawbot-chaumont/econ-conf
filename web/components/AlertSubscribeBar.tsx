@@ -4,7 +4,21 @@ import { useState } from "react";
 import Link from "next/link";
 import { functionsHeaders, functionsUrl } from "@/lib/urls";
 
-type Status = { kind: "idle" | "loading" | "error" } | { kind: "sent"; email: string };
+type Status =
+  | { kind: "idle" | "loading" }
+  | { kind: "error"; message: string }
+  | { kind: "sent"; email: string };
+
+function errorMessageFor(code: string): string {
+  if (code === "invalid_email") return "Use a valid email address and try again.";
+  if (code === "rate_limited") return "Too many attempts — please try again in a minute.";
+  if (code === "email_failed") return "We could not send the confirmation email. Please try again later.";
+  if (code === "turnstile_failed") return "Verification failed. Please reload and try again.";
+  if (code === "origin_not_allowed" || code === "subscription service unavailable") {
+    return "The alert service is unavailable right now. Please try again shortly.";
+  }
+  return "Could not save your alert. Please try again.";
+}
 
 /**
  * Editorial email-alert capture used on institution and JEL topic pages.
@@ -50,35 +64,43 @@ export function AlertSubscribeBar({
     const clean = email.trim();
 
     if (!clean) {
-      setStatus({ kind: "error" });
+      setStatus({ kind: "error", message: "Enter an email address." });
       return;
     }
     if (invalidEmail(clean)) {
-      setStatus({ kind: "error" });
+      setStatus({ kind: "error", message: "Use a valid email address and try again." });
       return;
     }
 
     setStatus({ kind: "loading" });
     try {
+      const jelLetters = !isInstitution && jelLetter ? [jelLetter] : [];
+      const institutionIds = isInstitution && institutionId ? [institutionId] : [];
       const response = await fetch(functionsUrl("subscribe-alert"), {
         method: "POST",
         headers: functionsHeaders(),
         body: JSON.stringify({
           email: clean,
-          jel_letters: !isInstitution && jelLetter ? [jelLetter] : [],
-          institution_ids: isInstitution && institutionId ? [institutionId] : [],
+          jel_letters: jelLetters,
+          institution_ids: institutionIds,
+          jel_codes: jelLetters.length ? jelLetters : institutionIds.length ? [] : ["ALL"],
+          institution_slugs: institutionIds,
           source_page: sourcePage,
           website,
         }),
       });
-      if (!response.ok) throw new Error(`Request failed (${response.status})`);
+      if (!response.ok) {
+        const body = (await response.json().catch(() => ({}))) as { error?: string };
+        throw new Error(body.error ?? `Request failed (${response.status})`);
+      }
       setStatus({ kind: "sent", email: clean });
-    } catch {
-      setStatus({ kind: "error" });
+    } catch (error) {
+      const code = error instanceof Error ? error.message : "";
+      setStatus({ kind: "error", message: errorMessageFor(code) });
     }
   }
 
-  const errorMessage = status.kind === "error" ? "Use a valid email address and try again." : null;
+  const errorMessage = status.kind === "error" ? status.message : null;
 
   return (
     <section
@@ -100,7 +122,7 @@ export function AlertSubscribeBar({
               <p>
                 Check <span className="font-medium">{status.email}</span> to confirm your alert.
               </p>
-              <Link
+              <Link prefetch={false}
                 href="/alerts"
                 className="mt-1 inline-block text-xs text-navy hover:underline"
               >
@@ -139,7 +161,7 @@ export function AlertSubscribeBar({
               ) : null}
               <p className="mt-2 text-[11px] leading-relaxed text-muted">
                 Double opt-in · 1-click unsubscribe ·{" "}
-                <Link href="/alerts" className="text-navy hover:underline">
+                <Link prefetch={false} href="/alerts" className="text-navy hover:underline">
                   Combine JELs &amp; institutions →
                 </Link>
               </p>

@@ -110,6 +110,7 @@ export class SupabaseRepository implements DataRepository {
         sb
           .from("mv_institution_summary")
           .select("institution_id, canonical_name, papers, editions")
+          .eq("ror_status", "matched")
           .order("institution_id")
           .range(offset, offset + PAGE - 1),
       );
@@ -127,7 +128,7 @@ export class SupabaseRepository implements DataRepository {
   }
 
   async getInstitutionSummaries(options: InstitutionListOptions = {}): Promise<InstitutionSummary[]> {
-    const { country, ids, orderBy = "papers", offset, limit } = options;
+    const { country, ids, orderBy = "papers", offset, limit, matchedOnly } = options;
     let query = this.client()
       .from("mv_institution_summary")
       .select(INSTITUTION_SUMMARY_COLUMNS);
@@ -136,6 +137,7 @@ export class SupabaseRepository implements DataRepository {
       query = query.in("institution_id", ids);
     }
     if (country) query = query.eq("country", country);
+    if (matchedOnly) query = query.eq("ror_status", "matched");
     query = query.order("papers", { ascending: false });
     if (orderBy === "papers_name") query = query.order("canonical_name");
     if (typeof offset === "number" && typeof limit === "number") {
@@ -236,7 +238,7 @@ export class SupabaseRepository implements DataRepository {
   async getCorpusFallbackEditions(): Promise<CorpusFallbackEditionRow[]> {
     const { data } = await this.client()
       .from("edition")
-      .select("edition_id, series_id, year, city, country, start_date, series(name, short_name)")
+      .select("edition_id, series_id, year, city, country, start_date, created_at, series(name, short_name)")
       .not("start_date", "is", null)
       .order("start_date", { ascending: false })
       .limit(60);
@@ -286,7 +288,7 @@ export class SupabaseRepository implements DataRepository {
       this.client()
         .from("mv_conference_openness")
         .select(
-          "edition_id, papers, inst_n, country_n, jel_n, inst_hhi, country_hhi, jel_hhi, host_share, institution_top3_share, country_top3_share, top_jel, top_jel_share, host_institution",
+          "edition_id, papers, inst_n, country_n, jel_n, inst_hhi, country_hhi, jel_hhi, host_share, institution_top3_share, country_top3_share, top_jel, top_jel_share, host_institution, country_breakdown",
         )
         .in("edition_id", editionIds),
     );

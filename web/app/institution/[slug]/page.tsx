@@ -10,6 +10,7 @@ import {
   getInstitutionPageBundle,
   getInstitutionPaperFacets,
   getInstitutionPapers,
+  getInstitutionRelations,
   getInstitutionSeriesCounts,
   getJelDescriptions,
   getSeriesIndex,
@@ -17,15 +18,17 @@ import {
 import { getSeriesSlugIndex } from "@/lib/slugs";
 import { PAPERS_PAGE_SIZE } from "@/lib/paperScope";
 import { institutionKind, kindLabel } from "@/lib/institution";
+import { institutionSlug } from "@/lib/slug";
 import { resolveInstitutionSlug, buildProgrammeSlugs } from "@/lib/entitySlugs";
 import type { JelProfileRow } from "@/lib/types";
 import type { RankedBarItem } from "@/components/RankedBarList";
 import { FocusGrid, RankedBarList } from "@/components/RankedBarList";
+import { BubbleChart, type BubbleChartItem } from "@/components/BubbleChart";
 import { ProgrammeExplorer } from "@/components/ProgrammeExplorer";
 import { Breadcrumb, Button, Kicker, PageFooter, StatRibbon, selectClass } from "@/components/ui";
 import { ogImage } from "@/lib/og";
 import { ALERTS_ENABLED } from "@/lib/features";
-import { AlertSubscribeBar } from "@/components/AlertSubscribeBar";
+import { InlineNewsletterBox } from "@/components/InlineNewsletterBox";
 import { canonicalUrl, conferenceEditionPath, institutionPath, siteUrl } from "@/lib/urls";
 import { JsonLd, graph } from "@/components/JsonLd";
 import { breadcrumbList, institutionOrganization, isInstitutionIndexable, itemList, trimWords } from "@/lib/seo";
@@ -138,10 +141,10 @@ export default async function InstitutionPage({
   const compareId = sp.compare?.trim() || null;
   const paperQuery = sp.q?.trim() || null;
 
-  const [bundle, comparePage, seriesRows, descriptions, pickerResult, seriesSlugs, facetData] =
+  const [bundle, comparePage, seriesRows, descriptions, pickerResult, seriesSlugs, facetData, relations] =
     await Promise.all([
       // Only the profile page is needed here; papers are loaded in full below so
-      // the shared Papers component can paginate the whole set (not a 40-row
+      // the shared Papers component can paginate the whole set (not a 20-row
       // server page, which would hide the pagination bar on first paint).
       getInstitutionPageBundle(id, jelFilter, seriesFilter, paperQuery, 0, 1),
       compareId && compareId !== id ? getInstitutionPage(compareId) : Promise.resolve(null),
@@ -150,9 +153,10 @@ export default async function InstitutionPage({
       repo.getInstitutionOptions(25),
       getSeriesSlugIndex(),
       getInstitutionPaperFacets(id),
+      getInstitutionRelations(id),
     ]);
 
-  // Load only the first page (≈40 rows) plus the full match count, exactly like
+  // Load only the first page (20 rows) plus the full match count, exactly like
   // the conference page: the client fetches further pages on demand, so payload
   // and render cost are O(page), independent of how many papers the institution
   // has (NBER ≈ 623). Slugs for later pages fall back to the computed form.
@@ -285,7 +289,29 @@ export default async function InstitutionPage({
   });
 
   const kind = institutionKind(inst.canonical_name);
-  const compareOptions = pickerResult.filter((row) => row.institution_id !== inst.institution_id);
+  // Supplement the static top-25 picker with co-authoring institutions, so
+  // related departments are one click away.
+  const compareMap = new Map<string, { institution_id: string; canonical_name: string }>();
+  for (const row of pickerResult) compareMap.set(row.institution_id, row);
+  for (const row of relations.coauthoring) {
+    if (!compareMap.has(row.institution_id)) {
+      compareMap.set(row.institution_id, { institution_id: row.institution_id, canonical_name: row.canonical_name });
+    }
+  }
+  compareMap.delete(inst.institution_id);
+  const compareOptions = [...compareMap.values()];
+
+  const coauthorItems: BubbleChartItem[] = relations.coauthoring
+    .filter((row) => row.institution_id !== inst.institution_id)
+    .map((row) => ({
+      id: row.institution_id,
+      label: row.canonical_name,
+      country: row.country,
+      value: row.shared_papers,
+      bubbleLabel: String(row.shared_papers),
+      href: institutionPath(row.slug ?? institutionSlug(row.canonical_name)),
+      tooltip: `${row.canonical_name} · ${plural(row.shared_papers, "shared paper")} with ${inst.canonical_name} · ${row.papers.toLocaleString()} papers on record`,
+    }));
 
   const canonical = canonicalUrl(canonicalPath);
   const knowsAbout = [...new Set(
@@ -387,7 +413,7 @@ export default async function InstitutionPage({
 
         <div className="flex flex-wrap items-center gap-2 text-sm">
           {compareInst ? (
-            <Link
+            <Link prefetch={false}
               href={pageHref({ compare: undefined })}
               className="inline-flex items-center gap-1.5 rounded-sm bg-terracotta-soft px-2.5 py-1 text-xs text-terracotta hover:bg-terracotta hover:text-white"
             >
@@ -448,7 +474,7 @@ export default async function InstitutionPage({
             {inst.papers < 15 ? (
               <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
                 Fewer than 15 papers — a field profile is indicative only.{" "}
-                <Link href={pageHref({ jel: undefined })} className="text-navy hover:underline">
+                <Link prefetch={false} href={pageHref({ jel: undefined })} className="text-navy hover:underline">
                   See all papers
                 </Link>
               </p>
@@ -457,11 +483,25 @@ export default async function InstitutionPage({
         }
       />
 
+      <section className="border-t border-stone-line pt-8">
+        <BubbleChart
+          title="Top co-authoring institutions"
+          subtitle={`Institutions sharing papers with ${inst.canonical_name} according to conference programs`}
+          metricLabel="shared papers"
+          items={coauthorItems}
+          maxItems={5}
+          empty="No co-authoring institutions recorded yet."
+        />
+      </section>
+
       {ALERTS_ENABLED ? (
-        <AlertSubscribeBar
-          variant="institution"
-          label={inst.canonical_name}
-          institutionId={inst.institution_id}
+        <InlineNewsletterBox
+          eyebrow="Newsletter"
+          title={`Follow ${inst.canonical_name} Research`}
+          subtitle={`Get notified of new papers presented by ${inst.canonical_name}.`}
+          buttonLabel="Follow research"
+          contextLabel={inst.canonical_name}
+          context={{ institution_slugs: [entry.slug] }}
           sourcePage={`/institution/${slug}`}
         />
       ) : null}
@@ -486,7 +526,7 @@ export default async function InstitutionPage({
       <PageFooter
         back={{ href: "/institutions", label: "← All institutions" }}
         trailing={
-          <Link
+          <Link prefetch={false}
             href={`/search/?q=${encodeURIComponent(inst.canonical_name)}`}
             className="text-navy hover:underline"
           >

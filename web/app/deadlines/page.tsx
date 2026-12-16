@@ -9,7 +9,7 @@ import { breadcrumbList, webSite, siteOrganization } from "@/lib/seo";
 import { JsonLd, graph } from "@/components/JsonLd";
 import { DeadlineTable } from "@/components/DeadlineTable";
 import { PageHeader, PageFooter, SectionHead } from "@/components/ui";
-import { AlertSignup } from "@/components/AlertSignup";
+import { DeadlinesNewsletterBox } from "@/components/DeadlinesNewsletterBox";
 import { ALERTS_ENABLED } from "@/lib/features";
 
 export const revalidate = 600;
@@ -36,7 +36,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function DeadlinesPage() {
+export default async function DeadlinesPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ jel?: string }>;
+}) {
+  const sp = searchParams ? await searchParams : {};
   const YEAR = new Date().getUTCFullYear() + 1;
   const [open, closed, baseline, descriptions, seriesSlug, jelSlug] = await Promise.all([
     getDeadlines(null, false, 500),
@@ -110,7 +115,10 @@ export default async function DeadlinesPage() {
       />
 
       {ALERTS_ENABLED ? (
-        <AlertSignup strip showHeading={false} sourcePage="/deadlines" />
+        <DeadlinesNewsletterBox
+          jelOptions={level1.map((row) => ({ code: row.code, name: nameFor(row.code) ?? row.code }))}
+          initialJel={sp.jel?.trim() ?? ""}
+        />
       ) : null}
 
       <section>
@@ -123,7 +131,7 @@ export default async function DeadlinesPage() {
             return (
               <div key={row.code} className="flex items-baseline justify-between gap-3 border-b border-stone-100 py-2">
                 {href ? (
-                  <Link href={href} className="font-serif text-[1rem] text-ink hover:text-navy hover:underline">
+                  <Link prefetch={false} href={href} className="font-serif text-[1rem] text-ink hover:text-navy hover:underline">
                     <span className="mr-1.5 rounded-sm border border-stone-line px-1 py-0.5 font-mono text-xs text-navy">
                       {row.code}
                     </span>
@@ -177,7 +185,7 @@ export default async function DeadlinesPage() {
       <PageFooter
         back={{ href: "/conferences", label: "Browse all conferences" }}
         trailing={
-          <Link href="/methodology" className="text-muted hover:text-navy">
+          <Link prefetch={false} href="/methodology" className="text-muted hover:text-navy">
             How deadlines are verified →
           </Link>
         }

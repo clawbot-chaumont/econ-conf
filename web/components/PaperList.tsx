@@ -40,7 +40,7 @@ export function PaperList({
       {activeFilters.length ? (
         <div className="flex flex-wrap gap-2">
           {activeFilters.map((filter) => (
-            <Link
+            <Link prefetch={false}
               key={filter.label}
               href={filter.href}
               className="inline-flex items-center gap-1 rounded-full border border-stone-line bg-paper px-2.5 py-1 text-xs text-ink hover:border-navy hover:text-navy"

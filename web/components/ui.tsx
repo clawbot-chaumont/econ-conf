@@ -92,7 +92,7 @@ export function Breadcrumb({ items }: { items: { label: string; href?: string }[
         <span key={`${item.label}-${index}`}>
           {index > 0 ? <span aria-hidden className="px-1.5 text-stone-400">/</span> : null}
           {item.href ? (
-            <Link href={item.href} className="hover:text-navy">
+            <Link prefetch={false} href={item.href} className="hover:text-navy">
               {item.label}
             </Link>
           ) : (
@@ -164,7 +164,7 @@ export function Button({
   if (href) {
     const external = href.startsWith("http");
     return (
-      <Link
+      <Link prefetch={false}
         href={href}
         className={cls}
         title={rest.title}
@@ -210,7 +210,7 @@ export function Segmented<T extends string>({
           active ? "bg-navy text-white" : "text-muted hover:text-navy"
         }`;
         return renderHref ? (
-          <Link
+          <Link prefetch={false}
             key={option.value}
             href={renderHref(option.value)}
             scroll={false}
@@ -259,7 +259,7 @@ export function Chip({
   }`;
   if (href) {
     return (
-      <Link href={href} className={cls} title={title} aria-current={active ? "page" : undefined} scroll={scroll}>
+      <Link prefetch={false} href={href} className={cls} title={title} aria-current={active ? "page" : undefined} scroll={scroll}>
         {children}
       </Link>
     );
@@ -325,7 +325,7 @@ export function StatRibbon({ items }: { items: StatItem[] }) {
         return (
           <div key={item.label} className="px-2 py-4 text-center">
             {item.href ? (
-              <Link href={item.href} className="block hover:text-navy">
+              <Link prefetch={false} href={item.href} className="block hover:text-navy">
                 {body}
               </Link>
             ) : (
@@ -343,7 +343,7 @@ export function PageFooter({ back, trailing }: { back?: { href: string; label: s
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-stone-line pt-5 text-sm">
       {back ? (
-        <Link href={back.href} className="text-navy hover:underline">
+        <Link prefetch={false} href={back.href} className="text-navy hover:underline">
           {back.label}
         </Link>
       ) : (

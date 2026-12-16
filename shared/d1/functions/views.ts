@@ -581,7 +581,7 @@ export async function getHomeCorpusCards(db: DB, args: Record<string, any> = {})
   const limit = clamp(args.p_limit, 3, 1, 12);
   const { results } = await db
     .prepare(
-      `SELECT e.edition_id, e.series_id, e.year, e.city, e.country, e.start_date,
+      `SELECT e.edition_id, e.series_id, e.year, e.city, e.country, e.start_date, e.created_at,
               cs.papers, cs.institutions, se.name AS series_name, se.short_name AS series_short_name
        FROM edition e
        JOIN mv_conference_summary cs ON cs.edition_id = e.edition_id AND cs.papers >= 5
@@ -617,7 +617,8 @@ export async function getHomeCorpusCards(db: DB, args: Record<string, any> = {})
     edition_id: p.edition_id, series_id: p.series_id,
     name: p.series_name ?? p.edition_id, short_name: p.series_short_name ?? p.series_name ?? p.edition_id,
     year: Number(p.year), city: p.city ?? null, country: p.country ?? null,
-    start_date: normDate(p.start_date), papers: Number(p.papers), institutions: Number(p.institutions),
+    start_date: normDate(p.start_date), added_at: normTs(p.created_at),
+    papers: Number(p.papers), institutions: Number(p.institutions),
     top_institutions: topByEdition.get(p.edition_id) ?? [],
   }));
 }

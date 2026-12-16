@@ -125,14 +125,14 @@ export function DeadlineBoard({
               return (
                 <tr key={row.edition_id} className="group align-top transition-colors hover:bg-row-hover">
                   <td className="px-4 py-2.5">
-                    <Link
+                    <Link prefetch={false}
                       href={editionHref(row, row.edition_id, row.year)}
                       title={`${row.name} ${row.year}`}
                       className="line-clamp-1 font-serif text-[1.02rem] text-ink hover:text-navy hover:underline"
                     >
                       {row.name} {row.year}
                     </Link>
-                    <Link
+                    <Link prefetch={false}
                       href={editionHref(row, row.edition_id, row.year)}
                       aria-label={`Open ${row.name} ${row.year}`}
                       className="float-right -mt-5 text-stone-400 transition-colors group-hover:text-navy"
@@ -159,7 +159,7 @@ export function DeadlineBoard({
                     <div className="metric whitespace-nowrap text-sm text-ink">
                       {plural(row.papers, "paper")}
                       {row.last_year ? (
-                        <Link
+                        <Link prefetch={false}
                           href={editionHref(row, row.last_edition_id, row.last_year)}
                           className="ml-1.5 font-mono text-[10px] font-normal uppercase tracking-[0.1em] text-muted hover:text-navy"
                           title={`Open the ${row.last_year} edition`}
@@ -174,7 +174,7 @@ export function DeadlineBoard({
                           const option = jelByCode.get(code);
                           const label = option?.name ?? code;
                           return (
-                            <Link
+                            <Link prefetch={false}
                               key={code}
                               href={`/jel/${jelSlug(code, option?.name)}/`}
                               title={option?.name ? `${code} · ${option.name}` : code}
@@ -212,7 +212,7 @@ export function DeadlineBoard({
 
       {remaining > 0 ? (
         <div className="mt-2 hidden text-right text-sm lg:block">
-          <Link href={viewAllHref} className="text-navy hover:underline">
+          <Link prefetch={false} href={viewAllHref} className="text-navy hover:underline">
             View all {total} deadlines →
           </Link>
         </div>
@@ -225,7 +225,7 @@ export function DeadlineBoard({
           return (
             <div key={row.edition_id} className="rounded-lg border border-stone-line bg-paper p-4">
               <div className="flex items-baseline justify-between gap-3">
-                <Link
+                <Link prefetch={false}
                   href={editionHref(row, row.edition_id, row.year)}
                   title={`${row.name} ${row.year}`}
                   className="font-serif text-[1.02rem] text-ink"
@@ -258,7 +258,7 @@ export function DeadlineBoard({
           </p>
         ) : null}
         {remaining > 0 ? (
-          <Link href={viewAllHref} className="block text-right text-sm text-navy hover:underline">
+          <Link prefetch={false} href={viewAllHref} className="block text-right text-sm text-navy hover:underline">
             View all {total} deadlines →
           </Link>
         ) : null}

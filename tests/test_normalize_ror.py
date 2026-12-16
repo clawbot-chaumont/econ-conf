@@ -436,3 +436,16 @@ def test_semicolon_slash_and_conjunction_decomposition():
 
     miami = resolve("Miami University, Ohio", index)
     assert [item.name for item in miami.institutions] == ["Miami University"]
+
+    # "and", ",", ";" and "/" are all separators between two affiliations.
+    for raw in (
+        "Banque de France/Paris Dauphine University",
+        "Banque de France; Université Paris-Dauphine",
+        "Banque de France and Université Paris-Dauphine",
+        "Banque de France, Université Paris-Dauphine",
+    ):
+        split = resolve(raw, index)
+        assert sorted(item.name for item in split.institutions) == [
+            "Banque de France",
+            "Université Paris Dauphine-PSL",
+        ]

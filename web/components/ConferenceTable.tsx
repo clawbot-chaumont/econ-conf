@@ -47,8 +47,8 @@ const COLUMNS: { key: SortKey; label: string; className: string }[] = [
 ];
 
 const SORT_OPTIONS: { value: SortKey; label: string; title: string }[] = [
+  { value: "date", label: "Next Conference date", title: "Sort by next conference start date (soonest first)" },
   { value: "cfp", label: "Next CFP deadline", title: "Sort by next call-for-papers deadline" },
-  { value: "date", label: "Next Conference date", title: "Sort by next conference start date" },
   { value: "papers", label: "Papers", title: "Sort by number of papers" },
 ];
 
@@ -62,8 +62,8 @@ const chipClass = (active: boolean) =>
 /**
  * Rewrite `q`/`sort`/`dir`/`jel`/`region`/`open` in the address bar without a
  * Next.js navigation, so a filtered view stays shareable and survives a refresh
- * while filtering itself stays in-memory. Defaults (`papers` sort, region "all")
- * are omitted so the bare URL stays clean.
+ * while filtering itself stays in-memory. Defaults (soonest conference date,
+ * region "all") are omitted so the bare URL stays clean.
  */
 export function writeListUrl(next: {
   q?: string;
@@ -76,7 +76,7 @@ export function writeListUrl(next: {
   const params = new URLSearchParams(window.location.search);
   if (next.q) params.set("q", next.q);
   else params.delete("q");
-  if (next.sort.key === "papers" && next.sort.dir === "desc") {
+  if (next.sort.key === "date" && next.sort.dir === "asc") {
     params.delete("sort");
     params.delete("dir");
   } else {
@@ -435,7 +435,7 @@ export function ConferenceTable({
               Clear filters
             </button>
           ) : (
-            <span>Open calls first; each row links to the series hub with its papers and institutions.</span>
+            <span>Sorted by the soonest next conference date; each row links to the series hub with its papers and institutions.</span>
           )}
         </p>
       </div>

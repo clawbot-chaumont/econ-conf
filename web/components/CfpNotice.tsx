@@ -77,7 +77,7 @@ export function CfpNotice({
               <span className="text-muted"> · {countdownWords(days)}</span>
             </p>
           </div>
-          <Link
+          <Link prefetch={false}
             href={nextOpenHref ?? `/conferences/${edition.series_id}/${nextOpen.year}/`}
             className="shrink-0 rounded-md bg-navy px-3.5 py-2 text-sm font-medium text-white hover:bg-accent-strong"
           >

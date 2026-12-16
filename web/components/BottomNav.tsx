@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { PRIMARY_LINKS } from "@/components/Nav";
 
 /** Inline 24px icon set, drawn to the same 1.6px stroke as the rest of the UI. */
-function Icon({ name }: { name: "topics" | "institutions" | "conferences" | "deadlines" }) {
+function Icon({ name }: { name: "topics" | "institutions" | "conferences" | "newsletter" | "search" }) {
   const common = {
     width: 22,
     height: 22,
@@ -37,24 +37,33 @@ function Icon({ name }: { name: "topics" | "institutions" | "conferences" | "dea
           <path d="M3.5 10h17M8 3v4M16 3v4" />
         </svg>
       );
-    case "deadlines":
+    case "newsletter":
       return (
         <svg {...common}>
-          <circle cx="12" cy="12.5" r="8" />
-          <path d="M12 8.5v4l2.5 1.8M9 2.5h6" />
+          <rect x="3.5" y="5.5" width="17" height="13" rx="1.5" />
+          <path d="M4 7l8 6 8-6" />
+        </svg>
+      );
+    case "search":
+      return (
+        <svg {...common}>
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="M16 16l4.5 4.5" />
         </svg>
       );
   }
 }
 
-const ICONS = ["topics", "institutions", "conferences", "deadlines"] as const;
+const ICONS = ["topics", "institutions", "conferences", "newsletter", "search"] as const;
 
 /** Which tab owns a pathname. Home ("/") belongs to Deadlines, the section it lands on. */
 function sectionFor(pathname: string): string {
   if (pathname.startsWith("/jel")) return "/jel/";
   if (pathname.startsWith("/institution")) return "/institutions/";
   if (pathname.startsWith("/conference")) return "/conferences/";
-  return "/#deadlines";
+  if (pathname.startsWith("/newsletter") || pathname.startsWith("/alerts") || pathname.startsWith("/preferences")) return "/newsletter/";
+  if (pathname === "/") return "/";
+  return "";
 }
 
 /**
@@ -76,7 +85,7 @@ export function BottomNav() {
           const current = active === link.href;
           return (
             <li key={link.href} className="flex min-w-0 flex-1 basis-0">
-              <Link
+              <Link prefetch={false}
                 href={link.href}
                 aria-current={current ? "page" : undefined}
                 className={`flex w-full min-w-0 flex-col items-center justify-center gap-0.5 px-1 pt-1.5 text-[10px] leading-none transition-colors ${

@@ -103,7 +103,7 @@ export function RankedBars({
           return (
             <li key={row.key}>
               {row.href ? (
-                <Link href={row.href} scroll={false} className="block rounded px-1 py-0.5 hover:bg-row-hover">
+                <Link prefetch={false} href={row.href} scroll={false} className="block rounded px-1 py-0.5 hover:bg-row-hover">
                   {body}
                 </Link>
               ) : (

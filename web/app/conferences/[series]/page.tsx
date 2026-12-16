@@ -23,6 +23,8 @@ import { SeriesMetricStrip } from "@/components/SeriesMetricStrip";
 import { AnalyticalBreakdown } from "@/components/AnalyticalBreakdown";
 import { ProgrammeExplorer } from "@/components/ProgrammeExplorer";
 import { EditionSelector } from "@/components/EditionSelector";
+import { InlineNewsletterBox } from "@/components/InlineNewsletterBox";
+import { ALERTS_ENABLED } from "@/lib/features";
 import { buildProgrammeSlugs } from "@/lib/entitySlugs";
 import { EMPTY_PAPER_FACETS } from "@/lib/paperScope";
 import type { PaperSearchRow } from "@/lib/types";
@@ -187,6 +189,7 @@ export default async function SeriesHubPage({
     countryTotal: 0,
     jelTotal: 0,
     topInstitutions: [],
+    countryBreakdown: [],
     jelProfile: [],
     classified: 0,
     openness: null,
@@ -230,9 +233,9 @@ export default async function SeriesHubPage({
 
       <header className="space-y-3">
         <nav aria-label="Breadcrumb" className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-          <Link href="/" className="hover:text-navy">Home</Link>
+          <Link prefetch={false} href="/" className="hover:text-navy">Home</Link>
           <span className="px-1.5 text-stone-400">/</span>
-          <Link href="/conferences" className="hover:text-navy">Conferences</Link>
+          <Link prefetch={false} href="/conferences" className="hover:text-navy">Conferences</Link>
           <span className="px-1.5 text-stone-400">/</span>
           <span className="text-ink">{row.name}</span>
         </nav>
@@ -245,7 +248,7 @@ export default async function SeriesHubPage({
         <ul className="divide-y divide-stone-line border-y border-stone-line">
           {hub.editions.map((e) => (
             <li key={e.edition_id}>
-              <Link href={editionHref(e.year)} className="group flex flex-wrap items-baseline justify-between gap-2 py-3">
+              <Link prefetch={false} href={editionHref(e.year)} className="group flex flex-wrap items-baseline justify-between gap-2 py-3">
                 <span className="flex items-baseline gap-2">
                   <span className="metric text-lg text-ink group-hover:text-navy">{e.year}</span>
                   <span className="text-sm text-muted">
@@ -280,7 +283,7 @@ export default async function SeriesHubPage({
               " — deadline TBA"
             )}
             {" · "}
-            <Link href={editionHref(active.year)} className="text-navy hover:underline">
+            <Link prefetch={false} href={editionHref(active.year)} className="text-navy hover:underline">
               View {active.year} edition →
             </Link>
           </p>
@@ -292,6 +295,7 @@ export default async function SeriesHubPage({
       {stats.editionCount && (stats.topInstitutions.length || stats.jelProfile.length) ? (
         <AnalyticalBreakdown
           institutions={stats.topInstitutions}
+          countries={stats.countryBreakdown}
           jelProfile={stats.jelProfile}
           jelNameFor={nameFor}
           classified={stats.classified}
@@ -300,6 +304,19 @@ export default async function SeriesHubPage({
           subtitleInstitutions="Summed across all editions"
           titleJel="Main research topics (JEL level 2)"
           subtitleJel="Summed across all editions"
+          subtitleCountries="Summed across all editions"
+        />
+      ) : null}
+
+      {ALERTS_ENABLED ? (
+        <InlineNewsletterBox
+          eyebrow="Newsletter"
+          title={`Track ${row.name} and be notified of future CFPs and programs`}
+          subtitle={`Get an email when ${row.name} opens its next call for papers or publishes a new programme.`}
+          buttonLabel="Track conference"
+          contextLabel={row.name}
+          context={{ conference_slugs: [row.series_id] }}
+          sourcePage={`/conferences/${row.slug}`}
         />
       ) : null}
 

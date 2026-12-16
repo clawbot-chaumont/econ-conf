@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { fmtDate, pct, plural } from "@/lib/format";
+import { addedLabel, fmtDate, pct, plural } from "@/lib/format";
 import type { TopInstitution } from "@/lib/types";
 import { institutionSlug } from "@/lib/slug";
 import { conferenceEditionPath, institutionPath } from "@/lib/urls";
@@ -15,6 +15,8 @@ export type CorpusCard = {
   city: string | null;
   country: string | null;
   start_date: string | null;
+  /** When the edition was first added to the corpus (ISO timestamp). */
+  added_at?: string | null;
   papers: number;
   institutions: number;
   top_institutions: TopInstitution[];
@@ -44,7 +46,7 @@ export async function LatestFromCorpus({
     return (
       <section className="rounded-lg border border-dashed border-stone-line bg-paper px-5 py-8 text-sm text-muted">
         No published programmes yet.{" "}
-        <Link href="/conferences" className="text-navy hover:underline">
+        <Link prefetch={false} href="/conferences" className="text-navy hover:underline">
           Browse every conference edition
         </Link>{" "}
         to see calls for papers and upcoming dates.
@@ -63,7 +65,7 @@ export async function LatestFromCorpus({
             Latest from the corpus
           </h2>
         </div>
-        <Link
+        <Link prefetch={false}
           href="/conferences"
           className="text-sm text-navy hover:underline"
         >
@@ -95,7 +97,7 @@ export async function LatestFromCorpus({
             >
               <div className="min-h-[4.25rem]">
                 <div className="flex items-baseline justify-between gap-2">
-                  <Link
+                  <Link prefetch={false}
                     href={href}
                     title={`${fullName} ${card.year}`}
                     className="line-clamp-2 font-serif text-[1.05rem] text-ink hover:text-navy hover:underline"
@@ -111,6 +113,9 @@ export async function LatestFromCorpus({
                   {card.start_date ? ` · ${fmtDate(card.start_date)}` : ""}
                   {card.institutions ? ` · ${card.institutions.toLocaleString()} inst.` : ""}
                 </div>
+                {addedLabel(card.added_at) ? (
+                  <div className="mt-0.5 text-[11px] text-slate-600">{addedLabel(card.added_at)}</div>
+                ) : null}
               </div>
               <div className="mt-3 flex-1">
                 <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-600">
@@ -118,7 +123,7 @@ export async function LatestFromCorpus({
                 </p>
                 <RankedList rows={barRows} />
               </div>
-              <Link href={href} className="mt-3 text-xs text-navy hover:underline">
+              <Link prefetch={false} href={href} className="mt-3 text-xs text-navy hover:underline">
                 Open the programme →
               </Link>
             </article>

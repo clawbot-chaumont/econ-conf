@@ -46,6 +46,7 @@ export default async function sitemap(props: { id: Promise<string> }): Promise<M
       { path: "", priority: 1, freq: "daily" as const },
       { path: "/conferences", priority: 0.9, freq: "weekly" as const },
       { path: "/deadlines", priority: 0.9, freq: "daily" as const },
+      { path: "/newsletter", priority: 0.5, freq: "monthly" as const },
       { path: "/institutions", priority: 0.8, freq: "weekly" as const },
       { path: "/jel", priority: 0.7, freq: "weekly" as const },
       { path: "/methodology", priority: 0.4, freq: "monthly" as const },

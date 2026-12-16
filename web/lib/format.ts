@@ -1,4 +1,4 @@
-export function pct(value: number | null | undefined, digits = 1): string {
+export function pct(value: number | null | undefined, digits = 0): string {
   if (value === null || value === undefined) return "–";
   return `${(value * 100).toFixed(digits)}%`;
 }
@@ -68,6 +68,43 @@ export function durationWords(days: number): string {
   }
   const months = Math.max(3, Math.round(days / 30.44));
   return `${months} months`;
+}
+
+/** English ordinal suffix: 1st, 2nd, 3rd, 4th, 11th, 21st… */
+function ordinal(day: number): string {
+  const mod100 = day % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${day}th`;
+  switch (day % 10) {
+    case 1: return `${day}st`;
+    case 2: return `${day}nd`;
+    case 3: return `${day}rd`;
+    default: return `${day}th`;
+  }
+}
+
+const MONTH_NAMES = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+/**
+ * "Added …" label for a timestamp: relative days for the past month
+ * ("Added today", "Added 2 days ago"), then a full ordinal date
+ * ("Added March 2nd, 2026"). Missing/invalid dates return null so the caller
+ * can simply omit the line.
+ */
+export function addedLabel(value: string | null | undefined, reference = Date.now()): string | null {
+  if (!value) return null;
+  const day = value.slice(0, 10);
+  const date = new Date(`${day}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return null;
+  const ref = new Date(reference);
+  const refDay = Date.UTC(ref.getUTCFullYear(), ref.getUTCMonth(), ref.getUTCDate());
+  const diffDays = Math.floor((refDay - date.getTime()) / 86_400_000);
+  if (diffDays <= 0) return "Added today";
+  if (diffDays <= 30) return `Added ${diffDays === 1 ? "1 day" : `${diffDays} days`} ago`;
+  const month = MONTH_NAMES[date.getUTCMonth()];
+  return `Added ${month} ${ordinal(date.getUTCDate())}, ${date.getUTCFullYear()}`;
 }
 
 export function compact(number: number | null | undefined): string {

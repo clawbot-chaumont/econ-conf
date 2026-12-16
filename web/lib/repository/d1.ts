@@ -147,6 +147,7 @@ type InstitutionRow = {
   institution_id: string;
   canonical_name: string;
   ror_id?: string | null;
+  ror_status?: string | null;
   country?: string | null;
   slug?: string | null;
   papers?: number;
@@ -214,7 +215,7 @@ export class D1Repository implements DataRepository {
       // 2) Slim v2 D1 implementations (dynamic search / author detail / search RPCs).
       if (name === "search_papers" || name === "get_edition_papers") {
         const v2args: Record<string, unknown> = { ...effective };
-        if (name === "get_edition_papers" && !v2args.p_limit) v2args.p_limit = 48;
+        if (name === "get_edition_papers" && !v2args.p_limit) v2args.p_limit = 20;
         // Normalise legacy institution ids (inst_… / ror_…) to slug identity.
         const inst = v2args.p_institution_id ? String(v2args.p_institution_id) : null;
         if (inst) {
@@ -317,7 +318,7 @@ export class D1Repository implements DataRepository {
     const rows = await this.institutionRows();
     if (rows.length) {
       return rows
-        .filter((r) => (r.papers ?? 0) > 0)
+        .filter((r) => (r.papers ?? 0) > 0 && (r.ror_status ? r.ror_status === "matched" : Boolean(r.ror_id)))
         .sort((a, b) => Number(b.papers ?? 0) - Number(a.papers ?? 0))
         .slice(0, limit)
         .map((r) => ({ institution_id: r.institution_id, canonical_name: r.canonical_name }));
@@ -332,6 +333,7 @@ export class D1Repository implements DataRepository {
     const rows = await this.institutionRows();
     if (rows.length) {
       return rows
+        .filter((r) => (r.ror_status ? r.ror_status === "matched" : Boolean(r.ror_id)))
         .slice()
         .sort((a, b) => a.institution_id.localeCompare(b.institution_id))
         .map((r) => ({
@@ -342,7 +344,7 @@ export class D1Repository implements DataRepository {
         }));
     }
     const legacy = await allLegacy<Record<string, any>>(
-      "SELECT institution_id, canonical_name, papers, editions FROM mv_institution_summary ORDER BY institution_id",
+      "SELECT institution_id, canonical_name, papers, editions FROM mv_institution_summary WHERE ror_status = 'matched' ORDER BY institution_id",
     );
     return legacy.map((r) => ({
       institution_id: r.institution_id,
@@ -359,7 +361,7 @@ export class D1Repository implements DataRepository {
   }
 
   async getInstitutionSummaries(options: InstitutionListOptions = {}): Promise<InstitutionSummary[]> {
-    const { country, ids, orderBy = "papers", offset, limit } = options;
+    const { country, ids, orderBy = "papers", offset, limit, matchedOnly } = options;
     if (ids && !ids.length) return [];
     const rows = await this.institutionRows();
     if (rows.length) {
@@ -371,6 +373,9 @@ export class D1Repository implements DataRepository {
         );
       }
       if (country) filtered = filtered.filter((r) => r.country === country);
+      if (matchedOnly) {
+        filtered = filtered.filter((r) => (r.ror_status ? r.ror_status === "matched" : Boolean(r.ror_id)));
+      }
       filtered = filtered.slice().sort((a, b) =>
         orderBy === "papers_name"
           ? Number(b.papers ?? 0) - Number(a.papers ?? 0) || a.canonical_name.localeCompare(b.canonical_name)

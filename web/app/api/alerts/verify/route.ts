@@ -4,7 +4,7 @@ import { fetchApi } from "@/lib/workerApi";
 
 // GET /api/alerts/verify?token=...  →  proxies the `manage-alert` confirm action,
 // which marks the subscriber verified and redirects to
-// /alerts?token=<manage_token>&verified=1. Forward the function's redirect so the
+// /preferences?token=<manage_token>&verified=1. Forward the function's redirect so the
 // browser lands on the same flow a click from the email would.
 
 // Tokens are opaque base64url strings (see subscribe-alert `newToken`). Reject
@@ -40,7 +40,7 @@ export async function GET(request: Request) {
     } catch {
       safe = false;
     }
-    return NextResponse.redirect(safe ? location : `${siteUrl()}/alerts/`, 307);
+    return NextResponse.redirect(safe ? location : `${siteUrl()}/preferences/`, 307);
   }
 
   const payload = await response.text();

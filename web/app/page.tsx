@@ -10,6 +10,7 @@ import { SearchBar } from "@/components/SearchBar";
 import { DeadlineBoard } from "@/components/DeadlineBoard";
 import { LatestFromCorpus, type CorpusCard } from "@/components/LatestFromCorpus";
 import { ExploreRow } from "@/components/ExploreRow";
+import { InlineNewsletterBox } from "@/components/InlineNewsletterBox";
 
 export const revalidate = 300;
 
@@ -43,6 +44,7 @@ type EditionRow = {
   city: string | null;
   country: string | null;
   start_date: string | null;
+  created_at?: string | null;
   series: { name: string; short_name: string } | null;
 };
 
@@ -84,6 +86,7 @@ type CorpusCardRpcRow = {
   city: string | null;
   country: string | null;
   start_date: string | null;
+  added_at: string | null;
   papers: number;
   institutions: number;
   top_institutions: TopInstitution[];
@@ -121,6 +124,7 @@ async function corpusCards(limit = 3): Promise<CorpusCard[]> {
     city: row.city,
     country: row.country,
     start_date: row.start_date,
+    added_at: row.added_at ?? null,
     papers: Number(row.papers),
     institutions: Number(row.institutions),
     top_institutions: row.top_institutions ?? [],
@@ -170,6 +174,7 @@ async function corpusCardsFallback(limit = 3): Promise<CorpusCard[]> {
       city: edition.city,
       country: edition.country,
       start_date: edition.start_date,
+      added_at: edition.created_at ?? null,
       papers: summary.papers,
       institutions: summary.institutions,
       top_institutions: topInstitutions.get(edition.edition_id) ?? [],
@@ -260,6 +265,18 @@ export default async function HomePage() {
           institutionOptions={institutionOptions}
           totalCount={upcomingTotal}
           limit={6}
+        />
+      </div>
+
+      <div>
+        <InlineNewsletterBox
+          eyebrow="Newsletter"
+          title="EconWIP Frontier Digest"
+          subtitle="Newly indexed conference papers, open calls for papers and programme drops straight to your inbox."
+          contextLabel="the EconWIP Frontier Digest"
+          sourcePage="/"
+          buttonLabel="Get the digest"
+          personalizeOnSuccess
         />
       </div>
 

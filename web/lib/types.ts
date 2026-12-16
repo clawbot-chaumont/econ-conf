@@ -295,6 +295,43 @@ export type JelInstitutionRow = {
   papers: number;
 };
 
+export type PeerInstitutionRow = {
+  institution_id: string;
+  canonical_name: string;
+  slug: string | null;
+  country: string | null;
+  papers: number;
+  similarity: number;
+  topic_similarity: number;
+  volume_similarity: number;
+};
+
+export type CoauthoringInstitutionRow = {
+  institution_id: string;
+  canonical_name: string;
+  slug: string | null;
+  country: string | null;
+  papers: number;
+  shared_papers: number;
+};
+
+export type InstitutionRelations = {
+  peers: PeerInstitutionRow[];
+  coauthoring: CoauthoringInstitutionRow[];
+};
+
+export type CommonPresenterConferenceRow = {
+  edition_id: string;
+  series_id: string;
+  name: string;
+  short_name: string;
+  year: number;
+  city: string | null;
+  country: string | null;
+  start_date: string | null;
+  common_presenters: number;
+};
+
 export type SimilarConferenceRow = {
   edition_id: string;
   series_id: string;
@@ -382,6 +419,8 @@ export type SeriesAggregates = {
   /** Distinct JEL level-2 sub-fields across all published editions. */
   jelTotal: number;
   topInstitutions: TopInstitution[];
+  /** Papers per country across the series' published editions (ROR-matched). */
+  countryBreakdown: { country: string; papers: number }[];
   jelProfile: JelProfileRow[];
   /** Papers carrying a JEL classification across the series. */
   classified: number;

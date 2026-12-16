@@ -13,6 +13,8 @@ import { JsonLd, graph } from "@/components/JsonLd";
 import { DeadlineTable } from "@/components/DeadlineTable";
 import { PageFooter, SectionHead, Sheet } from "@/components/ui";
 import { fmtDate } from "@/lib/format";
+import { InlineNewsletterBox } from "@/components/InlineNewsletterBox";
+import { ALERTS_ENABLED } from "@/lib/features";
 
 export const revalidate = 600;
 
@@ -128,9 +130,9 @@ export default async function DeadlineFieldPage({ params }: { params: Promise<{ 
 
       <header className="space-y-3">
         <nav aria-label="Breadcrumb" className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-          <Link href="/" className="hover:text-navy">Home</Link>
+          <Link prefetch={false} href="/" className="hover:text-navy">Home</Link>
           <span className="px-1.5 text-stone-400">/</span>
-          <Link href="/deadlines" className="hover:text-navy">Deadlines</Link>
+          <Link prefetch={false} href="/deadlines" className="hover:text-navy">Deadlines</Link>
           <span className="px-1.5 text-stone-400">/</span>
           <span className="text-ink">{name}</span>
         </nav>
@@ -140,6 +142,18 @@ export default async function DeadlineFieldPage({ params }: { params: Promise<{ 
         </h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted">{tldr}</p>
       </header>
+
+      {ALERTS_ENABLED ? (
+        <InlineNewsletterBox
+          eyebrow="Deadline alerts"
+          title={`Get open ${name} CFP deadlines by email`}
+          subtitle={`New calls and 14-day reminders for conferences featuring ${name} (${row.code}).`}
+          buttonLabel="Notify me"
+          contextLabel={`${name} (${row.code})`}
+          context={{ jel_codes: [row.code] }}
+          sourcePage={`/deadlines/${row.slug}`}
+        />
+      ) : null}
 
       <section>
         <SectionHead title="Open & upcoming calls" meta={`${open.length} open · ${YEAR} cycle`} />
@@ -166,7 +180,7 @@ export default async function DeadlineFieldPage({ params }: { params: Promise<{ 
                 {topConfs.map((c) => (
                   <tr key={c.edition_id} className="hover:bg-row-hover">
                     <td className="px-4 py-3">
-                      <Link href={seriesHref(c.series_id)} className="text-ink hover:text-navy hover:underline">
+                      <Link prefetch={false} href={seriesHref(c.series_id)} className="text-ink hover:text-navy hover:underline">
                         {c.name} {c.year}
                       </Link>
                     </td>
@@ -187,7 +201,7 @@ export default async function DeadlineFieldPage({ params }: { params: Promise<{ 
           <SectionHead title={`Institutions leading ${name}`} meta="by papers presented" />
           <div className="flex flex-wrap gap-2">
             {institutions.slice(0, 15).map((inst) => (
-              <Link
+              <Link prefetch={false}
                 key={inst.institution_id}
                 href={institutionPath(instSlugById(inst.institution_id) ?? institutionSlug(inst.canonical_name))}
                 className="rounded-full border border-stone-line bg-paper px-3 py-1 text-sm text-ink hover:border-navy hover:text-navy"
@@ -230,7 +244,7 @@ export default async function DeadlineFieldPage({ params }: { params: Promise<{ 
       <PageFooter
         back={{ href: "/deadlines", label: "All deadlines" }}
         trailing={
-          <Link href={`/jel/${row.slug}/`} className="text-navy hover:underline">
+          <Link prefetch={false} href={`/jel/${row.slug}/`} className="text-navy hover:underline">
             {name} research hub →
           </Link>
         }

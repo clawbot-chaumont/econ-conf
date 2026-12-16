@@ -218,7 +218,7 @@ export function InstitutionalOpennessInfo({
       </p>
       {hostShare !== null ? (
         <p className="mt-1 text-[11px] leading-relaxed text-muted">
-          Host&rsquo;s own share: {pct(hostShare, 1)}.
+          Host&rsquo;s own share: {pct(hostShare, 0)}.
         </p>
       ) : null}
     </>

@@ -12,6 +12,8 @@ import { authorPath, canonicalUrl } from "@/lib/urls";
 import { trimWords } from "@/lib/seo";
 import { institutionShortLabel } from "@/lib/institution";
 import { ogImage } from "@/lib/og";
+import { InlineNewsletterBox } from "@/components/InlineNewsletterBox";
+import { ALERTS_ENABLED } from "@/lib/features";
 
 export const revalidate = 600;
 
@@ -166,13 +168,25 @@ export default async function AuthorPage({
           ]}
         />
 
-        <Link
+        <Link prefetch={false}
           href={`/search/?q=${encodeURIComponent(canonical)}`}
           className="inline-block text-sm text-navy hover:underline"
         >
           Search all papers mentioning this name →
         </Link>
       </header>
+
+      {ALERTS_ENABLED ? (
+        <InlineNewsletterBox
+          eyebrow="Newsletter"
+          title={`Track ${canonical}`}
+          subtitle={`Get notified when new conference papers by ${canonical} appear on EconWIP.`}
+          buttonLabel="Track author"
+          contextLabel={canonical}
+          context={{ author_queries: [canonical] }}
+          sourcePage={`/author/${canonicalSlug}`}
+        />
+      ) : null}
 
       <section>
         <SectionHead title="Conference papers" />

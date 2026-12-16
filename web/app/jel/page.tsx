@@ -91,7 +91,7 @@ export default async function JelIndexPage() {
   const leaders = leading
     .map((row) => {
       const label = row.name ? `${row.name} (${row.code})` : `JEL ${row.code}`;
-      return `${label} with ${row.papers.toLocaleString()} papers (${pct(row.share, 1)})`;
+      return `${label} with ${row.papers.toLocaleString()} papers (${pct(row.share, 0)})`;
     })
     .join(", ");
   const summary = `${total.toLocaleString()} classified papers across ${rows.length} JEL fields.${
@@ -115,7 +115,7 @@ export default async function JelIndexPage() {
         <ol className="divide-y divide-stone-line border-y border-stone-line">
           {rows.map((row) => (
             <li key={row.code}>
-              <Link
+              <Link prefetch={false}
                 href={`/jel/${slugByCode.get(row.code) ?? row.code}/`}
                 className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 py-3"
                 title={`${nameFor(row.code) ?? "JEL field"} (${row.code})`}
@@ -133,7 +133,7 @@ export default async function JelIndexPage() {
                 </div>
                 <div className="shrink-0 text-right text-xs text-muted tabular-nums">
                   <span className="metric text-sm text-ink">{row.papers.toLocaleString()}</span>
-                  <span className="ml-1.5">{pct(row.share, 1)}</span>
+                  <span className="ml-1.5">{pct(row.share, 0)}</span>
                 </div>
               </Link>
             </li>

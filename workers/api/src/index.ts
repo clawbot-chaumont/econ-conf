@@ -13,6 +13,17 @@ import { ImageResponse } from "workers-og";
 import { callRpc, callRpcMeasured } from "../../../shared/d1/functions/index";
 import { getPaperAuthorsDetailV2, searchPapersV2 } from "../../../shared/d1/functions/v2";
 import {
+  ALL_JEL,
+  hasSelection,
+  humanizeSlug,
+  mergePreferences,
+  normalizePreferences,
+  normalizePreferencesPatch,
+  renderConfirmationEmail,
+  renderWelcomeEmail,
+  type NewsletterPreferences,
+} from "../../../shared/newsletter";
+import {
   bumpRateLimit,
   claimAlertLog,
   deleteAlertLogs,
@@ -137,7 +148,10 @@ function idList(value: unknown, max = 100): string[] {
 
 // ── email / Turnstile ───────────────────────────────────────────────────────
 function devEmailMode(env: Env): boolean {
-  if (env.DEV_EMAIL_MODE === "1") return true;
+  // DEV_EMAIL_MODE is a local-development convenience only: in production we
+  // must never silently log an email and return success. If Resend is not
+  // configured in production, callers get an explicit `email_failed` error.
+  if (env.DEV_EMAIL_MODE === "0") return false;
   const site = (env.PUBLIC_SITE_URL ?? "").toLowerCase();
   return site.includes("localhost") || site.includes("127.0.0.1");
 }
@@ -189,6 +203,36 @@ async function verifyTurnstile(env: Env, token: string | undefined, ip?: string)
 }
 function escapeHtml(value: string): string {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+}
+
+/** Map newsletter preferences to the Supabase subscriber columns (new + legacy). */
+function prefPatch(prefs: Partial<NewsletterPreferences>): Record<string, unknown> {
+  const patch: Record<string, unknown> = {};
+  if (prefs.jel_codes !== undefined) {
+    patch.jel_codes = prefs.jel_codes;
+    patch.jel_letters = prefs.jel_codes.filter((code) => /^[A-Z]$/.test(code)).slice(0, 1);
+  }
+  if (prefs.institution_slugs !== undefined) {
+    patch.institution_slugs = prefs.institution_slugs;
+    patch.institution_ids = prefs.institution_slugs.slice(0, 1);
+  }
+  if (prefs.conference_slugs !== undefined) patch.conference_slugs = prefs.conference_slugs;
+  if (prefs.author_queries !== undefined) patch.author_queries = prefs.author_queries;
+  if (prefs.keywords !== undefined) patch.keywords = prefs.keywords;
+  if (prefs.cadence !== undefined) patch.cadence = prefs.cadence;
+  return patch;
+}
+
+function preferencesSnapshot(sub: { email: string; status: string; unsubscribed_at: string | null }, prefs: NewsletterPreferences, unsub = false) {
+  return {
+    email_masked: maskEmail(sub.email),
+    verified: sub.status === "confirmed",
+    unsubscribed: unsub || Boolean(sub.unsubscribed_at) || sub.status === "unsubscribed",
+    ...prefs,
+    // Back-compat for older clients that still read these names.
+    jel_letters: prefs.jel_codes.filter((code) => /^[A-Z]$/.test(code)),
+    institutions: prefs.institution_slugs.map((slug) => ({ id: slug, name: humanizeSlug(slug) })),
+  };
 }
 
 // ── Alerts helpers (Supabase PostgREST) ─────────────────────────────────────
@@ -255,68 +299,84 @@ async function subscribeAlert(env: Env, req: Request): Promise<Response> {
   const [ipOk, emailOk] = await Promise.all([allowRequest(env, `subscribe:ip:${ip}`, 5), allowRequest(env, `subscribe:email:${email}`, 3)]);
   if (!ipOk || !emailOk) return json(env, { error: "rate_limited", retry_after: 60 }, 429, origin);
 
-  const jelLetters = letterList(body.jel_letters).slice(0, 1);
-  const requested = idList(body.institution_ids, 100).slice(0, 1);
   const sourcePage = String(body.source_page ?? "").trim().slice(0, 200) || null;
-  const institutionIds = (await validInstitutionIds(env, requested)).slice(0, 1);
-  if (!jelLetters.length && !institutionIds.length) return json(env, { error: "no_selection" }, 400, origin);
+  const contextLabel = String(body.context_label ?? "").trim().slice(0, 200);
+  const incoming = normalizePreferences(body);
+  // Nothing selected means the general Frontier Digest (all economics).
+  if (!hasSelection(incoming)) incoming.jel_codes = [ALL_JEL];
+
   const token = randomToken("rg_");
   const expires = new Date(Date.now() + 30 * 86400000).toISOString();
-  const existing = await findSubscriberByEmail(env, email);
+  let existing;
+  try {
+    existing = await findSubscriberByEmail(env, email);
+  } catch (err) {
+    console.error("subscriber lookup failed", err);
+    return json(env, { error: "lookup_failed" }, 500, origin);
+  }
+  const merged = existing
+    ? mergePreferences(existing as unknown as Record<string, unknown>, incoming)
+    : incoming;
   let manageToken: string;
-  if (existing) {
-    manageToken = existing.manage_token ?? randomToken("mg_");
-    await updateSubscriber(env, existing.id, {
-      status: existing.status === "confirmed" ? "confirmed" : "pending",
-      token,
-      token_expires_at: expires,
-      jel_letters: jelLetters,
-      institution_ids: institutionIds,
-      source_page: sourcePage,
-      manage_token: manageToken,
-      unsubscribed_at: null,
-    });
-  } else {
-    manageToken = randomToken("mg_");
-    const id = crypto.randomUUID();
-    await insertSubscriber(env, {
-      id,
-      email,
-      status: "pending",
-      token,
-      token_expires_at: expires,
-      institution_ids: institutionIds,
-      jel_letters: jelLetters,
-      manage_token: manageToken,
-      source_page: sourcePage,
-    });
+  try {
+    if (existing) {
+      manageToken = existing.manage_token ?? randomToken("mg_");
+      await updateSubscriber(env, existing.id, {
+        ...prefPatch(merged),
+        status: existing.status === "confirmed" ? "confirmed" : "pending",
+        token,
+        token_expires_at: expires,
+        source_page: sourcePage,
+        manage_token: manageToken,
+        unsubscribed_at: null,
+      });
+    } else {
+      manageToken = randomToken("mg_");
+      const id = crypto.randomUUID();
+      await insertSubscriber(env, {
+        id,
+        email,
+        status: "pending",
+        token,
+        token_expires_at: expires,
+        ...prefPatch(merged),
+        manage_token: manageToken,
+        source_page: sourcePage,
+      });
+    }
+  } catch (err) {
+    console.error("subscriber save failed", err);
+    return json(env, { error: existing ? "update_failed" : "insert_failed" }, 500, origin);
   }
   const base = apiBase(req, env);
   const confirmUrl = `${base}/functions/v1/manage-alert?action=confirm&token=${encodeURIComponent(token)}`;
   const unsubUrl = `${base}/functions/v1/manage-alert?action=unsubscribe&token=${encodeURIComponent(token)}`;
   const site = publicSiteUrl(env);
-  const names = await institutionNames(env, institutionIds);
-  const prefs = [
-    names.length ? `Institutions: ${names.map(escapeHtml).join(", ")}` : null,
-    jelLetters.length ? `JEL fields: ${jelLetters.map(escapeHtml).join(", ")}` : null,
-  ].filter(Boolean).join("<br>");
   try {
+    const mail = renderConfirmationEmail({
+      site,
+      confirmUrl,
+      unsubscribeUrl: unsubUrl,
+      contextLabel,
+      preferences: merged,
+    });
     await sendEmail(env, {
       to: email,
-      subject: "Confirm your EconWIP alerts",
-      html: `<p>Please confirm you want email alerts from ${site || "EconWIP"}.</p>
-        <p><a href="${confirmUrl}" style="background:#1a5fb4;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none">Confirm subscription</a></p>
-        <p>${prefs}</p>
-        <p>You can edit your preferences any time after confirming.</p>
-        <p style="color:#666;font-size:12px">If you did not request this, ignore the email. <a href="${unsubUrl}">Unsubscribe</a>.</p>`,
-      text: `Confirm your EconWIP alerts: ${confirmUrl}\nUnsubscribe: ${unsubUrl}`,
+      subject: mail.subject,
+      html: mail.html,
+      text: mail.text,
       headers: { "List-Unsubscribe": `<${unsubUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
     });
   } catch (err) {
     console.error("confirmation email failed", err);
     return json(env, { error: "email_failed" }, 502, origin);
   }
-  return json(env, { ok: true }, 200, origin);
+  return json(env, {
+    ok: true,
+    manage_token: manageToken,
+    status: existing?.status === "confirmed" ? "confirmed" : "pending",
+    preferences: merged,
+  }, 200, origin);
 }
 
 async function alertsPreferences(env: Env, req: Request): Promise<Response> {
@@ -338,29 +398,21 @@ async function alertsPreferences(env: Env, req: Request): Promise<Response> {
   if (!tokenOk || !ipOk) return json(env, { error: "rate_limited", retry_after: 60 }, 429, origin);
   const sub = await findSubscriberByManageToken(env, token);
   if (!sub) return json(env, { error: "invalid_token" }, 404, origin);
-  const rowInst = parseList(sub.institution_ids);
-  const rowJel = parseList(sub.jel_letters);
-  const snapshot = (insts: { id: string; name: string }[], jel: string[], unsub = false) => ({
-    email_masked: maskEmail(String(sub.email)),
-    verified: sub.status === "confirmed",
-    unsubscribed: unsub || Boolean(sub.unsubscribed_at) || sub.status === "unsubscribed",
-    jel_letters: jel,
-    institutions: insts,
-  });
+  const current = normalizePreferences(sub as unknown as Record<string, unknown>);
   if (req.method === "GET") {
-    return json(env, snapshot(await institutionDetails(env, rowInst), rowJel), 200, origin);
+    return json(env, preferencesSnapshot(sub, current), 200, origin);
   }
   if (body.unsubscribe) {
     const now = new Date().toISOString();
     await updateSubscriber(env, sub.id, { status: "unsubscribed", unsubscribed_at: now });
     return json(env, { ok: true, unsubscribed: true }, 200, origin);
   }
-  const jel = letterList(body.jel_letters).slice(0, 1);
-  const requested = idList(body.institution_ids).slice(0, 1);
-  const institutionIds = (await validInstitutionIds(env, requested)).slice(0, 1);
-  if (!jel.length && !institutionIds.length) return json(env, { error: "no_selection" }, 400, origin);
-  await updateSubscriber(env, sub.id, { jel_letters: jel, institution_ids: institutionIds });
-  return json(env, snapshot(await institutionDetails(env, institutionIds), jel), 200, origin);
+  const patch = normalizePreferencesPatch(body);
+  const merged: NewsletterPreferences = { ...current, ...patch };
+  if (!hasSelection(merged)) merged.jel_codes = [ALL_JEL];
+  const update: Record<string, unknown> = { ...prefPatch(merged) };
+  await updateSubscriber(env, sub.id, update);
+  return json(env, preferencesSnapshot(sub, merged), 200, origin);
 }
 
 async function manageAlert(env: Env, req: Request): Promise<Response> {
@@ -395,26 +447,26 @@ async function manageAlert(env: Env, req: Request): Promise<Response> {
   });
   if (!wasConfirmed) {
     const unsubUrl = `${apiBase(req, env)}/functions/v1/manage-alert?action=unsubscribe&token=${encodeURIComponent(token)}`;
-    const prefsUrl = `${site}/alerts?token=${encodeURIComponent(manageToken)}`;
+    const prefsUrl = `${site}/preferences?token=${encodeURIComponent(manageToken)}`;
+    const prefs = normalizePreferences(sub as unknown as Record<string, unknown>);
     try {
+      const mail = renderWelcomeEmail({
+        site,
+        preferencesUrl: prefsUrl,
+        unsubscribeUrl: unsubUrl,
+        preferences: prefs,
+        email: String(sub.email),
+      });
       await sendEmail(env, {
         to: String(sub.email),
-        subject: "You're subscribed to EconWIP alerts",
-        html: `<h2>Welcome to EconWIP alerts</h2>
-          <p>You will receive a reminder two weeks before the submission deadline
-          of conferences where your followed institutions or JEL fields appear.</p>
-          <p><a href="${prefsUrl}">Edit your preferences</a> any time.</p>
-          <p>Three places to start:</p>
-          <ul><li><a href="${site}/">Browse the latest conferences and papers</a></li>
-          <li><a href="${site}/jel">Explore the JEL landscape</a></li>
-          <li><a href="${site}/institutions">Compare institutions</a></li></ul>
-          <p style="color:#666;font-size:12px"><a href="${unsubUrl}">Unsubscribe</a></p>`,
-        text: `Welcome to EconWIP alerts.\nPreferences: ${prefsUrl}\nBrowse: ${site}/\nJEL: ${site}/jel\nInstitutions: ${site}/institutions\nUnsubscribe: ${unsubUrl}`,
+        subject: mail.subject,
+        html: mail.html,
+        text: mail.text,
         headers: { "List-Unsubscribe": `<${unsubUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
       });
     } catch (err) { console.error("welcome email failed", err); }
   }
-  return new Response(null, { status: 302, headers: { ...corsHeaders(env, origin), Location: `${site}/alerts?token=${encodeURIComponent(manageToken)}&verified=1` } });
+  return new Response(null, { status: 302, headers: { ...corsHeaders(env, origin), Location: `${site}/preferences?token=${encodeURIComponent(manageToken)}&verified=1` } });
 }
 
 async function submitCorrection(env: Env, req: Request): Promise<Response> {
@@ -494,8 +546,18 @@ async function runDeadlineReminders(env: Env): Promise<Record<string, any>> {
     const instSet = new Set<string>(signal?.institution_ids ?? []);
     const jelSet = new Set<string>(signal?.jel_letters ?? []);
     for (const recipient of subscribers) {
-      const followedInst = parseList(recipient.institution_ids);
-      const followedLetters = parseList(recipient.jel_letters);
+      const followedInst = [
+        ...parseList(recipient.institution_slugs),
+        ...parseList(recipient.institution_ids),
+      ];
+      const followedLetters = [
+        ...new Set([
+          ...parseList(recipient.jel_letters),
+          ...parseList(recipient.jel_codes)
+            .filter((code) => code !== ALL_JEL)
+            .map((code) => code.slice(0, 1)),
+        ]),
+      ];
       const match = followedInst.some((id) => instSet.has(id)) || followedLetters.some((l) => jelSet.has(l));
       if (match) emails.push({ recipient, edition, jelCodes: [...jelSet] });
     }
@@ -704,7 +766,17 @@ async function wrappedCard(env: Env, req: Request): Promise<Response> {
 async function route(req: Request, env: Env, ctx: Ctx): Promise<Response> {
   const url = new URL(req.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
-  if (path === "/health") return json(env, { ok: true, service: "econ-conf-api" });
+  if (path === "/health") {
+    return json(env, {
+      ok: true,
+      service: "econ-conf-api",
+      email: {
+        configured: Boolean(env.RESEND_API_KEY && env.EMAIL_FROM),
+        dev_log_only: devEmailMode(env),
+        missing: (["RESEND_API_KEY", "EMAIL_FROM"] as const).filter((key) => !env[key]),
+      },
+    });
+  }
   const early = preflight(env, req);
   if (early) return early;
   if (path === "/functions/v1/subscribe-alert") return subscribeAlert(env, req);

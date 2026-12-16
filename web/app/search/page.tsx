@@ -9,7 +9,10 @@ import { getInstitutionSlugIndexOf } from "@/lib/entitySlugs";
 import { authorPath, conferenceEditionPath, institutionPath } from "@/lib/urls";
 import type { PaperSearchRow, SearchEntity } from "@/lib/types";
 import { PaperList, type ActiveFilter } from "@/components/PaperList";
+import { PAPERS_PAGE_SIZE } from "@/lib/paperScope";
 import { Button, Chip, PageFooter, SectionHead, Sheet, inputClass } from "@/components/ui";
+import { InlineNewsletterBox } from "@/components/InlineNewsletterBox";
+import { ALERTS_ENABLED } from "@/lib/features";
 
 export const metadata: Metadata = {
   title: "Search",
@@ -49,7 +52,7 @@ async function searchEntities(q: string, limit: number): Promise<SearchEntity[]>
 }
 
 
-const PAGE_SIZE = 40;
+const PAGE_SIZE = PAPERS_PAGE_SIZE;
 
 type SearchParams = {
   q?: string;
@@ -285,12 +288,31 @@ export default async function SearchPage({
         </form>
       </header>
 
+      {ALERTS_ENABLED && hasQuery ? (
+        <InlineNewsletterBox
+          eyebrow="Newsletter"
+          title={q ? `Track “${q}”` : "Track this search"}
+          subtitle={
+            q
+              ? `Get notified when new conference papers by or matching “${q}” appear on EconWIP.`
+              : "Get notified when new conference papers matching these filters appear on EconWIP."
+          }
+          buttonLabel="Track this search"
+          contextLabel={q ?? "your search"}
+          context={{
+            ...(q ? { author_queries: [q], keywords: [q] } : {}),
+            ...(jelCodes?.length ? { jel_codes: jelCodes } : {}),
+          }}
+          sourcePage="/search"
+        />
+      ) : null}
+
       {entities.length ? (
         <section>
           <SectionHead title="Top matches" />
           <div className="flex flex-wrap gap-1.5">
             {entities.slice(0, 8).map((entity) => (
-              <Link
+              <Link prefetch={false}
                 key={`${entity.entity_type}-${entity.entity_id}`}
                 href={entityHref(entity, slugById, editionHrefById, nameFor)}
                 className="group flex max-w-full items-baseline gap-2 rounded-sm border border-stone-line bg-paper px-3 py-2 text-sm hover:border-navy"
@@ -342,14 +364,14 @@ export default async function SearchPage({
       {hasQuery ? (
         <nav className="flex items-center justify-between text-sm">
           {offset > 0 ? (
-            <Link href={buildHref(Math.max(0, offset - PAGE_SIZE))} className="text-navy hover:underline">
+            <Link prefetch={false} href={buildHref(Math.max(0, offset - PAGE_SIZE))} className="text-navy hover:underline">
               ← Previous
             </Link>
           ) : (
             <span />
           )}
           {offset + papers.length < total ? (
-            <Link href={buildHref(offset + PAGE_SIZE)} className="text-navy hover:underline">
+            <Link prefetch={false} href={buildHref(offset + PAGE_SIZE)} className="text-navy hover:underline">
               Next →
             </Link>
           ) : (

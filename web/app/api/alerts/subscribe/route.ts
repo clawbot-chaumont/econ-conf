@@ -11,7 +11,7 @@ import { readCappedBody } from "@/lib/routeGuards";
 // We do NOT forward the caller's Origin or x-forwarded-for: the origin check
 // upstream must see the first-party site (not a spoofable client header), and the
 // rate limiter must see the real client IP as observed by the platform.
-const MAX_BODY_BYTES = 8 * 1024;
+const MAX_BODY_BYTES = 16 * 1024;
 
 export async function POST(request: Request) {
   const body = await readCappedBody(request, MAX_BODY_BYTES);

@@ -12,6 +12,8 @@ import { canonicalUrl } from "@/lib/urls";
 import { DEFAULT_OG_IMAGES } from "@/lib/metadata";
 import { breadcrumbList, itemList, trimWords } from "@/lib/seo";
 import { JsonLd, graph } from "@/components/JsonLd";
+import { InlineNewsletterBox } from "@/components/InlineNewsletterBox";
+import { ALERTS_ENABLED } from "@/lib/features";
 
 const CONFERENCES_TITLE = "Economics conferences and call for papers";
 const CONFERENCES_H1 = "Economics Conferences & Calls for Papers";
@@ -252,13 +254,24 @@ export default async function ConferencesPage({
           empty={
             <>
               No conferences match your filter.{" "}
-              <Link href="/conferences" className="text-navy hover:underline">
+              <Link prefetch={false} href="/conferences" className="text-navy hover:underline">
                 Show all.
               </Link>
             </>
           }
         />
       </Sheet>
+
+      {ALERTS_ENABLED ? (
+        <InlineNewsletterBox
+          eyebrow="Newsletter"
+          title="Track conferences and be notified of future CFPs and programs"
+          subtitle="Follow any conference series, field or institution in a personalised EconWIP newsletter."
+          buttonLabel="Get conference updates"
+          contextLabel="EconWIP conference updates"
+          sourcePage="/conferences"
+        />
+      ) : null}
 
       <p className="text-xs text-muted">
         Deadlines are taken from the official call when available, otherwise projected from the start date and

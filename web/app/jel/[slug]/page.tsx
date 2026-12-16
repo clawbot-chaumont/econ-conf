@@ -29,10 +29,11 @@ import { resolveJelSlug, getJelSlugNamer } from "@/lib/slugs";
 import { jelSlug, truncatePhrase, institutionSlug } from "@/lib/slug";
 import { getInstitutionSlugIndexOf, buildProgrammeSlugs } from "@/lib/entitySlugs";
 import { JsonLd, graph } from "@/components/JsonLd";
-import { AlertSubscribeBar } from "@/components/AlertSubscribeBar";
+import { InlineNewsletterBox } from "@/components/InlineNewsletterBox";
 import { ALERTS_ENABLED } from "@/lib/features";
 import { breadcrumbList, dataset, isJelIndexable, itemList, jelDefinedTerm } from "@/lib/seo";
 import { institutionShortLabel } from "@/lib/institution";
+import { PAPERS_PAGE_SIZE } from "@/lib/paperScope";
 
 export const revalidate = 600;
 
@@ -155,7 +156,7 @@ export default async function JelPage({
   // Load only the first screenful server-side (fast paint, small HTML). The
   // full set is hydrated client-side by ProgrammeExplorer from the cached
   // /api/papers loader, so a level-1 code no longer embeds every paper.
-  const FIRST_PAGE = 40;
+  const FIRST_PAGE = PAPERS_PAGE_SIZE;
   const loadFirstPage = async (): Promise<PaperSearchRow[]> =>
     getJelPapers(selected, conference, institutionFilter, paperQuery, 0, FIRST_PAGE);
 
@@ -364,10 +365,10 @@ export default async function JelPage({
           {/* Crawlable prose summary for non-JS / AI extraction; mirrors JSON-LD. */}
           <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted">{summarySentence}</p>
           <div className="mt-3 flex flex-wrap gap-3 text-sm">
-            <Link href={`/deadlines/${resolved.slug}/`} className="text-navy hover:underline">
+            <Link prefetch={false} href={`/deadlines/${resolved.slug}/`} className="text-navy hover:underline">
               Open {pathCode} deadlines {new Date().getUTCFullYear() + 1} →
             </Link>
-            <Link href={`/conferences/?jel=${pathCode}`} className="text-muted hover:text-navy">
+            <Link prefetch={false} href={`/conferences/?jel=${pathCode}`} className="text-muted hover:text-navy">
               Conferences led by {pathCode} →
             </Link>
           </div>
@@ -484,7 +485,7 @@ export default async function JelPage({
 
       {selectedConference ? (
         <div className="flex flex-wrap gap-2">
-          <Link
+          <Link prefetch={false}
             href={pageHref({ conference: undefined })}
             className="inline-flex items-center gap-1 rounded-full border border-stone-line bg-paper px-2.5 py-1 text-xs text-ink hover:border-navy hover:text-navy"
           >
@@ -493,11 +494,14 @@ export default async function JelPage({
         </div>
       ) : null}
 
-      {ALERTS_ENABLED && pathCode.length === 1 ? (
-        <AlertSubscribeBar
-          variant="topic"
-          label={`${pathCode}${selectedName ? ` · ${selectedName}` : ""}`}
-          jelLetter={pathCode}
+      {ALERTS_ENABLED ? (
+        <InlineNewsletterBox
+          eyebrow="Newsletter"
+          title={`Get the EconWIP ${selectedName ?? pathCode} Digest`}
+          subtitle={`Newly indexed conference papers and open CFPs in ${selectedName ?? pathCode}.`}
+          buttonLabel="Get the digest"
+          contextLabel={`${selectedName ?? pathCode} (${selected})`}
+          context={{ jel_codes: [selected] }}
           sourcePage={`/jel/${resolved.slug}`}
         />
       ) : null}
@@ -524,7 +528,7 @@ export default async function JelPage({
       <PageFooter
         back={{ href: `/jel/${level1}/`, label: `← ${level1}${level1Name ? ` · ${level1Name}` : ""}` }}
         trailing={
-          <Link href="/jel/" className="text-navy hover:underline">
+          <Link prefetch={false} href="/jel/" className="text-navy hover:underline">
             All JEL codes
           </Link>
         }

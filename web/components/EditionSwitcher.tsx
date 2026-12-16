@@ -29,7 +29,7 @@ export function EditionSwitcher({
         return (
           <span key={edition.edition_id} className="inline-flex items-center">
             {index > 0 ? <span aria-hidden className="px-1.5 text-stone-300">/</span> : null}
-            <Link
+            <Link prefetch={false}
               href={hrefForEdition ? hrefForEdition(edition.edition_id) : `/conference/${edition.edition_id}/`}
               aria-current={current ? "page" : undefined}
               className={`inline-flex items-baseline gap-1.5 rounded-sm px-1.5 py-0.5 text-sm transition ${

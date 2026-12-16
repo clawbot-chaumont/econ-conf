@@ -379,7 +379,7 @@ export default function MethodologyPage() {
       <PageFooter
         back={{ href: "/", label: "← Home" }}
         trailing={
-          <Link href="/conferences" className="text-navy hover:underline">
+          <Link prefetch={false} href="/conferences" className="text-navy hover:underline">
             Browse conferences →
           </Link>
         }

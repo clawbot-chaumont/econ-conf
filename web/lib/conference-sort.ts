@@ -135,27 +135,29 @@ export function nextSortDir(sort: SortState, key: SortKey): SortDirection {
 
 /**
  * State after *clicking* a sort control for `key`. Clicking the already-active
- * column flips its direction (ascending arrows toggle to descending), while a
- * freshly chosen column starts descending — the order the segmented control
- * advertises. This is deliberately different from {@link parseSort}'s
- * "sort link href" semantics, so a clicked `?sort=` URL renders the same rows
- * on refresh.
+ * column flips its direction, while a freshly chosen column starts in its
+ * natural direction (soonest first for dates/deadlines, largest first for
+ * papers). This is deliberately different from {@link parseSort}'s "sort link
+ * href" semantics, so a clicked `?sort=` URL renders the same rows on refresh.
  */
 export function sortStateForClick(current: SortState, key: SortKey): SortState {
   if (current.key === key) return { key, dir: current.dir === "asc" ? "desc" : "asc" };
-  return { key, dir: "desc" };
+  return { key, dir: DEFAULT_SORT_DIR[key] };
 }
 
 /** Coerce the `sort`/`dir` query params into a valid sort state. */
 export function parseSort(sort?: string, dir?: string): SortState {
-  const key = SORT_KEYS.includes(sort as SortKey) ? (sort as SortKey) : "papers";
+  const key = SORT_KEYS.includes(sort as SortKey) ? (sort as SortKey) : "date";
   const direction = dir === "asc" || dir === "desc" ? (dir as SortDirection) : DEFAULT_SORT_DIR[key];
   return { key, dir: direction };
 }
 
-/** Ordering shown when the URL carries no `sort` param (papers, descending). */
+/**
+ * Ordering shown when the URL carries no `sort` param: the soonest upcoming
+ * conference date first (past dates after, TBA last).
+ */
 export function defaultSort(): SortState {
-  return { key: "papers", dir: DEFAULT_SORT_DIR.papers };
+  return { key: "date", dir: DEFAULT_SORT_DIR.date };
 }
 
 /**
@@ -166,7 +168,7 @@ export function defaultSort(): SortState {
 export function initialSortFromParams(sort?: string, dir?: string): SortState {
   if (!SORT_KEYS.includes(sort as SortKey)) return parseSort(sort, dir);
   const key = sort as SortKey;
-  const direction = dir === "asc" || dir === "desc" ? (dir as SortDirection) : "desc";
+  const direction = dir === "asc" || dir === "desc" ? (dir as SortDirection) : DEFAULT_SORT_DIR[key];
   return { key, dir: direction };
 }
 

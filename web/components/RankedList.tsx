@@ -79,7 +79,7 @@ export function RankedList({
         return (
           <li key={row.key}>
             {row.href ? (
-              <Link href={row.href} className="group block">
+              <Link prefetch={false} href={row.href} className="group block">
                 {body}
               </Link>
             ) : (

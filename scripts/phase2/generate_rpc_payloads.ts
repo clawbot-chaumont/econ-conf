@@ -148,15 +148,16 @@ async function main() {
     record("get_conference_page", { p_edition_id: id }, await callRpc(db, "get_conference_page", { p_edition_id: id }));
     record("get_conference_edition", { p_edition_id: id }, await callRpc(db, "get_conference_edition", { p_edition_id: id }));
     record("get_edition_paper_facets", { p_edition_id: id }, await callRpc(db, "get_edition_paper_facets", { p_edition_id: id }));
-    const first48 = await searchPapersV2(slimDb, { p_edition_id: id, p_offset: 0, p_limit: 48 });
-    record("get_edition_papers", { p_edition_id: id, p_limit: 48, p_offset: 0 }, first48);
+    const firstPage = await searchPapersV2(slimDb, { p_edition_id: id, p_offset: 0, p_limit: 20 });
+    record("get_edition_papers", { p_edition_id: id, p_limit: 20, p_offset: 0 }, firstPage);
     const apiPage1 = await searchPapersV2(slimDb, {
-      p_edition_id: id, p_institution_id: null, p_jel_codes: null, p_q: null, p_offset: 0, p_limit: 40,
+      p_edition_id: id, p_institution_id: null, p_jel_codes: null, p_q: null, p_offset: 0, p_limit: 20,
     });
     record("search_papers", {
-      p_edition_id: id, p_institution_id: null, p_jel_codes: null, p_q: null, p_offset: 0, p_limit: 40,
+      p_edition_id: id, p_institution_id: null, p_jel_codes: null, p_q: null, p_offset: 0, p_limit: 20,
     }, apiPage1);
     record("similar_conferences", { p_edition_id: id, p_limit: 3 }, await callRpc(db, "similar_conferences", { p_edition_id: id, p_limit: 3 }));
+    record("get_edition_common_presenters", { p_edition_id: id, p_limit: 5 }, await callRpc(db, "get_edition_common_presenters", { p_edition_id: id, p_limit: 5 }));
     record("get_conference_wrapped", { p_series: e.series_id, p_year: e.year }, await callRpc(db, "get_conference_wrapped", { p_series: e.series_id, p_year: e.year }));
     n += 1;
     if (n % 20 === 0) console.log(`  editions ${n}/${editions.length}`);
@@ -196,12 +197,12 @@ async function main() {
     record("get_jel_paper_facets", { p_code: code }, await callRpc(db, "get_jel_paper_facets", { p_code: code }));
     record("get_conferences_by_jel", { p_code: code }, await callRpc(db, "get_conferences_by_jel", { p_code: code }));
     const args = {
-      p_jel_codes: [code], p_edition_id: null, p_institution_id: null, p_q: null, p_offset: 0, p_limit: 40,
+      p_jel_codes: [code], p_edition_id: null, p_institution_id: null, p_q: null, p_offset: 0, p_limit: 20,
     };
     const p1 = await searchPapersV2(slimDb, args);
     record("search_papers", args, p1);
     const total = p1.length ? Number(p1[0].total) : 0;
-    for (let off = 40; off < total; off += 40) {
+    for (let off = 20; off < total; off += 20) {
       const a2 = { ...args, p_offset: off };
       record("search_papers", a2, await searchPapersV2(slimDb, a2));
     }
@@ -216,9 +217,10 @@ async function main() {
     const id = r.institution_id;
     const slug = r.slug;
     record("get_institution_page", { p_id: id }, await callRpc(db, "get_institution_page", { p_id: id }));
+    record("get_institution_relations", { p_id: id }, await callRpc(db, "get_institution_relations", { p_id: id }));
     record("get_institution_paper_facets", { p_id: id }, await callRpc(db, "get_institution_paper_facets", { p_id: id }));
     const runtimeArgs = {
-      p_institution_id: id, p_jel_codes: null, p_series_id: null, p_q: null, p_offset: 0, p_limit: 40,
+      p_institution_id: id, p_jel_codes: null, p_series_id: null, p_q: null, p_offset: 0, p_limit: 20,
     };
     const value = await searchPapersV2(slimDb, { ...runtimeArgs, p_institution_id: slug });
     record("search_papers", runtimeArgs, value);

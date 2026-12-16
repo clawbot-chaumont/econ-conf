@@ -92,6 +92,33 @@ are contract-quality improvements, not missing editions.
 
 ## Recently completed
 
+- [x] Newsletter overhaul: flexible additive subscriber model (`jel_codes`,
+      `conference_slugs`, `institution_slugs`, `author_queries`, `keywords`,
+      `cadence`; migration `0076_newsletter_flexible.sql` + D1 mirror);
+      contextual `<InlineNewsletterBox />` across conference, JEL, deadlines,
+      institution, author, search and homepage (with progressive JEL/cadence
+      pills); `/newsletter` builder + 4-block sample email preview;
+      token-authenticated `/preferences`; `/alerts` redirects; Nav/Footer swap
+      to Newsletter; Resend confirmation/welcome/digest templates moved to
+      `shared/newsletter.ts`; pure contract/email tests in
+      `web/scripts/newsletter.test.ts` (`npm run test:newsletter`). No D1 calls
+      added on page render (static JEL taxonomy + cached payloads).
+
+- [x] Owner feedback round (front-end): `/conferences` now defaults to the
+      soonest "Next Conference date" first (ascending date sort); "Latest from
+      the corpus" cards label when each edition was added (`Added 2 days ago` up
+      to 30 days, then `Added March 2nd, 2026`); institution pages gained
+      **Closest peer institutions** (paper volume + JEL topic mix) and **Top
+      co-authoring institutions** (same-paper co-authors), with peers added to
+      the compare picker; conference editions gained **Other conferences with
+      common presenters**; paper listings now paginate 20 rows per page. New
+      D1 RPCs (`get_institution_relations`, `get_edition_common_presenters`) and
+      Supabase migration `0075_page_relations_and_added_at.sql`; static RPC
+      payloads regenerated at the new 20-row page size. Alerts: production no
+      longer honours `DEV_EMAIL_MODE` (silent log-only), `/health` reports email
+      configuration (`configured`, `missing`, `dev_log_only`) and the inline
+      subscribe bar surfaces the real failure reason (e.g. `email_failed`).
+
 - [x] EAYE Annual Meeting metadata refresh + 2027 edition. Updated the existing
       `mye` series (formerly SMYE) in `registry/conferences.yaml` to the EAYE
       Annual Meeting name/aliases/short name (`EAYE`), corrected `mye-2026` to

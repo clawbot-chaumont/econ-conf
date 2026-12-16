@@ -18,7 +18,7 @@ export type PaperScopeParams = {
 };
 
 /** Rows per page in the programme listing (shared by server paging + the sheet). */
-export const PAPERS_PAGE_SIZE = 40;
+export const PAPERS_PAGE_SIZE = 20;
 
 /** Serialise a scope into the `/api/papers` `scope` key. */
 export function scopeKey(scope: PaperScope): string {

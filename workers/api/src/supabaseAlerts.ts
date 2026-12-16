@@ -45,14 +45,26 @@ export type SubscriberRow = {
   status: "pending" | "confirmed" | "unsubscribed";
   token: string;
   token_expires_at?: string;
+  /* Legacy single-slot columns kept for backwards compatibility; the new
+   * additive newsletter model lives in the *codes/slugs/... columns below. */
   institution_ids: string[] | null;
   jel_letters: string[] | null;
+  /* Flexible additive newsletter preferences (migration 0076). */
+  jel_codes: string[] | null;
+  conference_slugs: string[] | null;
+  institution_slugs: string[] | null;
+  author_queries: string[] | null;
+  keywords: string[] | null;
+  cadence: string | null;
   manage_token: string | null;
   source_page?: string | null;
   created_at?: string;
   confirmed_at?: string | null;
   unsubscribed_at: string | null;
 };
+
+const SUBSCRIBER_COLUMNS =
+  "id,email,status,token,token_expires_at,manage_token,source_page,created_at,confirmed_at,unsubscribed_at,institution_ids,jel_letters,jel_codes,conference_slugs,institution_slugs,author_queries,keywords,cadence";
 
 export async function bumpRateLimit(
   env: AlertsEnv,
@@ -69,10 +81,10 @@ export async function bumpRateLimit(
 export async function findSubscriberByEmail(
   env: AlertsEnv,
   email: string,
-): Promise<Pick<SubscriberRow, "id" | "status" | "manage_token"> | null> {
-  const rows = await request<Pick<SubscriberRow, "id" | "status" | "manage_token">[]>(
+): Promise<SubscriberRow | null> {
+  const rows = await request<SubscriberRow[]>(
     env,
-    `subscribers?select=id,status,manage_token&email=ilike.${enc(email)}&limit=1`,
+    `subscribers?select=${SUBSCRIBER_COLUMNS}&email=ilike.${enc(email)}&limit=1`,
   );
   return rows?.[0] ?? null;
 }
@@ -103,10 +115,10 @@ export async function updateSubscriber(
 export async function findSubscriberByManageToken(
   env: AlertsEnv,
   token: string,
-): Promise<Pick<SubscriberRow, "id" | "email" | "status" | "jel_letters" | "institution_ids" | "unsubscribed_at"> | null> {
-  const rows = await request<Pick<SubscriberRow, "id" | "email" | "status" | "jel_letters" | "institution_ids" | "unsubscribed_at">[]>(
+): Promise<SubscriberRow | null> {
+  const rows = await request<SubscriberRow[]>(
     env,
-    `subscribers?select=id,email,status,jel_letters,institution_ids,unsubscribed_at&manage_token=eq.${enc(token)}&limit=1`,
+    `subscribers?select=${SUBSCRIBER_COLUMNS}&manage_token=eq.${enc(token)}&limit=1`,
   );
   return rows?.[0] ?? null;
 }
@@ -114,10 +126,10 @@ export async function findSubscriberByManageToken(
 export async function findSubscriberByToken(
   env: AlertsEnv,
   token: string,
-): Promise<Pick<SubscriberRow, "id" | "email" | "status" | "token_expires_at" | "manage_token"> | null> {
-  const rows = await request<Pick<SubscriberRow, "id" | "email" | "status" | "token_expires_at" | "manage_token">[]>(
+): Promise<SubscriberRow | null> {
+  const rows = await request<SubscriberRow[]>(
     env,
-    `subscribers?select=id,email,status,token_expires_at,manage_token&token=eq.${enc(token)}&limit=1`,
+    `subscribers?select=${SUBSCRIBER_COLUMNS}&token=eq.${enc(token)}&limit=1`,
   );
   return rows?.[0] ?? null;
 }
@@ -149,7 +161,7 @@ export async function listConfirmedSubscribers(env: AlertsEnv): Promise<Subscrib
   return (
     (await request<SubscriberRow[]>(
       env,
-      "subscribers?select=id,email,token,manage_token,institution_ids,jel_letters&status=eq.confirmed&limit=50000",
+      `subscribers?select=${SUBSCRIBER_COLUMNS}&status=eq.confirmed&limit=50000`,
     )) ?? []
   );
 }

@@ -19,7 +19,7 @@ import { ProgrammeSheet, type SlugMaps } from "@/components/ProgrammeSheet";
 /**
  * Unified Papers section for the conference, institution and JEL pages. Owns
  * the search + dropdown state (facets adapt to `scope`), loads the full filtered
- * set and paginates 40 rows at a time via {@link ProgrammeSheet}. Only the sheet
+ * set and paginates a page (20 rows) at a time via {@link ProgrammeSheet}. Only the sheet
  * reloads on a filter change (no full navigation); the shareable URL is updated
  * with `history.replaceState`. See {@link facetsForScope} for which dropdowns
  * each scope shows.

@@ -77,6 +77,7 @@ export type CorpusFallbackEditionRow = {
   city: string | null;
   country: string | null;
   start_date: string | null;
+  created_at?: string | null;
   series: { name: string; short_name: string } | null;
 };
 
@@ -108,6 +109,8 @@ export type OpennessRow = ConferenceOpenness & {
   inst_hhi: number | null;
   country_hhi: number | null;
   jel_hhi: number | null;
+  /** Per-country paper counts from mv_conference_openness (ROR-matched). */
+  country_breakdown?: { country: string; papers: number }[] | null;
 };
 
 export type JelByConferenceRow = {
@@ -127,6 +130,8 @@ export type InstitutionListOptions = {
   orderBy?: "papers" | "papers_name";
   offset?: number;
   limit?: number;
+  /** Only ROR-matched institutions (excludes local unmatched affiliations). */
+  matchedOnly?: boolean;
 };
 
 export type EditionStatsRow = {

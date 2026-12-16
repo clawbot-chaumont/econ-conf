@@ -7,6 +7,7 @@ import { plural } from "@/lib/format";
 import { authorSlug, institutionSlug, jelSlug } from "@/lib/slug";
 import { authorPath, institutionPath } from "@/lib/urls";
 import type { PaperSearchRow } from "@/lib/types";
+import { PAPERS_PAGE_SIZE } from "@/lib/paperScope";
 
 // Stable default so callers that omit `slugs` do not pass a fresh object on
 // every render (which would defeat PaperRow's memoization).
@@ -21,7 +22,7 @@ export type ProgrammeSession = {
 };
 
 /** Rows per page in the paginated (unfiltered) programme view. */
-const PAGE_SIZE = 40;
+const PAGE_SIZE = PAPERS_PAGE_SIZE;
 
 /** Serialised slug lookups so client rows link with canonical, collision-aware URLs. */
 export type SlugMaps = {
@@ -64,7 +65,7 @@ function AuthorLine({ paper, slugs }: { paper: PaperSearchRow; slugs: SlugMaps }
         {paper.authors_detail.map((author, index) => (
           <span key={`${author.name}-${index}`}>
             {index > 0 ? <span className="mx-1 text-stone-400">·</span> : null}
-            <Link href={authorHref(slugs, author.name)} className="text-navy hover:underline">
+            <Link prefetch={false} href={authorHref(slugs, author.name)} className="text-navy hover:underline">
               {author.name}
             </Link>
             {Array.isArray(author.institutions) && author.institutions.length ? (
@@ -73,7 +74,7 @@ function AuthorLine({ paper, slugs }: { paper: PaperSearchRow; slugs: SlugMaps }
                 {author.institutions.map((institution, i) => (
                   <span key={`${institution.id}-${i}`}>
                     {i > 0 ? ", " : ""}
-                    <Link
+                    <Link prefetch={false}
                       href={institutionHref(slugs, institution)}
                       className="hover:text-navy hover:underline"
                       title={institution.name}
@@ -95,7 +96,7 @@ function AuthorLine({ paper, slugs }: { paper: PaperSearchRow; slugs: SlugMaps }
       {authors.map((author, index) => (
         <span key={`${author}-${index}`}>
           {index > 0 ? <span className="mx-1 text-stone-400">·</span> : null}
-          <Link href={authorHref(slugs, author)} className="text-navy hover:underline">
+          <Link prefetch={false} href={authorHref(slugs, author)} className="text-navy hover:underline">
             {author}
           </Link>
         </span>
@@ -111,7 +112,7 @@ function AuthorLine({ paper, slugs }: { paper: PaperSearchRow; slugs: SlugMaps }
 function ConferenceLabel({ paper }: { paper: PaperSearchRow }) {
   if (!paper.series_name && !paper.edition_id) return null;
   return (
-    <Link
+    <Link prefetch={false}
       href={paper.series_id && paper.year ? `/conferences/${paper.series_id}/${paper.year}/` : `/conference/${paper.edition_id}/`}
       className="font-mono text-[10px] uppercase tracking-[0.1em] text-terracotta hover:text-navy hover:underline"
       title="View the conference programme"
@@ -167,7 +168,7 @@ const PaperRow = memo(function PaperRow({
           {paper.jel_codes?.length ? (
             <div className="flex flex-wrap justify-end gap-1">
               {paper.jel_codes.slice(0, 3).map((code) => (
-                <Link
+                <Link prefetch={false}
                   key={code}
                   href={`/jel/${jelSlug(code, nameFor(code))}/`}
                   className="rounded-sm border border-stone-line px-1 py-0.5 font-mono text-[10px] text-navy hover:border-navy"
@@ -363,7 +364,7 @@ export function ProgrammeSheet({
         <div className="flex min-h-[1.75rem] items-center justify-between gap-3">
           <h2 className="font-serif text-lg leading-[1.5] text-ink">{title}</h2>
           {filter ? (
-            <Link
+            <Link prefetch={false}
               href={onClear}
               onClick={onClearAction}
               className="shrink-0 text-xs text-navy hover:underline"
