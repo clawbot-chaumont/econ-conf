@@ -29,10 +29,19 @@ const items: ExploreItem[] = [
     title: "Who is doing the work",
     description: "Compare universities, central banks and think tanks by output and topic mix.",
     chips: [
-      { label: "LSE", href: "/institutions/?q=LSE" },
-      { label: "MIT", href: "/institutions/?q=MIT" },
-      { label: "ECB", href: "/institutions/?q=European Central Bank" },
-      { label: "NBER", href: "/institutions/?q=National Bureau" },
+      {
+        label: "London School of Economics and Political Science",
+        href: "/institution/london-school-of-economics-and-political-science/",
+      },
+      {
+        label: "Massachusetts Institute of Technology",
+        href: "/institution/massachusetts-institute-of-technology/",
+      },
+      { label: "European Central Bank", href: "/institution/european-central-bank/" },
+      {
+        label: "National Bureau of Economic Research",
+        href: "/institution/national-bureau-of-economic-research/",
+      },
     ],
   },
   {
@@ -41,10 +50,9 @@ const items: ExploreItem[] = [
     title: "Every edition",
     description: "All conference series in the corpus with dates, deadlines and programme sizes.",
     chips: [
-      { label: "EEA", href: "/conferences/?q=EEA" },
-      { label: "ASSA", href: "/conferences/?q=ASSA" },
-      { label: "NBER SI", href: "/conferences/?q=Summer Institute" },
-      { label: "CEPR", href: "/conferences/?q=CEPR" },
+      { label: "European Economic Association Congress", href: "/conferences/eea/" },
+      { label: "American Economic Association Annual Meeting", href: "/conferences/aea/" },
+      { label: "NBER Summer Institute", href: "/conferences/sic/" },
     ],
   },
 ];

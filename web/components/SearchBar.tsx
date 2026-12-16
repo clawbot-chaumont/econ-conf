@@ -133,7 +133,7 @@ function SearchIcon() {
 const starters: { label: string; run: (router: ReturnType<typeof useRouter>) => void }[] = [
   {
     label: "Which conferences host presenters from the European Central Bank?",
-    run: (router) => router.push(`/institutions/?q=${encodeURIComponent("European Central Bank")}`),
+    run: (router) => router.push("/institution/european-central-bank/"),
   },
   {
     label: "Which economists work on inflation?",
