@@ -177,13 +177,14 @@ export const getInstitutionPage = cache(
 );
 
 /**
- * Closest peer institutions (similar paper volume + JEL topic mix) and
- * co-authoring institutions (institutions appearing on the same papers).
+ * Closest peer institutions (similar paper volume + JEL topic mix),
+ * co-affiliated institutions (an author affiliated with both) and co-authoring
+ * institutions (different authors of the same paper).
  * Optional enhancement: degrades to empty lists when the RPC is unavailable.
  */
 const institutionRelationsData = unstable_cache(
   async (id: string): Promise<InstitutionRelations> => {
-    const empty: InstitutionRelations = { peers: [], coauthoring: [] };
+    const empty: InstitutionRelations = { peers: [], coaffiliation: [], coauthoring: [] };
     const { data, error } = await repository().rpc<InstitutionRelations>(
       "get_institution_relations",
       { p_id: id },
@@ -194,12 +195,16 @@ const institutionRelationsData = unstable_cache(
       console.error("institution relations failed", error.message);
       return empty;
     }
+    const list = <T,>(value: unknown): T[] => (Array.isArray(value) ? (value as T[]) : []);
     return {
-      peers: data?.peers ?? [],
-      coauthoring: data?.coauthoring ?? [],
+      peers: list(data?.peers),
+      coaffiliation: list(data?.coaffiliation),
+      coauthoring: list(data?.coauthoring),
     };
   },
-  ["institution-relations"],
+  // v2: the cached payload gained `coaffiliation`; a stale v1 entry from a
+  // previous deployment would lack the key and crash the page spread.
+  ["institution-relations-v2"],
   { revalidate: REVALIDATE_SECONDS, tags: ["institutions"] },
 );
 export const getInstitutionRelations = cache(institutionRelationsData);

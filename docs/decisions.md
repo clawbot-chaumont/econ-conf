@@ -1052,3 +1052,38 @@ an outdated paper count (12) against the archived programme (11).
 
 
 
+
+
+## ADR-035 — Split institution relations into co-affiliation and co-authorship
+
+**Status:** accepted (2026-12-16)
+
+**Context.** `get_institution_relations` (0075) returned one `coauthoring` list
+built from `mv_paper_institutions`: any two institutions appearing on the same
+paper counted, so a single author listing two affiliations created a
+"co-authorship" edge, and a two-author paper with two affiliations each created
+all six institution pairs. The label "co-authoring institutions" over-promised.
+
+**Decision.**
+- `get_institution_relations(p_id)` now returns two lists alongside `peers`:
+  - `coaffiliation` — the same `paper_author` row has approved matches to both
+    the target X and Y (one researcher is affiliated with both institutions).
+  - `coauthoring` — two **distinct** `paper_author` rows on the same paper, one
+    approved for X and the other for Y. Y may equal X (two different
+    researchers from the same institution). Counts papers, not author pairs.
+- Both exclude discussant/chair/organizer rows, keep only ROR-matched
+  institutions on the Y side, and are capped at 8.
+- Implemented in Supabase migration `0077_institution_coaffiliation.sql`
+  (SECURITY DEFINER, body reads `v_approved_match`/`paper_author`) and mirrored
+  in `shared/d1/functions/relations.ts` (D1 repeats the approved/superseded
+  predicate on `affiliation_match`).
+- Institution page renders the two lists as side-by-side bubble charts with an
+  "i" explainer on each; the co-authorship chart includes the institution
+  itself, not linked.
+
+**Consequences.**
+- The previous `coauthoring` numbers change: dual-affiliation papers no longer
+  inflate co-authorship, and same-institution collaboration is now visible.
+- A paper with two authors each holding two affiliations contributes to
+  `coaffiliation` per author (up to two partner rows) and to `coauthoring` on
+  the four cross-institution pairs, each still counted once per paper.

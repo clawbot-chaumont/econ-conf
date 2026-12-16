@@ -315,8 +315,12 @@ export type CoauthoringInstitutionRow = {
   shared_papers: number;
 };
 
+/** Institutions sharing an author with the target (same researcher affiliated to both). */
+export type CoaffiliationInstitutionRow = CoauthoringInstitutionRow;
+
 export type InstitutionRelations = {
   peers: PeerInstitutionRow[];
+  coaffiliation: CoaffiliationInstitutionRow[];
   coauthoring: CoauthoringInstitutionRow[];
 };
 

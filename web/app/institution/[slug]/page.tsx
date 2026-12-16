@@ -289,11 +289,11 @@ export default async function InstitutionPage({
   });
 
   const kind = institutionKind(inst.canonical_name);
-  // Supplement the static top-25 picker with co-authoring institutions, so
-  // related departments are one click away.
+  // Supplement the static top-25 picker with co-affiliated and co-authoring
+  // institutions, so related departments are one click away.
   const compareMap = new Map<string, { institution_id: string; canonical_name: string }>();
   for (const row of pickerResult) compareMap.set(row.institution_id, row);
-  for (const row of relations.coauthoring) {
+  for (const row of [...relations.coaffiliation, ...relations.coauthoring]) {
     if (!compareMap.has(row.institution_id)) {
       compareMap.set(row.institution_id, { institution_id: row.institution_id, canonical_name: row.canonical_name });
     }
@@ -301,7 +301,7 @@ export default async function InstitutionPage({
   compareMap.delete(inst.institution_id);
   const compareOptions = [...compareMap.values()];
 
-  const coauthorItems: BubbleChartItem[] = relations.coauthoring
+  const coaffiliationItems: BubbleChartItem[] = relations.coaffiliation
     .filter((row) => row.institution_id !== inst.institution_id)
     .map((row) => ({
       id: row.institution_id,
@@ -310,8 +310,25 @@ export default async function InstitutionPage({
       value: row.shared_papers,
       bubbleLabel: String(row.shared_papers),
       href: institutionPath(row.slug ?? institutionSlug(row.canonical_name)),
-      tooltip: `${row.canonical_name} · ${plural(row.shared_papers, "shared paper")} with ${inst.canonical_name} · ${row.papers.toLocaleString()} papers on record`,
+      tooltip: `${row.canonical_name} · ${plural(row.shared_papers, "paper")} with an ${inst.canonical_name} author also affiliated with ${row.canonical_name} · ${row.papers.toLocaleString()} papers on record`,
     }));
+
+  // Co-authorship includes the institution itself (row.institution_id ===
+  // inst.institution_id): two different researchers from the same institution.
+  const coauthorItems: BubbleChartItem[] = relations.coauthoring.map((row) => {
+    const self = row.institution_id === inst.institution_id;
+    return {
+      id: row.institution_id,
+      label: row.canonical_name,
+      country: row.country,
+      value: row.shared_papers,
+      bubbleLabel: String(row.shared_papers),
+      href: self ? undefined : institutionPath(row.slug ?? institutionSlug(row.canonical_name)),
+      tooltip: self
+        ? `${row.canonical_name} · ${plural(row.shared_papers, "paper")} co-authored by two different ${row.canonical_name} researchers`
+        : `${row.canonical_name} · ${plural(row.shared_papers, "paper")} co-authored with ${inst.canonical_name} researchers · ${row.papers.toLocaleString()} papers on record`,
+    };
+  });
 
   const canonical = canonicalUrl(canonicalPath);
   const knowsAbout = [...new Set(
@@ -483,16 +500,56 @@ export default async function InstitutionPage({
         }
       />
 
-      <section className="border-t border-stone-line pt-8">
-        <BubbleChart
-          title="Top co-authoring institutions"
-          subtitle={`Institutions sharing papers with ${inst.canonical_name} according to conference programs`}
-          metricLabel="shared papers"
-          items={coauthorItems}
-          maxItems={5}
-          empty="No co-authoring institutions recorded yet."
-        />
-      </section>
+      <FocusGrid
+        left={
+          <BubbleChart
+            title="Top co-affiliated institutions"
+            subtitle={`Institutions sharing an author with ${inst.canonical_name}`}
+            metricLabel="papers"
+            items={coaffiliationItems}
+            maxItems={3}
+            compact
+            empty="No co-affiliated institutions recorded yet."
+            info={
+              <>
+                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Co-affiliation</p>
+                <p className="mt-1 text-xs leading-relaxed text-ink">
+                  Institutions that share an author with {inst.canonical_name}: the same researcher is
+                  affiliated with both.
+                </p>
+                <p className="mt-1 text-[11px] leading-relaxed text-muted">
+                  Each bubble is the number of papers where an author is affiliated with both
+                  institutions. A paper with several dual-affiliated authors counts once.
+                </p>
+              </>
+            }
+          />
+        }
+        right={
+          <BubbleChart
+            title="Top co-authoring institutions"
+            subtitle={`Institutions writing with ${inst.canonical_name} researchers`}
+            metricLabel="papers"
+            items={coauthorItems}
+            maxItems={3}
+            compact
+            empty="No co-authoring institutions recorded yet."
+            info={
+              <>
+                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Co-authorship</p>
+                <p className="mt-1 text-xs leading-relaxed text-ink">
+                  Institutions whose researchers co-author a paper with a researcher from{" "}
+                  {inst.canonical_name}: two different authors on the same paper.
+                </p>
+                <p className="mt-1 text-[11px] leading-relaxed text-muted">
+                  {inst.canonical_name} itself can appear: two different researchers from the same
+                  institution writing together. Each bubble counts papers, not author pairs.
+                </p>
+              </>
+            }
+          />
+        }
+      />
 
       {ALERTS_ENABLED ? (
         <InlineNewsletterBox

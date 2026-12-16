@@ -91,7 +91,6 @@ are contract-quality improvements, not missing editions.
 - [ ] Only then mark the project complete.
 
 ## Recently completed
-
 - [x] Newsletter overhaul: flexible additive subscriber model (`jel_codes`,
       `conference_slugs`, `institution_slugs`, `author_queries`, `keywords`,
       `cadence`; migration `0076_newsletter_flexible.sql` + D1 mirror);
@@ -103,7 +102,8 @@ are contract-quality improvements, not missing editions.
       `shared/newsletter.ts`; pure contract/email tests in
       `web/scripts/newsletter.test.ts` (`npm run test:newsletter`). No D1 calls
       added on page render (static JEL taxonomy + cached payloads).
-
+- [x] Institution page: **Top co-affiliated** (same author, both institutions) and
+      **Top co-authoring** (two distinct authors, self included) charts, ADR-035.
 - [x] Owner feedback round (front-end): `/conferences` now defaults to the
       soonest "Next Conference date" first (ascending date sort); "Latest from
       the corpus" cards label when each edition was added (`Added 2 days ago` up
@@ -118,7 +118,6 @@ are contract-quality improvements, not missing editions.
       longer honours `DEV_EMAIL_MODE` (silent log-only), `/health` reports email
       configuration (`configured`, `missing`, `dev_log_only`) and the inline
       subscribe bar surfaces the real failure reason (e.g. `email_failed`).
-
 - [x] EAYE Annual Meeting metadata refresh + 2027 edition. Updated the existing
       `mye` series (formerly SMYE) in `registry/conferences.yaml` to the EAYE
       Annual Meeting name/aliases/short name (`EAYE`), corrected `mye-2026` to
@@ -130,7 +129,6 @@ are contract-quality improvements, not missing editions.
       series and edition metadata were synced to SQLite, `data/serve/` was
       regenerated, and the live Supabase rows + deadlines were updated in place
       and `refresh_analytics()` re-run. UI now at `/conferences/eaye/{2026,2027}`.
-
 - [x] Conference Wrapped share card + Share Kit for edition pages. Added
       `get_conference_wrapped(p_series, p_year)` (migration `0047`) returning
       `meta`/`summary`/`top_institutions`/`top_topics` with ISO2 flags and relative
@@ -144,7 +142,6 @@ are contract-quality improvements, not missing editions.
       `wrapped-card` deployed via the CLI; the live endpoint returns a 900×600 PNG and the
       edition page now uses it as `og:image` / `twitter:image`. (Remote DB uses a
       timestamped migration history, so apply future DDL out-of-band — see `docs/serve.md`.)
-
 - [x] AEA/ASSA 2023-2025 (`aea-2023`, `aea-2024`, `aea-2025`): collected the archived
       `/conference/<year>/program` pages with the shared `collect.aea` collector (handles
       both `/program/<id>` and `/preliminary/<id>` detail links) and extracted with

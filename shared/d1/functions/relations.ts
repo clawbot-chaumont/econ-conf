@@ -4,10 +4,13 @@ import { type AnyRow, type DB, clamp } from "./shared";
  * Cross-entity relations used by the institution and conference-edition pages:
  *
  *   get_institution_relations(p_id)
- *     → { peers, coauthoring }
+ *     → { peers, coaffiliation, coauthoring }
  *     peers: closest institutions by paper volume + JEL topic mix.
- *     coauthoring: institutions sharing the most papers with this one
- *                  (their authors co-author with this institution's authors).
+ *     coaffiliation: institutions sharing an author (dual affiliation, same
+ *                    paper_author row matched to both institutions).
+ *     coauthoring: institutions whose researchers co-author with this
+ *                  institution's researchers (two distinct authors on a paper;
+ *                  may be this same institution).
  *
  *   get_edition_common_presenters(p_edition_id, p_limit)
  *     → other conference editions (other series) with the most presenters in
@@ -40,18 +43,23 @@ export type PeerInstitutionRow = InstitutionRelationRow & {
 export type CoauthoringInstitutionRow = InstitutionRelationRow & {
   shared_papers: number;
 };
+export type CoaffiliationInstitutionRow = CoauthoringInstitutionRow;
 
 export async function getInstitutionRelations(
   db: DB,
   args: Record<string, any> = {},
-): Promise<{ peers: PeerInstitutionRow[]; coauthoring: CoauthoringInstitutionRow[] }> {
+): Promise<{
+  peers: PeerInstitutionRow[];
+  coaffiliation: CoaffiliationInstitutionRow[];
+  coauthoring: CoauthoringInstitutionRow[];
+}> {
   const rawId = String(args.p_id ?? "").trim();
-  if (!rawId) return { peers: [], coauthoring: [] };
+  if (!rawId) return { peers: [], coaffiliation: [], coauthoring: [] };
   const inst = await db
     .prepare("SELECT institution_id FROM institution WHERE institution_id = ? OR ror_id = ? LIMIT 1")
     .bind(rawId, rawId)
     .first<{ institution_id: string }>();
-  if (!inst) return { peers: [], coauthoring: [] };
+  if (!inst) return { peers: [], coaffiliation: [], coauthoring: [] };
   const id = inst.institution_id;
 
   const summary = await db
@@ -119,36 +127,88 @@ export async function getInstitutionRelations(
     );
   }
 
-  // Institutions appearing on the same papers as the target institution: the
-  // paper's co-author affiliations, not just conference co-attendance.
-  const { results: coRows } = await db
+  // D1 has no v_approved_match view, so each affiliation_match reference
+  // repeats the approved rule: status auto/confirmed, institution set, not
+  // superseded by a newer match row.
+  const mineCte = `
+    WITH mine AS (
+      SELECT DISTINCT am.paper_author_id, pa.paper_id
+      FROM affiliation_match am
+      JOIN paper_author pa ON pa.paper_author_id = am.paper_author_id
+      WHERE am.institution_id = ?
+        AND am.institution_id IS NOT NULL
+        AND am.status IN ('auto', 'confirmed')
+        AND NOT EXISTS (SELECT 1 FROM affiliation_match newer WHERE newer.supersedes = am.affiliation_match_id)
+        AND (pa.role IS NULL OR pa.role NOT IN ('discussant', 'chair', 'organizer'))
+    )`;
+
+  // Co-affiliation: the SAME paper_author row has approved matches to both the
+  // target institution and Y (a researcher listing two affiliations).
+  const { results: coaffiliationRows } = await db
     .prepare(
-      `SELECT pi2.institution_id, i.canonical_name, i.country, s.papers, es.slug,
-              COUNT(DISTINCT pi2.paper_id) AS shared_papers
-       FROM mv_paper_institutions pi1
-       JOIN mv_paper_institutions pi2
-         ON pi2.paper_id = pi1.paper_id AND pi2.institution_id <> pi1.institution_id
-       JOIN institution i ON i.institution_id = pi2.institution_id
-       LEFT JOIN mv_institution_summary s ON s.institution_id = pi2.institution_id
-       LEFT JOIN entity_slug_institution es ON es.institution_id = pi2.institution_id
-       WHERE pi1.institution_id = ? AND i.ror_id IS NOT NULL
-       GROUP BY pi2.institution_id
+      `${mineCte}
+       SELECT am2.institution_id, i.canonical_name, i.country, s.papers, es.slug,
+              COUNT(DISTINCT m.paper_id) AS shared_papers
+       FROM mine m
+       JOIN affiliation_match am2
+         ON am2.paper_author_id = m.paper_author_id
+        AND am2.institution_id IS NOT NULL
+        AND am2.institution_id <> ?
+        AND am2.status IN ('auto', 'confirmed')
+        AND NOT EXISTS (SELECT 1 FROM affiliation_match newer WHERE newer.supersedes = am2.affiliation_match_id)
+       JOIN institution i ON i.institution_id = am2.institution_id AND i.ror_id IS NOT NULL
+       LEFT JOIN mv_institution_summary s ON s.institution_id = am2.institution_id
+       LEFT JOIN entity_slug_institution es ON es.institution_id = am2.institution_id
+       GROUP BY am2.institution_id, i.canonical_name, i.country, s.papers, es.slug
+       ORDER BY shared_papers DESC, s.papers DESC, i.canonical_name
+       LIMIT ?`,
+    )
+    .bind(id, id, COAUTHOR_LIMIT)
+    .all<AnyRow>();
+
+  // Co-authorship: two DISTINCT paper_author rows (authors) on the same paper,
+  // one approved for the target and the other approved for Y. Y may equal the
+  // target (two different researchers from the same institution).
+  const { results: coauthoringRows } = await db
+    .prepare(
+      `${mineCte}
+       SELECT am2.institution_id, i.canonical_name, i.country, s.papers, es.slug,
+              COUNT(DISTINCT other.paper_id) AS shared_papers
+       FROM mine m
+       JOIN paper_author other
+         ON other.paper_id = m.paper_id
+        AND other.paper_author_id <> m.paper_author_id
+        AND (other.role IS NULL OR other.role NOT IN ('discussant', 'chair', 'organizer'))
+       JOIN affiliation_match am2
+         ON am2.paper_author_id = other.paper_author_id
+        AND am2.institution_id IS NOT NULL
+        AND am2.status IN ('auto', 'confirmed')
+        AND NOT EXISTS (SELECT 1 FROM affiliation_match newer WHERE newer.supersedes = am2.affiliation_match_id)
+       JOIN institution i ON i.institution_id = am2.institution_id AND i.ror_id IS NOT NULL
+       LEFT JOIN mv_institution_summary s ON s.institution_id = am2.institution_id
+       LEFT JOIN entity_slug_institution es ON es.institution_id = am2.institution_id
+       GROUP BY am2.institution_id, i.canonical_name, i.country, s.papers, es.slug
        ORDER BY shared_papers DESC, s.papers DESC, i.canonical_name
        LIMIT ?`,
     )
     .bind(id, COAUTHOR_LIMIT)
     .all<AnyRow>();
 
-  const coauthoring: CoauthoringInstitutionRow[] = coRows.map((row) => ({
-    institution_id: row.institution_id,
-    canonical_name: row.canonical_name,
-    slug: row.slug ?? null,
-    country: row.country ?? null,
-    papers: Number(row.papers ?? 0),
-    shared_papers: Number(row.shared_papers ?? 0),
-  }));
+  const toRelationRows = (rows: AnyRow[]): CoauthoringInstitutionRow[] =>
+    rows.map((row) => ({
+      institution_id: row.institution_id,
+      canonical_name: row.canonical_name,
+      slug: row.slug ?? null,
+      country: row.country ?? null,
+      papers: Number(row.papers ?? 0),
+      shared_papers: Number(row.shared_papers ?? 0),
+    }));
 
-  return { peers: peers.slice(0, PEER_LIMIT), coauthoring };
+  return {
+    peers: peers.slice(0, PEER_LIMIT),
+    coaffiliation: toRelationRows(coaffiliationRows),
+    coauthoring: toRelationRows(coauthoringRows),
+  };
 }
 
 export type CommonPresenterConferenceRow = {

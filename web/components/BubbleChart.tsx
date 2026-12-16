@@ -29,6 +29,7 @@ export function BubbleChart({
   maxItems = 10,
   empty = "No data.",
   info,
+  compact = false,
 }: {
   title: string;
   subtitle: string;
@@ -38,6 +39,8 @@ export function BubbleChart({
   empty?: string;
   /** Optional methodology popover content shown as an "i" beside the title. */
   info?: ReactNode;
+  /** Smaller bubbles on a no-wrap single row (for narrow side-by-side panels). */
+  compact?: boolean;
 }) {
   const visible = [...items]
     .filter((item) => item.value > 0)
@@ -63,13 +66,22 @@ export function BubbleChart({
       </div>
 
       {visible.length ? (
-        <ol className="flex flex-wrap items-center justify-center gap-x-5 gap-y-5 px-1 py-6">
+        <ol
+          className={
+            compact
+              ? "grid grid-cols-3 items-center justify-items-center gap-x-2 gap-y-4 px-0.5 py-5"
+              : "flex flex-wrap items-center justify-center gap-x-5 gap-y-5 px-1 py-6"
+          }
+        >
           {visible.map((item, index) => {
             const ratio = item.value / maxValue;
-            // Wide 36px → 160px range with a sub-linear exponent so the
-            // biggest entries dominate and smaller ones stay distinguishable.
+            // Full size: 64px → 204px. Compact: each row has three equal cells
+            // capped at 152px, and the bubble fills 78–100% of its cell with a
+            // 1:1 aspect ratio — big enough to hold the institution name and
+            // still guaranteed to stay on one line down to narrow screens.
             const diameter = Math.round(64 + 140 * Math.pow(ratio, 0.85));
-            const compact = diameter < 90;
+            const compactPct = Math.round(78 + 22 * Math.pow(ratio, 0.5));
+            const small = diameter < 90;
             const top = index === 0;
 
             const content = (
@@ -79,23 +91,41 @@ export function BubbleChart({
                     ? "border-navy bg-navy text-white group-hover:bg-accent-strong"
                     : "border-navy/20 bg-accent-soft text-navy group-hover:border-navy"
                 }`}
-                style={{ width: diameter, height: diameter }}
+                style={
+                  compact
+                    ? { width: `${compactPct}%`, aspectRatio: "1 / 1" }
+                    : { width: diameter, height: diameter }
+                }
               >
                 <span className="flex min-w-0 flex-col items-center justify-center gap-1 px-1.5">
                   <span
                     className={`metric font-medium leading-none ${
-                      compact ? "text-xs" : diameter >= 140 ? "text-lg sm:text-xl" : "text-sm sm:text-base"
+                      compact
+                        ? "text-sm sm:text-base"
+                        : small
+                          ? "text-xs"
+                          : diameter >= 140
+                            ? "text-lg sm:text-xl"
+                            : "text-sm sm:text-base"
                     }`}
                   >
                     {item.bubbleLabel}
                   </span>
                   <span
-                    className={`flex min-w-0 items-center justify-center gap-1 font-medium leading-tight ${
-                      compact ? "text-[8px] sm:text-[9px]" : "text-[10px] sm:text-[11px]"
+                    className={`flex min-w-0 items-center justify-center gap-1 font-medium ${
+                      compact
+                        ? "text-[9px] leading-[1.15] sm:text-[10px]"
+                        : small
+                          ? "text-[8px] leading-[1.1]"
+                          : "text-[10px] leading-tight sm:text-[11px]"
                     }`}
                   >
-                    <CountryFlag country={item.country} width={12} />
-                    <span className="line-clamp-3 min-w-0">{item.label}</span>
+                    <CountryFlag country={item.country} width={compact ? 10 : 12} />
+                    <span
+                      className={`${compact ? "line-clamp-4" : "line-clamp-3"} min-w-0 break-words`}
+                    >
+                      {item.label}
+                    </span>
                   </span>
                 </span>
               </span>
@@ -104,15 +134,25 @@ export function BubbleChart({
             return (
               <li
                 key={item.id}
-                className="flex items-center"
+                className={
+                  compact
+                    ? "flex w-full max-w-[152px] items-center justify-center"
+                    : "flex items-center"
+                }
                 title={item.tooltip ?? item.label}
               >
                 {item.href ? (
-                  <Link prefetch={false} href={item.href} className="group flex items-center">
+                  <Link
+                    prefetch={false}
+                    href={item.href}
+                    className={`group flex items-center ${compact ? "w-full justify-center" : ""}`}
+                  >
                     {content}
                   </Link>
                 ) : (
-                  <div className="group flex items-center">{content}</div>
+                  <div className={`group flex items-center ${compact ? "w-full justify-center" : ""}`}>
+                    {content}
+                  </div>
                 )}
               </li>
             );
