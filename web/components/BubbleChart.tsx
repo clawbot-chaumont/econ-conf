@@ -1,5 +1,7 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { CountryFlag } from "@/components/CountryFlag";
+import { InfoTip } from "@/components/InfoTip";
 
 export type BubbleChartItem = {
   id: string;
@@ -26,6 +28,7 @@ export function BubbleChart({
   items,
   maxItems = 10,
   empty = "No data.",
+  info,
 }: {
   title: string;
   subtitle: string;
@@ -33,6 +36,8 @@ export function BubbleChart({
   items: BubbleChartItem[];
   maxItems?: number;
   empty?: string;
+  /** Optional methodology popover content shown as an "i" beside the title. */
+  info?: ReactNode;
 }) {
   const visible = [...items]
     .filter((item) => item.value > 0)
@@ -43,7 +48,10 @@ export function BubbleChart({
   return (
     <div className="flex h-full flex-col">
       <div className="flex min-h-[2.25rem] items-start justify-between gap-3">
-        <h3 className="font-serif text-lg leading-[1.25] text-ink">{title}</h3>
+        <span className="relative inline-flex items-start gap-1.5">
+          <h3 className="font-serif text-lg leading-[1.25] text-ink">{title}</h3>
+          {info ? <InfoTip label={`About ${title}`}>{info}</InfoTip> : null}
+        </span>
       </div>
       <div className="mt-1.5 flex items-baseline justify-between gap-3 border-b border-stone-line pb-2.5">
         <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">{subtitle}</span>

@@ -7,6 +7,7 @@ import { institutionPath } from "@/lib/urls";
 import type { RankedBarItem } from "@/components/RankedBarList";
 import { FocusGrid, RankedBarList } from "@/components/RankedBarList";
 import { BubbleChart, type BubbleChartItem } from "@/components/BubbleChart";
+import { TopPresentingCountriesInfo } from "@/components/MetricStrip";
 
 /**
  * Institutions are ranked by papers, but long single-paper tails add noise and
@@ -188,6 +189,7 @@ export async function AnalyticalBreakdown({
             items={countryItems}
             maxItems={5}
             empty="No matched countries recorded."
+            info={<TopPresentingCountriesInfo />}
           />
         </section>
       ) : null}

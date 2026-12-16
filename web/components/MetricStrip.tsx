@@ -199,55 +199,73 @@ function ExplainerFormula({ children }: { children: React.ReactNode }) {
 }
 
 export function InstitutionalOpennessInfo({
-  instN,
-  hostShare,
+  instN: _instN,
+  hostShare: _hostShare,
 }: {
-  instN: number;
-  hostShare: number | null;
+  instN?: number;
+  hostShare?: number | null;
 }) {
   return (
     <>
-      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Institutional openness</p>
+      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Institutions</p>
       <p className="mt-1 text-xs leading-relaxed text-ink">
-        How evenly the {instN.toLocaleString()} matched institutions share the programme.
+        Institutions come from the affiliations listed in each conference programme. Only affiliations
+        matched to an official ROR institution record are counted.
       </p>
-      <ExplainerFormula>openness = 1 − Σ pᵢ²</ExplainerFormula>
       <p className="mt-1 text-[11px] leading-relaxed text-muted">
-        pᵢ is each institution&rsquo;s share of papers. {SHORT_IDX} 1 means every paper comes from a
-        different institution; 0 means one institution presents everything.
+        A paper counts once for each matched institution linked to its authors, so a co-authored paper
+        can count for several institutions. The openness bar shows how evenly papers are spread across
+        institutions: it is lower when one institution dominates and higher when papers are spread
+        across many institutions.
       </p>
-      {hostShare !== null ? (
-        <p className="mt-1 text-[11px] leading-relaxed text-muted">
-          Host&rsquo;s own share: {pct(hostShare, 0)}.
-        </p>
-      ) : null}
+      <p className="mt-1 text-[11px] leading-relaxed text-muted">
+        The top-three figure combines the shares of the three institutions with the most papers,
+        calculated among all institution-paper links.
+      </p>
     </>
   );
 }
 
 export function GeographicOpennessInfo({
-  countryN,
-  top3,
+  countryN: _countryN,
+  top3: _top3,
 }: {
-  countryN: number;
-  top3: number | null;
+  countryN?: number;
+  top3?: number | null;
 }) {
   return (
     <>
-      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Geographic openness</p>
+      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Countries</p>
       <p className="mt-1 text-xs leading-relaxed text-ink">
-        How evenly the {countryN.toLocaleString()} countries share the programme.
+        Countries come from the official country of each matched institution. A paper counts for every
+        country represented among its authors, so a paper with authors in different countries counts
+        for several countries.
       </p>
-      <ExplainerFormula>openness = 1 − Σ cᵢ²</ExplainerFormula>
       <p className="mt-1 text-[11px] leading-relaxed text-muted">
-        cᵢ is each country&rsquo;s share of papers. {SHORT_IDX} A high value means presenters come from
-        many countries.
+        The openness bar shows how evenly papers are spread across countries: it is lower when one
+        country dominates and higher when presenters come from many countries.
       </p>
-      {top3 !== null ? (
-        <p className="mt-1 text-[11px] leading-relaxed text-muted">
-          The three largest countries combined: {pct(top3, 0)}.
-        </p>
-      ) : null}
+      <p className="mt-1 text-[11px] leading-relaxed text-muted">
+        The top-three figure combines the shares of the three countries with the most papers,
+        calculated among all country-paper links. Because a paper can count for several countries,
+        these shares are different from the percentage of papers linked to a country.
+      </p>
+    </>
+  );
+}
+
+export function TopPresentingCountriesInfo() {
+  return (
+    <>
+      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Top presenting countries</p>
+      <p className="mt-1 text-xs leading-relaxed text-ink">
+        Each bubble shows the share of all papers in the programme that have at least one author
+        affiliated with a matched institution in that country.
+      </p>
+      <p className="mt-1 text-[11px] leading-relaxed text-muted">
+        A paper can count for more than one country when its authors come from different countries,
+        so these percentages can add up to more than one hundred percent.
+      </p>
     </>
   );
 }
