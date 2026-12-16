@@ -283,6 +283,42 @@ async function institutionDetails(env: Env, ids: string[]): Promise<{ id: string
   }
 }
 
+/** Full conference series names for stored series/edition slugs (email summaries). */
+async function conferenceNameMap(env: Env, ids: string[]): Promise<Record<string, string>> {
+  const unique = [...new Set(ids.map((id) => id.trim().toLowerCase()).filter(Boolean))];
+  const out: Record<string, string> = {};
+  if (!unique.length) return out;
+  try {
+    const { results } = await env.DB_CORPUS.prepare("SELECT series_id, name FROM series").all<{ series_id: string; name: string }>();
+    const bySeries = new Map((results ?? []).map((row) => [row.series_id.toLowerCase(), row.name]));
+    const missing: string[] = [];
+    for (const id of unique) {
+      const direct = bySeries.get(id);
+      if (direct) out[id] = direct;
+      else missing.push(id);
+    }
+    if (missing.length) {
+      // Older saved rows may carry an edition_id (e.g. eea-2026) instead of a series_id.
+      const { results: editions } = await env.DB_CORPUS.prepare(
+        "SELECT edition_id, series_id FROM edition WHERE lower(edition_id) IN (" + missing.map(() => "?").join(", ") + ")",
+      ).bind(...missing).all<{ edition_id: string; series_id: string }>();
+      for (const row of editions ?? []) {
+        const name = bySeries.get(row.series_id.toLowerCase());
+        if (name) out[row.edition_id.toLowerCase()] = name;
+      }
+      for (const id of missing) {
+        if (out[id]) continue;
+        const stripped = id.replace(/-(19|20)\d{2}$/, "");
+        const name = bySeries.get(stripped);
+        if (name) out[id] = name;
+      }
+    }
+  } catch (err) {
+    console.error("conference name lookup failed", err);
+  }
+  return out;
+}
+
 // ── alerts functions ────────────────────────────────────────────────────────
 async function subscribeAlert(env: Env, req: Request): Promise<Response> {
   const blocked = forbidden(env, req); if (blocked) return blocked;
@@ -353,12 +389,14 @@ async function subscribeAlert(env: Env, req: Request): Promise<Response> {
   const unsubUrl = `${base}/functions/v1/manage-alert?action=unsubscribe&token=${encodeURIComponent(token)}`;
   const site = publicSiteUrl(env);
   try {
+    const conferenceLabels = await conferenceNameMap(env, merged.conference_slugs);
     const mail = renderConfirmationEmail({
       site,
       confirmUrl,
       unsubscribeUrl: unsubUrl,
       contextLabel,
       preferences: merged,
+      conferenceLabels,
     });
     await sendEmail(env, {
       to: email,
@@ -450,12 +488,14 @@ async function manageAlert(env: Env, req: Request): Promise<Response> {
     const prefsUrl = `${site}/preferences?token=${encodeURIComponent(manageToken)}`;
     const prefs = normalizePreferences(sub as unknown as Record<string, unknown>);
     try {
+      const conferenceLabels = await conferenceNameMap(env, prefs.conference_slugs);
       const mail = renderWelcomeEmail({
         site,
         preferencesUrl: prefsUrl,
         unsubscribeUrl: unsubUrl,
         preferences: prefs,
         email: String(sub.email),
+        conferenceLabels,
       });
       await sendEmail(env, {
         to: String(sub.email),

@@ -91,6 +91,12 @@ are contract-quality improvements, not missing editions.
 - [ ] Only then mark the project complete.
 
 ## Recently completed
+- [x] Newsletter polish: `/newsletter` conference picker now searches and stores
+      conference series (not editions) and shows full conference names (not
+      acronyms/slugs) in chips, sample preview and confirmation/welcome emails
+      (Worker resolves series/edition ids from the corpus); refreshed double
+      opt-in confirmation + welcome email templates and clearer newsletter
+      signup copy/steps.
 - [x] Newsletter overhaul: flexible additive subscriber model (`jel_codes`,
       `conference_slugs`, `institution_slugs`, `author_queries`, `keywords`,
       `cadence`; migration `0076_newsletter_flexible.sql` + D1 mirror);

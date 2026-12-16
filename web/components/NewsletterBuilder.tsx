@@ -22,24 +22,49 @@ export function NewsletterBuilder({
   manageToken: initialToken,
   verified = false,
   initialEmail = "",
+  initialPreferences,
+  initialLabels,
+  conferenceLabels,
   sourcePage = "/newsletter",
 }: {
   jelLetters: { code: string; name: string }[];
   manageToken?: string;
   verified?: boolean;
   initialEmail?: string;
+  initialPreferences?: NewsletterPreferences;
+  initialLabels?: { conferences?: Record<string, string>; institutions?: Record<string, string> };
+  /** series_id / edition_id → full conference name lookup from the corpus. */
+  conferenceLabels?: Record<string, string>;
   sourcePage?: string;
 }) {
+  const labelForConference = (id: string) =>
+    conferenceLabels?.[id] ??
+    conferenceLabels?.[id.toLowerCase()] ??
+    initialLabels?.conferences?.[id] ??
+    humanizeSlug(id).replace(/\s+(19|20)\d{2}$/, "").trim();
   const [manageToken, setManageToken] = useState<string | undefined>(initialToken);
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [email, setEmail] = useState(initialEmail);
-  const [jelCodes, setJelCodes] = useState<string[]>([]);
-  const [conferenceSlugs, setConferenceSlugs] = useState<Picked[]>([]);
-  const [myInstitution, setMyInstitution] = useState<Picked | null>(null);
-  const [otherInstitutions, setOtherInstitutions] = useState<Picked[]>([]);
-  const [authorQueries, setAuthorQueries] = useState<string[]>([]);
-  const [keywords, setKeywords] = useState<string[]>([]);
-  const [cadence, setCadence] = useState<NewsletterCadence>("monthly");
+  const [jelCodes, setJelCodes] = useState<string[]>(initialPreferences?.jel_codes ?? []);
+  const [conferenceSlugs, setConferenceSlugs] = useState<Picked[]>(() =>
+    (initialPreferences?.conference_slugs ?? []).map((id) => ({
+      id,
+      label: labelForConference(id),
+    })),
+  );
+  const [myInstitution, setMyInstitution] = useState<Picked | null>(() => {
+    const first = initialPreferences?.institution_slugs?.[0];
+    return first ? { id: first, label: initialLabels?.institutions?.[first] ?? humanizeSlug(first) } : null;
+  });
+  const [otherInstitutions, setOtherInstitutions] = useState<Picked[]>(() =>
+    (initialPreferences?.institution_slugs ?? []).slice(1).map((id) => ({
+      id,
+      label: initialLabels?.institutions?.[id] ?? humanizeSlug(id),
+    })),
+  );
+  const [authorQueries, setAuthorQueries] = useState<string[]>(initialPreferences?.author_queries ?? []);
+  const [keywords, setKeywords] = useState<string[]>(initialPreferences?.keywords ?? []);
+  const [cadence, setCadence] = useState<NewsletterCadence>(initialPreferences?.cadence ?? "monthly");
   const [status, setStatus] = useState<Status>(CANCELLED);
   const [loaded, setLoaded] = useState(!initialToken);
 
@@ -57,7 +82,7 @@ export function NewsletterBuilder({
   const applySnapshot = (data: Snapshot) => {
     setSnapshot(data);
     setJelCodes(data.jel_codes ?? []);
-    setConferenceSlugs((data.conference_slugs ?? []).map((id) => ({ id, label: humanizeSlug(id) })));
+    setConferenceSlugs((data.conference_slugs ?? []).map((id) => ({ id, label: labelForConference(id) })));
     const insts = (data.institution_slugs ?? []).map((id) => ({ id, label: humanizeSlug(id) }));
     setMyInstitution(insts[0] ?? null);
     setOtherInstitutions(insts.slice(1));
@@ -140,8 +165,7 @@ export function NewsletterBuilder({
           setter(
             (raw.suggestions ?? []).map((s) => ({
               id: s.id,
-              label: mode === "conference" && s.year && !/\b(19|20)\d{2}$/.test(s.label) ? `${s.label} ${s.year}` : s.label,
-              year: s.year,
+              label: s.label,
             })),
           ),
         )
@@ -199,9 +223,7 @@ export function NewsletterBuilder({
           jel_letters: preferences.jel_codes.filter((code) => /^[A-Z]$/.test(code)).slice(0, 1),
           institution_ids: preferences.institution_slugs.slice(0, 1),
           source_page: sourcePage,
-          context_label: preferences.jel_codes.includes("ALL") || preferences.jel_codes.length === 0
-            ? "EconWIP Frontier Digest"
-            : "your selected fields",
+          context_label: "EconWIP Frontier Digest",
           website: "",
         }),
       });
@@ -217,7 +239,11 @@ export function NewsletterBuilder({
         setJelCodes(data.preferences.jel_codes);
         setCadence(data.preferences.cadence);
       }
-      setStatus({ kind: "ok", message: "Check your inbox to confirm your subscription. You can keep editing below." });
+      setStatus({
+        kind: "ok",
+        message:
+          "You’re almost there — check your inbox for a confirmation link to activate your EconWIP Frontier Digest. You can keep fine-tuning below.",
+      });
     } catch (error) {
       const code = error instanceof Error ? error.message : "";
       const message =
@@ -258,6 +284,16 @@ export function NewsletterBuilder({
   return (
     <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <form onSubmit={save} className="space-y-5 rounded-lg border border-stone-line bg-paper p-5 sm:p-6">
+        <div>
+          <h2 className="font-serif text-xl leading-snug text-ink">
+            {manageToken ? "Your EconWIP Frontier Digest" : "Build your EconWIP Frontier Digest"}
+          </h2>
+          <p className="mt-1 text-xs leading-relaxed text-muted">
+            {manageToken
+              ? "Update what you follow, or switch cadence. Changes take effect on your next digest."
+              : "Pick any mix of fields, conferences, institutions, authors or keywords. We’ll send a confirmation email first—double opt-in, unsubscribe in one click."}
+          </p>
+        </div>
         {manageToken && snapshot ? (
           <div className="rounded-md border border-stone-line bg-shelf px-3 py-2 text-xs text-muted">
             Preferences for <span className="font-medium text-ink">{snapshot.email_masked}</span>
@@ -320,11 +356,11 @@ export function NewsletterBuilder({
 
         <Picker
           label="Conferences"
-          hint="Programme drops and CFP openings"
+          hint="Follow a conference series for programme drops and CFP openings — no need to pick an edition."
           query={confQuery}
           results={confResults}
           picked={conferenceSlugs}
-          placeholder="Search conferences (e.g. EEA, AEA)…"
+          placeholder="Search conferences (e.g. EEA, European Economic Association)…"
           onQuery={(value) => { setConfQuery(value); searchPicker("conference", value, setConfResults); }}
           onAdd={(item) => { addPicked(conferenceSlugs, item, setConferenceSlugs); setConfQuery(""); setConfResults([]); }}
           onRemove={(id) => removePicked(conferenceSlugs, id, setConferenceSlugs)}
@@ -392,7 +428,7 @@ export function NewsletterBuilder({
                 onClick={() => setCadence(value)}
                 className={`rounded-full border px-3 py-1 text-xs transition ${cadence === value ? "border-navy bg-navy text-white" : "border-stone-line text-muted hover:border-navy"}`}
               >
-                {value === "weekly" ? "Real time update" : "Monthly digest"}
+                {value === "weekly" ? "Real-time updates" : "Monthly digest"}
               </button>
             ))}
           </div>
@@ -405,7 +441,11 @@ export function NewsletterBuilder({
             disabled={status.kind === "loading"}
             className="rounded-md bg-navy px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-strong disabled:opacity-60"
           >
-            {status.kind === "loading" ? "…" : manageToken ? "Save preferences" : "Subscribe"}
+            {status.kind === "loading"
+              ? "…"
+              : manageToken
+                ? "Save preferences"
+                : "Subscribe to the newsletter"}
           </button>
           {manageToken ? (
             <button type="button" onClick={unsubscribe} className="text-xs text-muted underline-offset-2 hover:text-terracotta hover:underline">

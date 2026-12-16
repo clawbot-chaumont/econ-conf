@@ -45,7 +45,6 @@ export function DeadlinesNewsletterBox({
         contextLabel={label}
         context={{ jel_codes: [selected] }}
         sourcePage="/deadlines"
-        quickJels={jelOptions.slice(0, 8)}
       />
     </div>
   );

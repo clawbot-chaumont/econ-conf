@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getJelLetters } from "@/lib/data";
+import { getConferenceLabels, getJelLetters } from "@/lib/data";
 import { NewsletterBuilder } from "@/components/NewsletterBuilder";
 
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ export default async function PreferencesPage({
       </div>
     );
   }
-  const jelLetters = await getJelLetters();
+  const [jelLetters, conferenceLabels] = await Promise.all([getJelLetters(), getConferenceLabels()]);
   return (
     <div className="space-y-8">
       <header className="mx-auto max-w-3xl text-center">
@@ -35,7 +35,13 @@ export default async function PreferencesPage({
           No account needed — this personal link is your key.
         </p>
       </header>
-      <NewsletterBuilder jelLetters={jelLetters} manageToken={token} verified={sp.verified === "1"} sourcePage="/preferences" />
+      <NewsletterBuilder
+        jelLetters={jelLetters}
+        manageToken={token}
+        verified={sp.verified === "1"}
+        conferenceLabels={conferenceLabels}
+        sourcePage="/preferences"
+      />
     </div>
   );
 }

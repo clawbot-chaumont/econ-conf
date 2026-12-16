@@ -267,6 +267,28 @@ export const getJelDescriptions = jelDescriptionsData;
 export const getJelBaseline = jelBaselineData;
 export const getSeriesIndex = seriesIndexData;
 
+/**
+ * Full conference names keyed by both series_id and edition_id, for newsletter
+ * labels/email summaries. Selecting a conference follows the whole series, but
+ * older saved rows may still carry an edition id, so resolve both.
+ */
+const conferenceLabelsData = unstable_cache(
+  async (): Promise<Record<string, string>> => {
+    const [series, editions] = await Promise.all([seriesIndexData(), allConferenceEditionsData()]);
+    const nameBySeries = new Map(series.map((row) => [row.series_id, row.name]));
+    const labels: Record<string, string> = {};
+    for (const row of series) labels[row.series_id] = row.name;
+    for (const edition of editions) {
+      const name = nameBySeries.get(edition.series_id);
+      if (name) labels[edition.edition_id] = name;
+    }
+    return labels;
+  },
+  ["conference-labels"],
+  { revalidate: LONG_REVALIDATE_SECONDS, tags: ["series", "conference-pages"] },
+);
+export const getConferenceLabels = cache(conferenceLabelsData);
+
 const jelLevel2OptionsData = unstable_cache(
   async (): Promise<JelOption[]> => {
     const [baseline, descriptions] = await Promise.all([

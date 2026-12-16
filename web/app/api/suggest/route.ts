@@ -88,6 +88,41 @@ export async function GET(request: Request) {
   const allowed = mode === "all" ? null : new Set(MODE_TYPES[mode] ?? []);
   const limit = Math.min(12, Math.max(4, Number(url.searchParams.get("limit") ?? 8) || 8));
 
+  // Newsletter picker: follow a conference series, not one edition. Match the
+  // series index directly so the suggestion id is the series_id and the label is
+  // the full conference name (no year, no acronym).
+  if (mode === "conference") {
+    const series = await getSeriesSlugIndex();
+    const lower = q.toLowerCase();
+    const escaped = lower.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const wordStart = new RegExp(`(^|[\\s\\-'(&])${escaped}`);
+    const tokens = lower.split(/\s+/).filter(Boolean);
+    const ranked = series
+      .map((row) => {
+        const name = row.name.toLowerCase();
+        const short = row.short_name.toLowerCase();
+        const id = row.series_id.toLowerCase();
+        let rank = 0;
+        if (name === lower || short === lower || id === lower) rank = 6;
+        else if (short.startsWith(lower) || name.startsWith(lower) || id.startsWith(lower)) rank = 5;
+        else if (wordStart.test(name) || wordStart.test(short)) rank = 4;
+        else if (name.includes(lower) || short.includes(lower) || id.includes(lower)) rank = 2;
+        else if (tokens.length && tokens.every((token) => name.includes(token) || short.includes(token))) rank = 3;
+        return rank > 0 ? { row, rank } : null;
+      })
+      .filter((entry): entry is { row: (typeof series)[number]; rank: number } => entry !== null)
+      .sort((a, b) => b.rank - a.rank || a.row.name.localeCompare(b.row.name))
+      .slice(0, limit);
+    const suggestions: Suggestion[] = ranked.map(({ row }) => ({
+      type: "conference",
+      id: row.series_id,
+      label: row.name,
+      sublabel: "Conference",
+      href: `/conferences/${row.slug}/`,
+    }));
+    return NextResponse.json({ suggestions }, { headers: { "Cache-Control": SUGGEST_CACHE } });
+  }
+
   const wantsInstitutions = mode === "all" || mode === "institution";
   const lower = q.toLowerCase();
 

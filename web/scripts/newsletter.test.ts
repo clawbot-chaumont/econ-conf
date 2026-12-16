@@ -163,24 +163,32 @@ test("user institution is highlighted in the chart or replaces the 5th bar", () 
   assert.equal(otherChart.institutions.filter((row) => row.highlight).length, 1);
 });
 
-test("confirmation and welcome emails carry context, preferences and unsubscribe links", () => {
+test("confirmation and welcome emails carry full preference names, cadence and unsubscribe links", () => {
   const prefs = normalizePreferences({
     conference_slugs: ["eea"],
     institution_slugs: ["stanford-university"],
     keywords: ["monetary policy"],
     cadence: "monthly",
   });
+  const conferenceLabels = { eea: "European Economic Association Congress" };
   const confirm = renderConfirmationEmail({
     site: "https://www.econwip.eu",
     confirmUrl: "https://www.econwip.eu/functions/v1/manage-alert?action=confirm&token=rg_test",
     unsubscribeUrl: "https://www.econwip.eu/functions/v1/manage-alert?action=unsubscribe&token=rg_test",
-    contextLabel: "EEA Annual Congress 2027",
+    contextLabel: "EconWIP Frontier Digest",
     preferences: prefs,
+    conferenceLabels,
   });
-  assert.match(confirm.subject, /EEA Annual Congress 2027/);
-  assert.match(confirm.html, /Confirm subscription/);
-  assert.match(confirm.html, /Conferences: Eea/);
+  assert.equal(confirm.subject, "One click to confirm your EconWIP alerts 📬");
+  assert.match(confirm.html, /EconWIP · Economics Work in Progress/);
+  assert.match(confirm.html, /One click away from the research frontier/);
+  assert.match(confirm.html, /Confirm my subscription/);
+  assert.match(confirm.html, /Your current setup:/);
+  assert.match(confirm.html, /JEL fields: ALL/);
+  assert.match(confirm.html, /Conferences: European Economic Association Congress/);
+  assert.doesNotMatch(confirm.html, /Conferences: Eea/);
   assert.match(confirm.html, /Keywords: monetary policy/);
+  assert.match(confirm.html, /Cadence: Monthly digest/);
   assert.match(confirm.html, /Unsubscribe/);
   const welcome = renderWelcomeEmail({
     site: "https://www.econwip.eu",
@@ -188,7 +196,29 @@ test("confirmation and welcome emails carry context, preferences and unsubscribe
     unsubscribeUrl: "https://www.econwip.eu/functions/v1/manage-alert?action=unsubscribe&token=rg_test",
     preferences: prefs,
     email: "reader@example.org",
+    conferenceLabels,
   });
-  assert.match(welcome.html, /Edit your preferences/);
-  assert.match(welcome.html, /monthly digest/);
+  assert.equal(welcome.subject, "You’re in! Welcome to EconWIP Frontier Digest");
+  assert.match(welcome.html, /Welcome to the EconWIP Frontier Digest/);
+  assert.match(welcome.html, /ALL JEL fields/);
+  assert.match(welcome.html, /Monthly digest/);
+  assert.match(welcome.html, /monthly roundup/);
+  assert.match(welcome.html, /European Economic Association Congress/);
+  assert.match(welcome.html, /Edit my preferences/);
+  assert.match(welcome.html, /Latest conferences and papers/);
+});
+
+test("welcome copy adapts to real-time cadence instead of contradicting it", () => {
+  const prefs = normalizePreferences({ jel_codes: ["E", "G"], cadence: "weekly" });
+  const welcome = renderWelcomeEmail({
+    site: "https://www.econwip.eu",
+    preferencesUrl: "https://www.econwip.eu/preferences/?token=mg_test",
+    unsubscribeUrl: "https://www.econwip.eu/functions/v1/manage-alert?action=unsubscribe&token=rg_test",
+    preferences: prefs,
+    email: "reader@example.org",
+  });
+  assert.match(welcome.html, /JEL fields E, G/);
+  assert.match(welcome.html, /Real-time updates/);
+  assert.match(welcome.html, /as they happen/);
+  assert.doesNotMatch(welcome.html, /weekly digest/i);
 });

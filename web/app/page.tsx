@@ -276,7 +276,6 @@ export default async function HomePage() {
           contextLabel="the EconWIP Frontier Digest"
           sourcePage="/"
           buttonLabel="Get the digest"
-          personalizeOnSuccess
         />
       </div>
 

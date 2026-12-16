@@ -20,7 +20,7 @@ export type NewsletterPreferences = {
 export type NewsletterPreferencesPatch = Partial<NewsletterPreferences>;
 
 export const NEWSLETTER_CADENCES: { value: NewsletterCadence; label: string }[] = [
-  { value: "weekly", label: "Real time update" },
+  { value: "weekly", label: "Real-time updates" },
   { value: "monthly", label: "Monthly digest" },
 ];
 
@@ -191,44 +191,95 @@ export function humanizeSlug(slug: string): string {
 
 export type EmailContent = { subject: string; html: string; text: string };
 
+/** Human-readable cadence label used in the setup summaries. */
+export function cadenceDisplay(cadence: NewsletterCadence): string {
+  return cadence === "monthly" ? "Monthly digest" : "Real-time updates";
+}
+
+/** Full conference name for a stored series/edition slug, with a readable fallback. */
+export function conferenceDisplayName(slug: string, labels?: Record<string, string>): string {
+  const explicit = labels?.[slug] ?? labels?.[slug.toLowerCase()];
+  if (explicit) return explicit;
+  return humanizeSlug(slug).replace(/\s+(19|20)\d{2}$/, "").trim() || slug;
+}
+
+function siteOrigin(site: string | undefined): string {
+  return (site || "https://www.econwip.eu").replace(/\/+$/, "");
+}
+
+function preheaderHtml(text: string): string {
+  return `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;mso-hide:all">${escapeHtml(text)}</div>`;
+}
+
 type ConfirmationArgs = {
   site: string;
   confirmUrl: string;
   unsubscribeUrl: string;
   contextLabel: string;
   preferences: NewsletterPreferences;
+  /** Optional series_id/edition_id → full conference name lookup from the corpus. */
+  conferenceLabels?: Record<string, string>;
 };
 
-function preferenceLines(prefs: NewsletterPreferences, humanize = true): string[] {
+function preferenceLines(prefs: NewsletterPreferences, conferenceLabels?: Record<string, string>): string[] {
   const lines: string[] = [];
-  if (prefs.jel_codes.length) lines.push(`JEL fields: ${prefs.jel_codes.join(", ")}`);
+  const jelFields = prefs.jel_codes.length ? prefs.jel_codes.join(", ") : ALL_JEL;
+  lines.push(`JEL fields: ${jelFields}`);
   if (prefs.conference_slugs.length) {
-    lines.push(`Conferences: ${prefs.conference_slugs.map(humanize ? humanizeSlug : (s) => s).join(", ")}`);
+    lines.push(
+      `Conferences: ${prefs.conference_slugs
+        .map((slug) => conferenceDisplayName(slug, conferenceLabels))
+        .join(", ")}`,
+    );
   }
   if (prefs.institution_slugs.length) {
-    lines.push(`Institutions: ${prefs.institution_slugs.map(humanize ? humanizeSlug : (s) => s).join(", ")}`);
+    lines.push(`Institutions: ${prefs.institution_slugs.map(humanizeSlug).join(", ")}`);
   }
   if (prefs.author_queries.length) lines.push(`Authors: ${prefs.author_queries.join(", ")}`);
   if (prefs.keywords.length) lines.push(`Keywords: ${prefs.keywords.join(", ")}`);
-  lines.push(`Cadence: ${prefs.cadence === "monthly" ? "Monthly digest" : "Real time update"}`);
+  lines.push(`Cadence: ${cadenceDisplay(prefs.cadence)}`);
   return lines;
 }
 
 export function renderConfirmationEmail(args: ConfirmationArgs): EmailContent {
-  const site = args.site || "EconWIP";
-  const subject = `Confirm your ${args.contextLabel ? `${args.contextLabel} ` : ""}EconWIP newsletter`;
-  const lines = preferenceLines(args.preferences);
+  const subject = "One click to confirm your EconWIP alerts 📬";
+  const preview = "Lock in your custom feed for working papers, CFPs, and conference programmes.";
+  const lines = preferenceLines(args.preferences, args.conferenceLabels);
   const summaryHtml = lines.map((line) => `<li>${escapeHtml(line)}</li>`).join("");
-  const html = `<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:560px;margin:0 auto;color:#1c1917">
-    <p style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b4532a">EconWIP newsletter</p>
-    <h1 style="font-size:24px;line-height:1.2;margin:8px 0 12px">Confirm your subscription${args.contextLabel ? ` to ${escapeHtml(args.contextLabel)}` : ""}</h1>
-    <p style="line-height:1.6">Please confirm you want to receive the EconWIP newsletter. You can change your fields, conferences, institutions, authors, keywords or cadence at any time.</p>
-    <p><a href="${args.confirmUrl}" style="display:inline-block;background:#1a5fb4;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none">Confirm subscription</a></p>
-    <p style="font-size:13px;color:#57534e;line-height:1.6">You selected:</p>
-    <ul style="font-size:13px;color:#57534e;line-height:1.6">${summaryHtml}</ul>
-    <p style="color:#666;font-size:12px">If you did not request this, ignore this email. <a href="${args.unsubscribeUrl}">Unsubscribe</a>.</p>
+  const html = `${preheaderHtml(preview)}
+  <div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:600px;margin:0 auto;color:#1c1917;background:#ffffff">
+    <div style="padding:24px 24px 10px;border-bottom:1px solid #e7e5e4">
+      <p style="margin:0;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#1a5fb4">EconWIP · Economics Work in Progress</p>
+    </div>
+    <div style="padding:24px">
+      <h1 style="font-size:26px;line-height:1.2;margin:0 0 14px;color:#16233a">One click away from the research frontier</h1>
+      <p style="margin:0;font-size:15px;line-height:1.65;color:#44403c">You’re almost set to receive the <strong style="color:#1c1917">EconWIP Frontier Digest</strong>—your curated radar for newly indexed conference papers, open calls for papers, and programme drops.</p>
+      <p style="margin:26px 0 24px"><a href="${escapeHtml(args.confirmUrl)}" style="display:inline-block;background:#1a5fb4;color:#ffffff;padding:13px 22px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:600">Confirm my subscription</a></p>
+      <div style="border:1px solid #e7e5e4;background:#faf9f6;border-radius:10px;padding:16px 18px">
+        <p style="margin:0;font-size:13px;font-weight:600;letter-spacing:.02em;color:#1c1917">Your current setup:</p>
+        <ul style="margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.7;color:#57534e">${summaryHtml}</ul>
+      </div>
+      <p style="margin:16px 0 0;font-size:12.5px;line-height:1.6;color:#57534e;font-style:italic">Want to fine-tune this? Once confirmed, you can narrow it down by specific JEL codes, conferences, institutions, authors or keywords, and switch cadence—anytime, with no account required.</p>
+      <div style="border-top:1px solid #e7e5e4;padding-top:14px;margin-top:24px;font-size:12px;line-height:1.6;color:#78716c">
+        Didn’t request this? Simply ignore and delete this email—you won’t be subscribed. · <a href="${escapeHtml(args.unsubscribeUrl)}" style="color:#57534e">Unsubscribe</a>
+      </div>
+    </div>
   </div>`;
-  const text = `Confirm your EconWIP newsletter${args.contextLabel ? ` for ${args.contextLabel}` : ""}: ${args.confirmUrl}\n${lines.join("\n")}\nUnsubscribe: ${args.unsubscribeUrl}`;
+  const text = `EconWIP · Economics Work in Progress
+
+One click away from the research frontier
+
+You’re almost set to receive the EconWIP Frontier Digest—your curated radar for newly indexed conference papers, open calls for papers, and programme drops.
+
+Confirm my subscription: ${args.confirmUrl}
+
+Your current setup:
+${lines.map((line) => `- ${line}`).join("\n")}
+
+Want to fine-tune this? Once confirmed, you can narrow it down by specific JEL codes, conferences, institutions, authors or keywords, and switch cadence—anytime, with no account required.
+
+Didn’t request this? Simply ignore and delete this email—you won’t be subscribed.
+Unsubscribe: ${args.unsubscribeUrl}`;
   return { subject, html, text };
 }
 
@@ -238,25 +289,82 @@ export function renderWelcomeEmail(args: {
   unsubscribeUrl: string;
   preferences: NewsletterPreferences;
   email: string;
+  /** Optional series_id/edition_id → full conference name lookup from the corpus. */
+  conferenceLabels?: Record<string, string>;
 }): EmailContent {
-  const site = args.site || "EconWIP";
-  const lines = preferenceLines(args.preferences);
-  const html = `<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:560px;margin:0 auto;color:#1c1917">
-    <p style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b4532a">EconWIP newsletter</p>
-    <h1 style="font-size:24px;line-height:1.2;margin:8px 0 12px">You're subscribed</h1>
-    <p style="line-height:1.6">Thanks for confirming. Your EconWIP ${args.preferences.cadence} digest will bring newly indexed conference papers, open calls for papers and programme drops matching your selections.</p>
-    <ul style="font-size:13px;color:#57534e;line-height:1.6">${lines.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>
-    <p><a href="${args.preferencesUrl}">Edit your preferences</a> any time — no account needed.</p>
-    <p style="font-size:14px">Three places to start:</p>
-    <ul>
-      <li><a href="${site}/">Latest conferences and papers</a></li>
-      <li><a href="${site}/jel">Explore JEL topics</a></li>
-      <li><a href="${site}/institutions">Compare institutions</a></li>
-    </ul>
-    <p style="color:#666;font-size:12px"><a href="${args.unsubscribeUrl}">Unsubscribe</a></p>
+  const site = siteOrigin(args.site);
+  const subject = "You’re in! Welcome to EconWIP Frontier Digest";
+  const preview = "Never miss a conference drop or CFP again. Here is where to start.";
+  const prefs = args.preferences;
+  const jelSummary =
+    prefs.jel_codes.length && !prefs.jel_codes.includes(ALL_JEL)
+      ? `JEL fields ${prefs.jel_codes.join(", ")}`
+      : "ALL JEL fields";
+  const cadence = cadenceDisplay(prefs.cadence);
+  const cadenceSentence =
+    prefs.cadence === "monthly"
+      ? "we’ll send you freshly indexed conference papers, open calls for papers (CFPs), and new programme drops in a monthly roundup."
+      : "we’ll alert you to freshly indexed conference papers, open calls for papers (CFPs), and new programme drops as they happen.";
+  const lines = preferenceLines(prefs, args.conferenceLabels);
+  const html = `${preheaderHtml(preview)}
+  <div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:600px;margin:0 auto;color:#1c1917;background:#ffffff">
+    <div style="padding:24px 24px 10px;border-bottom:1px solid #e7e5e4">
+      <p style="margin:0;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#1a5fb4">EconWIP · Economics Work in Progress</p>
+    </div>
+    <div style="padding:24px">
+      <h1 style="font-size:26px;line-height:1.2;margin:0 0 14px;color:#16233a">Welcome to the EconWIP Frontier Digest</h1>
+      <p style="margin:0 0 12px;font-size:15px;line-height:1.65;color:#44403c">You’re officially subscribed—great choice.</p>
+      <p style="margin:0 0 20px;font-size:15px;line-height:1.65;color:#44403c">Keeping up with new economics research shouldn’t mean refreshing dozens of conference pages and departmental sites. We track the frontier so you can focus on the research.</p>
+      <div style="border:1px solid #e7e5e4;background:#faf9f6;border-radius:10px;padding:16px 18px">
+        <p style="margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.02em;color:#1c1917">What to expect:</p>
+        <p style="margin:0;font-size:13.5px;line-height:1.65;color:#57534e">Based on your current settings (<strong style="color:#1c1917">${escapeHtml(jelSummary)}</strong> · <strong style="color:#1c1917">${escapeHtml(cadence)}</strong>), ${escapeHtml(cadenceSentence)}</p>
+        <ul style="margin:10px 0 0;padding-left:18px;font-size:12.5px;line-height:1.7;color:#57534e">${lines.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>
+      </div>
+      <div style="margin-top:22px">
+        <p style="margin:0 0 4px;font-size:15px;font-weight:600;color:#16233a">Make it truly yours</p>
+        <p style="margin:0 0 14px;font-size:14px;line-height:1.65;color:#44403c">Receiving too much or too little? Fine-tune your feed by JEL field, institution, conference, author, or keyword anytime—<strong style="color:#1c1917">no login or password needed.</strong></p>
+        <p style="margin:0"><a href="${escapeHtml(args.preferencesUrl)}" style="display:inline-block;background:#1a5fb4;color:#ffffff;padding:12px 20px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600">Edit my preferences</a></p>
+      </div>
+      <div style="margin-top:24px;border-top:1px solid #e7e5e4;padding-top:18px">
+        <p style="margin:0 0 8px;font-size:15px;font-weight:600;color:#16233a">Don’t wait for your next alert—dive in now:</p>
+        <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.85;color:#44403c">
+          <li><a href="${site}/" style="color:#1a5fb4">Latest conferences and papers</a> — See what research just dropped this week.</li>
+          <li><a href="${site}/jel/" style="color:#1a5fb4">Explore JEL topics</a> — Track the pulse of your specific subfields.</li>
+          <li><a href="${site}/institutions/" style="color:#1a5fb4">Compare institutions</a> — See which departments are driving the latest programmes.</li>
+        </ul>
+      </div>
+      <p style="margin:22px 0 0;font-size:14px;line-height:1.6;color:#44403c">Glad to have you with us,<br><strong style="color:#1c1917">The EconWIP Team</strong></p>
+      <div style="border-top:1px solid #e7e5e4;padding-top:14px;margin-top:24px;font-size:12px;line-height:1.6;color:#78716c">
+        Too many emails? <a href="${escapeHtml(args.preferencesUrl)}" style="color:#57534e">Edit your cadence</a> or <a href="${escapeHtml(args.unsubscribeUrl)}" style="color:#57534e">Unsubscribe</a> anytime.
+      </div>
+    </div>
   </div>`;
-  const text = `You're subscribed to the EconWIP newsletter.\n${lines.join("\n")}\nPreferences: ${args.preferencesUrl}\nBrowse: ${site}/\nUnsubscribe: ${args.unsubscribeUrl}`;
-  return { subject: "You're subscribed to EconWIP", html, text };
+  const text = `EconWIP · Economics Work in Progress
+
+Welcome to the EconWIP Frontier Digest
+
+You’re officially subscribed—great choice.
+
+Keeping up with new economics research shouldn’t mean refreshing dozens of conference pages and departmental sites. We track the frontier so you can focus on the research.
+
+What to expect:
+Based on your current settings (${jelSummary} · ${cadence}), ${cadenceSentence}
+${lines.map((line) => `- ${line}`).join("\n")}
+
+Make it truly yours
+Receiving too much or too little? Fine-tune your feed by JEL field, institution, conference, author, or keyword anytime—no login or password needed.
+Edit my preferences: ${args.preferencesUrl}
+
+Don’t wait for your next alert—dive in now:
+- Latest conferences and papers: ${site}/
+- Explore JEL topics: ${site}/jel/
+- Compare institutions: ${site}/institutions/
+
+Glad to have you with us,
+The EconWIP Team
+
+Too many emails? Edit your cadence (${args.preferencesUrl}) or Unsubscribe (${args.unsubscribeUrl}) anytime.`;
+  return { subject, html, text };
 }
 
 export type DigestChartRow = { label: string; value: number; highlight?: boolean };

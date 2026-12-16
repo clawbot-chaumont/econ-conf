@@ -3,25 +3,14 @@
 import { useId, useMemo, useState } from "react";
 import Link from "next/link";
 import { functionsHeaders, functionsUrl } from "@/lib/urls";
-import type { NewsletterCadence, NewsletterPreferences } from "../../shared/newsletter";
+import type { NewsletterPreferences } from "../../shared/newsletter";
 
 type Context = Partial<NewsletterPreferences>;
-
-const DEFAULT_QUICK_JELS: { code: string; name: string }[] = [
-  { code: "E", name: "Macro & monetary" },
-  { code: "G", name: "Finance" },
-  { code: "J", name: "Labor" },
-  { code: "F", name: "Trade" },
-  { code: "I", name: "Health" },
-  { code: "H", name: "Public" },
-  { code: "Q", name: "Climate" },
-  { code: "D", name: "Micro" },
-];
 
 type Status =
   | { kind: "idle" | "loading" }
   | { kind: "error"; message: string }
-  | { kind: "sent"; email: string; manageToken: string | null; prefs: NewsletterPreferences };
+  | { kind: "sent"; email: string; prefs: NewsletterPreferences };
 
 function errorMessageFor(code: string): string {
   if (code === "invalid_email") return "Use a valid email address and try again.";
@@ -45,12 +34,28 @@ function initialPrefs(context: Context): NewsletterPreferences {
   };
 }
 
+function builderHref(email: string, prefs: NewsletterPreferences, contextLabel: string): string {
+  const params = new URLSearchParams();
+  if (email) params.set("email", email);
+  for (const code of prefs.jel_codes) params.append("jel_codes", code);
+  for (const slug of prefs.conference_slugs) params.append("conference_slugs", slug);
+  for (const slug of prefs.institution_slugs) params.append("institution_slugs", slug);
+  for (const query of prefs.author_queries) params.append("author_queries", query);
+  for (const keyword of prefs.keywords) params.append("keywords", keyword);
+  params.set("cadence", prefs.cadence);
+  if (contextLabel) {
+    if (prefs.conference_slugs.length) params.set("conference_label", contextLabel);
+    if (prefs.institution_slugs.length) params.set("institution_label", contextLabel);
+  }
+  return `/newsletter/?${params.toString()}`;
+}
+
 /**
  * Reusable contextual newsletter capture.
  *
  * Step 1: one email field + contextual CTA + trust microcopy.
- * Step 2: inline confirmation plus optional JEL/cadence quick-toggles that PATCH
- * the subscriber's preferences with the manage token returned by subscribe.
+ * Step 2: inline confirmation plus a link to the newsletter builder with the
+ * subscriber's email and contextual preferences prefilled.
  */
 export function InlineNewsletterBox({
   contextLabel,
@@ -61,9 +66,6 @@ export function InlineNewsletterBox({
   sourcePage,
   context,
   prominent = false,
-  quickJels = DEFAULT_QUICK_JELS,
-  selectableJels = false,
-  personalizeOnSuccess = false,
 }: {
   /** Human label used in the confirmation message ("Stanford University", "EEA 2026"). */
   contextLabel: string;
@@ -75,25 +77,13 @@ export function InlineNewsletterBox({
   context?: Context;
   /** Focal card above the fold (e.g. upcoming conference with no programme). */
   prominent?: boolean;
-  /** JEL quick-toggle pills for the progressive step (and optionally pre-submit). */
-  quickJels?: { code: string; name: string }[];
-  /** When true, show JEL pills before submit (homepage Frontier Digest). */
-  selectableJels?: boolean;
-  /** Minimal success state: just the confirmation and a link to the builder with the email prefilled. */
-  personalizeOnSuccess?: boolean;
 }) {
   const initial = useMemo(() => initialPrefs(context ?? {}), [context]);
   const [email, setEmail] = useState("");
-  const [selectedJels, setSelectedJels] = useState<string[]>(selectableJels ? [] : initial.jel_codes.filter((c) => c.length === 1));
   const [status, setStatus] = useState<Status>({ kind: "idle" });
-  const [saving, setSaving] = useState(false);
-  const [saveNote, setSaveNote] = useState<string | null>(null);
 
   const prefsForSubmit = (): NewsletterPreferences => {
-    const prefs: NewsletterPreferences = {
-      ...initial,
-      jel_codes: selectableJels ? selectedJels : initial.jel_codes,
-    };
+    const prefs: NewsletterPreferences = { ...initial };
     // Email-only signups are the general Frontier Digest (all economics).
     const hasSelection =
       prefs.jel_codes.length > 0 ||
@@ -103,10 +93,6 @@ export function InlineNewsletterBox({
       prefs.keywords.length > 0;
     return hasSelection ? prefs : { ...prefs, jel_codes: ["ALL"] };
   };
-
-  function togglePreSubmitJel(code: string) {
-    setSelectedJels((current) => (current.includes(code) ? current.filter((c) => c !== code) : [...current, code]));
-  }
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -139,60 +125,17 @@ export function InlineNewsletterBox({
         throw new Error(body.error ?? `Request failed (${response.status})`);
       }
       const data = (await response.json().catch(() => ({}))) as {
-        manage_token?: string;
         preferences?: NewsletterPreferences;
       };
       setStatus({
         kind: "sent",
         email: clean,
-        manageToken: data.manage_token ?? null,
         prefs: data.preferences ?? prefsForSubmit(),
       });
     } catch (error) {
       const code = error instanceof Error ? error.message : "";
       setStatus({ kind: "error", message: errorMessageFor(code) });
     }
-  }
-
-  async function patchPrefs(patch: Partial<NewsletterPreferences>) {
-    if (status.kind !== "sent") return;
-    if (!status.manageToken) {
-      // No token available: keep the local selection, the builder link can edit later.
-      setStatus({ ...status, prefs: { ...status.prefs, ...patch } });
-      return;
-    }
-    const previous = status.prefs;
-    setStatus({ ...status, prefs: { ...previous, ...patch } });
-    setSaving(true);
-    setSaveNote(null);
-    try {
-      const response = await fetch(functionsUrl("alerts-preferences"), {
-        method: "PATCH",
-        headers: functionsHeaders(),
-        body: JSON.stringify({ token: status.manageToken, ...patch }),
-      });
-      if (!response.ok) throw new Error("patch failed");
-      const data = (await response.json().catch(() => null)) as NewsletterPreferences | null;
-      if (data) setStatus({ ...status, prefs: { ...previous, ...patch, ...data } });
-      setSaveNote("Saved");
-    } catch {
-      setStatus({ ...status, prefs: previous });
-      setSaveNote("Could not save — try again.");
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  function toggleQuickJel(code: string) {
-    if (status.kind !== "sent") return;
-    const current = status.prefs.jel_codes.filter((c) => c !== "ALL");
-    const next = current.includes(code) ? current.filter((c) => c !== code) : [...current, code];
-    void patchPrefs({ jel_codes: next });
-  }
-
-  function setCadence(cadence: NewsletterCadence) {
-    if (status.kind !== "sent" || status.prefs.cadence === cadence) return;
-    void patchPrefs({ cadence });
   }
 
   const shell = prominent
@@ -217,97 +160,18 @@ export function InlineNewsletterBox({
               <p className="text-sm text-ink">
                 Check your inbox to confirm your subscription to <span className="font-medium">{contextLabel}</span>.
               </p>
-              {personalizeOnSuccess ? (
-                <div className="mt-3">
-                  <Link prefetch={false}
-                    href={`/newsletter/?email=${encodeURIComponent(status.email)}`}
-                    className="inline-flex items-center rounded-[4px] bg-navy px-3.5 py-2 text-sm font-medium text-white transition hover:bg-accent-strong"
-                  >
-                    Personalise my newsletter
-                  </Link>
-                </div>
-              ) : (
-                <>
-                  <p className="mt-2 text-xs text-muted">Also add a field or change your cadence:</p>
-                  <div className="mt-2 flex flex-wrap justify-center gap-1.5" role="group" aria-label="Quick JEL fields">
-                    {quickJels.map((option) => {
-                      const active = status.prefs.jel_codes.includes(option.code);
-                      return (
-                        <button
-                          key={option.code}
-                          type="button"
-                          aria-pressed={active}
-                          disabled={saving}
-                          onClick={() => toggleQuickJel(option.code)}
-                          title={option.name}
-                          className={`inline-flex items-baseline gap-1 rounded-full border px-2.5 py-1 text-[11px] transition disabled:opacity-60 ${
-                            active
-                              ? "border-accent bg-accent-soft text-navy"
-                              : "border-stone-line bg-paper text-muted hover:border-accent"
-                          }`}
-                        >
-                          <span className="font-mono font-semibold">{option.code}</span>
-                          <span className="max-w-[9rem] truncate">{option.name}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <div className="mt-2 flex flex-wrap justify-center gap-1.5" role="group" aria-label="Digest cadence">
-                    {(["weekly", "monthly"] as const).map((value) => {
-                      const active = status.prefs.cadence === value;
-                      return (
-                        <button
-                          key={value}
-                          type="button"
-                          aria-pressed={active}
-                          disabled={saving}
-                          onClick={() => setCadence(value)}
-                          className={`rounded-full border px-2.5 py-1 text-[11px] transition disabled:opacity-60 ${
-                            active
-                              ? "border-navy bg-navy text-white"
-                              : "border-stone-line bg-paper text-muted hover:border-navy"
-                          }`}
-                        >
-                          {value === "weekly" ? "Weekly" : "Monthly"}
-                        </button>
-                      );
-                    })}
-                    {saveNote ? <span className="self-center text-[11px] text-muted">{saveNote}</span> : null}
-                  </div>
-                  <p className="mt-2 text-[11px] text-muted">
-                    <Link prefetch={false} href="/newsletter/" className="text-navy hover:underline">
-                      Build a custom newsletter →
-                    </Link>
-                  </p>
-                </>
-              )}
+              <div className="mt-3">
+                <Link
+                  prefetch={false}
+                  href={builderHref(status.email, status.prefs, contextLabel)}
+                  className="inline-flex items-center justify-center rounded-[4px] bg-navy px-5 py-2.5 text-sm font-medium text-white transition hover:bg-accent-strong"
+                >
+                  Build a custom newsletter →
+                </Link>
+              </div>
             </div>
           ) : (
             <form onSubmit={submit} noValidate>
-              {selectableJels ? (
-                <div className="mb-3 flex flex-wrap gap-1.5" role="group" aria-label="Quick select JEL fields">
-                  {quickJels.map((option) => {
-                    const active = selectedJels.includes(option.code);
-                    return (
-                      <button
-                        key={option.code}
-                        type="button"
-                        aria-pressed={active}
-                        title={option.name}
-                        onClick={() => togglePreSubmitJel(option.code)}
-                        className={`inline-flex items-baseline gap-1 rounded-full border px-2.5 py-1 text-[11px] transition ${
-                          active
-                            ? "border-accent bg-accent-soft text-navy"
-                            : "border-stone-line bg-paper text-muted hover:border-accent"
-                        }`}
-                      >
-                        <span className="font-mono font-semibold">{option.code}</span>
-                        <span className="max-w-[8rem] truncate">{option.name}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              ) : null}
               <div className="flex flex-col gap-2 sm:flex-row">
                 <input
                   type="email"
