@@ -93,7 +93,7 @@ are contract-quality improvements, not missing editions.
 - [ ] Only then mark the project complete.
 
 ## Recently completed
-- [x] Oligo Workshop 2026 added (2026-12-17): 75 papers, 24 sessions, 96% ROR (75/78), 75/75 JEL (ADR-038). 2027 is `collected` (homepage only). Live D1 and site deployed; payloads moved to `v2`. Open: AFA 2027 audit fixed by aliases; OG-card/API deploy pending.
+- [x] Oligo Workshop 2026 added (2026-12-17): 75 papers, 24 sessions, 96% ROR (75/78), 75/75 JEL (ADR-038). 2027 is `collected` (homepage only). Live D1, web and API deployed; payloads at `v2`. AFA 2027 audit fixed by aliases.
 - [x] Live D1 corpus updated by row delta (2026-12-17, ADR-037): `scripts/phase2/d1_delta.py`,
       runbook `docs/d1-delta-update.md`; 2,634 rows written. Static payloads and web deploy not done.
 - [x] IFABS 2026 affiliations fixed in the canonical DB (2026-12-17): the plain-block
