@@ -93,16 +93,7 @@ are contract-quality improvements, not missing editions.
 - [ ] Only then mark the project complete.
 
 ## Recently completed
-- [x] Oligo Workshop added (2026-12-17): registry series `oligo` with `oligo-2026` (Pisa,
-      10–12 June 2026, programme PDF) and `oligo-2027` (Budapest, 2–4 June 2027, no programme
-      yet, status `collected` from the homepage only). Extractor `extract/oligo_pdf.py` reads the
-      parallel-session grid by word position: 24 sessions, 75 papers, 75 presenters, all with an
-      institution in the programme. Keynotes are excluded (not contributed papers). Persisted to
-      `data/conferences.sqlite`; 96% of affiliation occurrences match ROR (75/78), 3 stay local
-      by design. JEL: 75/75 classified with `perplexity/pplx-decider-v1.3` (ADR-038 for the
-      alias fix). Tests in `tests/test_oligo_pdf.py`; `make parse-oligo`.
-      Open: the AFA 2027 review strings still fail `normalize.audit` (pre-existing); the live
-      site does not show Oligo until the seed, payloads and D1 are regenerated and deployed.
+- [x] Oligo Workshop 2026 added (2026-12-17): 75 papers, 24 sessions, 96% ROR (75/78), 75/75 JEL (ADR-038). 2027 is `collected` (homepage only). Live D1 and site deployed; payloads moved to `v2`. Open: AFA 2027 audit fixed by aliases; OG-card/API deploy pending.
 - [x] Live D1 corpus updated by row delta (2026-12-17, ADR-037): `scripts/phase2/d1_delta.py`,
       runbook `docs/d1-delta-update.md`; 2,634 rows written. Static payloads and web deploy not done.
 - [x] IFABS 2026 affiliations fixed in the canonical DB (2026-12-17): the plain-block
