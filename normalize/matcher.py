@@ -494,7 +494,9 @@ def resolve(raw: str, index: RorIndex) -> Resolution:
     if normalized_key(cleaned) in index.review_overrides:
         return Resolution(cleaned, "review", "manual", 1.0, ror_status="unmatched")
 
-    curated = index.curated_record(cleaned)
+    # Try the raw string too: _clean() drops a trailing place token (", Chile"), which
+    # is exactly what disambiguates an alias such as "Universidad de los Andes, Chile".
+    curated = index.curated_record(raw) or index.curated_record(cleaned)
     if curated is not None:
         # Owner-confirmed whole-string mappings are authoritative and win over
         # ambiguity from shared normalized keys (e.g. "PSL (ENS PSL)").
