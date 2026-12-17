@@ -194,15 +194,21 @@ export function DeadlineBoard({
             {visible.length === 0 ? (
               <tr>
                 <td colSpan={3} className="px-4 py-10 text-center text-muted">
-                  No deadlines for this field yet.{" "}
-                  <button
-                    type="button"
-                    onClick={() => setJel("all")}
-                    className="text-navy hover:underline"
-                  >
-                    Show all fields
-                  </button>
-                  .
+                  {jel === "all" ? (
+                    "No submission deadlines are listed yet."
+                  ) : (
+                    <>
+                      No deadlines for this field yet.{" "}
+                      <button
+                        type="button"
+                        onClick={() => setJel("all")}
+                        className="text-navy hover:underline"
+                      >
+                        Show all fields
+                      </button>
+                      .
+                    </>
+                  )}
                 </td>
               </tr>
             ) : null}
@@ -254,7 +260,17 @@ export function DeadlineBoard({
         })}
         {visible.length === 0 ? (
           <p className="rounded-lg border border-dashed border-stone-line bg-paper px-4 py-8 text-center text-sm text-muted">
-            No deadlines for this field yet.
+            {jel === "all" ? (
+              "No submission deadlines are listed yet."
+            ) : (
+              <>
+                No deadlines for this field yet.{" "}
+                <button type="button" onClick={() => setJel("all")} className="text-navy hover:underline">
+                  Show all fields
+                </button>
+                .
+              </>
+            )}
           </p>
         ) : null}
         {remaining > 0 ? (
