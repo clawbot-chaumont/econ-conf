@@ -215,6 +215,55 @@ def fold_sql(db: Path) -> None:
     conn.close()
 
 
+
+DEADLINE_COLS = ("cfp_deadline", "cfp_status", "cfp_verified_at", "acceptance_date",
+                 "registration_deadline", "program_publication")
+
+
+def apply_deadlines(db: Path) -> None:
+    """Carry CFP, acceptance and registration dates into the seed `edition` table.
+
+    The canonical build has no deadline columns, so they come from two repo sources:
+    the legacy snapshot in data/deadlines/cfp_baseline.csv, then the registry's
+    `administrative` block, which overrides the baseline wherever it has a value.
+    A registry submission deadline is owner-supplied, so it is marked `confirmed`.
+    """
+    import csv
+    import sqlite3
+
+    import yaml
+
+    conn = sqlite3.connect(db)
+    with (ROOT / "data" / "deadlines" / "cfp_baseline.csv").open(encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            values = [row[col] or None for col in DEADLINE_COLS]
+            conn.execute(
+                f"UPDATE edition SET {', '.join(c + '=?' for c in DEADLINE_COLS)} WHERE edition_id=?",
+                [*values, row["edition_id"]],
+            )
+    registry = yaml.safe_load((ROOT / "registry" / "conferences.yaml").read_text(encoding="utf-8"))
+    for series in registry.get("series", []):
+        for edition in series.get("editions", []):
+            admin = edition.get("administrative") or {}
+            values = {
+                "cfp_deadline": admin.get("submission_deadline"),
+                "acceptance_date": admin.get("acceptance_date"),
+                "registration_deadline": admin.get("registration_deadline"),
+                "program_publication": admin.get("program_publication"),
+            }
+            values = {key: value for key, value in values.items() if value}
+            if not values:
+                continue
+            if "cfp_deadline" in values:
+                values["cfp_status"] = "confirmed"
+            conn.execute(
+                f"UPDATE edition SET {', '.join(key + '=?' for key in values)} WHERE edition_id=?",
+                [*values.values(), edition["id"]],
+            )
+    conn.commit()
+    conn.close()
+
+
 def main() -> int:
     if not SRC.exists():
         print(f"missing {SRC}", file=sys.stderr)
@@ -251,6 +300,8 @@ def main() -> int:
     conn.commit()
     conn.close()
     print("copied base tables", flush=True)
+    apply_deadlines(OUT_DB)
+    print("deadlines applied", flush=True)
 
     run(MATERIALIZE_SQL)
     print("materialised facts/jel/baseline", flush=True)

@@ -2819,8 +2819,8 @@ series:
       start: '2027-06-02'
       end: '2027-06-04'
     administrative:
-      submission_deadline: null
-      acceptance_date: null
+      submission_deadline: '2027-01-31'
+      acceptance_date: '2027-03-14'
       registration_deadline: null
       program_publication: null
     source_family: unknown
