@@ -11,7 +11,11 @@ const POSTHOG_HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://econwip.eu
 
 const options = {
   api_host: POSTHOG_HOST,
+  // Reverse-proxy host: links from PostHog's UI must point at the EU UI, not the proxy.
+  ui_host: "https://eu.posthog.com",
   defaults: "2026-08-30",
+  // Only identified users get person profiles (anonymous visits stay event-only).
+  person_profiles: "identified_only",
   capture_exceptions: true,
   capture_pageview: "history_change",
   capture_pageleave: true,
