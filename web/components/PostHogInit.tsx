@@ -7,11 +7,11 @@ import { type ReactNode, useEffect } from "react";
 // Public project token (same as the previous inline snippet). Env override lets
 // preview/local deployments point at a different PostHog project/host.
 const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY ?? "phc_wczZKdebw8PS6Zm5k7esorQsK7mduz3eXZWj7eJPccfe";
-const POSTHOG_HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://econwip.eu";
+const POSTHOG_HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://eu.i.posthog.com";
 
 const options = {
   api_host: POSTHOG_HOST,
-  // Reverse-proxy host: links from PostHog's UI must point at the EU UI, not the proxy.
+  // Links from PostHog's UI point at the EU UI.
   ui_host: "https://eu.posthog.com",
   defaults: "2026-08-30",
   // Only identified users get person profiles (anonymous visits stay event-only).
