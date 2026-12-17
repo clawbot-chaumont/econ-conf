@@ -108,7 +108,7 @@ export default {
     const url = new URL(request.url);
     const redirect = canonicalRedirect(url);
     if (redirect) return redirect;
-    const publishId = env.PAYLOAD_PUBLISH_ID ?? "v1";
+    const publishId = env.PAYLOAD_PUBLISH_ID ?? "v2";
     const defaultCache = typeof caches !== "undefined" ? (caches as unknown as { default?: Cache }).default : undefined;
     const apiCacheable = isApiCacheable(request, url);
     const listingCacheable = !apiCacheable && isListingCacheable(request, url);

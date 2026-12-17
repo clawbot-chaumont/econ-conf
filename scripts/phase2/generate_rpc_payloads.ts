@@ -1,7 +1,7 @@
 /**
  * Phase 2 offline: generate static RPC response payload buckets from the local
  * canonical seed (old full schema RPCs) + the slim-v2 local DB (paper search
- * defaults), writing under web/public/payloads/v1/rpc/<name>/<bucket>.json.
+ * defaults), writing under web/public/payloads/v2/rpc/<name>/<bucket>.json.
  *
  * Run: npx --yes tsx scripts/phase2/generate_rpc_payloads.ts
  */
@@ -15,7 +15,7 @@ import { searchPapersV2 } from "../../shared/d1/functions/v2.ts";
 const ROOT = process.cwd();
 const SEED = path.join(ROOT, "workers/api/src/corpus/seed.sqlite");
 const SLIM = "/tmp/slim-v2.sqlite";
-const OUT = path.join(ROOT, "web/public/payloads/v1/rpc");
+const OUT = path.join(ROOT, "web/public/payloads/v2/rpc");
 
 function adapter(sqlite: DatabaseSync): any {
   return {

@@ -65,7 +65,7 @@ export async function liveSiteRpc<T = unknown>(
   args: Record<string, unknown>,
 ): Promise<{ hit: boolean; data: T | null }> {
   const site = (env.PUBLIC_SITE_URL ?? "https://econwip.eu").replace(/\/+$/, "");
-  const publish = env.PAYLOAD_PUBLISH_ID ?? "v1";
+  const publish = env.PAYLOAD_PUBLISH_ID ?? "v2";
   const safeName = name.replace(/[^a-z0-9_]/gi, "_");
   const { key, bucket } = payloadKey(args);
   const url = `${site}/payloads/${publish}/rpc/${safeName}/${bucket}.json.gz`;

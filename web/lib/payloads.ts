@@ -7,7 +7,7 @@ import { searchFold, trigramSimilarity } from "../../shared/d1/functions/shared"
  * into the Worker build/env; immutable long-TTL assets. Swappable later for
  * KV/R2 behind the same helpers.
  */
-const PUBLISH_ID = String((env as Record<string, unknown>).PAYLOAD_PUBLISH_ID ?? "v1");
+const PUBLISH_ID = String((env as Record<string, unknown>).PAYLOAD_PUBLISH_ID ?? "v2");
 
 type AssetEntry = { value: unknown; at: number };
 const assetCache = new Map<string, Promise<AssetEntry | null>>();

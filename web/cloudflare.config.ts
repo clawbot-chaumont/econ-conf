@@ -44,7 +44,7 @@ export default defineConfig({
       DB_CORPUS: bindings.d1({ id: "5e74f9d3-bf52-48ba-a1e2-062c31537d4c" }),
       // Legacy full corpus DB: only for rare un-precomputed RPC fallback.
       DB_CORPUS_LEGACY: bindings.d1({ id: "eaef7d7b-98f9-4a80-ba57-8419d744450f" }),
-      PAYLOAD_PUBLISH_ID: bindings.text("v1"),
+      PAYLOAD_PUBLISH_ID: bindings.text("v2"),
       DATA_BACKEND: bindings.text("d1"),
       // Per-request D1 instrumentation headers (set "0" to disable overhead).
       D1_DIAGNOSTICS: bindings.text("1"),
