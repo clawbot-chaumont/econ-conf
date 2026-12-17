@@ -487,6 +487,21 @@ aliases:
   "University of Lodz": https://ror.org/05cq64r17          # University of Łódź
   "Warsaw University": https://ror.org/039bjqg32           # University of Warsaw
 
+  # Oligo Workshop 2026 (programme affiliations). Each target was checked in the ROR
+  # v2.16 snapshot; units map to the ROR record of their parent institution.
+  "Federico II, Naples": https://ror.org/05290cv24          # University of Naples Federico II
+  "Mediterranean University of Reggio Calabria": https://ror.org/041sz8d87  # University of Reggio Calabria
+  "National Research University HSE": https://ror.org/055f7t516  # HSE University
+  "DiSSE, Sapienza": https://ror.org/02be6w209            # Sapienza University of Rome (department)
+  "Kozminski University in Warsaw": https://ror.org/033wpf256  # Kozminski University
+  "University of Valencia ERI-CES": https://ror.org/043nxc105  # Universitat de València (ERI-CES is hosted there)
+  "Delhi School of Economics": https://ror.org/04gzb2213    # University of Delhi (school of the university)
+  "Universidad de los Andes, Chile": https://ror.org/03v0qd864  # Universidad de los Andes (Chile)
+  # AFA 2027 programme spelling with spaces around the dash. The same campuses already
+  # resolve to these ROR records under "California State University-Los Angeles" etc.
+  "California State University - Los Angeles": https://ror.org/0294hxs80  # California State University Los Angeles
+  "California State University - Northridge": https://ror.org/005f5hv41   # California State University, Northridge
+
 review_overrides:
   - Cornerstone
   - Vasile Lucaciu National College

@@ -149,11 +149,12 @@ def main() -> int:
         inst_slug[r["institution_id"]] = r["slug"]
         inst_id_by_slug[r["slug"]] = r["institution_id"]
 
-    # Local seed has author_key == display raw and author_name_raw == folded key.
+    # Seed (web/scripts/d1_make_seed.py) writes author_key = name.toLowerCase().trim()
+    # and author_name_raw = display name. Lookups below use the folded name.
     author_slug_by_key = {}
     author_raw_by_slug = {}
     for r in src.execute("select author_key, author_name_raw, slug from entity_slug_author"):
-        display_raw, folded_key, slug = r["author_key"], r["author_name_raw"], r["slug"]
+        folded_key, display_raw, slug = r["author_key"], r["author_name_raw"], r["slug"]
         author_slug_by_key[folded_key] = slug
         author_raw_by_slug[slug] = display_raw
 

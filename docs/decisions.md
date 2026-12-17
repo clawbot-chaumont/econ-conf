@@ -1121,3 +1121,65 @@ engines ignore `priority`/`changefreq`. Series hubs are standalone, self-canonic
 **Consequences.** Crawlers receive only canonical, indexable, self-consistent URLs with
 accurate freshness signals. Any new indexable page type must add a root-level child and
 update the verifier.
+
+---
+
+## ADR-037 — Update the live D1 corpus by row-level delta, not by full reload
+
+**Status:** accepted (2026-12-17)
+
+**Context.** The Cloudflare D1 serving corpus (`econ-conf-corpus-v2`) had to receive
+corrected affiliations (ConfTool plain-block fix, see `docs/efa-2026-conftool.md`) and a
+replaced SFS session model. The first plan was a full reload from the slim build:
+`INSERT OR IGNORE` of every table, about 200,000 rows written, spread over several days
+under the 100,000-row free-tier limit, with the site serving partial data meanwhile.
+Two further obstacles: `wrangler d1 export` cannot export FTS5 tables, and
+`paper_search.id` is a positional integer, so one insertion renumbers about 17,700 papers
+and rewrites every sort table and FTS row.
+
+**Decision.**
+- Update the live database with a delta computed against a fresh read of the live
+  tables: `UPDATE` for changed papers, `DELETE`/`INSERT` for removed and added papers,
+  and matching FTS `'delete'`/insert statements. Implemented in
+  `scripts/phase2/d1_delta.py`; runbook `docs/d1-delta-update.md`.
+- Keep each existing paper's live `paper_search.id`; assign new ids above the live
+  maximum. Sort-table and FTS keys therefore change only for added or removed papers.
+- Rehearse every delta on a local copy of the live state and require a match with the
+  slim build before any remote write; refuse to apply if live drifted since the pull;
+  record applied parts so a rerun skips them.
+- Reject a delta that changes `search_text` until an FTS delete-and-insert path exists.
+- Do not wipe, recreate or fully reload the database for corrections.
+
+**Consequences.**
+- The 2026-12-17 correction wrote 2,634 rows (146 updates, 144 SFS removals, 144
+  insertions, and the sort-table and totals changes), against about 200,000 for a reload.
+- The canonical-to-D1 path has an explicit rehearsal and verification gate; a no-op delta
+  on an unchanged database is the regression test for the tool.
+- Bugs found along the way are fixed at the source: `d1_make_seed.py` reads only the
+  canonical build (not the stale `data/serve/supabase/live.sqlite`), and
+  `build_slim_v2.py` reads the seed's author columns as the seed defines them (author
+  slugs had been null).
+- Static payloads and the web Worker are still separate steps; `docs/d1-delta-update.md`
+  lists what the delta does not cover.
+
+---
+
+## ADR-038 — Curated aliases match the raw affiliation before place-token cleaning
+
+**Status:** accepted (2026-12-17)
+
+**Context.** `normalize/matcher.py` cleans each affiliation string before lookup, and the
+cleaning drops a trailing place token (`", Chile"`). An owner-confirmed alias keyed on the
+full string (`"Universidad de los Andes, Chile"`) therefore never matched and stayed in
+`review`, because the bare name `Universidad de los Andes` is shared by four countries.
+
+**Decision.** `resolve()` looks up curated aliases with the raw string first, then with the
+cleaned string. Only exact alias keys are affected; fuzzy matching and the review policy are
+unchanged.
+
+**Consequences.** The Oligo Workshop 2026 affiliation resolves to ROR `03v0qd864`. Aliases
+added for that edition (each checked in the ROR v2.16 snapshot): Federico II Naples, Reggio
+Calabria, HSE, DiSSE Sapienza, Kozminski, ERI-CES (Universitat de València), Delhi School of
+Economics (University of Delhi). Two-institution strings (`CSEF and University of Naples
+Federico II`, `ZEW-Mannheim and University of Padova`, `Università di Pisa e Accademia
+Nazionale dei Lincei`) stay local and flagged.

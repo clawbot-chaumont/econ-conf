@@ -161,15 +161,22 @@ re-extracted with the new `collect/conftool.py` + `extract/conftool.py`:
 | Papers | 0 | **243** |
 | Author slots | 0 | 707 |
 | Unique authors | 641 participants | **641** (639 name overlap) |
-| Authors with affiliation | 0 linked | 632 slots / 89.4% |
-| Distinct institutions | 284 (with 3 field-word artefacts) | **337 (0 artefacts)** |
+| Authors with affiliation | 0 linked | **707 slots / 100%** |
+| Distinct institutions | 284 (with 3 field-word artefacts) | **352 (0 artefacts)** |
 | Multi-affiliation authors | 69 records / 16 false splits | **43 unique authors, 0 false splits** |
 | Validation errors | n/a | **0** |
 
-The 75 authors without affiliation are on papers whose source has no
-`paper_organisation` block; they stay `null`. See `docs/efa-2026-conftool.md` for the
-full report and `tests/test_conftool_extract.py` for the real session-570 fixture.
+The original 75 slots without affiliation came from ConfTool's unnumbered
+single-institution `paper_organisation` layout, not from source gaps. Fixed in
+`extract/conftool.py::parse_organisations` (2026-12-16); see
+`docs/efa-2026-conftool.md` for the full report and
+`tests/test_conftool_extract.py` for the real session-570 and IFABS session-129
+fixtures.
 
-IFABS 2026 and SFS 2026 still need the same re-collection/re-extraction; the legacy
-IFABS output has 96 of 174 multi-author papers with every author sharing the same
-≥2 institutions.
+IFABS 2026 and SFS 2026 have now also been re-extracted from the ConfTool raw archive
+with the same extractor: IFABS 75 sessions / 206 papers / 593 author slots / 560 unique
+authors / 320 institution strings (22 empty sessions), SFS 168 sessions / 144 papers /
+420 author slots / 395 unique authors / 225 institution strings (24 empty sessions).
+Both have 0 validation errors and 0 author slots without affiliation; the legacy IFABS
+output had 96 of 174 multi-author papers sharing the same ≥2 institutions across
+every author.

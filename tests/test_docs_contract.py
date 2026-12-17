@@ -109,11 +109,11 @@ def test_spec_records_the_ror_policy(spec_text):
 
 
 def test_decision_log_has_all_adrs(decisions_text):
-    for number in range(1, 36):
+    for number in range(1, 38):
         heading = f"## ADR-{number:03d} "
         assert heading in decisions_text, heading
     statuses = [line for line in decisions_text.splitlines() if line.startswith("**Status:**")]
-    assert len(statuses) == 35
+    assert len(statuses) == 37
 
 
 def test_decision_log_covers_owner_decisions(decisions_text):

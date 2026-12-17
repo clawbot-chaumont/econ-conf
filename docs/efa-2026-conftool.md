@@ -34,9 +34,9 @@ before the program was published (`program_available: false`) and therefore had
 | **Papers** | **243** |
 | Author slots (co-authors counted per paper) | 707 |
 | **Unique authors** | **641** |
-| Authors with ≥1 affiliation | 632 slots (89.4%) |
-| Authors without affiliation | 75 slots / 74 people (10.6%) |
-| Distinct institution strings | 337 |
+| Authors with ≥1 affiliation | 707 slots (100%) |
+| Authors without affiliation | 0 |
+| Distinct institution strings | 352 |
 | Unique authors with ≥2 affiliations | 43 (33 with max 2, 9 with max 3, 1 with max 4) |
 | Discussants captured | 243 (one per paper) |
 | Validation errors | **0** |
@@ -75,12 +75,17 @@ Example (the owner-provided session):
 | 1486 | Ankit Kalda | Indiana University |
 | 1486 | David Sovich | University of Kentucky |
 
-## The 75 authors without affiliation
+## Plain (unnumbered) institution blocks
 
-They belong to papers whose source has **no** `paper_organisation` block
-(`organisation_count = 0`), so the extractor leaves the affiliation `null` rather
-than inventing one. Examples: papers 2128, 572, 417, 1816. This is a source gap, not
-a mapping failure.
+The original 2026-12-04 extraction left 75 author slots without an affiliation. Those
+papers were not source gaps: ConfTool's single-institution layout emits one plain
+`<p class="paper_organisation">Institution, Country</p>` block with no `1:` numbering
+and no `<sup>` markers, and the parser only understood numbered parts. Fixed in
+`extract/conftool.py::parse_organisations` (2026-12-16): when a paper_organisation
+block has no numbered parts, the cleaned plain text becomes organisation `1` and the
+existing single-organisation fallback assigns it to every author. The same defect
+affected IFABS 2026 and SFS 2026; all three editions were re-extracted and replayed,
+and now have 0 authors without affiliation.
 
 ## Reproduction
 
@@ -101,6 +106,9 @@ the most recent capture.
   using “Last, First” would need a variant parser.
 - Sessions with no papers are treated as valid empty captures; edition-level sanity
   checks must still require a minimum paper count for the program as a whole.
-- IFABS 2026 and SFS 2026 still use legacy extraction; their author–institution
-  mapping needs the same re-parse (96 of 174 multi-author IFABS papers were wrong).
+- IFABS 2026 (75 sessions, 206 papers, 593 author rows, 560 unique authors, 320
+  institution strings) and SFS 2026 (168 sessions, 144 papers, 420 author rows, 395
+  unique authors, 225 institution strings; 24 empty sessions) are now extracted from
+  the ConfTool raw archive with `extract.conftool`, 0 validation errors and 0
+  unaffiliated author rows.
 - The raw archive and outputs are local-only and must be backed up separately.

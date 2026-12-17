@@ -53,9 +53,20 @@ ConfTool gives each paper a numbered affiliation list:
 <p class="paper_organisation">1:&nbsp;UIUC Gies, USA; 2:&nbsp;Wharton, USA; ...</p>
 ```
 
-The extractor maps each author to **only** the institutions referenced by their
-`<sup>` markers. It never assigns the whole paper list to every author, unlike the
-legacy scraper. It also captures abstracts (joining multiple paragraphs), discussants,
+ConfTool also has a single-institution layout with no numbering and no author
+`<sup>` markers:
+
+```html
+<p class="paper_author">Marco Gallo, Antonio Accetturo</p>
+<p class="paper_organisation">Bank of Italy, Italy</p>
+```
+
+When a `paper_organisation` block has no numbered parts, the extractor keeps the
+cleaned plain block as organisation `1` and assigns it to every author.
+
+Otherwise the extractor maps each author to **only** the institutions referenced by
+their `<sup>` markers. It never assigns a multi-institution paper list to every
+author, unlike the legacy scraper. It also captures abstracts (joining multiple paragraphs), discussants,
 PDF links, chair institution, external paper IDs and validates unresolved
 superscripts and HTML artefacts. Evidence for the legacy defect: IFABS 2026 has 96
 of 174 multi-author papers where every author wrongly shares the same ≥2 institutions.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Phase 2 offline: generate static tables / author buckets / suggestion shards
-into web/public/payloads/v1 (0 D1 writes)."""
+into web/public/payloads/v2 (0 D1 writes)."""
 from __future__ import annotations
 
 import gzip
@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SEED = ROOT / "workers/api/src/corpus/seed.sqlite"
-OUT = ROOT / "web/public/payloads/v1"
+OUT = ROOT / "web/public/payloads/v2"
 FOLD_FROM = "áàâäãåéèêëíìîïóòôöõúùûüñçÁÀÂÄÃÅÉÈÊËÍÌÎÏÓÒÔÖÕÚÙÛÜÑÇýÿÝ"
 FOLD_TO = "aaaaaaeeeeiiiiooooouuuuncAAAAAAEEEEIIIIOOOOOUUUUNCyyY"
 TRANS = str.maketrans(FOLD_FROM, FOLD_TO)

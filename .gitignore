@@ -41,3 +41,6 @@ supabase/.temp/
 
 
 # Static payloads are tracked (web/public/payloads) so Workers Builds from GitHub deploy them.
+
+# D1 incremental update working files (scripts/phase2/d1_delta.py)
+data/d1-delta/
