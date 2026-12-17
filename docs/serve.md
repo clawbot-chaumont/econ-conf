@@ -109,3 +109,10 @@ for a long time. `manifest.json` lists every file's sha256 and size for cache-bu
   constructs (`group_concat`, `strftime`, `PRAGMA`), that the bundle and JSON are
   deterministic across two runs, and that the approved-only data reaches every output.
 - No network, LLM or database writes are performed by the build.
+
+## Cloudflare D1 (Workers corpus)
+
+The Workers read a D1 copy of the corpus built from the same canonical SQLite file. To change
+rows that are already live (corrections, additions, removals), use the row-level delta in
+`docs/d1-delta-update.md` (`scripts/phase2/d1_delta.py`, ADR-037). Do not reload the whole
+database: that rewrites about 200,000 rows and exceeds the free-tier daily write limit.

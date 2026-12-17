@@ -53,6 +53,13 @@ def parse_organisations(block: str) -> dict[int, str]:
         if not numbered:
             continue
         organisations[int(numbered.group(1))] = clean_institution(numbered.group(2))
+    if not organisations:
+        # ConfTool's single-institution layout omits numbering and author <sup>
+        # markers: one plain block applies to every author on the paper. Without
+        # this branch the whole paper silently loses its affiliation.
+        plain = clean_institution(raw)
+        if plain:
+            organisations[1] = plain
     return organisations
 
 

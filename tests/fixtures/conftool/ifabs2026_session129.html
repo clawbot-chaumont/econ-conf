@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<title>IFABS 2026 London - ConfTool Pro - BrowseSessions</title>
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="https://www.conftool.com/ifabs2026-london/includes/conftool.css" />
+<link rel="stylesheet" type="text/css" href="https://www.conftool.com/ifabs2026-london/includes/agenda.css" />
+<link rel="canonical" href="https://www.conftool.com/ifabs2026-london/sessions.php" />
+<script type="text/javascript" src="https://www.conftool.com/ifabs2026-london/includes/conftool.js"></script>
+<script>
+var ct_start = new Date();
+var ct_months = ["Jan","Feb","Mar","Apr","May","June","July","Aug","Sept","Oct","Nov","Dec"];
+</script>
+<link rel="stylesheet" type="text/css" href="https://www.conftool.com/ifabs2026-london/includes/oldbrowsers.css">
+<link rel="stylesheet" type="text/css" href="https://www.conftool.com/ifabs2026-london/conftool-abstracts.css">
+<link rel="stylesheet" type="text/css" href="https://www.conftool.com/ifabs2026-london/icons/fontconftool/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style type='text/css'>
+:root { --ct-content-max-width: 900px; }
+.main { width: clamp(900px, 100%, 900px); }
+.main_elements { width: clamp(900px, 100%, 900px); }
+.main_content { width: 100%; max-width: 900px; box-sizing: border-box; }
+#siteheader { width: clamp(900px, 100%, 900px); }
+</style>
+<script type="text/javascript"  src="https://www.conftool.com/ifabs2026-london/jscripts/jquery.js"></script>
+<script type="text/javascript"  src="https://www.conftool.com/ifabs2026-london/jscripts/jquery.expander.js"></script>
+<script type="text/javascript"  src="https://www.conftool.com/ifabs2026-london/jscripts/jquery.modal.js"></script>
+<script type="text/javascript"  src="https://www.conftool.com/ifabs2026-london/jscripts/agenda.js"></script>
+<link rel="stylesheet" type="text/css" href="https://www.conftool.com/ifabs2026-london/includes/tooltip.css">
+<script type="text/javascript"  src="https://www.conftool.com/ifabs2026-london/includes/tooltip.js"></script>
+<link rel="stylesheet" type="text/css" href="https://www.conftool.com/ifabs2026-london/conftool-custom.css">
+<link rel="shortcut icon" href="https://www.conftool.com/ifabs2026-london/favicon.ico">
+</head>
+
+<body>
+
+<!-- Skip-Link -->
+<a class="skip-link" href="#maincontent">Skip to Content</a>
+
+<div id="center_main">
+<div class="main">
+<div id="main_box">
+<div class="mainbg">
+<div class="main_elements">
+
+
+<span id='top'></span>
+
+<header>
+
+<div id="siteheaderimage">
+ <a target="_blank" href="https://www.ifabs.org/"><img src="https://www.conftool.com/ifabs2026-london/header.jpg" alt="Logo IFABS 2026 London"></a>
+</div></header>
+<div id='below_siteheader' class='main_elements'>
+<div id="headbar" class="main_content">
+<nav class="navbar navbar-flex" aria-label="Main Navigation">
+<div class="navbar_elements navbar_elements_hover navbar-flex-item hoverable">
+<a href="https://www.conftool.com/ifabs2026-london/register.php" class="cthead_a navbar_item navbar-flex-link"><span class="nobr">Register New</span></a>
+</div>
+<div class="navbar_elements navbar_elements_hover navbar-flex-item hoverable">
+<a href="https://www.conftool.com/ifabs2026-london/index.php?page=logout" class="cthead_a navbar_item navbar-flex-link"><span class="nobr">Login</span></a></div>
+<div class="navbar_right_group navbar-flex-right">
+<div class="navbar_elements navbar_elements_right navbar_elements_nohover navbar-flex-item border-left">
+<span id='ctservertime' class="navbar_item navbar-flex-text nobr">Conference Time: </span><span id='cttime' class='navbar_item navbar-flex-text nobr'>5th&nbsp;Dec&nbsp;2026,&nbsp;08:41:58pm </span><span id='cttimezone' class="navbar_item navbar-flex-text nobr"> GMT</span>
+</div>
+
+<script type="text/javascript" >
+var ct_timer = null;
+var ct_starttime = ct_start.getTime();
+var ct_conftooldate = new Date(2026,11,5,20,41,58);
+var ct_conftooltime = ct_conftooldate.getTime()+1000;
+var ct_personaloffset = 0;
+var ct_serveroffset = 0;
+function start(){
+ var ct_now = new Date();
+ var ct_nowtime = ct_now.getTime();
+ var time = new Date(ct_conftooltime+ct_nowtime-ct_starttime);
+ var mytime = new Date(ct_conftooltime+ct_nowtime-ct_starttime-ct_personaloffset);
+ var servertime = new Date(ct_conftooltime+ct_nowtime-ct_starttime-ct_serveroffset);
+ var clock = document.getElementById('cttime');
+ if (typeof(clock) != 'undefined' && clock != null) { clock.innerHTML = dateFormat('jS M Y, h:i:sa', time); }
+ var clock = document.getElementById('showdatetime');
+ if (typeof(clock) != 'undefined' && clock != null) { clock.innerHTML = dateFormat('jS M Y, h:i:sa', time); }
+ var clock = document.getElementById('showpersonaldatetime');
+ if (typeof(clock) != 'undefined' && clock != null) { clock.innerHTML = dateFormat('jS M Y, h:i:sa', mytime); }
+ var clock = document.getElementById('showserverdatetime');
+ if (typeof(clock) != 'undefined' && clock != null) { clock.innerHTML = dateFormat('jS M Y, h:i:sa', servertime); }
+ ct_timer = setTimeout("start()",1000);
+}
+addEvent(window, "load", start );
+</script>
+</div></nav>
+</div>
+
+<script>
+(function () {
+ function init() {
+  var toggles = document.querySelectorAll('.navbar_menu_toggle, .navbar-flex-dropdown-toggle');
+  for (var i = 0; i < toggles.length; i++) (function (toggle) {
+   var menu = toggle.parentElement;
+   menu.addEventListener('mouseenter', function () {
+    if (toggle.getAttribute('aria-expanded') === 'true') return;
+    toggle.setAttribute('aria-expanded', 'true');
+    menu.setAttribute('data-hover-opened', 'true');
+   });
+   menu.addEventListener('mouseleave', function () {
+    if (!menu.hasAttribute('data-hover-opened')) return;
+    toggle.setAttribute('aria-expanded', 'false');
+    menu.removeAttribute('data-hover-opened');
+   });
+  })(toggles[i]);
+ }
+ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+
+
+<div id="inner_content" class="main_content browseSessions">
+
+
+<div style="font-size:4pt; clear:both;">&nbsp;</div>
+<main id="maincontent" tabindex="-1">
+
+<script>
+function save_scroll() {
+ setCookie("lastxy",getScroll());
+}
+</script>
+<noscript>
+
+<div style="font-size:4pt; clear:both;">&nbsp;</div>
+<div class="ct_messagebox message_error" tabindex="-1">
+ <div class="ct_message_icon icon_error icon ct-error-circle"> </div> <div class="ct_message_text" role="alert">
+  <span class="message_error_title" >JavaScript is Disabled</span><br />
+  <span >Your browser's <strong>JavaScript</strong> functionality is disabled. It <strong>has to be enabled</strong> to use this function of ConfTool. <br>Here you can find <a target='_blank' href='http://www.enable-javascript.com/'>information on how to enable JavaScript</a>.<br>If you have any problems, please contact the organisers at <strong><a href='mailto:info@ifabsglobal.com'>info@ifabsglobal.com</a></strong>.</span>
+ </div>
+</div>
+
+<div style="font-size:4pt; clear:both;">&nbsp;</div>
+</noscript>
+<script type="text/javascript" >
+function reloadPage () {
+  location.reload();
+  return false;
+};
+</script>
+<h1><i class='icon ct-calendar ct-icon-margin-right'></i>Conference Agenda</h1><p>Overview and details of the sessions of this conference. Please select a date or location to show only sessions on that day or at that location. Please select a single session for detailed view (with abstracts and downloads if available).</p><p>Please note that all times are shown in the time zone of the conference. <strong>The current conference time is: <span id='showdatetime'>5th&nbsp;Dec&nbsp;2026,&nbsp;08:41:58pm</span> GMT</strong></p>
+<div style="font-size:4pt; clear:both;">&nbsp;</div>
+
+<nav class="navbar navbar_sessions_table navbar-flex" style="margin-left: 0;" aria-label="Navigation for the Agenda">
+<div class="navbar_sessions navbar-flex-left">
+<div class="navbar_elements_td navbar_elements_hover navbar-flex-item hoverable"><a class="fontbold font8 navbar-flex-link cthead_a" data-agenda-focus="metadata" href="https://www.conftool.com/ifabs2026-london/index.php?page=browseSessions&amp;form_date=2026-07-13&amp;form_session=129&amp;metadata=show&amp;mode=table&amp;presentations=show" title="Show Metadata"><span class="navbar_item navbar-flex-text"><i class='icon ct-meta-show ct-icon-agenda ct-icon-bullet ' ></i>Show Metadata</span></a></div><div class="navbar_elements_td navbar_elements_hover navbar-flex-item hoverable"><a class="fontbold font8 navbar-flex-link cthead_a" data-agenda-focus="view-list" href="https://www.conftool.com/ifabs2026-london/index.php?page=browseSessions&amp;form_date=2026-07-13&amp;presentations=show"><span class="navbar_item navbar-flex-text"><i class='icon ct-table ct-icon-agenda ct-icon-bullet ' ></i>Agenda Overview</span></a></div><div class="navbar_elements_td navbar_elements_hover navbar-flex-item hoverable"><a class="fontbold font8 navbar-flex-link cthead_a" data-agenda-focus="view-titles" href="https://www.conftool.com/ifabs2026-london/index.php?page=browseSessions&amp;form_date=2026-07-13&amp;mode=titles"><span class="navbar_item navbar-flex-text"><i class='icon ct-file-alt ct-icon-agenda ct-icon-bullet ' ></i>Titles</span></a></div><div class="navbar_elements_td navbar_elements_hover navbar-flex-item hoverable"><a class="fontbold font8 navbar-flex-link cthead_a" data-agenda-focus="view-authors" href="https://www.conftool.com/ifabs2026-london/index.php?page=browseSessions&amp;form_date=2026-07-13&amp;mode=authors"><span class="navbar_item navbar-flex-text"><i class='icon ct-pen-nib ct-icon-agenda ct-icon-bullet ' ></i>Authors</span></a></div></div>
+<div class="navbar-flex-right">
+<div id="session_search_right" class='left'>
+<form action="https://www.conftool.com/ifabs2026-london/index.php?page=browseSessions" method="get" name="search" id="session_search" role="search">
+<input type='hidden' name="page" value="browseSessions">
+<input type="hidden" name="presentations" value="show">
+<input type="hidden" name="mode" value="table">
+<input type="hidden" name="form_date" value="2026-07-13">
+<div id='session_search_wrapper'><input class="search" name='search' id='navbar_search' type="text" placeholder="Name, Title..." value="" aria-label="Name, Title..."/>
+</div>
+</form>
+</div>
+</div>
+<script type="text/javascript" >
+$('#session_search_clear').css('margin-top', $('#navbar_search').css('margin-top'));
+</script>
+</nav>
+<div style="clear:both"></div><table width="100%" align="center" cellspacing=1 cellpadding=2 class="mediumbg" role="presentation" style="margin-bottom:10px;"><tr><td colspan=2 valign=top align=center class="whitebg">
+<a class="fontbold font14" href="https://www.conftool.com/ifabs2026-london/index.php?page=browseSessions&amp;form_date=2026-07-13&amp;mode=table&amp;presentations=show">Daily Overview</a><br></td></tr>
+</table>
+<script type="text/javascript"  src="https://www.conftool.com/ifabs2026-london/jscripts/jquery.scrollsmooth.js"></script>
+<table width="100%" align="center" cellpadding=5 cellspacing=1 class="table_lightborder1px" role="presentation"><tr><td valign=top class="listheader left">
+<span class="font14"><b>Session</b></span>
+</td></tr>
+<tr><td class="whitebg topline_printonly left "  valign='top'>
+<span class='font11'><b>MON2-01: Bank of England Special Session: Fear and Disasters in Digital and Green Capital Markets</b></span>
+<br><table width='100%' border=0 cellpadding=0 cellspacing=0 role="presentation">
+<tr>
+<td valign='top' class='left' width='55%'><div class='inline-block font8'><i>Time: </i></div> <div class='inline-block font8'><b>Monday, 13/July/2026: </b></div> <div class='inline-block font8'><b>1:30pm - 3:30pm</b></div><br /><span class='font8 '><i>Session Chair: </i></span><span class='font8 '><b>Benjamin Guin</b>, Bank of England, United Kingdom</span><br>
+</td>
+<td valign='top' class='left'>
+<span class='font8'><i>Location:</i></span> <span class='font8'><b>LG001</b></span><br><br><span class='font8'>180</span>
+</td>
+</tr>
+</table>
+
+<br>
+</td></tr>
+<tr><td colspan=2 valign=top class="left lightbg ">
+<div id='sizer' class='whitebg float_right' style='padding:3px;'><a class='ct_increase' href='javascript: void(0);' title='Increase abstract text size. (Please note that you can ZOOM IN the whole page using "CTRL" and "+" on your numeric keypad.)'><img src='https://www.conftool.com/ifabs2026-london/icons/text_size_plus.png' width='17' height='14' alt='Increase abstract text size. (Please note that you can ZOOM IN the whole page using "CTRL" and "+" on your numeric keypad.)' border='0' /></a> <a class='ct_decrease' href='javascript: void(0);' title='Decrease abstract text size. (Please note that you can ZOOM OUT the whole page using "CTRL" and "-" on your numeric keypad.)'><img src='https://www.conftool.com/ifabs2026-london/icons/text_size_minus.png' width='13' height='14' alt='Decrease abstract text size. (Please note that you can ZOOM OUT the whole page using "CTRL" and "-" on your numeric keypad.)' border='0' /></a> <a class='ct_reset' href='javascript: void(0);' title='Restore default text size of the abstract. (Please note that you can RESET the ZOOM factor of the browser using "CTRL" and "0" on your numeric keypad.)'><img src='https://www.conftool.com/ifabs2026-london/icons/text_size_reset.png' width='17' height='14' alt='Restore default text size of the abstract. (Please note that you can RESET the ZOOM factor of the browser using "CTRL" and "0" on your numeric keypad.)' border='0' /></a> <a href="https://www.conftool.net/ctforum/index.php/topic,325.0.html" target="_blank"><img src="https://www.conftool.com/ifabs2026-london/icons/help.png" width='11' height='11' border='0'  title="Show help for &#39;Increase or decrease the abstract text size&#39;" alt="Show help for &#39;Increase or decrease the abstract text size&#39;"></a>  </div>
+<span class="font14"><b>Presentations</b></span>
+</td></tr>
+<tr class='whitebg '><td class="topline_black left" valign=top><div id='paperID308'>
+<div class="paper"><p class="paper_title">Who Benefits When Banks Go Digital? FinTech Adoption and SME Lending in the UK</p>
+<p class="paper_author"> Isabelle Michalski-Roland<sup>1</sup>, Vladimir Pazitka<sup>2</sup>, Alex Prior<sup>1</sup></p>
+
+<p class="paper_organisation">1:&nbsp;Bank of England, United Kingdom; 2:&nbsp;University of Leeds Business School</p>
+
+<div ><div class="paper">
+
+<p class="paper_abstract">FinTech is reshaping traditional financial services including small and medium-sized enterprise (SME) credit. This paper investigates whether FinTech adoption by UK banks “democratises” SME credit, with a focus on underserved markets and risk implications. We develop a theoretical model of bank lending in which FinTech can affect credit supply through two distinct channels: reducing the cost of serving geographically remote borrowers and improving the precision of borrower screening. The model generates testable predictions that allow us to empirically distinguish between these mechanisms. Using a measure of FinTech adoption based on bank–FinTech business relationships and granular loan level data, we find that FinTech adoption enables banks to extend larger, more affordable unsecured loans to SMEs, with benefits concentrated among low-risk, digitally assessable borrowers. The effects are strongest in rural regions, consistent with the model’s prediction that FinTech drives geographic inclusion by reducing the marginal cost of reaching underserved borrowers without physical branch infrastructure, rather than through improved information processing.</p>
+<p class="paper_abstract"></p>
+
+</div>
+</div>
+</div>
+</div>
+<hr noshade width="100%" class="float_left"><br class="clearing" /><div id='paperID412'>
+<div class="paper"><p class="paper_title">THE VALUE OF WORDS: EVIDENCE FROM NON-FINANCIAL DISCLOSURE REGULATION</p>
+<p class="paper_author"> Marco Gallo, Antonio Accetturo, Audinga Baltrunaite, Gianmarco Cariola, Annalisa Frigo</p>
+
+<p class="paper_organisation">Bank of Italy, Italy</p>
+
+<div ><div class="paper">
+
+<p class="paper_abstract">We examine the effects of less stringent non-financial disclosure regulation on operating costs and access to external financing for micro firms in Italy. Since 2016, firms below certain size thresholds have been exempt from filing reports with qualitative information that complements standard balance sheet items. Compliance rates were higher among older and more productive firms, in line with strategic considerations that play a role in influencing policy uptake. However, the benefits of simplified reporting appear limited: using a regression discontinuity design that exploits the multidimensional size cut-offs determining eligibility, we find no evidence of cost savings. Instead, we document a negative impact on ownership transfers and access to credit markets due to increased opacity, suggesting that reduced information disclosure to stakeholders may hinder business dynamism.</p>
+<p class="paper_abstract"></p>
+
+</div>
+</div>
+</div>
+</div>
+<hr noshade width="100%" class="float_left"><br class="clearing" /><div id='paperID421'>
+<div class="paper"><p class="paper_title">Contingent Preference, Extreme fear Factor, Loss Aversion and Asset Premia in a Rare Disaster Model</p>
+<p class="paper_author"> Sanjay Banerji, Ruiyang Xu, Xiaoxia Ye</p>
+
+<p class="paper_organisation">University of Nottingham, United Kingdom</p>
+
+<div ><div class="paper">
+
+<p class="paper_abstract">This paper develops an asset-pricing framework in which investors evaluate disaster outcomes relative to the entire anticipated distribution of disaster severities rather than a fixed benchmark. When realised outcomes fall sufficiently deep within this distribution, additional loss-sensitive marginal utility is activated, generating a valuation-side amplification of downside risk. The mechanism does not rely on higher disaster probabilities or heavier physical tails; instead, it raises the price of sufficiently adverse states through the endogenous breakdown of perceived safety.</p>
+<p class="paper_abstract">Within this framework, we derive closed-form pricing results for equity and defaultable bonds. The model produces large equity premia under moderate curvature and shows that bond spreads reflect not only expected default losses but also the loss of a benchmark-safe role when claims can fail in bad states. The theory therefore extends disaster-based pricing from risky premia to fragility premia on nominally safe assets.</p>
+<p class="paper_abstract">More generally, the framework identifies a distinct tail-fear component in the conditional price of disaster risk. Because this component concentrates in sufficiently adverse states, deep out-of-the-money put options provide a natural empirical counterpart for identifying the left-tail pricing wedge implied by the model.</p>
+<p class="paper_abstract"></p>
+
+</div>
+</div>
+</div>
+</div>
+<hr noshade width="100%" class="float_left"><br class="clearing" /><div id='paperID375'>
+<div class="paper"><p class="paper_title">Product innovation in the UK mortgage market: the case of green mortgages</p>
+<p class="paper_author"> Mahmoud Fatouh<sup>1</sup>, Benjamin Guin<sup>1</sup>, Haluk Unal<sup>2</sup></p>
+
+<p class="paper_organisation">1:&nbsp;Bank of England, United Kingdom; 2:&nbsp;University of Maryland, United States</p>
+
+<div ><div class="paper">
+
+<p class="paper_abstract">We study product innovation in the UK mortgage market by analysing when and how attributes outside the traditional structure of mortgage contracts become pricing relevant. To do so, we develop a stylised framework that treats mortgage products as structured bundles of attributes, focusing on the two-part tariff, comprising interest rates and fees, to infer innovation from pricing patterns. Our empirical strategy first uses transaction-level data and exploits within-product variations over time to detect when new product features affect pricing, which we apply to the case of green mortgages. Matching Energy Performance Certificates (EPCs) to UK mortgage originations, we show that EPCs become pricing-relevant in 2018, with lenders starting to offer pricing discounts for loans to buy properties with higher energy efficiency. We also use offer-level data on advertised green products to precisely estimate pricing discounts. We detect considerable green discounts, which reach up to 15 basis points in 2022. Mortgages against high EPC properties are concentrated in new buildings, suggesting relaxed credit constraints and increased housing investment, with implications for the broader economy.</p>
+<p class="paper_abstract"></p>
+
+</div>
+</div>
+</div>
+</div>
+</table>
+<br /><script type='text/javascript' src='https://www.conftool.com/ifabs2026-london/jscripts/fontResizer.js'></script>
+<script type='text/javascript' >
+<!--
+ct_fontResizer.setDefaults("pt", 8, 6, 12, [".paper"] );
+ct_fontResizer.set(8, 6, 12, [".paper_id",".paper_type",".paper_format",".paper_status",".paper_warning",".paper_session",".paper_keywords",".paper_topics",".paper_label",".paper_time_value",".paper_time_value_error",".paper_time_value_warning",".paper_author",".paper_email",".paper_organisation",".paper_symposium_label",".paper_symposium_author",".paper_symposium_organisation",".paper_symposium_email",".paper_abstract",".paper_abstract_list",".paper_abstract_orderedlist",".session_label",".session_value",".session_abstract"] );
+ct_fontResizer.set(9, 7, 13, [".paper_title",".session_presentations"] );
+addEvent(window, "load", ct_fontResizer.init );
+//  End -->
+</script>
+<br />
+</main>
+<span id='bottom'></span>
+
+<div style="font-size:4pt; clear:both;">&nbsp;</div>
+</div>
+<button id="topButton" class="hideforprint" title="To Page Top" style="display:none;"><i class="icon ct-arrow-up" aria-label="To Page Top"></i></button>
+<footer aria-label="Footer">
+<div class="navbar_footer main_content">
+ <div class='breadcrumb_inner'>
+ <div class='breadcrumb_right'>
+<span class="ctfoot">&nbsp;&nbsp;<a href="https://www.conftool.com/ifabs2026-london/index.php?page=browseSessions&amp;ismobile=true&amp;form_date=2026-07-13&amp;form_session=129&amp;mode=table&amp;presentations=show&amp;skipautoswitch=true" title="Mobile View">Mobile View<i class='icon ct-mobile-android-alt ct-mobile-android-alt-navbar ct-icon-margin' style='font-size: 10pt;'><span class='screenreaderOnly'>&nbsp;Mobile View</span></i></a></span><span class="ctfoot">&nbsp;</span> </div>
+ </div>
+</div>
+<div id="footbar_outerdiv">
+<div id="footbar_innerdiv_left">
+<a href="https://www.conftool.com/ifabs2026-london/about.php">Contact and Legal Notice</a> &middot; Contact Address: <span id="ctmail4940e52e" data-m="aW5mb0BpZmFic2dsb2JhbC5jb20=" data-n=""><noscript><span style='white-space: nowrap'>info<span style='color:#800;' title='replace by @'>&#x7b;&#x61;&#x74;&#x7d;</span>ifabsglobal<img src="images/dot.gif" style="vertical-align: 0%;" alt="dot" />com</span></noscript></span><script>(function () {
+ var el = document.getElementById("ctmail4940e52e");
+ if (!el) return;
+ var addr = atob(el.getAttribute('data-m'));
+ var a = document.createElement('a');
+ a.href = 'mailto:' + addr;
+ var name = el.getAttribute('data-n');
+ if (name) a.innerHTML = name; else a.textContent = addr;
+ el.replaceWith(a);
+})();</script><br>
+<a href="https://www.conftool.com/ifabs2026-london/privacy.php">Privacy Statement</a> &middot; Conference: <a target="_blank" href="https://www.ifabs.org/">IFABS 2026 London</a></div>
+<div id="footbar_innerdiv_right" class="no-bidi nobr">Conference Software: <a href="https://www.conftool.net/"><span class="fontbold">ConfTool Pro</span> 2.8.116</a><br>
+&copy; 2001&ndash;2026 by <a href="https://www.conftool.com/ifabs2026-london/copyright.php">Dr. H. Weinreich, Hamburg, Germany</a>
+</div>
+</div></footer>
+<div id='sitefooter'><img src="footer.png" alt="Logo" /></div></div></div>
+</div>
+</div>
+</div>
+</div>
+<div style="height: calc(100vh - 220px);"></div>
+</body>
+</html>

@@ -61,6 +61,7 @@ access.
 | `CLAUDE.md` | Working card for coding agents: commands, boundaries, conventions, pitfalls. |
 | `docs/spec.md` | Technical contract: architecture, schema, storage, stage interfaces. |
 | `docs/serve.md` | Production serving: Supabase PostgreSQL, pre-computed JSON/HTML. |
+| `docs/d1-delta-update.md` | Runbook: row-level updates of the live Cloudflare D1 corpus (`scripts/phase2/d1_delta.py`, ADR-037). |
 | `docs/decisions.md` | Architecture decision log (ADR-001…ADR-025) and owner decisions. |
 | `docs/ror-validation-2026-12-06.md` | Random ROR matching audit and corrected cases. |
 | `<package>/README.md` | Short contract for `schema/`, `collect/`, `extract/`, `normalize/`, `app/`. |

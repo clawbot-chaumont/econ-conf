@@ -118,6 +118,37 @@ def test_validation_is_clean():
 def test_empty_session_can_be_allowed_when_required_is_off():
     document = {"session": {"title": "Get Together"}, "papers": []}
     assert validate_session(document) == ["session has no papers"]
+
+
+def test_unnumbered_single_institution_applies_to_every_author():
+    """Real IFABS 2026 session 129 mixes numbered and plain organisation blocks.
+
+    Paper 412 publishes ``<p class="paper_organisation">Bank of Italy, Italy</p>``
+    with no numbering and no author ``<sup>`` markers; every author keeps it.
+    """
+    fixture = FIXTURES / "ifabs2026_session129.html"
+    document = parse_session(fixture.read_text(encoding="utf-8"))
+    papers = {paper["external_id"]: paper for paper in document["papers"]}
+    assert len(papers) == 4
+    assert papers[412]["organisation_count"] == 1
+    assert [
+        (author["name"], author["institutions"]) for author in papers[412]["authors"]
+    ] == [
+        ("Marco Gallo", ["Bank of Italy"]),
+        ("Antonio Accetturo", ["Bank of Italy"]),
+        ("Audinga Baltrunaite", ["Bank of Italy"]),
+        ("Gianmarco Cariola", ["Bank of Italy"]),
+        ("Annalisa Frigo", ["Bank of Italy"]),
+    ]
+    # Numbered papers in the same session still map per-author via <sup>.
+    assert [
+        (author["name"], author["institutions"]) for author in papers[308]["authors"]
+    ] == [
+        ("Isabelle Michalski-Roland", ["Bank of England"]),
+        ("Vladimir Pazitka", ["University of Leeds Business School"]),
+        ("Alex Prior", ["Bank of England"]),
+    ]
+    assert validate_session(document, expected_papers=4) == []
     assert validate_session(document, require_papers=False) == []
 
 
