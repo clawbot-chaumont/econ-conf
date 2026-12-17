@@ -209,6 +209,11 @@ parse-pdfm:
 		--output-dir data/outputs/pdfm2026 \
 		--published data/conferences/pdfm2026/published/data.json --strict
 
+# Oligo Workshop 2026: offline parse of the archived programme PDF (grid + participants).
+parse-oligo:
+	$(PYTHON) -m extract.oligo_pdf --edition oligo-2026 --raw-dir data/raw/oligo-2026 \
+		--output-dir data/outputs/oligo-2026 --published data/outputs/oligo-2026/published/data.json --strict
+
 # RES: offline parse of the archived Oxford Abstracts GraphQL program.
 parse-res:
 	$(PYTHON) -m extract.oxford_abstracts --edition res-2026

@@ -2782,3 +2782,46 @@ series:
       program_publication: null
     source_family: static_html
     last_scanned_at: null
+- id: oligo
+  name: Oligo Workshop
+  short_name: OLIGO
+  aliases: []
+  editions:
+  - id: oligo-2026
+    year: 2026
+    status: discovered
+    program_url: https://oligoworkshop2026.ec.unipi.it/wp-content/uploads/2026/06/Oligo_2026_Final_Program-4.pdf
+    website_url: https://oligoworkshop2026.ec.unipi.it/
+    host_institution: Department of Economics and Management, University of Pisa
+    location:
+      city: Pisa
+      country: Italy
+    dates:
+      start: '2026-06-10'
+      end: '2026-06-12'
+    administrative:
+      submission_deadline: '2026-02-01'
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: pdf
+    last_scanned_at: null
+  - id: oligo-2027
+    year: 2027
+    status: discovered
+    program_url: null
+    website_url: https://www.oligo-society.org/
+    host_institution: Corvinus University of Budapest
+    location:
+      city: Budapest
+      country: Hungary
+    dates:
+      start: '2027-06-02'
+      end: '2027-06-04'
+    administrative:
+      submission_deadline: null
+      acceptance_date: null
+      registration_deadline: null
+      program_publication: null
+    source_family: unknown
+    last_scanned_at: null
