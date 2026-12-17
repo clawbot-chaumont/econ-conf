@@ -219,8 +219,11 @@ def main() -> int:
     if not SRC.exists():
         print(f"missing {SRC}", file=sys.stderr)
         return 2
-    if OUT_DB.exists():
-        OUT_DB.unlink()
+    # Remove the DB and any WAL/SHM sidecars left by an interrupted run; a stale -wal
+    # next to a fresh file makes SQLite fail with "disk I/O error".
+    for stale in (OUT_DB, OUT_DB.with_name(OUT_DB.name + "-wal"), OUT_DB.with_name(OUT_DB.name + "-shm")):
+        if stale.exists():
+            stale.unlink()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     import sqlite3
 
@@ -228,7 +231,10 @@ def main() -> int:
     conn.executescript(SCHEMA.read_text(encoding="utf-8"))
     conn.commit()
     conn.execute("PRAGMA journal_mode=WAL")
-    source = SRC_LIVE if SRC_LIVE.exists() else SRC
+    # The canonical build is the only source: data/serve/supabase/live.sqlite is a
+    # stale snapshot of an older canonical build (it still has the unfixed IFABS/EFA/SFS
+    # affiliations), so it must not feed a new seed (CLAUDE.md: regenerate from canonical).
+    source = SRC
     print(f"base source: {source}", flush=True)
     conn.execute("ATTACH DATABASE ? AS src", (f"file:{source}?mode=ro",))
     base = ["series", "series_alias", "edition", "raw_file", "session", "paper", "paper_author",
@@ -291,7 +297,24 @@ def main() -> int:
     run("INSERT INTO search_fts_entities(entity_type, entity_id, search_text) SELECT entity_type, entity_id, lower(search_text) FROM mv_search_entities;")
     print("search entities materialised")
 
+    # Planner statistics (sqlite_stat1). Without them SQLite guesses join orders and
+    # picks a full scan of affiliation_match for the co-authorship query in
+    # shared/d1/functions/relations.ts, which hangs on large institutions (e.g. NBER).
+    # Must run after every table and index exists.
+    run("ANALYZE;")
+    print("planner statistics written (ANALYZE)")
+
     scrub_nul(OUT_DB)
+    # Fold the WAL into the main file and return to rollback-journal mode, so the
+    # committed seed is one self-contained file (a WAL-mode seed reports ~0.4 MB here
+    # while the data sits in seed.sqlite-wal).
+    conn = sqlite3.connect(OUT_DB)
+    conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    conn.execute("PRAGMA journal_mode=DELETE")
+    conn.close()
+    for sidecar in (OUT_DB.with_name(OUT_DB.name + "-wal"), OUT_DB.with_name(OUT_DB.name + "-shm")):
+        if sidecar.exists():
+            sidecar.unlink()
     size = OUT_DB.stat().st_size / 1e6
     print(f"seed.sqlite ready: {size:.1f} MB")
     return 0
