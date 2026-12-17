@@ -11,6 +11,7 @@
  */
 import { ImageResponse } from "workers-og";
 import { callRpc, callRpcMeasured } from "../../../shared/d1/functions/index";
+import { liveSiteRpc } from "./livePayload";
 import { getPaperAuthorsDetailV2, searchPapersV2 } from "../../../shared/d1/functions/v2";
 import {
   ALL_JEL,
@@ -43,6 +44,7 @@ interface Env {
   SUPABASE_URL?: string;
   SUPABASE_SERVICE_ROLE_KEY?: string;
   PUBLIC_SITE_URL?: string;
+  PAYLOAD_PUBLISH_ID?: string;
   ALLOWED_ORIGINS?: string;
   DEV_EMAIL_MODE?: string;
   RESEND_API_KEY?: string;
@@ -679,7 +681,8 @@ type Card = { kicker: string; title: string; stats: string[]; accent: string };
 async function buildOgCard(env: Env, type: string, id: string): Promise<Card | null> {
   try {
     if (type === "inst") {
-      const page = await callRpc(env.DB_CORPUS as never, "get_institution_page", { p_id: id }) as any;
+      const live = await liveSiteRpc<any>(env, "get_institution_page", { p_id: id });
+      const page = live.hit ? live.data : await callRpc(env.DB_CORPUS as never, "get_institution_page", { p_id: id }) as any;
       const inst = page?.institution;
       if (!inst) return null;
       const topJel = (page?.jel_profile ?? []).filter((r: any) => r.jel_level2).sort((a: any, b: any) => b.papers - a.papers).slice(0, 4).map((r: any) => r.jel_level2);
@@ -702,7 +705,8 @@ async function buildOgCard(env: Env, type: string, id: string): Promise<Card | n
       };
     }
     if (type === "conf") {
-      const page = await callRpc(env.DB_CORPUS as never, "get_conference_page", { p_edition_id: id }) as any;
+      const live = await liveSiteRpc<any>(env, "get_conference_page", { p_edition_id: id });
+      const page = live.hit ? live.data : await callRpc(env.DB_CORPUS as never, "get_conference_page", { p_edition_id: id }) as any;
       if (!page) return null;
       const summary = page.summary;
       return {
@@ -745,18 +749,47 @@ async function buildOgCard(env: Env, type: string, id: string): Promise<Card | n
   }
 }
 function clampText(s: string, max: number): string { return s.length > max ? `${s.slice(0, max - 1)}…` : s; }
+
+/**
+ * Bump when the rendered card markup changes so cached PNGs are bypassed
+ * without waiting for the 24h CDN TTL.
+ */
+const CARD_RENDERER_VERSION = "2";
+
+type CardNode = { type: string; props: { style: Record<string, unknown>; children: unknown[] } };
+
+/**
+ * Build a satori element tree directly instead of an HTML string. workers-og's
+ * HTMLRewriter text handler does not decode HTML entities, so passing escaped
+ * HTML made "&amp;" show up literally on the card; element trees take plain
+ * strings and sidestep escaping entirely.
+ */
+function node(type: string, style: Record<string, unknown>, ...children: unknown[]): CardNode {
+  return { type, props: { style, children } };
+}
+
 async function renderCard(card: Card): Promise<Response> {
-  const html = `<div style="display:flex;flex-direction:column;justify-content:space-between;width:1200px;height:630px;background:#0b1220;color:#f8fafc;padding:64px;box-sizing:border-box;font-family:sans-serif">
-    <div style="display:flex;flex-direction:column;gap:16px">
-      <div style="display:flex;font-size:24px;letter-spacing:2px;color:${card.accent}">${escapeHtml(clampText(card.kicker, 80))}</div>
-      <div style="display:flex;font-size:56px;font-weight:700;line-height:1.1">${escapeHtml(clampText(card.title, 120))}</div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:14px">
-      ${card.stats.map((s) => `<div style="display:flex;font-size:28px;color:#cbd5e1">${escapeHtml(clampText(s, 120))}</div>`).join("")}
-      <div style="display:flex;font-size:22px;color:#94a3b8">EconWIP · economics conference paper atlas</div>
-    </div>
-  </div>`;
-  return new ImageResponse(html, { width: 1200, height: 630 });
+  const tree = node(
+    "div",
+    {
+      display: "flex", flexDirection: "column", justifyContent: "space-between",
+      width: 1200, height: 630, background: "#0b1220", color: "#f8fafc",
+      padding: 64, boxSizing: "border-box", fontFamily: "sans-serif",
+    },
+    node(
+      "div",
+      { display: "flex", flexDirection: "column", gap: 16 },
+      node("div", { display: "flex", fontSize: 24, letterSpacing: 2, color: card.accent }, clampText(card.kicker, 80)),
+      node("div", { display: "flex", fontSize: 56, fontWeight: 700, lineHeight: 1.1 }, clampText(card.title, 120)),
+    ),
+    node(
+      "div",
+      { display: "flex", flexDirection: "column", gap: 14 },
+      ...card.stats.map((s) => node("div", { display: "flex", fontSize: 28, color: "#cbd5e1" }, clampText(s, 120))),
+      node("div", { display: "flex", fontSize: 22, color: "#94a3b8" }, "EconWIP · economics conference paper atlas"),
+    ),
+  );
+  return new ImageResponse(tree as never, { width: 1200, height: 630 });
 }
 
 async function wrappedCard(env: Env, req: Request): Promise<Response> {
@@ -766,40 +799,91 @@ async function wrappedCard(env: Env, req: Request): Promise<Response> {
   if (!series || !Number.isFinite(year) || !/^[a-z0-9-]{1,40}$/i.test(series)) return new Response("missing or invalid series/year", { status: 400 });
   let data: any;
   try {
-    data = await callRpc(env.DB_CORPUS as never, "get_conference_wrapped", { p_series: series, p_year: year });
+    // Prefer the live website's precomputed payload so the card matches the
+    // page the visitor sees. The D1 snapshot is only a degraded fallback.
+    const live = await liveSiteRpc<any>(env, "get_conference_wrapped", { p_series: series, p_year: year });
+    data = live.hit
+      ? live.data
+      : await callRpc(env.DB_CORPUS as never, "get_conference_wrapped", { p_series: series, p_year: year });
   } catch (err) { console.error("wrapped-card data failed", err); return new Response("render failed", { status: 500 }); }
   if (!data) return new Response("not found", { status: 404 });
   const meta = data.meta;
   const summary = data.summary;
   const insts = data.top_institutions ?? [];
   const topics = data.top_topics ?? [];
-  const html = `<div style="display:flex;flex-direction:column;width:1200px;height:800px;background:#faf9f6;color:#16233a;padding:56px;box-sizing:border-box;font-family:sans-serif">
-    <div style="display:flex;flex-direction:column">
-      <div style="display:flex;font-size:20px;letter-spacing:3px;color:#b84a32">CONFERENCE WRAPPED · ${escapeHtml(String(meta.year))}</div>
-      <div style="display:flex;font-size:46px;font-weight:700;margin-top:8px">${escapeHtml(clampText(String(meta.title), 80))}</div>
-      <div style="display:flex;font-size:22px;color:#4b5565;margin-top:8px">${escapeHtml([meta.host, meta.city_country, meta.date_label].filter(Boolean).join(" · "))}</div>
-    </div>
-    <div style="display:flex;gap:20px;margin-top:32px">
-      ${[
-        [String(summary.paper_count), "Papers"],
-        [String(summary.institution_count), "Institutions"],
-        [String(summary.country_count), "Countries"],
-        [summary.top3_country_share_pct != null ? `${summary.top3_country_share_pct}%` : "—", "Top-3 country share"],
-      ].map(([v, l]) => `<div style="display:flex;flex-direction:column;flex:1;background:#fff;border:1px solid #e2ddd2;border-radius:12px;padding:20px"><div style="display:flex;font-size:36px;font-weight:700;color:#16233a">${v}</div><div style="display:flex;font-size:16px;color:#5d6575;margin-top:4px">${l}</div></div>`).join("")}
-    </div>
-    <div style="display:flex;gap:40px;margin-top:36px;flex:1">
-      <div style="display:flex;flex-direction:column;flex:1">
-        <div style="display:flex;font-size:22px;font-weight:600;margin-bottom:12px">Top institutions</div>
-        ${insts.map((i: any, idx: number) => `<div style="display:flex;justify-content:space-between;font-size:20px;padding:8px 0;border-bottom:1px solid #e2ddd2"><div style="display:flex">${idx + 1}. ${escapeHtml(clampText(String(i.name), 34))}</div><div style="display:flex;color:#b84a32;font-weight:600">${i.share_pct}%</div></div>`).join("") || `<div style="display:flex;color:#5d6575">—</div>`}
-      </div>
-      <div style="display:flex;flex-direction:column;flex:1">
-        <div style="display:flex;font-size:22px;font-weight:600;margin-bottom:12px">Top topics</div>
-        ${topics.map((t: any, idx: number) => `<div style="display:flex;justify-content:space-between;font-size:20px;padding:8px 0;border-bottom:1px solid #e2ddd2"><div style="display:flex">${idx + 1}. ${escapeHtml(String(t.jel_code))} ${escapeHtml(clampText(String(t.name), 28))}</div><div style="display:flex;color:#b84a32;font-weight:600">${t.papers}</div></div>`).join("") || `<div style="display:flex;color:#5d6575">—</div>`}
-      </div>
-    </div>
-    <div style="display:flex;justify-content:space-between;margin-top:24px;font-size:18px;color:#5d6575"><div style="display:flex">${escapeHtml(String(meta.short_url))}</div><div style="display:flex">EconWIP</div></div>
-  </div>`;
-  return new ImageResponse(html, { width: 1200, height: 800 });
+  const tile = (value: string, label: string) =>
+    node(
+      "div",
+      {
+        display: "flex", flexDirection: "column", flex: 1, background: "#fff",
+        border: "1px solid #e2ddd2", borderRadius: 12, padding: 20,
+      },
+      node("div", { display: "flex", fontSize: 36, fontWeight: 700, color: "#16233a" }, value),
+      node("div", { display: "flex", fontSize: 16, color: "#5d6575", marginTop: 4 }, label),
+    );
+  const listRow = (label: string, value: string) =>
+    node(
+      "div",
+      {
+        display: "flex", justifyContent: "space-between", fontSize: 20,
+        padding: "8px 0", borderBottom: "1px solid #e2ddd2",
+      },
+      node("div", { display: "flex" }, label),
+      node("div", { display: "flex", color: "#b84a32", fontWeight: 600 }, value),
+    );
+
+  const tree = node(
+    "div",
+    {
+      display: "flex", flexDirection: "column", width: 1200, height: 800,
+      background: "#faf9f6", color: "#16233a", padding: 56,
+      boxSizing: "border-box", fontFamily: "sans-serif",
+    },
+    node(
+      "div",
+      { display: "flex", flexDirection: "column" },
+      node("div", { display: "flex", fontSize: 20, letterSpacing: 3, color: "#b84a32" }, `CONFERENCE WRAPPED · ${String(meta.year)}`),
+      node("div", { display: "flex", fontSize: 46, fontWeight: 700, marginTop: 8 }, clampText(String(meta.title), 80)),
+      node("div", { display: "flex", fontSize: 22, color: "#4b5565", marginTop: 8 }, [meta.host, meta.city_country, meta.date_label].filter(Boolean).join(" · ")),
+    ),
+    node(
+      "div",
+      { display: "flex", gap: 20, marginTop: 32 },
+      tile(String(summary.paper_count), "Papers"),
+      tile(String(summary.institution_count), "Institutions"),
+      tile(String(summary.country_count), "Countries"),
+      tile(summary.top3_country_share_pct != null ? `${summary.top3_country_share_pct}%` : "—", "Top-3 country share"),
+    ),
+    node(
+      "div",
+      { display: "flex", gap: 40, marginTop: 36, flex: 1 },
+      node(
+        "div",
+        { display: "flex", flexDirection: "column", flex: 1 },
+        node("div", { display: "flex", fontSize: 22, fontWeight: 600, marginBottom: 12 }, "Top institutions"),
+        ...(insts.length
+          ? insts.map((i: any, idx: number) =>
+              listRow(`${idx + 1}. ${clampText(String(i.name), 34)}`, `${i.share_pct}%`))
+          : [node("div", { display: "flex", color: "#5d6575" }, "—")]),
+      ),
+      node(
+        "div",
+        { display: "flex", flexDirection: "column", flex: 1 },
+        node("div", { display: "flex", fontSize: 22, fontWeight: 600, marginBottom: 12 }, "Top topics"),
+        ...(topics.length
+          ? topics.map((t: any, idx: number) =>
+              listRow(`${idx + 1}. ${String(t.jel_code)} ${clampText(String(t.name), 28)}`, String(t.papers)))
+          : [node("div", { display: "flex", color: "#5d6575" }, "—")]),
+      ),
+    ),
+    node(
+      "div",
+      { display: "flex", justifyContent: "space-between", marginTop: 24, fontSize: 18, color: "#5d6575" },
+      node("div", { display: "flex" }, String(meta.short_url)),
+      node("div", { display: "flex" }, "EconWIP"),
+    ),
+  );
+  return new ImageResponse(tree as never, { width: 1200, height: 800 });
 }
 
 // ── Router ──────────────────────────────────────────────────────────────────
@@ -827,7 +911,7 @@ async function route(req: Request, env: Env, ctx: Ctx): Promise<Response> {
   if (path === "/functions/v1/og-image") {
     const origin = req.headers.get("Origin");
     const blocked = forbidden(env, req); if (blocked) return blocked;
-    const ck = `type=${url.searchParams.get("type") ?? ""}&id=${url.searchParams.get("id") ?? ""}`;
+    const ck = `type=${url.searchParams.get("type") ?? ""}&id=${url.searchParams.get("id") ?? ""}&rv=${CARD_RENDERER_VERSION}`;
     const res = await cachedPng(req, ctx, ck, async () => {
       const r = await ogImage(env, req, ctx);
       if (origin) r.headers.set("Vary", "Origin");
@@ -840,7 +924,12 @@ async function route(req: Request, env: Env, ctx: Ctx): Promise<Response> {
   if (path === "/functions/v1/wrapped-card") {
     const origin = req.headers.get("Origin");
     const blocked = forbidden(env, req); if (blocked) return blocked;
-    const ck = `series=${url.searchParams.get("series") ?? ""}&year=${url.searchParams.get("year") ?? ""}`;
+    // Include the render version and the caller's cache-buster (edition
+    // `last_updated`) in the cache key so a fresh render is not shadowed by an
+    // old CDN entry cached under the bare series/year.
+    const r = (url.searchParams.get("r") ?? "").replace(/[^0-9A-Za-z._-]/g, "");
+    const v = (url.searchParams.get("v") ?? "").replace(/[^0-9A-Za-z:+.%_-]/g, "");
+    const ck = `series=${encodeURIComponent(url.searchParams.get("series") ?? "")}&year=${url.searchParams.get("year") ?? ""}&r=${r}&v=${v}&rv=${CARD_RENDERER_VERSION}`;
     const res = await cachedPng(req, ctx, ck, () => wrappedCard(env, req));
     const headers = new Headers(res.headers);
     if (origin && originAllowed(env, origin)) headers.set("Access-Control-Allow-Origin", origin);
