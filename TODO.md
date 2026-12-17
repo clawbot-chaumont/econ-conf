@@ -5,7 +5,7 @@ Vision and done criteria are in `PROJECT_GOAL.md`; commands and rules are in
 `CLAUDE.md`; technical detail is in `docs/spec.md`. Do not duplicate this status in
 those files.
 
-**Updated:** 2026-12-11. **Current phase:** Stage 2 complete; production serving bundle
+**Updated:** 2026-12-17. **Current phase:** Stage 2 complete; production serving bundle
 built; integrity/final gates and owner pilot feedback.
 
 ## Current snapshot
@@ -63,7 +63,9 @@ are contract-quality improvements, not missing editions.
 
 - [x] Resolve `res-2026` by archiving and parsing the Oxford Abstracts GraphQL program;
       update DB status and `TODO.md` (ADR-028).
-- [ ] Complete S2-06/S2-13 defect regressions: IFABS, CEA, IAAE, JMA, MOFIR, CSRA.
+- [ ] Complete S2-06/S2-13 defect regressions: CEA, IAAE, JMA, MOFIR, CSRA.
+      IFABS confirmed-author regression is covered by the ConfTool plain
+      `paper_organisation` fix (2026-12-16; real IFABS session-129 fixture).
 - [ ] Decide and test the S2-07 empty-session policy for social/keynote sessions.
 - [ ] Complete S2-10 hand-verified accuracy samples (≥95% papers, ≥98% fields).
 - [ ] Reach S2-14: extract coverage ≥75% and committed golden Documents per family.
@@ -91,6 +93,31 @@ are contract-quality improvements, not missing editions.
 - [ ] Only then mark the project complete.
 
 ## Recently completed
+- [x] Oligo Workshop added (2026-12-17): registry series `oligo` with `oligo-2026` (Pisa,
+      10–12 June 2026, programme PDF) and `oligo-2027` (Budapest, 2–4 June 2027, no programme
+      yet, status `collected` from the homepage only). Extractor `extract/oligo_pdf.py` reads the
+      parallel-session grid by word position: 24 sessions, 75 papers, 75 presenters, all with an
+      institution in the programme. Keynotes are excluded (not contributed papers). Persisted to
+      `data/conferences.sqlite`; 96% of affiliation occurrences match ROR (75/78), 3 stay local
+      by design. JEL: 75/75 classified with `perplexity/pplx-decider-v1.3` (ADR-038 for the
+      alias fix). Tests in `tests/test_oligo_pdf.py`; `make parse-oligo`.
+      Open: the AFA 2027 review strings still fail `normalize.audit` (pre-existing); the live
+      site does not show Oligo until the seed, payloads and D1 are regenerated and deployed.
+- [x] Live D1 corpus updated by row delta (2026-12-17, ADR-037): `scripts/phase2/d1_delta.py`,
+      runbook `docs/d1-delta-update.md`; 2,634 rows written. Static payloads and web deploy not done.
+- [x] IFABS 2026 affiliations fixed in the canonical DB (2026-12-17): the plain-block
+      fix had not reached `data/conferences.sqlite` (195 IFABS, 75 EFA, 1 SFS authors
+      unaffiliated). Validated full replay from `data/raw/` promoted; Accetturo →
+      Bank of Italy (`ror_03v2nbx43`). 7 ambiguous acronyms documented as review
+      exceptions. Pre-replay file: `data/conferences.before-conftool-replay-2026-12-17.sqlite`.
+      Open: AFA 2027 "California State University - Los Angeles/Northridge" reviews
+      undocumented (pre-existing); SFS 14 empty sessions (S2-07); Supabase not reloaded.
+- [x] ConfTool plain (unnumbered) `paper_organisation` blocks: single-institution
+      papers no longer silently lose affiliations (`extract/conftool.py`); real
+      IFABS session-129 fixture added to `tests/test_conftool_extract.py`. Re-extracted
+      EFA 2026, IFABS 2026 and SFS 2026 (0 unaffiliated author rows, 0 validation
+      errors), replayed the canonical DB while remapping JEL by edition + normalized
+      title, and regenerated export/serving artifacts.
 - [x] Canonical host + SEO cleanup: single canonical origin `https://econwip.eu` (build env, schema, canonicals, sitemap index/children, robots Host/Sitemap, API/email defaults); strict 301 for `www.econwip.eu` / legacy `.com` / HTTP in `worker-entry.ts` (and Next redirects); absolute clean root favicon PNG from `public/icon.png`; explicit `Googlebot-Image` allow in robots.txt; removed remaining old `econWIP.com` title template; Share snapshot PNG is now generated in-browser on a canvas from the edition page data (no `wrapped-card` fetch).
 - [x] Newsletter polish: `/newsletter` conference picker now searches and stores
       conference series (not editions) and shows full conference names (not
@@ -165,51 +192,24 @@ are contract-quality improvements, not missing editions.
       special sessions, paper/poster session pages) via `collect.program`; edition now
       `collected`. Remaining: write an offline extractor for the AFA management pages
       (sessions, chairs, papers, authors, discussants) and move to `extracted`.
-- [x] AEA/ASSA 2027 (`aea-2027`): captured the preliminary program via a new
-      `collect.aea` collector (CSRF-authenticated Ajax listing + 628 archived session
-      pages) and the `extract.aea` offline extractor: 472 sessions, 2,263 papers, 5,449
-      author rows (all with an institution), 2,252 abstracts. Normalized affiliations
-      to ROR (60+ new alias fixes; 7 ambiguous acronyms documented in review), then
-      JEL-classified all 2,263 papers (`pplx-decider-v1.3`, program-JEL hints harvested
-      from poster pages). Export and serving bundle rebuilt.
-- [x] ADR-030: production serving bundle — `serve/` emits PostgreSQL DDL/COPY,
-      pre-computed JSON and static HTML; added `make serve-build` / `serve-check`.
-- [x] Closed all JEL gaps with the Perplexity model: the 17 artefact rows are now
-      `pplx-decider-v1.3`; `classify.inferred` is an offline no-key fallback only.
-- [x] Alias integrity: scoped alias writes block case-variant cross-institution
-      duplicates (PostgreSQL `citext` parity); `paper_jel.csv` added to the export.
+- [x] AEA/ASSA 2027 (`aea-2027`): captured the preliminary program via a new `collect.aea` collector (CSRF-authenticated Ajax listing + 628 archived session pages) and the `extract.aea` offline extractor: 472 sessions, 2,263 papers, 5,449 author rows (all with an institution), 2,252 abstracts. Normalized affiliations to ROR (60+ new alias fixes; 7 ambiguous acronyms documented in review), then JEL-classified all 2,263 papers (`pplx-decider-v1.3`, program-JEL hints harvested from poster pages). Export and serving bundle rebuilt.
+- [x] ADR-030: production serving bundle — `serve/` emits PostgreSQL DDL/COPY, pre-computed JSON and static HTML; added `make serve-build` / `serve-check`.
+- [x] Closed all JEL gaps with the Perplexity model: the 17 artefact rows are now `pplx-decider-v1.3`; `classify.inferred` is an offline no-key fallback only.
+- [x] Alias integrity: scoped alias writes block case-variant cross-institution duplicates (PostgreSQL `citext` parity); `paper_jel.csv` added to the export.
 - [x] Regenerated the export/manifest (8 tables, 72,414 rows).
-- [x] ADR-029: removed the duplicate `nber-si-2026` edition, added a dedicated
-      NBER Summer Institute collector/extractor (52 sessions, 639 papers, one session
-      per sub-conference), replayed the database and regenerated the export.
-- [x] ADR-026: paper ids are now session + normalized title, never paper position.
-      Fixed the CEPR Paris duplicate (63 papers), collapsed CEBRA's legacy duplicate
-      (151 unique papers), corrected the CEBRA minimum, and rebuilt the database from
-      raw with an identical export hash across two replays.
-- [x] Extracted four Stage 2 holdouts from archived sources: EEP (27 sessions, 86
-      papers), SCFICF (6 sessions, 18 papers), SWCFI (9 sessions, 25 papers) and CMRC
-      (4 sessions, 11 papers). Added parsers, minimums and DB persistence.
-- [x] Marked IRMC terminal `gone` (`removed`) with the 2027 call-for-papers page as
-      evidence; the 2026 paper program is no longer on the live site.
-- [x] Revived IRMC 2026 from its archived landscape-A4 programme PDF
-      (`extract/irmc_pdf.py`): 28 sessions, 89 papers (plenaries, parallel A–D,
-      posters, discussants), 0 validation errors; status is `extracted` again.
+- [x] ADR-029: removed the duplicate `nber-si-2026` edition, added a dedicated NBER Summer Institute collector/extractor (52 sessions, 639 papers, one session per sub-conference), replayed the database and regenerated the export.
+- [x] ADR-026: paper ids are now session + normalized title, never paper position. Fixed the CEPR Paris duplicate (63 papers), collapsed CEBRA's legacy duplicate (151 unique papers), corrected the CEBRA minimum, and rebuilt the database from raw with an identical export hash across two replays.
+- [x] Extracted four Stage 2 holdouts from archived sources: EEP (27 sessions, 86 papers), SCFICF (6 sessions, 18 papers), SWCFI (9 sessions, 25 papers) and CMRC (4 sessions, 11 papers). Added parsers, minimums and DB persistence.
+- [x] Marked IRMC terminal `gone` (`removed`) with the 2027 call-for-papers page as evidence; the 2026 paper program is no longer on the live site.
+- [x] Revived IRMC 2026 from its archived landscape-A4 programme PDF (`extract/irmc_pdf.py`): 28 sessions, 89 papers (plenaries, parallel A–D, posters, discussants), 0 validation errors; status is `extracted` again.
 - [x] Added EWFS 2026 from the static timetable (`parse_ewfs`): 6 sessions, 13 papers.
-- [x] Re-extracted SNB-FRB-BIS GRUV 2025 from the archived PDF: 11 papers (was 12).
-      Recorded IRMC 2027 CFP submission deadline `2026-12-11`. ADR-034.
-- [x] Captured RES 2026 from the public Oxford Abstracts GraphQL program: 137
-      sessions, 364 session-paper links, 734 participants and 755 affiliated author
-      rows. Added `extract.oxford_abstracts`, minimum 363 and ADR-028.
-- [x] Refreshed the frozen affiliation-quality and registry baselines for the four new
-      outputs; `eep2026` is no longer a known-missing folder. ADR-027 records the decision.
-- [x] Stage 3 ROR normalization: local snapshot, exact/alias/fuzzy matching,
-      append-only review/supersession, aliases and regression fixtures.
-- [x] ROR audits: 500-pair samples at 98.2% agreement; all identified errors fixed;
-      report in `docs/ror-validation-2026-12-06.md`.
-- [x] Stage 4: approved-only views, indexes, CSV+manifest export, read-only query
-      layer and Streamlit page.
-- [x] Extraction expanded to 47 editions, including 11 new programme-suite editions
-      and the EC2 2025 Lugano replacement.
+- [x] Re-extracted SNB-FRB-BIS GRUV 2025 from the archived PDF: 11 papers (was 12). Recorded IRMC 2027 CFP submission deadline `2026-12-11`. ADR-034.
+- [x] Captured RES 2026 from the public Oxford Abstracts GraphQL program: 137 sessions, 364 session-paper links, 734 participants and 755 affiliated author rows. Added `extract.oxford_abstracts`, minimum 363 and ADR-028.
+- [x] Refreshed the frozen affiliation-quality and registry baselines for the four new outputs; `eep2026` is no longer a known-missing folder. ADR-027 records the decision.
+- [x] Stage 3 ROR normalization: local snapshot, exact/alias/fuzzy matching, append-only review/supersession, aliases and regression fixtures.
+- [x] ROR audits: 500-pair samples at 98.2% agreement; all identified errors fixed; report in `docs/ror-validation-2026-12-06.md`.
+- [x] Stage 4: approved-only views, indexes, CSV+manifest export, read-only query layer and Streamlit page.
+- [x] Extraction expanded to 47 editions, including 11 new programme-suite editions and the EC2 2025 Lugano replacement.
 - [x] Stage 0/1 gates, docs contract, registry checks and frozen baselines updated.
 
 ## Blocked / needs owner input
