@@ -7,7 +7,8 @@ import { PageFooter, PageHeader, SectionHead } from "@/components/ui";
  */
 export type LegalBlock =
   | { kind: "p"; lead?: string; body: React.ReactNode }
-  | { kind: "ul"; items: string[] };
+  | { kind: "ul"; items: string[] }
+  | { kind: "node"; node: React.ReactNode };
 
 export type LegalSection = { title: string; blocks: LegalBlock[] };
 
@@ -50,7 +51,9 @@ function LegalBlocks({ blocks }: { blocks: LegalBlock[] }) {
   return (
     <>
       {blocks.map((block, index) =>
-        block.kind === "ul" ? (
+        block.kind === "node" ? (
+          <div key={index}>{block.node}</div>
+        ) : block.kind === "ul" ? (
           <ul key={index} className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted">
             {block.items.map((item) => (
               <li key={item}>{item}</li>

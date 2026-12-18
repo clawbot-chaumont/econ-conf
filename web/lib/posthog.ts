@@ -20,3 +20,6 @@ export function captureClientException(error: unknown, properties?: Record<strin
 
 /** Window event dispatched once posthog-js has loaded (see PostHogInit `loaded`). */
 export const POSTHOG_LOADED_EVENT = "econwip:posthog-loaded";
+
+/** Window event dispatched after the audience-measurement choice changes, so every control stays in sync. */
+export const AUDIENCE_CHANGED_EVENT = "econwip:audience-changed";
