@@ -36,25 +36,22 @@ export function Footer() {
             >
               Submit a conference <span aria-hidden>→</span>
             </Link>
-            <nav aria-label="Footer" className="flex flex-col gap-y-2 sm:items-end">
-              <div className="flex flex-wrap items-center gap-x-2">
-                <Link prefetch={false} href="/methodology/" className="hover:text-navy">
-                  Methodology
-                </Link>
-                <span aria-hidden className="text-stone-400">·</span>
-                <Link prefetch={false} href="/newsletter/" className="hover:text-navy">
-                  Newsletter
-                </Link>
-              </div>
-              <div className="flex flex-wrap items-center gap-x-2">
-                <Link prefetch={false} href="/mentions-legales/" className="hover:text-navy">
-                  Legal notice
-                </Link>
-                <span aria-hidden className="text-stone-400">·</span>
-                <Link prefetch={false} href="/politique-de-confidentialite/" className="hover:text-navy">
-                  Privacy policy
-                </Link>
-              </div>
+            <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-2 gap-y-2 sm:justify-end">
+              <Link prefetch={false} href="/methodology/" className="hover:text-navy">
+                Methodology
+              </Link>
+              <span aria-hidden className="text-stone-400">·</span>
+              <Link prefetch={false} href="/newsletter/" className="hover:text-navy">
+                Newsletter
+              </Link>
+              <span aria-hidden className="text-stone-400">·</span>
+              <Link prefetch={false} href="/mentions-legales/" className="hover:text-navy">
+                Legal notice
+              </Link>
+              <span aria-hidden className="text-stone-400">·</span>
+              <Link prefetch={false} href="/politique-de-confidentialite/" className="hover:text-navy">
+                Privacy policy
+              </Link>
             </nav>
           </div>
         </div>
