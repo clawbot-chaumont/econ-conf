@@ -9,16 +9,43 @@ import { type ReactNode, useEffect } from "react";
 const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY ?? "phc_wczZKdebw8PS6Zm5k7esorQsK7mduz3eXZWj7eJPccfe";
 const POSTHOG_HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://eu.i.posthog.com";
 
+// Audience measurement runs without a consent banner under the CNIL exemption
+// (statistics limited to page views). The configuration below must stay that
+// narrow: page views only, no person profiles, no replay, heatmaps, flags,
+// surveys or other modules, and a cookie that lives 7 days at most.
+// `ip` is intentionally absent: the option is deprecated and has no effect; IP
+// data is discarded by the PostHog project setting "Discard IP data".
 const options = {
   api_host: POSTHOG_HOST,
   // Links from PostHog's UI point at the EU UI.
   ui_host: "https://eu.posthog.com",
   defaults: "2026-08-30",
-  // Only identified users get person profiles (anonymous visits stay event-only).
-  person_profiles: "identified_only",
-  capture_exceptions: true,
+  // Page views only.
   capture_pageview: "history_change",
-  capture_pageleave: true,
+  autocapture: false,
+  capture_pageleave: false,
+  capture_exceptions: false,
+  capture_dead_clicks: false,
+  capture_performance: false,
+  capture_heatmaps: false,
+  disable_scroll_properties: true,
+  // No person profiles, anywhere (no identify() call exists in the app).
+  person_profiles: "never",
+  // No session replay.
+  disable_session_recording: true,
+  // No feature flags, surveys, product tours, experiments or toolbar metrics.
+  advanced_disable_decide: true,
+  advanced_disable_feature_flags: true,
+  advanced_disable_feature_flags_on_first_load: true,
+  advanced_disable_toolbar_metrics: true,
+  disable_surveys: true,
+  disable_product_tours: true,
+  disable_web_experiments: true,
+  disable_external_dependency_loading: true,
+  // A single measurement cookie, 7 days at most, never shared across subdomains.
+  persistence: "cookie",
+  cookie_expiration: 7,
+  cross_subdomain_cookie: false,
 } as const;
 
 // Expose the client singleton for the existing captureClientException helper
