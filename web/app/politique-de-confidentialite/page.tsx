@@ -141,7 +141,7 @@ const SECTIONS: LegalSection[] = [
       { kind: "sub", title: "Google Search Console" },
       {
         kind: "p",
-        body: "The website is registered in Google Search Console, which gives the publisher aggregated statistics on how the website appears in Google search (queries, impressions and clicks). It does not provide information about individual visitors. Google's own processing is described in its Privacy Policy.",
+        body: "The website is registered in Google Search Console, which gives the publisher aggregated statistics on how the website appears in Google search (queries, impressions and clicks). It does not provide information about individual visitors. Google's own processing is described in Google's Privacy Policy.",
       },
     ],
   },
