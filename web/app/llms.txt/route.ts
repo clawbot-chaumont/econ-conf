@@ -23,8 +23,8 @@ export function GET() {
 - Conference pages: \`${base}/conferences/{series-slug}/{year}/\` (e.g. \`${base}/conferences/aea/2026/\`).
 - Institution pages: \`${base}/institution/{slug}/\`.
 - JEL pages: \`${base}/jel/{code}/\` (e.g. \`${base}/jel/G/\`).
-- Author pages: \`${base}/author/{slug}/\` — raw name occurrences (not merged identities); all are \`noindex\` and excluded from sitemaps.
-- Machine-readable sitemaps: ${base}/sitemap.xml (root-level children: ${base}/sitemap-static.xml, ${base}/sitemap-series.xml, ${base}/sitemap-editions.xml, ${base}/sitemap-institutions.xml, ${base}/sitemap-jel.xml, ${base}/sitemap-deadlines.xml).
+- Author pages: \`${base}/author/{slug}/\` — raw name occurrences (not merged identities); indexable and listed in ${base}/sitemap-authors.xml.
+- Machine-readable sitemaps: ${base}/sitemap.xml (root-level children: ${base}/sitemap-static.xml, ${base}/sitemap-series.xml, ${base}/sitemap-editions.xml, ${base}/sitemap-institutions.xml, ${base}/sitemap-jel.xml, ${base}/sitemap-deadlines.xml, ${base}/sitemap-authors.xml).
 `;
   return new Response(body, {
     headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, s-maxage=86400" },

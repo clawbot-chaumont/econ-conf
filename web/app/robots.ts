@@ -7,28 +7,18 @@ import { siteUrl } from "@/lib/urls";
  * Entity pages (conferences, institutions, JEL) are the programmatic-SEO surface and
  * are open to every crawler, including AI/LLM agents, so they can rank and be cited.
  *
- * Disallowed, because they render unbounded query-driven views or an unbounded
- * set of origin-rendered pages:
+ * Disallowed, because they render unbounded query-driven views or non-page
+ * endpoints:
  *   /search, /api/          — interactive, query-driven.
- *   /author/                — occurrence-level raw-name author pages. There are
- *                             ~24k of them, none are in the sitemap, and thin
- *                             stubs are already `noindex` (ADR-024). They are the
- *                             cheapest way for a crawler to mint thousands of
- *                             distinct cold origin renders (`resolve_author_slug`
- *                             + `get_author_appearances`), which is what pins the
- *                             single-vCPU Supabase origin during a crawl burst.
- *                             Disallowing keeps them reachable by users and
- *                             in-app links (robots only governs crawlers) while
- *                             removing the unbounded crawl fan-out. Users still
- *                             reach them via site search; the pages stay live.
  *
- * Filter/pagination variants (e.g. `/conferences?jel=E31`) are NOT disallowed
- * wholesale here: they carry a page-level canonical pointing at the clean page
- * and render `noindex` where appropriate, so crawlers discover and consolidate
- * them instead of losing the links. A blanket `*?*` disallow also blocked the
- * cacheable `/api/papers?...` loader and every legitimate query surface.
+ * Author pages (`/author/<slug>/`) are crawlable and indexable (ADR-040).
+ *
+ * Filter/sort variants (e.g. `/jel/J?conference=…`) are NOT disallowed wholesale:
+ * a `*?*` disallow would also block the cacheable `/api/papers?...` loader and
+ * would hide the `noindex` directive from crawlers. Those pages instead render
+ * `noindex, follow` with a canonical to the clean URL (see `entityRobots`).
  */
-const DISALLOW = ["/search", "/api/", "/author/"];
+const DISALLOW = ["/search", "/api/"];
 
 const AI_AND_SEARCH_CRAWLERS = [
   "GPTBot",

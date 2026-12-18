@@ -1208,3 +1208,33 @@ displayed.
 **Consequences.** The mirror is only right if every live write goes through the tool; `apply`
 checks the rows it changes, and `pull` resyncs everything. The migration writes about 73k rows,
 so it needs its own day of the 100k write budget.
+
+## ADR-040 — Author pages are indexable; query-string variants are noindex
+
+**Status:** accepted (2026-12-18) **[owner]**
+
+**Context.** ADR-024 and ADR-032 made every `/author/<raw-name>` page `noindex` and
+disallowed `/author/` in `robots.txt`. The owner now wants author pages indexed, and wants
+only complex query-string URLs (for example `/jel/J?conference=rcea-2026`) kept out of the
+index. Those query variants were `index, follow` with a canonical to the clean page.
+
+**Decision.**
+- Author pages render `index, follow` with a self-canonical to `/author/<slug>/`. Their
+  `noindex` and the Person-schema exclusion comments are removed. The `/author/` disallow
+  is removed from `web/app/robots.ts`; the `/search` and `/api/` disallows remain.
+- Author pages are listed in a dedicated `/sitemap-authors.xml` child (`authors` in
+  `SITEMAP_IDS`). Slugs are re-derived at sitemap time from the static `all_authors` table
+  with the seed's `assignSlugs` call, so no payload rebuild is needed.
+- Query-string variants on JEL and institution pages render `noindex, follow` through
+  `entityRobots()` in `web/lib/seo.ts`, while the canonical still points to the clean URL.
+  No `*?*` disallow is added to robots.txt, so crawlers can still see the directive.
+- The thin-content thresholds in ADR-033 are unchanged (institutions below 3 papers and
+  fewer than 2 editions; JEL below 5 papers; programme editions below 5 papers).
+
+**Consequences.**
+- `ADR-024`'s author-noindex rule and `ADR-032`'s "authors never indexed" rule are
+  superseded for author pages. Their other rules still apply.
+- Roughly 24k author URLs join the sitemap index. Their load on the origin should be watched
+  after deploy (see the crawl-burst note in the former robots.ts comment).
+- Static series and edition pages do not read `searchParams`, so their query variants still
+  rely on the canonical tag only. Making them noindex needs a route-level change.

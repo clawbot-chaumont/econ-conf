@@ -31,7 +31,7 @@ import { getInstitutionSlugIndexOf, buildProgrammeSlugs } from "@/lib/entitySlug
 import { JsonLd, graph } from "@/components/JsonLd";
 import { InlineNewsletterBox } from "@/components/InlineNewsletterBox";
 import { ALERTS_ENABLED } from "@/lib/features";
-import { breadcrumbList, dataset, isJelIndexable, itemList, jelDefinedTerm } from "@/lib/seo";
+import { breadcrumbList, dataset, entityRobots, isJelIndexable, itemList, jelDefinedTerm } from "@/lib/seo";
 import { institutionShortLabel } from "@/lib/institution";
 import { PAPERS_PAGE_SIZE } from "@/lib/paperScope";
 
@@ -48,10 +48,13 @@ type SearchParams = {
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<SearchParams>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const sp = await searchParams;
   const row = await resolveJelSlug(slug);
   if (!row) return { title: "Topic not found", robots: { index: false } };
 
@@ -101,7 +104,8 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url },
-    robots: isJelIndexable(papers) ? { index: true, follow: true } : { index: false, follow: true },
+    // Query variants such as `?conference=…` are noindex, follow (ADR-040).
+    robots: entityRobots(isJelIndexable(papers), sp),
     openGraph: {
       type: "article",
       title,

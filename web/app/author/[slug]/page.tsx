@@ -53,10 +53,9 @@ export async function generateMetadata({
   if (!resolved) return { title: "Author not found", robots: { index: false } };
   const { name, slug: canonicalSlug, rows } = resolved;
 
-  // Author pages are occurrence-level raw-name strings, not merged identities
-  // (ADR-024) and are disallowed in robots.ts, so they are never indexed. Keep
-  // `follow` so in-app links from them remain useful to any crawler that does
-  // land here. Canonical is the single readable slug URL.
+  // Author pages are indexable (ADR-040). They are occurrence-level raw-name
+  // strings, not merged identities (ADR-024), so each one describes the papers
+  // under that name only. Canonical is the single readable slug URL.
   const editions = new Set(rows.map((row) => row.edition_id)).size;
   const affiliation = topAffiliation(rows);
   const shortAffiliation = affiliation ? institutionShortLabel(affiliation) : null;
@@ -76,7 +75,7 @@ export async function generateMetadata({
       : `${name} — conference papers and topics`,
     description,
     alternates: { canonical: url },
-    robots: { index: false, follow: true },
+    robots: { index: true, follow: true },
     openGraph: {
       type: "profile",
       title: `${name} — conference papers`,
@@ -137,8 +136,7 @@ export default async function AuthorPage({
     total: rows.length,
   }));
 
-  // Author pages are always noindex (robots.ts / this route's metadata), so no
-  // Person JSON-LD is emitted — it would contradict the noindex directive.
+  // No Person JSON-LD: author pages are raw-name occurrences, not merged persons (ADR-024).
 
   return (
     <div className="space-y-10">

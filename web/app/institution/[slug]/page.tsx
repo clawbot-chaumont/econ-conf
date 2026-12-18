@@ -31,7 +31,7 @@ import { ALERTS_ENABLED } from "@/lib/features";
 import { InlineNewsletterBox } from "@/components/InlineNewsletterBox";
 import { canonicalUrl, conferenceEditionPath, institutionPath, siteUrl } from "@/lib/urls";
 import { JsonLd, graph } from "@/components/JsonLd";
-import { breadcrumbList, institutionOrganization, isInstitutionIndexable, itemList, trimWords } from "@/lib/seo";
+import { breadcrumbList, entityRobots, institutionOrganization, isInstitutionIndexable, itemList, trimWords } from "@/lib/seo";
 
 export const revalidate = 600;
 
@@ -60,10 +60,13 @@ function letterShares(profile: JelProfileRow[], papersTotal: number, classified:
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<SearchParams>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const sp = await searchParams;
   const entry = await resolveInstitutionSlug(slug);
   if (!entry) return { title: "Institution not found", robots: { index: false } };
   const page = await getInstitutionPage(entry.id);
@@ -89,10 +92,9 @@ export async function generateMetadata({
     description,
     alternates: { canonical: url },
     // Thin-content guard: sparse institutions (<3 papers and <2 editions) stay
-    // crawlable but are kept out of the index (consultant §2).
-    robots: isInstitutionIndexable(inst.papers, inst.editions)
-      ? { index: true, follow: true }
-      : { index: false, follow: true },
+    // crawlable but are kept out of the index (consultant §2). Filter variants
+    // (`?jel=`, `?q=` …) are always noindex (ADR-040).
+    robots: entityRobots(isInstitutionIndexable(inst.papers, inst.editions), sp),
     openGraph: {
       type: "profile",
       title,

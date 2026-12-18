@@ -219,7 +219,6 @@ export const INDEX_THRESHOLDS = {
   institutionEditions: 2,
   jelPapers: 5,
   conferencePapers: 5,
-  authorAppearances: 3,
 } as const;
 
 export function isInstitutionIndexable(papers: number, editions: number): boolean {
@@ -263,11 +262,25 @@ export function isEditionIndexable(input: EditionSubstance): boolean {
   return true;
 }
 
+/** True when the request carries at least one non-empty query parameter. */
+export function hasQueryParams(
+  searchParams?: Record<string, string | string[] | undefined> | null,
+): boolean {
+  if (!searchParams) return false;
+  return Object.values(searchParams).some((value) =>
+    Array.isArray(value) ? value.some(Boolean) : Boolean(value),
+  );
+}
+
 /**
- * Author pages are occurrence-level raw-name strings (ADR-024), so only those
- * with enough depth (>= 3 appearances) are indexed; thinner stubs stay crawlable
- * but out of the index to avoid thin-content dilution.
+ * robots meta for an entity page (ADR-040). Filter/sort variants such as
+ * `/jel/J?conference=…` are `noindex, follow`: the canonical already points at the
+ * clean URL, and the variant should not compete with it in the index. Everything
+ * else follows the page's own indexability rule.
  */
-export function isAuthorIndexable(appearances: number): boolean {
-  return appearances >= INDEX_THRESHOLDS.authorAppearances;
+export function entityRobots(
+  indexable: boolean,
+  searchParams?: Record<string, string | string[] | undefined> | null,
+): { index: boolean; follow: true } {
+  return { index: indexable && !hasQueryParams(searchParams), follow: true };
 }

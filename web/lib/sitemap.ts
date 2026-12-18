@@ -13,7 +13,9 @@ import {
   isInstitutionIndexable,
   isJelIndexable,
 } from "@/lib/seo";
-import { canonicalUrl, conferenceEditionPath, institutionPath } from "@/lib/urls";
+import { getTable } from "@/lib/payloads";
+import { assignSlugs, authorSlug, shortHash } from "@/lib/slug";
+import { authorPath, canonicalUrl, conferenceEditionPath, institutionPath } from "@/lib/urls";
 import {
   maxLastmod,
   normalizeLastmod,
@@ -34,11 +36,11 @@ import {
  *   /sitemap-institutions.xml  indexable `/institution/<slug>/` pages
  *   /sitemap-jel.xml           indexable `/jel/<code-slug>/` research hubs
  *   /sitemap-deadlines.xml     `/deadlines/<code-slug>/` field hubs
+ *   /sitemap-authors.xml       `/author/<slug>/` author pages (ADR-040)
  *
  * Every URL is canonical (trailing slash, primary https://econwip.eu origin),
  * 200-OK and self-canonical; pages excluded here carry `noindex` or are
- * utility/query views. Authors are intentionally absent: all `/author/` pages
- * are noindex and disallowed in robots.txt (ADR-024).
+ * utility/query views.
  */
 export const SITEMAP_IDS = [
   "static",
@@ -47,6 +49,7 @@ export const SITEMAP_IDS = [
   "institutions",
   "jel",
   "deadlines",
+  "authors",
 ] as const;
 export type SitemapId = (typeof SITEMAP_IDS)[number];
 
@@ -72,6 +75,31 @@ function withLastmod(loc: string, value: string | null): SitemapEntry {
 
 function sortByLoc(entries: SitemapEntry[]): SitemapEntry[] {
   return entries.sort((a, b) => a.loc.localeCompare(b.loc));
+}
+
+/**
+ * Author page URLs (ADR-040). The static `all_authors` table holds every raw name
+ * with its appearance count. Slugs are re-derived with the same collision-aware
+ * `assignSlugs` call the seed uses (`web/scripts/d1_make_seed.py`), so each URL
+ * matches the slug its author page resolves to. Empty slugs are skipped.
+ */
+async function getAuthorSitemapEntries(): Promise<SitemapEntry[]> {
+  const rows =
+    (await getTable<{ author_name_raw: string; appearances: number }[]>("all_authors")) ?? [];
+  const named = rows.filter((row) => row.author_name_raw && row.author_name_raw.trim());
+  const slugs = assignSlugs(
+    named.map((row) => ({
+      key: row.author_name_raw,
+      base: authorSlug(row.author_name_raw),
+      weight: Number(row.appearances) || 0,
+    })),
+    (raw) => shortHash(raw.toLowerCase().trim()),
+  );
+  const unique = new Set<string>();
+  for (const slug of slugs.values()) {
+    if (slug) unique.add(slug);
+  }
+  return sortByLoc([...unique].map((slug) => ({ loc: canonicalUrl(authorPath(slug)) })));
 }
 
 async function getSitemapEntriesUncached(id: SitemapId): Promise<SitemapEntry[]> {
@@ -146,6 +174,10 @@ async function getSitemapEntriesUncached(id: SitemapId): Promise<SitemapEntry[]>
     );
   }
 
+  if (id === "authors") {
+    return getAuthorSitemapEntries();
+  }
+
   // deadlines — level-1 and level-2 JEL deadline hubs. These are the same slugs
   // the page resolves/self-canonicalises to and never redirect away.
   const jelSlugs = await getJelSlugIndex();
@@ -170,7 +202,7 @@ export async function getSitemapEntries(id: SitemapId): Promise<SitemapEntry[]> 
 export function parseSitemapSegment(
   segment: string,
 ): { id: SitemapId; chunk: number | null } | null {
-  const match = /^(static|series|editions|institutions|jel|deadlines)(?:-(\d+))?$/.exec(segment);
+  const match = /^(static|series|editions|institutions|jel|deadlines|authors)(?:-(\d+))?$/.exec(segment);
   if (!match) return null;
   const chunk = match[2] ? Number.parseInt(match[2], 10) : null;
   if (chunk !== null && chunk < 1) return null;
