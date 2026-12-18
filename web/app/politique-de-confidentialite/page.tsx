@@ -60,7 +60,7 @@ const SECTIONS: LegalSection[] = [
       {
         kind: "p",
         lead: "Retention period.",
-        body: "For as long as the information remains published by its source, unless an erasure request or an accepted objection applies.",
+        body: "The data is kept unless a removal request is received, in which case the request is applied.",
       },
       {
         kind: "p",
