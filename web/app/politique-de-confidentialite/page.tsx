@@ -75,6 +75,41 @@ const SECTIONS: LegalSection[] = [
     ],
   },
   {
+    title: "Newsletter and deadline alerts",
+    blocks: [
+      {
+        kind: "p",
+        lead: "Data processed.",
+        body: "Your email address; the conferences, JEL fields and institutions you choose to follow; the dates of your sign-up, confirmation and unsubscription; a record of the alert emails sent to you; and, at sign-up, your IP address, used for anti-abuse checks.",
+      },
+      {
+        kind: "p",
+        lead: "Purpose.",
+        body: "Sending the alerts and deadline reminders you subscribed to.",
+      },
+      {
+        kind: "p",
+        lead: "Legal basis.",
+        body: "Your consent, given when you confirm your subscription through the confirmation email (Article 6(1)(a) of the GDPR). You can withdraw it at any time with the unsubscribe link in each email.",
+      },
+      {
+        kind: "p",
+        lead: "Retention period.",
+        body: "Until you unsubscribe or request deletion. After you unsubscribe, your record is kept only with the status “unsubscribed”, so that you are not emailed again; it is deleted on request.",
+      },
+      {
+        kind: "p",
+        lead: "Recipients.",
+        body: "Supabase stores the subscriber database. Resend sends the emails; Resend is certified under the EU-US Data Privacy Framework. Cloudflare Turnstile checks sign-ups for automated abuse. Transfers outside the European Union that this involves are covered by the processors' contractual safeguards.",
+      },
+      {
+        kind: "p",
+        lead: "Objection and erasure.",
+        body: "Use the unsubscribe link in any email, or write to econWIP@antoinebaena.com.",
+      },
+    ],
+  },
+  {
     title: "Audience measurement",
     blocks: [
       { kind: "sub", title: "Cloudflare (cookieless)" },
@@ -102,6 +137,11 @@ const SECTIONS: LegalSection[] = [
         kind: "p",
         lead: "Processor and hosting.",
         body: "PostHog acts as the publisher's processor. The data is hosted in the European Union (PostHog Cloud EU).",
+      },
+      { kind: "sub", title: "Google Search Console" },
+      {
+        kind: "p",
+        body: "The website is registered in Google Search Console, which gives the publisher aggregated statistics on how the website appears in Google search (queries, impressions and clicks). It does not provide information about individual visitors. Google's own processing is described in its Privacy Policy.",
       },
     ],
   },

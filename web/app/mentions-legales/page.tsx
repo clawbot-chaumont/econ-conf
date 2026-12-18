@@ -89,7 +89,7 @@ const SECTIONS: LegalSection[] = [
       },
       {
         kind: "p",
-        body: "Data is processed in accordance with Regulation (EU) 2016/679 (GDPR) and French Law No. 78-17 of 6 January 1978, as amended. The website processes two categories of data: public information about authors and their publications, aggregated from academic conference websites, and browsing data for audience measurement.",
+        body: "Data is processed in accordance with Regulation (EU) 2016/679 (GDPR) and French Law No. 78-17 of 6 January 1978, as amended. The website processes three categories of data: public information about authors and their publications, aggregated from academic conference websites; browsing data for audience measurement; and, for subscribers to alerts and the newsletter, their email address and preferences.",
       },
       {
         kind: "p",
