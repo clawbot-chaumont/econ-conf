@@ -41,31 +41,30 @@ export CLOUDFLARE_API_TOKEN=...          # wrangler login is not needed when thi
 
 .venv/bin/python web/scripts/d1_make_seed.py
 .venv/bin/python scripts/phase2/build_slim_v2.py
-.venv/bin/python scripts/phase2/d1_delta.py pull       # reads live tables (read-only)
-.venv/bin/python scripts/phase2/d1_delta.py delta      # writes data/d1-delta/delta/part_*.sql
-.venv/bin/python scripts/phase2/d1_delta.py rehearse   # replays the parts on a local copy
-.venv/bin/python scripts/phase2/d1_delta.py apply      # remote writes, drift-checked, resumable
-.venv/bin/python scripts/phase2/d1_delta.py verify     # re-reads live and compares
+.venv/bin/python scripts/phase2/d1_delta.py delta      # slim build vs mirror, no D1 reads
+.venv/bin/python scripts/phase2/d1_delta.py rehearse   # replays the parts on a copy of the mirror
+.venv/bin/python scripts/phase2/d1_delta.py apply      # checks the affected rows, then writes
+.venv/bin/python scripts/phase2/d1_delta.py verify     # re-reads those rows, updates the mirror
 ```
 
-1. **pull** snapshots `paper_search`, the three sort tables and `paper_listing_totals`
-   into `data/d1-delta/live/`. Paged `SELECT`s are used because `wrangler d1 export`
-   refuses databases with FTS5 tables.
-2. **delta** compares the snapshot with the slim build and writes SQL parts in the order
-   FTS deletes → deletes → updates → inserts → FTS inserts. `summary.json` gives the
-   statement and estimated-write counts. A warning is printed above 90,000 writes; split
-   the parts across days in that case.
-3. **rehearse** rebuilds the live state locally from the snapshot, applies the parts and
-   compares the result with the slim build (paper content, sort tables, totals, FTS
-   matches). It must print `rehearsal matches the slim build` before any `apply`.
-4. **apply** first pulls `paper_search` again and stops if live has changed since `pull`
-   (drift). It then runs the parts one at a time and records each finished part in
-   `applied.json`. Rerunning skips completed parts. Never rerun a part by hand: FTS
-   `'delete'` commands are not idempotent.
-5. **verify** re-reads live `paper_search` and checks the content and the id mapping.
+Then change `DATA_VERSION` in `web/cloudflare.config.ts` and deploy the web Worker (with
+regenerated static payloads if needed). Without this, cached pages stay up to seven days old.
 
-Rerunning the whole sequence on an unchanged database must produce an empty delta.
-That is the cheapest regression test for the tool.
+The mirror is `data/d1-delta/mirror.sqlite`, a local copy of the live tables.
+
+- **First time:** `d1_delta.py init-mirror` copies `rehearsal.sqlite`, the expected state after
+  the last update. It reads nothing from D1.
+- **`delta`** writes SQL parts in the order FTS deletes → deletes → updates → inserts → FTS
+  inserts. A corrected title or author name deletes the old FTS text and inserts the new one.
+  It warns above 90,000 writes; split the parts across days in that case.
+- **`rehearse`** must print `rehearsal matches the slim build` before `apply` will run.
+- **`apply`** stops if a row it is about to change differs from the mirror. Rerunning skips
+  finished parts. Never rerun a part by hand: FTS `'delete'` commands are not idempotent.
+- **`verify`** must pass before the next `delta`.
+- **Schema change:** `d1_delta.py migrate web/migrations/corpus-v2/<file>.sql` applies it to
+  live and to the mirror.
+- **Mirror in doubt** (manual edit, failed run): `d1_delta.py pull` rebuilds it, paged by key.
+  It reads each row once (about 170k reads).
 
 ## Rules the tool relies on
 
@@ -81,11 +80,9 @@ That is the cheapest regression test for the tool.
 
 ## Limits (the tool stops or does not cover these)
 
-- A change to `search_text` makes `delta` exit with an error. Such a change needs a
-  matching FTS delete (old text) plus insert (new text) for the same id. Add that before
-  using the tool for title or author-name corrections.
-- Only `paper_search`, `paper_edition_sort`, `paper_jel_sort`, `paper_institution_sort`
-  and `paper_listing_totals` are diffed. Anything else in the slim build is not updated.
+- The drift check covers only the rows a delta changes; `pull` checks everything.
+- Only `paper_search`, `paper_edition_sort`, `paper_jel_sort`, `paper_institution_sort`,
+  `paper_filter_sort` and `paper_listing_totals` are diffed. Anything else in the slim build is not updated.
 - The slim builder and the seed script write to fixed `/tmp` paths
   (`/tmp/slim-v2.sqlite`). This is a project convention; the delta tool reads that path
   by default (`--slim` overrides it).

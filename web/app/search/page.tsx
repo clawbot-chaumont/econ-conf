@@ -10,6 +10,7 @@ import { authorPath, conferenceEditionPath, institutionPath } from "@/lib/urls";
 import type { PaperSearchRow, SearchEntity } from "@/lib/types";
 import { PaperList, type ActiveFilter } from "@/components/PaperList";
 import { PAPERS_PAGE_SIZE } from "@/lib/paperScope";
+import { shouldQueryPapers } from "@/lib/searchQuery";
 import { Button, Chip, PageFooter, SectionHead, Sheet, inputClass } from "@/components/ui";
 import { InlineNewsletterBox } from "@/components/InlineNewsletterBox";
 import { ALERTS_ENABLED } from "@/lib/features";
@@ -34,7 +35,7 @@ async function searchPapers(
   offset: number,
   limit: number,
 ): Promise<PaperSearchRow[]> {
-  const { data } = await repository().rpc<PaperSearchRow[]>("search_papers", {
+  const { data, error } = await repository().rpc<PaperSearchRow[]>("search_papers", {
     p_q: q,
     p_year: year,
     p_jel_codes: jelCodes && jelCodes.length ? jelCodes : null,
@@ -43,6 +44,8 @@ async function searchPapers(
     p_limit: limit,
     p_offset: offset,
   });
+  // A failed query must not render (and be cached) as "no results".
+  if (error) throw new Error(`search_papers failed (${error.code ?? "no code"}): ${error.message}`);
   return data ?? [];
 }
 
@@ -139,15 +142,17 @@ export default async function SearchPage({
   })();
 
   const papersPromise = institutionPromise.then((resolved) =>
-    searchPapers(
-      q,
-      year && Number.isFinite(year) ? year : null,
-      edition,
-      jelCodes && jelCodes.length ? jelCodes : null,
-      resolved.id,
-      offset,
-      PAGE_SIZE,
-    ),
+    shouldQueryPapers({ q, year, edition, jelCodes, institutionId: resolved.id, requestedInstitution })
+      ? searchPapers(
+          q,
+          year && Number.isFinite(year) ? year : null,
+          edition,
+          jelCodes && jelCodes.length ? jelCodes : null,
+          resolved.id,
+          offset,
+          PAGE_SIZE,
+        )
+      : Promise.resolve([] as PaperSearchRow[]),
   );
 
   const [papers, yearsResult, entitiesRaw, editionResult, resolvedInstitution, descriptions, editions, seriesSlugs] =

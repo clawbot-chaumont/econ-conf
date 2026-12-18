@@ -1,12 +1,12 @@
 /**
- * econ-conf-api Worker — replaces the 7 Supabase Edge Functions (Deno):
- *   subscribe-alert, alerts-preferences, manage-alert, send-deadline-reminders,
+ * econ-conf-api Worker — replaces Supabase Edge Functions (Deno):
+ *   subscribe-alert, alerts-preferences, manage-alert,
  *   submit-correction, og-image, wrapped-card.
  *
  * Bindings:
  *   DB_ALERTS  D1 — subscribers / alert_logs / correction_requests / rate_limits
  *                  (strictly isolated from the corpus publish pipeline)
- *   DB_CORPUS  D1 — read-only serving corpus (for OG/Wrapped/reminder signals)
+ *   DB_CORPUS  D1 — read-only serving corpus (for OG/Wrapped cards)
  * Secrets: RESEND_API_KEY, EMAIL_FROM, ADMIN_EMAIL, TURNSTILE_SECRET, CRON_SECRET
  */
 import { ImageResponse } from "workers-og";
@@ -26,15 +26,12 @@ import {
 } from "../../../shared/newsletter";
 import {
   bumpRateLimit,
-  claimAlertLog,
-  deleteAlertLogs,
   findSubscriberByAnyToken,
   findSubscriberByEmail,
   findSubscriberByManageToken,
   findSubscriberByToken,
   insertCorrectionRequest,
   insertSubscriber,
-  listConfirmedSubscribers,
   updateSubscriber,
 } from "./supabaseAlerts";
 
@@ -125,20 +122,6 @@ function maskEmail(email: string): string {
 }
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TOKEN_RE = /^[A-Za-z0-9_-]{8,256}$/;
-function parseList(value: unknown): string[] {
-  if (Array.isArray(value)) return value.filter((v): v is string => typeof v === "string");
-  if (typeof value === "string" && value.trim()) {
-    try {
-      const parsed = JSON.parse(value);
-      if (Array.isArray(parsed)) return parsed.filter((v): v is string => typeof v === "string");
-    } catch { /* ignore */ }
-    if (value.startsWith("{")) {
-      // Postgres array literal fallback e.g. {J,A}
-      return value.replace(/^\{|\}$/g, "").split(",").map((s) => s.replace(/^"|"$/g, "")).filter(Boolean);
-    }
-  }
-  return [];
-}
 function letterList(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
   return [...new Set(value.filter((v): v is string => typeof v === "string").map((v) => v.trim().toUpperCase()).filter((v) => /^[A-Z]$/.test(v)))];
@@ -175,23 +158,6 @@ async function sendEmail(env: Env, email: Email): Promise<void> {
     body: JSON.stringify({ from, reply_to: env.ADMIN_EMAIL ?? undefined, ...email }),
   });
   if (!res.ok) throw new Error(`Resend error ${res.status}: ${await res.text()}`);
-}
-async function sendEmailBatch(env: Env, emails: Email[]): Promise<void> {
-  if (devEmailMode(env)) { for (const e of emails) logEmail(e); return; }
-  const key = env.RESEND_API_KEY;
-  const from = env.EMAIL_FROM;
-  if (!key || !from) {
-    throw new Error("RESEND_API_KEY and EMAIL_FROM are not configured");
-  }
-  for (let i = 0; i < emails.length; i += 100) {
-    const chunk = emails.slice(i, i + 100);
-    const res = await fetch("https://api.resend.com/emails/batch", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify(chunk.map((e) => ({ from, ...e }))),
-    });
-    if (!res.ok) throw new Error(`Resend batch error ${res.status}: ${await res.text()}`);
-  }
 }
 async function verifyTurnstile(env: Env, token: string | undefined, ip?: string): Promise<boolean> {
   const secret = env.TURNSTILE_SECRET;
@@ -556,96 +522,6 @@ async function submitCorrection(env: Env, req: Request): Promise<Response> {
   return json(env, { ok: true, id }, 200, origin);
 }
 
-// ── deadline reminders (HTTP + cron scheduled) ──────────────────────────────
-async function deadlineReminders(env: Env, req: Request): Promise<Response> {
-  const origin = req.headers.get("Origin");
-  if (req.method !== "POST") return json(env, { error: "method_not_allowed" }, 405, origin);
-  const secret = env.CRON_SECRET;
-  const header = req.headers.get("x-cron-secret") ?? req.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
-  if (!secret || header !== secret) return json(env, { error: "unauthorized" }, 401, origin);
-  const result = await runDeadlineReminders(env);
-  return json(env, result, result.error ? 500 : 200, origin);
-}
-
-async function runDeadlineReminders(env: Env): Promise<Record<string, any>> {
-  const target = new Date(Date.now() + 14 * 86_400_000).toISOString().slice(0, 10);
-  const { results: editions } = await env.DB_CORPUS.prepare(
-    "SELECT edition_id, series_id, year, city, country, cfp_deadline, start_date FROM edition WHERE cfp_deadline = ? AND status <> 'gone'",
-  ).bind(target).all<Record<string, any>>();
-  const subscribers = await listConfirmedSubscribers(env);
-  if (!editions?.length || !subscribers?.length) return { ok: true, target, editions: editions?.length ?? 0, sent: 0 };
-  const { results: seriesRows } = await env.DB_CORPUS.prepare("SELECT series_id, name, short_name FROM series").all<Record<string, any>>();
-  const seriesMap = new Map((seriesRows ?? []).map((s) => [s.series_id, s]));
-  let signals: any[] = [];
-  try {
-    const rpc = await callRpc(env.DB_CORPUS as never, "get_alert_signals", { p_target_date: target });
-    signals = Array.isArray(rpc) ? (rpc as any[]) : [];
-  } catch { signals = []; }
-  const signalByEdition = new Map(signals.map((s) => [s.edition_id, s]));
-  const emails: { recipient: any; edition: any; jelCodes: string[] }[] = [];
-  for (const edition of editions) {
-    const signal = signalByEdition.get(edition.edition_id);
-    const instSet = new Set<string>(signal?.institution_ids ?? []);
-    const jelSet = new Set<string>(signal?.jel_letters ?? []);
-    for (const recipient of subscribers) {
-      const followedInst = [
-        ...parseList(recipient.institution_slugs),
-        ...parseList(recipient.institution_ids),
-      ];
-      const followedLetters = [
-        ...new Set([
-          ...parseList(recipient.jel_letters),
-          ...parseList(recipient.jel_codes)
-            .filter((code) => code !== ALL_JEL)
-            .map((code) => code.slice(0, 1)),
-        ]),
-      ];
-      const match = followedInst.some((id) => instSet.has(id)) || followedLetters.some((l) => jelSet.has(l));
-      if (match) emails.push({ recipient, edition, jelCodes: [...jelSet] });
-    }
-  }
-  if (emails.length > 2000) emails.length = 2000;
-  const claimed: { id: number; index: number }[] = [];
-  for (let i = 0; i < emails.length; i += 1) {
-    const { recipient, edition } = emails[i];
-    try {
-      const row = await claimAlertLog(env, {
-        subscriber_id: recipient.id,
-        conference_id: edition.series_id,
-        cycle_year: edition.year,
-      });
-      if (row) claimed.push({ id: row.id, index: i });
-    } catch { /* ignore */ }
-  }
-  const site = publicSiteUrl(env);
-  const base = site || "https://econwip.eu";
-  const emailsToSend: Email[] = claimed.map(({ index }) => {
-    const { recipient, edition } = emails[index];
-    const se = seriesMap.get(edition.series_id);
-    const name = se?.name ?? edition.series_id;
-    const where = [edition.city, edition.country].filter(Boolean).join(", ");
-    const unsubUrl = `${base}/api/alerts/verify?token=${encodeURIComponent(recipient.token)}`;
-    const conferenceUrl = `${base}/conferences/${edition.series_id}/${edition.year}`;
-    return {
-      to: recipient.email,
-      subject: `14 days left: ${se?.short_name ?? edition.series_id} ${edition.year}`,
-      html: `<h2>${name} ${edition.year}</h2><p>The submission deadline is <strong>${edition.cfp_deadline}</strong> (14 days away).</p>
-        ${where ? `<p>${where}</p>` : ""}<p><a href="${conferenceUrl}">See the conference page</a></p>
-        <p style="color:#666;font-size:12px"><a href="${unsubUrl}">Unsubscribe</a></p>`,
-      text: `${name} ${edition.year}: submission deadline ${edition.cfp_deadline} (14 days). ${conferenceUrl}\nUnsubscribe: ${unsubUrl}`,
-    };
-  });
-  try {
-    if (emailsToSend.length) await sendEmailBatch(env, emailsToSend);
-  } catch (err) {
-    console.error("batch send failed; releasing claims", err);
-    const ids = claimed.map((c) => c.id);
-    if (ids.length) await deleteAlertLogs(env, ids).catch(() => undefined);
-    return { error: "email_failed" };
-  }
-  return { ok: true, target, editions: editions.length, matched: emails.length, sent: claimed.length, skipped_duplicates: emails.length - claimed.length };
-}
-
 // ── OG / Wrapped cards (workers-og; Cache API) ──────────────────────────────
 async function cachedPng(req: Request, ctx: Ctx, cacheKey: string, build: () => Promise<Response | null>): Promise<Response> {
   const url = new URL(req.url);
@@ -906,7 +782,6 @@ async function route(req: Request, env: Env, ctx: Ctx): Promise<Response> {
   if (path === "/functions/v1/subscribe-alert") return subscribeAlert(env, req);
   if (path === "/functions/v1/alerts-preferences") return alertsPreferences(env, req);
   if (path === "/functions/v1/manage-alert") return manageAlert(env, req);
-  if (path === "/functions/v1/send-deadline-reminders") return deadlineReminders(env, req);
   if (path === "/functions/v1/submit-correction") return submitCorrection(env, req);
   if (path === "/functions/v1/og-image") {
     const origin = req.headers.get("Origin");
@@ -970,19 +845,6 @@ export default {
     } catch (err) {
       console.error("econ-conf-api error", err);
       return json(env, { error: "internal_error" }, 500, req.headers.get("Origin"));
-    }
-  },
-  async scheduled(_event: ScheduledEvent, env: Env, _ctx: Ctx): Promise<void> {
-    // Nightly cron = deadline reminders only. It reads the corpus and writes
-    // alert_logs to Supabase; it intentionally performs ZERO D1 corpus writes,
-    // so it can never consume the 100k/day D1 row-write allowance. (The large
-    // Dec 14 legacy write count was the one-off initial seed load, run manually
-    // through the budget-gated scripts under scripts/phase2, not this cron.)
-    try {
-      const result = await runDeadlineReminders(env);
-      console.info("deadline reminders cron", JSON.stringify(result));
-    } catch (err) {
-      console.error("deadline reminders cron failed", err);
     }
   },
 };

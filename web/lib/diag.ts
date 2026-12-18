@@ -8,7 +8,11 @@ import { emptyStats, instrumentDB, type D1Stats } from "../../shared/d1/function
  * `x-d1-queries/rows/bytes/ms` headers when D1_DIAGNOSTICS=1. Overhead is zero
  * when disabled.
  */
-const als = new AsyncLocalStorage<D1Stats>();
+// The Worker entry and the app are bundled as separate module graphs, so each
+// gets its own copy of this file. Sharing the store through globalThis is what
+// lets the entry see the queries the app ran.
+const als = ((globalThis as { __d1DiagStore?: AsyncLocalStorage<D1Stats> }).__d1DiagStore ??=
+  new AsyncLocalStorage<D1Stats>());
 let lastStats: D1Stats = emptyStats();
 
 export async function runWithDiag<T>(fn: () => Promise<T>): Promise<{ result: T; stats: D1Stats }> {
@@ -21,6 +25,11 @@ export async function runWithDiag<T>(fn: () => Promise<T>): Promise<{ result: T;
     lastStats = stats;
     throw err;
   }
+}
+
+export function markD1Failure(): void {
+  const store = als.getStore();
+  if (store) store.failed = true;
 }
 
 export function resetD1Diag(): void {

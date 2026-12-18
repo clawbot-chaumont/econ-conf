@@ -26,3 +26,11 @@ cf d1 query 5e74f9d3-bf52-48ba-a1e2-062c31537d4c \
 Free-tier D1 allows 100k rows written per day. `0001` builds ~73k index rows;
 `0002` builds ~15k total rows. If the writes are split across days, the runtime
 falls back to cached counts / covering-table lookups until `0002` is applied.
+
+`0003_filter_sort` (ADR-039) builds about 73k rows. Apply it on a day with no other writes:
+
+```bash
+.venv/bin/python scripts/phase2/d1_delta.py migrate web/migrations/corpus-v2/0003_filter_sort.sql
+```
+
+The web Worker is correct without it: filtered listings fall back to the previous queries.

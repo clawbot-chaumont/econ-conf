@@ -23,6 +23,18 @@ const AUTHORS_FOR_CAP = 100;
 const PAPER_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 
 export async function GET(request: Request) {
+  try {
+    return await respond(request);
+  } catch (error) {
+    console.error("api/papers failed:", error instanceof Error ? error.message : error);
+    return NextResponse.json(
+      { error: "temporarily unavailable" },
+      { status: 503, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+}
+
+async function respond(request: Request) {
   const url = new URL(request.url);
 
   // Author → institution detail for a specific set of papers. The programme

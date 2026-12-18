@@ -1183,3 +1183,28 @@ Calabria, HSE, DiSSE Sapienza, Kozminski, ERI-CES (Universitat de València), De
 Economics (University of Delhi). Two-institution strings (`CSEF and University of Naples
 Federico II`, `ZEW-Mannheim and University of Padova`, `Università di Pisa e Accademia
 Nazionale dei Lincei`) stay local and flagged.
+
+---
+
+## ADR-039 — Cut D1 row reads: local mirror, filter table, cache until publish
+
+**Status:** accepted (2026-12-18)
+
+**Context.** The free-tier limit of 5M rows read per day was exhausted on 2026-12-17 and
+searches failed until the reset. About two thirds of the reads were full-table `LIMIT/OFFSET`
+copies made by the delta tool. On the site side, a JEL filter read every paper of the
+conference or institution, and `/search` with no query read the corpus for a list it never
+displayed.
+
+**Decision.**
+- `d1_delta.py` diffs against a local mirror and reads only the rows it changes. This replaces
+  the "fresh read of the live tables" of ADR-037.
+- Migration `0003_filter_sort` adds `paper_filter_sort`, a year index and year totals.
+- `/search` queries papers only when a filter is present.
+- Paper pages stay in the edge cache until `DATA_VERSION` changes; a request with a failed D1
+  statement is never cached.
+- Per-combination static files were rejected (asset count limit).
+
+**Consequences.** The mirror is only right if every live write goes through the tool; `apply`
+checks the rows it changes, and `pull` resyncs everything. The migration writes about 73k rows,
+so it needs its own day of the 100k write budget.

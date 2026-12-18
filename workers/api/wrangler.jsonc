@@ -23,7 +23,7 @@
     "SUPABASE_URL": "https://pqumpgxxspnevkpgjlvi.supabase.co"
   },
   "triggers": {
-    "crons": ["0 6 * * *"]
+    "crons": []
   },
   "observability": {
     "enabled": true

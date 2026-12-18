@@ -171,7 +171,8 @@ export const getEditionCountryBreakdown = cache(editionCountryBreakdownData);
 
 export const getInstitutionPage = cache(
   async (id: string): Promise<InstitutionPageData | null> => {
-    const { data } = await repository().rpc<InstitutionPageData>("get_institution_page", { p_id: id }, { timeout: "heavy" });
+    const { data, error } = await repository().rpc<InstitutionPageData>("get_institution_page", { p_id: id }, { timeout: "heavy" });
+    if (error) throw new Error(`get_institution_page failed (${error.code ?? "no code"}): ${error.message}`);
     return data ?? null;
   },
 );
@@ -512,7 +513,7 @@ const jelPapersData = unstable_cache(
     offset: number,
     limit: number,
   ): Promise<PaperSearchRow[]> => {
-    const { data } = await repository().rpc<PaperSearchRow[]>("search_papers", {
+    const { data, error } = await repository().rpc<PaperSearchRow[]>("search_papers", {
       p_jel_codes: [code],
       p_edition_id: editionId,
       p_institution_id: institutionId,
@@ -520,6 +521,7 @@ const jelPapersData = unstable_cache(
       p_offset: offset,
       p_limit: limit,
     }, { timeout: "heavy" });
+    if (error) throw new Error(`jel papers failed (${error.code ?? "no code"}): ${error.message}`);
     return (data ?? []) as PaperSearchRow[];
   },
   ["jel-papers"],
@@ -832,10 +834,11 @@ const conferencePapersData = unstable_cache(
     if (!mv.error && Array.isArray(mv.data) && mv.data.length > 0) {
       return mv.data.slice(0, FIRST_SCREEN_ROWS);
     }
-    const { data } = await repository().rpc<PaperSearchRow[]>("search_papers", {
+    const { data, error } = await repository().rpc<PaperSearchRow[]>("search_papers", {
       p_edition_id: editionId,
       p_limit: FIRST_SCREEN_ROWS,
     }, { timeout: "heavy" });
+    if (error) throw new Error(`conference papers failed (${error.code ?? "no code"}): ${error.message}`);
     return stripUnusedPaperFields(data ?? []);
   },
   ["conference-papers"],

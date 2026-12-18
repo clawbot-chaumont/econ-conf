@@ -28,6 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "workers/api/src/corpus/seed.sqlite"
 OUT = Path("/tmp/slim-v2.sqlite")
+FILTER_MIGRATION = ROOT / "web/migrations/corpus-v2/0003_filter_sort.sql"
 
 PAGE_SIZE = 40
 AUTHOR_BUCKETS = 512
@@ -269,6 +270,9 @@ def main() -> int:
                 f"insert or replace into paper_listing_totals (scope, key, year, n) "
                 f"select '{scope}', {key_col}, year, count(*) from {table} group by {key_col}, year"
             )
+    out.commit()
+    # Filter table, year index and year totals: same SQL as the live migration.
+    out.executescript(FILTER_MIGRATION.read_text(encoding="utf-8"))
     out.commit()
 
     # ---- write-count report --------------------------------------------

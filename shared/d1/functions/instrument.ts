@@ -17,6 +17,8 @@ export type D1Stats = {
   bytes: number;
   ms: number;
   statements: QueryStat[];
+  /** A D1 statement failed during this request: its response must not be cached. */
+  failed?: boolean;
 };
 
 export function emptyStats(): D1Stats {
@@ -48,9 +50,9 @@ export function instrumentDB(db: DB, stats: D1Stats = emptyStats()): { db: DB; s
         op === "all" && result && typeof result === "object" && "results" in result
           ? ((result as { results?: unknown[] }).results?.length ?? 0)
           : op === "first"
-            ? (result ? 1 : 0)
+            ? Math.min(1, (result as { results?: unknown[] } | null)?.results?.length ?? 0)
             : 0;
-      const bytes = approxBytes(op === "all" ? (result as { results?: unknown })?.results ?? [] : result ?? null);
+      const bytes = approxBytes(op === "run" ? result ?? null : (result as { results?: unknown })?.results ?? []);
       const meta = result && typeof result === "object" ? (result as { meta?: { rows_read?: number } }).meta : undefined;
       const rowsRead = meta && typeof meta.rows_read === "number" ? meta.rows_read : rows;
       const q: QueryStat = {
@@ -83,9 +85,11 @@ export function instrumentDB(db: DB, stats: D1Stats = emptyStats()): { db: DB; s
       async first<T = AnyRow>() {
         const t0 = performance.now();
         const target = values === null ? bound : bound.bind(...values);
-        const result = await target.first<T>();
+        // D1's first() returns no `meta`, so read the same row through all().
+        const result = await target.all<T>();
+        const row = (result.results?.[0] ?? null) as T | null;
         record("first", t0, result);
-        return result;
+        return row;
       },
       async run() {
         const t0 = performance.now();

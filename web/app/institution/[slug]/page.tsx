@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { repository } from "@/lib/repository";
 import { pct, plural } from "@/lib/format";
 import { CountryFlag } from "@/components/CountryFlag";
-import { createJelNamer, trimJelDescriptions } from "@/lib/jel";
+import { createJelNamer, trimJelDescriptions, jelFilterCode } from "@/lib/jel";
 import {
   getInstitutionPage,
   getInstitutionPageBundle,
@@ -136,7 +136,7 @@ export default async function InstitutionPage({
     permanentRedirect(`${canonicalPath}${qs ? `?${qs}` : ""}`);
   }
 
-  const jelFilter = sp.jel && /^[A-Za-z]$/.test(sp.jel) ? sp.jel.toUpperCase() : null;
+  const jelFilter = jelFilterCode(sp.jel);
   const seriesFilter = sp.series?.trim() || null;
   const compareId = sp.compare?.trim() || null;
   const paperQuery = sp.q?.trim() || null;

@@ -8,7 +8,7 @@ import {
   getConferencePapersFiltered,
   getConferencePapersPage,
 } from "@/lib/data";
-import { isJelCode, normalizeJel, createJelNamer } from "@/lib/jel";
+import { isJelCode, normalizeJel, createJelNamer, jelFilterCode } from "@/lib/jel";
 import type { PaperScope, PaperScopeParams } from "@/lib/paperScope";
 import { PAPERS_PAGE_SIZE } from "@/lib/paperScope";
 import type { PaperSearchRow } from "@/lib/types";
@@ -92,7 +92,7 @@ export async function loadPapersPage(
   const safeLimit = Math.min(MAX_PAGE_LIMIT, Math.max(1, Math.floor(limit)));
 
   if (scope.kind === "institution") {
-    const jel = params.jel && /^[A-Za-z]$/.test(params.jel) ? params.jel.toUpperCase() : null;
+    const jel = jelFilterCode(params.jel);
     const series = params.series?.trim() || null;
     const q = params.q?.trim() || null;
     const [page, name] = await Promise.all([
@@ -127,7 +127,7 @@ export async function loadPapersPage(
 /** Title + full rows for one scope and filter tuple. */
 export async function loadPapers(scope: PaperScope, params: PaperScopeParams): Promise<PaperRowsPayload> {
   if (scope.kind === "institution") {
-    const jel = params.jel && /^[A-Za-z]$/.test(params.jel) ? params.jel.toUpperCase() : null;
+    const jel = jelFilterCode(params.jel);
     const series = params.series?.trim() || null;
     const q = params.q?.trim() || null;
     const [papers, title] = await Promise.all([

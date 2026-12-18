@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { jelFilterCode } from "@/lib/jel";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { PaperSearchRow } from "@/lib/types";
 import { plural } from "@/lib/format";
@@ -62,7 +63,9 @@ export function ProgrammeExplorer({
   const [params, setParams] = useState<PaperScopeParams>(() => {
     const next: PaperScopeParams = {};
     for (const facet of facets) {
-      const value = initialParams[facet.param]?.trim();
+      const raw = initialParams[facet.param]?.trim();
+      // Older links may carry a level-3 code, which the dropdown no longer lists.
+      const value = facet.param === "jel" ? jelFilterCode(raw) : raw;
       if (value) next[facet.param] = value;
     }
     if (initialParams.q?.trim()) next.q = initialParams.q.trim();
@@ -80,6 +83,7 @@ export function ProgrammeExplorer({
   const [loadTitle, setLoadTitle] = useState(title);
   const [totalRows, setTotalRows] = useState(initialTotalRows > 0 ? initialTotalRows : initialFirstPage.length);
   const [pending, setPending] = useState(false);
+  const [failed, setFailed] = useState(false);
   const latest = useRef(0);
   const scopeKeyString = scopeKey(scope);
 
@@ -87,6 +91,7 @@ export function ProgrammeExplorer({
     (nextParams: PaperScopeParams, nextPage: number) => {
       const request = ++latest.current;
       setPending(true);
+      setFailed(false);
       const qs = paramsQuery(nextParams);
       const offset = (nextPage - 1) * PAPERS_PAGE_SIZE;
       const url = `/api/papers/?scope=${encodeURIComponent(scopeKeyString)}&offset=${offset}&limit=${PAPERS_PAGE_SIZE}${qs ? `&${qs}` : ""}`;
@@ -97,13 +102,17 @@ export function ProgrammeExplorer({
             : null,
         )
         .then((response) => {
-          if (request !== latest.current || !response) return;
+          if (request !== latest.current) return;
+          if (!response) {
+            setFailed(true);
+            return;
+          }
           setPages((prev) => ({ ...prev, [nextPage]: response.papers }));
           setTotalRows(response.total);
           if (response.title) setLoadTitle(response.title);
         })
         .catch(() => {
-          // Keep the current page on failure; pagination controls remain usable.
+          if (request === latest.current) setFailed(true);
         })
         .finally(() => {
           if (request === latest.current) setPending(false);
@@ -154,6 +163,7 @@ export function ProgrammeExplorer({
         setTotalRows(initialTotalRows > 0 ? initialTotalRows : initialFirstPage.length);
         setLoadTitle(title);
         setPending(false);
+        setFailed(false);
         return;
       }
       // Filtered: drop cached pages and load page 1 with the filter applied.
@@ -285,6 +295,12 @@ export function ProgrammeExplorer({
               className="box-border h-10 w-full rounded-md border border-stone-line bg-paper px-2.5 text-xs text-ink outline-none focus:border-navy sm:w-auto sm:min-w-[10rem] sm:max-w-[14rem]"
             >
               <option value="">{facet.empty}</option>
+              {/* A value from a link or chart may not be listed (JEL letter, unmatched institution). */}
+              {params[facet.param] && !facet.options.some((option) => option.value === params[facet.param]) ? (
+                <option value={params[facet.param]}>
+                  {initialFacets.institutions.find((row) => row.id === params[facet.param])?.name ?? params[facet.param]}
+                </option>
+              ) : null}
               {facet.options.map((option, index) => (
                 // Value + index: facet values are deduped upstream, but indexing
                 // guards against any residual duplicate so React keys stay unique.
@@ -307,6 +323,15 @@ export function ProgrammeExplorer({
         </div>
       </div>
 
+      {failed ? (
+        <div role="alert" className="mb-3 flex items-center gap-3 border-y border-stone-line py-3 text-sm text-ink">
+          <span>Papers are temporarily unavailable. Please try again later.</span>
+          <button type="button" className="text-navy underline" onClick={() => requestPage(params, page)}>
+            Retry
+          </button>
+        </div>
+      ) : null}
+
       <ProgrammeSheet
         papers={rowsWithDetails}
         sessions={[]}
@@ -318,7 +343,7 @@ export function ProgrammeExplorer({
         descriptions={descriptions}
         title={loadTitle || title}
         showConference={showConference}
-        emptyMessage={emptyMessage}
+        emptyMessage={failed && !currentRows.length ? "Not loaded." : emptyMessage}
         pending={pending}
         slugs={slugs}
         meta={plural(totalRows, "paper")}
@@ -329,7 +354,7 @@ export function ProgrammeExplorer({
         serverPaged
       />
 
-      {typeof window !== "undefined" && pages[page] === undefined ? (
+      {typeof window !== "undefined" && pages[page] === undefined && !failed ? (
         <p className="mt-2 text-xs text-muted">Loading page {page}…</p>
       ) : null}
     </section>

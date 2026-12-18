@@ -3,7 +3,7 @@ import { env } from "cloudflare:workers";
 import { callRpc } from "../../../shared/d1/functions/index";
 import { getPaperAuthorsDetailV2, searchPapersV2 } from "../../../shared/d1/functions/v2";
 import { D1QuotaError, asD1QuotaError, logD1Quota } from "@/lib/db";
-import { instrumentForDiag } from "@/lib/diag";
+import { instrumentForDiag, markD1Failure } from "@/lib/diag";
 import {
   getTable,
   rpcPayload,
@@ -52,6 +52,8 @@ type D1Like = {
  */
 function guardStmt(stmt: D1Stmt, queryLabel: string): D1Stmt {
   const fail = (err: unknown): never => {
+    // A missing optional table has a fallback query; anything else taints the response.
+    if (!/no such table/.test(String((err as Error)?.message ?? err))) markD1Failure();
     const quota = asD1QuotaError(err, queryLabel);
     if (quota) {
       logD1Quota(quota, err instanceof Error ? err.message : String(err));
@@ -114,7 +116,7 @@ function dbLegacy(): D1Like {
   const e = envRecord();
   const binding = (e.DB_CORPUS_LEGACY ?? e.DB_CORPUS) as D1Like | undefined;
   if (!binding) throw new Error("D1 backend: DB_CORPUS_LEGACY binding is missing on this Worker");
-  return guardBinding(binding, "DB_CORPUS_LEGACY");
+  return instrumentForDiag(guardBinding(binding, "DB_CORPUS_LEGACY"), e.D1_DIAGNOSTICS === "1");
 }
 
 function repoError(err: unknown, query?: string): RepoError {

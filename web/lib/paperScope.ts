@@ -4,6 +4,8 @@
  * use it without pulling in the server data layer.
  */
 
+import { jelFilterCode } from "./jel";
+
 export type PaperScope =
   | { kind: "institution"; id: string }
   | { kind: "jel"; code: string }
@@ -91,6 +93,8 @@ export function facetsForScope(
     return out;
   };
 
+  const byLabel = (a: FacetOption, b: FacetOption) => a.label.localeCompare(b.label, "en", { sensitivity: "base" });
+
   const institutionConferences: PapersFacet = {
     param: "series",
     label: "Filter by conference",
@@ -100,7 +104,7 @@ export function facetsForScope(
         value: row.series_id,
         label: row.name,
       })),
-    ),
+    ).sort(byLabel),
   };
   const editionConferences: PapersFacet = {
     param: "conference",
@@ -111,13 +115,16 @@ export function facetsForScope(
         value: row.edition_id,
         label: `${row.name} ${row.year}`,
       })),
-    ),
+    ).sort(byLabel),
   };
   const institutions: PapersFacet = {
     param: "institution",
     label: "Filter by institution",
     empty: "All institutions",
-    options: dedupe(data.institutions.map((row) => ({ value: row.id, label: row.name }))),
+    // Only ROR-matched institutions are offered; unmatched ones ("inst_…") stay on the paper rows.
+    options: dedupe(
+      data.institutions.filter((row) => row.id.startsWith("ror_")).map((row) => ({ value: row.id, label: row.name })),
+    ).sort(byLabel),
   };
   const jel: PapersFacet = {
     param: "jel",
@@ -172,6 +179,9 @@ export function buildPapersFacets(
       name: row.name ?? row.series_id.toUpperCase(),
     })),
     institutions: raw.institutions ?? [],
-    jel: (raw.jel ?? []).map((code) => ({ code, name: nameFor(code) })),
+    // The RPC returns the papers' own (level-3) codes; the filter offers level 2.
+    jel: [...new Set((raw.jel ?? []).map((code) => jelFilterCode(code) ?? code))]
+      .sort()
+      .map((code) => ({ code, name: nameFor(code) })),
   };
 }

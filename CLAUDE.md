@@ -4,6 +4,21 @@
 vision (`PROJECT_GOAL.md`), the technical design (`docs/spec.md`) or live task status
 (`TODO.md`). Read those first; use this card while editing.
 
+## Absolute priority: minimise Cloudflare D1 reads
+
+This comes first whenever you modify or **run** anything here. The free plan allows 5M rows
+read per day; past that, search fails until 00:00 UTC (it happened on 2026-12-17).
+
+- Before running anything against live D1 (scripts, queries, tests, `curl` probes of
+  econwip.eu), estimate its rows read, say so, and prefer a local copy
+  (`/tmp/slim-v2.sqlite`, the delta mirror, miniflare).
+- Never read a whole table or page with `OFFSET`. Look rows up by key.
+- A new or changed query needs `EXPLAIN QUERY PLAN` and a measured `meta.rows_read`; its
+  cost should follow the rows returned or matched, not the table size.
+- Data changes only on publish: serve static payloads or cache instead of querying.
+- Check with `web/scripts/verify-zero-d1.mjs` (local) that static pages make 0 D1 queries.
+- Never turn a failed query into an empty result or cache it. Details: ADR-039.
+
 ## Read before changing code
 
 1. `PROJECT_GOAL.md` — scope, phases and definition of done.

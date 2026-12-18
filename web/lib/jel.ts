@@ -26,6 +26,11 @@ export function normalizeJel(value: string): string {
   return value.trim().toUpperCase();
 }
 
+/** A paper-filter value: a letter or a level-2 code. Level-3 codes are cut to level 2. */
+export function jelFilterCode(value: string | null | undefined): string | null {
+  return value && isJelCode(value) ? normalizeJel(value).slice(0, 2) : null;
+}
+
 /**
  * Build a code → human name lookup in a single pass over the taxonomy.
  * Each description line contains its ancestors, so a row for E52 also yields

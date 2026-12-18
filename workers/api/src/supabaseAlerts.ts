@@ -156,36 +156,3 @@ export async function insertCorrectionRequest(
     body: JSON.stringify(row),
   });
 }
-
-export async function listConfirmedSubscribers(env: AlertsEnv): Promise<SubscriberRow[]> {
-  return (
-    (await request<SubscriberRow[]>(
-      env,
-      `subscribers?select=${SUBSCRIBER_COLUMNS}&status=eq.confirmed&limit=50000`,
-    )) ?? []
-  );
-}
-
-export async function claimAlertLog(
-  env: AlertsEnv,
-  row: { subscriber_id: string; conference_id: string; cycle_year: number },
-): Promise<{ id: number } | null> {
-  const rows = await request<{ id: number }[]>(
-    env,
-    "alert_logs?on_conflict=subscriber_id,conference_id,cycle_year&select=id",
-    {
-      method: "POST",
-      headers: { Prefer: "resolution=ignore-duplicates,return=representation" },
-      body: JSON.stringify(row),
-    },
-  );
-  return rows?.[0] ?? null;
-}
-
-export async function deleteAlertLogs(env: AlertsEnv, ids: number[]): Promise<void> {
-  if (!ids.length) return;
-  await request<null>(env, `alert_logs?id=in.(${ids.map((id) => Number(id)).join(",")})`, {
-    method: "DELETE",
-    headers: { Prefer: "return=minimal" },
-  });
-}

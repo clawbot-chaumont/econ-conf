@@ -13,6 +13,7 @@
     "start:vinext": "vite preview",
     "deploy:vinext": "vinext-cloudflare deploy",
     "test:newsletter": "node --test scripts/newsletter.test.ts",
+    "test:d1": "node --import ./scripts/ts-resolve.mjs --test scripts/d1.test.ts scripts/search.test.ts",
     "test:sitemap": "node --test scripts/sitemap.test.ts",
     "verify:sitemaps": "node scripts/verify-sitemaps.mjs"
   },

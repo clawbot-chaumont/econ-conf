@@ -65,7 +65,7 @@ npm run build:vinext   # Vite build with prod canonical/API URLs
 npm run deploy:vinext  # or: npx cf deploy --prebuilt --mode production --secrets-file <file>
 
 cd ../workers/api
-npx wrangler deploy   # deploy econ-conf-api + cron 0 6 * * *
+npx wrangler deploy   # deploy econ-conf-api (no cron: account emails only)
 ```
 - Corpus D1 rebuild: `.venv/bin/python web/scripts/d1_make_seed.py` creates
   `workers/api/src/corpus/seed.sqlite`; load SQL files via `wrangler d1 execute
@@ -88,7 +88,7 @@ npx wrangler deploy   # deploy econ-conf-api + cron 0 6 * * *
 - The 7 edge functions live at
   `https://econ-conf-api.economicsconferences-app.workers.dev/functions/v1/<name>`
   (`subscribe-alert`, `alerts-preferences`, `manage-alert`,
-  `send-deadline-reminders`, `submit-correction`, `og-image`, `wrapped-card`).
+  `submit-correction`, `og-image`, `wrapped-card`).
   `og-image`/`wrapped-card` are generated with `workers-og` and cached with the
   Cache API + `Cache-Control` (no R2).
 - `POST /api/revalidate` calls `revalidateTag`; `GET /api/warm` pings the

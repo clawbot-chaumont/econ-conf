@@ -139,10 +139,13 @@ function whereSql(clauses: string[]): string {
 }
 
 function ftsQuery(words: string[]): string | null {
+  // Split where the index's tokenizer splits (anything but letters and digits),
+  // so "quiroz-brown" or "o'brien" match as adjacent words. Deleting the
+  // punctuation instead produced a token the index never holds.
   const terms = words
-    .map((w) => w.replace(/[^a-z0-9_]/gi, ""))
+    .map((w) => w.split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean).join(" "))
     .filter(Boolean)
-    .map((w) => `${w}*`);
+    .map((phrase) => `"${phrase}"*`);
   return terms.length ? terms.join(" AND ") : null;
 }
 
@@ -174,7 +177,7 @@ async function memoizedCount(db: DB, memoKey: string, sql: string, params: unkno
 
 async function precomputedTotal(
   db: DB,
-  scope: "jel" | "institution" | "edition",
+  scope: "jel" | "institution" | "edition" | "year",
   key: string,
   year: number | null,
 ): Promise<number | null> {
@@ -194,7 +197,7 @@ async function resolveTotal(
   db: DB,
   args: {
     knownTotal: number | null;
-    scope?: "jel" | "institution" | "edition";
+    scope?: "jel" | "institution" | "edition" | "year";
     key?: string;
     year?: number | null;
     memoKey: string;
@@ -209,6 +212,68 @@ async function resolveTotal(
     if (total !== null) return total;
   }
   return memoizedCount(db, memoKey, countSql, countParams);
+}
+
+/**
+ * A JEL filter inside a conference or an institution, driven from
+ * `paper_filter_sort` (migration 0003) so only matching rows are read.
+ * Returns null when the table has not been created yet.
+ */
+async function searchByJel(
+  db: DB,
+  f: Filters,
+  limit: number,
+  offset: number,
+): Promise<AnyRow[] | null> {
+  const scope = f.institution ? "institution" : "edition";
+  const clauses = ["s.scope = ?", "s.key = ?"];
+  const params: unknown[] = [scope, f.institution ?? f.editionId];
+  const ranges: string[] = [];
+  for (const c of f.jelCodes) {
+    if (c.length <= 2) {
+      ranges.push("(s.jel_code >= ? AND s.jel_code < ?)");
+      params.push(c, c.slice(0, -1) + String.fromCharCode(c.charCodeAt(c.length - 1) + 1));
+    } else {
+      ranges.push("s.jel_code = ?");
+      params.push(c);
+    }
+  }
+  clauses.push(ranges.length === 1 ? ranges[0] : `(${ranges.join(" OR ")})`);
+  if (f.year !== null) {
+    clauses.push("s.year = ?");
+    params.push(f.year);
+  }
+  if (f.institution && f.editionId) {
+    clauses.push("s.edition_id = ?");
+    params.push(f.editionId);
+  }
+  let from = "paper_filter_sort s";
+  if (f.seriesId) {
+    from += " CROSS JOIN paper_search p ON p.id = s.paper_rowid";
+    clauses.push("p.series_id = ?");
+    params.push(f.seriesId);
+  }
+  const where = whereSql(clauses);
+  try {
+    const total = await memoizedCount(
+      db, `filter|${from}|${where}|${JSON.stringify(params)}`, `SELECT COUNT(*) AS n FROM ${from} ${where}`, params);
+    if (!total) return [];
+    const { results } = await db
+      .prepare(
+        `WITH page AS MATERIALIZED (
+           SELECT s.paper_rowid FROM ${from} ${where}
+           ORDER BY s.year DESC, s.edition_id, s.title, s.paper_rowid
+           LIMIT ? OFFSET ?
+         )
+         SELECT ${PAPER_COLUMNS} FROM page CROSS JOIN paper_search p ON p.id = page.paper_rowid`,
+      )
+      .bind(...params, limit, offset)
+      .all<V2Row>();
+    return results.map((r) => shapeRow(r, total));
+  } catch (error) {
+    if (/no such table: paper_filter_sort/.test(String((error as Error)?.message ?? error))) return null;
+    throw error;
+  }
 }
 
 /**
@@ -255,6 +320,11 @@ export async function searchPapersV2(db: DB, args: Record<string, any> = {}): Pr
 
   const exactJel = f.jelCodes.length > 0 && f.jelCodes.every((c) => c.length === 3);
   const singleJel = f.jelCodes.length === 1 && exactJel ? f.jelCodes[0] : null;
+
+  if (f.jelCodes.length && (f.institution || f.editionId)) {
+    const rows = await searchByJel(db, f, limit, offset);
+    if (rows) return rows;
+  }
 
   // ---- edition-only path ----------------------------------------------
   if (f.editionId && !f.institution && !f.jelCodes.length) {
@@ -366,7 +436,7 @@ export async function searchPapersV2(db: DB, args: Record<string, any> = {}): Pr
   let orderBy: string;
   const pf = buildFilters(f);
 
-  if (f.editionId) {
+  if (f.editionId && !f.institution) {
     const base: unknown[] = [f.editionId];
     const j = ["s.edition_id = ?"];
     if (f.year !== null) {
@@ -422,8 +492,10 @@ export async function searchPapersV2(db: DB, args: Record<string, any> = {}): Pr
   }
 
   const where = whereSql(clauses);
+  const yearOnly = f.year !== null && !f.editionId && !f.seriesId && !f.institution && !f.jelCodes.length;
   const total = await resolveTotal(db, {
     knownTotal,
+    ...(yearOnly ? { scope: "year" as const, key: "all", year: f.year } : {}),
     memoKey: `generic|${joinSql}|${where}|${JSON.stringify(params)}`,
     countSql: `SELECT COUNT(*) AS n FROM ${joinSql} ${where}`,
     countParams: params,

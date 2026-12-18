@@ -173,6 +173,7 @@ export function RankedBarList({
               <li key={item.id} className="py-2">
                 {item.href ? (
                   <Link prefetch={false}
+                    rel={item.href.includes("?") ? "nofollow" : undefined}
                     href={item.href}
                     title={tooltip}
                     className="group block rounded-sm"

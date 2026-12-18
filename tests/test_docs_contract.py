@@ -113,7 +113,7 @@ def test_decision_log_has_all_adrs(decisions_text):
         heading = f"## ADR-{number:03d} "
         assert heading in decisions_text, heading
     statuses = [line for line in decisions_text.splitlines() if line.startswith("**Status:**")]
-    assert len(statuses) == 38
+    assert len(statuses) == 39
 
 
 def test_decision_log_covers_owner_decisions(decisions_text):

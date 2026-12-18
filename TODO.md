@@ -93,6 +93,8 @@ are contract-quality improvements, not missing editions.
 - [ ] Only then mark the project complete.
 
 ## Recently completed
+- [x] D1 reads (ADR-039), filters, search fix, no reminder cron, 2026-12-18.
+      Not deployed: web deploy, then `d1_delta.py migrate` (≈73k writes), on approval.
 - [x] Oligo Workshop 2026 added (2026-12-17): 75 papers, 24 sessions, 96% ROR (75/78), 75/75 JEL (ADR-038). 2027 is `collected` (homepage only). Live D1, web and API deployed; payloads at `v2`. AFA 2027 audit fixed by aliases.
 - [x] Live D1 corpus updated by row delta (2026-12-17, ADR-037): `scripts/phase2/d1_delta.py`,
       runbook `docs/d1-delta-update.md`; 2,634 rows written. Static payloads and web deploy not done.

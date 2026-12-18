@@ -1,4 +1,4 @@
-import { bindings, defineConfig, triggers } from "cf/config";
+import { bindings, defineConfig } from "cf/config";
 
 export default defineConfig({
 	accountId: "faa0e6477b1406bc058013989246a2b2",
@@ -12,11 +12,7 @@ export default defineConfig({
 		observability: {
 			enabled: true,
 		},
-		triggers: [
-			triggers.scheduled({
-				schedule: "0 6 * * *",
-			}),
-		],
+		triggers: [],
 		env: {
 			PUBLIC_SITE_URL: bindings.text("https://econwip.eu"),
 			ALLOWED_ORIGINS: bindings.text("https://econwip.eu,https://www.econwip.eu,https://econ-conf-web.economicsconferences-app.workers.dev"),
