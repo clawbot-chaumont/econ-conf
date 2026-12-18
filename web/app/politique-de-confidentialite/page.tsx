@@ -40,12 +40,12 @@ const SECTIONS: LegalSection[] = [
       {
         kind: "p",
         lead: "Data processed.",
-        body: "Names of authors, affiliated institution, title and abstract (where published) of their paper, role in the session (author or discussant), conference name, edition year and link to the source. The website does not process any sensitive data. It does not process email addresses as structured data, but some addresses appear in the source programmes, in the affiliation field or abstract of certain papers; they are reproduced as they appear on the source and removed on request, at the address below.",
+        body: "Names of authors, affiliated institution, title and abstract (where published) of their paper, role in the session (author or discussant), conference name, session title, edition year. The website does not process any sensitive data.",
       },
       {
         kind: "p",
         lead: "Source.",
-        body: "This information is collected from the programmes, proceedings and public pages of the conferences listed on the website's Conferences page; each entry links to its source. It is not collected from the individuals concerned themselves; this page serves as the information notice under Article 14 of the GDPR.",
+        body: "This information is collected from the programmes, proceedings and public pages of the conferences listed on the website's Conferences page; each entry links to its source. All these programmes are publicly available online, on the conferences' own websites or on platforms such as ConfTool; none of this information is confidential. It is not collected from the individuals concerned themselves; this page serves as the information notice under Article 14 of the GDPR.",
       },
       {
         kind: "p",
