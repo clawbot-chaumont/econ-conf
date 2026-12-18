@@ -100,7 +100,7 @@ const SECTIONS: LegalSection[] = [
       {
         kind: "p",
         lead: "Recipients.",
-        body: "Supabase stores the subscriber database. Resend sends the emails; Resend is certified under the EU-US Data Privacy Framework. Cloudflare Turnstile checks sign-ups for automated abuse. Transfers outside the European Union that this involves are covered by the processors' contractual safeguards.",
+        body: "Supabase stores the subscriber database in Europe. Resend sends the emails; Resend is certified under the EU-US Data Privacy Framework. Cloudflare Turnstile checks sign-ups for automated abuse. Transfers outside the European Union that this involves are covered by the processors' contractual safeguards.",
       },
       {
         kind: "p",
