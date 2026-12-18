@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 const INTRO = [
   {
     kind: "p" as const,
-    body: "econWIP.eu agrège des informations déjà publiées par des conférences académiques et mesure son audience avec PostHog. Cette page explique quelles données personnelles sont traitées, pourquoi, et comment exercer vos droits. Les champs entre crochets sont à compléter.",
+    body: "econWIP.eu agrège des informations déjà publiées par des conférences académiques et mesure son audience avec PostHog. Cette page explique quelles données personnelles sont traitées, pourquoi, et comment exercer vos droits.",
   },
 ];
 
@@ -40,17 +40,17 @@ const SECTIONS: LegalSection[] = [
       {
         kind: "p",
         lead: "Données traitées.",
-        body: "Nom des auteurs, institution d’affiliation, titre de leur papier, [conférence, année et lien vers la source]. Le site ne traite ni adresse électronique, ni donnée sensible, ni donnée de contact des auteurs [à vérifier].",
+        body: "Nom des auteurs, institution d’affiliation, titre et résumé (lorsqu’il est publié) de leur papier, rôle dans la session (auteur ou discutant), nom de la conférence, année de l’édition et lien vers la source. Le site ne traite aucune donnée sensible. Il ne traite pas d’adresse électronique comme donnée structurée, mais quelques adresses figurent dans les programmes sources, dans le champ d’affiliation ou le résumé de certains papiers ; elles sont reprises telles qu’elles apparaissent sur la source et retirées sur demande, à l’adresse ci-dessous.",
       },
       {
         kind: "p",
         lead: "Origine.",
-        body: "Ces informations sont recueillies sur les programmes, actes et pages publiques de conférences : [liste des conférences ou des sites sources]. Elles ne sont pas collectées auprès des personnes concernées elles-mêmes ; cette page tient lieu d’information au titre de l’article 14 du RGPD.",
+        body: "Ces informations sont recueillies sur les programmes, actes et pages publiques des conférences listées sur la page Conférences du site ; chaque mention renvoie à sa source. Elles ne sont pas collectées auprès des personnes concernées elles-mêmes ; cette page tient lieu d’information au titre de l’article 14 du RGPD.",
       },
       {
         kind: "p",
         lead: "Finalité.",
-        body: "Faciliter la recherche et la consultation de la production académique en économie par conférence, par auteur et par institution [adapter à la description réelle du site].",
+        body: "Faciliter la recherche et la consultation de la production académique en économie par conférence, par auteur et par institution, et suivre les appels à communications et les dates limites publiés par les conférences.",
       },
       {
         kind: "p",
@@ -84,18 +84,23 @@ const SECTIONS: LegalSection[] = [
       },
       {
         kind: "p",
+        lead: "Mesure Cloudflare.",
+        body: "Cloudflare, qui héberge le site, propose aussi sa propre mesure de fréquentation (Cloudflare Web Analytics). Selon Cloudflare, cette mesure n’utilise ni cookie ni stockage local. Cloudflare intervient à ce titre comme hébergeur et sous-traitant technique.",
+      },
+      {
+        kind: "p",
         lead: "Base légale et opposition.",
         body: "Cette mesure d’audience est limitée à des statistiques de fréquentation et remplit les conditions fixées par la CNIL pour être dispensée de consentement (article 82 de la loi Informatique et Libertés). Elle repose sur l’intérêt légitime de l’éditeur à connaître la fréquentation de son site (article 6.1.f du RGPD). Aucun bandeau n’est donc affiché. Vous pouvez vous y opposer à tout moment avec le lien « Désactiver la mesure d’audience » en bas de page : votre choix est enregistré sur votre appareil et plus aucune donnée n’est collectée depuis ce navigateur.",
       },
       {
         kind: "p",
         lead: "Durées.",
-        body: "Cookie : [durée, inférieure à 13 mois]. Données d’audience : [durée de conservation dans PostHog, 25 mois maximum].",
+        body: "Cookie : 7 jours. Données d’audience : 25 mois maximum.",
       },
       {
         kind: "p",
         lead: "Sous-traitant et hébergement.",
-        body: "PostHog agit comme sous-traitant de l’éditeur. Les données sont hébergées [dans l’Union européenne (PostHog Cloud EU)] ou [aux États-Unis, avec les garanties du cadre de protection des données UE–États-Unis ou des clauses contractuelles types].",
+        body: "PostHog agit comme sous-traitant de l’éditeur. Les données sont hébergées dans l’Union européenne (PostHog Cloud EU).",
       },
     ],
   },

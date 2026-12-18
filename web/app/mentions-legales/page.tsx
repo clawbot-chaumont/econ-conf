@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AudienceSwitch } from "@/components/AudienceOptOut";
 import { LegalLink, LegalPage, type LegalSection } from "@/components/LegalPage";
 import { canonicalUrl } from "@/lib/urls";
 
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 const INTRO = [
   {
     kind: "p" as const,
-    body: "Conformément à l’article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique (LCEN), voici les informations légales relatives au site econWIP.eu. Les champs entre crochets sont à compléter avant publication.",
+    body: "Conformément à l’article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique (LCEN), voici les informations légales relatives au site econWIP.eu.",
   },
 ];
 
@@ -54,10 +55,10 @@ const SECTIONS: LegalSection[] = [
       {
         kind: "ul",
         items: [
-          "Raison sociale : [nom de l’hébergeur]",
-          "Adresse : [adresse postale du siège]",
-          "Téléphone : [numéro de l’hébergeur]",
-          "Site web : [URL de l’hébergeur]",
+          "Raison sociale : Cloudflare, Inc.",
+          "Adresse : 101 Townsend St, San Francisco, CA 94107, États-Unis",
+          "Téléphone : +1 (888) 993-5273",
+          "Site web : https://www.cloudflare.com/",
         ],
       },
     ],
@@ -75,7 +76,7 @@ const SECTIONS: LegalSection[] = [
       },
       {
         kind: "p",
-        body: "Les marques et logos de tiers éventuellement cités restent la propriété de leurs titulaires. Les données publiques réutilisées sur le site conservent la licence de leur producteur, indiquée à côté de chaque jeu de données : [préciser, par ex. Eurostat, INSEE, licence ouverte].",
+        body: "Les marques et logos de tiers éventuellement cités restent la propriété de leurs titulaires. Les données publiques réutilisées sur le site conservent la licence de leur producteur : les identifiants et métadonnées d’institutions proviennent du Research Organization Registry (ROR), publiés sous licence CC0 1.0 ; les données de localisation de ROR proviennent de GeoNames, sous licence CC BY 4.0.",
       },
     ],
   },
@@ -105,8 +106,9 @@ const SECTIONS: LegalSection[] = [
       {
         kind: "p",
         lead: "Cookies.",
-        body: "Le site utilise PostHog pour établir des statistiques de fréquentation, dans des conditions qui dispensent de recueillir votre consentement (aucun profil individuel, adresse IP non conservée, aucune réutilisation des données). Vous pouvez vous opposer à cette mesure à tout moment via le lien « Désactiver la mesure d’audience » en bas de page.",
+        body: "Le site utilise PostHog pour établir des statistiques de fréquentation, dans des conditions qui dispensent de recueillir votre consentement (aucun profil individuel, adresse IP non conservée, aucune réutilisation des données). Cloudflare, qui héberge le site, propose aussi une mesure de fréquentation (Cloudflare Web Analytics) qui, selon Cloudflare, n’utilise ni cookie ni stockage local. Vous pouvez vous opposer à la mesure PostHog à tout moment avec le sélecteur ci-dessous ou le lien « Désactiver la mesure d’audience » en bas de page.",
       },
+      { kind: "node", node: <AudienceSwitch /> },
     ],
   },
   {
