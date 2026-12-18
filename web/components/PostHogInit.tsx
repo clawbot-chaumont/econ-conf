@@ -3,6 +3,7 @@
 import { PostHogProvider } from "@posthog/react";
 import posthog from "posthog-js";
 import { type ReactNode, useEffect } from "react";
+import { POSTHOG_LOADED_EVENT } from "@/lib/posthog";
 
 // Public project token (same as the previous inline snippet). Env override lets
 // preview/local deployments point at a different PostHog project/host.
@@ -46,6 +47,8 @@ const options = {
   persistence: "cookie",
   cookie_expiration: 7,
   cross_subdomain_cookie: false,
+  // Lets the opt-out control read the consent state once the SDK is initialised.
+  loaded: () => window.dispatchEvent(new Event(POSTHOG_LOADED_EVENT)),
 } as const;
 
 // Expose the client singleton for the existing captureClientException helper

@@ -17,3 +17,6 @@ export function captureClientException(error: unknown, properties?: Record<strin
   if (typeof window === "undefined") return;
   window.posthog?.captureException?.(error, properties);
 }
+
+/** Window event dispatched once posthog-js has loaded (see PostHogInit `loaded`). */
+export const POSTHOG_LOADED_EVENT = "econwip:posthog-loaded";
