@@ -86,7 +86,7 @@ const SECTIONS: LegalSection[] = [
       {
         kind: "p",
         lead: "Tool and data.",
-        body: "The website uses PostHog to produce audience statistics. PostHog records page views, the type of device and browser, the approximate country and a measurement cookie with no individual identification. The IP address is not stored. There is no session replay, no automatic capture of entries, no individual profile, no cross-referencing with other data and no tracking across websites.",
+        body: "The website uses PostHog to produce audience statistics. PostHog records page views, the type of device and browser, the approximate country and a measurement cookie with no individual identification. The IP address is not stored. There is no session replay, no automatic capture of entries, no individual profile, no cross-referencing with other data and no tracking across websites. PostHog cookies are also used to target surveys, so that feedback is requested from the right visitors; this helps improve the quality of the website without degrading the user experience.",
       },
       {
         kind: "p",

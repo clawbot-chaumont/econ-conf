@@ -106,7 +106,7 @@ const SECTIONS: LegalSection[] = [
       {
         kind: "p",
         lead: "Cookies.",
-        body: "The website uses PostHog to produce audience statistics, under conditions that exempt it from collecting your consent (no individual profiles, IP address not stored, no reuse of data). Cloudflare, which hosts the website, also provides its own audience measurement (Cloudflare Web Analytics), which according to Cloudflare uses no cookies and no local storage. You can object to PostHog measurement at any time with the switch below.",
+        body: "The website uses PostHog to produce audience statistics, under conditions that exempt it from collecting your consent (no individual profiles, IP address not stored, no reuse of data). Cloudflare, which hosts the website, also provides its own audience measurement (Cloudflare Web Analytics), which according to Cloudflare uses no cookies and no local storage. PostHog cookies are also used to target surveys, so that feedback is requested from the right visitors; this helps improve the quality of the website without degrading the user experience. You can object to PostHog measurement at any time with the switch below.",
       },
       { kind: "node", node: <AudienceMeasurementSwitch /> },
     ],
