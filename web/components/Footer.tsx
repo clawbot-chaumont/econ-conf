@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { AudienceOptOut } from "@/components/AudienceOptOut";
 
 /**
  * Site footer: identity, developer credit, and the destination links that do
@@ -45,12 +44,11 @@ export function Footer() {
                 Newsletter
               </Link>
               <Link prefetch={false} href="/mentions-legales/" className="hover:text-navy">
-                Mentions légales
+                Legal notice
               </Link>
               <Link prefetch={false} href="/politique-de-confidentialite/" className="hover:text-navy">
-                Politique de confidentialité
+                Privacy policy
               </Link>
-              <AudienceOptOut />
             </nav>
           </div>
         </div>

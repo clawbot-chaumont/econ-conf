@@ -2,12 +2,13 @@ import Link from "next/link";
 import { PageFooter, PageHeader, SectionHead } from "@/components/ui";
 
 /**
- * Content blocks for the French legal pages. Text is kept verbatim in the page
- * files; this component only handles layout.
+ * Content blocks for the legal pages. Text is kept in the page files; this
+ * component only handles layout.
  */
 export type LegalBlock =
   | { kind: "p"; lead?: string; body: React.ReactNode }
   | { kind: "ul"; items: string[] }
+  | { kind: "sub"; title: string }
   | { kind: "node"; node: React.ReactNode };
 
 export type LegalSection = { title: string; blocks: LegalBlock[] };
@@ -24,7 +25,7 @@ export function LegalPage({
   updated: string;
 }) {
   return (
-    <div lang="fr" className="mx-auto max-w-2xl space-y-10">
+    <div className="mx-auto max-w-2xl space-y-10">
       <PageHeader title={title} />
 
       <div className="space-y-4">
@@ -40,9 +41,9 @@ export function LegalPage({
         </section>
       ))}
 
-      <p className="text-sm text-muted">Dernière mise à jour : {updated}</p>
+      <p className="text-sm text-muted">Last updated: {updated}</p>
 
-      <PageFooter back={{ href: "/", label: "← Accueil" }} />
+      <PageFooter back={{ href: "/", label: "← Home" }} />
     </div>
   );
 }
@@ -50,22 +51,33 @@ export function LegalPage({
 function LegalBlocks({ blocks }: { blocks: LegalBlock[] }) {
   return (
     <>
-      {blocks.map((block, index) =>
-        block.kind === "node" ? (
-          <div key={index}>{block.node}</div>
-        ) : block.kind === "ul" ? (
-          <ul key={index} className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted">
-            {block.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        ) : (
+      {blocks.map((block, index) => {
+        if (block.kind === "node") {
+          return <div key={index}>{block.node}</div>;
+        }
+        if (block.kind === "sub") {
+          return (
+            <h3 key={index} className="pt-2 font-serif text-base text-ink">
+              {block.title}
+            </h3>
+          );
+        }
+        if (block.kind === "ul") {
+          return (
+            <ul key={index} className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted">
+              {block.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          );
+        }
+        return (
           <p key={index} className="text-sm leading-relaxed text-muted">
             {block.lead ? <strong className="font-medium text-ink">{block.lead} </strong> : null}
             {block.body}
           </p>
-        ),
-      )}
+        );
+      })}
     </>
   );
 }

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { AudienceSwitch } from "@/components/AudienceOptOut";
+import { AudienceMeasurementSwitch } from "@/components/AudienceMeasurementSwitch";
 import { LegalLink, LegalPage, type LegalSection } from "@/components/LegalPage";
 import { canonicalUrl } from "@/lib/urls";
 
-const TITLE = "Mentions légales";
+const TITLE = "Legal notice";
 const DESCRIPTION =
-  "Mentions légales d’econWIP.eu : éditeur, hébergement, propriété intellectuelle, données personnelles, responsabilité et droit applicable.";
+  "Legal notice for econWIP.eu: publisher, hosting, intellectual property, personal data, liability and governing law.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -21,125 +21,118 @@ export const metadata: Metadata = {
 const INTRO = [
   {
     kind: "p" as const,
-    body: "Conformément à l’article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique (LCEN), voici les informations légales relatives au site econWIP.eu.",
+    body: "Pursuant to Article 6 of French Law No. 2004-575 of 21 June 2004 on Confidence in the Digital Economy (LCEN), this is the legal information for the website econWIP.eu.",
   },
 ];
 
 const SECTIONS: LegalSection[] = [
   {
-    title: "Éditeur du site",
+    title: "Publisher",
     blocks: [
-      { kind: "p", body: "Le site econWIP.eu est édité par :" },
+      { kind: "p", body: "The website econWIP.eu is published by:" },
       {
         kind: "ul",
         items: [
-          "Nom et prénom : Antoine Baena, particulier, éditeur non professionnel",
-          "Courriel : econWIP@antoinebaena.com",
+          "Full name: Antoine Baena, private individual, non-professional publisher",
+          "Email: econWIP@antoinebaena.com",
         ],
       },
     ],
   },
   {
-    title: "Directeur de la publication",
+    title: "Publication director",
     blocks: [
       {
         kind: "p",
-        body: "Le directeur de la publication est Antoine Baena, en qualité d’éditeur du site.",
+        body: "The publication director is Antoine Baena, as publisher of the website.",
       },
     ],
   },
   {
-    title: "Hébergeur",
+    title: "Hosting provider",
     blocks: [
-      { kind: "p", body: "Le site est hébergé par :" },
+      { kind: "p", body: "The website is hosted by:" },
       {
         kind: "ul",
         items: [
-          "Raison sociale : Cloudflare, Inc.",
-          "Adresse : 101 Townsend St, San Francisco, CA 94107, États-Unis",
-          "Téléphone : +1 (888) 993-5273",
-          "Site web : https://www.cloudflare.com/",
+          "Company name: Cloudflare, Inc.",
+          "Address: 101 Townsend St, San Francisco, CA 94107, United States",
+          "Phone: +1 (888) 993-5273",
+          "Website: https://www.cloudflare.com/",
         ],
       },
     ],
   },
   {
-    title: "Propriété intellectuelle",
+    title: "Intellectual property",
     blocks: [
       {
         kind: "p",
-        body: "L’ensemble des contenus du site econWIP.eu (textes, analyses, données élaborées, graphiques, logos, charte graphique, code source, structure) est protégé par le Code de la propriété intellectuelle et appartient à l’éditeur, sauf mention contraire.",
+        body: "All content on the website econWIP.eu (texts, analyses, processed data, charts, logos, graphic charter, source code, structure) is protected by the French Intellectual Property Code and belongs to the publisher, unless stated otherwise.",
       },
       {
         kind: "p",
-        body: "Toute reproduction, représentation, modification ou exploitation, totale ou partielle, sans autorisation écrite préalable de l’éditeur est interdite et constitue une contrefaçon (art. L. 335-2 et suivants du CPI). Les courtes citations sont permises dans le respect de l’article L. 122-5 du CPI, à condition d’indiquer clairement la source et l’adresse du site.",
+        body: "Any reproduction, representation, modification or exploitation, in whole or in part, without the publisher's prior written authorisation is prohibited and constitutes infringement (Articles L. 335-2 et seq. of the French Intellectual Property Code). Short quotations are permitted under Article L. 122-5 of that Code, provided the source and the website address are clearly indicated.",
       },
       {
         kind: "p",
-        body: "Les marques et logos de tiers éventuellement cités restent la propriété de leurs titulaires. Les données publiques réutilisées sur le site conservent la licence de leur producteur : les identifiants et métadonnées d’institutions proviennent du Research Organization Registry (ROR), publiés sous licence CC0 1.0 ; les données de localisation de ROR proviennent de GeoNames, sous licence CC BY 4.0.",
+        body: "Third-party trademarks and logos that may be cited remain the property of their owners. Public data reused on the website keeps its producer's licence: institution identifiers and metadata come from the Research Organization Registry (ROR), published under CC0 1.0; ROR's location data comes from GeoNames, under CC BY 4.0.",
       },
     ],
   },
   {
-    title: "Données personnelles et cookies",
+    title: "Personal data and cookies",
     blocks: [
       {
         kind: "p",
-        body: "Le responsable du traitement des données personnelles collectées sur le site est Antoine Baena, éditeur du site (coordonnées ci-dessus).",
+        body: "The controller for personal data collected on the website is Antoine Baena, publisher of the website (contact details above).",
       },
       {
         kind: "p",
-        body: "Les données sont traitées conformément au Règlement (UE) 2016/679 (RGPD) et à la loi n° 78-17 du 6 janvier 1978 modifiée. Le site traite deux catégories de données : les informations publiques sur les auteurs et leurs publications, agrégées à partir des sites de conférences académiques, et des données de navigation pour la mesure d’audience.",
+        body: "Data is processed in accordance with Regulation (EU) 2016/679 (GDPR) and French Law No. 78-17 of 6 January 1978, as amended. The website processes two categories of data: public information about authors and their publications, aggregated from academic conference websites, and browsing data for audience measurement.",
       },
       {
         kind: "p",
         body: (
           <>
-            Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, d’opposition
-            et de portabilité sur vos données. Pour l’exercer, écrivez à econWIP@antoinebaena.com. Vous
-            pouvez aussi introduire une réclamation auprès de la CNIL (cnil.fr). Le détail des
-            traitements, des durées de conservation et des destinataires figure dans la{" "}
-            <LegalLink href="/politique-de-confidentialite/">Politique de confidentialité</LegalLink>.
+            You have the right of access, rectification, erasure, restriction, objection and data
+            portability over your data. To exercise these rights, write to econWIP@antoinebaena.com.
+            You may also lodge a complaint with the CNIL, the French data protection authority
+            (cnil.fr). Details of the processing, retention periods and recipients are set out in the{" "}
+            <LegalLink href="/politique-de-confidentialite/">Privacy policy</LegalLink>.
           </>
         ),
       },
       {
         kind: "p",
         lead: "Cookies.",
-        body: "Le site utilise PostHog pour établir des statistiques de fréquentation, dans des conditions qui dispensent de recueillir votre consentement (aucun profil individuel, adresse IP non conservée, aucune réutilisation des données). Cloudflare, qui héberge le site, propose aussi une mesure de fréquentation (Cloudflare Web Analytics) qui, selon Cloudflare, n’utilise ni cookie ni stockage local. Vous pouvez vous opposer à la mesure PostHog à tout moment avec le sélecteur ci-dessous ou le lien « Désactiver la mesure d’audience » en bas de page.",
+        body: "The website uses PostHog to produce audience statistics, under conditions that exempt it from collecting your consent (no individual profiles, IP address not stored, no reuse of data). Cloudflare, which hosts the website, also provides its own audience measurement (Cloudflare Web Analytics), which according to Cloudflare uses no cookies and no local storage. You can object to PostHog measurement at any time with the switch below.",
       },
-      { kind: "node", node: <AudienceSwitch /> },
+      { kind: "node", node: <AudienceMeasurementSwitch /> },
     ],
   },
   {
-    title: "Responsabilité, liens externes et droit applicable",
+    title: "Liability, external links and governing law",
     blocks: [
       {
         kind: "p",
-        lead: "Responsabilité.",
-        body: "L’éditeur s’efforce de fournir des informations exactes et à jour, sans garantie d’exhaustivité ni d’absence d’erreur. Les contenus sont publiés à titre informatif et ne constituent ni un conseil juridique, financier ou en investissement, ni une offre. L’éditeur ne peut être tenu responsable de l’usage qui en est fait, ni d’une interruption temporaire du site pour maintenance ou raison technique.",
+        lead: "Liability.",
+        body: "The publisher endeavours to provide accurate and up-to-date information, without guarantee of completeness or of the absence of errors. Content is published for information only and does not constitute legal, tax, financial or investment advice, nor an offer. The publisher cannot be held liable for how the content is used, or for a temporary interruption of the website for maintenance or technical reasons.",
       },
       {
         kind: "p",
-        lead: "Liens hypertextes.",
-        body: "Le site peut contenir des liens vers des sites tiers. L’éditeur n’exerce aucun contrôle sur leur contenu et décline toute responsabilité à leur égard. Un lien vers econWIP.eu est libre, à condition de ne pas porter atteinte à l’image du site ni de laisser croire à un partenariat inexistant.",
+        lead: "External links.",
+        body: "The website may contain links to third-party websites. The publisher has no control over their content and disclaims any liability for them. A link to econWIP.eu is allowed, provided it does not harm the website's image or suggest a partnership that does not exist.",
       },
       {
         kind: "p",
-        lead: "Droit applicable.",
-        body: "Les présentes mentions sont soumises au droit français. En cas de litige, et à défaut de règlement amiable, les tribunaux français sont compétents, sous réserve des règles impératives applicables aux consommateurs.",
+        lead: "Governing law.",
+        body: "These legal notices are governed by French law. In the event of a dispute, and failing an amicable settlement, the French courts have jurisdiction, subject to the mandatory rules applicable to consumers.",
       },
     ],
   },
 ];
 
 export default function MentionsLegalesPage() {
-  return (
-    <LegalPage
-      title={TITLE}
-      intro={INTRO}
-      sections={SECTIONS}
-      updated="18 décembre 2026"
-    />
-  );
+  return <LegalPage title={TITLE} intro={INTRO} sections={SECTIONS} updated="18 December 2026" />;
 }
