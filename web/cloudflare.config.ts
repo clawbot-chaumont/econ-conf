@@ -46,7 +46,7 @@ export default defineConfig({
       DB_CORPUS_LEGACY: bindings.d1({ id: "eaef7d7b-98f9-4a80-ba57-8419d744450f" }),
       PAYLOAD_PUBLISH_ID: bindings.text("v3"),
       // Change after every D1 corpus update: cached pages live until it does.
-      DATA_VERSION: bindings.text("2026-12-18"),
+      DATA_VERSION: bindings.text("2026-12-19"),
       DATA_BACKEND: bindings.text("d1"),
       // Per-request D1 instrumentation headers (set "0" to disable overhead).
       D1_DIAGNOSTICS: bindings.text("1"),
